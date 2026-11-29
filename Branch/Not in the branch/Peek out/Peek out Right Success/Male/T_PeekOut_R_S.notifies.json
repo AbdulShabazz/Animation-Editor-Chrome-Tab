@@ -1,0 +1,196 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_PeekOut_R_S",
+ "take": "",
+ "file": "T_PeekOut_R_S.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 101,
+ "length": 1.666667,
+ "skeleton": "SK_Male.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_PeekOut_R_S_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_PeekOut_R_S_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Flow",
+  "Events"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx23j1231dd",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.4,
+   "frame": 0,
+   "durationFrames": 24,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 24,
+   "track": "Phases",
+   "class": "",
+   "payload": {
+    "phase": "Setup"
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx23j1281dg",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.4,
+   "frame": 0,
+   "durationFrames": 24,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 24,
+   "track": "Windows",
+   "class": "",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "PeekOut"
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx23j12a1dh",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.166667,
+   "duration": 0.233333,
+   "frame": 10,
+   "durationFrames": 14,
+   "sourceFrame": 10,
+   "sourceDurationFrames": 14,
+   "track": "Windows",
+   "class": "",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "PeekOut"
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx23j1251de",
+   "name": "Phase_FollowThrough",
+   "type": "state",
+   "time": 0.4,
+   "duration": 1.266667,
+   "frame": 24,
+   "durationFrames": 76,
+   "sourceFrame": 24,
+   "sourceDurationFrames": 76,
+   "track": "Phases",
+   "class": "",
+   "payload": {
+    "phase": "FollowThrough"
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx23j1261df",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.4,
+   "duration": 0,
+   "frame": 24,
+   "durationFrames": 0,
+   "sourceFrame": 24,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "",
+   "payload": {
+    "technique": "PeekOut",
+    "label": "Follow-through"
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx23j12c1di",
+   "name": "HeadOut",
+   "type": "notify",
+   "time": 0.533333,
+   "duration": 0,
+   "frame": 32,
+   "durationFrames": 0,
+   "sourceFrame": 32,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "",
+   "payload": {
+    "label": "Head out"
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx23j12e1dj",
+   "name": "Behind",
+   "type": "notify",
+   "time": 1.1,
+   "duration": 0,
+   "frame": 66,
+   "durationFrames": 0,
+   "sourceFrame": 66,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "",
+   "payload": {
+    "label": "Behind"
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx23j12g1dk",
+   "name": "Outcome_Success",
+   "type": "notify",
+   "time": 1.566667,
+   "duration": 0,
+   "frame": 94,
+   "durationFrames": 0,
+   "sourceFrame": 94,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "",
+   "payload": {
+    "series": "Not in the branch",
+    "entry": "Peek out Right Success",
+    "result": "Success",
+    "winner": "A",
+    "winnerRole": "performer",
+    "next": "",
+    "endsOn": "TOP",
+    "technique": "PeekOut"
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

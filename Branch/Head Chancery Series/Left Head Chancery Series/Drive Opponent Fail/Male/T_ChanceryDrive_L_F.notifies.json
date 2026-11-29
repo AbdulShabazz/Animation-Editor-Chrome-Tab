@@ -1,0 +1,214 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_ChanceryDrive_L_F",
+ "take": "",
+ "file": "T_ChanceryDrive_L_F.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 133,
+ "length": 2.2,
+ "skeleton": "SK_Male.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_ChanceryDrive_L_F_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_ChanceryDrive_L_F_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Flow",
+  "Events"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx23ivwh133",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.6,
+   "frame": 0,
+   "durationFrames": 36,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 36,
+   "track": "Phases",
+   "class": "",
+   "payload": {
+    "phase": "Setup"
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx23ivwm136",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.6,
+   "frame": 0,
+   "durationFrames": 36,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 36,
+   "track": "Windows",
+   "class": "",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "ChanceryDrive"
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx23ivwo137",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.233333,
+   "duration": 0.366667,
+   "frame": 14,
+   "durationFrames": 22,
+   "sourceFrame": 14,
+   "sourceDurationFrames": 22,
+   "track": "Windows",
+   "class": "",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "ChanceryDrive"
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx23ivwj134",
+   "name": "Phase_Defense",
+   "type": "state",
+   "time": 0.6,
+   "duration": 1.6,
+   "frame": 36,
+   "durationFrames": 96,
+   "sourceFrame": 36,
+   "sourceDurationFrames": 96,
+   "track": "Phases",
+   "class": "",
+   "payload": {
+    "phase": "Defense"
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx23ivwl135",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.6,
+   "duration": 0,
+   "frame": 36,
+   "durationFrames": 0,
+   "sourceFrame": 36,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "",
+   "payload": {
+    "technique": "ChanceryDrive",
+    "label": "Defense"
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx23ivwq138",
+   "name": "Base",
+   "type": "notify",
+   "time": 0.7,
+   "duration": 0,
+   "frame": 42,
+   "durationFrames": 0,
+   "sourceFrame": 42,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "",
+   "payload": {
+    "label": "Base"
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx23ivws139",
+   "name": "Break",
+   "type": "notify",
+   "time": 0.9,
+   "duration": 0,
+   "frame": 54,
+   "durationFrames": 0,
+   "sourceFrame": 54,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "",
+   "payload": {
+    "label": "Break"
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx23ivwu13a",
+   "name": "Stalemate",
+   "type": "notify",
+   "time": 1.933333,
+   "duration": 0,
+   "frame": 116,
+   "durationFrames": 0,
+   "sourceFrame": 116,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "",
+   "payload": {
+    "label": "Stalemate"
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx23ivwv13b",
+   "name": "Outcome_Fail",
+   "type": "notify",
+   "time": 2.1,
+   "duration": 0,
+   "frame": 126,
+   "durationFrames": 0,
+   "sourceFrame": 126,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "",
+   "payload": {
+    "series": "Left Head Chancery Series",
+    "entry": "Drive Opponent Fail",
+    "result": "Fail",
+    "winner": "B",
+    "winnerRole": "opponent",
+    "next": "Stalemate",
+    "endsOn": "FRONTHEAD",
+    "technique": "ChanceryDrive"
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

@@ -9,7 +9,7 @@
 //
 // Prints one PASS or FAIL line per check; the exit code is 1 when a check fails or a section stops early.
 // The checks run on Characters/SK_Male.fbx (and SK_Female.fbx for the second skeleton) with the sample
-// project T_KneeTap_R_S of Wrestling/Projects/Male. Unreal itself cannot run here: the import scripts
+// project T_KneeTap_R_S of tools/tests/fixtures. Unreal itself cannot run here: the import scripts
 // run against tools/tests/unreal_mock.py, which records every call.
 import { Browser, WORK, ANIM } from '../cdp.mjs';
 import path from 'node:path';
@@ -23,7 +23,7 @@ const OUT = path.join(WORK, 'notifies');
 const TESTS = path.dirname(fileURLToPath(import.meta.url));
 const CLIPBOARD = 'motion-editor.clipboard.v1';
 
-const readProject = name => JSON.parse(fs.readFileSync(path.join(ANIM, 'Wrestling', 'Projects', 'Male', name + '.motion.json'), 'utf8'));
+const readProject = name => JSON.parse(fs.readFileSync(path.join(ANIM, 'tools', 'tests', 'fixtures', name + '.motion.json'), 'utf8'));
 const fileUrl = (...parts) => pathToFileURL(path.join(ANIM, ...parts)).href;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const fmt = (v, d = 4) => (typeof v === 'number' ? v.toFixed(d) : String(v));

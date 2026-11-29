@@ -16,7 +16,8 @@ tabs and an automation API. Version 1.2 adds the following:
 - an FBX round trip that restores the editor data exactly.
 
 This folder also holds everything exported from and for the Unreal project `NCWChampionships`, including the
-wrestling animation set made with the editor (see [The wrestling set](#the-wrestling-set)).
+wrestling animation set made with the editor (see [The branch library](#the-branch-library) and
+[The wrestling set](#the-wrestling-set)).
 
 | Path | Contents |
 | --- | --- |
@@ -24,14 +25,13 @@ wrestling animation set made with the editor (see [The wrestling set](#the-wrest
 | `editor/` | The editor's scripts: the runtime, the solver extension, the generated core and worker, the extensions and the start-up script. |
 | `editor-src/` | `MotionEditor.base.html` (the 1.0 bundle), the build script `build.mjs` and the feature modules (`patches/`). |
 | `Characters/` | `SK_Male.fbx` and `SK_Female.fbx`: rigged, skinned meshes exported from Unreal (23 bones, no finger bones). |
-| `Existing/Male`, `Existing/Female` | The 282 animation sequences that were already in the project, as FBX. `Existing/unreal_export_manifest.json` is the manifest of that export. |
-| `Wrestling/Male`, `Wrestling/Female` | The new clips as FBX, one file per wrestler (`_A`, `_B`). |
-| `Wrestling/Projects/` | The same clips as editable `.motion.json` projects. |
-| `Wrestling/manifest.json`, `clips.csv` | One record per clip: files, frames, boundary, markers, phases, contacts, start placement. |
-| `Wrestling/verify.json` | The sampled clips that `tools/unreal_verify_wrestling.py` compares in Unreal. |
-| `Wrestling/Review/` | Contact sheets: one montage row per clip (male, eight evenly spaced frames) and a screenshot of the editor. |
-| `moves/` | The authored source of every clip, in twelve families (see [Contents](#contents-68-techniques-6-one-second-clips-5-starting-positions)). |
-| `tools/` | The command line (`me.mjs`), the authoring library (`dsl.mjs`, `poses_*.mjs`; the pose language is described in `tools/AUTHORING.md`), the rig descriptions (`rigs/`), the browser automation (`cdp.mjs`, `session.mjs`), the Unreal scripts, `notifies_decode.py` and the test suites (`tests/`). |
+| `Animation_Branch.png` | The tree of series and moves of the game. |
+| `Branch/` | The animation library: one folder per series of the tree, one folder per move, every clip at 60 fps with Anim Notifies (see [The branch library](#the-branch-library)). `Branch/INDEX.md` lists every entry, `Branch/WALKTHROUGH.md` shows how to add one. |
+| `Branch/Game originals/` | The 282 animation sequences that were already in the project: re-exported at 60 fps, with the files as Unreal exported them in `original 30 fps/`. |
+| `Branch/manifest.json`, `clips.csv`, `verify.json` | One record per clip (files, frames, boundary, markers, phases, contacts, notifies, start placement), and the sampled clips that `tools/unreal_verify_wrestling.py` compares in Unreal. |
+| `Existing/`, `Wrestling/` | Superseded by `Branch/`: the Unreal export of the game's own clips, and the 30 fps export of the first 147 clips. Every animation of both is in `Branch/`; the folders can be deleted. |
+| `moves/` | The authored source of every clip: the twelve families of the first set (see [Contents](#contents-68-techniques-6-one-second-clips-5-starting-positions)) and the `br_*` families written for the branch. |
+| `tools/` | The command lines (`me.mjs`, `branch.mjs`), the branch tree (`branch_tree.mjs`), the authoring library (`dsl.mjs`, `poses_*.mjs`; the pose language is described in `tools/AUTHORING.md`, the rules of the branch set in `tools/BRANCH_AUTHORING.md`), the rig descriptions (`rigs/`), the browser automation (`cdp.mjs`, `session.mjs`), the Unreal scripts, `notifies_decode.py` and the test suites (`tests/`, with their two sample projects in `tests/fixtures/`). |
 
 `editor-src/ext.js` is the obsolete location of the 1.1 extension code, which now lives in
 `editor/ext/ext-1.1.js`; the build no longer reads it, and it can be deleted.
@@ -52,7 +52,7 @@ To work on the game characters:
 
 1. Choose **Rig > Import for both** and pick `Characters/SK_Male.fbx` or `SK_Female.fbx`. The file is cached in
    the browser. Characters without textures are tinted with the colour of their wrestler.
-2. **Open** a file from `Wrestling/Projects/`.
+2. **Open** a project of the library, `Branch/<Series>/<Move>/<Male|Female>/<clip>.motion.json`.
 
 Use **Save** (Ctrl+S) to download a portable `<name>.motion.json`. Projects are saved as file version 2. Files of
 version 1 (1.1) open unchanged. A file with a newer version opens with a warning.
@@ -888,9 +888,9 @@ The metadata and CSV file names do not carry the clip name, so unzip each ZIP in
 
 | Script | Purpose |
 | --- | --- |
-| `tools/unreal_export_all.py` | Exports every Skeletal Mesh and Animation Sequence of the project to `Characters/` and `Existing/`. Needs `-AllowCommandletRendering -RenderOffscreen` (not `-nullrhi`). |
-| `tools/unreal_import_wrestling.py` | Imports every clip of `Wrestling/manifest.json` onto `SK_Male_Skeleton` / `SK_Female_Skeleton`. Root motion stays off. It adds sync markers on a "Markers" track (`Branch_<name>` for boundaries), `Phase_<name>` and `Contact_<effector>` curves, and the notifies (from the sidecar the manifest names, or the manifest itself) on `ME_<track>` tracks. Each sequence is sampled at the clip's `fps` (`custom_sample_rate`, for whole rates), and its frame count and play length ((frames − 1) / fps) are checked. It is a dry run by default; `WRESTLING_SAVE=1` keeps the assets. Further variables are `WRESTLING_DIR`, `WRESTLING_DEST` (with `{sex}`), `WRESTLING_FILTER` and `WRESTLING_LIMIT`. |
-| `tools/unreal_verify_wrestling.py` | Imports the sampled clips of `Wrestling/verify.json`, compares joint positions on three frames with the editor, and discards the assets. |
+| `tools/unreal_export_all.py` | Exports every Skeletal Mesh and Animation Sequence of the project to `Characters/` and `Existing/`. Needs `-AllowCommandletRendering -RenderOffscreen` (not `-nullrhi`). `node tools/branch.mjs game` then brings the clips of `Existing/` into `Branch/Game originals/` at 60 fps. |
+| `tools/unreal_import_wrestling.py` | Imports every clip of `Branch/manifest.json` (its list `clips`, which names every clip once) onto `SK_Male_Skeleton` / `SK_Female_Skeleton`. Root motion stays off. It adds sync markers on a "Markers" track (`Branch_<name>` for boundaries), `Phase_<name>` and `Contact_<effector>` curves, and the notifies (from the sidecar the manifest names, or the manifest itself) on `ME_<track>` tracks. Each sequence is sampled at the clip's `fps` (`custom_sample_rate`, for whole rates), and its frame count and play length ((frames − 1) / fps) are checked. It is a dry run by default; `WRESTLING_SAVE=1` keeps the assets. Further variables are `WRESTLING_DIR`, `WRESTLING_DEST` (with `{sex}`), `WRESTLING_FILTER` and `WRESTLING_LIMIT`. |
+| `tools/unreal_verify_wrestling.py` | Imports the sampled clips of `Branch/verify.json`, compares joint positions on three frames with the editor, and discards the assets. |
 
 `python3 tools/notifies_decode.py <file> [--json] [--char A] [--quiet]` reads a sidecar, a `motion_metadata.json`
 or an ASCII FBX with the editor block. It validates the notifies, checks the FBX hash and prints a table or JSON.
@@ -930,6 +930,23 @@ node tools/me.mjs export [spec.mjs...] [--sex both] [--out Wrestling] [--tabs 3]
 4. It writes `<out>/<sex>/<clip>_A.fbx` and `_B.fbx`, a `<clip>.notifies.json` when the clip has notifies,
    `<out>/Projects/<sex>/<clip>.motion.json`, `manifest.json` (generator "Motion Editor 1.2 / tools/me.mjs
    export"), `clips.csv` and, with `--verify n`, `verify.json` for every n-th clip.
+
+`tools/me.mjs export` writes the flat 30 fps layout of the first set (to `Wrestling/` unless `--out` names another
+folder). The library in `Branch/` is written by `tools/branch.mjs`:
+
+```
+node tools/branch.mjs list [--missing]                the tree and the clip of every entry
+node tools/branch.mjs export [--only <text>] [--series <text>] [--spec <id,id>] [--sex Male|Female|both]
+     [--tabs 4] [--new] [--existing] [--branch] [--no-sheets] [--verify <n>]
+node tools/branch.mjs bake <file.motion.json> --to "<Series>/<Move>" [--sex Male]
+node tools/branch.mjs game [--from Existing] [--only <text>]
+node tools/branch.mjs index                           rewrite INDEX.md, manifest.json and clips.csv
+```
+
+`export` builds every entry of `tools/branch_tree.mjs` from its source in `moves/`, as authored or mirrored, rescales
+the key times to 60 fps (the duration stays), adds the Anim Notifies and writes the folder of the entry. `bake` does
+the same for a project saved from the editor. `game` imports the game's own FBX clips. See
+[The branch library](#the-branch-library).
 
 ## Building
 
@@ -1050,11 +1067,133 @@ These issues were reported by the viewport audit and are not fixed:
 - the handle geometry leaks;
 - the foot gizmo stores two axes.
 
+## The branch library
+
+`Branch/` holds one paired clip for every entry of `Animation_Branch.png`: both wrestlers on one timeline, 60 fps,
+with Anim Notifies. `tools/branch_tree.mjs` is the tree as data and names the source of every entry;
+`node tools/branch.mjs export` builds the folder from it. `Branch/INDEX.md` lists every entry with its clip, status,
+length, end position and winner. `Branch/WALKTHROUGH.md` shows how to load, create and export a clip by hand.
+
+| Folder | Contents |
+| --- | --- |
+| `Branch/<Series>/<Move>/` | One entry of the tree. Names follow the PNG; `/` becomes `-` and the apostrophe is dropped. Series that the PNG nests (the four Fireman's series, the four Head Chancery series) are folders inside their series, and outcomes that the PNG nests under a move are folders inside that move. |
+| `…/<Move>/Male/`, `…/Female/` | `<clip>_A.fbx` (the wrestler who performs the technique), `<clip>_B.fbx` (the opponent), `<clip>.notifies.json` (the notifies sidecar) and `<clip>.motion.json` (the editable project). |
+| `…/<Move>/sheet.png`, `entry.json` | Eight frames of the male clip, and the record of the entry: source file, side, start and end position, timing, notifies, validation counts per sex. |
+| `Branch/Match Flow/` | The clips around the wrestling: Warmup, the walk to the starting line, Neutral, Out of Bounds, Clock Expires, Stalemate, Pinfall, Tech Fall, and the result. |
+| `Branch/Not in the branch/` | Clips of the set that the PNG does not name: whole techniques, and the other side of a sided technique that the PNG lists without a side. |
+| `Branch/Mirror images/` | The mirror image of every technique that has no side. |
+| `Branch/Game originals/` | The clips that were in the game (`Techniques`, `Position idles`, `Locomotion`), imported from the Unreal export and baked at 60 fps; `original 30 fps/` in each sex folder holds the files as Unreal exported them. The nine locomotion clips have one wrestler. |
+
+Numbers of 2026-11-29: the PNG has 341 entries in 40 series. 126 of them are served by clips of the first set and
+215 by 90 source files written for the branch (`moves/br_*`). With the clips outside the PNG and the mirror images the
+library has 620 entries and 75 game originals, for male and female: 2,480 FBX files of the set and 264 of the game
+originals, about 890 MB.
+
+### Conventions
+
+- **A is the left character and performs the named technique.** B is the opponent. When the wrestler who is held or
+  underneath performs it (escapes, counters), he is still A and the clip starts on the position with the roles
+  exchanged; `entry.json` then says so under `from`, for example `NEARFALL (A bottom)`.
+- **Success is A's, Fail is B's.** The `Outcome` notify names the winner. Where Fail and Success of a move lead to the
+  same place, for example both to Top / Down, the label alone says who wins, and the winner ends on top. Such a Fail
+  clip shows the opponent taking advantage of sloppy execution by A; the game delivers it as the result of ill-timed
+  earlier choices by A. `INDEX.md` would mark a clip that breaks the rule with **not on top**; there is none.
+- **The Pin Series is a precursor, Near-Pin scores.** A clip that leads to the Pin Series shows no back exposure. A
+  clip that leads to Near-Pin shows the exposure.
+- **60 fps, durations unchanged.** The sources are written with 30 key frames per second; the export doubles every
+  frame number and bakes every frame. Clips written for the branch are 2 to 3 s long. Clips of the first set and the
+  game originals keep their length.
+- **A Scrap is a scramble.** Scrap Success ends with A in the better place, Scrap Fail with B there. A scrap shares the
+  first frames of its technique.
+- **Left and right.** A sided technique is written right-handed; the left clip is its mirror image.
+
+### Anim Notifies of every clip
+
+| Notify track | Name | Where | For |
+| --- | --- | --- | --- |
+| `Phases` | `Phase_Setup`, then `Phase_FollowThrough`, `Phase_Defense` or `Phase_Scrap` (states) | Frame 0 to the boundary; the boundary to the end | Which part of the clip is playing |
+| `Windows` | `BranchWindow_A` (state, on A's sequence only) | Frame 0 to the boundary | The frames in which A's player or NPC can decide the branch |
+| `Windows` | `BranchWindow_B` (state, on B's sequence only) | 40 % of the setup to the boundary | The same for B. The game compares the two responses |
+| `Flow` | `Branch` | The boundary frame | The last frame that the Success and the Fail clip share |
+| `Flow` | `Outcome_Success`, `Outcome_Fail`, `Outcome_ScrapSuccess`, `Outcome_ScrapFail`, `Outcome_Scrap`, `Outcome_ScrapStalemate`, `Outcome_Done` | 6 frames before the last frame | The result. Payload: `series`, `entry`, `result`, `winner` (`A`, `B` or `none`), `winnerRole`, `next` (the parenthesis of the PNG), `endsOn`, `technique` |
+| `Events` | One per mark of the source, for example `Grip`, `LevelChange`, `Lift`, `Impact`, `Mat`, `Exposure`, `Control`, `Break`, `Whistle` | The frame of the event | Sound, effects, scoring |
+
+A clip without a branch (starting positions, match flow, hold clips) has the `Outcome` notify and its events only. A
+source file can set its own windows with `window: { A: [from, to], B: [from, to] }`. In Unreal the tracks arrive as
+`ME_Phases`, `ME_Windows`, `ME_Flow` and `ME_Events`; the payload stays in the sidecar and the manifest.
+
+### How the entries of the PNG were taken
+
+| Entry of the PNG | Clip |
+| --- | --- |
+| To_The_Starting_Line (whistle); … (Top / Down) | `StartNeutral`; the four `StartTopDown_*` clips |
+| Cross-Throat; Breakdown; Hip Heist; Switch; Sit Out; Standup, Escape (under Reversal Fail) | `CrossThroatPinfall`; `ArmChopBreakdown`; `LowLegOutHighLegBack`; `Reversal`; `SitOutTurn`; `StandupEscape` |
+| Far Cradle, Near Cradle; Left / Right Tilt; Gut; High / Mid / Low Gut; Leg Lace Hold | `FarsideCradle`, `NearsideCradle`; `Tilt`; `GutWrench`; `HighGut`, `MidGut`, `LowGutWrench`; `AnkleLace` |
+| Left / Right Headlock; Left / Right HipToss; Hip Toss Left / Right; Arm Throw | `HeadAndArm`; `Hiplock`; `HipToss`; `ArmSpin` |
+| Single-leg, Double-leg (Mat Return Series) | `SingleLegShot`, `DoubleLegShot`, new; the Fail is the sprawl with the downblock |
+| Fireman's Carry Success / Fail | `FiremansCarryEntry`, new: it stops in the loaded carry (`FIREMANS`) or the stuffed carry (`FIREMANS_SCRAP`), where the four Fireman's series start. The full throw of the first set is under `Not in the branch` |
+| Left / Right Lift Success; the Left / Right Lift Series | `LiftHold`, new: the reverse lift locked and lifted. The series hold the Reverse Lift of each side (`ReverseLift`) |
+| Pummeling Series, Wrist Tie Series; Pummel (Greco) | One hold clip each, `PummelHold` and `WristTieHold`, new, followed by the tie-ups of the first set |
+| "Arm Bar Series"; "Left / Right Legs Series"; "Escape Legs Series" | The Near Arm Bar Series; the Left / Right Legs In Series; the escape rows of the Legs Series |
+| High / Mid / Low Gut Fail (Top / Down) | `HighGutFail`, `MidGutFail`, `LowGutFail`, new: the wrench is sloppy, the lock slips and the opponent ends on top. The defenses of the first set, in which the attacker stays on top, are under `Not in the branch` |
+| Legs-In Turn Left; Legs-In Turn Right (all three legs series) | Two different pairs, not mirror images. Turn Left: Success ends in the near fall, Fail in the ride (`LegsTurn`, `SideLegsTurnSame`, `SideLegsTurnAway`). Turn Right: Success ends in the ride with the rider in control and no exposure, Fail with the opponent riding (`LegsTurnPin`, `SideLegsTurnSamePin`, `SideLegsTurnAwayPin`) |
+| The escape rows of the Near-Pin series | Scrap Fail and Scrap Success are the clips of the Peterson, Tilt and Hip Over series. Fail and Success are `NearPinEscapePeterson`, `NearPinEscapeTilt` and `NearPinEscapeHipOver`: both lead to Top / Down there, so in the Success the escaper reverses and ends on top, and in the Fail he is off the back but underneath |
+| (Stalemate) | Standing, the clip ends stalled in the over-under clinch (`OVER_UNDER`); on the mat, in the front headlock (`FRONTHEAD`). `Stalemate` and `StalemateMat` of the Match Flow start there |
+| (Reversal Series) | The clip ends in Top / Down with the wrestler who just escaped underneath, on the base |
+| (… Series) of a hold | The clip ends in the hold in which the clips of that series start |
+| Legs series | Legs Series: both legs in, a double grapevine on a flat opponent (`LEGS_RIDE`). Left / Right Legs In Series: the cross-body ride with a figure-four on one leg (`SIDE_LEGS_RIDE`). They are entered from the position after a sit-out (`SITOUT_REAR`) |
+| Stalemate Fail / Success under Body Lock Fail / Success | `Stalemate Success (Neutral)`: both stall, the whistle, they separate. `Stalemate Fail (Top/Down)`: no stalemate; after a successful body lock A finishes on top, after a failed one B does |
+
+Positions added for the branch, each in the `poses.mjs` of its family: `FIREMANS`, `FIREMANS_SCRAP` (`br_firemans`);
+`LIFT_HOLD`, `TECH_END_LACE` (`br_parterre`); `CHANCERY`, `CHANCERY_SCRAP`, `CHANCERY_LOCK`, `CHANCERY_NOLOCK`
+(`br_chancery`); `ARMBAR_NEAR`, `ARMBAR_FAR`, `ARMBAR_DOUBLE` (`br_esc_armbar`); `PETERSON_HOLD`, `HIPOVER_HOLD`
+(`br_peterson`); `SITOUT_REAR`, `LEGS_RIDE`, `SIDE_LEGS_RIDE` (`br_legs`); `FALL_END`, `TECH_END` (`br_nearpin`);
+`OVER_UNDER_LEFT` (`br_ties`); `STAND_OUT`, `NEUTRAL_WIDE`, `CENTER` (`br_flow`). The game needs an idle for each
+position it is to hold.
+
+### What was checked, and what was not
+
+Checked on 2026-11-29 with headless Chrome and Node 25:
+
+- All 620 entries exported for male and female, 0 failed. Every one of the 341 entries of the PNG has a folder with
+  both sexes.
+- Every one of the 588 clips of the first export is in the library with the same duration and twice the frames minus
+  one. Every file of the Unreal export of the game's clips has its copy; the largest difference between an imported
+  game clip and its file is 0.06 cm.
+- `tools/notifies_decode.py` accepts all 1,308 sidecars and every eighth FBX (327 files: block, hash, notifies).
+- Every clip has its `Outcome` notify; every clip with a boundary has both windows, and they close on the boundary.
+  The Success and the Fail clip of a move have the same boundary and the same windows.
+- In every pair of Fail and Success that leads to the same place, the winner ends on top.
+- `tools/unreal_import_wrestling.py` reads `Branch/manifest.json` and adds the four `ME_` tracks, against the mock
+  `unreal` module of the test suites.
+- The four test suites that read the sample projects pass with the projects in `tools/tests/fixtures/` (412 checks).
+
+Not checked, or known to be wrong:
+
+- **Unreal.** Nothing of the library has been imported into the engine or played in the game.
+- **Quality was judged from contact sheets**, not from playback. The male sheets of every new clip were looked at;
+  most female clips and all mirrored clips were judged from the validation report alone. The reports of the authors
+  name feet and knees that slide where a wrestler turns on the mat, short deep overlaps where bodies pass each other,
+  and quiet setups in the hold series.
+- **One-frame grip errors at 60 fps.** At the 30 key frames per second of the sources no clip has an unreachable target
+  or a contact that cannot be held. Baked at 60 fps, 66 clip records (old and new) show such a problem on a single
+  in-between frame, 0.5 to 3.5 cm short.
+- **End positions.** 55 entries end on another position than the parenthesis of the PNG names, most of them clips of
+  the first set (for example Knee Drop Single Success ends in the single-leg position, not in Top / Down). `INDEX.md`
+  prints them in bold.
+- **The Fail of a Near-Pin escape reuses the follow-through of the escape** (the escaper gets off the back and the
+  holder covers him), so its event notifies are still named `Escape` and `Base`, and it shows no sloppy moment of A.
+- **The same clip serves several entries** (Arm Bar in the Pin and the Par Terre series, for example). In
+  `manifest.json`, `clips` names every clip once and `entries` every folder.
+
 ## The wrestling set
+
+This section describes the first 147 source clips (twelve families) and their 30 fps export of 2026-11-26. The same
+sources are in the library at 60 fps.
 
 The clips follow the same conventions as the clips that were already in the game:
 
-- 30 frames per second.
+- 30 frames per second in the source files and in the first export. The library is baked at 60 fps.
 - Actor roots are static: wrestler A at X = -70 facing +X, wrestler B at X = +70 facing -X (Unreal axes, cm). All
   travel is on the pelvis, and there is no root motion.
 - A is the wrestler who performs the named technique; B is the opponent.
@@ -1069,7 +1208,7 @@ The clips follow the same conventions as the clips that were already in the game
   position defined in `moves/<family>/poses.mjs`. They end on a position where the technique allows.
 - Male and female clips are built separately from the same source against each skeleton.
 
-`Wrestling/manifest.json` lists the following for every clip:
+The manifest (`Branch/manifest.json`; `Wrestling/manifest.json` for the first export) lists the following for every clip:
 
 - its files, frame count and duration;
 - `boundaryFrame` and `boundaryTime`;

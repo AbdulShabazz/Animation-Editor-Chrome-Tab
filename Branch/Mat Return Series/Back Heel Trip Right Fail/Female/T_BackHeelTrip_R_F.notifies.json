@@ -1,0 +1,178 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_BackHeelTrip_R_F",
+ "take": "",
+ "file": "T_BackHeelTrip_R_F.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 77,
+ "length": 1.266667,
+ "skeleton": "SK_Female.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_BackHeelTrip_R_F_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_BackHeelTrip_R_F_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Flow",
+  "Events"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx23i36n21",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.4,
+   "frame": 0,
+   "durationFrames": 24,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 24,
+   "track": "Phases",
+   "class": "",
+   "payload": {
+    "phase": "Setup"
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx23i36t24",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.4,
+   "frame": 0,
+   "durationFrames": 24,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 24,
+   "track": "Windows",
+   "class": "",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "BackHeelTrip"
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx23i36v25",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.166667,
+   "duration": 0.233333,
+   "frame": 10,
+   "durationFrames": 14,
+   "sourceFrame": 10,
+   "sourceDurationFrames": 14,
+   "track": "Windows",
+   "class": "",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "BackHeelTrip"
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx23i36p22",
+   "name": "Phase_Defense",
+   "type": "state",
+   "time": 0.4,
+   "duration": 0.866667,
+   "frame": 24,
+   "durationFrames": 52,
+   "sourceFrame": 24,
+   "sourceDurationFrames": 52,
+   "track": "Phases",
+   "class": "",
+   "payload": {
+    "phase": "Defense"
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx23i36r23",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.4,
+   "duration": 0,
+   "frame": 24,
+   "durationFrames": 0,
+   "sourceFrame": 24,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "",
+   "payload": {
+    "technique": "BackHeelTrip",
+    "label": "Defense"
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx23i36x26",
+   "name": "StepOver",
+   "type": "notify",
+   "time": 0.5,
+   "duration": 0,
+   "frame": 30,
+   "durationFrames": 0,
+   "sourceFrame": 30,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "",
+   "payload": {
+    "label": "Step over"
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx23i36z27",
+   "name": "Outcome_Fail",
+   "type": "notify",
+   "time": 1.166667,
+   "duration": 0,
+   "frame": 70,
+   "durationFrames": 0,
+   "sourceFrame": 70,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "",
+   "payload": {
+    "series": "Mat Return Series",
+    "entry": "Back Heel Trip Right Fail",
+    "result": "Fail",
+    "winner": "B",
+    "winnerRole": "opponent",
+    "next": "Neutral",
+    "endsOn": "REAR",
+    "technique": "BackHeelTrip"
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

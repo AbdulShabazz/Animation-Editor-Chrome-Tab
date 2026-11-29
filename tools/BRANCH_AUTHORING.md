@@ -54,11 +54,18 @@ A "Scrap" is a scramble: the technique is neither finished nor stopped cleanly a
 ## Marks become Anim Notifies
 
 The export turns every mark into an Unreal Anim Notify and adds `Branch` (boundary) and `Outcome` (last frame) itself.
+`Outcome` names the winner of the hold: A performs the technique, so Success is A's and Fail is B's.
 - Give every branch 2 to 4 marks on the frames where the game should react. `marks: { success: [[f, 'Name']], defense: [...] }`
   for a `move`; `marks: [[f, 'Name', 'event']]` for a `single`.
 - Use these names where they fit, otherwise a short plain name of your own: `Grip`, `Level change`, `Lift`, `Impact`,
   `Mat`, `Exposure` (the back is turned to the mat), `Control` (takedown or reversal secured), `Break` (a hold is
   broken), `Escape`, `Fall`, `Whistle`, `Stalemate`.
+
+## Response windows
+
+The export adds two notify states, `BranchWindow_A` and `BranchWindow_B`: the frames in which the player or NPC of each
+wrestler can still decide the branch. Both close on the boundary. By default A's opens on frame 0 and B's at 40 % of the
+setup. A spec can set its own with `window: { A: [from, to], B: [from, to] }` (frames of the spec); `to` is the boundary.
 
 ## Files
 

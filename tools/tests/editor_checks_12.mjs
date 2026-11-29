@@ -6,7 +6,7 @@
 //   MOTION_WORK      folder for the browser profile (default <repository>/_work)
 //
 // Prints one PASS or FAIL line per check; the exit code is 1 when a check fails or a section stops early.
-// The checks run on Characters/SK_Male.fbx with the sample projects of Wrestling/Projects/Male.
+// The checks run on Characters/SK_Male.fbx with the sample projects of tools/tests/fixtures.
 import { Browser, WORK, ANIM } from '../cdp.mjs';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -20,7 +20,7 @@ const BASELINE = { T_KneeTap_R_S: 4208495819, T_ArmDrag_R_S: 556539924 };
 const BASELINE_ISSUES = { T_KneeTap_R_S: 3253687867, T_ArmDrag_R_S: 2183099724 };
 const CLIPBOARD = 'motion-editor.clipboard.v1';
 
-const readProject = name => JSON.parse(fs.readFileSync(path.join(ANIM, 'Wrestling', 'Projects', 'Male', name + '.motion.json'), 'utf8'));
+const readProject = name => JSON.parse(fs.readFileSync(path.join(ANIM, 'tools', 'tests', 'fixtures', name + '.motion.json'), 'utf8'));
 const fileUrl = (...parts) => pathToFileURL(path.join(ANIM, ...parts)).href;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 

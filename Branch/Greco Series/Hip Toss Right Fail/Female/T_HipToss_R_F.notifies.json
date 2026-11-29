@@ -1,0 +1,178 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_HipToss_R_F",
+ "take": "",
+ "file": "T_HipToss_R_F.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 85,
+ "length": 1.4,
+ "skeleton": "SK_Female.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_HipToss_R_F_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_HipToss_R_F_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Flow",
+  "Events"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx23il0x11r",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.466667,
+   "frame": 0,
+   "durationFrames": 28,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 28,
+   "track": "Phases",
+   "class": "",
+   "payload": {
+    "phase": "Setup"
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx23il1211u",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.466667,
+   "frame": 0,
+   "durationFrames": 28,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 28,
+   "track": "Windows",
+   "class": "",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "HipToss"
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx23il1411v",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.183333,
+   "duration": 0.283333,
+   "frame": 11,
+   "durationFrames": 17,
+   "sourceFrame": 11,
+   "sourceDurationFrames": 17,
+   "track": "Windows",
+   "class": "",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "HipToss"
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx23il0z11s",
+   "name": "Phase_Defense",
+   "type": "state",
+   "time": 0.466667,
+   "duration": 0.933333,
+   "frame": 28,
+   "durationFrames": 56,
+   "sourceFrame": 28,
+   "sourceDurationFrames": 56,
+   "track": "Phases",
+   "class": "",
+   "payload": {
+    "phase": "Defense"
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx23il1011t",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.466667,
+   "duration": 0,
+   "frame": 28,
+   "durationFrames": 0,
+   "sourceFrame": 28,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "",
+   "payload": {
+    "technique": "HipToss",
+    "label": "Defense"
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx23il1511w",
+   "name": "HipsBack",
+   "type": "notify",
+   "time": 0.6,
+   "duration": 0,
+   "frame": 36,
+   "durationFrames": 0,
+   "sourceFrame": 36,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "",
+   "payload": {
+    "label": "Hips back"
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx23il1711x",
+   "name": "Outcome_Fail",
+   "type": "notify",
+   "time": 1.3,
+   "duration": 0,
+   "frame": 78,
+   "durationFrames": 0,
+   "sourceFrame": 78,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "",
+   "payload": {
+    "series": "Greco Series",
+    "entry": "Hip Toss Right Fail",
+    "result": "Fail",
+    "winner": "B",
+    "winnerRole": "opponent",
+    "next": "Stalemate",
+    "endsOn": "TIE",
+    "technique": "HipToss"
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

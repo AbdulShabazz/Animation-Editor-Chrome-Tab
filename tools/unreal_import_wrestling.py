@@ -1,11 +1,11 @@
 """
-Imports the wrestling clips of Animations/Wrestling into the Unreal project (headless or in the editor).
+Imports the wrestling clips of Animations/Branch (the branch library) into the Unreal project (headless or in the editor).
 
     UnrealEditor-Cmd.exe <project>.uproject -run=pythonscript -script="<this file>"
         -unattended -nullrhi -nosplash -stdout
 
 Environment variables (all optional):
-    WRESTLING_DIR     folder that holds manifest.json            default: <this file>/../Wrestling
+    WRESTLING_DIR     folder that holds manifest.json            default: <this file>/../Branch
     WRESTLING_DEST    content path; {sex} is replaced            default: /Game/Characters/{sex}/Anims/Wrestling
     WRESTLING_SAVE    1 = save the imported assets               default: 0 (dry run: import, report, discard)
     WRESTLING_FILTER  only clips whose name contains this text   default: all
@@ -38,7 +38,7 @@ import os
 import unreal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = (os.environ.get("WRESTLING_DIR") or os.path.join(os.path.dirname(HERE), "Wrestling")).replace("\\", "/")
+SRC = (os.environ.get("WRESTLING_DIR") or os.path.join(os.path.dirname(HERE), "Branch")).replace("\\", "/")
 DEST = os.environ.get("WRESTLING_DEST") or "/Game/Characters/{sex}/Anims/Wrestling"
 SAVE = os.environ.get("WRESTLING_SAVE", "0") == "1"
 FILTER = os.environ.get("WRESTLING_FILTER", "")

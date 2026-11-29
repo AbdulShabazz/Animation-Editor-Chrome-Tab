@@ -1,0 +1,783 @@
+{
+ "series": "Right Peterson Series",
+ "entry": "Escape Right Peterson Fail",
+ "png": "Escape Right Peterson Fail",
+ "inPng": true,
+ "next": "Near-Pin",
+ "path": "Right Peterson Series/Escape Right Peterson Fail",
+ "clip": "T_EscapePeterson_R_F",
+ "technique": "EscapePeterson",
+ "title": "Escape from the Peterson hold",
+ "source": "moves/br_peterson/EscapePeterson.mjs",
+ "family": "br_peterson",
+ "kind": "defense",
+ "side": "R",
+ "mirrored": false,
+ "actor": "A",
+ "from": "PETERSON_HOLD (A held)",
+ "endsOn": "PETERSON_HOLD (A held)",
+ "result": "Fail",
+ "winner": "B",
+ "onTop": "B",
+ "origin": "new",
+ "gameClip": null,
+ "fps": 60,
+ "frames": 125,
+ "duration": 2.0667,
+ "retimed": false,
+ "sourceSeconds": 2.0667,
+ "notifies": [
+  {
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.666667,
+   "track": "Phases"
+  },
+  {
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.666667,
+   "track": "Windows"
+  },
+  {
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.266667,
+   "duration": 0.4,
+   "track": "Windows"
+  },
+  {
+   "name": "Bridge",
+   "type": "notify",
+   "time": 0.4,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "Phase_Defense",
+   "type": "state",
+   "time": 0.666667,
+   "duration": 1.4,
+   "track": "Phases"
+  },
+  {
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.666667,
+   "duration": 0,
+   "track": "Flow"
+  },
+  {
+   "name": "Grip",
+   "type": "notify",
+   "time": 0.8,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "Mat",
+   "type": "notify",
+   "time": 1.033333,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "Control",
+   "type": "notify",
+   "time": 1.566667,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "Outcome_Fail",
+   "type": "notify",
+   "time": 1.966667,
+   "duration": 0,
+   "track": "Flow"
+  }
+ ],
+ "sexes": {
+  "Female": {
+   "files": {
+    "A": "Right Peterson Series/Escape Right Peterson Fail/Female/T_EscapePeterson_R_F_A.fbx",
+    "B": "Right Peterson Series/Escape Right Peterson Fail/Female/T_EscapePeterson_R_F_B.fbx",
+    "notifies": "Right Peterson Series/Escape Right Peterson Fail/Female/T_EscapePeterson_R_F.notifies.json",
+    "project": "Right Peterson Series/Escape Right Peterson Fail/Female/T_EscapePeterson_R_F.motion.json"
+   },
+   "fps": 60,
+   "frames": 125,
+   "duration": 2.0667,
+   "boundaryFrame": 40,
+   "boundaryTime": 0.6667,
+   "phases": [
+    {
+     "name": "Setup",
+     "startFrame": 0,
+     "endFrame": 40,
+     "startTime": 0,
+     "endTime": 0.6667
+    },
+    {
+     "name": "Defense",
+     "startFrame": 40,
+     "endFrame": 124,
+     "startTime": 0.6667,
+     "endTime": 2.0667,
+     "clamped": true
+    }
+   ],
+   "markers": [
+    {
+     "name": "Bridge",
+     "kind": "event",
+     "frame": 24,
+     "sourceFrame": 24,
+     "time": 0.4
+    },
+    {
+     "name": "Defense",
+     "kind": "branch",
+     "frame": 40,
+     "sourceFrame": 40,
+     "time": 0.6667
+    },
+    {
+     "name": "Grip",
+     "kind": "event",
+     "frame": 48,
+     "sourceFrame": 48,
+     "time": 0.8
+    },
+    {
+     "name": "Mat",
+     "kind": "event",
+     "frame": 62,
+     "sourceFrame": 62,
+     "time": 1.0333
+    },
+    {
+     "name": "Control",
+     "kind": "event",
+     "frame": 94,
+     "sourceFrame": 94,
+     "time": 1.5667
+    }
+   ],
+   "contacts": [
+    {
+     "name": "Left hand pushing the shoulder",
+     "curveName": "hand_l_Left_hand_pushing_the_shoulder",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "upperarm_l",
+     "startFrame": 0,
+     "endFrame": 124,
+     "startTime": 0,
+     "endTime": 2.0667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
+    },
+    {
+     "name": "Left arm lifts inside the thigh",
+     "curveName": "hand_l_Left_arm_lifts_inside_the_thigh",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_l",
+     "targetCharacter": "A",
+     "targetBone": "thigh_l",
+     "startFrame": 0,
+     "endFrame": 124,
+     "startTime": 0,
+     "endTime": 2.0667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
+    },
+    {
+     "name": "Right hand traps the wrist at the waist",
+     "curveName": "hand_r_Right_hand_traps_the_wrist_at_the_waist",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "hand_r",
+     "startFrame": 0,
+     "endFrame": 124,
+     "startTime": 0,
+     "endTime": 2.0667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
+    }
+   ],
+   "notifies": [
+    {
+     "id": "ntfmx23i9h2dw",
+     "name": "Phase_Setup",
+     "type": "state",
+     "time": 0,
+     "duration": 0.666667,
+     "frame": 0,
+     "durationFrames": 40,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 40,
+     "track": "Phases",
+     "class": "",
+     "payload": {
+      "phase": "Setup"
+     },
+     "char": null,
+     "color": "#5fb878"
+    },
+    {
+     "id": "ntfmx23i9h7dz",
+     "name": "BranchWindow_A",
+     "type": "state",
+     "time": 0,
+     "duration": 0.666667,
+     "frame": 0,
+     "durationFrames": 40,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 40,
+     "track": "Windows",
+     "class": "",
+     "payload": {
+      "window": "branch",
+      "wrestler": "A",
+      "role": "performer",
+      "closes": "Branch",
+      "technique": "EscapePeterson"
+     },
+     "char": "A",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx23i9h9e0",
+     "name": "BranchWindow_B",
+     "type": "state",
+     "time": 0.266667,
+     "duration": 0.4,
+     "frame": 16,
+     "durationFrames": 24,
+     "sourceFrame": 16,
+     "sourceDurationFrames": 24,
+     "track": "Windows",
+     "class": "",
+     "payload": {
+      "window": "branch",
+      "wrestler": "B",
+      "role": "opponent",
+      "closes": "Branch",
+      "technique": "EscapePeterson"
+     },
+     "char": "B",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx23i9hbe1",
+     "name": "Bridge",
+     "type": "notify",
+     "time": 0.4,
+     "duration": 0,
+     "frame": 24,
+     "durationFrames": 0,
+     "sourceFrame": 24,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Bridge"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23i9h4dx",
+     "name": "Phase_Defense",
+     "type": "state",
+     "time": 0.666667,
+     "duration": 1.4,
+     "frame": 40,
+     "durationFrames": 84,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 84,
+     "track": "Phases",
+     "class": "",
+     "payload": {
+      "phase": "Defense"
+     },
+     "char": null,
+     "color": "#5fb878"
+    },
+    {
+     "id": "ntfmx23i9h5dy",
+     "name": "Branch",
+     "type": "notify",
+     "time": 0.666667,
+     "duration": 0,
+     "frame": 40,
+     "durationFrames": 0,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "",
+     "payload": {
+      "technique": "EscapePeterson",
+      "label": "Defense"
+     },
+     "char": null,
+     "color": "#f59e0b"
+    },
+    {
+     "id": "ntfmx23i9hde2",
+     "name": "Grip",
+     "type": "notify",
+     "time": 0.8,
+     "duration": 0,
+     "frame": 48,
+     "durationFrames": 0,
+     "sourceFrame": 48,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Grip"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23i9hfe3",
+     "name": "Mat",
+     "type": "notify",
+     "time": 1.033333,
+     "duration": 0,
+     "frame": 62,
+     "durationFrames": 0,
+     "sourceFrame": 62,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Mat"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23i9hge4",
+     "name": "Control",
+     "type": "notify",
+     "time": 1.566667,
+     "duration": 0,
+     "frame": 94,
+     "durationFrames": 0,
+     "sourceFrame": 94,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Control"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23i9hie5",
+     "name": "Outcome_Fail",
+     "type": "notify",
+     "time": 1.966667,
+     "duration": 0,
+     "frame": 118,
+     "durationFrames": 0,
+     "sourceFrame": 118,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "",
+     "payload": {
+      "series": "Right Peterson Series",
+      "entry": "Escape Right Peterson Fail",
+      "result": "Fail",
+      "winner": "B",
+      "winnerRole": "opponent",
+      "next": "Near-Pin",
+      "endsOn": "PETERSON_HOLD (A held)",
+      "technique": "EscapePeterson"
+     },
+     "char": null,
+     "color": "#f59e0b"
+    }
+   ],
+   "start": {
+    "A": {
+     "location": [
+      -70,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "B": {
+     "location": [
+      70,
+      0,
+      0
+     ],
+     "yaw": -180
+    }
+   },
+   "validation": {},
+   "retimed": false,
+   "sourceSeconds": 2.0667
+  },
+  "Male": {
+   "files": {
+    "A": "Right Peterson Series/Escape Right Peterson Fail/Male/T_EscapePeterson_R_F_A.fbx",
+    "B": "Right Peterson Series/Escape Right Peterson Fail/Male/T_EscapePeterson_R_F_B.fbx",
+    "notifies": "Right Peterson Series/Escape Right Peterson Fail/Male/T_EscapePeterson_R_F.notifies.json",
+    "project": "Right Peterson Series/Escape Right Peterson Fail/Male/T_EscapePeterson_R_F.motion.json"
+   },
+   "fps": 60,
+   "frames": 125,
+   "duration": 2.0667,
+   "boundaryFrame": 40,
+   "boundaryTime": 0.6667,
+   "phases": [
+    {
+     "name": "Setup",
+     "startFrame": 0,
+     "endFrame": 40,
+     "startTime": 0,
+     "endTime": 0.6667
+    },
+    {
+     "name": "Defense",
+     "startFrame": 40,
+     "endFrame": 124,
+     "startTime": 0.6667,
+     "endTime": 2.0667,
+     "clamped": true
+    }
+   ],
+   "markers": [
+    {
+     "name": "Bridge",
+     "kind": "event",
+     "frame": 24,
+     "sourceFrame": 24,
+     "time": 0.4
+    },
+    {
+     "name": "Defense",
+     "kind": "branch",
+     "frame": 40,
+     "sourceFrame": 40,
+     "time": 0.6667
+    },
+    {
+     "name": "Grip",
+     "kind": "event",
+     "frame": 48,
+     "sourceFrame": 48,
+     "time": 0.8
+    },
+    {
+     "name": "Mat",
+     "kind": "event",
+     "frame": 62,
+     "sourceFrame": 62,
+     "time": 1.0333
+    },
+    {
+     "name": "Control",
+     "kind": "event",
+     "frame": 94,
+     "sourceFrame": 94,
+     "time": 1.5667
+    }
+   ],
+   "contacts": [
+    {
+     "name": "Left hand pushing the shoulder",
+     "curveName": "hand_l_Left_hand_pushing_the_shoulder",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "upperarm_l",
+     "startFrame": 0,
+     "endFrame": 124,
+     "startTime": 0,
+     "endTime": 2.0667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
+    },
+    {
+     "name": "Left arm lifts inside the thigh",
+     "curveName": "hand_l_Left_arm_lifts_inside_the_thigh",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_l",
+     "targetCharacter": "A",
+     "targetBone": "thigh_l",
+     "startFrame": 0,
+     "endFrame": 124,
+     "startTime": 0,
+     "endTime": 2.0667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
+    },
+    {
+     "name": "Right hand traps the wrist at the waist",
+     "curveName": "hand_r_Right_hand_traps_the_wrist_at_the_waist",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "hand_r",
+     "startFrame": 0,
+     "endFrame": 124,
+     "startTime": 0,
+     "endTime": 2.0667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
+    }
+   ],
+   "notifies": [
+    {
+     "id": "ntfmx23icv0f0",
+     "name": "Phase_Setup",
+     "type": "state",
+     "time": 0,
+     "duration": 0.666667,
+     "frame": 0,
+     "durationFrames": 40,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 40,
+     "track": "Phases",
+     "class": "",
+     "payload": {
+      "phase": "Setup"
+     },
+     "char": null,
+     "color": "#5fb878"
+    },
+    {
+     "id": "ntfmx23icv6f3",
+     "name": "BranchWindow_A",
+     "type": "state",
+     "time": 0,
+     "duration": 0.666667,
+     "frame": 0,
+     "durationFrames": 40,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 40,
+     "track": "Windows",
+     "class": "",
+     "payload": {
+      "window": "branch",
+      "wrestler": "A",
+      "role": "performer",
+      "closes": "Branch",
+      "technique": "EscapePeterson"
+     },
+     "char": "A",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx23icv9f4",
+     "name": "BranchWindow_B",
+     "type": "state",
+     "time": 0.266667,
+     "duration": 0.4,
+     "frame": 16,
+     "durationFrames": 24,
+     "sourceFrame": 16,
+     "sourceDurationFrames": 24,
+     "track": "Windows",
+     "class": "",
+     "payload": {
+      "window": "branch",
+      "wrestler": "B",
+      "role": "opponent",
+      "closes": "Branch",
+      "technique": "EscapePeterson"
+     },
+     "char": "B",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx23icvbf5",
+     "name": "Bridge",
+     "type": "notify",
+     "time": 0.4,
+     "duration": 0,
+     "frame": 24,
+     "durationFrames": 0,
+     "sourceFrame": 24,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Bridge"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23icv2f1",
+     "name": "Phase_Defense",
+     "type": "state",
+     "time": 0.666667,
+     "duration": 1.4,
+     "frame": 40,
+     "durationFrames": 84,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 84,
+     "track": "Phases",
+     "class": "",
+     "payload": {
+      "phase": "Defense"
+     },
+     "char": null,
+     "color": "#5fb878"
+    },
+    {
+     "id": "ntfmx23icv4f2",
+     "name": "Branch",
+     "type": "notify",
+     "time": 0.666667,
+     "duration": 0,
+     "frame": 40,
+     "durationFrames": 0,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "",
+     "payload": {
+      "technique": "EscapePeterson",
+      "label": "Defense"
+     },
+     "char": null,
+     "color": "#f59e0b"
+    },
+    {
+     "id": "ntfmx23icvdf6",
+     "name": "Grip",
+     "type": "notify",
+     "time": 0.8,
+     "duration": 0,
+     "frame": 48,
+     "durationFrames": 0,
+     "sourceFrame": 48,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Grip"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23icvff7",
+     "name": "Mat",
+     "type": "notify",
+     "time": 1.033333,
+     "duration": 0,
+     "frame": 62,
+     "durationFrames": 0,
+     "sourceFrame": 62,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Mat"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23icvhf8",
+     "name": "Control",
+     "type": "notify",
+     "time": 1.566667,
+     "duration": 0,
+     "frame": 94,
+     "durationFrames": 0,
+     "sourceFrame": 94,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Control"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23icvif9",
+     "name": "Outcome_Fail",
+     "type": "notify",
+     "time": 1.966667,
+     "duration": 0,
+     "frame": 118,
+     "durationFrames": 0,
+     "sourceFrame": 118,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "",
+     "payload": {
+      "series": "Right Peterson Series",
+      "entry": "Escape Right Peterson Fail",
+      "result": "Fail",
+      "winner": "B",
+      "winnerRole": "opponent",
+      "next": "Near-Pin",
+      "endsOn": "PETERSON_HOLD (A held)",
+      "technique": "EscapePeterson"
+     },
+     "char": null,
+     "color": "#f59e0b"
+    }
+   ],
+   "start": {
+    "A": {
+     "location": [
+      -70,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "B": {
+     "location": [
+      70,
+      0,
+      0
+     ],
+     "yaw": -180
+    }
+   },
+   "validation": {
+    "intersect": 1
+   },
+   "retimed": false,
+   "sourceSeconds": 2.0667
+  }
+ }
+}

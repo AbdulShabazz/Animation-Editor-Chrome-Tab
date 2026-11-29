@@ -1,0 +1,993 @@
+# Branch library
+
+One folder per series of `Animation_Branch.png`, one folder per move, `Male/` and `Female/` inside it.
+Each sex folder holds `<clip>_A.fbx` (the wrestler who performs the technique), `<clip>_B.fbx` (the opponent), `<clip>.notifies.json` and `<clip>.motion.json` (the editable project).
+`sheet.png` shows eight frames of the male clip. `entry.json` records the source, timing and notifies.
+
+Status: **existing** = the clip was in the set and was re-exported; **new** = written for the branch; **MISSING** = no clip yet.
+"Ends on" is the position of the last frame. It is bold where it differs from the position that the parenthesis of the PNG asks for.
+
+Entries: 600 (341 of the PNG, 259 further clips of the set). Existing: 312. New: 288. Missing: 0. Exported: 600. End position differs from the PNG: 66. Winner not on top: 11.
+"Winner" is who wins the hold: A performs the named technique, so Success is A and Fail is B. Where Fail and Success of a move lead to the same place, the winner must end on top; **not on top** marks the clips that break this.
+
+
+## Match Flow
+
+The flow around the wrestling: Warmup, the starting line, Neutral, breaks and the result.
+
+Leads to: Single Leg Series, Double Leg Series, Elbow Tie Series, Inside Tie Series, Russian Series Two on One Series, Double Underhook Series, Pummeling Series, Wrist Tie Series, Collar Tie Series, Snap-Down Series, Greco Series.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Warmup | To_The_Starting_Line | `T_Warmup` | new | 3.00 | STAND_OUT |  |
+| To_The_Starting_Line (whistle) | Neutral | `T_StartNeutral` | existing | 4.00 |  |  |
+| To_The_Starting_Line (Top / Down) (whistle) | Top / Down | `T_StartTopDown_BBottom_TopFromLeft` | existing | 5.33 |  |  |
+| ↳ A bottom, top from the left *(not in the PNG)* | Top / Down | `T_StartTopDown_ABottom_TopFromLeft` | existing | 5.33 |  |  |
+| ↳ A bottom, top from the right *(not in the PNG)* | Top / Down | `T_StartTopDown_ABottom_TopFromRight` | existing | 5.33 |  |  |
+| ↳ B bottom, top from the right *(not in the PNG)* | Top / Down | `T_StartTopDown_BBottom_TopFromRight` | existing | 5.33 |  |  |
+| Neutral (idle movement) |  | `T_NeutralIdleMovement` | new (the game had L_Idle) | 3.00 | NEUTRAL |  |
+| Idle / Closing | Neutral | `T_IdleClosing` | new | 2.60 | NEUTRAL |  |
+| Out of Bounds | To_The_Starting_Line | `T_OutOfBounds` | new | 2.93 | STAND_OUT |  |
+| Clock Expires | To_The_Starting_Line_Done / To_The_Starting_Line | `T_ClockExpires` | new | 3.00 | STAND_OUT |  |
+| Stalemate | To_The_Starting_Line_Done / To_The_Starting_Line | `T_Stalemate` | new | 2.93 | STAND_OUT |  |
+| ↳ On the mat *(not in the PNG)* | To_The_Starting_Line | `T_StalemateMat` | new | 2.93 | STAND_OUT |  |
+| F (Pinfall) | To_The_Starting_Line_Done | `T_Pinfall` | new (the game had T_PinPressure) | 2.87 | FALL_END |  |
+| TF (Tech Fall) | To_The_Starting_Line_Done | `T_TechFall` | new | 2.80 | TECH_END |  |
+| To_The_Starting_Line_Done | Winner Fail / Winner Success / Winner Tournament Success | `T_ToTheStartingLineDone` | new | 2.93 | CENTER |  |
+| Winner Fail |  | `T_WinnerFail` | new (the game had L_Dejected) | 3.00 | upright, turned away | B |
+| Winner Success |  | `T_WinnerSuccess` | new (the game had L_Celebrate) | 3.00 | upright, turned away | A |
+| Winner Tournament Success |  | `T_WinnerTournamentSuccess` | new | 3.00 | A on the knees with the fists raised, B offering the hand | A |
+
+## Mat Return Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cross-Throat Success | Near-Pin | `T_CrossThroatPinfall_R_S` | existing | 2.07 | NEARFALL | A |
+| Cross-Throat Fail | Top / Down | `T_CrossThroatPinfall_R_F` | existing | 1.33 | BROKEN | B |
+| Left Standing Peterson Fail | Neutral | `T_StandingPeterson_L_F` | existing | 1.13 | **REAR** | B |
+| Left Standing Peterson Success | Left Peterson Series | `T_StandingPeterson_L_S` | existing | 1.47 | NEARFALL | A |
+| Right Standing Peterson Fail | Neutral | `T_StandingPeterson_R_F` | existing | 1.13 | **REAR** | B |
+| Right Standing Peterson Success | Right Peterson Series | `T_StandingPeterson_R_S` | existing | 1.47 | NEARFALL | A |
+| Sprawl - Downblock - Single-leg Fail | Neutral | `T_SingleLegShot_R_F` | new (the game had T_SingleLeg) | 2.33 | NEUTRAL | B |
+| Single-leg Success | Top / Down | `T_SingleLegShot_R_S` | new (the game had T_SingleLeg) | 2.67 | TOP | A |
+| Double-leg Success | Top / Down | `T_DoubleLegShot_S` | new (the game had T_DoubleLeg) | 2.47 | TOP | A |
+| Sprawl - Downblock - Double-leg Fail | Neutral | `T_DoubleLegShot_F` | new (the game had T_DoubleLeg) | 2.53 | NEUTRAL | B |
+| Back Heel Trip Left Fail | Neutral | `T_BackHeelTrip_L_F` | existing | 1.27 | **REAR** | B |
+| Back Heel Trip Left Success | Top / Down | `T_BackHeelTrip_L_S` | existing | 1.47 | BROKEN | A |
+| Back Heel Trip Left Scrap | Top / Down | `T_BackHeelTripScrap_L` | new | 2.33 | TOP | A |
+| Back Heel Trip Right Fail | Neutral | `T_BackHeelTrip_R_F` | existing | 1.27 | **REAR** | B |
+| Back Heel Trip Right Success | Top / Down | `T_BackHeelTrip_R_S` | existing | 1.47 | BROKEN | A |
+| Back Heel Trip Right Scrap | Top / Down | `T_BackHeelTripScrap_R` | new | 2.33 | TOP | A |
+
+## Near-Pin
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Neck Bridge Fail |  | `T_NeckBridge_F` | new (the game had T_BridgeTurn) | 2.40 | NEARFALL (A bottom) | B |
+| Neck Bridge Success | Top / Down | `T_NeckBridge_S` | new (the game had T_BridgeTurn) | 2.60 | TOP (A bottom) | A |
+| Turn in Fail |  | `T_TurnIn_R_F` | new | 2.27 | NEARFALL (A bottom) | B |
+| Turn in Success | Top / Down | `T_TurnIn_R_S` | new | 2.53 | TOP (A bottom) | A |
+| Turn out Fail |  | `T_TurnOut_R_F` | new | 2.33 | NEARFALL (A bottom) | B |
+| Turn out Success | Top / Down | `T_TurnOut_R_S` | new | 2.47 | TOP (A bottom) | A |
+| TF (Tech Fall) | To_The_Starting_Line_Done | `T_TechFall` | new | 2.80 | TECH_END |  |
+| F (Pinfall) | To_The_Starting_Line_Done | `T_Pinfall` | new (the game had T_PinPressure) | 2.87 | FALL_END |  |
+| Escape Left Peterson Fail |  | `T_EscapePeterson_L_F` | new | 2.07 | PETERSON_HOLD (A held) | B |
+| Escape Left Peterson Success | Top / Down | `T_EscapePeterson_L_S` | new | 2.20 | TOP (A bottom) | A |
+| Escape Left Peterson Scrap Fail | Top / Down | `T_EscapePetersonScrap_L_F` | new | 2.13 | TOP (A bottom) | B |
+| Escape Left Peterson Scrap Success | Top / Down | `T_EscapePetersonScrap_L_S` | new | 2.07 | TOP | A |
+| Escape Right Peterson Fail | Top / Down | `T_EscapePeterson_R_F` | new | 2.07 | **PETERSON_HOLD (A held)** | B |
+| Escape Right Peterson Success | Top / Down | `T_EscapePeterson_R_S` | new | 2.20 | TOP (A bottom) | A **not on top** |
+| Escape Right Peterson Scrap Fail | Top / Down | `T_EscapePetersonScrap_R_F` | new | 2.13 | TOP (A bottom) | B |
+| Escape Right Peterson Scrap Success | Top / Down | `T_EscapePetersonScrap_R_S` | new | 2.07 | TOP | A |
+| Escape Left Tilt Fail |  | `T_EscapeTilt_L_F` | new | 2.27 | TILT_HOLD (A held) | B |
+| Escape Left Tilt Success | Top / Down | `T_EscapeTilt_L_S` | new | 2.53 | TOP (A bottom) | A |
+| Escape Left Tilt Scrap Fail | Top / Down | `T_EscapeTiltScrap_L_F` | new | 2.53 | TOP (A bottom) | B |
+| Escape Left Tilt Scrap Success | Top / Down | `T_EscapeTiltScrap_L_S` | new | 2.60 | TOP | A |
+| Escape Right Tilt Fail | Top / Down | `T_EscapeTilt_R_F` | new | 2.27 | **TILT_HOLD (A held)** | B |
+| Escape Right Tilt Success | Top / Down | `T_EscapeTilt_R_S` | new | 2.53 | TOP (A bottom) | A **not on top** |
+| Escape Right Tilt Scrap Fail | Top / Down | `T_EscapeTiltScrap_R_F` | new | 2.53 | TOP (A bottom) | B |
+| Escape Right Tilt Scrap Success | Top / Down | `T_EscapeTiltScrap_R_S` | new | 2.60 | TOP | A |
+| Escape Hip Over Near-Pin Fail |  | `T_EscapeHipOver_R_F` | new | 2.07 | HIPOVER_HOLD (A held) | B |
+| Escape Hip Over Near-Pin Success | Top / Down | `T_EscapeHipOver_R_S` | new | 2.13 | TOP (A bottom) | A |
+| Escape Hip Over Near-Pin Scrap Success | Top / Down | `T_EscapeHipOverScrap_R_S` | new | 2.07 | TOP | A |
+
+## Reversal Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Reversal Success | Top / Down | `T_Reversal_R_S` | existing | 1.53 | TOP | A |
+| Reversal Fail |  | `T_Reversal_R_F` | existing | 1.23 | TOP (A bottom) | B |
+| ↳ Escape Fail | Top / Down | `T_StandupEscape_R_F` | existing | 1.40 | TOP (A bottom) | B |
+| ↳ Escape Success | Neutral | `T_StandupEscape_R_S` | existing | 1.67 | NEUTRAL | A |
+
+## Leg Lace Success
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Leg Lace Hold Fail | Top / Bottom | `T_AnkleLace_R_F` | existing | 1.20 | TOP | B |
+| Leg Lace Success | Leg Lace Success | `T_AnkleLace_R_S` | existing | 1.37 | LACE | A |
+| TF (Tech Fall) | To_The_Starting_Line_Done | `T_TechFallLace` | new | 2.73 | TECH_END_LACE |  |
+
+## Pin Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Arm Bar Fail | Top / Down | `T_ArmBar_R_F` | existing | 1.40 | BROKEN | B |
+| Arm Bar Success | Arm Bar Series | `T_ArmBar_R_S` | existing | 1.67 | NEARFALL | A |
+| Far Cradle Fail | Top / Down | `T_FarsideCradle_R_F` | existing | 1.17 | TOP | B |
+| Far Cradle Success | Far Cradle Series | `T_FarsideCradle_R_S` | existing | 1.50 | CRADLE | A |
+| Near Cradle Fail | Top / Down | `T_NearsideCradle_R_F` | existing | 1.13 | TOP | B |
+| Near Cradle Success | Near Cradle Series | `T_NearsideCradle_R_S` | existing | 1.50 | CRADLE | A |
+| Left Tilt Fail | Top / Down | `T_Tilt_L_F` | existing | 1.17 | TOP | B |
+| Left Tilt Success | Left Tilt Series | `T_Tilt_L_S` | existing | 1.47 | TILT_HOLD | A |
+| Turk Left Fail | Top / Down | `T_Turk_L_F` | existing | 1.37 | BROKEN | B |
+| Turk Left Success | Near-Pin | `T_Turk_L_S` | existing | 1.67 | NEARFALL | A |
+| Turk Right Fail | Top / Down | `T_Turk_R_F` | existing | 1.37 | BROKEN | B |
+| Turk Right Success | Near-Pin | `T_Turk_R_S` | existing | 1.67 | NEARFALL | A |
+| Breakdown/Fail |  | `T_ArmChopBreakdown_R_F` | existing | 1.20 | TOP | B |
+| Clock Expires | To_The_Starting_Line_Done / To_The_Starting_Line | `T_ClockExpiresTopDown` | new | 3.00 | STAND_OUT |  |
+| Breakdown/Success | Pin Series | `T_ArmChopBreakdown_R_S` | existing | 1.33 | BROKEN | A |
+| Legs-in Bar Arm Fail |  | `T_LegsInBarArm_R_F` | new | 2.20 | LEGS_RIDE | B |
+| Legs-in Bar Arm Success | Near-Pin | `T_LegsInBarArm_R_S` | new | 2.73 | NEARFALL | A |
+| Legs-in to Double Bar Arm Fail | Legs Series | `T_LegsInDoubleBarArm_F` | new | 2.27 | LEGS_RIDE | B |
+| Legs-in to Double Bar Arm Success | Near-Pin | `T_LegsInDoubleBarArm_S` | new | 2.80 | NEARFALL | A |
+
+## Knee Drop Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Knee Drop Single Left Fail | Neutral | `T_KneeDropSingle_L_F` | existing | 1.13 | **FRONTHEAD** | B |
+| Knee Drop Single Left Success | Top / Down | `T_KneeDropSingle_L_S` | existing | 1.20 | **SINGLE** | A |
+| Knee Drop Single Right Fail | Neutral | `T_KneeDropSingle_R_F` | existing | 1.13 | **FRONTHEAD** | B |
+| Knee Drop Single Right Success | Top / Down | `T_KneeDropSingle_R_S` | existing | 1.20 | **SINGLE** | A |
+
+## Single Leg Series
+
+Leads to: Snatch Series.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Knee Tap Left Fail | Neutral | `T_KneeTap_L_F` | existing | 1.27 | NEUTRAL | B |
+| Knee Tap Left Success | Top / Down | `T_KneeTap_L_S` | existing | 1.60 | TOP | A |
+| Knee Tap Right Fail | Neutral | `T_KneeTap_R_F` | existing | 1.27 | NEUTRAL | B |
+| Knee Tap Right Success | Top / Down | `T_KneeTap_R_S` | existing | 1.60 | TOP | A |
+| Low Single Left Fail | Neutral | `T_LowSingle_L_F` | existing | 1.13 | **FRONTHEAD** | B |
+| Low Single Left Success | Top / Down | `T_LowSingle_L_S` | existing | 1.60 | TOP | A |
+| Low Single Right Fail | Neutral | `T_LowSingle_R_F` | existing | 1.13 | **FRONTHEAD** | B |
+| Low Single Right Success | Top / Down | `T_LowSingle_R_S` | existing | 1.60 | TOP | A |
+
+## Double Leg Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Blast Double Fail | Neutral | `T_BlastDouble_F` | existing | 1.13 | **FRONTHEAD** | B |
+| Blast Double Success | Top / Down | `T_BlastDouble_S` | existing | 1.30 | **NEARFALL** | A |
+| Blast Double Scrap Fail | Top / Down | `T_BlastDoubleScrap_F` | new | 2.53 | TOP (A bottom) | B |
+| Blast Double Scrap Success | Top / Down | `T_BlastDoubleScrap_S` | new | 2.60 | TOP | A |
+| Blast Double Scrap Stalemate | Neutral | `T_BlastDoubleScrapStalemate` | new | 2.33 | NEUTRAL |  |
+
+## Gut Wrench Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| High Gut Left Fail | Top / Down | `T_HighGut_L_F` | existing | 1.27 | **GUT** | B **not on top** |
+| High Gut Left Success | Top / Down | `T_HighGut_L_S` | existing | 1.70 | **GUT** | A |
+| High Gut Right Fail | Top / Down | `T_HighGut_R_F` | existing | 1.27 | **GUT** | B **not on top** |
+| High Gut Right Success | Top / Down | `T_HighGut_R_S` | existing | 1.70 | **GUT** | A |
+| Mid Gut Left Fail | Top / Down | `T_MidGut_L_F` | existing | 1.27 | **GUT** | B **not on top** |
+| Mid Gut Left Success | Top / Down | `T_MidGut_L_S` | existing | 1.67 | **GUT** | A |
+| Mid Gut Right Fail | Top / Down | `T_MidGut_R_F` | existing | 1.27 | **GUT** | B **not on top** |
+| Mid Gut Right Success | Top / Down | `T_MidGut_R_S` | existing | 1.67 | **GUT** | A |
+| Low Gut Left Fail | Top / Down | `T_LowGutWrench_L_F` | existing | 1.27 | **GUT** | B **not on top** |
+| Low Gut Left Success | Top / Down | `T_LowGutWrench_L_S` | existing | 1.70 | **GUT** | A |
+| Low Gut Right Fail | Top / Down | `T_LowGutWrench_R_F` | existing | 1.27 | **GUT** | B **not on top** |
+| Low Gut Right Success | Top / Down | `T_LowGutWrench_R_S` | existing | 1.70 | **GUT** | A |
+
+## Far Cradle Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Escape Far Cradle Fail | Near-Pin | `T_EscapeFarCradle_F` | new | 2.27 | **CRADLE_HOLD_FAR (A held)** | B |
+| Escape Far Cradle Success | Reversal Series | `T_EscapeFarCradle_S` | new | 2.53 | TOP (A bottom) | A |
+| Escape Far Cradle Scrap Fail | Top / Down | `T_EscapeFarCradleScrap_F` | new | 2.60 | TOP (A bottom) | B |
+| Escape Far Cradle Scrap Success | Top / Down | `T_EscapeFarCradleScrap_S` | new | 2.60 | TOP | A |
+
+## Near Cradle Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Escape Near Cradle Fail | Near-Pin | `T_EscapeNearCradle_F` | new | 2.33 | **CRADLE_HOLD (A held)** | B |
+| Escape Near Cradle Success | Reversal Series | `T_EscapeNearCradle_S` | new | 2.67 | TOP (A bottom) | A |
+| Escape Near Cradle Scrap Fail | Top / Down | `T_EscapeNearCradleScrap_F` | new | 2.80 | TOP (A bottom) | B |
+| Escape Near Cradle Scrap Success | Top / Down | `T_EscapeNearCradleScrap_S` | new | 2.67 | TOP | A |
+
+## Near Arm Bar Series
+
+The PNG reaches this series as "Arm Bar Series".
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Escape Near Arm Bar Fail | Near-Pin | `T_EscapeNearArmBar_F` | new | 2.07 | **ARMBAR_NEAR (A held)** | B |
+| Escape Near Arm Bar Success | Reversal Series | `T_EscapeNearArmBar_S` | new | 2.47 | TOP (A bottom) | A |
+| Escape Near Arm Bar Scrap Fail | Top / Down | `T_EscapeNearArmBarScrap_F` | new | 2.53 | TOP (A bottom) | B |
+| Escape Near Arm Bar Scrap Success | Top / Down | `T_EscapeNearArmBarScrap_S` | new | 2.60 | TOP | A |
+
+## Far Arm Bar Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Escape Far Arm Bar Fail | Near-Pin | `T_EscapeFarArmBar_F` | new | 2.13 | **ARMBAR_FAR (A held)** | B |
+| Escape Far Arm Bar Success | Reversal Series | `T_EscapeFarArmBar_S` | new | 2.73 | TOP (A bottom) | A |
+| Escape Far Arm Bar Scrap Fail | Top / Down | `T_EscapeFarArmBarScrap_F` | new | 2.60 | TOP (A bottom) | B |
+| Escape Far Arm Bar Scrap Success | Top / Down | `T_EscapeFarArmBarScrap_S` | new | 2.67 | TOP | A |
+
+## Double Arm Bar Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Escape Double Arm Bar Fail | Near-Pin | `T_EscapeDoubleArmBar_F` | new | 2.20 | **ARMBAR_DOUBLE (A held)** | B |
+| Escape Double Arm Bar Success | Reversal Series | `T_EscapeDoubleArmBar_S` | new | 2.60 | TOP (A bottom) | A |
+| Escape Double Arm Bar Scrap Fail | Top / Down | `T_EscapeDoubleArmBarScrap_F` | new | 2.60 | TOP (A bottom) | B |
+| Escape Double Arm Bar Scrap Success | Top / Down | `T_EscapeDoubleArmBarScrap_S` | new | 2.67 | TOP | A |
+
+## Left Peterson Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Escape Left Peterson Fail | Near-Pin | `T_EscapePeterson_L_F` | new | 2.07 | **PETERSON_HOLD (A held)** | B |
+| Escape Left Peterson Success | Reversal Series | `T_EscapePeterson_L_S` | new | 2.20 | TOP (A bottom) | A |
+| Escape Left Peterson Scrap Fail | Top / Down | `T_EscapePetersonScrap_L_F` | new | 2.13 | TOP (A bottom) | B |
+| Escape Left Peterson Scrap Success | Top / Down | `T_EscapePetersonScrap_L_S` | new | 2.07 | TOP | A |
+
+## Right Peterson Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Escape Right Peterson Fail | Near-Pin | `T_EscapePeterson_R_F` | new | 2.07 | **PETERSON_HOLD (A held)** | B |
+| Escape Right Peterson Success | Reversal Series | `T_EscapePeterson_R_S` | new | 2.20 | TOP (A bottom) | A |
+| Escape Right Peterson Scrap Fail | Top / Down | `T_EscapePetersonScrap_R_F` | new | 2.13 | TOP (A bottom) | B |
+| Escape Right Peterson Scrap Success | Top / Down | `T_EscapePetersonScrap_R_S` | new | 2.07 | TOP | A |
+
+## Left Hip Over Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Escape Left Hip Over Fail | Near-Pin | `T_EscapeHipOver_L_F` | new | 2.07 | **HIPOVER_HOLD (A held)** | B |
+| Escape Left Hip Over Success | Reversal Series | `T_EscapeHipOver_L_S` | new | 2.13 | TOP (A bottom) | A |
+| Escape Left Hip Over Scrap Fail | Top / Down | `T_EscapeHipOverScrap_L_F` | new | 2.13 | TOP (A bottom) | B |
+| Escape Left Hip Over Scrap Success | Top / Down | `T_EscapeHipOverScrap_L_S` | new | 2.07 | TOP | A |
+
+## Right Hip Over Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Escape Right Hip Over Fail | Near-Pin | `T_EscapeHipOver_R_F` | new | 2.07 | **HIPOVER_HOLD (A held)** | B |
+| Escape Right Hip Over Success | Reversal Series | `T_EscapeHipOver_R_S` | new | 2.13 | TOP (A bottom) | A |
+| Escape Right Hip Over Scrap Fail | Top / Down | `T_EscapeHipOverScrap_R_F` | new | 2.13 | TOP (A bottom) | B |
+| Escape Right Hip Over Scrap Success | Top / Down | `T_EscapeHipOverScrap_R_S` | new | 2.07 | TOP | A |
+
+## Left Tilt Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Escape Left Tilt Fail | Near-Pin | `T_EscapeTilt_L_F` | new | 2.27 | **TILT_HOLD (A held)** | B |
+| Escape Left Tilt Success | Reversal Series | `T_EscapeTilt_L_S` | new | 2.53 | TOP (A bottom) | A |
+| Escape Left Tilt Scrap Fail | Top / Down | `T_EscapeTiltScrap_L_F` | new | 2.53 | TOP (A bottom) | B |
+| Escape Left Tilt Scrap Success | Top / Down | `T_EscapeTiltScrap_L_S` | new | 2.60 | TOP | A |
+
+## Right Tilt Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Escape Right Tilt Fail | Near-Pin | `T_EscapeTilt_R_F` | new | 2.27 | **TILT_HOLD (A held)** | B |
+| Escape Right Tilt Success | Reversal Series | `T_EscapeTilt_R_S` | new | 2.53 | TOP (A bottom) | A |
+| Escape Right Tilt Scrap Fail | Top / Down | `T_EscapeTiltScrap_R_F` | new | 2.53 | TOP (A bottom) | B |
+| Escape Right Tilt Scrap Success | Top / Down | `T_EscapeTiltScrap_R_S` | new | 2.60 | TOP | A |
+
+## Left Legs In Series
+
+The PNG also calls it "Left Legs Series".
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Left Legs-In Turn Left Fail | Pin Series | `T_SideLegsTurnSame_L_F` | new | 2.13 | BROKEN | B |
+| Left Legs-In Turn Left Success | Near-Pin | `T_SideLegsTurnSame_L_S` | new | 2.67 | NEARFALL | A |
+| Escape Left Legs Fail |  | `T_EscapeSideLegs_L_F` | new | 2.20 | SIDE_LEGS_RIDE (A bottom) | B |
+| Escape a Leg Success | Top / Down | `T_EscapeALegSide_L` | new | 2.20 | TOP (A bottom) | A |
+| Escape Left Legs Success | Reversal Series | `T_EscapeSideLegs_L_S` | new | 2.13 | TOP (A bottom) | A |
+| Left Legs-In Turn Right Fail | Pin Series | `T_SideLegsTurnAway_L_F` | new | 2.07 | BROKEN | B **not on top** |
+| Left Legs-In Turn Right Success | Pin Series | `T_SideLegsTurnAway_L_S` | new | 2.53 | **NEARFALL** | A |
+
+## Legs Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Legs-In Turn Left Fail | Pin Series | `T_LegsTurn_L_F` | new | 2.20 | BROKEN | B |
+| Legs-In Turn Left Success | Near-Pin | `T_LegsTurn_L_S` | new | 2.60 | NEARFALL | A |
+| Legs-In Turn Right Fail | Pin Series | `T_LegsTurn_R_F` | new | 2.20 | BROKEN | B **not on top** |
+| Legs-In Turn Right Success | Pin Series | `T_LegsTurn_R_S` | new | 2.60 | **NEARFALL** | A |
+| Escape Legs Fail |  | `T_EscapeLegs_F` | new | 2.07 | LEGS_RIDE (A bottom) | B |
+| Escape a Leg Success | Top / Down | `T_EscapeALeg` | new | 2.27 | TOP (A bottom) | A |
+| Escape Legs Success | Reversal Series | `T_EscapeLegs_S` | new | 2.27 | TOP (A bottom) | A |
+
+## Right Legs In Series
+
+The PNG also calls it "Right Legs Series".
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Right Legs-In Turn Left Fail | Pin Series | `T_SideLegsTurnAway_R_F` | new | 2.07 | BROKEN | B |
+| Right Legs-In Turn Left Success | Near-Pin | `T_SideLegsTurnAway_R_S` | new | 2.53 | NEARFALL | A |
+| Escape Right Legs Fail |  | `T_EscapeSideLegs_R_F` | new | 2.20 | SIDE_LEGS_RIDE (A bottom) | B |
+| Escape a Leg Success | Top / Down | `T_EscapeALegSide_R` | new | 2.20 | TOP (A bottom) | A |
+| Escape Right Legs Success | Reversal Series | `T_EscapeSideLegs_R_S` | new | 2.13 | TOP (A bottom) | A |
+| Right Legs-In Turn Right Fail | Pin Series | `T_SideLegsTurnSame_R_F` | new | 2.13 | BROKEN | B **not on top** |
+| Right Legs-In Turn Right Success | Pin Series | `T_SideLegsTurnSame_R_S` | new | 2.67 | **NEARFALL** | A |
+
+## Top-Down
+
+Leads to: Par Terre Series.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Out of Bounds | To_The_Starting_Line (Top / Down) | `T_OutOfBoundsTopDown` | new | 2.93 | STAND_OUT |  |
+| Breakdown/Fail |  | `T_ArmChopBreakdown_R_F` | existing | 1.20 | TOP | B |
+| Clock Expires | To_The_Starting_Line_Done / To_The_Starting_Line | `T_ClockExpiresTopDown` | new | 3.00 | STAND_OUT |  |
+| Breakdown/Success | Pin Series | `T_ArmChopBreakdown_R_S` | existing | 1.33 | BROKEN | A |
+| Standup Fail |  | `T_StandupEscape_R_F` | existing | 1.40 | TOP (A bottom) | B |
+| Standup Success |  | `T_StandupEscape_R_S` | existing | 1.67 | NEUTRAL | A |
+| Left Switch Fail |  | `T_Reversal_L_F` | existing | 1.23 | TOP (A bottom) | B |
+| Left Switch Success |  | `T_Reversal_L_S` | existing | 1.53 | TOP | A |
+| Right Switch Fail |  | `T_Reversal_R_F` | existing | 1.23 | TOP (A bottom) | B |
+| Right Switch Success |  | `T_Reversal_R_S` | existing | 1.53 | TOP | A |
+| Left Sit Roll Fail |  | `T_SitRoll_L_F` | existing | 1.17 | TOP (A bottom) | B |
+| Left Sit Roll Success |  | `T_SitRoll_L_S` | existing | 1.43 | NEARFALL | A |
+| Right Sit Roll Fail |  | `T_SitRoll_R_F` | existing | 1.17 | TOP (A bottom) | B |
+| Right Sit Roll Success |  | `T_SitRoll_R_S` | existing | 1.43 | NEARFALL | A |
+| Granby Roll Fail |  | `T_GranbyRoll_R_F` | existing | 1.20 | BROKEN (A bottom) | B |
+| Granby Roll Success | Neutral | `T_GranbyRoll_R_S` | existing | 1.43 | NEUTRAL | A |
+| Sit Out Fail | Top / Down | `T_SitOutTurn_R_F` | existing | 1.27 | TOP (A bottom) | B |
+| Sit Out Success | Suck Back Series | `T_SitOutTurn_R_S` | existing | 1.43 | NEUTRAL | A |
+| Left Peterson Fail |  | `T_Peterson_L_F` | new | 2.20 | TOP (A bottom) | B |
+| Left Peterson Success | Left Peterson Series | `T_Peterson_L_S` | new | 2.53 | PETERSON_HOLD | A |
+| Right Peterson Fail |  | `T_Peterson_R_F` | new | 2.20 | TOP (A bottom) | B |
+| Right Peterson Success | Right Peterson Series | `T_Peterson_R_S` | new | 2.53 | PETERSON_HOLD | A |
+| Left Hip Over Fail |  | `T_HipOver_L_F` | new | 2.13 | TOP (A bottom) | B |
+| Left Hip Over Success | Left Hip Over Series | `T_HipOver_L_S` | new | 2.53 | HIPOVER_HOLD | A |
+| Right Hip Over Fail |  | `T_HipOver_R_F` | new | 2.13 | TOP (A bottom) | B |
+| Right Hip Over Success | Right Hip Over Series | `T_HipOver_R_S` | new | 2.53 | HIPOVER_HOLD | A |
+
+## Suck Back Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hip Heist Fail | Near-Pin | `T_LowLegOutHighLegBack_R_F` | existing | 1.23 | **TOP (A bottom)** | B |
+| Hip Heist Success | Mat Return Series | `T_LowLegOutHighLegBack_R_S` | existing | 1.63 | **NEUTRAL** | A |
+| Suck Back Fail | Mat Return Series | `T_SuckBack_R_F` | existing | 1.23 | REAR | B |
+| Suck Back Success | Near-Pin | `T_SuckBack_R_S` | existing | 1.37 | **TOP** | A |
+| Left Legs-In Fail | Reversal Series | `T_SideLegsInEntry_L_F` | new | 2.27 | TOP | B |
+| Left Legs-In Success | Left Legs Series | `T_SideLegsInEntry_L_S` | new | 2.60 | SIDE_LEGS_RIDE | A |
+| Right Legs-In Fail | Reversal Series | `T_SideLegsInEntry_R_F` | new | 2.27 | TOP | B |
+| Right Legs-In Success | Right Legs Series | `T_SideLegsInEntry_R_S` | new | 2.60 | SIDE_LEGS_RIDE | A |
+| Legs-in Fail | Escape Legs Series | `T_LegsInEntry_F` | new | 2.33 | TOP | B |
+| Legs-in Success | Legs Series | `T_LegsInEntry_S` | new | 2.67 | LEGS_RIDE | A |
+
+## Par Terre Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Gut Success | Gut Wrench Series | `T_GutWrench_R_S` | existing | 1.80 | GUT | A |
+| Gut Fail | Reversal Series | `T_GutWrench_R_F` | existing | 1.23 | **PARTERRE** | B |
+| Leg Lace Fail |  | `T_LegLace_R_F` | new | 2.07 | PARTERRE | B |
+| Leg Lace Success | Leg Lace Success | `T_LegLace_R_S` | new | 2.20 | LACE | A |
+| Standup Fail |  | `T_StandupEscape_R_F` | existing | 1.40 | TOP (A bottom) | B |
+| Standup Success | Mat Return Series | `T_StandupEscape_R_S` | existing | 1.67 | **NEUTRAL** | A |
+| Arm Bar Fail |  | `T_ArmBar_R_F` | existing | 1.40 | BROKEN | B |
+| Arm Bar Success | Arm Bar Series | `T_ArmBar_R_S` | existing | 1.67 | NEARFALL | A |
+| Far Cradle Fail |  | `T_FarsideCradle_R_F` | existing | 1.17 | TOP | B |
+| Far Cradle Success | Far Cradle Series | `T_FarsideCradle_R_S` | existing | 1.50 | CRADLE | A |
+| Near Cradle Fail |  | `T_NearsideCradle_R_F` | existing | 1.13 | TOP | B |
+| Near Cradle Success | Near Cradle Series | `T_NearsideCradle_R_S` | existing | 1.50 | CRADLE | A |
+| Left Tilt Fail |  | `T_Tilt_L_F` | existing | 1.17 | TOP | B |
+| Left Tilt Success | Left Tilt Series | `T_Tilt_L_S` | existing | 1.47 | TILT_HOLD | A |
+| Right Tilt Fail |  | `T_Tilt_R_F` | existing | 1.17 | TOP | B |
+| Right Tilt Success | Right Tilt Series | `T_Tilt_R_S` | existing | 1.47 | TILT_HOLD | A |
+| Left Lift Fail | Right Tilt Series | `T_ReverseLift_L_F` | existing | 1.33 | PARTERRE | B |
+| Left Lift Success *(PNG: "Left Lift Succes")* | Left Lift Series | `T_LiftHold_L` | new | 2.33 | LIFT_HOLD | A |
+| Right Lift Fail |  | `T_ReverseLift_R_F` | existing | 1.33 | PARTERRE | B |
+| Right Lift Success *(PNG: "Right Lift Succes")* | Right Lift Series | `T_LiftHold_R` | new | 2.33 | LIFT_HOLD | A |
+
+## Left Lift Series
+
+The Reverse Lift on this side. The PNG names the series without moves.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Reverse Lift Left Fail *(not in the PNG)* |  | `T_ReverseLift_L_F` | existing | 1.33 | PARTERRE | B |
+| Reverse Lift Left Success *(not in the PNG)* | Near-Pin | `T_ReverseLift_L_S` | existing | 1.57 | NEARFALL | A |
+
+## Right Lift Series
+
+The Reverse Lift on this side. The PNG names the series without moves.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Reverse Lift Right Fail *(not in the PNG)* |  | `T_ReverseLift_R_F` | existing | 1.33 | PARTERRE | B |
+| Reverse Lift Right Success *(not in the PNG)* | Near-Pin | `T_ReverseLift_R_S` | existing | 1.57 | NEARFALL | A |
+
+## Snatch Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Snatch Single Left Fail | Neutral | `T_SnatchSingle_L_F` | existing | 1.23 | NEUTRAL | B |
+| Snatch Single Left Success | Top / Down | `T_SnatchSingle_L_S` | existing | 1.17 | **HIGH_SINGLE** | A |
+| Snatch Single Right Fail | Neutral | `T_SnatchSingle_R_F` | existing | 1.23 | NEUTRAL | B |
+| Snatch Single Right Success | Top / Down | `T_SnatchSingle_R_S` | existing | 1.17 | **HIGH_SINGLE** | A |
+| Knee Snatch Left Fail | Neutral | `T_KneeSnatch_L_F` | new | 2.20 | NEUTRAL | B |
+| Knee Snatch Left Success | Top / Down | `T_KneeSnatch_L_S` | new | 2.50 | TOP | A |
+| Knee Snatch Right Fail | Neutral | `T_KneeSnatch_R_F` | new | 2.20 | NEUTRAL | B |
+| Knee Snatch Right Success | Top / Down | `T_KneeSnatch_R_S` | new | 2.50 | TOP | A |
+
+## High Single Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| High Single Left Fail | Neutral | `T_HighSingle_L_F` | existing | 1.30 | NEUTRAL | B |
+| High Single Left Success | Top / Down | `T_HighSingle_L_S` | existing | 1.27 | **HIGH_SINGLE** | A |
+| High Single Left Scrap Fail | Top / Down | `T_HighSingleScrap_L_F` | new | 2.50 | TOP (A bottom) | B |
+| High Single Left Scrap Success | Top / Down | `T_HighSingleScrap_L_S` | new | 2.23 | TOP | A |
+| High Single Right Fail | Neutral | `T_HighSingle_R_F` | existing | 1.30 | NEUTRAL | B |
+| High Single Right Success | Top / Down | `T_HighSingle_R_S` | existing | 1.27 | **HIGH_SINGLE** | A |
+| High Single Right Scrap Fail | Top / Down | `T_HighSingleScrap_R_F` | new | 2.50 | TOP (A bottom) | B |
+| High Single Right Scrap Success | Top / Down | `T_HighSingleScrap_R_S` | new | 2.23 | TOP | A |
+
+## High Crotch Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| High Crotch Left Fail |  | `T_HighCrotch_L_F` | existing | 1.23 | NEUTRAL | B |
+| High Crotch Left Success | Top / Down | `T_HighCrotch_L_S` | existing | 1.60 | TOP | A |
+| High Crotch Right Fail |  | `T_HighCrotch_R_F` | existing | 1.23 | NEUTRAL | B |
+| High Crotch Right Success | Top / Down | `T_HighCrotch_R_S` | existing | 1.60 | TOP | A |
+
+## Russian Series Two on One Series
+
+Leads to: Snap-Down Series, Snatch Series, High Single Series.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Two on One Left Success *(not in the PNG)* |  | `T_TwoOnOne_L_S` | existing | 1.23 | TWO_ON_ONE | A |
+| Two on One Left Fail *(not in the PNG)* |  | `T_TwoOnOne_L_F` | existing | 1.27 | TIE | B |
+| Two on One Right Success *(not in the PNG)* |  | `T_TwoOnOne_R_S` | existing | 1.23 | TWO_ON_ONE | A |
+| Two on One Right Fail *(not in the PNG)* |  | `T_TwoOnOne_R_F` | existing | 1.27 | TIE | B |
+| Two on One Hi Dive Success *(not in the PNG)* |  | `T_TwoOnOneHiDive_S` | existing | 1.13 | SINGLE | A |
+| Two on One Hi Dive Fail *(not in the PNG)* |  | `T_TwoOnOneHiDive_F` | existing | 1.37 | NEUTRAL | B |
+| Two on One Duck Under Success *(not in the PNG)* |  | `T_TwoOnOneDuckUnder_S` | existing | 1.33 | REAR | A |
+| Two on One Duck Under Fail *(not in the PNG)* |  | `T_TwoOnOneDuckUnder_F` | existing | 1.30 | TIE | B |
+
+## Elbow Tie Series
+
+Leads to: High Single Series, High Crotch Series.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Elbow Tie Left Success *(not in the PNG)* |  | `T_ElbowTie_L_S` | existing | 1.27 | ELBOW_TIE | A |
+| Elbow Tie Left Fail *(not in the PNG)* |  | `T_ElbowTie_L_F` | existing | 1.27 | NEUTRAL | B |
+| Elbow Tie Right Success *(not in the PNG)* |  | `T_ElbowTie_R_S` | existing | 1.27 | ELBOW_TIE | A |
+| Elbow Tie Right Fail *(not in the PNG)* |  | `T_ElbowTie_R_F` | existing | 1.27 | NEUTRAL | B |
+
+## Inside Tie Series
+
+Leads to: Snap-Down Series, Snatch Series, High Single Series, Knee Drop Series, High Crotch Series.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Inside Tie Success *(not in the PNG)* |  | `T_InsideTie_S` | existing | 1.27 | INSIDE_TIE | A |
+| Inside Tie Fail *(not in the PNG)* |  | `T_InsideTie_F` | existing | 1.20 | OUTSIDE_TIE | B |
+| Outside to Inside Tie Success *(not in the PNG)* |  | `T_OutsideToInsideTie_S` | existing | 1.23 | INSIDE_TIE | A |
+| Outside to Inside Tie Fail *(not in the PNG)* |  | `T_OutsideToInsideTie_F` | existing | 1.23 | OUTSIDE_TIE | B |
+
+## Double Underhook Series
+
+Leads to: Snap-Down Series, Snatch Series, High Single Series.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Double Underhook Success *(not in the PNG)* |  | `T_DoubleUnderhook_S` | existing | 1.27 | DOUBLE_UNDERHOOK | A |
+| Double Underhook Fail *(not in the PNG)* |  | `T_DoubleUnderhook_F` | existing | 1.37 | TIE | B |
+
+## Collar Tie Series
+
+Leads to: Snap-Down Series, Knee Drop Series.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Collar Tie Left Success *(not in the PNG)* |  | `T_CollarTieUp_L_S` | new (the game had T_CollarTie) | 2.23 | TIE | A |
+| Collar Tie Left Fail *(not in the PNG)* |  | `T_CollarTieUp_L_F` | new (the game had T_CollarTie) | 2.13 | NEUTRAL | B |
+| Collar Tie Right Success *(not in the PNG)* |  | `T_CollarTieUp_R_S` | new (the game had T_CollarTie) | 2.23 | TIE | A |
+| Collar Tie Right Fail *(not in the PNG)* |  | `T_CollarTieUp_R_F` | new (the game had T_CollarTie) | 2.13 | NEUTRAL | B |
+
+## Pummeling Series
+
+Named by the PNG without moves. Pummel Hold is the hold clip of the series.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pummel Hold *(not in the PNG)* |  | `T_PummelHold` | new | 2.40 | OVER_UNDER |  |
+| Pummel Left Success *(not in the PNG)* |  | `T_Pummeling_L_S` | existing | 1.33 | UNDERHOOK | A |
+| Pummel Left Fail *(not in the PNG)* |  | `T_Pummeling_L_F` | existing | 1.33 | UNDERHOOKED | B |
+| Pummel Right Success *(not in the PNG)* |  | `T_Pummeling_R_S` | existing | 1.33 | UNDERHOOK | A |
+| Pummel Right Fail *(not in the PNG)* |  | `T_Pummeling_R_F` | existing | 1.33 | UNDERHOOKED | B |
+| Underhook Left Success *(not in the PNG)* |  | `T_Underhook_L_S` | existing | 1.27 | UNDERHOOK | A |
+| Underhook Left Fail *(not in the PNG)* |  | `T_Underhook_L_F` | existing | 1.30 | NEUTRAL | B |
+| Underhook Right Success *(not in the PNG)* |  | `T_Underhook_R_S` | existing | 1.27 | UNDERHOOK | A |
+| Underhook Right Fail *(not in the PNG)* |  | `T_Underhook_R_F` | existing | 1.30 | NEUTRAL | B |
+
+## Wrist Tie Series
+
+Named by the PNG without moves. Wrist Tie Hold is the hold clip of the series.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Wrist Tie Hold Left *(not in the PNG)* |  | `T_WristTieHold_L` | new | 2.47 | WRIST_TIE |  |
+| Wrist Tie Hold Right *(not in the PNG)* |  | `T_WristTieHold_R` | new | 2.47 | WRIST_TIE |  |
+| Wrist Tie Left Success *(not in the PNG)* |  | `T_WristTieBaseball_L_S` | existing | 1.27 | WRIST_TIE | A |
+| Wrist Tie Left Fail *(not in the PNG)* |  | `T_WristTieBaseball_L_F` | existing | 1.13 | NEUTRAL | B |
+| Wrist Tie Right Success *(not in the PNG)* |  | `T_WristTieBaseball_R_S` | existing | 1.27 | WRIST_TIE | A |
+| Wrist Tie Right Fail *(not in the PNG)* |  | `T_WristTieBaseball_R_F` | existing | 1.13 | NEUTRAL | B |
+
+## Greco Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Lateral Drop Success | Near-Pin | `T_LateralDrop_R_S` | existing | 1.63 | NEARFALL | A |
+| Lateral Drop Fail | Stalemate | `T_LateralDrop_R_F` | existing | 1.87 | **TIE** | B |
+| Lateral Drop Scrap | Top / Down | `T_LateralDropScrap_R` | new | 2.67 | TOP | A |
+| Body Lock Inside-Trip Fail |  | `T_BodyLockInsideTrip_R_F` | new (the game had T_BodyLock) | 2.13 | TIE | B |
+| Body Lock Inside-Trip Success | Top / Down | `T_BodyLockInsideTrip_R_S` | new (the game had T_BodyLock) | 2.40 | TOP | A |
+| Left Headlock Fail | Top / Down | `T_HeadAndArm_L_F` | existing | 1.17 | **REAR** | B |
+| Left Headlock Success | Near-Pin | `T_HeadAndArm_L_S` | existing | 1.60 | NEARFALL | A |
+| Right Headlock Fail | Top / Down | `T_HeadAndArm_R_F` | existing | 1.17 | **REAR** | B |
+| Right Headlock Success | Near-Pin | `T_HeadAndArm_R_S` | existing | 1.60 | NEARFALL | A |
+| Left HipToss Fail | Top / Down | `T_Hiplock_L_F` | existing | 1.37 | **TIE** | B |
+| Left HipToss Success | Near-Pin | `T_Hiplock_L_S` | existing | 1.63 | NEARFALL | A |
+| Right HipToss Fail | Top / Down | `T_Hiplock_R_F` | existing | 1.37 | **TIE** | B |
+| Right HipToss Success | Near-Pin | `T_Hiplock_R_S` | existing | 1.63 | NEARFALL | A |
+| Fireman's Carry Left Fail | Left Fireman's Scrap Series | `T_FiremansCarryEntry_L_F` | new | 2.10 | FIREMANS_SCRAP | B |
+| Fireman's Carry Left Success | Left Fireman's Series | `T_FiremansCarryEntry_L_S` | new | 2.27 | FIREMANS | A |
+| Fireman's Carry Right Fail | Right Fireman's Scrap Series | `T_FiremansCarryEntry_R_F` | new | 2.10 | FIREMANS_SCRAP | B |
+| Fireman's Carry Right Success | Right Fireman's Series | `T_FiremansCarryEntry_R_S` | new | 2.27 | FIREMANS | A |
+| Left Inside Trip Fail | Top / Down | `T_InsideTrip_L_F` | new | 2.13 | TOP (A bottom) | B |
+| Left Inside Trip Scrap | Stalemate | `T_InsideTripScrap_L` | new | 2.33 | OVER_UNDER |  |
+| Left Inside Trip Success | Near-Pin | `T_InsideTrip_L_S` | new | 2.13 | NEARFALL | A |
+| Left Outside Trip Fail | Top / Down | `T_OutsideTrip_L_F` | new | 2.20 | TOP (A bottom) | B |
+| Left Outside Trip Scrap | Stalemate | `T_OutsideTripScrap_L` | new | 2.40 | OVER_UNDER |  |
+| Left Outside Trip Success | Near-Pin | `T_OutsideTrip_L_S` | new | 2.20 | NEARFALL | A |
+| Right Inside Trip Fail | Top / Down | `T_InsideTrip_R_F` | new | 2.13 | TOP (A bottom) | B |
+| Right Inside Trip Scrap | Stalemate | `T_InsideTripScrap_R` | new | 2.33 | OVER_UNDER |  |
+| Right Inside Trip Success | Near-Pin | `T_InsideTrip_R_S` | new | 2.13 | NEARFALL | A |
+| Right Outside Trip Fail | Top / Down | `T_OutsideTrip_R_F` | new | 2.20 | TOP (A bottom) | B |
+| Right Outside Trip Scrap | Stalemate | `T_OutsideTripScrap_R` | new | 2.40 | OVER_UNDER |  |
+| Right Outside Trip Success | Near-Pin | `T_OutsideTrip_R_S` | new | 2.20 | NEARFALL | A |
+| Hip Toss Left Fail | Stalemate | `T_HipToss_L_F` | existing | 1.40 | **TIE** | B |
+| Hip Toss Left Scrap | Top / Down | `T_HipTossScrap_L` | new | 2.40 | TOP | A |
+| Hip Toss Left Success | Near-Pin | `T_HipToss_L_S` | existing | 1.60 | NEARFALL | A |
+| Hip Toss Right Fail | Stalemate | `T_HipToss_R_F` | existing | 1.40 | **TIE** | B |
+| Hip Toss Right Scrap | Top / Down | `T_HipTossScrap_R` | new | 2.40 | TOP | A |
+| Hip Toss Right Success | Near-Pin | `T_HipToss_R_S` | existing | 1.60 | NEARFALL | A |
+| Duck Under Left Fail | Neutral | `T_DuckUnder_L_F` | existing | 1.30 | **TIE** | B |
+| Duck Under Left Success | Top / Down | `T_DuckUnder_L_S` | existing | 1.27 | **REAR** | A |
+| Duck Under Right Fail | Neutral | `T_DuckUnder_R_F` | existing | 1.30 | **TIE** | B |
+| Duck Under Right Success | Top / Down | `T_DuckUnder_R_S` | existing | 1.27 | **REAR** | A |
+| Arm Throw Left Fail | Neutral | `T_ArmSpin_L_F` | existing | 1.23 | **TOP** | B |
+| Arm Throw Left Success | Near-Pin | `T_ArmSpin_L_S` | existing | 1.47 | NEARFALL | A |
+| Arm Throw Left Scrap | Top / Down | `T_ArmThrowScrap_L` | new | 2.20 | TOP | A |
+| Arm Throw Right Fail | Neutral | `T_ArmSpin_R_F` | existing | 1.23 | **TOP** | B |
+| Arm Throw Right Success | Near-Pin | `T_ArmSpin_R_S` | existing | 1.47 | NEARFALL | A |
+| Arm Throw Right Scrap | Top / Down | `T_ArmThrowScrap_R` | new | 2.20 | TOP | A |
+| Leg Sweep Left Fail | Neutral | `T_LegSweep_L_F` | existing | 1.20 | **TIE** | B |
+| Leg Sweep Left Success | Near-Pin | `T_LegSweep_L_S` | existing | 1.40 | **TOP** | A |
+| Leg Sweep Left Scrap | Top / Down | `T_LegSweepScrap_L` | new | 2.20 | TOP | A |
+| Leg Sweep Right Fail | Neutral | `T_LegSweep_R_F` | existing | 1.20 | **TIE** | B |
+| Leg Sweep Right Success | Near-Pin | `T_LegSweep_R_S` | existing | 1.40 | **TOP** | A |
+| Leg Sweep Right Scrap | Top / Down | `T_LegSweepScrap_R` | new | 2.20 | TOP | A |
+| Pummel |  | `T_PummelHold` | new | 2.40 | OVER_UNDER |  |
+
+### Greco Series / Left Firemans Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Drive Opponent Fail | Stalemate | `T_FiremansDrive_L_F` | new | 2.13 | FRONTHEAD (A bottom) | B |
+| Drive Opponent Success | Near-Pin | `T_FiremansDrive_L_S` | new | 2.40 | NEARFALL | A |
+
+### Greco Series / Left Firemans Scrap Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Drive Opponent Fail | Stalemate | `T_FiremansScrapDrive_L_F` | new | 2.20 | FRONTHEAD (A bottom) | B |
+| Drive Opponent Success | Near-Pin | `T_FiremansScrapDrive_L_S` | new | 2.73 | NEARFALL | A |
+
+### Greco Series / Right Firemans Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Drive Opponent Fail | Stalemate | `T_FiremansDrive_R_F` | new | 2.13 | FRONTHEAD (A bottom) | B |
+| Drive Opponent Success | Near-Pin | `T_FiremansDrive_R_S` | new | 2.40 | NEARFALL | A |
+
+### Greco Series / Right Firemans Scrap Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Drive Opponent Fail | Stalemate | `T_FiremansScrapDrive_R_F` | new | 2.20 | FRONTHEAD (A bottom) | B |
+| Drive Opponent Success | Near-Pin | `T_FiremansScrapDrive_R_S` | new | 2.73 | NEARFALL | A |
+
+## Front Headlock Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Front-Headlock, Go Behind Fail | Neutral | `T_FrontHeadlockGoBehind_R_F` | new (the game had T_GoBehind) | 2.20 | NEUTRAL | B |
+| Front-Headlock, Go Behind Success | Top / Down | `T_FrontHeadlockGoBehind_R_S` | new (the game had T_GoBehind) | 2.53 | TOP | A |
+| Front-Headlock, Left Head Chancery Fail *(PNG: "Front-Headlock, Left Head Chancery Left Fail")* | Left Head Chancery Scrap Series | `T_FrontHeadlockChancery_L_F` | new | 2.33 | CHANCERY_SCRAP | B |
+| Front-Headlock, Left Head Chancery Success | Left Head Chancery Series | `T_FrontHeadlockChancery_L_S` | new | 2.40 | CHANCERY | A |
+| Front-Headlock, Right Head Chancery Fail | Right Head Chancery Scrap Series | `T_FrontHeadlockChancery_R_F` | new | 2.33 | CHANCERY_SCRAP | B |
+| Front-Headlock, Right Head Chancery Success | Right Head Chancery Series | `T_FrontHeadlockChancery_R_S` | new | 2.40 | CHANCERY | A |
+| Front-Headlock, Head Chancery Right | Right Head Chancery Series | `T_FrontHeadlockChanceryShift_R` | new | 2.47 | CHANCERY |  |
+
+## Head Chancery Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Head Chancery Left Fail | Left Head Chancery Scrap Series | `T_FrontHeadlockChancery_L_F` | new | 2.33 | CHANCERY_SCRAP | B |
+
+### Head Chancery Series / Left Head Chancery Scrap Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Left Body Lock Fail |  | `T_ChanceryBodyLock_L_F` | new | 2.20 | CHANCERY_NOLOCK | B |
+| ↳ Stalemate Fail | Top / Down | `T_ChanceryNoLockStalemate_L_F` | new | 2.40 | TOP (A bottom) | B |
+| ↳ Stalemate Success | Neutral | `T_ChanceryNoLockStalemate_L_S` | new | 2.67 | NEUTRAL |  |
+| Left Body Lock Success |  | `T_ChanceryBodyLock_L_S` | new | 2.27 | CHANCERY_LOCK | A |
+| ↳ Stalemate Fail | Top / Down | `T_ChanceryLockStalemate_L_F` | new | 2.60 | TOP | A |
+| ↳ Stalemate Success | Neutral | `T_ChanceryLockStalemate_L_S` | new | 2.80 | NEUTRAL |  |
+
+### Head Chancery Series / Right Head Chancery Scrap Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Right Body Lock Fail |  | `T_ChanceryBodyLock_R_F` | new | 2.20 | CHANCERY_NOLOCK | B |
+| ↳ Stalemate Fail | Top / Down | `T_ChanceryNoLockStalemate_R_F` | new | 2.40 | TOP (A bottom) | B |
+| ↳ Stalemate Success | Neutral | `T_ChanceryNoLockStalemate_R_S` | new | 2.67 | NEUTRAL |  |
+| Right Body Lock Success |  | `T_ChanceryBodyLock_R_S` | new | 2.27 | CHANCERY_LOCK | A |
+| ↳ Stalemate Fail | Top / Down | `T_ChanceryLockStalemate_R_F` | new | 2.60 | TOP | A |
+| ↳ Stalemate Success | Neutral | `T_ChanceryLockStalemate_R_S` | new | 2.80 | NEUTRAL |  |
+
+### Head Chancery Series / Left Head Chancery Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Drive Opponent Fail | Stalemate | `T_ChanceryDrive_L_F` | new | 2.20 | FRONTHEAD | B |
+| Drive Opponent Success | Near-Pin | `T_ChanceryDrive_L_S` | new | 2.47 | NEARFALL | A |
+
+### Head Chancery Series / Right Head Chancery Series
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Drive Opponent Fail | Stalemate | `T_ChanceryDrive_R_F` | new | 2.20 | FRONTHEAD | B |
+| Drive Opponent Success | Near-Pin | `T_ChanceryDrive_R_S` | new | 2.47 | NEARFALL | A |
+
+## Snap-Down Series
+
+Leads to: Front Headlock Series, Head Chancery Series.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Snapdown Double Success | Top / Down | `T_SnapdownDouble_S` | new (the game had T_Snapdown) | 2.10 | TOP | A |
+| Snapdown Double Fail | Stalemate | `T_SnapdownDouble_F` | new (the game had T_Snapdown) | 2.20 | OVER_UNDER | B |
+| Snapdown Double Scrap Fail | Top / Bottom | `T_SnapdownDoubleScrap_F` | new | 2.57 | TOP (A bottom) | B |
+| Snapdown Double Scrap Succeed | Top / Bottom | `T_SnapdownDoubleScrap_S` | new | 2.43 | TOP | A |
+| Snap Down to Front Headlock Success *(not in the PNG)* |  | `T_SnapDownFrontHeadlock_S` | existing | 1.27 | FRONTHEAD | A |
+| Snap Down to Front Headlock Fail *(not in the PNG)* |  | `T_SnapDownFrontHeadlock_F` | existing | 1.30 | TIE | B |
+
+## Not in the branch
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| ↳ Arm drag Left Success *(not in the PNG)* |  | `T_ArmDrag_L_S` | existing | 1.47 | REAR | A |
+| ↳ Arm drag Left Fail *(not in the PNG)* |  | `T_ArmDrag_L_F` | existing | 1.27 | NEUTRAL | B |
+| ↳ Arm drag Right Success *(not in the PNG)* |  | `T_ArmDrag_R_S` | existing | 1.47 | REAR | A |
+| ↳ Arm drag Right Fail *(not in the PNG)* |  | `T_ArmDrag_R_F` | existing | 1.27 | NEUTRAL | B |
+| ↳ Slide-by Left Success *(not in the PNG)* |  | `T_SlideBy_L_S` | existing | 1.40 | REAR | A |
+| ↳ Slide-by Left Fail *(not in the PNG)* |  | `T_SlideBy_L_F` | existing | 1.13 | TIE | B |
+| ↳ Slide-by Right Success *(not in the PNG)* |  | `T_SlideBy_R_S` | existing | 1.40 | REAR | A |
+| ↳ Slide-by Right Fail *(not in the PNG)* |  | `T_SlideBy_R_F` | existing | 1.13 | TIE | B |
+| ↳ Front headlock, head chancery right Left *(not in the PNG)* |  | `T_FrontHeadlockChanceryShift_L` | new | 2.47 | CHANCERY |  |
+| ↳ Front headlock, go behind Left Success *(not in the PNG)* |  | `T_FrontHeadlockGoBehind_L_S` | new (the game had T_GoBehind) | 2.53 | TOP | A |
+| ↳ Front headlock, go behind Left Fail *(not in the PNG)* |  | `T_FrontHeadlockGoBehind_L_F` | new (the game had T_GoBehind) | 2.20 | NEUTRAL | B |
+| ↳ Body lock inside trip Left Success *(not in the PNG)* |  | `T_BodyLockInsideTrip_L_S` | new (the game had T_BodyLock) | 2.40 | TOP | A |
+| ↳ Body lock inside trip Left Fail *(not in the PNG)* |  | `T_BodyLockInsideTrip_L_F` | new (the game had T_BodyLock) | 2.13 | TIE | B |
+| ↳ Lateral drop scrap Left *(not in the PNG)* |  | `T_LateralDropScrap_L` | new | 2.67 | TOP |  |
+| ↳ Legs-in bar arm Left Success *(not in the PNG)* |  | `T_LegsInBarArm_L_S` | new | 2.73 | NEARFALL | A |
+| ↳ Legs-in bar arm Left Fail *(not in the PNG)* |  | `T_LegsInBarArm_L_F` | new | 2.20 | LEGS_RIDE | B |
+| ↳ Turn in Left Success *(not in the PNG)* |  | `T_TurnIn_L_S` | new | 2.53 | TOP (A bottom) | A |
+| ↳ Turn in Left Fail *(not in the PNG)* |  | `T_TurnIn_L_F` | new | 2.27 | NEARFALL (A bottom) | B |
+| ↳ Turn out Left Success *(not in the PNG)* |  | `T_TurnOut_L_S` | new | 2.47 | TOP (A bottom) | A |
+| ↳ Turn out Left Fail *(not in the PNG)* |  | `T_TurnOut_L_F` | new | 2.33 | NEARFALL (A bottom) | B |
+| ↳ Leg lace Left Success *(not in the PNG)* |  | `T_LegLace_L_S` | new | 2.20 | LACE | A |
+| ↳ Leg lace Left Fail *(not in the PNG)* |  | `T_LegLace_L_F` | new | 2.07 | PARTERRE | B |
+| ↳ Single-leg shot Left Success *(not in the PNG)* |  | `T_SingleLegShot_L_S` | new (the game had T_SingleLeg) | 2.67 | TOP | A |
+| ↳ Single-leg shot Left Fail *(not in the PNG)* |  | `T_SingleLegShot_L_F` | new (the game had T_SingleLeg) | 2.33 | NEUTRAL | B |
+| ↳ Arm whizzer Left Success *(not in the PNG)* |  | `T_ArmWhizzer_L_S` | existing | 1.43 | NEUTRAL | A |
+| ↳ Arm whizzer Left Fail *(not in the PNG)* |  | `T_ArmWhizzer_L_F` | existing | 1.17 | SINGLE (A defending) | B |
+| ↳ Arm whizzer Right Success *(not in the PNG)* |  | `T_ArmWhizzer_R_S` | existing | 1.43 | NEUTRAL | A |
+| ↳ Arm whizzer Right Fail *(not in the PNG)* |  | `T_ArmWhizzer_R_F` | existing | 1.17 | SINGLE (A defending) | B |
+| ↳ High leg back Left Success *(not in the PNG)* |  | `T_HighLegBack_L_S` | existing | 1.43 | NEUTRAL | A |
+| ↳ High leg back Left Fail *(not in the PNG)* |  | `T_HighLegBack_L_F` | existing | 1.20 | BROKEN (A bottom) | B |
+| ↳ High leg back Right Success *(not in the PNG)* |  | `T_HighLegBack_R_S` | existing | 1.43 | NEUTRAL | A |
+| ↳ High leg back Right Fail *(not in the PNG)* |  | `T_HighLegBack_R_F` | existing | 1.20 | BROKEN (A bottom) | B |
+| ↳ Low leg out, high leg back (hip heist) Left Success *(not in the PNG)* |  | `T_LowLegOutHighLegBack_L_S` | existing | 1.63 | NEUTRAL | A |
+| ↳ Low leg out, high leg back (hip heist) Left Fail *(not in the PNG)* |  | `T_LowLegOutHighLegBack_L_F` | existing | 1.23 | TOP (A bottom) | B |
+| ↳ Peek out Left Success *(not in the PNG)* |  | `T_PeekOut_L_S` | existing | 1.67 | TOP | A |
+| ↳ Peek out Left Fail *(not in the PNG)* |  | `T_PeekOut_L_F` | existing | 1.20 | FRONTHEAD (A bottom) | B |
+| ↳ Peek out Right Success *(not in the PNG)* |  | `T_PeekOut_R_S` | existing | 1.67 | TOP | A |
+| ↳ Peek out Right Fail *(not in the PNG)* |  | `T_PeekOut_R_F` | existing | 1.20 | FRONTHEAD (A bottom) | B |
+| ↳ Rubber arm (limp arm) Left Success *(not in the PNG)* |  | `T_RubberArm_L_S` | existing | 1.43 | REAR | A |
+| ↳ Rubber arm (limp arm) Left Fail *(not in the PNG)* |  | `T_RubberArm_L_F` | existing | 1.43 | NEUTRAL | B |
+| ↳ Rubber arm (limp arm) Right Success *(not in the PNG)* |  | `T_RubberArm_R_S` | existing | 1.43 | REAR | A |
+| ↳ Rubber arm (limp arm) Right Fail *(not in the PNG)* |  | `T_RubberArm_R_F` | existing | 1.43 | NEUTRAL | B |
+| ↳ Far-side cradle Left Success *(not in the PNG)* |  | `T_FarsideCradle_L_S` | existing | 1.50 | CRADLE | A |
+| ↳ Far-side cradle Left Fail *(not in the PNG)* |  | `T_FarsideCradle_L_F` | existing | 1.17 | TOP | B |
+| ↳ Near-side cradle Left Success *(not in the PNG)* |  | `T_NearsideCradle_L_S` | existing | 1.50 | CRADLE | A |
+| ↳ Near-side cradle Left Fail *(not in the PNG)* |  | `T_NearsideCradle_L_F` | existing | 1.13 | TOP | B |
+| ↳ Spladle Left Success *(not in the PNG)* |  | `T_Spladle_L_S` | existing | 1.33 | SPLADLE | A |
+| ↳ Spladle Left Fail *(not in the PNG)* |  | `T_Spladle_L_F` | existing | 1.10 | SINGLE | B |
+| ↳ Spladle Right Success *(not in the PNG)* |  | `T_Spladle_R_S` | existing | 1.33 | SPLADLE | A |
+| ↳ Spladle Right Fail *(not in the PNG)* |  | `T_Spladle_R_F` | existing | 1.10 | SINGLE | B |
+| ↳ Standing cradle Left Success *(not in the PNG)* |  | `T_StandingCradle_L_S` | existing | 1.50 | CRADLE | A |
+| ↳ Standing cradle Left Fail *(not in the PNG)* |  | `T_StandingCradle_L_F` | existing | 1.13 | TIE | B |
+| ↳ Standing cradle Right Success *(not in the PNG)* |  | `T_StandingCradle_R_S` | existing | 1.50 | CRADLE | A |
+| ↳ Standing cradle Right Fail *(not in the PNG)* |  | `T_StandingCradle_R_F` | existing | 1.13 | TIE | B |
+| ↳ Granby roll Left Success *(not in the PNG)* |  | `T_GranbyRoll_L_S` | existing | 1.43 | NEUTRAL | A |
+| ↳ Granby roll Left Fail *(not in the PNG)* |  | `T_GranbyRoll_L_F` | existing | 1.20 | BROKEN (A bottom) | B |
+| ↳ Sit out, turn in Left Success *(not in the PNG)* |  | `T_SitOutTurn_L_S` | existing | 1.43 | NEUTRAL | A |
+| ↳ Sit out, turn in Left Fail *(not in the PNG)* |  | `T_SitOutTurn_L_F` | existing | 1.27 | TOP (A bottom) | B |
+| ↳ Sit through Left Success *(not in the PNG)* |  | `T_SitThrough_L_S` | existing | 1.40 | NEUTRAL | A |
+| ↳ Sit through Left Fail *(not in the PNG)* |  | `T_SitThrough_L_F` | existing | 1.07 | BROKEN (A bottom) | B |
+| ↳ Sit through Right Success *(not in the PNG)* |  | `T_SitThrough_R_S` | existing | 1.40 | NEUTRAL | A |
+| ↳ Sit through Right Fail *(not in the PNG)* |  | `T_SitThrough_R_F` | existing | 1.07 | BROKEN (A bottom) | B |
+| ↳ Standup and escape Left Success *(not in the PNG)* |  | `T_StandupEscape_L_S` | existing | 1.67 | NEUTRAL | A |
+| ↳ Standup and escape Left Fail *(not in the PNG)* |  | `T_StandupEscape_L_F` | existing | 1.40 | TOP (A bottom) | B |
+| ↳ Snatch single leg, run the pipe Left Success *(not in the PNG)* |  | `T_SnatchSingleLeg_L_S` | existing | 1.90 | TOP | A |
+| ↳ Snatch single leg, run the pipe Left Fail *(not in the PNG)* |  | `T_SnatchSingleLeg_L_F` | existing | 1.63 | NEUTRAL | B |
+| ↳ Snatch single leg, run the pipe Right Success *(not in the PNG)* |  | `T_SnatchSingleLeg_R_S` | existing | 1.90 | TOP | A |
+| ↳ Snatch single leg, run the pipe Right Fail *(not in the PNG)* |  | `T_SnatchSingleLeg_R_F` | existing | 1.63 | NEUTRAL | B |
+| ↳ Ankle lace Left Success *(not in the PNG)* |  | `T_AnkleLace_L_S` | existing | 1.37 | LACE | A |
+| ↳ Ankle lace Left Fail *(not in the PNG)* |  | `T_AnkleLace_L_F` | existing | 1.20 | TOP | B |
+| Covering the hips in the par terre down position *(not in the PNG)* |  | `T_CoverHipsParTerre` | existing | 1.00 | PARTERRE |  |
+| ↳ Gut wrench Left Success *(not in the PNG)* |  | `T_GutWrench_L_S` | existing | 1.80 | GUT | A |
+| ↳ Gut wrench Left Fail *(not in the PNG)* |  | `T_GutWrench_L_F` | existing | 1.23 | PARTERRE | B |
+| Standing takedown criteria to the gut hold *(not in the PNG)* |  | `T_ToGutHold` | existing | 1.00 | GUT |  |
+| Standing takedown criteria to the leg lace hold *(not in the PNG)* |  | `T_ToLegLace` | existing | 1.00 | LACE |  |
+| ↳ Arm bar Left Success *(not in the PNG)* |  | `T_ArmBar_L_S` | existing | 1.67 | NEARFALL | A |
+| ↳ Arm bar Left Fail *(not in the PNG)* |  | `T_ArmBar_L_F` | existing | 1.40 | BROKEN | B |
+| ↳ Arm chop to a breakdown Left Success *(not in the PNG)* |  | `T_ArmChopBreakdown_L_S` | existing | 1.33 | BROKEN | A |
+| ↳ Arm chop to a breakdown Left Fail *(not in the PNG)* |  | `T_ArmChopBreakdown_L_F` | existing | 1.20 | TOP | B |
+| ↳ Cross throat to pinfall Left Success *(not in the PNG)* |  | `T_CrossThroatPinfall_L_S` | existing | 2.07 | NEARFALL | A |
+| ↳ Cross throat to pinfall Left Fail *(not in the PNG)* |  | `T_CrossThroatPinfall_L_F` | existing | 1.33 | BROKEN | B |
+| ↳ Double arm bar Success *(not in the PNG)* |  | `T_DoubleArmBar_S` | existing | 1.80 | NEARFALL | A |
+| ↳ Double arm bar Fail *(not in the PNG)* |  | `T_DoubleArmBar_F` | existing | 1.43 | BROKEN | B |
+| ↳ Double butcher Left Success *(not in the PNG)* |  | `T_DoubleButcher_L_S` | existing | 1.80 | NEARFALL | A |
+| ↳ Double butcher Left Fail *(not in the PNG)* |  | `T_DoubleButcher_L_F` | existing | 1.40 | TOP | B |
+| ↳ Double butcher Right Success *(not in the PNG)* |  | `T_DoubleButcher_R_S` | existing | 1.80 | NEARFALL | A |
+| ↳ Double butcher Right Fail *(not in the PNG)* |  | `T_DoubleButcher_R_F` | existing | 1.40 | TOP | B |
+| ↳ Down-block Left *(not in the PNG)* |  | `T_Downblock_L` | existing | 1.00 |  |  |
+| ↳ Down-block Right *(not in the PNG)* |  | `T_Downblock_R` | existing | 1.00 |  |  |
+| ↳ Down-block and sprawl Left *(not in the PNG)* |  | `T_DownblockSprawl_L` | existing | 1.00 |  |  |
+| ↳ Down-block and sprawl Right *(not in the PNG)* |  | `T_DownblockSprawl_R` | existing | 1.00 |  |  |
+| ↳ Fireman's carry Left Success *(not in the PNG)* |  | `T_FiremansCarry_L_S` | existing | 1.80 | NEARFALL | A |
+| ↳ Fireman's carry Left Fail *(not in the PNG)* |  | `T_FiremansCarry_L_F` | existing | 1.23 | FRONTHEAD | B |
+| ↳ Fireman's carry Right Success *(not in the PNG)* |  | `T_FiremansCarry_R_S` | existing | 1.80 | NEARFALL | A |
+| ↳ Fireman's carry Right Fail *(not in the PNG)* |  | `T_FiremansCarry_R_F` | existing | 1.23 | FRONTHEAD | B |
+| ↳ Lateral drop Left Success *(not in the PNG)* |  | `T_LateralDrop_L_S` | existing | 1.63 | NEARFALL | A |
+| ↳ Lateral drop Left Fail *(not in the PNG)* |  | `T_LateralDrop_L_F` | existing | 1.87 | TIE | B |
+| ↳ Head chancery Left Success *(not in the PNG)* |  | `T_HeadChancery_L_S` | existing | 1.33 | HEAD_CHANCERY | A |
+| ↳ Head chancery Left Fail *(not in the PNG)* |  | `T_HeadChancery_L_F` | existing | 1.27 | TIE | B |
+| ↳ Head chancery Right Success *(not in the PNG)* |  | `T_HeadChancery_R_S` | existing | 1.33 | HEAD_CHANCERY | A |
+| ↳ Head chancery Right Fail *(not in the PNG)* |  | `T_HeadChancery_R_F` | existing | 1.27 | TIE | B |
+| ↳ Stuff head to cheap tilt Left Success *(not in the PNG)* |  | `T_CheapTilt_L_S` | existing | 1.47 | TILT_HOLD | A |
+| ↳ Stuff head to cheap tilt Left Fail *(not in the PNG)* |  | `T_CheapTilt_L_F` | existing | 1.10 | TOP | B |
+| ↳ Stuff head to cheap tilt Right Success *(not in the PNG)* |  | `T_CheapTilt_R_S` | existing | 1.47 | TILT_HOLD | A |
+| ↳ Stuff head to cheap tilt Right Fail *(not in the PNG)* |  | `T_CheapTilt_R_F` | existing | 1.10 | TOP | B |
+| Covering the opponent's hips in the down position (folkstyle) *(not in the PNG)* |  | `T_CoverHipsFolk` | existing | 1.00 |  |  |
+| ↳ Stuff head to crossface tilt Left Success *(not in the PNG)* |  | `T_CrossfaceTilt_L_S` | existing | 1.47 | NEARFALL | A |
+| ↳ Stuff head to crossface tilt Left Fail *(not in the PNG)* |  | `T_CrossfaceTilt_L_F` | existing | 1.30 | TOP | B |
+| ↳ Stuff head to crossface tilt Right Success *(not in the PNG)* |  | `T_CrossfaceTilt_R_S` | existing | 1.47 | NEARFALL | A |
+| ↳ Stuff head to crossface tilt Right Fail *(not in the PNG)* |  | `T_CrossfaceTilt_R_F` | existing | 1.30 | TOP | B |
+| ↳ Navy tilt Left Success *(not in the PNG)* |  | `T_NavyTilt_L_S` | existing | 1.47 | TILT_HOLD | A |
+| ↳ Navy tilt Left Fail *(not in the PNG)* |  | `T_NavyTilt_L_F` | existing | 1.20 | TOP | B |
+| ↳ Navy tilt Right Success *(not in the PNG)* |  | `T_NavyTilt_R_S` | existing | 1.47 | TILT_HOLD | A |
+| ↳ Navy tilt Right Fail *(not in the PNG)* |  | `T_NavyTilt_R_F` | existing | 1.20 | TOP | B |
+| ↳ Reverse tilt Left Success *(not in the PNG)* |  | `T_ReverseTilt_L_S` | existing | 1.47 | TILT_HOLD_REV | A |
+| ↳ Reverse tilt Left Fail *(not in the PNG)* |  | `T_ReverseTilt_L_F` | existing | 1.10 | BROKEN | B |
+| ↳ Reverse tilt Right Success *(not in the PNG)* |  | `T_ReverseTilt_R_S` | existing | 1.47 | TILT_HOLD_REV | A |
+| ↳ Reverse tilt Right Fail *(not in the PNG)* |  | `T_ReverseTilt_R_F` | existing | 1.10 | BROKEN | B |
+| ↳ Back-step throw Left Success *(not in the PNG)* |  | `T_Backstep_L_S` | existing | 1.47 | NEARFALL | A |
+| ↳ Back-step throw Left Fail *(not in the PNG)* |  | `T_Backstep_L_F` | existing | 1.20 | TIE | B |
+| ↳ Back-step throw Right Success *(not in the PNG)* |  | `T_Backstep_R_S` | existing | 1.47 | NEARFALL | A |
+| ↳ Back-step throw Right Fail *(not in the PNG)* |  | `T_Backstep_R_F` | existing | 1.20 | TIE | B |
+| ↳ Whizzer hip-over Left Success *(not in the PNG)* |  | `T_Hipover_L_S` | existing | 1.50 | NEARFALL | A |
+| ↳ Whizzer hip-over Left Fail *(not in the PNG)* |  | `T_Hipover_L_F` | existing | 1.20 | SINGLE | B |
+| ↳ Whizzer hip-over Right Success *(not in the PNG)* |  | `T_Hipover_R_S` | existing | 1.50 | NEARFALL | A |
+| ↳ Whizzer hip-over Right Fail *(not in the PNG)* |  | `T_Hipover_R_F` | existing | 1.20 | SINGLE | B |
+| ↳ Straight lift, mat return Left Success *(not in the PNG)* |  | `T_StraightLift_L_S` | existing | 1.33 | BROKEN | A |
+| ↳ Straight lift, mat return Left Fail *(not in the PNG)* |  | `T_StraightLift_L_F` | existing | 1.27 | REAR | B |
+| ↳ Straight lift, mat return Right Success *(not in the PNG)* |  | `T_StraightLift_R_S` | existing | 1.33 | BROKEN | A |
+| ↳ Straight lift, mat return Right Fail *(not in the PNG)* |  | `T_StraightLift_R_F` | existing | 1.27 | REAR | B |
+| ↳ Suck-back Left Success *(not in the PNG)* |  | `T_SuckBack_L_S` | existing | 1.37 | TOP | A |
+| ↳ Suck-back Left Fail *(not in the PNG)* |  | `T_SuckBack_L_F` | existing | 1.23 | REAR | B |
+
+## Mirror images
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| ↳ Snap-down to front headlock (mirror image) Success *(not in the PNG)* |  | `T_SnapDownFrontHeadlock_Mirror_S` | existing | 1.27 | FRONTHEAD | A |
+| ↳ Snap-down to front headlock (mirror image) Fail *(not in the PNG)* |  | `T_SnapDownFrontHeadlock_Mirror_F` | existing | 1.30 | TIE | B |
+| ↳ Two-on-one duck-under (mirror image) Success *(not in the PNG)* |  | `T_TwoOnOneDuckUnder_Mirror_S` | existing | 1.33 | REAR | A |
+| ↳ Two-on-one duck-under (mirror image) Fail *(not in the PNG)* |  | `T_TwoOnOneDuckUnder_Mirror_F` | existing | 1.30 | TIE | B |
+| ↳ Two-on-one to high dive (mirror image) Success *(not in the PNG)* |  | `T_TwoOnOneHiDive_Mirror_S` | existing | 1.13 | SINGLE | A |
+| ↳ Two-on-one to high dive (mirror image) Fail *(not in the PNG)* |  | `T_TwoOnOneHiDive_Mirror_F` | existing | 1.37 | NEUTRAL | B |
+| ↳ Escape double arm bar (mirror image) Success *(not in the PNG)* |  | `T_EscapeDoubleArmBar_Mirror_S` | new | 2.60 | TOP (A bottom) | A |
+| ↳ Escape double arm bar (mirror image) Fail *(not in the PNG)* |  | `T_EscapeDoubleArmBar_Mirror_F` | new | 2.20 | ARMBAR_DOUBLE (A held) | B |
+| ↳ Escape double arm bar, scramble (mirror image) Success *(not in the PNG)* |  | `T_EscapeDoubleArmBarScrap_Mirror_S` | new | 2.67 | TOP | A |
+| ↳ Escape double arm bar, scramble (mirror image) Fail *(not in the PNG)* |  | `T_EscapeDoubleArmBarScrap_Mirror_F` | new | 2.60 | TOP (A bottom) | B |
+| ↳ Escape far arm bar (mirror image) Success *(not in the PNG)* |  | `T_EscapeFarArmBar_Mirror_S` | new | 2.73 | TOP (A bottom) | A |
+| ↳ Escape far arm bar (mirror image) Fail *(not in the PNG)* |  | `T_EscapeFarArmBar_Mirror_F` | new | 2.13 | ARMBAR_FAR (A held) | B |
+| ↳ Escape far arm bar, scramble (mirror image) Success *(not in the PNG)* |  | `T_EscapeFarArmBarScrap_Mirror_S` | new | 2.67 | TOP | A |
+| ↳ Escape far arm bar, scramble (mirror image) Fail *(not in the PNG)* |  | `T_EscapeFarArmBarScrap_Mirror_F` | new | 2.60 | TOP (A bottom) | B |
+| ↳ Escape near arm bar (mirror image) Success *(not in the PNG)* |  | `T_EscapeNearArmBar_Mirror_S` | new | 2.47 | TOP (A bottom) | A |
+| ↳ Escape near arm bar (mirror image) Fail *(not in the PNG)* |  | `T_EscapeNearArmBar_Mirror_F` | new | 2.07 | ARMBAR_NEAR (A held) | B |
+| ↳ Escape near arm bar, scramble (mirror image) Success *(not in the PNG)* |  | `T_EscapeNearArmBarScrap_Mirror_S` | new | 2.60 | TOP | A |
+| ↳ Escape near arm bar, scramble (mirror image) Fail *(not in the PNG)* |  | `T_EscapeNearArmBarScrap_Mirror_F` | new | 2.53 | TOP (A bottom) | B |
+| ↳ Escape from the far-side cradle (mirror image) Success *(not in the PNG)* |  | `T_EscapeFarCradle_Mirror_S` | new | 2.53 | TOP (A bottom) | A |
+| ↳ Escape from the far-side cradle (mirror image) Fail *(not in the PNG)* |  | `T_EscapeFarCradle_Mirror_F` | new | 2.27 | CRADLE_HOLD_FAR (A held) | B |
+| ↳ Scramble out of the far-side cradle (mirror image) Success *(not in the PNG)* |  | `T_EscapeFarCradleScrap_Mirror_S` | new | 2.60 | TOP | A |
+| ↳ Scramble out of the far-side cradle (mirror image) Fail *(not in the PNG)* |  | `T_EscapeFarCradleScrap_Mirror_F` | new | 2.60 | TOP (A bottom) | B |
+| ↳ Escape from the near-side cradle (mirror image) Success *(not in the PNG)* |  | `T_EscapeNearCradle_Mirror_S` | new | 2.67 | TOP (A bottom) | A |
+| ↳ Escape from the near-side cradle (mirror image) Fail *(not in the PNG)* |  | `T_EscapeNearCradle_Mirror_F` | new | 2.33 | CRADLE_HOLD (A held) | B |
+| ↳ Scramble out of the near-side cradle (mirror image) Success *(not in the PNG)* |  | `T_EscapeNearCradleScrap_Mirror_S` | new | 2.67 | TOP | A |
+| ↳ Scramble out of the near-side cradle (mirror image) Fail *(not in the PNG)* |  | `T_EscapeNearCradleScrap_Mirror_F` | new | 2.80 | TOP (A bottom) | B |
+| ↳ Clock expires on the feet: both relax, hands on the hips, walk back to the ends of the line (mirror image) *(not in the PNG)* |  | `T_ClockExpires_Mirror` | new | 3.00 | STAND_OUT |  |
+| ↳ Clock expires on the mat: A lets go, both rest, get up and go to the ends of the line (mirror image) *(not in the PNG)* |  | `T_ClockExpiresTopDown_Mirror` | new | 3.00 | STAND_OUT |  |
+| ↳ Idle / closing: from the wide neutral both circle in and settle into the stance (mirror image) *(not in the PNG)* |  | `T_IdleClosing_Mirror` | new | 2.60 | NEUTRAL |  |
+| ↳ Neutral, idle movement (loop): circling, a hand feint, a level fake (mirror image) *(not in the PNG)* |  | `T_NeutralIdleMovement_Mirror` | new (the game had L_Idle) | 3.00 | NEUTRAL |  |
+| ↳ Out of bounds on the feet: whistle, both walk back to the ends of the line (mirror image) *(not in the PNG)* |  | `T_OutOfBounds_Mirror` | new | 2.93 | STAND_OUT |  |
+| ↳ Out of bounds in the top / down series: A lets go, both get up and go to the ends of the line (mirror image) *(not in the PNG)* |  | `T_OutOfBoundsTopDown_Mirror` | new | 2.93 | STAND_OUT |  |
+| ↳ Stalemate on the feet (mirror image) *(not in the PNG)* |  | `T_Stalemate_Mirror` | new | 2.93 | STAND_OUT |  |
+| ↳ Stalemate on the mat (mirror image) *(not in the PNG)* |  | `T_StalemateMat_Mirror` | new | 2.93 | STAND_OUT |  |
+| ↳ To the starting line, match done: handshake (mirror image) *(not in the PNG)* |  | `T_ToTheStartingLineDone_Mirror` | new | 2.93 | CENTER |  |
+| ↳ Warm-up on the two ends of the line (mirror image) *(not in the PNG)* |  | `T_Warmup_Mirror` | new | 3.00 | STAND_OUT |  |
+| ↳ Winner: A has lost (mirror image) *(not in the PNG)* |  | `T_WinnerFail_Mirror` | new (the game had L_Dejected) | 3.00 | upright, turned away |  |
+| ↳ Winner: A has won (mirror image) *(not in the PNG)* |  | `T_WinnerSuccess_Mirror` | new (the game had L_Celebrate) | 3.00 | upright, turned away |  |
+| ↳ Winner: A has won the tournament (mirror image) *(not in the PNG)* |  | `T_WinnerTournamentSuccess_Mirror` | new | 3.00 | A on the knees with the fists raised, B offering the hand |  |
+| ↳ Escape a leg (mirror image) *(not in the PNG)* |  | `T_EscapeALeg_Mirror` | new | 2.27 | TOP (A bottom) |  |
+| ↳ Escape legs (mirror image) Success *(not in the PNG)* |  | `T_EscapeLegs_Mirror_S` | new | 2.27 | TOP (A bottom) | A |
+| ↳ Escape legs (mirror image) Fail *(not in the PNG)* |  | `T_EscapeLegs_Mirror_F` | new | 2.07 | LEGS_RIDE (A bottom) | B |
+| ↳ Legs-in entry (mirror image) Success *(not in the PNG)* |  | `T_LegsInEntry_Mirror_S` | new | 2.67 | LEGS_RIDE | A |
+| ↳ Legs-in entry (mirror image) Fail *(not in the PNG)* |  | `T_LegsInEntry_Mirror_F` | new | 2.33 | TOP | B |
+| ↳ Legs-in to double bar arm (mirror image) Success *(not in the PNG)* |  | `T_LegsInDoubleBarArm_Mirror_S` | new | 2.80 | NEARFALL | A |
+| ↳ Legs-in to double bar arm (mirror image) Fail *(not in the PNG)* |  | `T_LegsInDoubleBarArm_Mirror_F` | new | 2.27 | LEGS_RIDE | B |
+| ↳ Neck bridge (mirror image) Success *(not in the PNG)* |  | `T_NeckBridge_Mirror_S` | new (the game had T_BridgeTurn) | 2.60 | TOP (A bottom) | A |
+| ↳ Neck bridge (mirror image) Fail *(not in the PNG)* |  | `T_NeckBridge_Mirror_F` | new (the game had T_BridgeTurn) | 2.40 | NEARFALL (A bottom) | B |
+| ↳ Pinfall (mirror image) *(not in the PNG)* |  | `T_Pinfall_Mirror` | new (the game had T_PinPressure) | 2.87 | FALL_END |  |
+| ↳ Technical fall (mirror image) *(not in the PNG)* |  | `T_TechFall_Mirror` | new | 2.80 | TECH_END |  |
+| ↳ Tech fall from the leg lace (mirror image) *(not in the PNG)* |  | `T_TechFallLace_Mirror` | new | 2.73 | TECH_END_LACE |  |
+| ↳ Blast double scrap (mirror image) Success *(not in the PNG)* |  | `T_BlastDoubleScrap_Mirror_S` | new | 2.60 | TOP | A |
+| ↳ Blast double scrap (mirror image) Fail *(not in the PNG)* |  | `T_BlastDoubleScrap_Mirror_F` | new | 2.53 | TOP (A bottom) | B |
+| ↳ Blast double scrap, stalemate (mirror image) *(not in the PNG)* |  | `T_BlastDoubleScrapStalemate_Mirror` | new | 2.33 | NEUTRAL |  |
+| ↳ Snap-down double (mirror image) Success *(not in the PNG)* |  | `T_SnapdownDouble_Mirror_S` | new (the game had T_Snapdown) | 2.10 | TOP | A |
+| ↳ Snap-down double (mirror image) Fail *(not in the PNG)* |  | `T_SnapdownDouble_Mirror_F` | new (the game had T_Snapdown) | 2.20 | OVER_UNDER | B |
+| ↳ Snap-down double scrap (mirror image) Success *(not in the PNG)* |  | `T_SnapdownDoubleScrap_Mirror_S` | new | 2.43 | TOP | A |
+| ↳ Snap-down double scrap (mirror image) Fail *(not in the PNG)* |  | `T_SnapdownDoubleScrap_Mirror_F` | new | 2.57 | TOP (A bottom) | B |
+| ↳ Double-leg shot (mirror image) Success *(not in the PNG)* |  | `T_DoubleLegShot_Mirror_S` | new (the game had T_DoubleLeg) | 2.47 | TOP | A |
+| ↳ Double-leg shot (mirror image) Fail *(not in the PNG)* |  | `T_DoubleLegShot_Mirror_F` | new (the game had T_DoubleLeg) | 2.53 | NEUTRAL | B |
+| ↳ Pummel hold (loop) (mirror image) *(not in the PNG)* |  | `T_PummelHold_Mirror` | new | 2.40 | OVER_UNDER |  |
+| ↳ Blast double (mirror image) Success *(not in the PNG)* |  | `T_BlastDouble_Mirror_S` | existing | 1.30 | NEARFALL | A |
+| ↳ Blast double (mirror image) Fail *(not in the PNG)* |  | `T_BlastDouble_Mirror_F` | existing | 1.13 | FRONTHEAD | B |
+| ↳ Covering the hips in the par terre down position (mirror image) *(not in the PNG)* |  | `T_CoverHipsParTerre_Mirror` | existing | 1.00 | PARTERRE |  |
+| ↳ Standing takedown criteria to the gut hold (mirror image) *(not in the PNG)* |  | `T_ToGutHold_Mirror` | existing | 1.00 | GUT |  |
+| ↳ Standing takedown criteria to the leg lace hold (mirror image) *(not in the PNG)* |  | `T_ToLegLace_Mirror` | existing | 1.00 | LACE |  |
+| ↳ Double arm bar (mirror image) Success *(not in the PNG)* |  | `T_DoubleArmBar_Mirror_S` | existing | 1.80 | NEARFALL | A |
+| ↳ Double arm bar (mirror image) Fail *(not in the PNG)* |  | `T_DoubleArmBar_Mirror_F` | existing | 1.43 | BROKEN | B |
+| ↳ Neutral starting position (mirror image) *(not in the PNG)* |  | `T_StartNeutral_Mirror` | existing | 4.00 |  |  |
+| ↳ Top / down start: A bottom, B top from the left (mirror image) *(not in the PNG)* |  | `T_StartTopDown_ABottom_TopFromLeft_Mirror` | existing | 5.33 |  |  |
+| ↳ Top / down start: A bottom, B top from the right (mirror image) *(not in the PNG)* |  | `T_StartTopDown_ABottom_TopFromRight_Mirror` | existing | 5.33 |  |  |
+| ↳ Top / down start: B bottom, A top from the left (mirror image) *(not in the PNG)* |  | `T_StartTopDown_BBottom_TopFromLeft_Mirror` | existing | 5.33 |  |  |
+| ↳ Top / down start: B bottom, A top from the right (mirror image) *(not in the PNG)* |  | `T_StartTopDown_BBottom_TopFromRight_Mirror` | existing | 5.33 |  |  |
+| ↳ Double underhooks (mirror image) Success *(not in the PNG)* |  | `T_DoubleUnderhook_Mirror_S` | existing | 1.27 | DOUBLE_UNDERHOOK | A |
+| ↳ Double underhooks (mirror image) Fail *(not in the PNG)* |  | `T_DoubleUnderhook_Mirror_F` | existing | 1.37 | TIE | B |
+| ↳ Inside tie (mirror image) Success *(not in the PNG)* |  | `T_InsideTie_Mirror_S` | existing | 1.27 | INSIDE_TIE | A |
+| ↳ Inside tie (mirror image) Fail *(not in the PNG)* |  | `T_InsideTie_Mirror_F` | existing | 1.20 | OUTSIDE_TIE | B |
+| ↳ Outside to inside tie (mirror image) Success *(not in the PNG)* |  | `T_OutsideToInsideTie_Mirror_S` | existing | 1.23 | INSIDE_TIE | A |
+| ↳ Outside to inside tie (mirror image) Fail *(not in the PNG)* |  | `T_OutsideToInsideTie_Mirror_F` | existing | 1.23 | OUTSIDE_TIE | B |
+| ↳ Covering the opponent's hips in the down position (folkstyle) (mirror image) *(not in the PNG)* |  | `T_CoverHipsFolk_Mirror` | existing | 1.00 |  |  |
+
+## Game originals
+
+The clips that were in the game, imported from `Existing/` and baked at 60 fps with their duration unchanged. `original 30 fps/` in each sex folder holds the files as Unreal exported them. A clip marked solo has one wrestler.
+
+| Folder | Clip | Seconds |
+| --- | --- | --- |
+| Game originals / Locomotion / Celebrate *(solo)* | `L_Celebrate` | 1.83 |
+| Game originals / Locomotion / Dejected *(solo)* | `L_Dejected` | 2.43 |
+| Game originals / Locomotion / Idle *(solo)* | `L_Idle` | 1.43 |
+| Game originals / Locomotion / Ready *(solo)* | `L_Ready` | 2.03 |
+| Game originals / Locomotion / Square *(solo)* | `L_Square` | 1.43 |
+| Game originals / Locomotion / Step B *(solo)* | `L_StepB` | 0.83 |
+| Game originals / Locomotion / Step F *(solo)* | `L_StepF` | 0.83 |
+| Game originals / Locomotion / Step L *(solo)* | `L_StepL` | 0.83 |
+| Game originals / Locomotion / Step R *(solo)* | `L_StepR` | 0.83 |
+| Game originals / Position idles / BROKEN | `S_BROKEN` | 1.43 |
+| Game originals / Position idles / FRONTHEAD | `S_FRONTHEAD` | 1.43 |
+| Game originals / Position idles / NEARFALL | `S_NEARFALL` | 1.43 |
+| Game originals / Position idles / NEUTRAL | `S_NEUTRAL` | 1.43 |
+| Game originals / Position idles / REAR | `S_REAR` | 1.43 |
+| Game originals / Position idles / SINGLE | `S_SINGLE` | 1.43 |
+| Game originals / Position idles / TIE | `S_TIE` | 1.43 |
+| Game originals / Position idles / TOP | `S_TOP` | 1.43 |
+| Game originals / Techniques / Arm Throw Fail | `T_ArmThrow_F` | 1.43 |
+| Game originals / Techniques / Arm Throw Success | `T_ArmThrow_S` | 2.23 |
+| Game originals / Techniques / Body Lock Fail | `T_BodyLock_F` | 1.33 |
+| Game originals / Techniques / Body Lock Success | `T_BodyLock_S` | 2.43 |
+| Game originals / Techniques / Breakdown Fail | `T_Breakdown_F` | 1.13 |
+| Game originals / Techniques / Breakdown Success | `T_Breakdown_S` | 1.23 |
+| Game originals / Techniques / Bridge Turn Fail | `T_BridgeTurn_F` | 1.33 |
+| Game originals / Techniques / Bridge Turn Success | `T_BridgeTurn_S` | 1.73 |
+| Game originals / Techniques / Build Base Fail | `T_BuildBase_F` | 1.03 |
+| Game originals / Techniques / Build Base Success | `T_BuildBase_S` | 1.23 |
+| Game originals / Techniques / Collar Tie Fail | `T_CollarTie_F` | 0.83 |
+| Game originals / Techniques / Collar Tie Success | `T_CollarTie_S` | 0.83 |
+| Game originals / Techniques / Cradle Fail | `T_Cradle_F` | 1.43 |
+| Game originals / Techniques / Cradle Success | `T_Cradle_S` | 2.03 |
+| Game originals / Techniques / Double Leg Fail | `T_DoubleLeg_F` | 1.73 |
+| Game originals / Techniques / Double Leg Success | `T_DoubleLeg_S` | 2.23 |
+| Game originals / Techniques / Duck Under Fail | `T_DuckUnder_F` | 1.33 |
+| Game originals / Techniques / Duck Under Success | `T_DuckUnder_S` | 1.63 |
+| Game originals / Techniques / Front Cradle Fail | `T_FrontCradle_F` | 1.63 |
+| Game originals / Techniques / Front Cradle Success | `T_FrontCradle_S` | 2.03 |
+| Game originals / Techniques / Go Behind Fail | `T_GoBehind_F` | 1.33 |
+| Game originals / Techniques / Go Behind Success | `T_GoBehind_S` | 1.83 |
+| Game originals / Techniques / Granby Roll Fail | `T_GranbyRoll_F` | 1.43 |
+| Game originals / Techniques / Granby Roll Success | `T_GranbyRoll_S` | 1.93 |
+| Game originals / Techniques / Half Nelson Fail | `T_HalfNelson_F` | 1.33 |
+| Game originals / Techniques / Half Nelson Success | `T_HalfNelson_S` | 1.73 |
+| Game originals / Techniques / Hand Fight Fail | `T_HandFight_F` | 1.13 |
+| Game originals / Techniques / Hand Fight Success | `T_HandFight_S` | 1.23 |
+| Game originals / Techniques / Knee Tap Fail | `T_KneeTap_F` | 1.33 |
+| Game originals / Techniques / Knee Tap Success | `T_KneeTap_S` | 2.03 |
+| Game originals / Techniques / Mat Return Fail | `T_MatReturn_F` | 1.23 |
+| Game originals / Techniques / Mat Return Success | `T_MatReturn_S` | 1.73 |
+| Game originals / Techniques / Pin Pressure Fail | `T_PinPressure_F` | 1.43 |
+| Game originals / Techniques / Pin Pressure Success | `T_PinPressure_S` | 1.83 |
+| Game originals / Techniques / Posture Out Fail | `T_PostureOut_F` | 1.13 |
+| Game originals / Techniques / Posture Out Success | `T_PostureOut_S` | 1.33 |
+| Game originals / Techniques / Re Shot Fail | `T_ReShot_F` | 1.13 |
+| Game originals / Techniques / Re Shot Success | `T_ReShot_S` | 1.33 |
+| Game originals / Techniques / Run The Pipe Fail | `T_RunThePipe_F` | 1.23 |
+| Game originals / Techniques / Run The Pipe Success | `T_RunThePipe_S` | 1.93 |
+| Game originals / Techniques / Single Leg Fail | `T_SingleLeg_F` | 1.63 |
+| Game originals / Techniques / Single Leg Success | `T_SingleLeg_S` | 1.23 |
+| Game originals / Techniques / Sit Out Switch Fail | `T_SitOutSwitch_F` | 1.53 |
+| Game originals / Techniques / Sit Out Switch Success | `T_SitOutSwitch_S` | 2.03 |
+| Game originals / Techniques / Snapdown Fail | `T_Snapdown_F` | 1.13 |
+| Game originals / Techniques / Snapdown Success | `T_Snapdown_S` | 1.13 |
+| Game originals / Techniques / Sprawl Fail | `T_Sprawl_F` | 1.13 |
+| Game originals / Techniques / Sprawl Success | `T_Sprawl_S` | 1.33 |
+| Game originals / Techniques / Stand Up Fail | `T_StandUp_F` | 1.43 |
+| Game originals / Techniques / Stand Up Success | `T_StandUp_S` | 1.33 |
+| Game originals / Techniques / Switch To Double Fail | `T_SwitchToDouble_F` | 1.63 |
+| Game originals / Techniques / Switch To Double Success | `T_SwitchToDouble_S` | 2.03 |
+| Game originals / Techniques / Tie Single Leg Fail | `T_TieSingleLeg_F` | 1.73 |
+| Game originals / Techniques / Tie Single Leg Success | `T_TieSingleLeg_S` | 1.23 |
+| Game originals / Techniques / Whizzer Fail | `T_Whizzer_F` | 1.13 |
+| Game originals / Techniques / Whizzer Success | `T_Whizzer_S` | 1.33 |
+| Game originals / Techniques / Wrist Tilt Fail | `T_WristTilt_F` | 1.33 |
+| Game originals / Techniques / Wrist Tilt Success | `T_WristTilt_S` | 2.03 |

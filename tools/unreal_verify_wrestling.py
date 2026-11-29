@@ -1,11 +1,11 @@
 """
 Verifies exported wrestling clips against the editor: imports the sampled clips of verify.json (written by
-`node tools/me.mjs export --verify <n>`) onto the project skeletons, compares joint positions on three frames with
+`node tools/branch.mjs export --verify <n>`) onto the project skeletons, compares joint positions on three frames with
 the positions the editor solved, reports the largest error, and discards the imported assets (nothing is saved).
 
     UnrealEditor-Cmd.exe <project>.uproject -run=pythonscript -script="<this file>" -unattended -nullrhi -nosplash -stdout
 
-WRESTLING_DIR overrides the folder that holds verify.json (default: <this file>/../Wrestling).
+WRESTLING_DIR overrides the folder that holds verify.json (default: <this file>/../Branch).
 """
 import json
 import os
@@ -13,7 +13,7 @@ import os
 import unreal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = (os.environ.get("WRESTLING_DIR") or os.path.join(os.path.dirname(HERE), "Wrestling")).replace("\\", "/")
+SRC = (os.environ.get("WRESTLING_DIR") or os.path.join(os.path.dirname(HERE), "Branch")).replace("\\", "/")
 DEST = "/Game/__WrestlingVerify"
 SKELETON = {"Male": "/Game/Characters/Male/SK_Male_Skeleton", "Female": "/Game/Characters/Female/SK_Female_Skeleton"}
 lib = unreal.AnimationLibrary

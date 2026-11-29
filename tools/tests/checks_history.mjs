@@ -7,7 +7,7 @@
 //
 // Prints one PASS or FAIL line per check; the exit code is 1 when a check fails or a section stops early.
 // The editor is opened from the file system (file://), as a user opens it, on Characters/SK_Male.fbx and
-// Characters/SK_Female.fbx with Wrestling/Projects/Male/T_KneeTap_R_S.motion.json.
+// Characters/SK_Female.fbx with tools/tests/fixtures/T_KneeTap_R_S.motion.json.
 import { Browser, WORK, ANIM, EDITOR_URL } from '../cdp.mjs';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -16,7 +16,7 @@ import { pathToFileURL } from 'node:url';
 const PORT = +(process.env.MOTION_PORT || 9831);
 const DB = 'motion-editor.history';
 const PROJECT_KEY = 'motion-editor.project.v1';
-const readProject = name => JSON.parse(fs.readFileSync(path.join(ANIM, 'Wrestling', 'Projects', 'Male', name + '.motion.json'), 'utf8'));
+const readProject = name => JSON.parse(fs.readFileSync(path.join(ANIM, 'tools', 'tests', 'fixtures', name + '.motion.json'), 'utf8'));
 const fileUrl = (...parts) => pathToFileURL(path.join(ANIM, ...parts)).href;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const shot = name => path.join(WORK, 'shots', name);

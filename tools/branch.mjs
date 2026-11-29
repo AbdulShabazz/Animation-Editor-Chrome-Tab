@@ -1,0 +1,552 @@
+#!/usr/bin/env node
+// Branch library: one paired clip per entry of the animation branch (tools/branch_tree.mjs), exported at 60 fps
+// with Anim Notifies into Branch/<Series>/<Move>/<Sex>/.
+//
+//   node tools/branch.mjs list [--missing]                       the tree and the clip of every entry
+//   node tools/branch.mjs export [--only <text>] [--series <text>] [--spec <id,id>] [--sex Male|Female|both] [--tabs 4]
+//                                [--out Branch] [--no-sheets] [--new]     bake and write the library
+//   node tools/branch.mjs index [--out Branch]                   rewrite INDEX.md and manifest.json from what is on disk
+//   node tools/branch.mjs bake <file.motion.json> --to "<Series>/<Move>" [--sex Male]
+//                                                                export a project saved from the editor into its folder
+//   node tools/branch.mjs game [--from Existing] [--only <text>]   re-export the game's own clips at 60 fps into the library
+//
+// --only keeps entries whose path contains the text (case-insensitive); --series keeps series by name; --new keeps
+// entries whose folder has no entry.json yet; --existing keeps the clips of the older set, --branch those written for the
+// branch. Every clip keeps its duration and is baked at 60 fps (key times are rescaled, nothing is retimed).
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { ANIM } from './cdp.mjs';
+import { Session, applyClip } from './session.mjs';
+import { buildMove, clipNames } from './dsl.mjs';
+import { TREE, flatten, folderOf } from './branch_tree.mjs';
+
+const argv = process.argv.slice(2), cmd = argv.shift(), opt = {};
+const files = [];
+for (let i = 0; i < argv.length; i++) {
+  if (argv[i].startsWith('--')) { const k = argv[i].slice(2); opt[k] = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true; }
+  else files.push(argv[i]);
+}
+const OUT = path.join(ANIM, opt.out || 'Branch');
+export const FPS = 60, MIN_SECONDS = 0;      // MIN_SECONDS above 0 would retime shorter clips to that length; durations stay as authored
+// Techniques of which the game already had a short clip under another name (Existing/<sex>/<name>_A.fbx).
+const GAME_CLIP = { SingleLegShot: 'T_SingleLeg', DoubleLegShot: 'T_DoubleLeg', CollarTieUp: 'T_CollarTie', FrontHeadlockGoBehind: 'T_GoBehind',
+  BodyLockInsideTrip: 'T_BodyLock', NeckBridge: 'T_BridgeTurn', Pinfall: 'T_PinPressure', SnapdownDouble: 'T_Snapdown', WinnerSuccess: 'L_Celebrate',
+  WinnerFail: 'L_Dejected', NeutralIdleMovement: 'L_Idle' };
+
+// ---------------------------------------------------------------- specs
+async function loadSpecs() {
+  const root = path.join(ANIM, 'moves'), specs = new Map(), errors = [];
+  for (const fam of fs.readdirSync(root).sort()) {
+    const dir = path.join(root, fam);
+    if (!fs.statSync(dir).isDirectory()) continue;
+    for (const f of fs.readdirSync(dir).sort()) {
+      if (!f.endsWith('.mjs') || f === 'poses.mjs' || f.startsWith('_')) continue;
+      const file = path.join(dir, f);
+      try {
+        const m = await import(pathToFileURL(file).href);
+        const list = m.default ? (Array.isArray(m.default) ? m.default : [m.default]) : Object.values(m).filter(v => v && v.kind);
+        for (const spec of list) {
+          if (specs.has(spec.id)) errors.push(`duplicate id ${spec.id}: ${file} and ${specs.get(spec.id).file}`);
+          else specs.set(spec.id, { spec, file: path.relative(ANIM, file).replace(/\\/g, '/'), family: fam });
+        }
+      } catch (err) { errors.push(`${fam}/${f}: ${err.message.split('\n')[0]}`); }
+    }
+  }
+  return { specs, errors };
+}
+
+// Entries of the tree plus one series for the clips that the branch does not name: whole techniques, and the other
+// side of a sided technique that the PNG lists without a side.
+function allEntries(specs) {
+  const entries = flatten(TREE), used = new Set();
+  const isMirrored = (sp, side) => (side ? (sp.side ? side !== sp.side : side === 'L') : false);
+  for (const en of entries) { const hit = specs.get(en.spec); if (hit) used.add(`${en.spec}|${hit.spec.kind === 'single' ? 'C' : en.tag}|${isMirrored(hit.spec, en.side)}`); }
+  for (const [id, { spec }] of specs) {
+    const title = spec.name || id, tags = spec.kind === 'single' ? [['C', '']] : [['S', ' Success'], ['F', ' Fail']];
+    for (const side of spec.side ? ['L', 'R'] : ['']) for (const [tag, word] of tags) {
+      if (used.has(`${id}|${tag}|${isMirrored(spec, side)}`)) continue;
+      const label = `${title}${side ? (side === 'L' ? ' Left' : ' Right') : ''}${word}`, leaf = folderOf(label), top = folderOf(title);
+      entries.push({ label, next: '', spec: id, tag, side, extra: true, series: 'Not in the branch', path: leaf === top ? ['Not in the branch', top] : ['Not in the branch', top, leaf] });
+    }
+  }
+  // A technique without a side also has a mirror image (the older set exported it as <clip>_Mirror).
+  for (const [id, { spec }] of specs) {
+    if (spec.side) continue;
+    const title = spec.name || id, tags = spec.kind === 'single' ? [['C', '']] : [['S', ' Success'], ['F', ' Fail']];
+    for (const [tag, word] of tags) {
+      const label = `${title} (mirror image)${word}`;
+      entries.push({ label, next: '', spec: id, tag, side: '', mirror: true, extra: true, series: 'Mirror images', path: ['Mirror images', folderOf(title), folderOf(label)] });
+    }
+  }
+  return entries;
+}
+
+function resolve(en, specs) {
+  const hit = specs.get(en.spec);
+  if (!hit) return null;
+  const sp = hit.spec, tag = sp.kind === 'single' ? 'C' : en.tag;
+  if (sp.kind !== 'single' && tag !== 'S' && tag !== 'F') return null;
+  const mirrored = en.mirror ? true : en.side ? (sp.side ? en.side !== sp.side : en.side === 'L') : false;
+  return { ...hit, tag, mirrored, clip: clipNames(sp, mirrored)[tag], isNew: hit.family.startsWith('br_'),
+    endsOn: tag === 'F' ? (sp.failTo || null) : (sp.to || null), from: sp.from || null };
+}
+
+const resultOf = en => {
+  const t = en.label;
+  if (/Scrap (Success|Succeed)/i.test(t)) return 'ScrapSuccess';
+  if (/Scrap Fail/i.test(t)) return 'ScrapFail';
+  if (/Scrap Stalemate/i.test(t)) return 'ScrapStalemate';
+  if (/Scrap$/i.test(t)) return 'Scrap';
+  if (/Succe/i.test(t)) return 'Success';
+  if (/Fail/i.test(t)) return 'Fail';
+  return 'Done';
+};
+// Who is on top on the last frame, from the end position of the spec: 'A', 'B' or null (standing, or unknown).
+const onTopOf = r => {
+  const t = String(r.endsOn || '').toUpperCase();
+  if (!/^(TOP|BROKEN|NEARFALL|PARTERRE|GUT|LACE|FRONTHEAD|TD_STAND)|HOLD|RIDE|ARMBAR|CHANCERY|FIREMANS/.test(t)) return null;
+  return /\bA (BOTTOM|HELD|UNDER|UNDERNEATH|ON THE BACK|ON HIS BACK|FLAT)\b|\(A[^)]*(BOTTOM|HELD|UNDER|BACK)/.test(t) ? 'B' : 'A';
+};
+// Who wins the hold. A performs the named technique: Success is A's, Fail is B's. A clip with one outcome, and the
+// two outcomes of a stalemate, go to the wrestler who ends on top; a clip that ends on the feet has no winner then.
+const winnerOf = (en, r) => {
+  const res = resultOf(en);
+  if (/Stalemate/i.test(en.label) || res === 'Scrap') return onTopOf(r) || 'none';
+  if (res === 'Success' || res === 'ScrapSuccess') return 'A';
+  if (res === 'Fail' || res === 'ScrapFail') return 'B';
+  return 'none';
+};
+// Entries whose Fail and Success lead to the same place: there the label alone says who wins, so the winner must end on top.
+const pairKey = en => en.path.slice(0, -1).join('/') + '|' + en.label.replace(/\s*(Success|Succeed|Succes|Fail)$/i, '');
+function sameNextPairs(entries) {
+  const groups = new Map(), out = new Set();
+  for (const en of entries) { if (!/(Success|Succeed|Succes|Fail)$/i.test(en.label)) continue; const k = pairKey(en); groups.set(k, [...(groups.get(k) || []), en]); }
+  for (const list of groups.values()) if (list.length === 2 && list[0].next && list[0].next === list[1].next) for (const en of list) out.add(en.path.join('/'));
+  return out;
+}
+const pascal = s => s.replace(/[^A-Za-z0-9]+/g, ' ').trim().split(' ').map(w => w[0].toUpperCase() + w.slice(1)).join('');
+const swapLR = s => s.replace(/\b(left|right)\b/gi, m => { const o = m.toLowerCase() === 'left' ? 'right' : 'left'; return m[0] === m[0].toUpperCase() ? o[0].toUpperCase() + o.slice(1) : o; });
+
+// ---------------------------------------------------------------- list
+function statusOf(en, r, dir) {
+  if (!r) return 'MISSING';
+  const done = fs.existsSync(path.join(dir, 'entry.json'));
+  return (r.isNew ? 'new' : 'existing') + (done ? '' : ', not exported');
+}
+async function list() {
+  const { specs, errors } = await loadSpecs(), entries = allEntries(specs);
+  let missing = 0;
+  for (const en of entries) {
+    const r = resolve(en, specs), dir = path.join(OUT, ...en.path);
+    if (!r) missing++;
+    if (opt.missing && r) continue;
+    console.log(`${en.path.join(' / ')}\t(${en.next || '-'})\t${r ? r.clip : en.spec + ' ' + en.tag + ' ' + (en.side || '')}\t${statusOf(en, r, dir)}`);
+  }
+  for (const e of errors) console.log('SPEC ERROR ' + e);
+  console.log(`${entries.length} entries, ${missing} without a clip source, ${specs.size} specs`);
+}
+
+// ---------------------------------------------------------------- export
+// Runs inside the editor page: timing, notifies. Returns what it did.
+const PAGE_PREPARE = `(job => {
+  const e = window.__editor, api = e.api, p = e.app.project;
+  for (const n of api.notifies()) api.removeNotify(n.id);
+  p.name = job.clip; p.take = ""; e.io.store.commit("settings");
+  const seconds = p.length / p.fps, short = job.minSeconds > 0 && seconds < job.minSeconds - 1e-6;
+  const t = api.setTiming(short ? { fps: job.fps, frames: Math.round(job.minSeconds * job.fps) + 1, fit: "retime" } : { fps: job.fps, keep: "duration" });
+  if (!t.ok) throw new Error("timing: " + t.error);
+  const q = e.app.project, L = q.length, marks = (q.markers || []).slice().sort((a, b) => a.f - b.f), br = marks.find(m => m.kind === "branch");
+  const add = n => { const r = api.addNotify(n); if (!r) throw new Error("notify refused: " + n.name); };
+  if (br && br.f > 0 && br.f < L) {
+    add({ name: "Phase_Setup", f: 0, dur: br.f, track: "Phases", color: "#5fb878", payload: { phase: "Setup" } });
+    add({ name: "Phase_" + job.phase, f: br.f, dur: L - br.f, track: "Phases", color: "#5fb878", payload: { phase: job.phase } });
+    add({ name: "Branch", f: br.f, track: "Flow", payload: { technique: job.technique, label: br.name } });
+    // Response windows: the frames in which each wrestler's player (or the NPC) can still decide the branch. Both close on
+    // the boundary. The performer's opens with the clip, the opponent's once the attack can be read (40 % of the setup),
+    // unless the spec gives its own frames in "window".
+    const win = { A: job.window && job.window.A || [0, br.f], B: job.window && job.window.B || [Math.round(br.f * 0.4), br.f] };
+    for (const id of ["A", "B"]) {
+      const f0 = Math.max(0, Math.min(win[id][0], br.f - 1)), f1 = Math.max(f0 + 1, Math.min(win[id][1], br.f));
+      add({ name: "BranchWindow_" + id, f: f0, dur: f1 - f0, track: "Windows", char: id, color: "#e06c9f",
+        payload: { window: "branch", wrestler: id, role: id === "A" ? "performer" : "opponent", closes: "Branch", technique: job.technique } });
+    }
+  }
+  const used = new Set();
+  for (const m of marks) {
+    if (m.kind === "branch") continue;
+    let name = job.pascal(job.mirrored ? job.swapLR(m.name) : m.name) || "Event";
+    for (let i = 2, b = name; used.has(name); i++) name = b + i;
+    used.add(name);
+    add({ name, f: m.f, track: "Events", color: "#4db6e6", payload: { label: m.name } });
+  }
+  add({ name: "Outcome_" + job.result, f: Math.max(0, L - job.outcomeLead), track: "Flow",
+    payload: { series: job.series, entry: job.entry, result: job.result, winner: job.winner, winnerRole: job.winner === "A" ? "performer" : job.winner === "B" ? "opponent" : "none",
+      next: job.next, endsOn: job.endsOn, technique: job.technique } });
+  return { timing: t, retimed: short, sourceSeconds: seconds, notifies: api.notifies().length };
+})`;
+
+async function exportAll() {
+  const { specs, errors } = await loadSpecs();
+  for (const e of errors) console.log('SPEC ERROR ' + e);
+  const only = opt.only ? String(opt.only).toLowerCase() : null, ser = opt.series ? String(opt.series).toLowerCase() : null;
+  const sexList = opt.sex === 'both' || !opt.sex ? ['Male', 'Female'] : [opt.sex], nTabs = +(opt.tabs || 4), sheets = !opt['no-sheets'];
+  const jobs = [], skipped = [];
+  for (const en of allEntries(specs)) {
+    const full = en.path.join(' / ').toLowerCase();
+    if (only && !full.includes(only)) continue;
+    if (ser && !en.path[0].toLowerCase().includes(ser)) continue;
+    if (opt.spec && !String(opt.spec).split(',').includes(en.spec)) continue;      // --spec A,B: entries served by these spec ids
+    if (opt.new && fs.existsSync(path.join(OUT, ...en.path, 'entry.json'))) continue;
+    const r = resolve(en, specs);
+    if (!r) { skipped.push(en); continue; }
+    if ((opt.existing && r.isNew) || (opt.branch && !r.isNew)) continue;      // --existing: the old set only; --branch: the br_ families only
+    jobs.push({ en, r });
+  }
+  console.log(`${jobs.length} entries to export for ${sexList.join(' and ')}; ${skipped.length} have no clip source yet`);
+  const results = new Map(), failed = [], t0 = Date.now(), verify = [], every = +(opt.verify || 0);
+  let counter = 0;
+  const s = await Session.start();
+  try {
+    await Promise.all(sexList.flatMap(sex => {
+      const queue = jobs.slice();
+      return Array.from({ length: Math.min(nTabs, Math.max(1, queue.length)) }, async (_, i) => {
+        const page = await s.tab(sex, sex + i);
+        for (let job; (job = queue.shift());) {
+          const { en, r } = job, key = en.path.join('/');
+          try {
+            const clip = buildMove(r.spec, sex)[r.tag];
+            await applyClip(page, clip);
+            if (r.mirrored) await page.eval('window.__editor.api.mirror()');
+            // the part after the boundary: a single clip takes it from its label (a Fail written as a single is a defense)
+            const res = resultOf(en), phase = r.tag === 'S' ? 'FollowThrough' : r.tag === 'F' ? 'Defense' : res === 'Fail' ? 'Defense' : res === 'Success' ? 'FollowThrough' : 'Scrap';
+            const arg = { clip: r.clip, fps: FPS, minSeconds: MIN_SECONDS, phase, technique: r.spec.id, mirrored: r.mirrored, result: res,
+              series: en.series, entry: en.png || en.label, next: en.next || '', endsOn: r.endsOn || '', outcomeLead: 6, winner: winnerOf(en, r),
+              window: r.spec.window ? Object.fromEntries(Object.entries(r.spec.window).map(([k, v]) => [k, v.map(f => Math.round(f * FPS / 30))])) : null };
+            const prep = await page.eval(`${PAGE_PREPARE}({ ...${JSON.stringify(arg)}, pascal: ${pascal.toString()}, swapLR: ${swapLR.toString()} })`);
+            const ex = await page.eval('window.__editor.api.exportClip({ step: 1 })');
+            const dir = path.join(OUT, ...en.path, sex);
+            fs.rmSync(dir, { recursive: true, force: true });
+            fs.mkdirSync(dir, { recursive: true });
+            const files = {};
+            for (const id of ['A', 'B']) { files[id] = `${r.clip}_${id}.fbx`; fs.writeFileSync(path.join(dir, files[id]), ex.files[id + '.fbx']); }
+            const sidecar = Object.keys(ex.files).find(k => k.endsWith('.notifies.json'));
+            if (sidecar) {
+              // the sidecar names the FBX files as they are written here
+              const doc = JSON.parse(ex.files[sidecar]);
+              doc.file = `${r.clip}.notifies.json`;
+              for (const c of doc.characters || []) if (files[c.id]) c.fbx = files[c.id];
+              files.notifies = doc.file;
+              fs.writeFileSync(path.join(dir, files.notifies), JSON.stringify(doc, null, 1));
+            }
+            files.project = `${r.clip}.motion.json`;
+            fs.writeFileSync(path.join(dir, files.project), JSON.stringify(ex.project));
+            if (sheets && sex === 'Male') {
+              const n = 8, L = ex.meta.frameCount - 1, b = ex.meta.markers.find(k => k.kind === 'branch');
+              const fr = Array.from({ length: n }, (_, k) => Math.round(k * L / (n - 1)));
+              if (b) { let k = 0; fr.forEach((x, j) => { if (Math.abs(x - b.frame) < Math.abs(fr[k] - b.frame)) k = j; }); if (k > 0 && k < n - 1) fr[k] = b.frame; }
+              const data = await page.eval('window.__editor.api.sheet(' + JSON.stringify({ frames: fr, views: [/A bottom|A held/.test(r.from || '') ? 'profileR' : 'profile'], cellW: 300, cols: n, overlay: false,
+                title: `${en.path.join(' / ')}   ${r.clip}   ${ex.meta.frameCount} frames at ${ex.meta.fps} fps   ${ex.meta.duration.toFixed(2)} s` }) + ')');
+              fs.writeFileSync(path.join(OUT, ...en.path, 'sheet.png'), Buffer.from(data.split(',')[1], 'base64'));
+            }
+            const meta = ex.meta, branch = meta.markers.find(k => k.kind === 'branch'), byType = {};
+            for (const v of meta.validation) byType[v.type] = (byType[v.type] || 0) + 1;
+            const rel = [...en.path, sex].join('/');
+            if (every && counter++ % every === 0) {
+              // expected joint positions in each actor's own space, Unreal component axes (x, z, y of the editor)
+              const fr = [0, Math.round(meta.frameCount / 2), meta.frameCount - 1], exp = {};
+              for (const f of fr) {
+                const pr = await page.eval('window.__editor.api.probe(' + f + ')');
+                exp[f] = Object.fromEntries(pr.chars.map(c => [c.id, Object.fromEntries(Object.entries(c.joints).map(([n, p]) => { const o = c.id === 'A' ? [p[0], p[1], p[2] + 70] : [-p[0], p[1], -(p[2] - 70)]; return [n, [o[0], o[2], o[1]]]; }))]));
+              }
+              verify.push({ clip: r.clip, sex, files: { A: rel + '/' + files.A, B: rel + '/' + files.B }, expected: exp });
+            }
+            const rec = results.get(key) || { en, r, sexes: {} };
+            rec.sexes[sex] = {
+              files: Object.fromEntries(Object.entries(files).map(([k, v]) => [k, rel + '/' + v])), fps: meta.fps, frames: meta.frameCount, duration: meta.duration,
+              boundaryFrame: branch ? branch.frame : null, boundaryTime: branch ? branch.time : null, phases: meta.phases, markers: meta.markers, contacts: meta.contacts,
+              notifies: meta.notifies || [], start: Object.fromEntries(meta.characters.map(c => [c.id, c.startOffset.unreal])), validation: byType,
+              retimed: prep.retimed, sourceSeconds: +prep.sourceSeconds.toFixed(4),
+            };
+            results.set(key, rec);
+          } catch (err) { failed.push({ entry: key, sex, error: String(err.message || err).split('\n')[0] }); }
+        }
+      });
+    }));
+  } finally { await s.close(); }
+  for (const { en, r, sexes } of results.values()) {
+    const first = Object.values(sexes)[0];
+    fs.writeFileSync(path.join(OUT, ...en.path, 'entry.json'), JSON.stringify({
+      series: en.series, entry: en.label, png: en.png || en.label, inPng: !en.extra, next: en.next || null, path: en.path.join('/'),
+      clip: r.clip, technique: r.spec.id, title: r.spec.name || r.spec.id, source: r.file, family: r.family, kind: r.tag === 'S' ? 'success' : r.tag === 'F' ? 'defense' : 'single',
+      side: en.side || r.spec.side || null, mirrored: r.mirrored, actor: r.spec.actor || 'A', from: r.from, endsOn: r.endsOn, result: resultOf(en), winner: winnerOf(en, r), onTop: onTopOf(r),
+      origin: r.isNew ? 'new' : 'existing set',
+      gameClip: GAME_CLIP[r.spec.id] || null, fps: first.fps, frames: first.frames, duration: first.duration, retimed: first.retimed, sourceSeconds: first.sourceSeconds,
+      notifies: first.notifies.map(n => ({ name: n.name, type: n.type, time: n.time, duration: n.duration, track: n.track })), sexes,
+    }, null, 1));
+  }
+  console.log(`exported ${results.size} entries (${[...results.values()].reduce((a, v) => a + Object.keys(v.sexes).length * 2, 0)} FBX) in ${((Date.now() - t0) / 1000).toFixed(0)} s; failed ${failed.length}; without source ${skipped.length}`);
+  for (const f of failed.slice(0, 40)) console.log('   FAILED ' + JSON.stringify(f));
+  if (failed.length) process.exitCode = 2;
+  if (every) { fs.writeFileSync(path.join(OUT, 'verify.json'), JSON.stringify(verify)); console.log(`verify.json: ${verify.length} sampled clips`); }
+  await index(specs);
+}
+
+// ---------------------------------------------------------------- index: INDEX.md, manifest.json, clips.csv
+const NEXT_POS = { 'Neutral': ['NEUTRAL'], 'Top / Down': ['TOP', 'BROKEN'], 'Top / Bottom': ['TOP', 'BROKEN'], 'Near-Pin': ['NEARFALL'], 'Pin Series': ['BROKEN'], 'Reversal Series': ['TOP'],
+  'Mat Return Series': ['REAR'], 'Stalemate': ['OVER_UNDER', 'FRONTHEAD'] };
+const endMatches = (next, endsOn) => { const want = NEXT_POS[next]; return !want || !endsOn ? null : want.some(w => endsOn.toUpperCase().startsWith(w)); };
+
+const csvRow = (rec, sex, v) => [rec.series, rec.entry, rec.next || '', rec.clip, sex, rec.origin, rec.source, v.fps, v.frames, v.duration, v.boundaryFrame ?? '', rec.from || '', rec.endsOn || '',
+  v.notifies.map(n => n.name).join(' '), v.files.A, v.files.B || '', Object.entries(v.validation).map(([k, n]) => k + ':' + n).join(' ')];
+
+async function index(specsIn) {
+  const specs = specsIn || (await loadSpecs()).specs, entries = allEntries(specs);
+  const md = ['# Branch library', '', 'One folder per series of `Animation_Branch.png`, one folder per move, `Male/` and `Female/` inside it.',
+    'Each sex folder holds `<clip>_A.fbx` (the wrestler who performs the technique), `<clip>_B.fbx` (the opponent), `<clip>.notifies.json` and `<clip>.motion.json` (the editable project).',
+    '`sheet.png` shows eight frames of the male clip. `entry.json` records the source, timing and notifies.', '',
+    'Status: **existing** = the clip was in the set and was re-exported; **new** = written for the branch; **MISSING** = no clip yet.',
+    '"Ends on" is the position of the last frame. It is bold where it differs from the position that the parenthesis of the PNG asks for.',
+    '"Winner" is who wins the hold: A performs the named technique, so Success is A and Fail is B. Where Fail and Success of a move lead to the same place, the winner must end on top; **not on top** marks the clips that break this.', ''];
+  // manifest.json: `clips` names every clip once (the import list of tools/unreal_import_wrestling.py), `entries` every folder
+  const clips = [], solo = [], gameOriginals = [], entriesOut = [], seenClip = new Set(), csv = [['series', 'entry', 'next', 'clip', 'sex', 'status', 'source', 'fps', 'frames', 'seconds', 'boundaryFrame', 'from', 'endsOn', 'notifies', 'fileA', 'fileB', 'problems']];
+  const counts = { total: 0, png: 0, existing: 0, new: 0, missing: 0, exported: 0, mismatch: 0, winnerNotOnTop: 0 }, samePairs = sameNextPairs(entries);
+  let lastSeries = null, lastParent = null;
+  const seriesMeta = new Map();
+  const collect = (list, p) => { for (const s of list) { const q = [...p, folderOf(s.series)]; seriesMeta.set(q.join('/'), s); if (s.children) collect(s.children, q); } };
+  collect(TREE, []);
+  for (const en of entries) {
+    const r = resolve(en, specs), dir = path.join(OUT, ...en.path), ej = path.join(dir, 'entry.json');
+    const rec = fs.existsSync(ej) ? JSON.parse(fs.readFileSync(ej, 'utf8')) : null;
+    // the series folder is the longest prefix of the path that names a series
+    let sp = en.path.slice(0, 1);
+    for (let i = en.path.length - 1; i >= 1; i--) if (seriesMeta.has(en.path.slice(0, i).join('/'))) { sp = en.path.slice(0, i); break; }
+    const sKey = sp.join('/');
+    if (sKey !== lastSeries) {
+      const sm = seriesMeta.get(sKey);
+      md.push('', `${'#'.repeat(Math.min(4, 1 + sp.length))} ${sp.join(' / ')}`, '');
+      if (sm && sm.note) md.push(sm.note, '');
+      if (sm && sm.links && sm.links.length) md.push(`Leads to: ${sm.links.join(', ')}.`, '');
+      md.push('| Entry | Next | Clip | Status | Seconds | Ends on | Winner |', '| --- | --- | --- | --- | --- | --- | --- |');
+      lastSeries = sKey;
+    }
+    counts.total++; if (!en.extra) counts.png++;
+    const depth = en.path.length - sp.length - 1, name = `${'↳ '.repeat(Math.max(0, depth))}${en.label}${en.extra ? ' *(not in the PNG)*' : ''}${en.png ? ` *(PNG: "${en.png}")*` : ''}`;
+    let status = 'MISSING', secs = '', ends = '', win = '';
+    if (r) {
+      status = r.isNew ? 'new' : 'existing'; counts[status]++;
+      if (GAME_CLIP[r.spec.id]) status += ` (the game had ${GAME_CLIP[r.spec.id]})`;
+      const ok = endMatches(en.next, r.endsOn);
+      ends = r.endsOn ? (ok === false ? `**${r.endsOn}**` : r.endsOn) : '';
+      if (ok === false) counts.mismatch++;
+      const w = winnerOf(en, r), top = onTopOf(r);
+      win = w === 'none' ? '' : w;
+      if (samePairs.has(en.path.join('/')) && top && w !== 'none' && top !== w) { win += ' **not on top**'; counts.winnerNotOnTop++; }
+      if (rec) { counts.exported++; secs = rec.duration.toFixed(2) + (rec.retimed ? ` (was ${rec.sourceSeconds.toFixed(2)})` : ''); } else status += ', not exported';
+    } else if (rec) { status = 'made in the editor'; counts.exported++; counts.manual = (counts.manual || 0) + 1; secs = rec.duration.toFixed(2); }
+    else counts.missing++;
+    md.push(`| ${name} | ${en.next || ''} | ${r ? '`' + r.clip + '`' : ''} | ${status} | ${secs} | ${ends} | ${win} |`);
+    if (rec) for (const [sex, v] of Object.entries(rec.sexes)) {
+      entriesOut.push({ series: rec.series, entry: rec.entry, next: rec.next, path: rec.path, clip: rec.clip, sex, inPng: rec.inPng, origin: rec.origin, files: v.files });
+      if (seenClip.has(rec.clip + '|' + sex)) { csv.push(csvRow(rec, sex, v)); continue; }
+      seenClip.add(rec.clip + '|' + sex);
+      clips.push({ clip: rec.clip, technique: rec.technique, title: rec.title, family: rec.family, sex, side: rec.side, mirrored: rec.mirrored, kind: rec.kind, actor: rec.actor,
+        from: rec.from, to: rec.endsOn, series: rec.series, entry: rec.entry, next: rec.next, path: rec.path, origin: rec.origin, files: v.files, fps: v.fps, frames: v.frames, duration: v.duration,
+        boundaryFrame: v.boundaryFrame, boundaryTime: v.boundaryTime, phases: v.phases, markers: v.markers, contacts: v.contacts, notifies: v.notifies, start: v.start, validation: v.validation });
+      csv.push(csvRow(rec, sex, v));
+    }
+  }
+  // clips baked by hand into folders that the tree does not name (node tools/branch.mjs bake)
+  const known = new Set(entries.map(en => en.path.join('/'))), manual = [];
+  const scan = (dir, parts) => {
+    for (const d of fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }) : []) {
+      if (!d.isDirectory() || d.name === 'Male' || d.name === 'Female' || d.name === 'original 30 fps') continue;
+      const p = [...parts, d.name], ej = path.join(dir, d.name, 'entry.json');
+      if (fs.existsSync(ej) && !known.has(p.join('/'))) manual.push({ p, rec: JSON.parse(fs.readFileSync(ej, 'utf8')) });
+      scan(path.join(dir, d.name), p);
+    }
+  };
+  scan(OUT, []);
+  for (const [title, pick, key] of [['Game originals', m => m.rec.origin === 'game original', 'game'], ['Made in the editor, in folders that the branch does not name', m => m.rec.origin !== 'game original', 'manual']]) {
+    const rows = manual.filter(pick);
+    if (!rows.length) continue;
+    md.push('', `## ${title}`, '');
+    if (key === 'game') md.push('The clips that were in the game, imported from `Existing/` and baked at 60 fps with their duration unchanged. `original 30 fps/` in each sex folder holds the files as Unreal exported them. A clip marked solo has one wrestler.', '');
+    md.push('| Folder | Clip | Seconds |', '| --- | --- | --- |');
+    for (const { p, rec } of rows) {
+      md.push(`| ${p.join(' / ')}${rec.solo ? ' *(solo)*' : ''} | \`${rec.clip}\` | ${rec.duration.toFixed(2)} |`);
+      counts[key] = (counts[key] || 0) + 1;
+      for (const [sex, v] of Object.entries(rec.sexes)) csv.push(csvRow(rec, sex, v));
+      for (const [sex, v] of Object.entries(rec.sexes)) (rec.solo ? solo : key === 'game' ? gameOriginals : clips).push({ clip: rec.clip, technique: rec.technique, title: rec.title, family: rec.family, sex, side: null, mirrored: false, kind: rec.kind,
+        actor: 'A', from: null, to: null, series: rec.series, entry: rec.entry, next: null, path: rec.path, origin: rec.origin, files: v.files, fps: v.fps, frames: v.frames, duration: v.duration,
+        boundaryFrame: v.boundaryFrame, boundaryTime: v.boundaryTime, phases: v.phases, markers: v.markers, contacts: v.contacts, notifies: v.notifies, start: v.start, validation: v.validation });
+    }
+  }
+  md.splice(8, 0, '', `Entries: ${counts.total} (${counts.png} of the PNG, ${counts.total - counts.png} further clips of the set). Existing: ${counts.existing}. New: ${counts.new}. Missing: ${counts.missing}. Exported: ${counts.exported}. End position differs from the PNG: ${counts.mismatch}. Winner not on top: ${counts.winnerNotOnTop}.`);
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'INDEX.md'), md.join('\n') + '\n');
+  fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify({ generator: 'Motion Editor 1.2 / tools/branch.mjs export', fps: FPS, rootMotion: false,
+    convention: 'Actor roots are static: A at X=-70 facing +X, B at X=+70 facing -X (Unreal axes, cm). A performs the technique. Files are relative to this folder. "clips" names every clip once; "entries" names every folder of the branch, and the same clip can serve several entries. "gameOriginals" are the clips that were in the game, "solo" those of them with one wrestler.',
+    counts, clips, entries: entriesOut, gameOriginals, solo }, null, 1));
+  fs.writeFileSync(path.join(OUT, 'clips.csv'), csv.map(row => row.map(v => (/[",]/.test(String(v)) ? JSON.stringify(String(v)) : v)).join(',')).join('\n') + '\n');
+  console.log(`index: ${JSON.stringify(counts)}`);
+}
+
+// ---------------------------------------------------------------- bake: a project saved from the editor
+// Loads <file.motion.json> (top bar Save), bakes it at 60 fps and writes the FBX pair, the notifies sidecar and the
+// project into Branch/<Series>/<Move>/<Sex>/. The project must have been made on the character of --sex.
+async function bake() {
+  const file = files[0], to = opt.to, sex = opt.sex || 'Male';
+  if (!file || !to || to === true) throw new Error('usage: node tools/branch.mjs bake <file.motion.json> --to "<Series>/<Move>" [--sex Male|Female]');
+  const project = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8')), parts = String(to).split(/[\\/]+/).map(folderOf).filter(Boolean);
+  const s = await Session.start();
+  try {
+    const page = await s.tab(sex);
+    await page.eval(`window.__editor.api.setProject(${JSON.stringify(project)}, { frame: 0 })`);
+    const t = await page.eval(`(() => { const api = window.__editor.api, now = api.timing(); return now.fps === ${FPS} ? { ok: true, ...now } : api.setTiming({ fps: ${FPS}, keep: "duration" }); })()`);
+    if (!t.ok) throw new Error('timing: ' + t.error);
+    const name = await page.eval('window.__editor.app.project.name'), clip = folderOf(name).replace(/ /g, '_');
+    const ex = await page.eval('window.__editor.api.exportClip({ step: 1 })'), dir = path.join(OUT, ...parts, sex), out = {};
+    fs.mkdirSync(dir, { recursive: true });
+    for (const id of ['A', 'B']) { out[id] = `${clip}_${id}.fbx`; fs.writeFileSync(path.join(dir, out[id]), ex.files[id + '.fbx']); }
+    const sidecar = Object.keys(ex.files).find(k => k.endsWith('.notifies.json'));
+    if (sidecar) {
+      const doc = JSON.parse(ex.files[sidecar]);
+      doc.file = `${clip}.notifies.json`;
+      for (const c of doc.characters || []) if (out[c.id]) c.fbx = out[c.id];
+      out.notifies = doc.file; fs.writeFileSync(path.join(dir, out.notifies), JSON.stringify(doc, null, 1));
+    }
+    out.project = `${clip}.motion.json`; fs.writeFileSync(path.join(dir, out.project), JSON.stringify(ex.project));
+    const meta = ex.meta, branch = meta.markers.find(k => k.kind === 'branch'), byType = {}, rel = [...parts, sex].join('/');
+    for (const v of meta.validation) byType[v.type] = (byType[v.type] || 0) + 1;
+    const ej = path.join(OUT, ...parts, 'entry.json'), prev = fs.existsSync(ej) ? JSON.parse(fs.readFileSync(ej, 'utf8')) : null;
+    const rec = prev && prev.origin === 'made in the editor' ? prev : { series: parts[0], entry: parts[parts.length - 1], png: parts[parts.length - 1], inPng: true, next: null, path: parts.join('/'),
+      clip, technique: clip, title: name, source: path.relative(ANIM, path.resolve(file)).replace(/\\/g, '/'), family: 'manual', kind: branch ? 'branch' : 'single', side: null, mirrored: false,
+      actor: 'A', from: null, endsOn: null, origin: 'made in the editor', gameClip: null, sexes: {} };
+    Object.assign(rec, { fps: meta.fps, frames: meta.frameCount, duration: meta.duration, retimed: false, sourceSeconds: meta.duration,
+      notifies: (meta.notifies || []).map(n => ({ name: n.name, type: n.type, time: n.time, duration: n.duration, track: n.track })) });
+    rec.sexes[sex] = { files: Object.fromEntries(Object.entries(out).map(([k, v]) => [k, rel + '/' + v])), fps: meta.fps, frames: meta.frameCount, duration: meta.duration,
+      boundaryFrame: branch ? branch.frame : null, boundaryTime: branch ? branch.time : null, phases: meta.phases, markers: meta.markers, contacts: meta.contacts,
+      notifies: meta.notifies || [], start: Object.fromEntries(meta.characters.map(c => [c.id, c.startOffset.unreal])), validation: byType, retimed: false, sourceSeconds: meta.duration };
+    fs.writeFileSync(ej, JSON.stringify(rec, null, 1));
+    console.log(`${clip}: ${meta.frameCount} frames at ${meta.fps} fps, ${meta.duration.toFixed(3)} s, ${(meta.notifies || []).length} notifies, problems ${JSON.stringify(byType)}`);
+    console.log('written to ' + path.relative(ANIM, dir).replace(/\\/g, '/'));
+    if (!(meta.notifies || []).length) console.log('NOTE: the project has no Anim Notifies (Markers & Notifies tab, N).');
+    if (meta.duration < 2 - 1e-6 || meta.duration > 3 + 1e-6) console.log('NOTE: the clip is not 2 to 3 s long.');
+  } finally { await s.close(); }
+  await index();
+}
+
+// ---------------------------------------------------------------- game: the clips that were in the game (Existing/)
+// The game's own clips are binary FBX exported from Unreal, one file per wrestler at 30 fps. Each pair is imported
+// into the editor (exact fit: stock controls plus FK residuals), keeps its duration, and is baked at 60 fps with an
+// Outcome notify. The files as Unreal exported them are copied next to the result ("original 30 fps").
+const GAME_GROUP = { L: 'Locomotion', S: 'Position idles', T: 'Techniques' };
+const words = s => s.replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+function gameEntry(stem) {
+  const m = /^T_(.+)_([SF])$/.exec(stem);
+  if (m) return { group: GAME_GROUP.T, label: `${words(m[1])} ${m[2] === 'S' ? 'Success' : 'Fail'}`, result: m[2] === 'S' ? 'Success' : 'Fail' };
+  return { group: GAME_GROUP[stem[0]] || 'Other', label: words(stem.slice(2)), result: 'Done' };
+}
+const PAGE_IMPORT = `(async job => {
+  const e = window.__editor, api = e.api, out = { fit: [] };
+  for (const [ci, url] of job.urls.entries()) {
+    const buf = await (await fetch(url)).arrayBuffer();
+    const clips = await e.io.clipIo.clipsFromFile(new File([buf], url.split("/").pop()), ci);
+    if (!clips.length) throw new Error("no animation in " + url);
+    e.io.clips.quickLoad(clips[0]);
+    const li = api.fbxRoundTrip().lastImport || {}, res = li.residual || {};
+    out.fit.push({ maxPos: res.maxPos ?? null, maxRot: res.maxRot ?? null, clipFps: clips[0].fps, clipLength: clips[0].length });
+  }
+  for (const n of api.notifies()) api.removeNotify(n.id);
+  const p = e.app.project;
+  p.name = job.clip; p.take = ""; e.io.store.commit("settings");
+  out.source = { fps: p.fps, length: p.length };
+  const t = api.setTiming({ fps: job.fps, keep: "duration" });
+  if (!t.ok) throw new Error("timing: " + t.error);
+  const L = e.app.project.length;
+  if (!api.addNotify({ name: "Outcome_" + job.result, f: Math.max(0, L - 6), track: "Flow", payload: { series: "Game originals", entry: job.entry, result: job.result, winner: job.result === "Success" ? "A" : job.result === "Fail" ? "B" : "none", winnerRole: job.result === "Success" ? "performer" : job.result === "Fail" ? "opponent" : "none", technique: job.clip } })) throw new Error("notify refused");
+  out.timing = t;
+  return out;
+})`;
+
+async function game() {
+  const src = path.join(ANIM, opt.from || 'Existing'), sexList = opt.sex && opt.sex !== 'both' ? [opt.sex] : ['Male', 'Female'], root = 'Game originals';
+  const { buildClip } = await import('./dsl.mjs'), { NA, NB } = await import('./poses_base.mjs');
+  const only = opt.only ? String(opt.only).toLowerCase() : null, failed = [], results = new Map(), t0 = Date.now();
+  const s = await Session.start();
+  try {
+    await Promise.all(sexList.map(async sex => {
+      const dir = path.join(src, sex);
+      if (!fs.existsSync(dir)) return;
+      const page = await s.tab(sex), stems = new Map();
+      for (const f of fs.readdirSync(dir).sort()) {
+        if (!f.toLowerCase().endsWith('.fbx')) continue;
+        const stem = f.replace(/\.fbx$/i, '').replace(/_[AB]$/, ''), it = stems.get(stem) || {};
+        it[/_A\.fbx$/i.test(f) ? 'A' : /_B\.fbx$/i.test(f) ? 'B' : 'solo'] = f;
+        stems.set(stem, it);
+      }
+      // a clean pair on the neutral position, so that every import starts from the actor roots at x = -70 and +70
+      const reset = buildClip({ name: 'reset', keys: [[0, NA, NB], [30, NA, NB]], sex });
+      for (const [stem, it] of stems) {
+        if (only && !stem.toLowerCase().includes(only)) continue;
+        const g = gameEntry(stem), parts = [root, g.group, folderOf(g.label)], key = parts.join('/');
+        try {
+          const pairFiles = it.A && it.B ? [it.A, it.B] : [it.solo || it.A || it.B], solo = pairFiles.length === 1;
+          await applyClip(page, reset);
+          const urls = pairFiles.map(f => pathToFileURL(path.join(dir, f)).href);
+          const prep = await page.eval(`${PAGE_IMPORT}(${JSON.stringify({ urls, clip: stem, fps: FPS, result: g.result, entry: g.label })})`);
+          const ex = await page.eval('window.__editor.api.exportClip({ step: 1 })');
+          const out = path.join(OUT, ...parts, sex), files = {};
+          fs.rmSync(out, { recursive: true, force: true });
+          fs.mkdirSync(path.join(out, 'original 30 fps'), { recursive: true });
+          for (const f of pairFiles) fs.copyFileSync(path.join(dir, f), path.join(out, 'original 30 fps', f));
+          if (solo) { files.A = `${stem}.fbx`; fs.writeFileSync(path.join(out, files.A), ex.files['A.fbx']); }
+          else for (const id of ['A', 'B']) { files[id] = `${stem}_${id}.fbx`; fs.writeFileSync(path.join(out, files[id]), ex.files[id + '.fbx']); }
+          const sidecar = Object.keys(ex.files).find(k => k.endsWith('.notifies.json'));
+          if (sidecar) {
+            const doc = JSON.parse(ex.files[sidecar]);
+            doc.file = `${stem}.notifies.json`;
+            doc.characters = (doc.characters || []).filter(c => files[c.id]);
+            for (const c of doc.characters) c.fbx = files[c.id];
+            files.notifies = doc.file; fs.writeFileSync(path.join(out, files.notifies), JSON.stringify(doc, null, 1));
+          }
+          files.project = `${stem}.motion.json`; fs.writeFileSync(path.join(out, files.project), JSON.stringify(ex.project));
+          if (sex === 'Male' && !opt['no-sheets']) {
+            const n = 8, L = ex.meta.frameCount - 1, fr = Array.from({ length: n }, (_, k) => Math.round(k * L / (n - 1)));
+            const data = await page.eval('window.__editor.api.sheet(' + JSON.stringify({ frames: fr, views: ['profile'], cellW: 300, cols: n, overlay: false,
+              title: `${parts.join(' / ')}   ${stem}   ${ex.meta.frameCount} frames at ${ex.meta.fps} fps   ${ex.meta.duration.toFixed(2)} s` }) + ')');
+            fs.writeFileSync(path.join(OUT, ...parts, 'sheet.png'), Buffer.from(data.split(',')[1], 'base64'));
+          }
+          const meta = ex.meta, byType = {}, rel = [...parts, sex].join('/');
+          for (const v of meta.validation) byType[v.type] = (byType[v.type] || 0) + 1;
+          const rec = results.get(key) || { parts, stem, g, solo, sexes: {} };
+          rec.sexes[sex] = { files: Object.fromEntries(Object.entries(files).map(([k, v]) => [k, rel + '/' + v])), originals: pairFiles.map(f => rel + '/original 30 fps/' + f),
+            fps: meta.fps, frames: meta.frameCount, duration: meta.duration, boundaryFrame: null, boundaryTime: null, phases: meta.phases, markers: meta.markers, contacts: meta.contacts,
+            notifies: meta.notifies || [], start: Object.fromEntries(meta.characters.map(c => [c.id, c.startOffset.unreal])), validation: byType, retimed: false,
+            sourceSeconds: +(prep.source.length / prep.source.fps).toFixed(4), sourceFps: prep.source.fps, fit: prep.fit };
+          results.set(key, rec);
+        } catch (err) { failed.push({ clip: stem, sex, error: String(err.message || err).split('\n')[0] }); }
+      }
+    }));
+  } finally { await s.close(); }
+  let worst = 0;
+  for (const { parts, stem, g, solo, sexes } of results.values()) {
+    const first = Object.values(sexes)[0];
+    for (const v of Object.values(sexes)) for (const f of v.fit) worst = Math.max(worst, f.maxPos || 0);
+    fs.writeFileSync(path.join(OUT, ...parts, 'entry.json'), JSON.stringify({ series: root, entry: g.label, png: g.label, inPng: false, next: null, path: parts.join('/'), clip: stem, technique: stem,
+      title: g.label, source: `Existing/<sex>/${stem}${solo ? '' : '_A|_B'}.fbx`, family: 'game', kind: g.result === 'Success' ? 'success' : g.result === 'Fail' ? 'defense' : 'single', side: null, mirrored: false,
+      actor: 'A', from: null, endsOn: null, origin: 'game original', solo, gameClip: stem, fps: first.fps, frames: first.frames, duration: first.duration, retimed: false, sourceSeconds: first.sourceSeconds,
+      notifies: first.notifies.map(n => ({ name: n.name, type: n.type, time: n.time, duration: n.duration, track: n.track })), sexes }, null, 1));
+  }
+  console.log(`game originals: ${results.size} clips re-exported at ${FPS} fps in ${((Date.now() - t0) / 1000).toFixed(0)} s; failed ${failed.length}; largest fit error ${worst.toFixed(4)} cm`);
+  for (const f of failed.slice(0, 40)) console.log('   FAILED ' + JSON.stringify(f));
+  if (failed.length) process.exitCode = 2;
+  const man = path.join(src, 'unreal_export_manifest.json');
+  if (fs.existsSync(man)) { fs.mkdirSync(path.join(OUT, root), { recursive: true }); fs.copyFileSync(man, path.join(OUT, root, 'unreal_export_manifest.json')); }
+  await index();
+}
+
+const run = { list, export: exportAll, index: () => index(), bake, game }[cmd];
+if (!run) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 12).join('\n')); process.exit(1); }
+run().catch(e => { console.error(e.stack || e); process.exit(1); });

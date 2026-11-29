@@ -7,7 +7,7 @@
 //
 // Prints one PASS or FAIL line per check; the exit code is 1 when a check fails or a section stops early.
 // The checks run on Characters/SK_Male.fbx (second tab: SK_Female.fbx at 60 fps) with the sample project
-// Wrestling/Projects/Male/T_KneeTap_R_S (30 fps, frames 0 to 48, keys on frames 0 4 7 10 14 18 26 34 41 48).
+// tools/tests/fixtures/T_KneeTap_R_S (30 fps, frames 0 to 48, keys on frames 0 4 7 10 14 18 26 34 41 48).
 // Screenshots of the Tracks tab are written to <MOTION_WORK>/shots/tracks-*.png.
 import { Browser, WORK, ANIM } from '../cdp.mjs';
 import path from 'node:path';
@@ -18,7 +18,7 @@ const PORT = +(process.env.MOTION_PORT || 9431);
 const CLIP_KEY = 'motion-editor.poseclip.v1';
 const SHOTS = path.join(WORK, 'shots');
 
-const readProject = name => JSON.parse(fs.readFileSync(path.join(ANIM, 'Wrestling', 'Projects', 'Male', name + '.motion.json'), 'utf8'));
+const readProject = name => JSON.parse(fs.readFileSync(path.join(ANIM, 'tools', 'tests', 'fixtures', name + '.motion.json'), 'utf8'));
 const fileUrl = (...parts) => pathToFileURL(path.join(ANIM, ...parts)).href;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 

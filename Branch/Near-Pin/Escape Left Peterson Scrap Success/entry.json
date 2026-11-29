@@ -1,0 +1,878 @@
+{
+ "series": "Near-Pin",
+ "entry": "Escape Left Peterson Scrap Success",
+ "png": "Escape Left Peterson Scrap Success",
+ "inPng": true,
+ "next": "Top / Down",
+ "path": "Near-Pin/Escape Left Peterson Scrap Success",
+ "clip": "T_EscapePetersonScrap_L_S",
+ "technique": "EscapePetersonScrap",
+ "title": "Scramble out of the Peterson hold",
+ "source": "moves/br_peterson/EscapePetersonScrap.mjs",
+ "family": "br_peterson",
+ "kind": "success",
+ "side": "L",
+ "mirrored": true,
+ "actor": "A",
+ "from": "PETERSON_HOLD (A held)",
+ "endsOn": "TOP",
+ "result": "ScrapSuccess",
+ "winner": "A",
+ "onTop": "A",
+ "origin": "new",
+ "gameClip": null,
+ "fps": 60,
+ "frames": 125,
+ "duration": 2.0667,
+ "retimed": false,
+ "sourceSeconds": 2.0667,
+ "notifies": [
+  {
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.666667,
+   "track": "Phases"
+  },
+  {
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.666667,
+   "track": "Windows"
+  },
+  {
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.266667,
+   "duration": 0.4,
+   "track": "Windows"
+  },
+  {
+   "name": "Bridge",
+   "type": "notify",
+   "time": 0.4,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "Phase_FollowThrough",
+   "type": "state",
+   "time": 0.666667,
+   "duration": 1.4,
+   "track": "Phases"
+  },
+  {
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.666667,
+   "duration": 0,
+   "track": "Flow"
+  },
+  {
+   "name": "Break",
+   "type": "notify",
+   "time": 0.766667,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "Scramble",
+   "type": "notify",
+   "time": 1.133333,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "Control",
+   "type": "notify",
+   "time": 1.4,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "Outcome_ScrapSuccess",
+   "type": "notify",
+   "time": 1.966667,
+   "duration": 0,
+   "track": "Flow"
+  }
+ ],
+ "sexes": {
+  "Female": {
+   "files": {
+    "A": "Near-Pin/Escape Left Peterson Scrap Success/Female/T_EscapePetersonScrap_L_S_A.fbx",
+    "B": "Near-Pin/Escape Left Peterson Scrap Success/Female/T_EscapePetersonScrap_L_S_B.fbx",
+    "notifies": "Near-Pin/Escape Left Peterson Scrap Success/Female/T_EscapePetersonScrap_L_S.notifies.json",
+    "project": "Near-Pin/Escape Left Peterson Scrap Success/Female/T_EscapePetersonScrap_L_S.motion.json"
+   },
+   "fps": 60,
+   "frames": 125,
+   "duration": 2.0667,
+   "boundaryFrame": 40,
+   "boundaryTime": 0.6667,
+   "phases": [
+    {
+     "name": "Setup",
+     "startFrame": 0,
+     "endFrame": 40,
+     "startTime": 0,
+     "endTime": 0.6667
+    },
+    {
+     "name": "Follow-through",
+     "startFrame": 40,
+     "endFrame": 124,
+     "startTime": 0.6667,
+     "endTime": 2.0667,
+     "clamped": true
+    }
+   ],
+   "markers": [
+    {
+     "name": "Bridge",
+     "kind": "event",
+     "frame": 24,
+     "sourceFrame": 24,
+     "time": 0.4
+    },
+    {
+     "name": "Follow-through",
+     "kind": "branch",
+     "frame": 40,
+     "sourceFrame": 40,
+     "time": 0.6667
+    },
+    {
+     "name": "Break",
+     "kind": "event",
+     "frame": 46,
+     "sourceFrame": 46,
+     "time": 0.7667
+    },
+    {
+     "name": "Scramble",
+     "kind": "event",
+     "frame": 68,
+     "sourceFrame": 68,
+     "time": 1.1333
+    },
+    {
+     "name": "Control",
+     "kind": "event",
+     "frame": 84,
+     "sourceFrame": 84,
+     "time": 1.4
+    }
+   ],
+   "contacts": [
+    {
+     "name": "Right hand pushing the shoulder",
+     "curveName": "hand_r_Right_hand_pushing_the_shoulder",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "upperarm_r",
+     "startFrame": 0,
+     "endFrame": 40,
+     "startTime": 0,
+     "endTime": 0.6667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right arm lifts inside the thigh",
+     "curveName": "hand_r_Right_arm_lifts_inside_the_thigh",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "thigh_r",
+     "startFrame": 0,
+     "endFrame": 40,
+     "startTime": 0,
+     "endTime": 0.6667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand traps the wrist at the waist",
+     "curveName": "hand_l_Left_hand_traps_the_wrist_at_the_waist",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_l",
+     "targetCharacter": "A",
+     "targetBone": "hand_l",
+     "startFrame": 0,
+     "endFrame": 40,
+     "startTime": 0,
+     "endTime": 0.6667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on the back",
+     "curveName": "hand_r_Right_hand_on_the_back",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "chest",
+     "startFrame": 52,
+     "endFrame": 54,
+     "startTime": 0.8667,
+     "endTime": 0.9,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left arm around the waist",
+     "curveName": "hand_l_Left_arm_around_the_waist",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "pelvis",
+     "startFrame": 84,
+     "endFrame": 108,
+     "startTime": 1.4,
+     "endTime": 1.8,
+     "easeInFrames": 8,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on the elbow",
+     "curveName": "hand_r_Right_hand_on_the_elbow",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "upperarm_r",
+     "startFrame": 94,
+     "endFrame": 108,
+     "startTime": 1.5667,
+     "endTime": 1.8,
+     "easeInFrames": 8,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    }
+   ],
+   "notifies": [
+    {
+     "id": "ntfmx23i4003o",
+     "name": "Phase_Setup",
+     "type": "state",
+     "time": 0,
+     "duration": 0.666667,
+     "frame": 0,
+     "durationFrames": 40,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 40,
+     "track": "Phases",
+     "class": "",
+     "payload": {
+      "phase": "Setup"
+     },
+     "char": null,
+     "color": "#5fb878"
+    },
+    {
+     "id": "ntfmx23i40c3r",
+     "name": "BranchWindow_A",
+     "type": "state",
+     "time": 0,
+     "duration": 0.666667,
+     "frame": 0,
+     "durationFrames": 40,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 40,
+     "track": "Windows",
+     "class": "",
+     "payload": {
+      "window": "branch",
+      "wrestler": "A",
+      "role": "performer",
+      "closes": "Branch",
+      "technique": "EscapePetersonScrap"
+     },
+     "char": "A",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx23i40g3s",
+     "name": "BranchWindow_B",
+     "type": "state",
+     "time": 0.266667,
+     "duration": 0.4,
+     "frame": 16,
+     "durationFrames": 24,
+     "sourceFrame": 16,
+     "sourceDurationFrames": 24,
+     "track": "Windows",
+     "class": "",
+     "payload": {
+      "window": "branch",
+      "wrestler": "B",
+      "role": "opponent",
+      "closes": "Branch",
+      "technique": "EscapePetersonScrap"
+     },
+     "char": "B",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx23i40k3t",
+     "name": "Bridge",
+     "type": "notify",
+     "time": 0.4,
+     "duration": 0,
+     "frame": 24,
+     "durationFrames": 0,
+     "sourceFrame": 24,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Bridge"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23i4033p",
+     "name": "Phase_FollowThrough",
+     "type": "state",
+     "time": 0.666667,
+     "duration": 1.4,
+     "frame": 40,
+     "durationFrames": 84,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 84,
+     "track": "Phases",
+     "class": "",
+     "payload": {
+      "phase": "FollowThrough"
+     },
+     "char": null,
+     "color": "#5fb878"
+    },
+    {
+     "id": "ntfmx23i4073q",
+     "name": "Branch",
+     "type": "notify",
+     "time": 0.666667,
+     "duration": 0,
+     "frame": 40,
+     "durationFrames": 0,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "",
+     "payload": {
+      "technique": "EscapePetersonScrap",
+      "label": "Follow-through"
+     },
+     "char": null,
+     "color": "#f59e0b"
+    },
+    {
+     "id": "ntfmx23i40o3u",
+     "name": "Break",
+     "type": "notify",
+     "time": 0.766667,
+     "duration": 0,
+     "frame": 46,
+     "durationFrames": 0,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Break"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23i40s3v",
+     "name": "Scramble",
+     "type": "notify",
+     "time": 1.133333,
+     "duration": 0,
+     "frame": 68,
+     "durationFrames": 0,
+     "sourceFrame": 68,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Scramble"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23i40w3w",
+     "name": "Control",
+     "type": "notify",
+     "time": 1.4,
+     "duration": 0,
+     "frame": 84,
+     "durationFrames": 0,
+     "sourceFrame": 84,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Control"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23i4103x",
+     "name": "Outcome_ScrapSuccess",
+     "type": "notify",
+     "time": 1.966667,
+     "duration": 0,
+     "frame": 118,
+     "durationFrames": 0,
+     "sourceFrame": 118,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "",
+     "payload": {
+      "series": "Near-Pin",
+      "entry": "Escape Left Peterson Scrap Success",
+      "result": "ScrapSuccess",
+      "winner": "A",
+      "winnerRole": "performer",
+      "next": "Top / Down",
+      "endsOn": "TOP",
+      "technique": "EscapePetersonScrap"
+     },
+     "char": null,
+     "color": "#f59e0b"
+    }
+   ],
+   "start": {
+    "A": {
+     "location": [
+      -70,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "B": {
+     "location": [
+      70,
+      0,
+      0
+     ],
+     "yaw": 180
+    }
+   },
+   "validation": {
+    "intersect": 4,
+    "limit": 1,
+    "reach": 1
+   },
+   "retimed": false,
+   "sourceSeconds": 2.0667
+  },
+  "Male": {
+   "files": {
+    "A": "Near-Pin/Escape Left Peterson Scrap Success/Male/T_EscapePetersonScrap_L_S_A.fbx",
+    "B": "Near-Pin/Escape Left Peterson Scrap Success/Male/T_EscapePetersonScrap_L_S_B.fbx",
+    "notifies": "Near-Pin/Escape Left Peterson Scrap Success/Male/T_EscapePetersonScrap_L_S.notifies.json",
+    "project": "Near-Pin/Escape Left Peterson Scrap Success/Male/T_EscapePetersonScrap_L_S.motion.json"
+   },
+   "fps": 60,
+   "frames": 125,
+   "duration": 2.0667,
+   "boundaryFrame": 40,
+   "boundaryTime": 0.6667,
+   "phases": [
+    {
+     "name": "Setup",
+     "startFrame": 0,
+     "endFrame": 40,
+     "startTime": 0,
+     "endTime": 0.6667
+    },
+    {
+     "name": "Follow-through",
+     "startFrame": 40,
+     "endFrame": 124,
+     "startTime": 0.6667,
+     "endTime": 2.0667,
+     "clamped": true
+    }
+   ],
+   "markers": [
+    {
+     "name": "Bridge",
+     "kind": "event",
+     "frame": 24,
+     "sourceFrame": 24,
+     "time": 0.4
+    },
+    {
+     "name": "Follow-through",
+     "kind": "branch",
+     "frame": 40,
+     "sourceFrame": 40,
+     "time": 0.6667
+    },
+    {
+     "name": "Break",
+     "kind": "event",
+     "frame": 46,
+     "sourceFrame": 46,
+     "time": 0.7667
+    },
+    {
+     "name": "Scramble",
+     "kind": "event",
+     "frame": 68,
+     "sourceFrame": 68,
+     "time": 1.1333
+    },
+    {
+     "name": "Control",
+     "kind": "event",
+     "frame": 84,
+     "sourceFrame": 84,
+     "time": 1.4
+    }
+   ],
+   "contacts": [
+    {
+     "name": "Right hand pushing the shoulder",
+     "curveName": "hand_r_Right_hand_pushing_the_shoulder",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "upperarm_r",
+     "startFrame": 0,
+     "endFrame": 40,
+     "startTime": 0,
+     "endTime": 0.6667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right arm lifts inside the thigh",
+     "curveName": "hand_r_Right_arm_lifts_inside_the_thigh",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "thigh_r",
+     "startFrame": 0,
+     "endFrame": 40,
+     "startTime": 0,
+     "endTime": 0.6667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand traps the wrist at the waist",
+     "curveName": "hand_l_Left_hand_traps_the_wrist_at_the_waist",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_l",
+     "targetCharacter": "A",
+     "targetBone": "hand_l",
+     "startFrame": 0,
+     "endFrame": 40,
+     "startTime": 0,
+     "endTime": 0.6667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on the back",
+     "curveName": "hand_r_Right_hand_on_the_back",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "chest",
+     "startFrame": 52,
+     "endFrame": 54,
+     "startTime": 0.8667,
+     "endTime": 0.9,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left arm around the waist",
+     "curveName": "hand_l_Left_arm_around_the_waist",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "pelvis",
+     "startFrame": 84,
+     "endFrame": 108,
+     "startTime": 1.4,
+     "endTime": 1.8,
+     "easeInFrames": 8,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on the elbow",
+     "curveName": "hand_r_Right_hand_on_the_elbow",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "upperarm_r",
+     "startFrame": 94,
+     "endFrame": 108,
+     "startTime": 1.5667,
+     "endTime": 1.8,
+     "easeInFrames": 8,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    }
+   ],
+   "notifies": [
+    {
+     "id": "ntfmx23i4w34o",
+     "name": "Phase_Setup",
+     "type": "state",
+     "time": 0,
+     "duration": 0.666667,
+     "frame": 0,
+     "durationFrames": 40,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 40,
+     "track": "Phases",
+     "class": "",
+     "payload": {
+      "phase": "Setup"
+     },
+     "char": null,
+     "color": "#5fb878"
+    },
+    {
+     "id": "ntfmx23i4w94r",
+     "name": "BranchWindow_A",
+     "type": "state",
+     "time": 0,
+     "duration": 0.666667,
+     "frame": 0,
+     "durationFrames": 40,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 40,
+     "track": "Windows",
+     "class": "",
+     "payload": {
+      "window": "branch",
+      "wrestler": "A",
+      "role": "performer",
+      "closes": "Branch",
+      "technique": "EscapePetersonScrap"
+     },
+     "char": "A",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx23i4wb4s",
+     "name": "BranchWindow_B",
+     "type": "state",
+     "time": 0.266667,
+     "duration": 0.4,
+     "frame": 16,
+     "durationFrames": 24,
+     "sourceFrame": 16,
+     "sourceDurationFrames": 24,
+     "track": "Windows",
+     "class": "",
+     "payload": {
+      "window": "branch",
+      "wrestler": "B",
+      "role": "opponent",
+      "closes": "Branch",
+      "technique": "EscapePetersonScrap"
+     },
+     "char": "B",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx23i4wd4t",
+     "name": "Bridge",
+     "type": "notify",
+     "time": 0.4,
+     "duration": 0,
+     "frame": 24,
+     "durationFrames": 0,
+     "sourceFrame": 24,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Bridge"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23i4w54p",
+     "name": "Phase_FollowThrough",
+     "type": "state",
+     "time": 0.666667,
+     "duration": 1.4,
+     "frame": 40,
+     "durationFrames": 84,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 84,
+     "track": "Phases",
+     "class": "",
+     "payload": {
+      "phase": "FollowThrough"
+     },
+     "char": null,
+     "color": "#5fb878"
+    },
+    {
+     "id": "ntfmx23i4w74q",
+     "name": "Branch",
+     "type": "notify",
+     "time": 0.666667,
+     "duration": 0,
+     "frame": 40,
+     "durationFrames": 0,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "",
+     "payload": {
+      "technique": "EscapePetersonScrap",
+      "label": "Follow-through"
+     },
+     "char": null,
+     "color": "#f59e0b"
+    },
+    {
+     "id": "ntfmx23i4wf4u",
+     "name": "Break",
+     "type": "notify",
+     "time": 0.766667,
+     "duration": 0,
+     "frame": 46,
+     "durationFrames": 0,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Break"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23i4wh4v",
+     "name": "Scramble",
+     "type": "notify",
+     "time": 1.133333,
+     "duration": 0,
+     "frame": 68,
+     "durationFrames": 0,
+     "sourceFrame": 68,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Scramble"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23i4wj4w",
+     "name": "Control",
+     "type": "notify",
+     "time": 1.4,
+     "duration": 0,
+     "frame": 84,
+     "durationFrames": 0,
+     "sourceFrame": 84,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Control"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx23i4wl4x",
+     "name": "Outcome_ScrapSuccess",
+     "type": "notify",
+     "time": 1.966667,
+     "duration": 0,
+     "frame": 118,
+     "durationFrames": 0,
+     "sourceFrame": 118,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "",
+     "payload": {
+      "series": "Near-Pin",
+      "entry": "Escape Left Peterson Scrap Success",
+      "result": "ScrapSuccess",
+      "winner": "A",
+      "winnerRole": "performer",
+      "next": "Top / Down",
+      "endsOn": "TOP",
+      "technique": "EscapePetersonScrap"
+     },
+     "char": null,
+     "color": "#f59e0b"
+    }
+   ],
+   "start": {
+    "A": {
+     "location": [
+      -70,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "B": {
+     "location": [
+      70,
+      0,
+      0
+     ],
+     "yaw": 180
+    }
+   },
+   "validation": {
+    "intersect": 6,
+    "limit": 1
+   },
+   "retimed": false,
+   "sourceSeconds": 2.0667
+  }
+ }
+}
