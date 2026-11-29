@@ -1,0 +1,369 @@
+// Authoring library: paired wrestling poses -> Motion Editor clips.
+//
+// Conventions (identical to NCWChampionships/Tools/blender/poses.py, which produced the
+// existing clips, so new clips chain with the current eight positions):
+//   pair space   x = forward (from A's corner toward B's), y = A's left, z = up; cm at 178 cm height
+//   actor roots  static: A at x = -R facing +x (yaw 0), B at x = +R facing -x (yaw 180); R = 70
+//   travel       carried by the pelvis; the root bone never moves (no root motion)
+//   time         frames at 30 fps
+//
+// A pose is a plain object made with P({...}); D(pose, {...}) derives a variant.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+export const R = 70;
+export const FPS = 30;
+export const SEX = { Male: { k: 1.0, rig: 'rig_male.json' }, Female: { k: 168 / 178, rig: 'rig_female.json' } };
+
+// ------------------------------------------------------------------ math (editor axes: x left, y up, z forward)
+const RAD = Math.PI / 180, DEG = 180 / Math.PI;
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const len = a => Math.hypot(a[0], a[1], a[2]);
+const norm = (a, f = [0, 1, 0]) => { const l = len(a); return l > 1e-9 ? mul(a, 1 / l) : f.slice(); };
+const lerp3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const perp = (v, n, alt) => {                      // component of v perpendicular to unit n, normalised
+  const d = dot(v, n), p = [v[0] - n[0] * d, v[1] - n[1] * d, v[2] - n[2] * d];
+  if (len(p) < 1e-6) return alt ? perp(alt, n) : perp(Math.abs(n[1]) < .9 ? [0, 1, 0] : [1, 0, 0], n);
+  return norm(p);
+};
+const qmul = (r, e) => [r[3] * e[0] + r[0] * e[3] + r[1] * e[2] - r[2] * e[1], r[3] * e[1] - r[0] * e[2] + r[1] * e[3] + r[2] * e[0],
+  r[3] * e[2] + r[0] * e[1] - r[1] * e[0] + r[2] * e[3], r[3] * e[3] - r[0] * e[0] - r[1] * e[1] - r[2] * e[2]];
+const qconj = q => [-q[0], -q[1], -q[2], q[3]];
+const qrot = (q, v) => {
+  const [x, y, z, w] = q, c = w * v[0] + y * v[2] - z * v[1], h = w * v[1] + z * v[0] - x * v[2], u = w * v[2] + x * v[1] - y * v[0], f = -x * v[0] - y * v[1] - z * v[2];
+  return [c * w + f * -x + h * -z - u * -y, h * w + f * -y + u * -x - c * -z, u * w + f * -z + c * -y - h * -x];
+};
+const qX = d => [Math.sin(d * RAD / 2), 0, 0, Math.cos(d * RAD / 2)];
+const qY = d => [0, Math.sin(d * RAD / 2), 0, Math.cos(d * RAD / 2)];
+const qZ = d => [0, 0, Math.sin(d * RAD / 2), Math.cos(d * RAD / 2)];
+const qAxis = (a, rad) => { const s = Math.sin(rad / 2); return [a[0] * s, a[1] * s, a[2] * s, Math.cos(rad / 2)]; };
+const qEuler = e => qmul(qmul(qY(e[1]), qX(e[0])), qZ(e[2]));           // editor order: turn(Y) * lean(X) * tilt(Z)
+const qAngle = (a, b) => 2 * Math.acos(clamp(Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]), 0, 1)) * DEG;
+const qslerp = (a, b, t) => {
+  let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3], c = b;
+  if (d < 0) { d = -d; c = [-b[0], -b[1], -b[2], -b[3]]; }
+  if (d > .9995) { const q = [0, 1, 2, 3].map(i => a[i] + (c[i] - a[i]) * t), l = Math.hypot(...q); return q.map(v => v / l); }
+  const th = Math.acos(d), s = Math.sin(th), wa = Math.sin((1 - t) * th) / s, wb = Math.sin(t * th) / s;
+  return [0, 1, 2, 3].map(i => a[i] * wa + c[i] * wb);
+};
+const eulerOf = q => {                                                  // inverse of qEuler, degrees [lean, turn, tilt]
+  const [e, t, n, i] = q, s = 1 - 2 * (t * t + n * n), a = 2 * (e * n + t * i), l = 2 * (e * t + n * i), c = 1 - 2 * (e * e + n * n),
+    h = 2 * (t * n - e * i), u = 2 * (e * n - t * i), d = 1 - 2 * (e * e + t * t), p = Math.asin(-clamp(h, -1, 1));
+  let x, m;
+  if (Math.abs(h) < .9999999) { x = Math.atan2(a, d); m = Math.atan2(l, c); } else { x = Math.atan2(-u, s); m = 0; }
+  return [p * DEG, x * DEG, m * DEG];
+};
+const near = (v, ref) => v - 360 * Math.round((v - ref) / 360);
+// Euler triple equivalent to e that is closest to prev (keeps curves continuous through turns and rolls).
+const eulerNear = (e, prev) => {
+  if (!prev) return e;
+  const a = e.map((v, i) => near(v, prev[i])), b = [180 - e[0], e[1] + 180, e[2] + 180].map((v, i) => near(v, prev[i]));
+  const cost = x => Math.abs(x[0] - prev[0]) + Math.abs(x[1] - prev[1]) + Math.abs(x[2] - prev[2]);
+  return cost(a) <= cost(b) ? a : b;
+};
+const E = v => [v[1], v[2], v[0]];                                      // pair (fwd,left,up) -> editor (left,up,fwd)
+const r3 = v => v.map(x => +x.toFixed(3));
+
+// ------------------------------------------------------------------ poses
+const DEFAULTS = {
+  base: [0, 0], yaw: 0, pel: [0, 0, 72], pitch: 30, twist: 0, roll: 0, spine: 25, stw: 0, sbend: 0, head: -35, hyaw: 0, htilt: 0,
+  hL: [42, 16, 92], hR: [42, -16, 92], fL: [16, 17, 14], fR: [-14, -17, 14], fpL: 0, fpR: 0, fyL: 12, fyR: -12,
+  kL: null, kR: null, eL: null, eR: null, kpL: null, kpR: null, shL: 0, shR: 0, wL: [0, 0, 0], wR: [0, 0, 0],
+};
+/** New pose. Unspecified fields take the neutral stance values. */
+export const P = (o = {}) => ({ ...DEFAULTS, ...o });
+/** Variant of a pose. */
+export const D = (p, o = {}) => ({ ...p, ...o });
+/** Hand target on the opponent: bone name and an offset in pair space (fwd, left, up), cm. Held as a grip. */
+export const O = (bone, off = [0, 0, 0], opt = {}) => ({ on: bone, off, ...opt });
+/** The same pose seen from the other side of the pair (used to give B a pose written for A). */
+export function rot180(p) {
+  const q = { ...p, base: [-p.base[0], -p.base[1]], yaw: p.yaw + 180 };
+  for (const k of ['hL', 'hR']) if (q[k] && q[k].on) q[k] = { ...q[k], off: [-q[k].off[0], -q[k].off[1], q[k].off[2]] };
+  return q;
+}
+
+const flipSide = n => n.replace(/_(l|r)$/, (m, s) => "_" + (s === "l" ? "r" : "l"));
+/** Left-right mirror image of a pose (same wrestler, same place along x; everything across y is reflected). */
+export function mirror(p) {
+  const v = a => (a ? [a[0], -a[1], ...a.slice(2)] : a);
+  const hand = h => (h && h.on ? { ...h, on: flipSide(h.on), off: v(h.off) } : v(h));
+  const pole = e => (typeof e === "number" ? e : v(e));
+  return {
+    ...p, base: v(p.base), yaw: -p.yaw, pel: v(p.pel), twist: -p.twist, roll: -p.roll, stw: -p.stw, sbend: -p.sbend, hyaw: -p.hyaw, htilt: -p.htilt,
+    hL: hand(p.hR), hR: hand(p.hL), fL: v(p.fR), fR: v(p.fL), fpL: p.fpR, fpR: p.fpL, fyL: -p.fyR, fyR: -p.fyL,
+    kL: v(p.kR), kR: v(p.kL), eL: pole(p.eR), eR: pole(p.eL), kpL: v(p.kpR), kpR: v(p.kpL), shL: p.shR, shR: p.shL, wL: p.wR, wR: p.wL,
+  };
+}
+const ATTACH = {
+  pelvis: 'pelvis', spine_01: 'pelvis', spine_02: 'chest', spine_03: 'chest', chest: 'chest', neck_01: 'neck', neck: 'neck', head: 'head',
+  upperarm_l: 'upperarm_l', upperarm_r: 'upperarm_r', lowerarm_l: 'lowerarm_l', lowerarm_r: 'lowerarm_r', hand_l: 'hand_l', hand_r: 'hand_r',
+  thigh_l: 'thigh_l', thigh_r: 'thigh_r', calf_l: 'calf_l', calf_r: 'calf_r', foot_l: 'foot_l', foot_r: 'foot_r',
+};
+const REF = { chest: 'spine_03', neck: 'neck_01' };
+const EASE = { linear: null, in: [.42, 0, 1, 1], out: [0, 0, .58, 1], inout: [.42, 0, .58, 1], snap: [.1, .9, .2, 1], anticipate: [.5, -.35, .7, 1], hold: 'step' };
+
+const rigCache = {};
+export function loadRig(sex) {
+  if (!rigCache[sex]) {
+    const rig = JSON.parse(fs.readFileSync(path.join(HERE, 'rigs', SEX[sex].rig), 'utf8'));
+    rig.k = SEX[sex].k; rig.sex = sex;
+    rigCache[sex] = rig;
+  }
+  return rigCache[sex];
+}
+
+// two-bone IK, same construction as the editor's solver
+function ik2(S, T, L1, L2, pole, swivel = 0) {
+  const o = sub(T, S), a = len(o), l = a > 1e-6 ? mul(o, 1 / a) : [0, -1, 0], u = clamp(a, Math.abs(L1 - L2) + .01, (L1 + L2) * .9999);
+  let f = perp(pole, l);
+  if (swivel) f = qrot(qAxis(l, swivel), f);
+  const d = clamp((L1 * L1 + u * u - L2 * L2) / (2 * L1 * u), -1, 1), p = Math.sqrt(1 - d * d);
+  return { mid: add(S, add(mul(l, L1 * d), mul(f, L1 * p))), end: add(S, mul(l, u)), short: Math.max(0, a - (L1 + L2)) };
+}
+const swivelBetween = (S, T, pole0, pole1) => {
+  const l = norm(sub(T, S)), f0 = perp(pole0, l), f1 = perp(pole1, l);
+  return Math.atan2(dot(cross(f0, f1), l), dot(f0, f1));
+};
+
+// Resolves one keyed pose of one wrestler to world-space targets and estimated joints.
+function body(rig, ci, p) {
+  const k = rig.k, rest = rig.rest, off = (c, par) => sub(rest[c], rest[par]);
+  const rootPos = [0, 0, ci === 0 ? -R : R], rootYaw = ci === 0 ? 0 : 180, Rroot = qY(rootYaw), Ryaw = qY(p.yaw);
+  const basePos = [p.base[1] * k, 0, p.base[0] * k];
+  const W = v => add(basePos, qrot(Ryaw, mul(E(v), k)));               // body-frame (fwd,left,up) -> world
+  const Qpel = qmul(qmul(qmul(Ryaw, qZ(p.roll)), qX(p.pitch)), qY(p.twist));
+  const torso = [p.spine, p.stw, p.sbend], head = [p.head, p.hyaw, p.htilt];
+  const D1 = qmul(Qpel, qEuler(mul(torso, 1 / 3))), D2 = qmul(Qpel, qEuler(mul(torso, 2 / 3))), D3 = qmul(Qpel, qEuler(torso));
+  const j = { pelvis: W(p.pel) };
+  j.spine_01 = add(j.pelvis, qrot(Qpel, off('spine_01', 'pelvis')));
+  j.spine_02 = add(j.spine_01, qrot(D1, off('spine_02', 'spine_01')));
+  j.spine_03 = add(j.spine_02, qrot(D2, off('spine_03', 'spine_02')));
+  j.neck_01 = add(j.spine_03, qrot(D3, off('neck_01', 'spine_03')));
+  j.head = add(j.neck_01, qrot(qmul(D3, qEuler(mul(head, .4))), off('head', 'neck_01')));
+  const s = { p, ci, rig, k, rootPos, rootYaw, Rroot, Ryaw, W, Qpel, Dchest: D3, torso, head, j, hand: {}, foot: {}, sw: {} };
+  for (const [sd, sign] of [['l', 1], ['r', -1]]) {
+    const S = sd.toUpperCase();
+    j['clavicle_' + sd] = add(j.spine_03, qrot(D3, off('clavicle_' + sd, 'spine_03')));
+    j['upperarm_' + sd] = add(j['clavicle_' + sd], qrot(qmul(D3, qZ(sign * p['sh' + S])), off('upperarm_' + sd, 'clavicle_' + sd)));
+    j['thigh_' + sd] = add(j.pelvis, qrot(Qpel, off('thigh_' + sd, 'pelvis')));
+    // leg
+    const ankle = W(p['f' + S]), fyaw = p.yaw + p['fy' + S], roll = -p['fp' + S];
+    const Rf0 = qY(fyaw), Rf = qmul(Rf0, qX(roll)), bo = rig.ballOff;
+    const T = add(sub(ankle, qrot(Rf0, bo)), qrot(Rf, bo));            // editor foot target that puts the ankle at `ankle`
+    const pole0 = norm(add(add(add(mul(qrot(Qpel, [0, 0, 1]), .5), qrot(Rf0, [0, 0, 1])), qrot(Rroot, [sign * .2, 0, 0])), [0, .15, 0]));
+    const want = p['k' + S] ? qrot(Ryaw, E(p['k' + S])) : qrot(Qpel, [sign * .45, .25, 1]);
+    const hip = j['thigh_' + sd], kneePin = p['kp' + S] ? W([p['kp' + S][0], p['kp' + S][1], p['kp' + S][2] ?? 6]) : null;
+    const poleDes = kneePin ? sub(kneePin, hip) : want;
+    const swRad = swivelBetween(hip, ankle, pole0, poleDes);
+    j['calf_' + sd] = ik2(hip, ankle, rig.leg[0], rig.leg[1], pole0, swRad).mid;
+    j['foot_' + sd] = ankle;
+    s.foot[sd] = { T, fyaw, roll, swivel: -swRad / sign * DEG, kneePin };
+  }
+  return s;
+}
+
+function arms(s, other) {
+  const { p, rig, k, j } = s;
+  s.clamped = [];
+  for (const [sd, sign] of [['l', 1], ['r', -1]]) {
+    const S = sd.toUpperCase(), h = p['h' + S], sh = j['upperarm_' + sd];
+    let T, grip = null;
+    if (h && h.on) {
+      const ref = REF[h.on] || h.on, wOff = mul(E(h.off), k);
+      const anchor = other && other[ref] ? other[ref] : add(sh, qrot(s.Dchest, [0, -10, 30]));
+      T = add(anchor, wOff);
+      grip = { bone: ATTACH[h.on], ref, wOff, key: `${h.on}|${h.off.join(',')}`, name: h.name, blendIn: h.blendIn, blendOut: h.blendOut, extend: h.extend };
+      if (!grip.bone) throw new Error(`O('${h.on}'): unknown bone. Use one of ${Object.keys(ATTACH).join(', ')}`);
+    } else {
+      T = s.W(h);
+      const reach = (rig.arm[0] + rig.arm[1]) * .985, dist = len(sub(T, sh));
+      if (dist > reach) { s.clamped = (s.clamped || []).concat(`${sd === "l" ? "left" : "right"} hand ${(dist - reach).toFixed(0)} cm`); T = add(sh, mul(sub(T, sh), reach / dist)); }
+    }
+    const pole0 = qrot(s.Dchest, norm([sign * .35, -1, -.45]));
+    const e = p['e' + S];
+    let swivel;
+    if (typeof e === 'number') swivel = e;
+    else {
+      const want = e ? qrot(s.Ryaw, E(e)) : qrot(s.Dchest, [sign * .8, -.75, -.35]);
+      swivel = swivelBetween(sh, T, pole0, want) / sign * DEG;
+    }
+    const r = ik2(sh, T, rig.arm[0], rig.arm[1], pole0, sign * swivel * RAD);
+    j['lowerarm_' + sd] = r.mid; j['hand_' + sd] = r.end;
+    s.hand[sd] = { T, grip, swivel, short: r.short };
+  }
+}
+
+const lerpJoints = (a, b, t) => { const o = {}; for (const n in a) o[n] = b[n] ? lerp3(a[n], b[n], t) : a[n]; return o; };
+function jointsAt(keys, f) {
+  if (!keys.length) return null;
+  if (f <= keys[0].f) return keys[0].s.j;
+  if (f >= keys[keys.length - 1].f) return keys[keys.length - 1].s.j;
+  let i = 0;
+  while (keys[i + 1].f < f) i++;
+  return lerpJoints(keys[i].s.j, keys[i + 1].s.j, (f - keys[i].f) / (keys[i + 1].f - keys[i].f));
+}
+
+// ------------------------------------------------------------------ clip builder
+/**
+ * Builds one editor clip.
+ *   keys   [[frame, poseA | null, poseB | null, { ease, easeA, easeB }?], ...]   ascending frames
+ *   marks  [[frame, name, kind?], ...]   kind: 'marker' | 'branch' | 'event'
+ * `ease` names the timing of the motion that ARRIVES at the key: linear (default), in, out, inout, snap, anticipate, hold.
+ */
+export function buildClip({ name, keys, marks = [], sex = 'Male', length }) {
+  const rig = loadRig(sex), track = [[], []];
+  let last = -1;
+  for (const [f, a, b, opt = {}] of keys) {
+    if (!Number.isInteger(f) || f < last) throw new Error(`${name}: key frames must be ascending integers (got ${f} after ${last})`);
+    last = f;
+    [a, b].forEach((p, ci) => {
+      if (!p) return;
+      if (track[ci].length && track[ci][track[ci].length - 1].f === f) throw new Error(`${name}: two keys for ${'AB'[ci]} on frame ${f}`);
+      const ease = opt['ease' + 'AB'[ci]] ?? opt.ease ?? 'linear';
+      if (!(ease in EASE) && !Array.isArray(ease)) throw new Error(`${name}: unknown ease "${ease}"`);
+      track[ci].push({ f, p, ease, s: body(rig, ci, p) });
+    });
+  }
+  for (const ci of [0, 1]) if (!track[ci].length || track[ci][0].f !== 0) throw new Error(`${name}: both wrestlers need a key on frame 0`);
+  // arms: two passes, so that hands placed on the opponent see the opponent's estimated joints
+  for (let pass = 0; pass < 2; pass++) for (const ci of [0, 1]) for (const key of track[ci]) arms(key.s, pass ? jointsAt(track[1 - ci], key.f) : null);
+
+  const total = length ?? Math.max(track[0][track[0].length - 1].f, track[1][track[1].length - 1].f);
+  const chars = [], contacts = [], warnings = [];
+  for (const ci of [0, 1]) {
+    const ch = {}, tr = track[ci], put = (id, f, v, e) => { (ch[id] = ch[id] || { keys: [] }).keys.push(e == null ? { f, v } : { f, v, e }); };
+    const s0 = tr[0].s, local = (s, w) => r3(qrot(qconj(s.Rroot), sub(w, s.rootPos)));
+    let prevE = null;
+    const prevFy = { l: null, r: null }, prevSw = { hl: null, hr: null, fl: null, fr: null };
+    // swivels are angles: take the turn nearest to the previous key so an elbow or knee never swings the long way round
+    const turn = (id, v) => (prevSw[id] = prevSw[id] == null ? near(v, 0) : near(v, prevSw[id]));
+    tr.forEach((key, i) => {
+      const { f, s } = key, p = s.p, nx = tr[i + 1];
+      const e = nx ? (Array.isArray(nx.ease) ? nx.ease : EASE[nx.ease]) : null;      // the editor stores timing on the earlier key
+      const rest = s.rig.restPelvis;
+      put('pelvis.pos', f, r3(sub(qrot(qconj(s.Rroot), sub(s.j.pelvis, s.rootPos)), rest)), e);
+      put('torso.rot', f, r3(s.torso), e); put('head.rot', f, r3(s.head), e);
+      if (s.clamped && s.clamped.some(c => parseFloat(c.split(' ')[2]) >= 8)) warnings.push(`${'AB'[ci]} f${f}: target pulled in to arm's length (${s.clamped.join(', ')})`);
+      for (const sd of ['l', 'r']) {
+        const S = sd.toUpperCase(), h = s.hand[sd], ft = s.foot[sd];
+        put(`hand_${sd}.pos`, f, local(s, h.T), e);
+        put(`hand_${sd}.swivel`, f, +turn('h' + sd, h.swivel).toFixed(2), e);
+        put(`hand_${sd}.shrug`, f, p['sh' + S], e);
+        put(`hand_${sd}.wrist`, f, p['w' + S].slice(), e);
+        put(`foot_${sd}.pos`, f, local(s, ft.T), e);
+        const fy = prevFy[sd] == null ? near(ft.fyaw - s.rootYaw, 0) : near(ft.fyaw - s.rootYaw, prevFy[sd]);
+        prevFy[sd] = fy;
+        put(`foot_${sd}.yaw`, f, +fy.toFixed(2), e);
+        put(`foot_${sd}.roll`, f, +ft.roll.toFixed(2), e);
+        put(`foot_${sd}.swivel`, f, +turn('f' + sd, ft.swivel).toFixed(2), e);
+      }
+    });
+    // pelvis rotation: Euler keys, with slerped sub-keys across large turns and rolls so the body follows the shortest arc
+    tr.forEach((key, i) => {
+      const nx = tr[i + 1], ez = nx ? (Array.isArray(nx.ease) ? nx.ease : EASE[nx.ease]) : null;
+      const qa = qmul(qconj(key.s.Rroot), key.s.Qpel);
+      prevE = eulerNear(eulerOf(qa), prevE);
+      const big = nx && qAngle(key.s.Qpel, nx.s.Qpel) > 28 && nx.f - key.f >= 3;
+      put('pelvis.rot', key.f, r3(prevE), big ? null : ez);
+      if (!big) return;
+      const qb = qmul(qconj(nx.s.Rroot), nx.s.Qpel);
+      for (let f = key.f + 1; f < nx.f; f++) {
+        prevE = eulerNear(eulerOf(qslerp(qa, qb, easeValue(ez, (f - key.f) / (nx.f - key.f)))), prevE);
+        put('pelvis.rot', f, r3(prevE));
+      }
+    });
+    // grips: one contact for every run of keys that keep a hand on the same place of the opponent
+    for (const sd of ['l', 'r']) {
+      let run = null;
+      const close = () => { if (run) contacts.push(run.c); run = null; };
+      tr.forEach((key, i) => {
+        const g = key.s.hand[sd].grip;
+        if (!g) return close();
+        if (run && run.key === g.key) { run.c.end = key.f; return; }
+        close();
+        const gap = i ? key.f - tr[i - 1].f : 0;
+        run = { key: g.key, c: { type: 'grip', name: g.name || `${sd === 'l' ? 'Left' : 'Right'} hand on ${g.ref.replace(/_/g, ' ')}`, char: ci, eff: `hand_${sd}`, tChar: 1 - ci, tBone: g.bone, ref: g.ref,
+          wOff: r3(g.wOff), off: [0, 0, 0], rot: [0, 0, 0, 1], start: key.f, end: key.f, blendIn: g.blendIn ?? Math.min(5, Math.max(0, gap - 1)), blendOut: g.blendOut ?? 4, enabled: true, orient: false, auto: true, _noExtend: g.extend === false } };
+      });
+      close();
+      // knees held on the mat
+      let pin = null;
+      const shut = () => { if (pin) contacts.push(pin.c); pin = null; };
+      tr.forEach((key, i) => {
+        const kp = key.s.foot[sd].kneePin;
+        if (!kp) return shut();
+        const id = kp.map(v => v.toFixed(0)).join(',');
+        if (pin && pin.id === id) { pin.c.end = key.f; return; }
+        shut();
+        pin = { id, c: { type: 'pin', name: `${sd === 'l' ? 'Left' : 'Right'} knee on the mat`, char: ci, eff: `knee_${sd}`, pos: r3(kp), start: key.f, end: key.f, blendIn: i ? Math.min(4, key.f - tr[i - 1].f - 1) : 0, blendOut: 3, enabled: true, orient: false } };
+      });
+      shut();
+    }
+    const base = { 'root.pos': s0.rootPos.slice(), 'root.yaw': s0.rootYaw, 'follow.body': 0, 'follow.torso': 0, 'follow.smooth': 0, 'follow.lag': 0 };
+    for (const id in ch) base[id] = Array.isArray(ch[id].keys[0].v) ? ch[id].keys[0].v.slice() : ch[id].keys[0].v;
+    chars.push({ channels: ch, base, follow: { driver: 'none', allowH: true, allowV: true, allowR: true } });
+  }
+  contacts.sort((a, b) => a.start - b.start);
+  // a grip keyed on a single frame is held one frame longer, unless it was written with { extend: false }
+  contacts.forEach((c, i) => { c.id = `c${i}`; if (c.start === c.end && c.end < total && !c._noExtend) c.end = Math.min(total, c.end + 1); delete c._noExtend; });
+  return {
+    name, fps: FPS, length: total, scale: rig.scale, indexContacts: true, chars, contacts,
+    markers: marks.map(([f, n, kind = 'marker']) => ({ f, name: n, kind })), warnings,
+  };
+}
+
+function easeValue(e, t) {
+  if (!e) return t;
+  if (e === 'step') return 0;
+  const [x1, y1, x2, y2] = e, cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  let u = t;
+  for (let i = 0; i < 8; i++) { const x = ((ax * u + bx) * u + cx) * u - t, d = (3 * ax * u + 2 * bx) * u + cx; if (Math.abs(x) < 1e-6 || Math.abs(d) < 1e-6) break; u -= x / d; }
+  u = clamp(u, 0, 1);
+  return ((ay * u + by) * u + cy) * u;
+}
+
+// ------------------------------------------------------------------ moves
+/**
+ * A technique with a shared setup and two branches.
+ *   setup    keys from frame 0 to the boundary; the last key must pose BOTH wrestlers (the boundary keyframe)
+ *   success  keys after the boundary: the follow-through (the technique scores)
+ *   defense  keys after the boundary: the opponent stops the technique
+ * Frames are absolute in all three lists. Returns the spec; build with buildMove().
+ */
+export const move = spec => ({ kind: 'move', ...spec });
+/** A single clip without branches (positional clips, starting positions). */
+export const single = spec => ({ kind: 'single', ...spec });
+
+export function clipNames(spec, mirrored = false) {
+  const side = spec.side ? (mirrored ? (spec.side === 'L' ? 'R' : 'L') : spec.side) : (mirrored ? 'Mirror' : '');
+  const stem = `${spec.prefix || 'T'}_${spec.id}${side ? '_' + side : ''}`;
+  return spec.kind === 'single' ? { C: stem } : { S: `${stem}_S`, F: `${stem}_F` };
+}
+
+export function buildMove(spec, sex = 'Male') {
+  const names = clipNames(spec);
+  if (spec.kind === 'single') {
+    return { C: buildClip({ name: names.C, keys: spec.keys, marks: spec.marks || [], sex, length: spec.length }) };
+  }
+  const { setup, success, defense } = spec;
+  if (!setup || !success || !defense) throw new Error(`${spec.id}: a move needs setup, success and defense key lists`);
+  const lastKey = setup[setup.length - 1], b = lastKey[0];
+  if (!lastKey[1] || !lastKey[2]) throw new Error(`${spec.id}: the last setup key (the boundary, frame ${b}) must pose both wrestlers`);
+  for (const [n, list] of [['success', success], ['defense', defense]]) if (list[0][0] <= b) throw new Error(`${spec.id}: ${n} keys must come after the boundary frame ${b}`);
+  const m = spec.marks || {};
+  const mk = (branch, label) => buildClip({
+    name: names[branch === success ? 'S' : 'F'], sex, keys: [...setup, ...branch],
+    marks: [[b, label, 'branch'], ...(m.setup || []), ...((branch === success ? m.success : m.defense) || []).map(x => [x[0], x[1], x[2] || 'event'])],
+  });
+  return { S: mk(success, 'Follow-through'), F: mk(defense, 'Defense') };
+}
+
+export const util = { E, add, sub, mul, qY, qrot, body, EASE };
