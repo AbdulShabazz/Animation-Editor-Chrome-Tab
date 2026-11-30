@@ -1,0 +1,87 @@
+PASS versions  editor 1.2.0, api 1.2.0, new project file version 2, title "Motion Editor 1.2"
+PASS extensions started  1.1 markers,: ok; 1.2 foundation: ok; 1.2 clip: ok; 1.2 tracks: ok; 1.2 history: ok; drivers: ok; 1.2 notifies: ok; 1.2 FBX: ok; 1.2 timing: ok
+PASS all JavaScript is in linked files  14 script files, 0 inline scripts
+PASS tabs 1 to 9  Pose, Animate, Curves, Contacts, Rig, Bake & Export, Markers & Notifies, Tracks, Drivers
+PASS load character  SK_Male.fbx scale 0.9910
+PASS digits 8 and 9 open the Tracks and Drivers panels  8 -> tracks, 9 -> drivers, 7 -> markers
+PASS shortcuts ignore text fields and editable text  tab stays "markers"; isTypingTarget true/false/true/true/false
+PASS addTab replaces a placeholder panel  replaced panel / 1 / 1 / true / false
+PASS Alt+digit and Alt+arrow do nothing; the plain keys still act  Alt+3 -> animate, 3 -> curves; Alt+ArrowRight on 10 -> 10, ArrowRight -> 11
+PASS Ctrl+C / Ctrl+V on the focused timeline copy and paste once  copy ran 1x (1 messages), paste ran 1x, 1 history steps, key pasted true
+PASS a copy refused by the storage says "(this tab only)" and Ctrl+V pastes it  warn: The shared clipboard is full; the copy stays in this tab only. | info: 2 key values copied (this tab only); pasted the refused copy true
+PASS top bar: Export FBX stays inside the window at widths 1280 to 1920  tab padding 3px at 1280, 6px at 1536, 13px at 1680, 16px at 1920
+PASS top bar: the tabs use the room there is  fit step 6 at 1280, 4 at 1536, 1 at 1680, 0 at 1920
+PASS no FK data: bake of T_KneeTap_R_S is bit-identical to 1.1  worker 4208495819, UI thread 4208495819, 1.1 4208495819, 49 frames
+PASS no FK data: bake issues of T_KneeTap_R_S are those of 1.1  issue list 3253687867, 1.1 3253687867; worker and UI thread agree: true
+PASS no FK data: bake of T_ArmDrag_R_S is bit-identical to 1.1  worker 556539924, UI thread 556539924, 1.1 556539924, 45 frames
+PASS no FK data: bake issues of T_ArmDrag_R_S are those of 1.1  issue list 2183099724, 1.1 2183099724; worker and UI thread agree: true
+PASS a version 1 file loads unchanged  channels true, defaults true, contacts true, markers true; version 1 -> 2, empty tracks, notifies and drivers
+PASS control table defines fk.<bone>.rot, fk.<bone>.pos, ikfk.<limb> and track.weight  rot ±180°, blend 0..100, weight default 100; unknown ids undefined
+PASS allChannelIds lists the stock, FK and blend ids  45 stock + 23 rotations + 23 offsets + 4 blends = 95; in use 45
+PASS FK on spine_02 (before IK) keeps hands and feet on their targets  hands and feet moved 0.000000 cm, head 19.5 cm
+PASS FK on upperarm_r (after IK) moves the hand  hand 20.7 cm, elbow 14.9 cm, shoulder and other limbs 0.000000 cm
+PASS fk.pelvis.pos offsets the pelvis, feet stay planted  pelvis 3.000 cm, feet 0.000000 cm
+PASS ikfk 100: the limb follows FK (local rotation = rest * offset)  max quaternion error 4.3e-8, after moving the IK target 4.3e-8; at 0 % the IK pose differs by 0.347
+PASS ikfk 50: half way between the IK pose and the FK pose  upper arm: IK to FK 0.8516 rad, IK to 50 % 0.4258, 50 % to FK 0.4258
+PASS worker bake equals UI-thread bake with FK and blend  hash 2311696529 / 2311696529, max difference 0, 49 frames
+PASS removing the FK data restores the 1.1 bake  hash 4208495819
+PASS FK diagnostics: a grip broken by the IK/FK blend or by an offset after IK is reported  IK pose: 0 contact issues; blend 100 %: "Right hand on neck 01 cannot be held: 92.5 cm short" (hand 92.5 cm from the grip point); offset: 20.7 cm short (20.7 cm); offset before IK: 0 issues
+PASS FK diagnostics: a missed elbow pin is reported  "elbow pin missed by 12.5 cm" (elbow 12.5 cm from the pin); held without the offset
+PASS FK diagnostics: the worker and the UI thread report the same issues  blend: 45 frames with the broken grip; pose difference 0
+PASS boundary, Key pose and frame copy include the FK channels in use  keys at 10,20,30,40; copied 41 + 40 values, FK: 0:fk.spine_02.rot:10 0 0
+PASS inspector FK section: edit with Auto Key, undo and redo  key {"keys":[{"f":12,"v":[15,0,0]}]}; head moved 8.4 cm; undo removes it, redo restores it
+PASS inspector FK section: IK/FK blend of a limb, offset of the root  upperarm_l rows: Bone,Rotation,IK ↔ FK; values [7,0,0], 100; root rows: Bone,Rotation,Offset
+PASS tracks: override at weight 0, 0.5 and 1  max error 0.0e+0, 0.0e+0, 0.0e+0; weight 0 leaves the pose bit-identical, weight 1 moves the hand 35.4 cm
+PASS tracks: animated weight channel  weight 0.500 on frame 20, error 0.0e+0
+PASS tracks: additive adds weight * value  max error 0.0e+0
+PASS tracks: order, mute, solo, disabled, other wrestler  max error 0.0e+0
+PASS tracks: enum channels switch at weight 0.5  [composite,compiled] at 0.49 | 0.5 | additive: 3,3|0,0|3,3
+PASS compile: tracks become ordinary channels sampled on every frame  keys on frames 0..48, linear; max error against the composite 0.0e+0
+PASS compile: idempotent, cached per revision, input untouched  cached true, idempotent true, project unchanged true, other channels passed by reference true
+PASS compile: the worker and the UI thread solve the composite  with track 831978143 / 831978143 (difference 0); muted 4208495819 = 1.1
+PASS compile: a live edit under a track is sent as its composite  edited [1,2,3] -> sent [1.34, 42.68, 19.82]; channel without track sent as [4,5,6]
+PASS compile stages run before and after the tracks  stage output root.yaw 6, hand_l.swivel 33; before-tracks sees the base, after-tracks sees the composite; removed true
+PASS compile: a failing stage falls back to the base animation with a message  fallback true, message true, recovered true
+PASS override filters and compile stages: a remover called twice removes only its own registration  filters run: first,second -> second -> none; stage after the old remover: new
+PASS compile: tracks of weight zero do not change the bake (Follow Lag 0.05 s)  bake 3115091292 / 3115091292, without tracks 3115091292; the project is passed on as it is
+PASS compile: Body Follow sees the composite on the frames it reads (Follow Lag 0.05 s)  track equal to the base 3115091292 = 3115091292; track with other keys 4149396718 = 4149396718 (those keys as base); 45 + 43 samples; integer frames alone would be off by 1.03 cm
+PASS compile: tracks of weight zero do not change the bake (Follow Lag 0.05 s with Path Smoothness 40 %)  bake 2509860644 / 2509860644, without tracks 2509860644; the project is passed on as it is
+PASS compile: Body Follow sees the composite on the frames it reads (Follow Lag 0.05 s with Path Smoothness 40 %)  track equal to the base 2509860644 = 2509860644; track with other keys 3325667433 = 3325667433 (those keys as base); 45 + 833 samples; integer frames alone would be off by 1.41 cm
+PASS compile: samples keep their distance from the integer frames (Follow Lag 0.1 s)  lag 3 frames; closest samples 1 frames apart; a live edit on a frame is read back as 7,8,9; bake difference 0 and 0 cm
+PASS revision counter grows on commit, undo, redo and project replacement  10 revisions
+PASS bake freshness: stale after edit, undo and redo  bake true, edit false, rebake true, undo false, redo false
+PASS stale bake fixed: same undo index, opened project, edit during the bake  undo + edit (same index true) current false; opened project (same index true) current false; edit during bake current false
+PASS sanitise: tracks  2 of 5 kept; keys sorted; invalid channels and keys dropped; unknown fields kept
+PASS sanitise: notifies, drivers, FK channels  2 of 3 notifies, 1 of 2 driver groups (trusted false), FK keys 1 of 2; the user is told
+PASS carry: saved in a library clip and restored by Quick Load  2 tracks, 2 notifies, 1 driver group, FK on 2 wrestlers
+PASS carry: Quick Load leaves no data of the previous clip  tracks 0, notifies 0, driver groups 0, FK ids 0+0
+PASS carry: Open Copy  X12 clip copy
+PASS carry: retimed from 30 to 60 fps  20,60 | 20,60 | 20,60 | 30,8,60,0 | 20,60
+PASS carry: timeline frame rate rescale  10,30 | 10,30 | 10,30 | 15,4,30,0 | 10,30
+PASS carry: project file imported as a clip  tracks, notifies, drivers and FK channels restored
+PASS carry: distances follow the size of the character  clip of a character twice as large: hand target 5 50 10, pelvis offset 1 0 0, rotations unchanged
+PASS carry: a new character of another size rescales the tracks of its wrestler  hand target 20 200 40; rotations, weights and the other wrestler unchanged
+PASS carry: Insert shifts the timeline data and adds the data of the clip  length 48 -> 97; spine keys 10:0 0 0,19:9 4.5 2.25,30:0 0 0,50:20 10 5,79:20 10 5; track keys 10,19,69,79 / 10,19,20,69,79; notifies Left foot plant@18+55,Left foot plant@35+4,Impact@50+0,Impact@79+0; driver keys 10,19,69,79 | 30,50; group frames [[0,19],[69,null]] | [[20,68]]
+PASS carry: tracks of an inserted clip act only on the inserted frames  weight on frames 19, 20, 30, 50, 68, 69: 0,0.5,0.5,0.25,0.25,0; composite outside changed by 0.0e+0
+PASS carry: Insert of a clip for one wrestler shifts the layers of that wrestler only  wrestler A: track keys 30,40 -> 41,51, driver keys 30,40 -> 41,51; wrestler B: FK keys 30,40, track keys 30,40, driver keys 30,40, composite unchanged true; notify B event@41
+PASS carry: Quick Load of a clip for one wrestler keeps the layers of the other wrestler  wrestler A: track gone, driver group gone; wrestler B: track keys 30,40, driver keys 30,40, composite unchanged true; notifies B event@30 (the notify of wrestler B stays)
+PASS carry: mirror swaps the sides of FK channels, tracks, notifies and drivers  wrestler A: fk.pelvis.pos,fk.spine_02.rot,fk.upperarm_l.rot; track "Right reach" targets hand_l.pos,fk.calf_r.rot; notifies Right foot plant,Impact; primitive "Elbow R" on hand_r
+PASS carry: mirror twice restores the project exactly  identical; values of six decimals mirrored without rounding: -1.234567 -2.345678 3.456789 | -0.111111 0 0.999999 | 1.234567 2.345678 -3.456789 | -1.234567 -2.345678 3.456789
+PASS carry: the mirrored clip solves to the reflected pose  max deviation 0.00000 cm (every joint); mirrored back 0.000000 cm
+PASS carry: clone to a new tab  "Clone 12" opened with 2 tracks, 2 notifies, 1 driver group
+PASS carry: shared clipboard pastes FK keys in another tab  fk.spine_02.rot 40:20 10 5; ikfk.arm_l 40:40
+PASS sharedStore: a value set in one tab reaches the other  local listener [{"value":{"a":1,"list":[1,2]},"remote":false}]; other tab received 2 changes, reads {"a":2}
+PASS sharedStore: a full storage is reported, not ignored  set() returned false; messages shown 1
+PASS events: on, emit, unsubscribe; a failing listener does not stop the others  first 1 2; third 1; third 3; 2 errors reported on the console
+PASS bones(ci): names, parents, rest pose, classes  23 bones; kinds root,trunk,trunk,limb,trunk; limbs arm_l,arm_r,leg_l,leg_r,null; offsets on root,pelvis
+PASS boneControl, swapSide, mirror helpers  owners hand_r.pos,hand_l.pos,foot_r.pos,torso.rot,head.rot,pelvis.pos,root.pos,hand_l.shrug,null; mirrored fk.upperarm_r.rot,hand_l,head,calf_r,head,fk.foot_l.rot,ikfk.leg_r,hand_r.pos,track.weight
+PASS boneAxes documents the FK convention  YXZ bone parent {"id":"fk.spine_02.rot","component":1} {"id":"pelvis.rot","component":0} {"id":"root.yaw","component":null} {"id":"hand_r.pos","component":0} {"id":"fk.spine_01.pos","component":2} null
+PASS timeline lanes: rows at the top, after a wrestler, above the contacts and at the bottom  Probe lane, FK Bones, After B, Above contacts, Last; FK keys on frames 10,30
+PASS timeline lanes: pointer events are routed to the lane  down Probe lane 10 false; move 20; up 20; playhead stays on frame 5
+PASS timeline: FK keys can be moved on the FK Bones row (one undo step)  keys 10,36 | 36; after undo 10,30 | 30; a click goes to frame 10
+PASS timeline lanes: a drag of the base timeline is not interrupted by a lane  hover over an FK key: cursor pointer; box select over it: corner follows to x 1121 (pointer 1121), 4 keys selected
+PASS timeline: rows are clipped below the ruler  0 of 35328 ruler pixels change when the rows are scrolled by 33 px
+PASS M adds a marker and Shift+M a boundary whatever the letter case  "M" without Shift -> 1,0; "m" with Shift -> 1,1 (markers, boundaries)
+PASS FBX creator string  Creator: "Motion Editor 1.2"
+PASS no unexpected errors on the console
+all checks passed

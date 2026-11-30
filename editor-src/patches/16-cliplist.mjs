@@ -1,0 +1,31 @@
+// Clip list of the Animations panel.
+//
+// 1. Every entry can be removed on its own with its × button:
+//      saved clip                                     removed from the library (as before)
+//      imported file, or a file of a connected folder  removed from the list; the file itself is not touched
+//      built-in preset                                hidden in this browser (localStorage motion-editor.clips.hidden.v1);
+//                                                     "Show N hidden presets" under the list brings them back
+// 2. Imported files and the connected folder survive a reload (editor/ext/cliplist.js): the core calls the extension
+//    after Import, after connecting a folder and after the × of an imported entry; the panel shows
+//    Reconnect “<folder>” when the browser asks for access to the stored folder again.
+export default {
+  extensions: ['editor/ext/cliplist.js'],
+  patches: [
+    ['clip list: hidden presets are left out of the list',
+      'var Wx=()=>[...yn.builtin,...yn.user,...yn.folder],',
+      'var MEhp={key:"motion-editor.clips.hidden.v1",set:new Set((()=>{try{return JSON.parse(localStorage.getItem("motion-editor.clips.hidden.v1")||"[]")}catch{return[]}})()),save(){try{localStorage.setItem(this.key,JSON.stringify([...this.set]))}catch{}}},Wx=()=>[...yn.builtin.filter(c=>!MEhp.set.has(c.name)),...yn.user,...yn.folder],'],
+    ['clip list: a remove button on every entry',
+      String.raw`yn.user.includes(g)?I("button.clip-x",{title:"Remove from the library",onclick:y=>{y.stopPropagation(),i===g&&(i=null),$x(g)}},"\xD7"):null`,
+      String.raw`I("button.clip-x",{title:g.builtin?"Hide this preset (Show hidden presets brings it back)":yn.user.includes(g)?"Remove from the library":"Remove from this list (the file itself is not deleted)",onclick:y=>{y.stopPropagation(),i===g&&(i=null),g.builtin?(MEhp.set.add(g.name),MEhp.save(),m()):yn.user.includes(g)?$x(g):(yn.folder=yn.folder.filter(c=>c!==g),m(),window.MotionEditorClipList&&MotionEditorClipList.save())}},"\xD7")`],
+    ['clip list: Show hidden presets, Reconnect the folder of the last session',
+      'I("div.cliplist",null,Wx().map(p)),',
+      'I("div.cliplist",null,Wx().map(p)),MEhp.set.size?I("div.btnrow",null,Ie(`Show ${MEhp.set.size} hidden preset${MEhp.set.size>1?"s":""}`,()=>{MEhp.set.clear(),MEhp.save(),m()},{cls:"mini grow",title:"Bring back the built-in presets hidden in this browser"})):null,'
+        + 'window.MotionEditorClipList&&MotionEditorClipList.pending?I("div.btnrow",null,Ie(`Reconnect \\u201C${MotionEditorClipList.pending.name}\\u201D`,()=>MotionEditorClipList.reconnect(),{icon:"folder",cls:"grow",title:"Give access again to the folder connected before the reload and list its animation files"}),Ie("Forget",()=>MotionEditorClipList.forget(),{cls:"mini",title:"Stop offering this folder"})):null,'],
+    ['clip list: imported files are kept for the next reload',
+      'm()}async function d(){if(!window.showDirectoryPicker)',
+      'm(),window.MotionEditorClipList&&MotionEditorClipList.save()}async function d(){if(!window.showDirectoryPicker)'],
+    ['clip list: the connected folder is kept for the next reload',
+      'T.bridgeDir=g,yn.folder=yn.folder.filter(_=>!_.lazy);',
+      'T.bridgeDir=g,window.MotionEditorClipList&&MotionEditorClipList.keepFolder(g),yn.folder=yn.folder.filter(_=>!_.lazy);'],
+  ],
+};

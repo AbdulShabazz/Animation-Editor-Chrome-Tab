@@ -39,7 +39,7 @@ wrestling animation set made with the editor (see [The branch library](#the-bran
 ## Opening the editor
 
 Double-click `MotionEditor.html`. The page runs from `file://` and needs no server and no installation. Keep the
-`editor/` folder next to it, because the page loads thirteen script files from there. To get one self-contained
+`editor/` folder next to it, because the page loads fourteen script files from there. To get one self-contained
 file, run `node editor-src/build.mjs --single`, which also writes `MotionEditor.single.html`.
 
 The editor is developed and tested in Chromium browsers. The headless suites drive Chrome; `tools/cdp.mjs` accepts
@@ -54,6 +54,21 @@ To work on the game characters:
    the browser. Characters without textures are tinted with the colour of their wrestler.
 2. **Open** a project of the library, `Branch/<Series>/<Move>/<Male|Female>/<clip>.motion.json`.
 
+**The clip list.** The Animations panel lists the built-in presets, the clips stored with **Save timeline as clip**,
+and the files added with **Import** or from a connected folder. The play button of an entry (Quick Load into the
+timeline) loads it. The × button of an entry removes it:
+
+- a saved clip leaves the library of this browser;
+- an imported file leaves the list; the file itself is not deleted;
+- a file of a connected folder leaves the list until the folder is listed again (the folder still holds the file);
+- a built-in preset is hidden in this browser. **Show N hidden presets** under the list brings the hidden presets back.
+
+A reload of the page keeps the list. The imported files are stored in the browser, and the connected folder is listed
+again. When the browser asks for access to that folder again, the panel shows **Reconnect “<folder>”**, which asks
+once, and **Forget**, which stops offering the folder. The timeline itself comes back from the autosave, and the editor
+never deletes or changes a file on disk; it writes into a connected folder only with **Write bundle to “<folder>”**
+(into its subfolder `MotionEditorExports`).
+
 Use **Save** (Ctrl+S) to download a portable `<name>.motion.json`. Projects are saved as file version 2. Files of
 version 1 (1.1) open unchanged. A file with a newer version opens with a warning.
 
@@ -67,6 +82,7 @@ removes it.
 | localStorage | `motion-editor.project.v1` | The last autosaved project. A new tab starts from it. |
 | | `motion-editor.ui.v1` | Interface settings. |
 | | `motion-editor.clips.v1`, `motion-editor.poses.v1` | The user clip library and the user pose library. |
+| | `motion-editor.clips.hidden.v1` | The built-in presets hidden in the clip list. |
 | | `motion-editor.clipboard.v1` | The shared clipboard: keys, markers, contacts and notifies. |
 | | `motion-editor.poseclip.v1` | The pose clipboard of the Tracks tab. |
 | | `motion-editor.history.settings.v1` | The History settings, shared by all tabs. |
@@ -81,6 +97,7 @@ removes it.
 | | `motion-editor.drivers.trust.v1` | The driver script texts trusted in this tab, with the tab id. |
 | IndexedDB | `motion-editor.history` (stores `history`, `autosave`) | The undo history of each tab, the recovery snapshots, and the autosave when the other storage is full. |
 | | `motion-editor` (store `assets`) | Imported character files (the cache of 1.0). |
+| | `motion-editor.cliplist` (store `kv`) | The imported files of the clip list (`imported`) and the handle of the connected folder (`folder`), shared by the tabs of the browser. |
 
 Without IndexedDB the history and the snapshots are kept in memory, and the panel says so. The open page of a tab
 holds the Web Lock `motion-editor.tab.<id>`.
@@ -96,6 +113,7 @@ holds the Web Lock `motion-editor.tab.<id>`.
 | `editor/core/motion-editor.core.js` | generated | The 1.0 bundle with the patches applied. It publishes its internals as `MotionEditor.internals`. |
 | `editor/ext/ext-1.1.js` | source | Markers, mirror, clone, the shared clipboard and the automation API. |
 | `editor/ext/core-1.2.js` | source | The 1.2 foundation (global `EXT12`): data model, FK, the compile pipeline, the revision counter, tabs, timeline lanes, the selection owner and the shared store. |
+| `editor/ext/cliplist.js` | source | The clip list across a reload: the imported files and the connected folder are kept in IndexedDB and put back on start; Reconnect and Forget for a folder that needs access again. |
 | `editor/ext/tracks.js` | source | The Tracks tab, the TRACKS lane and the pose operations. |
 | `editor/ext/history.js` | source | Undo steps with reasons, the persistent history, the autosave and the recovery snapshots. |
 | `editor/ext/drivers.js` | source | The Drivers tab, the viewport primitives, assignments and scripts. |
@@ -965,8 +983,9 @@ source. It then applies these lists:
 It publishes the `INTERNALS` (getters) and `WRITABLE` (setters as well) as `MotionEditor.internals` and writes one
 `<script src>` per file. Every patch must match exactly `count` times, or the build stops.
 
-**Feature modules.** `editor-src/patches/*.mjs` are applied in file-name order: `20-tracks`, `30-history`,
-`40-drivers`, `50-notifies` (which covers `notifies.js` and `fbx-roundtrip.js`) and `60-timing`. Each module
+**Feature modules.** `editor-src/patches/*.mjs` are applied in file-name order: `15-transport` (the play button),
+`16-cliplist` (`cliplist.js`: the remove buttons of the clip list, and the list kept across a reload), `20-tracks`, `30-history`, `40-drivers`, `50-notifies` (which
+covers `notifies.js` and `fbx-roundtrip.js`) and `60-timing`. Each module
 default-exports `{ extensions, internals, writable, patches, workerPatches, needs, workerNeeds }`; all fields are
 optional and have the formats of the lists in `build.mjs`.
 
@@ -1002,6 +1021,7 @@ time do not share a browser.
 | `checks_drivers` | Drivers, primitives, assignments, scripts, trust, evaluation order | 9441 | `MOTION_ONLY=<regexp>`, `MOTION_DEBUG=1` | 121 |
 | `checks_notifies` | Notifies, sidecar, Unreal scripts (against a mock `unreal` module), FBX round trip | 9893 | `PYTHON` (default `python3`) | 127 |
 | `checks_timing` | Clip timing: defaults, Keep duration and Keep frame numbers, Extend, cut and Retime, collisions, undo, errors, export at 25, 30 and 7 fps (FBX key times, metadata, sidecar), Bake & Export, Unreal sample rate (mock), the panel with real mouse and keyboard at 1680×1000 and 1440×900 | 9705 | `MOTION_ONLY=<regexp>`, `PYTHON` (default `python3`) | 89 |
+| `checks_cliplist` | Clip list: a remove button on every entry, saved clips, imported files, hidden presets kept after a reload, **Show hidden presets**, Quick Load afterwards; Import of two FBX files kept after a reload, a removal kept, a connected folder listed again after a reload, Reconnect and Forget (with the origin private file system in place of the folder picker) | 9465 | | 21 |
 
 `MOTION_BROWSER`, `MOTION_PORT` and `MOTION_WORK` apply to every suite.
 

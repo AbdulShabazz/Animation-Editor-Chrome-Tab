@@ -1,0 +1,133 @@
+/* =====================================================================================
+   Motion Editor 1.2: the clip list keeps its imported files and its connected folder
+   -------------------------------------------------------------------------------------
+   The Animations panel lists the built-in presets, the clips saved in this browser, the
+   files added with Import and the animation files of a connected folder. The last two
+   lived only in the memory of the page, so a reload emptied them from the list (the
+   files on disk were never touched; the timeline itself is restored by the autosave).
+
+   Now both survive a reload:
+     imported files     are stored in IndexedDB (database motion-editor.cliplist, store
+                        kv, key "imported") whenever the list changes: after Import, and
+                        after the × of an imported entry. They are put back on start.
+     connected folder   its handle is stored under the key "folder" when it is connected.
+                        On start the folder is listed again when the browser still grants
+                        access. Otherwise the panel shows Reconnect “<folder>”, which asks
+                        for access once (the browser requires a click for that), and
+                        Forget, which drops the stored folder.
+
+   The stored list belongs to the browser profile and is shared by its tabs: the tab
+   that changes the list last writes it. A file of a connected folder that is removed
+   with × comes back when the folder is listed again, as the folder still holds it.
+   ===================================================================================== */
+(() => {
+  "use strict";
+  const DB = "motion-editor.cliplist", STORE = "kv", RX = /\.(fbx|glb|gltf|motion\.json)$/i;
+  const lib = () => window.__editor.io.clips.library;
+  const I = () => MotionEditor.internals;
+  const toast = (msg, kind) => { try { I().at(msg, kind); } catch {} };
+
+  let dbp = null;
+  const db = () => dbp || (dbp = new Promise((res, rej) => {
+    const r = indexedDB.open(DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(STORE);
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => { dbp = null; rej(r.error); };
+  }));
+  const tx = async (mode, fn) => {
+    const d = await db();
+    return new Promise((res, rej) => {
+      const t = d.transaction(STORE, mode), req = fn(t.objectStore(STORE));
+      t.oncomplete = () => res(req && req.result);
+      t.onerror = () => rej(t.error);
+      t.onabort = () => rej(t.error);
+    });
+  };
+  const get = k => tx("readonly", s => s.get(k));
+  const put = (k, v) => tx("readwrite", s => s.put(v, k));
+  const del = k => tx("readwrite", s => s.delete(k));
+
+  let warned = false, saving = Promise.resolve();
+  const API = {
+    pending: null,     // the stored folder while the browser asks for access again
+    ready: null,       // promise of the restore on start
+
+    // Stores the imported entries of the list (the files of a folder are listed from the folder).
+    save() {
+      const items = lib().folder.filter(c => !c.lazy);
+      saving = saving.then(() => put("imported", items)).catch(err => {
+        if (!warned) toast(`The imported animations could not be kept for the next reload: ${err.message}`, "warn");
+        warned = true;
+      });
+      return saving;
+    },
+
+    // Remembers a folder connected with the folder button of the panel.
+    async keepFolder(handle) {
+      API.pending = null;
+      try { await put("folder", handle); }
+      catch (err) { toast(`The folder could not be kept for the next reload: ${err.message}`, "warn"); }
+    },
+
+    // Lists the animation files of a folder into the clip list, as connecting it does.
+    async list(handle) {
+      const L = lib(), found = [];
+      for await (const [name, h] of handle.entries()) if (h.kind === "file" && RX.test(name)) found.push({ name: name.replace(RX, ""), lazy: h, file: name });
+      L.folder = [...L.folder.filter(c => !c.lazy), ...found];
+      I().T.bridgeDir = handle;
+      I().Ze("bridge"); I().Ze("clips");
+      return found.length;
+    },
+
+    // Asks the browser for access to the stored folder again (from the Reconnect button: a click is required).
+    async reconnect() {
+      const h = API.pending;
+      if (!h) return false;
+      try {
+        if ((await h.requestPermission({ mode: "readwrite" })) !== "granted") { toast(`Access to “${h.name}” was not given.`, "warn"); return false; }
+        API.pending = null;
+        const n = await API.list(h);
+        toast(`Connected “${h.name}”: ${n} animation files. Exports can be written to this folder.`);
+        return true;
+      } catch (err) {
+        toast(`“${h.name}” could not be opened: ${err.message}`, "error");
+        return false;
+      }
+    },
+
+    // Drops the stored folder.
+    async forget() {
+      API.pending = null;
+      try { await del("folder"); } catch {}
+      I().Ze("clips");
+    },
+
+    // Puts the stored list back: the imported entries, then the files of the stored folder.
+    async restore() {
+      const L = lib();
+      let items = [];
+      try { items = (await get("imported")) || []; } catch {}
+      L.folder = [...items, ...L.folder.filter(c => c.lazy)];
+      let h = null;
+      try { h = await get("folder"); } catch {}
+      if (h && h.kind === "directory") {
+        let state = "prompt";
+        try { state = await h.queryPermission({ mode: "readwrite" }); } catch {}
+        if (state === "granted") {
+          try { await API.list(h); }
+          catch (err) {
+            toast(`The folder “${h.name}” connected before is no longer available: ${err.message}`, "warn");
+            await API.forget();
+          }
+        } else API.pending = h;
+      }
+      I().Ze("clips");
+      return { imported: items.length, folder: h ? h.name : null, pending: !!API.pending };
+    },
+  };
+
+  window.MotionEditorClipList = API;
+  MotionEditor.register("1.2 clip list: imported files and the connected folder survive a reload", () => {
+    API.ready = API.restore().catch(err => { console.error(err); return { error: String(err && err.message || err) }; });
+  });
+})();
