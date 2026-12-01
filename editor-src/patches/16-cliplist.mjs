@@ -8,6 +8,10 @@
 // 2. Imported files and the connected folder survive a reload (editor/ext/cliplist.js): the core calls the extension
 //    after Import, after connecting a folder and after the × of an imported entry; the panel shows
 //    Reconnect “<folder>” when the browser asks for access to the stored folder again.
+// 3. A file of one wrestler (FBX, GLB, glTF) whose name ends on a wrestler (S_NEUTRAL_B.fbx) is read for that wrestler
+//    by Import and by Quick Load, Open Copy and Insert of a folder file, whichever wrestler is selected
+//    (MotionEditorClipList.wrestlerOf, the rule of the chain drawer). The panel read every file for the selected
+//    wrestler, so S_NEUTRAL_B.fbx loaded with Wrestler A selected put B's animation, with B's placement, onto A.
 export default {
   extensions: ['editor/ext/cliplist.js'],
   patches: [
@@ -29,5 +33,12 @@ export default {
     ['clip list: the connected folder is kept for the next reload',
       'T.bridgeDir=g,yn.folder=yn.folder.filter(_=>!_.lazy);',
       'T.bridgeDir=g,window.MotionEditorClipList&&MotionEditorClipList.keepFolder(g),yn.folder=yn.folder.filter(_=>!_.lazy);'],
+    // The two readers of the panel: h (a folder file for Quick Load, Open Copy and Insert) and f (Import).
+    ['clip list: a file named after a wrestler is read for that wrestler (Import; Quick Load, Open Copy, Insert of a folder file)',
+      'Yp(_,T.sel.ci,o)',
+      'Yp(_,window.MotionEditorClipList?MotionEditorClipList.wrestlerOf(_.name,T.sel.ci):T.sel.ci,o)', 2],
+    ['clip list: the Import button says which wrestler a file is read for',
+      'title:"Import animations (FBX, GLB or Motion Editor JSON) for the selected wrestler"',
+      'title:"Import animations (FBX, GLB or Motion Editor JSON) for the selected wrestler; a file whose name ends on a wrestler (S_X_A.fbx, S_X_B.fbx) is read for that wrestler"'],
   ],
 };

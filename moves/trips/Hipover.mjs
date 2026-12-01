@@ -15,7 +15,7 @@ const LEG = { hL: B0.hL, hR: B0.hR };                                           
 const BK = (o, w = {}) => W({ yaw: 180, spine: 20, head: -32, hyaw: -10, fpR: -70, kR: [1, -0.1, -0.8], ...LEG, ...o }, { fL: [14, -14, 14], fR: [74, 20, 12], fwR: 180, ...w });
 
 export default move({
-  id: 'Hipover', name: 'Whizzer hip-over', side: 'R', from: 'SINGLE', to: 'NEARFALL', failTo: 'SINGLE', actor: 'A',
+  id: 'Hipover', name: 'Whizzer hip-over', side: 'R', from: 'SINGLE (A held)', to: 'NEARFALL', failTo: 'SINGLE (A held)', actor: 'A',
   setup: [
     [0, A0, B0],
     // the whizzer goes in over the left arm; B widens the base, posting the lead foot out, and sinks the hips
@@ -52,7 +52,9 @@ export default move({
         { fL: [-42, 28, 62], fR: [-32, 50, 50], hL: [46, -46, 14], hR: [28, 18, 30] }), { easeB: 'in' }],
     [34, D(PA, { base: [34, 54], pel: [0, 0, 36], pitch: 74 }), D(PB, { pel: [0, 0, 17], fL: [-50, -18, 30], fR: [-48, 24, 22] }), { ease: 'out' }],
     // B bridges once; A rides it out chest to chest
-    [39, BRIDGE_A, BRIDGE_B],
+    // (A's grips a hair off the hold's own offsets, so the last key seats them afresh and the clip ends exactly on NEARFALL;
+    // 2026-12-01)
+    [39, D(BRIDGE_A, { hL: O('neck_01', [6, -8, -1]), hR: O('thigh_r', [-12, -10, 7]) }), BRIDGE_B],
     [45, PA, PB, { ease: 'out' }],
   ],
   defense: [

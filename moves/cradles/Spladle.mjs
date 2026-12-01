@@ -5,6 +5,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { state } from '../../tools/poses_base.mjs';
 import { PW, DW, legHug, SPLADLE_HOLD_A, SPLADLE_HOLD_B } from './poses.mjs';
+import { nearGrip } from '../legs/poses.mjs';
 
 const [A0, B0] = state('SINGLE', true);
 // feet in pair space
@@ -30,7 +31,7 @@ const B32 = DW(SPLADLE_HOLD_B, { base: [-24, 2], pel: [0, 0, 52], pitch: 198, sp
 const sit = { kL: [0.3, 0.4, 1], kR: [0.6, -0.5, 1], fpL: -20 };
 
 export default move({
-  id: 'Spladle', name: 'Spladle', side: 'R', from: 'SINGLE', to: 'SPLADLE', failTo: 'SINGLE', actor: 'A',
+  id: 'Spladle', name: 'Spladle', side: 'R', from: 'SINGLE (A held)', to: 'SPLADLE', failTo: 'SINGLE (A held)', actor: 'A',
   setup: [
     [0, A0, B0],
     // B shuffles the trail knee up and drives in to finish
@@ -54,13 +55,15 @@ export default move({
     [40, SPLADLE_HOLD_A, SPLADLE_HOLD_B, { ease: 'out' }],
   ],
   defense: [
+    // (the grips of SINGLE are a hair off the position's own until the last key, which seats them afresh: the Fail ends exactly
+    // on the game's SINGLE with the roles exchanged; 2026-12-01)
     // B pulls the laced knee back in under him and circles the hips away from the reach; the lace and the hand come up empty
     [15, PW({ base: [-22, 2], pel: [0, 0, 70], pitch: 58, spine: 22, head: -26, hL: LOWBACK, fpL: -30, kL: [1, 0.6, 0.1], kR: [1, -0.7, 0] }, { hR: [16, -20, 54], fL: [20, 40, 16], fR: A_RIN }),
-         PW({ base: [28, 12], yaw: 194, pel: [0, 0, 44], pitch: 66, spine: 18, head: -18, hL: KNEE_L, hR: KNEE_R, kL: [1, 0.3, 0.2], ...bKnee }, { fL: [18, -10, 14], fR: [60, 16, 12] }), { easeB: 'out' }],
+         nearGrip(PW({ base: [28, 12], yaw: 194, pel: [0, 0, 44], pitch: 66, spine: 18, head: -18, hL: KNEE_L, hR: KNEE_R, kL: [1, 0.3, 0.2], ...bKnee }, { fL: [18, -10, 14], fR: [60, 16, 12] })), { easeB: 'out' }],
     // he drives up into the leg again; A has to get the hips back and hop on the standing foot
-    [21, DW(A0, { base: [-36, -4], pel: [-4, 0, 78], pitch: 44, spine: 22, head: -30 }, { fL: [-8, 14, 17], fR: [-60, -30, 20] }),
-         DW(B0, { base: [36, 6], yaw: 186, pel: [0, 0, 47], pitch: 56, spine: 20, head: -20 }, { fL: [16, -13, 14], fR: [72, 18, 12] }), { easeA: 'out' }],
-    [28, DW(A0, { pel: [-6, 0, 77], pitch: 43 }, { fL: A_L, fR: A_R }), DW(B0, { pel: [0, 0, 51], pitch: 39 }, { fL: B_L, fR: B_R })],
+    [21, nearGrip(DW(A0, { base: [-36, -4], pel: [-4, 0, 78], pitch: 44, spine: 22, head: -30 }, { fL: [-8, 14, 17], fR: [-60, -30, 20] })),
+         nearGrip(DW(B0, { base: [36, 6], yaw: 186, pel: [0, 0, 47], pitch: 56, spine: 20, head: -20 }, { fL: [16, -13, 14], fR: [72, 18, 12] })), { easeA: 'out' }],
+    [28, nearGrip(DW(A0, { pel: [-6, 0, 77], pitch: 43 }, { fL: A_L, fR: A_R })), nearGrip(DW(B0, { pel: [0, 0, 51], pitch: 39 }, { fL: B_L, fR: B_R }))],
     [33, A0, B0, { ease: 'out' }],
   ],
   marks: { success: [[16, 'Far leg scooped'], [26, 'Shoulders']], defense: [[15, 'Knee pulled in']] },

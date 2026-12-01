@@ -14,8 +14,8 @@
  "side": "R",
  "mirrored": false,
  "actor": "A",
- "from": "REAR",
- "endsOn": "REAR",
+ "from": "REAR (A held)",
+ "endsOn": "REAR (A held)",
  "result": "Fail",
  "winner": "B",
  "onTop": null,
@@ -184,7 +184,7 @@
      "startTime": 0,
      "endTime": 0.4,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 2,
      "holdsOrientation": false
     },
     {
@@ -228,9 +228,9 @@
      "targetCharacter": "B",
      "targetBone": "lowerarm_l",
      "startFrame": 42,
-     "endFrame": 68,
+     "endFrame": 56,
      "startTime": 0.7,
-     "endTime": 1.1333,
+     "endTime": 0.9333,
      "easeInFrames": 10,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -244,9 +244,9 @@
      "targetCharacter": "B",
      "targetBone": "lowerarm_r",
      "startFrame": 42,
-     "endFrame": 68,
+     "endFrame": 56,
      "startTime": 0.7,
-     "endTime": 1.1333,
+     "endTime": 0.9333,
      "easeInFrames": 10,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -260,8 +260,56 @@
      "targetCharacter": "A",
      "targetBone": "pelvis",
      "startFrame": 42,
-     "endFrame": 68,
+     "endFrame": 56,
      "startTime": 0.7,
+     "endTime": 0.9333,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on lowerarm l",
+     "curveName": "hand_l_Left_hand_on_lowerarm_l",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "lowerarm_l",
+     "startFrame": 68,
+     "endFrame": 68,
+     "startTime": 1.1333,
+     "endTime": 1.1333,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on lowerarm r",
+     "curveName": "hand_r_Right_hand_on_lowerarm_r",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "lowerarm_r",
+     "startFrame": 68,
+     "endFrame": 68,
+     "startTime": 1.1333,
+     "endTime": 1.1333,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on spine 01",
+     "curveName": "hand_r_Right_hand_on_spine_01",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "pelvis",
+     "startFrame": 68,
+     "endFrame": 68,
+     "startTime": 1.1333,
      "endTime": 1.1333,
      "easeInFrames": 10,
      "easeOutFrames": 8,
@@ -270,7 +318,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx4n3urn1c",
+     "id": "ntfmx4wyeh2m",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -288,7 +336,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx4n3urv1f",
+     "id": "ntfmx4wyehip",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -310,7 +358,7 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx4n3urx1g",
+     "id": "ntfmx4wyehnq",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -332,7 +380,7 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx4n3urq1d",
+     "id": "ntfmx4wyeh6n",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -350,7 +398,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx4n3urt1e",
+     "id": "ntfmx4wyehao",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -369,7 +417,7 @@
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx4n3us01h",
+     "id": "ntfmx4wyehqr",
      "name": "WristFreeHipsBack",
      "type": "notify",
      "time": 0.5,
@@ -387,7 +435,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx4n3us31i",
+     "id": "ntfmx4wyehus",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.033333,
@@ -405,7 +453,7 @@
       "winner": "B",
       "winnerRole": "opponent",
       "next": "Neutral",
-      "endsOn": "REAR",
+      "endsOn": "REAR (A held)",
       "technique": "StandingPeterson"
      },
      "char": null,
@@ -431,9 +479,8 @@
     }
    },
    "validation": {
-    "mat": 1,
-    "intersect": 8,
-    "contact": 1
+    "intersect": 7,
+    "mat": 1
    },
    "retimed": false,
    "sourceSeconds": 1.1333
@@ -544,7 +591,7 @@
      "startTime": 0,
      "endTime": 0.4,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 2,
      "holdsOrientation": false
     },
     {
@@ -588,9 +635,9 @@
      "targetCharacter": "B",
      "targetBone": "lowerarm_l",
      "startFrame": 42,
-     "endFrame": 68,
+     "endFrame": 56,
      "startTime": 0.7,
-     "endTime": 1.1333,
+     "endTime": 0.9333,
      "easeInFrames": 10,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -604,9 +651,9 @@
      "targetCharacter": "B",
      "targetBone": "lowerarm_r",
      "startFrame": 42,
-     "endFrame": 68,
+     "endFrame": 56,
      "startTime": 0.7,
-     "endTime": 1.1333,
+     "endTime": 0.9333,
      "easeInFrames": 10,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -620,8 +667,56 @@
      "targetCharacter": "A",
      "targetBone": "pelvis",
      "startFrame": 42,
-     "endFrame": 68,
+     "endFrame": 56,
      "startTime": 0.7,
+     "endTime": 0.9333,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on lowerarm l",
+     "curveName": "hand_l_Left_hand_on_lowerarm_l",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "lowerarm_l",
+     "startFrame": 68,
+     "endFrame": 68,
+     "startTime": 1.1333,
+     "endTime": 1.1333,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on lowerarm r",
+     "curveName": "hand_r_Right_hand_on_lowerarm_r",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "lowerarm_r",
+     "startFrame": 68,
+     "endFrame": 68,
+     "startTime": 1.1333,
+     "endTime": 1.1333,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on spine 01",
+     "curveName": "hand_r_Right_hand_on_spine_01",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "pelvis",
+     "startFrame": 68,
+     "endFrame": 68,
+     "startTime": 1.1333,
      "endTime": 1.1333,
      "easeInFrames": 10,
      "easeOutFrames": 8,
@@ -630,7 +725,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx4n3v4k1c",
+     "id": "ntfmx4wyeg2m",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -648,7 +743,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx4n3v4r1f",
+     "id": "ntfmx4wyegjp",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -670,7 +765,7 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx4n3v4t1g",
+     "id": "ntfmx4wyegqq",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -692,7 +787,7 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx4n3v4n1d",
+     "id": "ntfmx4wyeg7n",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -710,7 +805,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx4n3v4p1e",
+     "id": "ntfmx4wyegbo",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -729,7 +824,7 @@
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx4n3v4v1h",
+     "id": "ntfmx4wyegur",
      "name": "WristFreeHipsBack",
      "type": "notify",
      "time": 0.5,
@@ -747,7 +842,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx4n3v4y1i",
+     "id": "ntfmx4wyegys",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.033333,
@@ -765,7 +860,7 @@
       "winner": "B",
       "winnerRole": "opponent",
       "next": "Neutral",
-      "endsOn": "REAR",
+      "endsOn": "REAR (A held)",
       "technique": "StandingPeterson"
      },
      "char": null,
@@ -791,9 +886,8 @@
     }
    },
    "validation": {
-    "mat": 1,
-    "intersect": 4,
-    "contact": 1
+    "intersect": 7,
+    "mat": 1
    },
    "retimed": false,
    "sourceSeconds": 1.1333

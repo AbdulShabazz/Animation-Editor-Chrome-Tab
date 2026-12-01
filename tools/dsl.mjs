@@ -81,12 +81,17 @@ const DEFAULTS = {
 export const P = (o = {}) => ({ ...DEFAULTS, ...o });
 /** Variant of a pose. */
 export const D = (p, o = {}) => ({ ...p, ...o });
-/** Hand target on the opponent: bone name and an offset in pair space (fwd, left, up), cm. Held as a grip. */
+/**
+ * Hand target on the opponent: bone name and an offset in pair space (fwd, left, up), cm. Held as a grip.
+ * opt.bySex: { Female: [fwd, left, up] } gives one character set its own offset (in the same 178 cm units); the grip
+ * key and every other character set use `off` (2026-12-01, for FB0: the female arm is proportionally shorter).
+ */
 export const O = (bone, off = [0, 0, 0], opt = {}) => ({ on: bone, off, ...opt });
+const mapSex = (by, f) => Object.fromEntries(Object.entries(by).map(([s, o]) => [s, f(o)]));
 /** The same pose seen from the other side of the pair (used to give B a pose written for A). */
 export function rot180(p) {
-  const q = { ...p, base: [-p.base[0], -p.base[1]], yaw: p.yaw + 180 };
-  for (const k of ['hL', 'hR']) if (q[k] && q[k].on) q[k] = { ...q[k], off: [-q[k].off[0], -q[k].off[1], q[k].off[2]] };
+  const q = { ...p, base: [-p.base[0], -p.base[1]], yaw: p.yaw + 180 }, r = o => [-o[0], -o[1], o[2]];
+  for (const k of ['hL', 'hR']) if (q[k] && q[k].on) q[k] = { ...q[k], off: r(q[k].off), ...(q[k].bySex ? { bySex: mapSex(q[k].bySex, r) } : {}) };
   return q;
 }
 
@@ -94,7 +99,7 @@ const flipSide = n => n.replace(/_(l|r)$/, (m, s) => "_" + (s === "l" ? "r" : "l
 /** Left-right mirror image of a pose (same wrestler, same place along x; everything across y is reflected). */
 export function mirror(p) {
   const v = a => (a ? [a[0], -a[1], ...a.slice(2)] : a);
-  const hand = h => (h && h.on ? { ...h, on: flipSide(h.on), off: v(h.off) } : v(h));
+  const hand = h => (h && h.on ? { ...h, on: flipSide(h.on), off: v(h.off), ...(h.bySex ? { bySex: mapSex(h.bySex, v) } : {}) } : v(h));
   const pole = e => (typeof e === "number" ? e : v(e));
   return {
     ...p, base: v(p.base), yaw: -p.yaw, pel: v(p.pel), twist: -p.twist, roll: -p.roll, stw: -p.stw, sbend: -p.sbend, hyaw: -p.hyaw, htilt: -p.htilt,
@@ -177,7 +182,7 @@ function arms(s, other) {
     const S = sd.toUpperCase(), h = p['h' + S], sh = j['upperarm_' + sd];
     let T, grip = null;
     if (h && h.on) {
-      const ref = REF[h.on] || h.on, wOff = mul(E(h.off), k);
+      const ref = REF[h.on] || h.on, wOff = mul(E((h.bySex && h.bySex[rig.sex]) || h.off), k);
       const anchor = other && other[ref] ? other[ref] : add(sh, qrot(s.Dchest, [0, -10, 30]));
       T = add(anchor, wOff);
       grip = { bone: ATTACH[h.on], ref, wOff, key: `${h.on}|${h.off.join(',')}`, name: h.name, blendIn: h.blendIn, blendOut: h.blendOut, extend: h.extend };

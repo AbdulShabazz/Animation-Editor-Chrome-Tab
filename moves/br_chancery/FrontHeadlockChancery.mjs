@@ -5,7 +5,7 @@
 // Defense: B clamps the elbow to the ribs and feeds the hand inside onto A's belly, gets the hips back under him and
 // steps the left foot up; A, lifted onto the feet, keeps only the head (CHANCERY_SCRAP).
 import { move, O } from '../../tools/dsl.mjs';
-import { FA, FB } from '../../tools/poses_base.mjs';
+import { FA, FB, FB0 } from '../../tools/poses_base.mjs';
 import { toQ, V, KNEEL, FEET, CH_A, CH_B, cha, chb, CS_A, CS_B, csa, csb } from './poses.mjs';
 
 const fb = toQ(FB), WRAP = { eRw: [-0.4, -0.7, -0.5] }, fa = { ...toQ(FA), ...WRAP };
@@ -30,10 +30,10 @@ const B20 = V(bh, 35, 1, 178, 43, 76, { head: -12, hyaw: -15, hL: PEEL, hR: [-24
 export default move({
   id: 'FrontHeadlockChancery', name: 'Front headlock to head chancery', side: 'R', from: 'FRONTHEAD', to: 'CHANCERY', failTo: 'CHANCERY_SCRAP', actor: 'A',
   setup: [
-    [0, FA, FB],
+    [0, FA, FB0],                                        // the game's FRONTHEAD (FB0: B reaching for the knees; 2026-12-01)
     // snap: A drops the hips back and hangs on the head; B's hands slap the mat
     [4, V(fa, -67, 0, 0, 53, 70, { spine: 24, hR: CHIN }), null, { ease: 'out' }],
-    [5, null, V(bh, 29, 0, 180, 38, 85, { head: 4 })],
+    [5, null, V(bh, 29, 0, 180, 38, 85, { head: 4 }), { ease: 'inout' }],          // (from the idle's place: 23 cm forward)
     // B posts and drives the head up; A rides it
     [9, V(fa, -64, 2, -3, 59, 63, { hR: CHIN }), null],
     [10, null, V(bh, 33, 0, 180, 43, 74, { head: -16 })],

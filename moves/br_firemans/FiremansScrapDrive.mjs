@@ -14,6 +14,7 @@ const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.of
   ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { state, PA, PB, BRIDGE_A, BRIDGE_B } from '../../tools/poses_base.mjs';
 import { mat, kn, knees, carry, dumpKeys, fmA, fsA, fsB, FS_A, FS_B, FS_HOLD, FS_STUFF, FS_FEET, FS_ARM, FS_LEG, FM_ARM } from './poses.mjs';
+import { UNDER_REACH, nearGrip } from '../legs/poses.mjs';
 
 const [FB2, FA2] = state('FRONTHEAD', true);            // A on hands and knees, B over him with the front headlock
 const toes = { fpL: -45, fpR: -45 };
@@ -56,17 +57,19 @@ const a74 = D(PA, { pel: [-2, 0, 34], pitch: 76, head: -24 }), b74 = D(PB, { pel
 
 // ---- defense: the second sprawl
 const bFeet = { fL: [98, -26, 13], fR: [104, 26, 13] };                      // the feet of the front headlock
-const b28 = mat({ ...fsB, base: [60, 14], yaw: 188, pel: [0, 0, 66], pitch: 62, head: -30, hL: FA2.hL }, { fL: [94, -14, 20], fR: [104, 26, 13], hR: [26, 40, 60] });
+const b28 = nearGrip(mat({ ...fsB, base: [60, 14], yaw: 188, pel: [0, 0, 66], pitch: 62, head: -30, hL: FA2.hL }, { fL: [94, -14, 20], fR: [104, 26, 13], hR: [26, 40, 60] }));
 const a29 = kn({ base: [30, -16], yaw: 84, pel: [0, 0, 41], pitch: 70, spine: 14, head: -8, hL: FM_ARM, eR: [0.3, -0.8, -0.4] }, { hR: [60, 26, 9] });
 // A is flat on hands and knees and turns in to the legs; the arm is ripped out and goes around the neck
 const a35 = kn({ base: [10, -22], yaw: 66, pel: [0, 0, 43], pitch: 72, spine: 14, head: -4 }, { hL: [10, 36, 9], hR: [48, 16, 9] });
-const b35 = mat({ ...fsB, base: [62, 10], yaw: 186, pel: [0, 0, 62], pitch: 66, head: -32, hL: FA2.hL }, { ...bFeet, hR: [30, 32, 62] });
+const b35 = nearGrip(mat({ ...fsB, base: [62, 10], yaw: 186, pel: [0, 0, 62], pitch: 66, head: -32, hL: FA2.hL }, { ...bFeet, hR: [30, 32, 62] }));
 const a42 = kn({ base: [-8, -18], yaw: 44, pel: [0, 0, 45], pitch: 76, spine: 14, head: -6 }, { hL: [16, 32, 9], hR: [36, 2, 9] });
-const b42 = mat({ ...FA2, base: [64, 6], yaw: 184, pel: [0, 0, 60], pitch: 68 }, bFeet);
+const b42 = nearGrip(mat({ ...FA2, base: [64, 6], yaw: 184, pel: [0, 0, 60], pitch: 68 }, bFeet));
 const a50 = kn({ base: [-24, -9], yaw: 20, pel: [0, 0, 46], pitch: 78, spine: 14, head: -8 }, { hL: [22, 26, 9], hR: [34, -10, 9] });
-const b50 = mat({ ...FA2, base: [65, 2], yaw: 182, pel: [0, 0, 59], pitch: 66 }, bFeet);
-const a58 = mat({ ...FB2, base: [-33, -1], yaw: 3 }, { fL: [-78, 16, 11], fR: [-78, -14, 11] });
-const b58 = mat({ ...FA2, base: [66, 0], pel: [0, 0, 60], pitch: 64 }, bFeet);
+const b50 = nearGrip(mat({ ...FA2, base: [65, 2], yaw: 182, pel: [0, 0, 59], pitch: 66 }, bFeet));
+// (until the last key A's hands are free and reach for B's knees, and B's grips are a hair off FA's: the clip ends exactly on the
+// game's FRONTHEAD with the roles exchanged, A backing out to its place; see UNDER_REACH in ../legs/poses.mjs; 2026-12-01)
+const a58 = mat({ ...FB2, base: [-42, -1], yaw: 3, ...UNDER_REACH }, { fL: [-85, 16, 11], fR: [-85, -14, 11] });
+const b58 = nearGrip(mat({ ...FA2, base: [66, 0], pel: [0, 0, 60], pitch: 64 }, bFeet));
 
 export default move({
   id: 'FiremansScrapDrive', name: "Fireman's scrap drive", side: 'R', from: 'FIREMANS_SCRAP', to: 'NEARFALL', failTo: 'FRONTHEAD (A bottom)', actor: 'A',

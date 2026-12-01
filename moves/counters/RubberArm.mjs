@@ -49,7 +49,9 @@ export default move({
          hL: Oy('spine_01', [10, 12, -2], Bat(32).yaw), hR: Oy('spine_01', [8, -13, -2], Bat(32).yaw), eR: [0.2, -0.9, 0.1] }, { fL: [-8, 16, 22], fR: [-46, -22, 14] }), null],
     [33, null, G(RB, { ...Bat(33), pel: [0, 0, 80], pitch: 28, head: -16, hyaw: 20, hL: [30, 26, 90], hR: [34, -22, 92], fL: [16, 20, 24] }, { fR: [44, -5, 14] })],
     [37, G(RA, { ...Aat(37, -32, 14, 348), pel: [0, 0, 71], pitch: 24, spine: 16, head: -20, hyaw: 0, hL: Oy('spine_01', [17, 3, -2], Bat(37).yaw), hR: Oy('spine_01', [17, -4, -4], Bat(37).yaw) }, { fL: [-2, 30, 14], fR: [-42, -10, 20] }), null],
-    [38, null, D(RB, { ...Bat(38), fR: [-10, -20, 20] })],
+    // (B's hands a hair off REAR's own grips, so that the last key seats them afresh and the clip ends exactly on the
+    // game's REAR: a grip keeps the offset of the first key of its run; 2026-12-01)
+    [38, null, D(RB, { ...Bat(38), fR: [-10, -20, 20], hL: O('lowerarm_l', [2, 4, 2.5], { name: 'Left hand fights the lock' }), hR: O('lowerarm_r', [2, -4, 2.5], { name: 'Right hand fights the lock' }) })],
     [43, RA, RB, { ease: 'out' }],
   ],
   defense: [

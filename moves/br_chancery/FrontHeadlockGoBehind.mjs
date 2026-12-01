@@ -6,7 +6,7 @@
 // Defense: B keeps the elbow in, posts both hands and backs the head out under the arm; A's arm closes on nothing,
 // he posts on B's shoulders, B squares up on the knees and both rise and step apart (NEUTRAL).
 import { move, O } from '../../tools/dsl.mjs';
-import { FA, FB, NA, NB } from '../../tools/poses_base.mjs';
+import { FA, FB, FB0, NA, NB } from '../../tools/poses_base.mjs';
 import { toQ, V, up, FEET, flat, legs, behind } from './poses.mjs';
 
 const fa = toQ(FA), fb = toQ(FB), na = toQ(NA), nb = toQ(NB);
@@ -22,9 +22,9 @@ const B18 = V(bh, 30, 0, 180, 38, 85, { head: 2, hL: [-36, -26, 8], hR: [-34, 26
 export default move({
   id: 'FrontHeadlockGoBehind', name: 'Front headlock, go behind', side: 'R', from: 'FRONTHEAD', to: 'TOP', failTo: 'NEUTRAL', actor: 'A',
   setup: [
-    [0, FA, FB],
+    [0, FA, FB0],                                        // the game's FRONTHEAD (FB0: B reaching for the knees; 2026-12-01)
     // B lets go of the legs, posts on the mat and pushes the head up; A rides it
-    [4, null, V(bh, 31, 0, 180, 42, 78, { head: -14 })],
+    [4, null, V(bh, 31, 0, 180, 42, 78, { head: -14 }), { ease: 'inout' }],        // (from the idle's place: 21 cm forward)
     [5, V(fa, -64, 0, 0, 56, 67, { spine: 24 }), null],
     [8, null, V(bh, 33, 0, 180, 42, 76, { head: -18, hL: [-22, -24, 8], hR: [-22, 24, 8] })],
     [10, V(fa, -65, 0, 0, 61, 61), null],

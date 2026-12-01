@@ -30,6 +30,19 @@ export function toW(p) {
   return { ...rest, at, wfL: out(p.yaw, base, fL), wfR: out(p.yaw, base, fR) };
 }
 
+// The end of a sprawl: FRONTHEAD with the roles exchanged (state('FRONTHEAD', true): A on hands and knees, B over him with
+// the front headlock), exactly as the game's idle (2026-12-01). The idle's bottom wrestler reaches for the knees of the man
+// on top with straight arms (FB0 of tools/poses_base.mjs). On the keys before the last, A's hands are free targets in his own
+// frame (no grip, so nothing pulls his hips toward B's knees) that go from the mat to that reach; the last key seats FB0's
+// grips. nearGrip() moves the grips of a pose 0.5 cm, for B's front headlock on the keys before the last: the last key then
+// seats FA's own grips afresh (a grip keeps the offset of the first key of its run).
+export const UNDER_POST = { hL: [52, 22, 9], hR: [52, -22, 9] }, UNDER_REACH1 = { hL: [72, 27, 24], hR: [72, -28, 24] }, UNDER_REACH = { hL: [84, 28, 33], hR: [84, -29, 32] };
+export const nearGrip = p => {
+  const q = { ...p };
+  for (const k of ['hL', 'hR']) if (q[k] && q[k].on) q[k] = { ...q[k], off: [q[k].off[0], q[k].off[1], q[k].off[2] + 0.5] };
+  return q;
+};
+
 // Standing single-leg control ("high single"): A stands with B's left leg lifted to the hip, the shin between A's
 // thighs, both hands locked behind the knee and the head inside on B's chest; B hops on the right foot, whizzers
 // A's right arm and posts on the neck. Centred like the other positions (A's hips at x = -26, B's at x = +28).

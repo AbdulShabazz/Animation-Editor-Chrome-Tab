@@ -37,6 +37,12 @@
       data shared by all; the contacts and notifies of the other wrestler stay, as its channels,
       tracks and driver groups do. Importing A.fbx and then B.fbx therefore restores the project.
 
+   5. A block of the other wrestler of the pair (an FBX of B read for A: a file whose name does not
+      end on _A or _B is read for the selected wrestler) is turned into the place of the wrestler
+      that receives it, by a turn of 180° about the centre of the pair, so the two wrestlers never
+      stand inside each other (restored or fitted; an entry imported by an earlier version is turned
+      when it is loaded). A file without a block keeps the place of the receiving wrestler.
+
    Residual fit. Let D[b] be the world rotation of bone b relative to its rest rotation and
    Q[b] the offset of fk.<bone>.rot in world form (Q = R q R^-1, R = rest rotation of b,
    q = Euler YXZ of the key). The solver gives D[b] = X[b] * Q[b], where X[b] carries the
@@ -270,7 +276,7 @@
       contacts.push(c);
     }
     const toIndex = list => clone(list || []).map(x => ({ ...x, char: ci }));
-    return {
+    const clip = {
       // The clip keeps the name it was exported with (the file is named after clip and wrestler).
       name: (typeof doc.clip.name === "string" && doc.clip.name) || fileName.replace(/\.[^.]+$/, ""), fps: doc.clip.fps, length: doc.clip.length, scale: (doc.character && doc.character.scale) || 1,
       chars: p.chars.map((c, i) => (i === ci ? { channels: clone(doc.channels), base: clone(doc.base || {}), follow: clone(doc.follow) || null } : null)),
@@ -278,8 +284,84 @@
       tracks: toIndex(doc.tracks),
       notifies: clone(doc.notifies || []).map(n => { if (n.char !== undefined) n.char = ci; return n; }),
       drivers: { groups: toIndex(doc.drivers && doc.drivers.groups) },
-      imported: true, restored: { from: srcId || null, clip: doc.clip.name, hash: doc.curves && doc.curves.hash },
+      // at: the wrestler whose place the clip holds (Quick Load checks it, placeForLoad below)
+      imported: true, restored: { from: srcId || null, clip: doc.clip.name, hash: doc.curves && doc.curves.hash, at: here[ci] },
     };
+    // The block of the other wrestler: its placement is turned into the place of wrestler ci.
+    const src = sourceIndex(doc);
+    if (crosses(src, ci)) { turnWrestler(clip.chars[ci], ci, clip.tracks, clip.contacts); clip.restored.turned = here[src]; }
+    return clip;
+  }
+
+  // ---- placement of a clip of one wrestler on the other wrestler ---------------------------------------------
+  // The two wrestlers of a pair stand in two places that a turn of 180° about the centre of the pair (the origin of
+  // the mat) carries into each other: in the library A at root.pos [0, 0, -70] with yaw 0, B at [0, 0, 70] with yaw
+  // 180. A clip of one wrestler that is loaded onto the other one (a file without _A / _B at the end of its name,
+  // read for the selected wrestler; an entry imported by an earlier version) is turned into the place of the
+  // wrestler that receives it, so the two never stand inside each other. The turn changes the rest value and every
+  // key of
+  //   root.pos                                   x and z negated (the height stays)
+  //   root.yaw                                   + 180 or - 180, whichever keeps the value on frame 0 in -180..180
+  //   fk.<bone>.pos of a bone without a parent   x and z negated (world axes)
+  // in the base layer and in the tracks of the wrestler (an additive track holds offsets: its position offsets
+  // turn, its yaw offsets stay), and the pins of the wrestler (mat anchor, hand orientation, foot yaw). Everything
+  // else of a wrestler is relative to its root and turns with it; a grip is relative to the other wrestler.
+  const Q_TURN = [0, 1, 0, 0];                                  // 180° about the vertical axis
+  const turnVec = v => (Array.isArray(v) && v.length === 3 && v.every(finite) ? [v[0] ? -v[0] : 0, v[1], v[2] ? -v[2] : 0] : v);
+  const turnYaw = y => (y + 180 > 180 ? -180 : 180);         // the change of yaw y
+  const turnedPlacement = q => ({ pos: turnVec(q.pos), yaw: q.yaw + turnYaw(q.yaw) });
+  function turnIds(ci) {
+    const R = app.rigs[ci], skel = R && (R.skel || (R.rig && R.rig.skel));
+    const free = skel && Array.isArray(skel.names) ? skel.names.filter((n, i) => !(skel.parent[i] >= 0)) : ["root"];
+    return { pos: ["root.pos", ...free.map(n => `fk.${n}.pos`)], yaw: ["root.yaw"] };
+  }
+  // Turns wrestler ci of a clip (library format): own = { channels, base }; tracks and contacts may hold other
+  // wrestlers too (by index or id), only those of ci are turned. Returns the change of yaw.
+  function turnWrestler(own, ci, tracks = [], contacts = []) {
+    const ids = turnIds(ci), all = [...ids.pos, ...ids.yaw], id = app.project.chars[ci].id, mine = x => isObj(x) && (x.char === ci || x.char === id);
+    const d = turnYaw(rootPlacement(own.channels || {}, own.base || {}).yaw);
+    const value = (cid, v, additive) => (ids.pos.includes(cid) ? turnVec(v) : !additive && finite(v) ? v + d : v);
+    const layer = (channels, base, additive) => {
+      for (const cid of all) {
+        if (base && base[cid] !== undefined) base[cid] = value(cid, base[cid], additive);
+        const ch = channels && channels[cid];
+        if (ch && Array.isArray(ch.keys)) for (const k of ch.keys) k.v = value(cid, k.v, additive);
+      }
+    };
+    own.channels = own.channels || {}; own.base = own.base || {};
+    layer(own.channels, own.base, false);
+    for (const t of tracks || []) if (mine(t) && isObj(t.channels)) layer(t.channels, null, t.mode === "additive");
+    for (const c of contacts || []) {
+      if (!mine(c) || c.type === "grip") continue;
+      if (Array.isArray(c.pos)) c.pos = turnVec(c.pos);
+      if (Array.isArray(c.rot) && c.rot.length === 4 && c.rot.every(finite)) c.rot = mul(Q_TURN, c.rot);
+      if (finite(c.yaw)) c.yaw += d;
+    }
+    return d;
+  }
+  // Index in this project of the wrestler a block was written for (by id, else by index); -1 when unknown.
+  function sourceIndex(doc) {
+    const ch = (doc && doc.character) || {}, here = app.project.chars, byId = here.findIndex(c => c.id === ch.id);
+    if (byId >= 0) return byId;
+    return Number.isInteger(ch.index) && ch.index >= 0 && ch.index < here.length ? ch.index : -1;
+  }
+  // A clip of wrestler src read for wrestler ci of a pair goes to the other place.
+  const crosses = (src, ci) => app.project.chars.length === 2 && src >= 0 && src !== ci;
+  const nameOfId = id => { const c = app.project.chars.find(x => x.id === id); return c ? c.name : String(id); };
+
+  // Quick Load and Insert: a restored clip of one wrestler whose data sits at another wrestler than the one whose
+  // place it holds (restored.at; restored.from for an entry imported by an earlier version, which read the file for
+  // the selected wrestler without turning it) is turned on a copy. Any other clip is returned as it is.
+  function placeForLoad(clip) {
+    if (!isObj(clip) || !isObj(clip.restored) || !Array.isArray(clip.chars)) return clip;
+    const here = app.project.chars.map(c => c.id), held = clip.chars.map((c, i) => (c ? i : -1)).filter(i => i >= 0 && i < here.length);
+    if (here.length !== 2 || held.length !== 1) return clip;
+    const k = held[0], placed = clip.restored.at !== undefined ? clip.restored.at : clip.restored.from, src = here.indexOf(placed);
+    if (!crosses(src, k)) return clip;
+    const copy = clone(clip);
+    turnWrestler(copy.chars[k], k, copy.tracks, copy.contacts);
+    copy.restored.at = here[k]; copy.restored.turned = placed;
+    return copy;
   }
 
   // ---- 3. import -------------------------------------------------------------------------------------------
@@ -301,13 +383,14 @@
       const clip = restoreClip(found.doc, file.name, ci), d = found.doc;
       const what = [`${Object.keys(d.channels).length} channels`, d.tracks.length && `${d.tracks.length} track${d.tracks.length === 1 ? "" : "s"}`,
         d.notifies.length && `${d.notifies.length} notif${d.notifies.length === 1 ? "y" : "ies"}`, d.drivers.groups.length && `${d.drivers.groups.length} driver group${d.drivers.groups.length === 1 ? "" : "s"}`].filter(Boolean);
-      toast(`${file.name}: editor data restored for ${app.project.chars[ci].name} (${what.join(", ")}); the curves match the export.`);
+      toast(`${file.name}: editor data restored for ${app.project.chars[ci].name} (${what.join(", ")}); the curves match the export.`
+        + (clip.restored.turned ? ` It was made for ${nameOfId(clip.restored.turned)}, so it is turned into the place of ${app.project.chars[ci].name}.` : ""));
       // Scripts of the file are not trusted in this tab (unless their text is): until they are, the
       // restored clip lacks their motion, so the user is told which ones.
       const trusted = typeof EXT12.driverScriptTrusted === "function" ? EXT12.driverScriptTrusted : () => false;
       const blocked = (d.drivers.groups || []).filter(g => isObj(g) && g.enabled !== false && g.scriptEnabled !== false && typeof g.script === "string" && g.script.trim() && !trusted(g.script));
       if (blocked.length) toast(`${file.name}: ${blocked.length === 1 ? `the script of driver group “${blocked[0].name}” does` : `${blocked.length} driver scripts (${blocked.map(g => `“${g.name}”`).join(", ")}) do`} not run until you trust ${blocked.length === 1 ? "it" : "them"}, so the motion differs from the FBX until then: Drivers tab (9), “Trust scripts in this project”.`, "warn");
-      lastImport = { file: file.name, mode: "restored", hash: found.hash, source: d.character && d.character.id, untrustedScripts: blocked.map(g => g.name) };
+      lastImport = { file: file.name, mode: "restored", hash: found.hash, source: d.character && d.character.id, turned: clip.restored.turned || null, untrustedScripts: blocked.map(g => g.name) };
       return [clip];
     }
     pendingDoc = found && found.doc ? found.doc : null;
@@ -332,12 +415,13 @@
     const clip = await (step === undefined ? fit0(anim, ci) : fit0(anim, ci, step));
     let anchor = null;
     try { anchor = reanchor(clip, ci, doc); } catch (err) { report("the fitted clip could not be placed", err); }
-    if (anchor) toast(`${clip.name}: the file is in the wrestler's own space (root at the origin); the fitted clip is placed where ${app.project.chars[ci].name} ${doc ? "was when it was exported" : "starts in this project"}.`);
-    if (prefs.residual === false) { lastImport = { file: clip.name, mode: "fitted", residual: null, placed: !!anchor }; return clip; }
+    if (anchor && anchor.turned) toast(`${clip.name}: the file was made for ${nameOfId(anchor.turned)}, so the fitted clip is turned into the place of ${app.project.chars[ci].name}.`);
+    else if (anchor) toast(`${clip.name}: the file is in the wrestler's own space (root at the origin); the fitted clip is placed where ${app.project.chars[ci].name} ${doc ? "was when it was exported" : "starts in this project"}.`);
+    if (prefs.residual === false) { lastImport = { file: clip.name, mode: "fitted", residual: null, placed: !!anchor, turned: (anchor && anchor.turned) || null }; return clip; }
     try {
       const res = await residualFit(clip, anim, ci, { anchor });
       clip.fit = res;
-      lastImport = { file: clip.name, mode: "fitted", residual: res, placed: !!anchor };
+      lastImport = { file: clip.name, mode: "fitted", residual: res, placed: !!anchor, turned: (anchor && anchor.turned) || null };
       if (res.channels.length) toast(`${clip.name}: ${res.channels.length} FK channel${res.channels.length === 1 ? "" : "s"} added so the clip follows the file (largest difference ${res.maxPos.toFixed(2)} cm, ${res.maxRot.toFixed(2)}°).`);
       if (res.maxPos > 0.5 || res.maxRot > 0.5) toast(`${clip.name}: the fit leaves up to ${res.maxPos.toFixed(2)} cm and ${res.maxRot.toFixed(2)}° of difference to the file.`, "warn");
     } catch (err) {
@@ -352,8 +436,10 @@
   // project. The fitted root (root.pos, root.yaw) is therefore moved and turned so that frame 0 is
   // where the wrestler was: the placement of the embedded data when the file has a block (its curves
   // changed), else the placement of the wrestler in this project on frame 0. A file whose root does
-  // not start at the origin is left as it is. Returns the transform { R, from, to } (world: x ->
-  // to + R (x - from)) or null.
+  // not start at the origin is left as it is. A block of the other wrestler of the pair is turned into
+  // the place of wrestler ci (turnWrestler above): in own space its placement, in the space of the scene
+  // the fitted root itself. Returns the transform { R, from, to, turned } (world: x -> to + R (x - from);
+  // turned: the id of the wrestler the file was made for, or null) or null.
   const evalAt = live("an"), evalChannel = live("UM");
   function rootPlacement(channels, base, f = 0) {
     const pos = evalChannel(channels["root.pos"], (base && base["root.pos"]) || [0, 0, 0], f, "vec3");
@@ -363,10 +449,17 @@
   function reanchor(clip, ci, doc) {
     const own = clip && clip.chars && clip.chars[ci], c = app.project.chars[ci], R = app.rigs[ci] && app.rigs[ci].rig;
     if (!own || !c || !R) return null;
-    if (doc && doc.clip && doc.clip.space !== "own") return null;
+    const src = doc ? sourceIndex(doc) : -1, turn = crosses(src, ci);
     const from = rootPlacement(own.channels || {}, own.base || {});
-    if (Math.hypot(from.pos[0], from.pos[2]) > 1 || Math.abs(((from.yaw % 360) + 540) % 360 - 180) > 1) return null;
-    const to = doc ? rootPlacement(doc.channels || {}, doc.base || {}) : { pos: evalAt(c, "root.pos", 0), yaw: evalAt(c, "root.yaw", 0) };
+    let to;
+    if (doc && doc.clip && doc.clip.space !== "own") {
+      if (!turn) return null;
+      to = turnedPlacement(from);
+    } else {
+      if (Math.hypot(from.pos[0], from.pos[2]) > 1 || Math.abs(((from.yaw % 360) + 540) % 360 - 180) > 1) return null;
+      to = doc ? rootPlacement(doc.channels || {}, doc.base || {}) : { pos: evalAt(c, "root.pos", 0), yaw: evalAt(c, "root.yaw", 0) };
+      if (turn) to = turnedPlacement(to);
+    }
     if (Math.hypot(to.pos[0] - from.pos[0], to.pos[2] - from.pos[2]) < 1e-6 && Math.abs(to.yaw - from.yaw) < 1e-6) return null;
     const dy = to.yaw - from.yaw, q = euler([0, dy, 0]);
     const rest = R.skel.pos[R.skel.parent.indexOf(-1) >= 0 ? R.skel.parent.indexOf(-1) : 0] || [0, 0, 0];
@@ -379,7 +472,7 @@
     else own.base["root.pos"] = map(from.pos);
     if (yaw && Array.isArray(yaw.keys) && yaw.keys.length) for (const k of yaw.keys) k.v = +(k.v + dy).toFixed(4);
     else own.base["root.yaw"] = +(from.yaw + dy).toFixed(4);
-    return { R: q, from: wFrom, to: wTo };
+    return { R: q, from: wFrom, to: wTo, turned: turn ? app.project.chars[src].id : null };
   }
 
   // World pose of every bone of the file on frames 0..length (D relative to the rest rotation, as the solver).
@@ -530,14 +623,18 @@
   //   A fitted clip carries no markers and no notifies (the stock fit makes none): Quick Load of it
   //   keeps those of the project instead of removing them. A clip of some wrestlers puts its tracks
   //   and driver groups where those of its wrestlers were in the lists, so a restore keeps the order.
+  //   A restored clip placed for another wrestler than the one it holds data for is turned first
+  //   (placeForLoad), by Quick Load, Open Copy, the chain drawer (dry Quick Load) and Insert.
   let previousContacts = null, previousMarkers = null, keepShared = { markers: false, notifies: false };
   const quickLoad0 = core.uo;
   core.uo = function (...args) {
-    const clip = args[0];
+    const clip = args[0] = placeForLoad(args[0]);
     previousContacts = app.project.contacts; previousMarkers = app.project.markers;
     keepShared = { markers: isObj(clip) && clip.imported && !Array.isArray(clip.markers), notifies: isObj(clip) && clip.imported && !Array.isArray(clip.notifies) };
     try { return quickLoad0.apply(this, args); } finally { previousContacts = null; previousMarkers = null; keepShared = { markers: false, notifies: false }; }
   };
+  const insert0 = core.qx;
+  core.qx = function (clip, ...rest) { return insert0.call(this, placeForLoad(clip), ...rest); };
   // `after` with the entries of the loaded wrestlers in the places of their predecessors in `before`:
   // the k-th new entry of a wrestler takes the place of its k-th old entry, further new entries follow
   // its last old entry (a restore gives back the list it was exported from).

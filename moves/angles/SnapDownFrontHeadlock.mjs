@@ -3,7 +3,7 @@
 // Follow-through: B's hands hit the mat and the knees follow, A covers the head and locks the front headlock (FRONTHEAD).
 // Defense: B sinks the hips under the shoulders, keeps the back flat and looks up; the snap slides off and both re-tie (TIE).
 import { move, D, O } from '../../tools/dsl.mjs';
-import { TA, TB, FA, FB } from '../../tools/poses_base.mjs';
+import { TA, TB, FA, FB0 } from '../../tools/poses_base.mjs';
 import { G, feet, TIE_A, TIE_B, BICEPS_A } from './poses.mjs';
 
 const AL = TIE_A.L, AR = TIE_A.R, BL = TIE_B.L, BR = TIE_B.R, A1 = feet(FA);
@@ -42,7 +42,8 @@ export default move({
     // B posts and tries to lift the head and reach the knees; A sinks the hips and squeezes the lock
     [32, D(FA, { pel: [0, 0, 60], pitch: 64, hL: HEAD_L, hR: HEAD_R }),
          G({ base: [30, 0], yaw: 180, pel: [0, 0, 41], pitch: 82, spine: 14, head: -12, HL: [-56, -32, 27], HR: [-52, 32, 27], FL: [86, -15, 11], FR: [86, 15, 11], ...KNEES }, TB)],
-    [38, FA, FB, { easeB: 'in' }],
+    // B sits back over the knees into the game's FRONTHEAD, reaching for A's knees (FB0; 2026-12-01)
+    [38, FA, FB0, { easeB: 'inout' }],
   ],
   defense: [
     // B meets the snap by sitting the hips under the shoulders: back flat, chin up, feet walked in under the body

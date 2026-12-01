@@ -17,6 +17,9 @@ const A0 = M(KA, { base: [13, 20], pel: [0, 0, 36], pitch: 78, spine: 10, head: 
 const PUSH = O('upperarm_l', [0, 4, 6], { name: 'Left hand driving the near shoulder over' });
 const A3 = D(A0, { base: [13, 31], yaw: -20, pel: [0, 0, 40], pitch: 76, head: -24, hR: THROAT([6, 7, -8]), hL: PUSH });
 const AB = D(BRIDGE_A, { hL: PA.hL, hR: TOP_HIP });
+// NEARFALL's grips a hair off the hold's own offsets on the keys before the last, so that the last key seats them afresh and
+// the clip ends exactly on NEARFALL (a grip keeps the offset of the first key of its run; 2026-12-01)
+const NEAR_NECK = O('neck_01', [6, -8, -1], { name: PA.hL.name }), NEAR_LEG = O('thigh_r', [-12, -10, 7], { name: PA.hR.name });
 const TIGHT = { hL: [40, 22, 9], eL: [-1, 0.3, 0.2], hR: [40, -22, 9], eR: [-1, -0.3, 0.2] };
 const WIDE = { fL: [-73, 28, 12], fR: [-73, -28, 12] };
 // B at the boundary: chin tucked, near elbow in, far hand on the wrist under the jaw, legs spread
@@ -48,17 +51,18 @@ export default move({
                     ...LEGS.tilt, fL: [-66, -4, 18], fyL: 75, fpL: -50, kL: [0.3, 0.9, 0] })],
     // A runs the feet out to the side; the left arm goes around the head, then the right hand takes the top hip
     [29, M(mix(A3, AB, 0.2), { hR: TOP_HIP, eR: null }, { fL: C_FL, fR: step(C_FR, R_FR) }), null],
-    [32, M(mix(A3, AB, 0.45), { hL: PA.hL, hR: TOP_HIP, eR: null }, { fL: step(C_FL, R_FL), fR: R_FR }),
+    [32, M(mix(A3, AB, 0.45), { hL: NEAR_NECK, hR: TOP_HIP, eR: null }, { fL: step(C_FL, R_FL), fR: R_FR }),
          D(KB, { base: [9, 0], pel: [0, 0, 19], pitch: 84, twist: 112, spine: 0, head: -20, hyaw: -10, hL: [48, -26, 28], eL: [-0.4, -1, 0.4], hR: [38, 22, 12], eR: [-1, 0.5, 0.4], ...LEGS.side })],
-    [35, M(mix(A3, AB, 0.7), { hL: PA.hL, hR: TOP_HIP, eR: null }, { fL: R_FL, fR: step(R_FR, PA_FR) }), null],
+    [35, M(mix(A3, AB, 0.7), { hL: NEAR_NECK, hR: TOP_HIP, eR: null }, { fL: R_FL, fR: step(R_FR, PA_FR) }), null],
     [37, null, D(KB, { base: [4, 0], pel: [0, 0, 17], pitch: 85, twist: 150, spine: -4, head: -8, hyaw: 0, hL: [44, -38, 16], eL: [-0.4, -1, 0], hR: [44, 30, 18], eR: [-1, 0.6, 0.2], ...LEGS.over })],
-    [38, M(mix(A3, AB, 0.9), { hL: PA.hL, hR: TOP_HIP, eR: null }, { fL: step(R_FL, PA_FL), fR: PA_FR }), null],
+    [38, M(mix(A3, AB, 0.9), { hL: NEAR_NECK, hR: TOP_HIP, eR: null }, { fL: step(R_FL, PA_FL), fR: PA_FR }), null],
     // B bridges the moment the back touches; A sprawls and rides it down
-    [41, D(AB, { hR: PA.hR }), D(BRIDGE_B, { hL: [44, -40, 20], hR: [46, 32, 26] }), { easeB: 'out' }],
-    [45, D(PA, { pel: [2, 0, 32], pitch: 80, head: -24 }), D(PB, { pel: [0, 0, 23], twist: 170, spine: -14, head: -10, hL: [50, -52, 16], hR: [50, 44, 20] })],
-    // the fall: chest on chest, both shoulders down, held
-    [48, PIN_A, PIN_B, { ease: 'out' }],
-    [62, PIN_A, PIN_B],
+    [41, D(AB, { hL: NEAR_NECK, hR: NEAR_LEG }), D(BRIDGE_B, { hL: [44, -40, 20], hR: [46, 32, 26] }), { easeB: 'out' }],
+    [45, D(PA, { pel: [2, 0, 32], pitch: 80, head: -24, hL: NEAR_NECK, hR: NEAR_LEG }), D(PB, { pel: [0, 0, 23], twist: 170, spine: -14, head: -10, hL: [50, -52, 16], hR: [50, 44, 20] })],
+    // the fall: chest on chest, both shoulders down; then A eases off into the near-fall ride, where Near-Pin goes on (the
+    // last key is the game's NEARFALL since 2026-12-01; it was PIN_A / PIN_B, 9 cm and 3 cm off at the pelvis)
+    [48, D(PIN_A, { hL: NEAR_NECK, hR: NEAR_LEG }), PIN_B, { ease: 'out' }],
+    [62, PA, PB, { ease: 'inout' }],
   ],
   defense: [
     // the chin stays down: the forearm slides up the face instead of lifting the head; B gets the far hand under him

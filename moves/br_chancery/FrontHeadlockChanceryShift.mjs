@@ -4,7 +4,7 @@
 // on the shoulder: the head chancery (CHANCERY). B only braces: hands to the mat, the post moved wider as the weight
 // comes round, the right hand to A's hip when the arm is hooked.
 import { single, O } from '../../tools/dsl.mjs';
-import { FA, FB } from '../../tools/poses_base.mjs';
+import { FA, FB, FB0 } from '../../tools/poses_base.mjs';
 import { toQ, V, CH_A, CH_B, cha, chb } from './poses.mjs';
 
 const fb = toQ(FB), WRAP = { eRw: [-0.4, -0.7, -0.5] }, fa = { ...toQ(FA), ...WRAP };       // WRAP: the right elbow stays outside B's head
@@ -23,9 +23,9 @@ const bh = { ...fb, base: [30, 0], pel: [0, 0, 40], hL: ML, hR: MR };
 export default single({
   id: 'FrontHeadlockChanceryShift', name: 'Front headlock, head chancery right', side: 'R', from: 'FRONTHEAD', to: 'CHANCERY', actor: 'A',
   keys: [
-    [0, FA, FB],
+    [0, FA, FB0],                                        // the game's FRONTHEAD (FB0: B reaching for the knees; 2026-12-01)
     // A sinks the chest on the head; B lets go of the legs and braces on both hands
-    [5, null, V(bh, 30, 0, 180, 40, 82, { head: -2 })],
+    [5, null, V(bh, 30, 0, 180, 40, 82, { head: -2 }), { ease: 'inout' }],         // (from the idle's place: 22 cm forward)
     [6, V(fa, -64, 0, 0, 55, 68, { spine: 24, eRw: null }), null],
     // the right hand is fed deeper under the chin
     [12, V(fa, -63, 2, -2, 55, 68, { spine: 26, hR: CHIN }), null],

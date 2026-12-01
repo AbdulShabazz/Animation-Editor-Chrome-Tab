@@ -19,13 +19,21 @@
    The stored list belongs to the browser profile and is shared by its tabs: the tab
    that changes the list last writes it. A file of a connected folder that is removed
    with × comes back when the folder is listed again, as the folder still holds it.
+
+   The wrestler of a file. An FBX, GLB or glTF file holds one wrestler. When its name
+   ends on a wrestler of the timeline (S_NEUTRAL_A.fbx, T_X_Wrestler_B.glb: the id or
+   the name after "_", "-", "." or a space), Import, Quick Load, Open Copy and Insert
+   read it for that wrestler, whichever wrestler is selected; any other file is read
+   for the selected wrestler. The chain drawer (editor/ext/chain.js) uses the same rule
+   (nameTail, wrestlerOf below), so a card and a Quick Load of one file agree.
    ===================================================================================== */
 (() => {
   "use strict";
-  const DB = "motion-editor.cliplist", STORE = "kv", RX = /\.(fbx|glb|gltf|motion\.json)$/i;
+  const DB = "motion-editor.cliplist", STORE = "kv", RX = /\.(fbx|glb|gltf|motion\.json)$/i, SINGLE = /\.(fbx|glb|gltf)$/i;
   const lib = () => window.__editor.io.clips.library;
   const I = () => MotionEditor.internals;
   const toast = (msg, kind) => { try { I().at(msg, kind); } catch {} };
+  const escapeRx = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
   let dbp = null;
   const db = () => dbp || (dbp = new Promise((res, rej) => {
@@ -51,6 +59,32 @@
   const API = {
     pending: null,     // the stored folder while the browser asks for access again
     ready: null,       // promise of the restore on start
+
+    // The wrestler a name ends on (T_X_A, T_X_Wrestler_B, "Clip B"): { ci, base } or null; base is the name without
+    // that ending. The id or the name of a wrestler of the timeline counts, after "_", "-", "." or a space, in any case;
+    // the longest ending wins.
+    nameTail(name) {
+      name = String(name || "");
+      const chars = (I().T.project || {}).chars || [], ends = [];
+      chars.forEach((c, ci) => {
+        for (const s of [c.name, c.id]) {
+          const words = typeof s === "string" ? s.trim().split(/[\s_\-.]+/).filter(Boolean) : [];
+          if (words.length) ends.push({ ci, len: words.join(" ").length, rx: new RegExp(`[_\\-. ]${words.map(escapeRx).join("[_\\-. ]")}$`, "i") });
+        }
+      });
+      ends.sort((a, b) => b.len - a.len);
+      for (const s of ends) { const m = s.rx.exec(name); if (m && m.index > 0) return { ci: s.ci, base: name.slice(0, m.index) }; }
+      return null;
+    },
+
+    // The wrestler that Import, Quick Load, Open Copy and Insert read a file for: a file of one wrestler (FBX, GLB,
+    // glTF) whose name ends on a wrestler is read for that wrestler; any other file for `fallback` (the selected one).
+    wrestlerOf(fileName, fallback) {
+      const name = String(fileName || "");
+      if (!SINGLE.test(name)) return fallback;
+      const t = API.nameTail(name.replace(SINGLE, ""));
+      return t ? t.ci : fallback;
+    },
 
     // Stores the imported entries of the list (the files of a folder are listed from the folder).
     save() {

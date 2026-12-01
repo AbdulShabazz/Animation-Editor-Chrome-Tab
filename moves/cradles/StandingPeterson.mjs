@@ -7,6 +7,14 @@ import { state, PA, PB, BRIDGE_A, BRIDGE_B } from '../../tools/poses_base.mjs';
 import { PW, DW, onAt, jointOf, plus } from './poses.mjs';
 
 const [A0, B0] = state('REAR', true);
+// REAR with the roles exchanged, exactly as the game's REAR idle (2026-12-01): A0's hands hold B's forearms, whose place the
+// two-pass estimate of dsl.mjs does not know yet, so the elbows of the first and last key are given (RB's own swivels, 30
+// degrees). On the keys before the last, the grips are a hair off REAR's own, so that the last key seats them afresh.
+const A0x = D(A0, { eL: 30.2, eR: 29.9 });
+// B's right hand lets go of the lock quickly when the setup ends (blendOut 1): in the Fail B steps away at once, and the
+// slower release left one frame at 60 fps that could not be held (2026-12-01)
+const B0r = D(B0, { hR: { ...B0.hR, blendOut: 1 } });
+const A_GRIP = { hL: O('lowerarm_l', [-2, -4, 2.5]), hR: O('lowerarm_r', [-2, 4, 2.5]) }, B_LOCK = { hR: O('spine_01', [-16.5, 4, -4]) };
 // feet in pair space
 const A_L = [-30, -20, 14], A_R = [-4, 20, 14], B_L = [2, -30, 14], B_R = [42, 6, 14];
 const P_L = [62, 120, 12], P_R = [10, 120, 12];             // A's feet in the near fall
@@ -23,9 +31,9 @@ const B20 = PW({ base: [10, -2], yaw: 178, pel: [0, 0, 38], pitch: -48, roll: 16
 const B25 = D(PB, { base: [3, -3], pel: [0, 0, 18], pitch: 82, spine: 8, head: 16, hL: [44, -44, 12], hR: [44, 40, 12], fL: [-30, -20, 60], kL: [-0.4, -0.2, 1], fR: [-40, 22, 14] });
 
 export default move({
-  id: 'StandingPeterson', name: 'Standing Peterson', side: 'R', from: 'REAR', to: 'NEARFALL', failTo: 'REAR', actor: 'A',
+  id: 'StandingPeterson', name: 'Standing Peterson', side: 'R', from: 'REAR (A held)', to: 'NEARFALL', failTo: 'REAR (A held)', actor: 'A',
   setup: [
-    [0, A0, B0],
+    [0, A0x, B0r],
     // the right hand finds the wrist at the waist, the level starts down
     [4, DW(A0, { pel: [2, 0, 72], pitch: 34, spine: 22, head: -16, hR: WRIST }, { fL: A_L, fR: A_R }), null, { ease: 'out' }],
     // B squeezes the lock and settles the hips in behind
@@ -58,10 +66,10 @@ export default move({
     [15, PW({ base: [-10, 6], yaw: 192, pel: [0, 0, 48], pitch: 62, spine: 28, stw: 24, head: 0, fpR: -40, kR: [1, -0.3, -0.5], kL: [1, 0.3, 0] }, { hL: [-2, -20, 44], hR: [-30, 16, 44], fL: A_L, fR: [8, 30, 13] }),
          PW({ base: [32, -8], yaw: 174, pel: [0, 0, 60], pitch: 60, spine: 16, head: -28, hL: B0.hL }, { hR: [-8, 14, 74], fL: [22, -32, 14], fR: [64, 8, 14] }), { easeB: 'out' }],
     // he keeps the lock from behind and rides the hips; A has to stand back up into it
-    [21, DW(A0, { base: [-12, 2], pel: [0, 0, 66], pitch: 42, spine: 22, head: -14 }, { fL: A_L, fR: [-2, 24, 20] }),
-         DW(B0, { base: [26, -8], pel: [0, 0, 66], pitch: 46, spine: 18, head: -26 }, { fL: [12, -30, 20], fR: [56, 8, 14] })],
-    [28, DW(A0, { pel: [0, 0, 78], pitch: 28 }, { fL: A_L, fR: A_R }), DW(B0, { base: [19, -8], pel: [0, 0, 69], pitch: 36 }, { fL: B_L, fR: [46, 6, 20] })],
-    [34, A0, B0, { ease: 'out' }],
+    [21, DW(A0, { base: [-12, 2], pel: [0, 0, 66], pitch: 42, spine: 22, head: -14, ...A_GRIP }, { fL: A_L, fR: [-2, 24, 20] }),
+         DW(B0, { base: [26, -8], pel: [0, 0, 66], pitch: 46, spine: 18, head: -26, ...B_LOCK }, { fL: [12, -30, 20], fR: [56, 8, 14] })],
+    [28, DW(A0, { pel: [0, 0, 78], pitch: 28, ...A_GRIP }, { fL: A_L, fR: A_R }), DW(B0, { base: [19, -8], pel: [0, 0, 69], pitch: 36, ...B_LOCK }, { fL: B_L, fR: [46, 6, 20] })],
+    [34, A0x, B0, { ease: 'out' }],
   ],
   marks: { success: [[16, 'Hip down'], [25, 'Back']], defense: [[15, 'Wrist free, hips back']] },
 });

@@ -5,6 +5,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { FHX_A, FHX_B, KNEES, G, beside, Oy, sched } from './poses.mjs';
+import { UNDER_REACH } from '../legs/poses.mjs';
 
 const BFL = [98, -26, 13], BFR = [104, 26, 13];          // B's sprawled feet, planted through the setup
 const AFL = [-86, 15, 11], AFR = [-86, -15, 11];         // A's feet at the start
@@ -24,7 +25,8 @@ export default move({
   setup: [
     [0, FHX_A, FHX_B],
     // A gets the knees under and posts on the hips; B answers by dropping the weight on the neck and squeezing
-    [4, G(FHX_A, { base: [-33, -1], pel: [0, 0, 41], pitch: 80, spine: 10, head: -20, hL: HIP_L, hR: HIP_R }, { fL: AFL, fR: AFR }), null, { ease: 'out' }],
+    // (A starts on the game's FRONTHEAD, 19 cm further back, reaching for B's knees: he crawls in to post; 2026-12-01)
+    [4, G(FHX_A, { base: [-33, -1], pel: [0, 0, 41], pitch: 80, spine: 10, head: -20, hL: HIP_L, hR: HIP_R }, { fL: AFL, fR: AFR }), null, { ease: 'inout' }],
     [6, null, D(FHX_B, { pel: [1, 0, 56], pitch: 68, spine: 24, head: -34 })],
     // A straightens the arms into the hips and arches; B is pushed up and back
     [8, G(FHX_A, { base: [-34, -4], pel: [0, 0, 43], pitch: 76, spine: 4, head: -30, hyaw: -15, hL: HIP_L, hR: HIP_R }, { fL: AFL, fR: AFR }), null],
@@ -58,7 +60,9 @@ export default move({
     // A is flattened under the chest; B walks the hips back over the head
     [22, G(FHX_A, { base: [-38, -8], yaw: -3, pel: [0, 0, 30], pitch: 88, spine: 8, head: 4 }, { fL: AFL, fR: [-86, -22, 11], hL: [24, 20, 8], hR: [22, -28, 8] }), null],
     [24, null, G(FHX_B, { base: [70, -3], yaw: 179, pel: [0, 0, 44], pitch: 64, spine: 16, head: -32 }, { fL: [112, -30, 13], fR: [116, 24, 13] })],
-    [30, G(FHX_A, { base: [-46, -3], pel: [0, 0, 42], pitch: 82 }, { fL: AFL, fR: AFR }), G(FHX_B, { base: [66, -1], pel: [0, 0, 54], pitch: 66 }, { fL: [102, -26, 13], fR: [106, 26, 13] })],
+    // (A's hands are free until the last key, which seats FB0's grips: the clip ends exactly on the game's FRONTHEAD with the
+    // roles exchanged; see UNDER_REACH in ../legs/poses.mjs; 2026-12-01)
+    [30, G(FHX_A, { base: [-46, -3], pel: [0, 0, 42], pitch: 82, ...UNDER_REACH }, { fL: AFL, fR: AFR }), G(FHX_B, { base: [66, -1], pel: [0, 0, 54], pitch: 66 }, { fL: [102, -26, 13], fR: [106, 26, 13] })],
     [36, FHX_A, FHX_B, { ease: 'out' }],
   ],
   marks: { success: [[16, 'Head out'], [33, 'Behind']], defense: [[15, 'Sprawl']] },

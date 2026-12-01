@@ -46,9 +46,9 @@ Leads to: Single Leg Series, Double Leg Series, Elbow Tie Series, Inside Tie Ser
 | --- | --- | --- | --- | --- | --- | --- |
 | Cross-Throat Success | Near-Pin | `T_CrossThroatPinfall_R_S` | existing | 2.07 | NEARFALL | A |
 | Cross-Throat Fail | Top / Down | `T_CrossThroatPinfall_R_F` | existing | 1.33 | BROKEN | B |
-| Left Standing Peterson Fail | Neutral | `T_StandingPeterson_L_F` | existing | 1.13 | **REAR** | B |
+| Left Standing Peterson Fail | Neutral | `T_StandingPeterson_L_F` | existing | 1.13 | **REAR (A held)** | B |
 | Left Standing Peterson Success | Near-Pin | `T_StandingPeterson_L_S` | existing | 1.47 | NEARFALL | A |
-| Right Standing Peterson Fail | Neutral | `T_StandingPeterson_R_F` | existing | 1.13 | **REAR** | B |
+| Right Standing Peterson Fail | Neutral | `T_StandingPeterson_R_F` | existing | 1.13 | **REAR (A held)** | B |
 | Right Standing Peterson Success | Near-Pin | `T_StandingPeterson_R_S` | existing | 1.47 | NEARFALL | A |
 | Sprawl - Downblock - Single-leg Fail | Neutral | `T_SingleLegShot_R_F` | new (the game had T_SingleLeg) | 2.33 | NEUTRAL | B |
 | Single-leg Success | Top / Down | `T_SingleLegShot_R_S` | new (the game had T_SingleLeg) | 2.67 | TOP | A |
@@ -179,9 +179,9 @@ The entry to Near-Pin (merged 2026-12-01): a successful turn goes straight on to
 
 | Entry | Next | Clip | Status | Seconds | Ends on | Winner |
 | --- | --- | --- | --- | --- | --- | --- |
-| Knee Drop Single Left Fail | Neutral | `T_KneeDropSingle_L_F` | existing | 1.13 | **FRONTHEAD** | B |
+| Knee Drop Single Left Fail | Neutral | `T_KneeDropSingle_L_F` | existing | 1.13 | **FRONTHEAD (A bottom)** | B |
 | Knee Drop Single Left Success | Top / Down | `T_KneeDropSingle_L_S` | existing | 1.20 | **SINGLE** | A |
-| Knee Drop Single Right Fail | Neutral | `T_KneeDropSingle_R_F` | existing | 1.13 | **FRONTHEAD** | B |
+| Knee Drop Single Right Fail | Neutral | `T_KneeDropSingle_R_F` | existing | 1.13 | **FRONTHEAD (A bottom)** | B |
 | Knee Drop Single Right Success | Top / Down | `T_KneeDropSingle_R_S` | existing | 1.20 | **SINGLE** | A |
 
 ## Single Leg Series
@@ -194,16 +194,16 @@ Leads to: Snatch Series.
 | Knee Tap Left Success | Top / Down | `T_KneeTap_L_S` | existing | 1.60 | TOP | A |
 | Knee Tap Right Fail | Neutral | `T_KneeTap_R_F` | existing | 1.27 | NEUTRAL | B |
 | Knee Tap Right Success | Top / Down | `T_KneeTap_R_S` | existing | 1.60 | TOP | A |
-| Low Single Left Fail | Neutral | `T_LowSingle_L_F` | existing | 1.13 | **FRONTHEAD** | B |
+| Low Single Left Fail | Neutral | `T_LowSingle_L_F` | existing | 1.13 | **FRONTHEAD (A bottom)** | B |
 | Low Single Left Success | Top / Down | `T_LowSingle_L_S` | existing | 1.60 | TOP | A |
-| Low Single Right Fail | Neutral | `T_LowSingle_R_F` | existing | 1.13 | **FRONTHEAD** | B |
+| Low Single Right Fail | Neutral | `T_LowSingle_R_F` | existing | 1.13 | **FRONTHEAD (A bottom)** | B |
 | Low Single Right Success | Top / Down | `T_LowSingle_R_S` | existing | 1.60 | TOP | A |
 
 ## Double Leg Series
 
 | Entry | Next | Clip | Status | Seconds | Ends on | Winner |
 | --- | --- | --- | --- | --- | --- | --- |
-| Blast Double Fail | Neutral | `T_BlastDouble_F` | existing | 1.13 | **FRONTHEAD** | B |
+| Blast Double Fail | Neutral | `T_BlastDouble_F` | existing | 1.13 | **FRONTHEAD (A bottom)** | B |
 | Blast Double Success | Top / Down | `T_BlastDouble_S` | existing | 1.30 | **NEARFALL** | A |
 | Blast Double Scrap Fail | Top / Down | `T_BlastDoubleScrap_F` | new | 2.53 | TOP (A bottom) | B |
 | Blast Double Scrap Success | Top / Down | `T_BlastDoubleScrap_S` | new | 2.60 | TOP | A |
@@ -588,9 +588,9 @@ Named by the PNG without moves. Wrist Tie Hold is the hold clip of the series.
 | Lateral Drop Scrap | Top / Down | `T_LateralDropScrap_R` | new | 2.67 | TOP | A |
 | Body Lock Inside-Trip Fail |  | `T_BodyLockInsideTrip_R_F` | new (the game had T_BodyLock) | 2.13 | TIE | B |
 | Body Lock Inside-Trip Success | Top / Down | `T_BodyLockInsideTrip_R_S` | new (the game had T_BodyLock) | 2.40 | TOP | A |
-| Left Headlock Fail | Top / Down | `T_HeadAndArm_L_F` | existing | 1.17 | **REAR** | B |
+| Left Headlock Fail | Top / Down | `T_HeadAndArm_L_F` | existing | 1.17 | **REAR (A held)** | B |
 | Left Headlock Success | Near-Pin | `T_HeadAndArm_L_S` | existing | 1.60 | NEARFALL | A |
-| Right Headlock Fail | Top / Down | `T_HeadAndArm_R_F` | existing | 1.17 | **REAR** | B |
+| Right Headlock Fail | Top / Down | `T_HeadAndArm_R_F` | existing | 1.17 | **REAR (A held)** | B |
 | Right Headlock Success | Near-Pin | `T_HeadAndArm_R_S` | existing | 1.60 | NEARFALL | A |
 | Left HipToss Fail | Top / Down | `T_Hiplock_L_F` | existing | 1.37 | **TIE** | B |
 | Left HipToss Success | Near-Pin | `T_Hiplock_L_S` | existing | 1.63 | NEARFALL | A |
@@ -622,10 +622,10 @@ Named by the PNG without moves. Wrist Tie Hold is the hold clip of the series.
 | Duck Under Left Success | Top / Down | `T_DuckUnder_L_S` | existing | 1.27 | **REAR** | A |
 | Duck Under Right Fail | Neutral | `T_DuckUnder_R_F` | existing | 1.30 | **TIE** | B |
 | Duck Under Right Success | Top / Down | `T_DuckUnder_R_S` | existing | 1.27 | **REAR** | A |
-| Arm Throw Left Fail | Neutral | `T_ArmSpin_L_F` | existing | 1.23 | **TOP** | B |
+| Arm Throw Left Fail | Neutral | `T_ArmSpin_L_F` | existing | 1.23 | **TOP (A bottom)** | B |
 | Arm Throw Left Success | Near-Pin | `T_ArmSpin_L_S` | existing | 1.47 | NEARFALL | A |
 | Arm Throw Left Scrap | Top / Down | `T_ArmThrowScrap_L` | new | 2.20 | TOP | A |
-| Arm Throw Right Fail | Neutral | `T_ArmSpin_R_F` | existing | 1.23 | **TOP** | B |
+| Arm Throw Right Fail | Neutral | `T_ArmSpin_R_F` | existing | 1.23 | **TOP (A bottom)** | B |
 | Arm Throw Right Success | Near-Pin | `T_ArmSpin_R_S` | existing | 1.47 | NEARFALL | A |
 | Arm Throw Right Scrap | Top / Down | `T_ArmThrowScrap_R` | new | 2.20 | TOP | A |
 | Leg Sweep Left Fail | Neutral | `T_LegSweep_L_F` | existing | 1.20 | **TIE** | B |
@@ -792,9 +792,9 @@ Leads to: Front Headlock Series, Head Chancery Series.
 | ↳ Single-leg shot Left Success *(not in the PNG)* |  | `T_SingleLegShot_L_S` | new (the game had T_SingleLeg) | 2.67 | TOP | A |
 | ↳ Single-leg shot Left Fail *(not in the PNG)* |  | `T_SingleLegShot_L_F` | new (the game had T_SingleLeg) | 2.33 | NEUTRAL | B |
 | ↳ Arm whizzer Left Success *(not in the PNG)* |  | `T_ArmWhizzer_L_S` | existing | 1.43 | NEUTRAL | A |
-| ↳ Arm whizzer Left Fail *(not in the PNG)* |  | `T_ArmWhizzer_L_F` | existing | 1.17 | SINGLE (A defending) | B |
+| ↳ Arm whizzer Left Fail *(not in the PNG)* |  | `T_ArmWhizzer_L_F` | existing | 1.17 | SINGLE (A held) | B |
 | ↳ Arm whizzer Right Success *(not in the PNG)* |  | `T_ArmWhizzer_R_S` | existing | 1.43 | NEUTRAL | A |
-| ↳ Arm whizzer Right Fail *(not in the PNG)* |  | `T_ArmWhizzer_R_F` | existing | 1.17 | SINGLE (A defending) | B |
+| ↳ Arm whizzer Right Fail *(not in the PNG)* |  | `T_ArmWhizzer_R_F` | existing | 1.17 | SINGLE (A held) | B |
 | ↳ High leg back Left Success *(not in the PNG)* |  | `T_HighLegBack_L_S` | existing | 1.43 | NEUTRAL | A |
 | ↳ High leg back Left Fail *(not in the PNG)* |  | `T_HighLegBack_L_F` | existing | 1.20 | BROKEN (A bottom) | B |
 | ↳ High leg back Right Success *(not in the PNG)* |  | `T_HighLegBack_R_S` | existing | 1.43 | NEUTRAL | A |
@@ -822,9 +822,9 @@ Leads to: Front Headlock Series, Head Chancery Series.
 | ↳ Near-side cradle, locked late Left Success *(not in the PNG)* |  | `T_NearsideCradleLate_L_S` | existing | 1.50 | CRADLE | A |
 | ↳ Near-side cradle, locked late Left Fail *(not in the PNG)* |  | `T_NearsideCradleLate_L_F` | existing | 2.30 | TOP (A bottom) | B |
 | ↳ Spladle Left Success *(not in the PNG)* |  | `T_Spladle_L_S` | existing | 1.33 | SPLADLE | A |
-| ↳ Spladle Left Fail *(not in the PNG)* |  | `T_Spladle_L_F` | existing | 1.10 | SINGLE | B |
+| ↳ Spladle Left Fail *(not in the PNG)* |  | `T_Spladle_L_F` | existing | 1.10 | SINGLE (A held) | B |
 | ↳ Spladle Right Success *(not in the PNG)* |  | `T_Spladle_R_S` | existing | 1.33 | SPLADLE | A |
-| ↳ Spladle Right Fail *(not in the PNG)* |  | `T_Spladle_R_F` | existing | 1.10 | SINGLE | B |
+| ↳ Spladle Right Fail *(not in the PNG)* |  | `T_Spladle_R_F` | existing | 1.10 | SINGLE (A held) | B |
 | ↳ Standing cradle Left Success *(not in the PNG)* |  | `T_StandingCradle_L_S` | existing | 1.50 | CRADLE | A |
 | ↳ Standing cradle Left Fail *(not in the PNG)* |  | `T_StandingCradle_L_F` | existing | 1.13 | TIE | B |
 | ↳ Standing cradle Right Success *(not in the PNG)* |  | `T_StandingCradle_R_S` | existing | 1.50 | CRADLE | A |
@@ -885,9 +885,9 @@ Leads to: Front Headlock Series, Head Chancery Series.
 | Top / down start: B bottom, A top from the left *(not in the PNG)* |  | `T_StartTopDown_BBottom_TopFromLeft` | existing | 5.33 |  |  |
 | Top / down start: B bottom, A top from the right *(not in the PNG)* |  | `T_StartTopDown_BBottom_TopFromRight` | existing | 5.33 |  |  |
 | ↳ Fireman's carry Left Success *(not in the PNG)* |  | `T_FiremansCarry_L_S` | existing | 1.80 | NEARFALL | A |
-| ↳ Fireman's carry Left Fail *(not in the PNG)* |  | `T_FiremansCarry_L_F` | existing | 1.23 | FRONTHEAD | B |
+| ↳ Fireman's carry Left Fail *(not in the PNG)* |  | `T_FiremansCarry_L_F` | existing | 1.23 | FRONTHEAD (A bottom) | B |
 | ↳ Fireman's carry Right Success *(not in the PNG)* |  | `T_FiremansCarry_R_S` | existing | 1.80 | NEARFALL | A |
-| ↳ Fireman's carry Right Fail *(not in the PNG)* |  | `T_FiremansCarry_R_F` | existing | 1.23 | FRONTHEAD | B |
+| ↳ Fireman's carry Right Fail *(not in the PNG)* |  | `T_FiremansCarry_R_F` | existing | 1.23 | FRONTHEAD (A bottom) | B |
 | ↳ Lateral drop Left Success *(not in the PNG)* |  | `T_LateralDrop_L_S` | existing | 1.63 | NEARFALL | A |
 | ↳ Lateral drop Left Fail *(not in the PNG)* |  | `T_LateralDrop_L_F` | existing | 1.87 | TIE | B |
 | ↳ Head chancery Left Success *(not in the PNG)* |  | `T_HeadChancery_L_S` | existing | 1.33 | HEAD_CHANCERY | A |
@@ -920,9 +920,9 @@ Leads to: Front Headlock Series, Head Chancery Series.
 | ↳ Back-step throw Right Success *(not in the PNG)* |  | `T_Backstep_R_S` | existing | 1.47 | NEARFALL | A |
 | ↳ Back-step throw Right Fail *(not in the PNG)* |  | `T_Backstep_R_F` | existing | 1.20 | TIE | B |
 | ↳ Whizzer hip-over Left Success *(not in the PNG)* |  | `T_Hipover_L_S` | existing | 1.50 | NEARFALL | A |
-| ↳ Whizzer hip-over Left Fail *(not in the PNG)* |  | `T_Hipover_L_F` | existing | 1.20 | SINGLE | B |
+| ↳ Whizzer hip-over Left Fail *(not in the PNG)* |  | `T_Hipover_L_F` | existing | 1.20 | SINGLE (A held) | B |
 | ↳ Whizzer hip-over Right Success *(not in the PNG)* |  | `T_Hipover_R_S` | existing | 1.50 | NEARFALL | A |
-| ↳ Whizzer hip-over Right Fail *(not in the PNG)* |  | `T_Hipover_R_F` | existing | 1.20 | SINGLE | B |
+| ↳ Whizzer hip-over Right Fail *(not in the PNG)* |  | `T_Hipover_R_F` | existing | 1.20 | SINGLE (A held) | B |
 | ↳ Straight lift, mat return Left Success *(not in the PNG)* |  | `T_StraightLift_L_S` | existing | 1.33 | BROKEN | A |
 | ↳ Straight lift, mat return Left Fail *(not in the PNG)* |  | `T_StraightLift_L_F` | existing | 1.27 | REAR | B |
 | ↳ Straight lift, mat return Right Success *(not in the PNG)* |  | `T_StraightLift_R_S` | existing | 1.33 | BROKEN | A |
@@ -1017,7 +1017,7 @@ Leads to: Front Headlock Series, Head Chancery Series.
 | ↳ Double-leg shot (mirror image) Fail *(not in the PNG)* |  | `T_DoubleLegShot_Mirror_F` | new (the game had T_DoubleLeg) | 2.53 | NEUTRAL | B |
 | ↳ Pummel hold (loop) (mirror image) *(not in the PNG)* |  | `T_PummelHold_Mirror` | new | 2.40 | OVER_UNDER |  |
 | ↳ Blast double (mirror image) Success *(not in the PNG)* |  | `T_BlastDouble_Mirror_S` | existing | 1.30 | NEARFALL | A |
-| ↳ Blast double (mirror image) Fail *(not in the PNG)* |  | `T_BlastDouble_Mirror_F` | existing | 1.13 | FRONTHEAD | B |
+| ↳ Blast double (mirror image) Fail *(not in the PNG)* |  | `T_BlastDouble_Mirror_F` | existing | 1.13 | FRONTHEAD (A bottom) | B |
 | ↳ Covering the hips in the par terre down position (mirror image) *(not in the PNG)* |  | `T_CoverHipsParTerre_Mirror` | existing | 1.00 | PARTERRE |  |
 | ↳ Standing takedown criteria to the gut hold (mirror image) *(not in the PNG)* |  | `T_ToGutHold_Mirror` | existing | 1.00 | GUT |  |
 | ↳ Standing takedown criteria to the leg lace hold (mirror image) *(not in the PNG)* |  | `T_ToLegLace_Mirror` | existing | 1.00 | LACE |  |
@@ -1042,7 +1042,7 @@ Leads to: Front Headlock Series, Head Chancery Series.
 
 ## Game originals
 
-The clips that were in the game, imported from `Existing/` and baked at 60 fps with their duration unchanged. `original 30 fps/` in each sex folder holds the files as Unreal exported them. A clip marked solo has one wrestler.
+The clips that were in the game, imported from `Existing/` and baked at 60 fps with their duration unchanged. `original 30 fps/` in each sex folder holds the files as Unreal exported them. A clip marked solo has one wrestler. The folders `Position idles / <POS> (mirror image)` hold the mirror images of the eight position idles, made from them with the editor's whole-clip mirror (`node tools/branch.mjs mirror-idles`), on which the Left and mirror-image clips start and end; the game has no such clips, so they have no `original 30 fps/`.
 
 | Folder | Clip | Seconds |
 | --- | --- | --- |
@@ -1056,13 +1056,21 @@ The clips that were in the game, imported from `Existing/` and baked at 60 fps w
 | Game originals / Locomotion / Step L *(solo)* | `L_StepL` | 0.83 |
 | Game originals / Locomotion / Step R *(solo)* | `L_StepR` | 0.83 |
 | Game originals / Position idles / BROKEN | `S_BROKEN` | 1.43 |
+| Game originals / Position idles / BROKEN (mirror image) | `S_BROKEN_Mirror` | 1.43 |
 | Game originals / Position idles / FRONTHEAD | `S_FRONTHEAD` | 1.43 |
+| Game originals / Position idles / FRONTHEAD (mirror image) | `S_FRONTHEAD_Mirror` | 1.43 |
 | Game originals / Position idles / NEARFALL | `S_NEARFALL` | 1.43 |
+| Game originals / Position idles / NEARFALL (mirror image) | `S_NEARFALL_Mirror` | 1.43 |
 | Game originals / Position idles / NEUTRAL | `S_NEUTRAL` | 1.43 |
+| Game originals / Position idles / NEUTRAL (mirror image) | `S_NEUTRAL_Mirror` | 1.43 |
 | Game originals / Position idles / REAR | `S_REAR` | 1.43 |
+| Game originals / Position idles / REAR (mirror image) | `S_REAR_Mirror` | 1.43 |
 | Game originals / Position idles / SINGLE | `S_SINGLE` | 1.43 |
+| Game originals / Position idles / SINGLE (mirror image) | `S_SINGLE_Mirror` | 1.43 |
 | Game originals / Position idles / TIE | `S_TIE` | 1.43 |
+| Game originals / Position idles / TIE (mirror image) | `S_TIE_Mirror` | 1.43 |
 | Game originals / Position idles / TOP | `S_TOP` | 1.43 |
+| Game originals / Position idles / TOP (mirror image) | `S_TOP_Mirror` | 1.43 |
 | Game originals / Techniques / Arm Throw Fail | `T_ArmThrow_F` | 1.43 |
 | Game originals / Techniques / Arm Throw Success | `T_ArmThrow_S` | 2.23 |
 | Game originals / Techniques / Body Lock Fail | `T_BodyLock_F` | 1.33 |

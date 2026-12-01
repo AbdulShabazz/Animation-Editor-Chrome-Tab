@@ -9,7 +9,7 @@ import { G, feet, TIE_A, TIE_B, REAR_A, REAR_B, COLLAR_A, COLLAR_B, LOCK_L, LOCK
 
 const A0 = feet(T2A), B0 = feet(T2B);
 const WRIST = O('hand_l', [-2, 0, 2], { name: 'Right hand on the wrist' });     // the grip of TWO_ON_ONE
-const HIP = O('thigh_l', [-8, -2, 4], { name: 'Left hand on the near hip', blendIn: 1 });
+const HIP = O('thigh_l', [-8, -2, 4], { name: 'Left hand on the near hip', blendIn: 0 });   // (blendIn 0 since 2026-12-01: the in-between frame at 60 fps was out of reach)
 const PUMMEL = [54, 24, 108];                     // left hand working inside the opponent's right arm (body frame)
 const AR2 = [-38, -36, 14];                       // A's right foot stepped under and behind
 

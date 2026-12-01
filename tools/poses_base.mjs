@@ -1,6 +1,7 @@
 // Ported from NCWChampionships/Tools/blender/poses.py (lines 237-364), the pose library of the existing clips.
-// The eight positions of the game and the mid poses of the 29 existing techniques, unchanged except RA:
-// its base is 8 cm further to A's left (y 16 instead of 8), so the head is beside B's back instead of inside it.
+// The eight positions of the game and the mid poses of the 29 existing techniques, unchanged. (From 2026-11-26 to
+// 2026-12-01 RA stood 8 cm further to A's left, y 16 instead of 8, to keep the head beside B's back; it is the game's
+// again so that clips start and end exactly on the game's REAR idle.) FB0 below is FB as the game's FRONTHEAD idle has it.
 // Pair space: x forward, y left, z up; cm at 178 cm height; A at x = -R, B at x = +R.
 import { P, D, O, R, rot180 } from './dsl.mjs';
 
@@ -22,8 +23,13 @@ export const PB = P({ base: [0, 0], yaw: 0, pel: [0, 0, 16], pitch: 86, twist: 1
 export const PA = P({ base: [36, 62], yaw: -90, pel: [0, 0, 30], pitch: 80, spine: 10, head: -28, hL: O('neck_01', [6, -8, -2]), hR: O('thigh_r', [-12, -10, 6]), fL: [-58, 26, 12], fR: [-58, -26, 12], fpL: -65, fpR: -65, kL: [0.3, 0.6, -0.7], kR: [0.3, -0.6, -0.7] });
 // standing rear control
 export const RB = P({ base: [14, 0], yaw: 0, pel: [0, 0, 80], pitch: 24, spine: 18, head: -22, hL: O('lowerarm_l', [2, 4, 2]), hR: O('lowerarm_r', [2, -4, 2]), fL: [16, 20, 14], fR: [-10, -20, 14] });
-export const RA = P({ base: [-18, 16], yaw: -6, pel: [0, 0, 70], pitch: 34, spine: 18, head: -24, hyaw: -25, hL: O('spine_01', [17, 3, -2]), hR: O('spine_01', [17, -4, -4]), fL: [14, 24, 14], fR: [-22, -16, 14] });
-export const STATES = { NEUTRAL: [NA, NB], TIE: [TA, TB], SINGLE: [SA, SB], FRONTHEAD: [FA, FB], TOP: [OA, OB], BROKEN: [KA, KB], NEARFALL: [PA, PB], REAR: [RA, RB] };
+export const RA = P({ base: [-18, 8], yaw: -6, pel: [0, 0, 70], pitch: 34, spine: 18, head: -24, hyaw: -25, hL: O('spine_01', [17, 3, -2]), hR: O('spine_01', [17, -4, -4]), fL: [14, 24, 14], fR: [-22, -16, 14] });
+// FB0: the bottom of FRONTHEAD as the game's idle has it. FB's hands hold A's knees, which are beyond the reach of its
+// arms; the editor's grips then pull B's pelvis about 22 cm (female 23 cm) toward A, while the game's idle has B where FB
+// is written, with the arms stretched toward the knees. FB0 holds the hands where the idle has them (measured on both
+// idles; the female arm is proportionally shorter, so her offsets differ), and solves to the idle within 0.3 cm.
+export const FB0 = D(FB, { hL: O('calf_r', [29.3, 0.3, 12.6], { bySex: { Female: [30.94, 0.53, 12.82] } }), hR: O('calf_l', [24, 0.3, 11.3], { bySex: { Female: [25.64, -0.11, 11.55] } }) });
+export const STATES = { NEUTRAL: [NA, NB], TIE: [TA, TB], SINGLE: [SA, SB], FRONTHEAD: [FA, FB0], TOP: [OA, OB], BROKEN: [KA, KB], NEARFALL: [PA, PB], REAR: [RA, RB] };
 /** Pose pair of a position; swap = roles exchanged (A takes B's pose and place). */
 export const state = (n, swap = false) => (swap ? [rot180(STATES[n][1]), rot180(STATES[n][0])] : STATES[n]);
 

@@ -8,6 +8,7 @@ import { RA, OA, OB } from '../../tools/poses_base.mjs';
 import { W } from '../trips/poses.mjs';
 import Base from '../trips/BackHeelTrip.mjs';
 import { COVER_A, COVER_B, RISE_A, RISE_B } from './poses.mjs';
+import { nearGrip } from '../legs/poses.mjs';
 
 const BOUNDARY = Base.setup[Base.setup.length - 1][0];               // frame 12, shared with the technique
 const LOCK = { hL: RA.hL, hR: RA.hR };                               // the body lock of the setup
@@ -43,10 +44,11 @@ export default single({
     // the arm is chopped and the hips are pulled back under him: the knee goes back to the mat
     [46, W({ base: [-12, 16], yaw: -12, pel: [0, 0, 48], pitch: 68, spine: 14, head: -36, hL: chop, hR: waist, fpR: -75 }, { fL: [2, 42, 19], fR: [-48, 12, 11], fwL: 6, fwR: -14, kL: [0.7, 0.5, 0.5], kR: [0.9, -0.1, -0.7] }),
          W({ base: [20, -1], pel: [0, 0, 44], pitch: 85, roll: 6, spine: 0, head: -24, fpL: -75, fpR: -75 }, { fL: [-14, 16, 11], fR: [-14, -17, 11], hL: [74, 26, 8], hR: [80, -24, 8], kL: [0.9, 0.3, -0.7], kR: [0.9, -0.3, -0.7] }), { ease: 'out' }],
-    [53, D(OA, COVER_A), D(OB, COVER_B)],
+    // (A's grips are a hair off TOP's own until the last key, which seats them afresh: the clip ends exactly on TOP; 2026-12-01)
+    [53, nearGrip(D(OA, COVER_A)), D(OB, COVER_B)],
     // B bases up and pushes back into him; A rides it and settles
-    [59, D(OA, RISE_A), D(OB, RISE_B)],
-    [65, D(OA, { pel: [0, 0, 53], pitch: 63 }), D(OB, { pel: [0, 0, 45], pitch: 85 })],
+    [59, nearGrip(D(OA, RISE_A)), D(OB, RISE_B)],
+    [65, nearGrip(D(OA, { pel: [0, 0, 53], pitch: 63 })), D(OB, { pel: [0, 0, 45], pitch: 85 })],
     [70, OA, OB, { ease: 'out' }],
   ],
   marks: [[BOUNDARY, 'Scrap', 'branch'], [15, 'Heel free', 'event'], [25, 'Mat', 'event'], [46, 'Control', 'event']],

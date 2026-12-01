@@ -10,6 +10,7 @@ const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.of
   ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { state } from '../../tools/poses_base.mjs';
 import { TA, TB, PA, PB, air, mat, grip, SLAM_B, ARCH_B, COVER_A } from './poses.mjs';
+import { nearGrip } from '../legs/poses.mjs';
 
 const FOREARM = TA.hL;
 const WRIST = O('hand_r', [0, 0, 2], { name: 'Left hand on the wrist' });
@@ -39,7 +40,7 @@ const bF21 = { base: [40, 10], yaw: 186, pel: [0, 0, 58], pitch: 58, spine: 18, 
 const aFeet12 = { fL: [14, -6, 14, 180], fR: [18, 26, 14, 165] };
 
 export default move({
-  id: 'ArmSpin', name: 'Arm spin', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'TOP', actor: 'A',
+  id: 'ArmSpin', name: 'Arm spin', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'TOP (A bottom)', actor: 'A',
   setup: [
     [0, TA, TB],
     // A lets go of the neck and takes the collar-tie arm in both hands: right on the wrist, left under the elbow
@@ -79,7 +80,7 @@ export default move({
          mat({ ...bF21, hL: grip(aF21, 0, 'spine_02', [-10, 12, 0], { name: 'Left hand on the back' }), hR: grip(aF21, 0, 'spine_01', [-8, -13, 0], { name: 'Right arm around the waist' }) }, { fL: [48, -14, 14], fR: [80, 30, 13] })],
     // B moves around to the side and locks the waist; A builds his base
     [29, D(OB2, { base: [-16, 0], pel: [0, 0, 44], pitch: 86 }),
-         D(OA2, { base: [16, -14], yaw: 172, pel: [0, 0, 56], pitch: 60 })],
+         nearGrip(D(OA2, { base: [16, -14], yaw: 172, pel: [0, 0, 56], pitch: 60 }))],   // (B's grips a hair off TOP's own until the last key; 2026-12-01)
     [37, OB2, OA2, { ease: 'out' }],
   ],
   marks: { success: [[16, 'Loaded'], [25, 'Impact']], defense: [[16, 'Hips back'], [21, 'Hands and knees']] },

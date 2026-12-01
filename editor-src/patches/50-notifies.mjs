@@ -60,9 +60,10 @@ export default {
   // rm: local tracks of a bake; bM / _y: FBX data and text; om: GLB; lm: baked JSON; Vp: character view (setRig,
   // translate flags); nM / Yp: animation import (fit to the controls, file reader); kx: fresh character instance;
   // Il: AnimationMixer; Ux: world pose of a bone list; Nu / zp: model file reader and three.js FBXLoader (checks);
-  // es: toggle switch; uo: Quick Load (wrapped so that a clip of one wrestler keeps the other wrestler's contacts).
-  internals: ['Gi', 'po', 'mo', 'Uu', 'tc', 'rm', 'bM', '_y', 'lm', 'Vp', 'nM', 'Yp', 'kx', 'Il', 'Ux', 'Nu', 'zp', 'es'],
-  writable: ['nc', 'Uu', 'am', 'om', 'lm', 'nM', 'Yp', 'uo'],
+  // es: toggle switch; uo: Quick Load (wrapped so that a clip of one wrestler keeps the other wrestler's contacts);
+  // uo and qx (Insert): a restored clip of one wrestler placed for the other wrestler is turned into its place.
+  internals: ['Gi', 'po', 'mo', 'Uu', 'tc', 'rm', 'bM', '_y', 'lm', 'Vp', 'nM', 'Yp', 'kx', 'Il', 'Ux', 'Nu', 'zp', 'es', 'qx'],
+  writable: ['nc', 'Uu', 'am', 'om', 'lm', 'nM', 'Yp', 'uo', 'qx'],
 
   patches: [
     // The toggle switch of the bundle kept its state in HTMLButtonElement.value, which the DOM turns
@@ -126,6 +127,6 @@ export default {
     'var tc={"unreal_import_animations.py":mM', 'function rm(r,e){let t=T.rigs[e].view', 'function bM(r,e){let t=T.rigs[e].view',
     'var am=(r,e)=>_y(bM(r,e))', 'function lm(r){let e={generator:"Motion Editor"', 'Vp=class{constructor(e){Object.assign(this,e)',
     'setRig(e){this.translate.fill(0)', 'applyPose(e,t,n){let i=this.bones', 'async function nM(r,e,t=4){', 'async function Yp(r,e,t){',
-    'async function kx(r){', 'function Ux(r){', 'function uo(r,{asCopy:e=!1}={}){let t=qw(r),n=T.project;', 'function es(r,e,t="")',
+    'async function kx(r){', 'function Ux(r){', 'function uo(r,{asCopy:e=!1}={}){let t=qw(r),n=T.project;', 'function qx(r){let e=qw(r),t=T.project,', 'function es(r,e,t="")',
     '; FBX 7.4.0 project file\n; Created by Motion Editor (browser animation editor)\n; ----------------------------------------------------\n'],
 };

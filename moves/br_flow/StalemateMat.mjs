@@ -3,7 +3,7 @@
 // arm, hinges up off B and backs away two steps. B lets go of the legs, pushes off the mat to a kneel, steps the left
 // foot up, stands and backs away. Ends on STAND_OUT (frame 0 of StartNeutral).
 import { single, D } from '../../tools/dsl.mjs';
-import { FA, FB } from '../../tools/poses_base.mjs';
+import { FA, FB, FB0 } from '../../tools/poses_base.mjs';
 import { stand, walk, pair, footOf, flatOf, heelUp } from '../starts/poses.mjs';
 import { STAND_OUT_A, STAND_OUT_B } from './_stand.mjs';
 import { outA, outB, back, hips, hw, FREE } from './_b.mjs';
@@ -37,20 +37,20 @@ const A = [
 ];
 
 // ---------------------------------------------------------------- B (bottom)
-// FB is keyed at x = 52 but its hands on A's legs hold the pelvis about 22 cm nearer to A; the keys after the release
-// start from that place. Kneeling ankles of FB and the flat ankles they stand up onto.
+// B starts on the game's FRONTHEAD (FB0: at x = 52, reaching for A's knees; 2026-12-01) and stays there through the stalemate:
+// the hands keep FB0's grips on A's legs until the release. Kneeling ankles of FB and the flat ankles they stand up onto.
 const BLk = footOf(FB, 'L'), BRk = footOf(FB, 'R'), BR0 = flatOf(BRk);
 const KN = { kL: [1, 0.2, -0.8], kR: [1, -0.2, -0.8] }, fb = { at: [52, 0], yaw: 180 };
 const BLup = [60, -19, 14, 195];                                                                 // left foot stepped up
 const b = { at: [83, -3], yaw: 180, L: BLup, R: BR0, f: 57 };
 const B = [
-  [0, FB],
-  [5, D(FB, { pel: [0, 3, 46], roll: 4, head: -4 })],                                           // circles under the weight
-  [10, D(FB, { pel: [0, -2, 48], roll: -3, spine: 17 })],
-  [14, D(FB, { head: -10 })],
-  [18, D(FB, { spine: 10, head: -18 })],                                                        // stops
+  [0, FB0],
+  [5, D(FB0, { pel: [0, 3, 46], roll: 4, head: -4 })],                                          // circles under the weight
+  [10, D(FB0, { pel: [0, -2, 48], roll: -3, spine: 17 })],
+  [14, D(FB0, { head: -10 })],
+  [18, D(FB0, { spine: 10, head: -18 })],                                                       // stops
   // lets go of the legs: hands to the mat under the shoulders
-  [23, D(FB, { pel: [20, 0, 45], pitch: 84, spine: 4, head: -16, hL: hw(fb, [-10, -18, 8]), hR: hw(fb, [-10, 18, 8]), ...FREE })],
+  [23, D(FB, { pel: [0, 0, 45], pitch: 84, spine: 4, head: -16, hL: hw(fb, [10, -18, 8]), hR: hw(fb, [10, 18, 8]), ...FREE })],
   // pushes off the mat and back over the knees
   [30, stand({ at: [56, 0], yaw: 180, h: 44, pitch: 52, spine: 12, head: -14, L: BLk, R: BRk, ...KN, hL: hw(fb, [12, -19, 22]), hR: hw(fb, [12, 19, 22]), ...FREE })],
   [37, stand({ at: [66, 0], yaw: 180, h: 44, pitch: 14, spine: 10, head: -8, L: BLk, R: BRk, ...KN, hL: [12, 20, 46], hR: [12, -20, 46], ...FREE })],

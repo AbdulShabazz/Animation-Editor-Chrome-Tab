@@ -4,7 +4,7 @@
 // Defense: B throws both legs back, drives a crossface over the head and flattens A under a front headlock.
 import { move, O } from '../../tools/dsl.mjs';
 import { NA, NB, SA, SB, state } from '../../tools/poses_base.mjs';
-import { W, toW } from './poses.mjs';
+import { W, toW, UNDER_POST, UNDER_REACH, nearGrip } from './poses.mjs';
 
 const [FHA, FHB] = state('FRONTHEAD', true), fha = toW(FHA), fhb = toW(FHB), sa = toW(SA), sb = toW(SB);
 const BR0 = [84, 17];
@@ -14,7 +14,7 @@ const xface = O('head', [0, -9, -2], { name: 'Crossface' }), backL = O('spine_03
 const kneeDown = { wfR: AR, fpR: -55, kR: [1, -0.05, -0.8] };
 
 export default move({
-  id: 'KneeDropSingle', name: 'Knee-drop single', side: 'R', from: 'NEUTRAL', to: 'SINGLE', failTo: 'FRONTHEAD', actor: 'A',
+  id: 'KneeDropSingle', name: 'Knee-drop single', side: 'R', from: 'NEUTRAL', to: 'SINGLE', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
   setup: [
     [0, NA, NB],
     // hop switch with the hands flashed high: the right foot comes forward, the left goes back; B's guard comes up and he steps in
@@ -47,9 +47,11 @@ export default move({
     [15, W({ at: [-36, -8, 45], yaw: 2, pitch: 60, spine: 12, head: -30, hyaw: -30, htilt: -10, wfL: AL, fpL: -40, ...kneeDown, hR: [46, -16, 40], hL: [44, 10, 44] }), null],
     // sprawl: hips heavy on the shoulders, A is driven back and down to both knees
     [18, null, W({ at: [62, 0, 56], yaw: 182, pitch: 62, spine: 16, head: -36, wfL: [96, -26, 13], fpL: -40, kL: [0.4, 0.5, -0.6], wfR: [98, 24, 22], fpR: -40, hR: xface, hL: backL })],
-    [21, W({ at: [-44, -4, 43], pitch: 76, spine: 12, head: -14, hyaw: -20, wfL: [-84, 15, 12], fpL: -70, kL: [1, 0.2, -0.8], wfR: [-72, -18, 12], fpR: -70, kR: [1, -0.2, -0.8], hL: FHA.hL, hR: FHA.hR }), null],
-    [23, null, W({ ...fhb, at: [63, 0, 57], pitch: 64 })],
-    [28, W({ ...fha, at: [-49, -2, 45] }), W({ ...fhb, at: [64, 0, 58] })],
+    [21, W({ at: [-44, -4, 43], pitch: 76, spine: 12, head: -14, hyaw: -20, wfL: [-84, 15, 12], fpL: -70, kL: [1, 0.2, -0.8], wfR: [-72, -18, 12], fpR: -70, kR: [1, -0.2, -0.8], ...UNDER_POST }), null],
+    // (A's hands are free until the last key and B's grips a hair off FA's, so the clip ends exactly on the game's
+    // FRONTHEAD with the roles exchanged: see UNDER_REACH in poses.mjs; 2026-12-01)
+    [23, null, nearGrip(W({ ...fhb, at: [63, 0, 57], pitch: 64 }))],
+    [28, W({ ...fha, at: [-49, -2, 45], ...UNDER_REACH }), nearGrip(W({ ...fhb, at: [64, 0, 58] }))],
     [34, FHA, FHB, { ease: 'out' }],
   ],
   marks: { setup: [[4, 'Stance switch']], success: [[15, 'Leg captured'], [25, 'Up off the knee']], defense: [[14, 'Sprawl'], [18, 'Crossface']] },

@@ -9,6 +9,8 @@
 //   node tools/branch.mjs bake <file.motion.json> --to "<Series>/<Move>" [--sex Male]
 //                                                                export a project saved from the editor into its folder
 //   node tools/branch.mjs game [--from Existing] [--only <text>]   re-export the game's own clips at 60 fps into the library
+//   node tools/branch.mjs mirror-idles [--only <POS>] [--sex Male|Female|both]
+//                                                                the mirror images of the game's position idles (Left clips start and end there)
 //
 // --only keeps entries whose path contains the text (case-insensitive); --series keeps series by name; --new keeps
 // entries whose folder has no entry.json yet; --existing keeps the clips of the older set, --branch those written for the
@@ -448,13 +450,13 @@ async function index(specsIn) {
     const rows = manual.filter(pick);
     if (!rows.length) continue;
     md.push('', `## ${title}`, '');
-    if (key === 'game') md.push('The clips that were in the game, imported from `Existing/` and baked at 60 fps with their duration unchanged. `original 30 fps/` in each sex folder holds the files as Unreal exported them. A clip marked solo has one wrestler.', '');
+    if (key === 'game') md.push('The clips that were in the game, imported from `Existing/` and baked at 60 fps with their duration unchanged. `original 30 fps/` in each sex folder holds the files as Unreal exported them. A clip marked solo has one wrestler. The folders `Position idles / <POS> (mirror image)` hold the mirror images of the eight position idles, made from them with the editor\'s whole-clip mirror (`node tools/branch.mjs mirror-idles`), on which the Left and mirror-image clips start and end; the game has no such clips, so they have no `original 30 fps/`.', '');
     md.push('| Folder | Clip | Seconds |', '| --- | --- | --- |');
     for (const { p, rec } of rows) {
       md.push(`| ${p.join(' / ')}${rec.solo ? ' *(solo)*' : ''} | \`${rec.clip}\` | ${rec.duration.toFixed(2)} |`);
       counts[key] = (counts[key] || 0) + 1;
       for (const [sex, v] of Object.entries(rec.sexes)) csv.push(csvRow(rec, sex, v));
-      for (const [sex, v] of Object.entries(rec.sexes)) (rec.solo ? solo : key === 'game' ? gameOriginals : clips).push({ clip: rec.clip, technique: rec.technique, title: rec.title, family: rec.family, sex, side: null, mirrored: false, kind: rec.kind,
+      for (const [sex, v] of Object.entries(rec.sexes)) (rec.solo ? solo : key === 'game' ? gameOriginals : clips).push({ clip: rec.clip, technique: rec.technique, title: rec.title, family: rec.family, sex, side: null, mirrored: !!rec.mirrored, ...(rec.mirrorOf ? { mirrorOf: rec.mirrorOf } : {}), kind: rec.kind,
         actor: 'A', from: null, to: null, series: rec.series, entry: rec.entry, next: null, path: rec.path, origin: rec.origin, files: v.files, fps: v.fps, frames: v.frames, duration: v.duration,
         boundaryFrame: v.boundaryFrame, boundaryTime: v.boundaryTime, phases: v.phases, markers: v.markers, contacts: v.contacts, notifies: v.notifies, start: v.start, validation: v.validation });
     }
@@ -624,6 +626,85 @@ async function game() {
   await index();
 }
 
-const run = { list, export: exportAll, index: () => index(), bake, game }[cmd];
+// ---------------------------------------------------------------- mirror-idles: the mirror images of the game's position idles
+// The Left clips and the mirror images of the library are made with the editor's whole-clip mirror (api.mirror(): left and
+// right exchanged in each actor's own frame, the FBX X negated; A stays at x = -70 facing +x, B at +70). They start and end on
+// the mirror images of the game's positions, which the game does not have. This writes them next to the idles, made with the
+// same mirror from the 60 fps projects of Game originals/Position idles/<POS>: Position idles/<POS> (mirror image)/<Sex>/
+// S_<POS>_Mirror_A.fbx, _B.fbx, .motion.json, .notifies.json, sheet.png and entry.json. They have no Unreal original
+// (no "original 30 fps" folder). (2026-12-01)
+async function mirrorIdles() {
+  const root = path.join(OUT, 'Game originals', 'Position idles'), sexList = opt.sex && opt.sex !== 'both' ? [opt.sex] : ['Male', 'Female'];
+  const only = opt.only ? String(opt.only).toLowerCase() : null, failed = [], results = new Map(), t0 = Date.now();
+  const positions = fs.readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory() && !/\(mirror image\)$/.test(d.name)).map(d => d.name).sort();
+  const s = await Session.start();
+  try {
+    await Promise.all(sexList.map(async sex => {
+      const page = await s.tab(sex);
+      for (const pos of positions) {
+        if (only && !pos.toLowerCase().includes(only)) continue;
+        const src = path.join(root, pos, sex), pf = fs.existsSync(src) ? fs.readdirSync(src).find(f => f.endsWith('.motion.json')) : null;
+        if (!pf) continue;
+        const stem0 = pf.replace(/\.motion\.json$/, ''), stem = `${stem0}_Mirror`, label = `${pos} (mirror image)`, parts = ['Game originals', 'Position idles', label];
+        try {
+          const project = JSON.parse(fs.readFileSync(path.join(src, pf), 'utf8'));
+          await page.eval(`window.__editor.api.setProject(${JSON.stringify(project)}, { frame: 0 })`);
+          const had = fs.readdirSync(src).some(f => f.endsWith('.notifies.json'));
+          const prep = await page.eval(`(job => { const e = window.__editor, api = e.api;
+            api.mirror();
+            const p = e.app.project; p.name = job.clip; p.take = ""; e.io.store.commit("settings");
+            const t = api.timing().fps === job.fps ? { ok: true } : api.setTiming({ fps: job.fps, keep: "duration" });
+            if (!t.ok) throw new Error("timing: " + t.error);
+            for (const n of api.notifies()) api.removeNotify(n.id);
+            const L = e.app.project.length;
+            if (job.had && !api.addNotify({ name: "Outcome_Done", f: Math.max(0, L - 6), track: "Flow", payload: { series: "Game originals", entry: job.entry, result: "Done", winner: "none", winnerRole: "none", technique: job.clip } })) throw new Error("notify refused");
+            return { length: L, fps: e.app.project.fps };
+          })(${JSON.stringify({ clip: stem, entry: label, fps: FPS, had })})`);
+          const ex = await page.eval('window.__editor.api.exportClip({ step: 1 })');
+          const out = path.join(OUT, ...parts, sex), files = {};
+          removeOwn(path.join(OUT, ...parts), sex, [`${stem}_A.fbx`, `${stem}_B.fbx`, `${stem}.notifies.json`, `${stem}.motion.json`]);
+          fs.mkdirSync(out, { recursive: true });
+          for (const id of ['A', 'B']) { files[id] = `${stem}_${id}.fbx`; fs.writeFileSync(path.join(out, files[id]), ex.files[id + '.fbx']); }
+          const sidecar = Object.keys(ex.files).find(k => k.endsWith('.notifies.json'));
+          if (sidecar && had) {
+            const doc = JSON.parse(ex.files[sidecar]);
+            doc.file = `${stem}.notifies.json`;
+            for (const c of doc.characters || []) if (files[c.id]) c.fbx = files[c.id];
+            files.notifies = doc.file; fs.writeFileSync(path.join(out, files.notifies), JSON.stringify(doc, null, 1));
+          }
+          files.project = `${stem}.motion.json`; fs.writeFileSync(path.join(out, files.project), JSON.stringify(ex.project));
+          if (sex === 'Male' && !opt['no-sheets']) {
+            const n = 8, L = ex.meta.frameCount - 1, fr = Array.from({ length: n }, (_, k) => Math.round(k * L / (n - 1)));
+            const data = await page.eval('window.__editor.api.sheet(' + JSON.stringify({ frames: fr, views: ['profile'], cellW: 300, cols: n, overlay: false,
+              title: `${parts.join(' / ')}   ${stem}   ${ex.meta.frameCount} frames at ${ex.meta.fps} fps   ${ex.meta.duration.toFixed(2)} s` }) + ')');
+            fs.writeFileSync(path.join(OUT, ...parts, 'sheet.png'), Buffer.from(data.split(',')[1], 'base64'));
+          }
+          const meta = ex.meta, byType = {}, rel = [...parts, sex].join('/');
+          for (const v of meta.validation) byType[v.type] = (byType[v.type] || 0) + 1;
+          const rec = results.get(label) || { parts, stem, stem0, pos, label, sexes: {} };
+          rec.sexes[sex] = { files: Object.fromEntries(Object.entries(files).map(([k, v]) => [k, rel + '/' + v])), mirrorOf: `Game originals/Position idles/${pos}/${sex}/${pf}`,
+            fps: meta.fps, frames: meta.frameCount, duration: meta.duration, boundaryFrame: null, boundaryTime: null, phases: meta.phases, markers: meta.markers, contacts: meta.contacts,
+            notifies: meta.notifies || [], start: Object.fromEntries(meta.characters.map(c => [c.id, c.startOffset.unreal])), validation: byType, retimed: false, sourceSeconds: meta.duration };
+          results.set(label, rec);
+        } catch (err) { failed.push({ clip: stem, sex, error: String(err.message || err).split('\n')[0] }); }
+      }
+    }));
+  } finally { await s.close(); }
+  for (const { parts, stem, stem0, pos, label, sexes } of results.values()) {
+    const first = Object.values(sexes)[0];
+    fs.writeFileSync(path.join(OUT, ...parts, 'entry.json'), JSON.stringify({ series: 'Game originals', entry: label, png: label, inPng: false, next: null, path: parts.join('/'), clip: stem, technique: stem,
+      title: label, source: `Game originals/Position idles/${pos}/<sex>/${stem0}.motion.json, mirrored with the editor's whole-clip mirror (api.mirror())`, family: 'game', kind: 'single', side: null,
+      mirrored: true, mirrorOf: `Game originals/Position idles/${pos}`, unrealOriginal: false,
+      note: 'Mirror image of the game\'s position idle, made for the Left and mirror-image clips of the library; the game has no such clip, so there is no "original 30 fps" folder.',
+      actor: 'A', from: null, endsOn: null, origin: 'game original', solo: false, gameClip: null, fps: first.fps, frames: first.frames, duration: first.duration, retimed: false,
+      sourceSeconds: first.sourceSeconds, notifies: first.notifies.map(n => ({ name: n.name, type: n.type, time: n.time, duration: n.duration, track: n.track })), sexes }, null, 1));
+  }
+  console.log(`mirror idles: ${results.size} written in ${((Date.now() - t0) / 1000).toFixed(0)} s; failed ${failed.length}`);
+  for (const f of failed) console.log('   FAILED ' + JSON.stringify(f));
+  if (failed.length) process.exitCode = 2;
+  await index();
+}
+
+const run = { list, export: exportAll, index: () => index(), bake, game, 'mirror-idles': mirrorIdles }[cmd];
 if (!run) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 12).join('\n')); process.exit(1); }
 run().catch(e => { console.error(e.stack || e); process.exit(1); });

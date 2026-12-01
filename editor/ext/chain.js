@@ -114,20 +114,9 @@
 
   // ---- wrestlers of a card -------------------------------------------------------------------------------
   const charIds = () => app.project.chars.map(c => c.id);
-  const escapeRx = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  // The wrestler a name ends on (T_X_A, T_X_Wrestler_B): { ci, base } or null. The longest ending counts.
-  function tail(name) {
-    const ends = [];
-    app.project.chars.forEach((c, ci) => {
-      for (const s of [c.name, c.id]) {
-        const words = typeof s === "string" ? s.trim().split(/[\s_\-.]+/).filter(Boolean) : [];
-        if (words.length) ends.push({ ci, len: words.join(" ").length, rx: new RegExp(`[_\\-. ]${words.map(escapeRx).join("[_\\-. ]")}$`, "i") });
-      }
-    });
-    ends.sort((a, b) => b.len - a.len);
-    for (const s of ends) { const m = s.rx.exec(name); if (m && m.index > 0) return { ci: s.ci, base: name.slice(0, m.index) }; }
-    return null;
-  }
+  // The wrestler a name ends on (T_X_A, T_X_Wrestler_B): { ci, base } or null. The longest ending counts. The rule is
+  // the one of Import and Quick Load of the clip list (editor/ext/cliplist.js).
+  const tail = name => window.MotionEditorClipList.nameTail(name);
   // The clip that a card of one wrestler belongs to: its name without the wrestler at the end.
   const clipName = it => { const t = tail(String(it.name || "")); return t ? t.base : String(it.name || ""); };
   // Indices of the wrestlers a clip or card has data for; null when it has data for all of them.
@@ -138,8 +127,8 @@
   }
   const coverOf = it => (it.clip ? coverOfClip(it.clip) : it.ci === undefined || app.project.chars.length < 2 ? null : [it.ci]);
   // A file of a connected folder is read when the chain is previewed. An FBX or GLB holds one wrestler: the one its
-  // name ends on, else the wrestler selected now (Quick Load reads it for the selected wrestler).
-  const folderWrestler = e => { if (!isSingleFile(e.file)) return undefined; const t = tail(String(e.name || "")); return t ? t.ci : clamp(app.sel.ci || 0, 0, app.project.chars.length - 1); };
+  // name ends on, else the wrestler selected now, as Quick Load reads it (MotionEditorClipList.wrestlerOf).
+  const folderWrestler = e => (isSingleFile(e.file) ? window.MotionEditorClipList.wrestlerOf(e.file, clamp(app.sel.ci || 0, 0, app.project.chars.length - 1)) : undefined);
   const coverOfEntry = e => (e.lazy ? coverOf({ ci: folderWrestler(e) }) : coverOfClip(e));
 
   // A card made from an entry of the clip list.

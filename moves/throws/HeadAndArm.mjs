@@ -15,6 +15,10 @@ const ELBOW = TA.hL, COLLAR = TB.hR;
 const WRIST = O('hand_r', [0, 0, 2], { name: 'Left hand pulls the right arm across the chest' });
 const lock = b => grip(b, 1, 'head', [-8, -8, -2], { name: 'Right arm around the head' });
 const [RA2, RB2] = state('REAR', true);                 // A takes the front place, B the control
+// The Fail ends exactly on the game's REAR idle with the roles exchanged (2026-12-01): A's elbows on the last key are given
+// (RB's own swivels; the two-pass estimate of dsl.mjs cannot place B's forearms that A holds), and B's lock is a hair off
+// REAR's own grips until the last key, which seats them afresh.
+const RA2x = D(RA2, { eL: 30.2, eR: 29.9 }), LOCK2 = { hL: O('spine_01', [-16.5, -3, -2], { name: 'Left hand closing the lock' }), hR: O('spine_01', [-16.5, 4, -4], { name: 'Right hand closing the lock' }) };
 
 const a4 = { base: [-46, -10], pel: [0, 0, 73], pitch: 40, spine: 24, head: -28 };
 const b6 = { base: [50, 8], yaw: 180, pel: [0, 0, 78], pitch: 28, spine: 14, head: -14 };
@@ -41,7 +45,7 @@ const bF22 = { base: [38, 12], yaw: 186, pel: [0, 0, 64], pitch: 40, spine: 18, 
 const aFeet13 = { fL: [10, -18, 14, 180], fR: [14, 10, 14, 160] }, aFeetTop = { fL: [46, 22, 14, 250], fR: [20, 32, 14, 230] };
 
 export default move({
-  id: 'HeadAndArm', name: 'Head and arm', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'REAR', actor: 'A',
+  id: 'HeadAndArm', name: 'Head and arm', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'REAR (A held)', actor: 'A',
   setup: [
     [0, TA, TB],
     // A snaps the collar and pulls the far arm; B answers by standing up out of it
@@ -78,10 +82,10 @@ export default move({
          mat({ ...bF17, hL: grip(aF17, 0, 'pelvis', [0, -13, 4], { name: 'Left hand posts on the hip' }) }, { fL: [44, 16, 14], fR: [70, 60, 14], hR: [28, 24, 70] }), { easeB: 'out' }],
     // the head is out the back; B steps in behind and wraps the waist while A stumbles through his own throw
     [22, mat(aF22, { fL: [-8, -16, 14], fR: [14, 10, 14, 170], hR: [-22, 22, 78], hL: [-22, -22, 80] }),
-         mat({ ...bF22, hL: RB2.hL, hR: RB2.hR }, { fL: [20, -18, 14], fR: [58, 28, 14] })],
+         mat({ ...bF22, ...LOCK2 }, { fL: [20, -18, 14], fR: [58, 28, 14] })],
     [28, D(RA2, { base: [-10, 0], pel: [0, 0, 74], pitch: 32, hL: [30, 14, 70], hR: [30, -14, 70] }),
-         mat({ ...RB2, base: [24, 0], pel: [0, 0, 66], pitch: 38, hyaw: -40 }, { fL: [2, -30, 14], fR: [44, 8, 14] })],
-    [35, RA2, RB2, { ease: 'out' }],
+         mat({ ...RB2, base: [24, 0], pel: [0, 0, 66], pitch: 38, hyaw: -40, ...LOCK2 }, { fL: [2, -30, 14], fR: [44, 8, 14] })],
+    [35, RA2x, RB2, { ease: 'out' }],
   ],
   marks: { success: [[18, 'Loaded'], [27, 'Impact'], [31, 'Headlock']], defense: [[17, 'Level change'], [22, 'Behind']] },
 });

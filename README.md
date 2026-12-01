@@ -73,6 +73,24 @@ once, and **Forget**, which stops offering the folder. The timeline itself comes
 never deletes or changes a file on disk; it writes into a connected folder only with **Write bundle to “<folder>”**
 (into its subfolder `MotionEditorExports`).
 
+**Which wrestler a file goes to.** An FBX, GLB or glTF file holds one wrestler. When its name ends on a wrestler of
+the timeline (`S_NEUTRAL_A.fbx`, `S_NEUTRAL_B.fbx`; also `…_Wrestler_B`, `…-b`, in any case), **Import** reads it for
+that wrestler, and so do Quick Load (the play button of the row or **+ Quick Load**), **Open Copy** and **Insert** of
+a file of a connected folder, whichever wrestler is selected. The chain drawer reads its cards by the same rule. Any
+other file is read for the selected wrestler. A Motion Editor JSON (`.motion.json`) holds both wrestlers and replaces
+both. Each Quick Load is one undo step.
+
+When a clip of one wrestler goes to the other wrestler (for example an FBX of B renamed without `_B`, read with A
+selected), it is turned into the place of the wrestler that receives it, so the two wrestlers never stand inside each
+other. The two places of a pair are related by a turn of 180° about the centre of the pair (in the library A stands at
+root.pos [0, 0, -70] with yaw 0 and B at [0, 0, 70] with yaw 180): root.pos x and z are negated and root.yaw changes
+by 180°, on every key and the rest value, in the base layer and in the wrestler's tracks (an additive track turns its
+position offsets only), together with `fk.<bone>.pos` of a bone without a parent and the wrestler's pins. The message
+of the import says so. A file without editor data (an Unreal FBX, a GLB) has no placement of its own and keeps the
+place the receiving wrestler has on frame 0, as before. An entry imported by an earlier version, which read every file
+for the selected wrestler, is turned the same way when it is quick-loaded or inserted (the entry in the list stays as
+it is); import the file again to have it on the wrestler of its name.
+
 **The chain drawer.** A clip of the game ends on a position (for example TOP or NEUTRAL) on which the next clip
 begins. The chain drawer plays several animations of the clip list one after another in the viewport, so a chain can
 be watched without loading anything into the timeline.
@@ -118,7 +136,8 @@ How a card plays:
 - A card holding both wrestlers replaces everything and plays at its own frame rate.
 - A card of one wrestler is converted to the frame rate of the timeline, as Quick Load converts it.
 - A file of a connected folder is read from disk when the preview starts. An FBX or GLB whose name ends on a wrestler
-  (`…_A`, `…_B`) is read for that wrestler, any other one for the wrestler that was selected when the card was added.
+  (`…_A`, `…_B`) is read for that wrestler, as Quick Load reads it, any other one for the wrestler that was selected
+  when the card was added.
   A file that cannot be read is skipped with a message, its card gets a dashed red border, and the other cards play.
 - A card lasts (frames − 1) / frame rate. Its last frame and the first frame of the next card fall on the same moment,
   and the next card is shown.
@@ -220,7 +239,7 @@ holds the Web Lock `motion-editor.tab.<id>`.
 | `editor/core/motion-editor.core.js` | generated | The 1.0 bundle with the patches applied. It publishes its internals as `MotionEditor.internals`. |
 | `editor/ext/ext-1.1.js` | source | Markers, mirror, clone, the shared clipboard and the automation API. |
 | `editor/ext/core-1.2.js` | source | The 1.2 foundation (global `EXT12`): data model, FK, the compile pipeline, the revision counter, tabs, timeline lanes, the selection owner and the shared store. |
-| `editor/ext/cliplist.js` | source | The clip list across a reload: the imported files and the connected folder are kept in IndexedDB and put back on start; Reconnect and Forget for a folder that needs access again. |
+| `editor/ext/cliplist.js` | source | The clip list across a reload: the imported files and the connected folder are kept in IndexedDB and put back on start; Reconnect and Forget for a folder that needs access again. The rule of the wrestler of a file name (`nameTail`, `wrestlerOf`), shared by Import, Quick Load and the chain drawer. |
 | `editor/ext/anchor.js` | source | The floor anchor: a handle on the mat behind each wrestler that moves and turns the whole wrestler, holds or re-pins its contact pins, and is never saved or exported. |
 | `editor/ext/chain.js` | source | The chain drawer above the timeline: cards copied from the clip list, drag and drop, the context menu, the preview of the cards one after another in the viewport, and the seam hints (badges, hint panel, outline). |
 | `editor/ext/footlock.js` | source | Foot lock: planted feet, knees and hands found from the solved pose, the FOOT LOCK section of the Contacts tab, its timeline rows and the mat pins it makes. |
@@ -230,7 +249,7 @@ holds the Web Lock `motion-editor.tab.<id>`.
 | `editor/ext/history.js` | source | Undo steps with reasons, the persistent history, the autosave and the recovery snapshots. |
 | `editor/ext/drivers.js` | source | The Drivers tab, the viewport primitives, assignments and scripts. |
 | `editor/ext/notifies.js` | source | Anim Notifies: the timeline rows, the panel and the export. |
-| `editor/ext/fbx-roundtrip.js` | source | Bone translation curves, the editor data block in the FBX, exact restore and the residual fit. |
+| `editor/ext/fbx-roundtrip.js` | source | Bone translation curves, the editor data block in the FBX, exact restore and the residual fit; a clip of one wrestler read for the other wrestler is turned into its place. |
 | `editor/ext/timing.js` | source | Clip timing: the timing control and panel, the rescale and retime of every time-bearing item, the export line of Bake & Export, exact FBX key times and the metadata duration. |
 | `editor/boot.js` | source | Calls `MotionEditor.start()`. |
 
@@ -811,7 +830,9 @@ block consists of comment lines only, so other programs read the file as before.
 
 The block is read from ASCII FBX only. An imported FBX holds one wrestler, and its Quick Load replaces only what
 that wrestler owns. Importing `A.fbx` and then `B.fbx` therefore restores the whole project, and the contacts and
-notifies of the other wrestler stay.
+notifies of the other wrestler stay. A block of the other wrestler of the pair (an FBX of B read for A) is turned into
+the place of the receiving wrestler, restored or fitted (see [Which wrestler a file goes to](#opening-the-editor));
+`api.fbxRoundTrip().lastImport.turned` names the wrestler the file was made for.
 
 Automation: `api.exportClip({ embed })` chooses the block for one call, and `api.fbxRoundTrip()` returns
 `{ embed, residual, lastImport }`. Both switches are kept per browser in `motion-editor.fbx-roundtrip.v1`.
@@ -1412,12 +1433,14 @@ node tools/branch.mjs export [--only <text>] [--series <text>] [--spec <id,id>] 
      [--tabs 4] [--new] [--existing] [--branch] [--no-sheets] [--verify <n>]
 node tools/branch.mjs bake <file.motion.json> --to "<Series>/<Move>" [--sex Male]
 node tools/branch.mjs game [--from Existing] [--only <text>]
+node tools/branch.mjs mirror-idles [--only <POS>] [--sex Male|Female|both]   the mirror images of the position idles
 node tools/branch.mjs index                           rewrite INDEX.md, manifest.json and clips.csv
 ```
 
 `export` builds every entry of `tools/branch_tree.mjs` from its source in `moves/`, as authored or mirrored, rescales
 the key times to 60 fps (the duration stays), adds the Anim Notifies and writes the folder of the entry. `bake` does
-the same for a project saved from the editor. `game` imports the game's own FBX clips. See
+the same for a project saved from the editor. `game` imports the game's own FBX clips. `mirror-idles` makes the mirror
+images of the eight position idles with the same mirror as the Left clips (`Position idles/<POS> (mirror image)`). See
 [The branch library](#the-branch-library).
 
 ## Building
@@ -1438,7 +1461,8 @@ It publishes the `INTERNALS` (getters) and `WRITABLE` (setters as well) as `Moti
 `<script src>` per file. Every patch must match exactly `count` times, or the build stops.
 
 **Feature modules.** `editor-src/patches/*.mjs` are applied in file-name order: `15-transport` (the play button),
-`16-cliplist` (`cliplist.js`: the remove buttons of the clip list, and the list kept across a reload), `17-anchor`
+`16-cliplist` (`cliplist.js`: the remove buttons of the clip list, the list kept across a reload, and Import and
+Quick Load of a file named after a wrestler for that wrestler), `17-anchor`
 (`anchor.js`: the floor anchor; one patch in each solver copy lets a solve request carry the contact pins that
 travel with a drag), `18-chain` (`chain.js`: the chain drawer above the timeline and its preview; Quick Load gets the
 option `dry`, which builds the project and stops before the selection, the playhead, the undo step and the message),
@@ -1446,7 +1470,7 @@ option `dry`, which builds the project and stops before the selection, the playh
 the mat check, and the Push apart and Lift buttons of the validation report; it makes `Lo`, the message entry of the
 UI-thread solver, writable), `23-windowlane`
 (`windowlane.js`: the WINDOWS lane; no core patch), `30-history`, `40-drivers`, `50-notifies` (which covers
-`notifies.js` and `fbx-roundtrip.js`) and `60-timing`. Each module
+`notifies.js` and `fbx-roundtrip.js`; it makes Quick Load `uo` and Insert `qx` writable) and `60-timing`. Each module
 default-exports `{ extensions, internals, writable, patches, workerPatches, needs, workerNeeds }`; all fields are
 optional and have the formats of the lists in `build.mjs`.
 
@@ -1483,6 +1507,7 @@ time do not share a browser.
 | `checks_notifies` | Notifies, sidecar, Unreal scripts (against a mock `unreal` module), FBX round trip | 9893 | `PYTHON` (default `python3`) | 127 |
 | `checks_timing` | Clip timing: defaults, Keep duration and Keep frame numbers, Extend, cut and Retime, collisions, undo, errors, export at 25, 30 and 7 fps (FBX key times, metadata, sidecar), Bake & Export, Unreal sample rate (mock), the panel with real mouse and keyboard at 1680×1000 and 1440×900 | 9705 | `MOTION_ONLY=<regexp>`, `PYTHON` (default `python3`) | 89 |
 | `checks_cliplist` | Clip list: a remove button on every entry, saved clips, imported files, hidden presets kept after a reload, **Show hidden presets**, Quick Load afterwards; Import of two FBX files kept after a reload, a removal kept, a connected folder listed again after a reload, Reconnect and Forget (with the origin private file system in place of the folder picker) | 9465 | | 21 |
+| `checks_quickload` | Quick Load of the files of one wrestler, on SK_Male with the game idles NEUTRAL and TOP (male), both the 60 fps editor FBX and the `original 30 fps` Unreal FBX: the rule of the file name; `_B` then `_A` and `_A` then `_B` with A and with B selected, from Import and from a connected folder (origin private file system), with the play button and **+ Quick Load**: both wrestlers on every joint as in the pair project (pelvises, places), one undo step per Quick Load (undo and redo exact), the message; the chain drawer reads the same wrestlers; the pair project unchanged; a clip of one wrestler on the other wrestler turned into its place (restored, fitted with changed curves, an entry imported by an earlier version on Quick Load and Insert), a file without editor data keeping the place of the receiving wrestler; screenshots in `MOTION_WORK/quickload` | 9467 | | 87 |
 | `checks_anchor` | Floor anchor: placement, the Anchor button, contact sheets without it, the Auto Key rules, held pins (move and turn), released pins and their storage on release (move, turn, grips), Esc and interruptions, undo and redo, the whole clip (Alt), tracks, real mouse and keyboard (hover, drag of the disc and the ring, held then released pins, Esc, Ctrl, Alt, the other wrestler, orbit beside it), and that nothing of it is saved or exported (project, bundle files and ZIP, `api.exportClip`, compared with the same motion made without the anchor) | 9470 | `MOTION_ONLY=<regexp>` | 81 |
 | `checks_chain` | Chain drawer, with real mouse and keyboard: docked above the timeline without covering it; opened, resized, kept within its limits, collapsed (drag, click, double-click) and its height remembered; entries dragged onto the handle and between cards, Ctrl+click, cards moved, removed and cleared, Esc cancelling a drag; a preview of presets, an FBX pair for A and B (one card), folder files and an unreadable file (skipped); the card and frame shown at given times compared with Quick Load in the timeline; the end, Loop, Esc and Stop; the tab unchanged afterwards (project, frame, selection, tab, undo history, autosave, library, no storage writes); cards and entries independent both ways; the context menu and Return to Quick Load (a folder card, a removed saved clip and a pair card, no duplicate for a listed entry, kept after a reload); seam hints: clean seams without a badge, badges of cuts, the hint panel (open, close, words and suggestions), the seam view and its outline, the outline before a cut in time, the switch, the gaps against Quick Load of both cards, and nothing changed or stored but the switch | 9475 | | 100 |
 | `checks_footlock` | Foot lock: a drifting foot on the mannequin (detection, list, timeline rows, Apply holds it within 0.5 cm), a kneeling knee and a posted hand, ranges cut around existing pins and no duplicate pins, one undo step with exact undo and redo, Remove, mirror, the section and the timeline bars with real mouse and keys, 30 fps, settings after a reload, Knee Tap on SK_Male; screenshots in `MOTION_WORK/footlock` | 9480 | `MOTION_ONLY=<regexp>` | 84 |
@@ -1517,6 +1542,12 @@ it still compares the whole lists of the worker and of the UI thread.
 - Only the WINDOWS lane and `api.windows` keep a sweet spot inside its window. The notify card, `api.updateNotify`,
   a paste or the rounding of a timing change can leave it outside; the lane then draws it with an amber outline, and
   the next drag of it or of its window in the lane brings it back inside.
+- A clip of one wrestler loaded onto the other wrestler is turned about the origin of the mat, the centre of the pair in
+  the library; in a timeline whose pair stands elsewhere it lands at the point opposite its own place. A driver
+  primitive of such a clip that is anchored to the world (not to a bone) is not turned.
+- A project file (`.motion.json`) carries no rig scale. Quick Load of a library project onto SK_Male therefore scales
+  its distances as if it had been made on the built-in character (A at z -69.4 instead of -70, about 0.6 cm on every
+  position channel); **Open** keeps them as they are, and the FBX files of the library carry the scale of their rig.
 
 **Chain drawer**
 
@@ -1633,7 +1664,7 @@ length, end position and winner. `Branch/WALKTHROUGH.md` shows how to load, crea
 | `Branch/Match Flow/` | The clips around the wrestling: Warmup, the walk to the starting line (the Top / Down starts with the 1 s set and the whistle), Neutral, Out of Bounds, Clock Expires, Stalemate, the two looping ties (Tie Loop Top-Down, Tie Loop Neutral), Pinfall, Tech Fall, and the result. |
 | `Branch/Not in the branch/` | Clips of the set that the PNG does not name: whole techniques, and the other side of a sided technique that the PNG lists without a side. |
 | `Branch/Mirror images/` | The mirror image of every technique that has no side. |
-| `Branch/Game originals/` | The clips that were in the game (`Techniques`, `Position idles`, `Locomotion`), imported from the Unreal export and baked at 60 fps; `original 30 fps/` in each sex folder holds the files as Unreal exported them. The nine locomotion clips have one wrestler. |
+| `Branch/Game originals/` | The clips that were in the game (`Techniques`, `Position idles`, `Locomotion`), imported from the Unreal export and baked at 60 fps; `original 30 fps/` in each sex folder holds the files as Unreal exported them. The nine locomotion clips have one wrestler. `Position idles/<POS> (mirror image)/` holds the mirror image of each of the eight idles (`S_<POS>_Mirror_A.fbx`, `_B.fbx`, `.motion.json`, `.notifies.json`), on which the Left and mirror-image clips start and end; they are made from the idles with the editor's whole-clip mirror (`node tools/branch.mjs mirror-idles`) and have no Unreal original. |
 
 Numbers of 2026-11-29: the PNG has 341 entries in 40 series. 126 of them are served by clips of the first set and
 215 by 90 source files written for the branch (`moves/br_*`). With the clips outside the PNG and the mirror images the
@@ -1785,8 +1816,9 @@ Peterson Success, the escapes back into a hold) gets measured count states on ex
 `scored: false`: the game can check the 1 s rule across the seam into rung 2 from the notifies, but the near-fall points
 start with rung 2, as the ladder is designed. Thirteen of these clips ended a few centimetres off NEARFALL because A's
 grips kept the offsets of an earlier key (as Arm Bar and Standing Peterson Success did); their key before the last now
-restarts the hold's grips (`ENDRUN` in each file), so they end exactly on NEARFALL. Cross-Throat Success still ends with B
-turned in on a bridge, 14 cm (A's head, male) and 32 cm (B's right hand) off NEARFALL.
+restarts the hold's grips (`ENDRUN` in each file), so they end exactly on NEARFALL. Cross-Throat Success ended on the pin
+it holds (`PIN_A`, `PIN_B`), 14 cm (A's head, male) and 32 cm (B's right hand) off NEARFALL; since 2026-12-01 A eases off
+the pin into NEARFALL on the last key, which seats the hold's grips afresh, so it ends on NEARFALL too.
 
 **Starts with the set, and the tie loops** (`moves/starts/*Set.mjs`, `moves/br_flow/StalemateLoop*.mjs`). The four Top
 / Down starts of the Match Flow now play the start, then hold the position for the 1 s set (TODO.md 2.3) with one breath,
@@ -1799,6 +1831,57 @@ both continuation windows open on it and close 0.1 s before the end, so the game
 Far / Near Cradle, Tilt, Turk and Arm Bar entries of the Pin and the Par Terre Series play the late versions: setup and
 Success are the base turn's (the same frames), the Fail is a late turn the opponent punishes. The cradle, tilt and Turk
 Fails end in Top / Down with B on top; the arm bar Fail ends in Neutral (B stands up and escapes).
+
+### Start and end positions: the game's idles (2026-12-01)
+
+A clip that starts or ends on one of the game's eight positions (`from`, `endsOn`) has to match the game's idle of that
+position on its first or last frame, so that the game can cut between them. The references are
+`Game originals/Position idles/<POS>` for the authored clips and `Position idles/<POS> (mirror image)` for the Left and
+mirror-image clips. These mirror idles are made from the idles with the editor's whole-clip mirror
+(`node tools/branch.mjs mirror-idles`), the same mirror that makes the Left clips. Left and right are exchanged in each
+wrestler's own frame (the FBX X is negated), and A stays at x = -70 facing +x, B at +70. They equal the reflected idles
+to 0.000 cm, both sexes. Where `from` or `endsOn` says "(A bottom)" or "(A held)", the roles are exchanged and A is
+compared with the idle's B.
+
+The check measures every joint of both wrestlers on the exported 60 fps projects, with the editor's probe, for male and
+female. Before 2026-12-01, 39 authored clips and their 40 mirror counterparts were 8 to 39 cm (pelvis) off the idle they
+named. The fixes:
+
+- `RA` is the game's again (it stood 8 cm to the side) and `FB0` is the bottom of FRONTHEAD as the idle has it (see
+  "Positions added by the set"; `O(bone, off, { bySex: { Female: [...] } })` in `tools/dsl.mjs` gives the female rig its
+  own grip offset, since its arm is proportionally shorter). The clips that start on FRONTHEAD let the bottom wrestler
+  move from the idle's place to the clip's own over the first 4 or 5 key frames (eased). The clips that end there free
+  his hands on the key before the last.
+- Names that missed the exchanged roles were corrected: Blast Double, Knee Drop Single, Low Single and Fireman's Carry
+  Fail end on `FRONTHEAD (A bottom)`; Arm Spin (Arm Throw) Fail on `TOP (A bottom)`; Head and Arm (Headlock) Fail on
+  `REAR (A held)`; Standing Peterson starts (and its Fail ends) on `REAR (A held)`; Spladle, Whizzer Hip-over and Arm
+  Whizzer start on `SINGLE (A held)` (Arm Whizzer said "(A defending)", which no tool reads as exchanged).
+- Grips that kept the offset of an earlier key are a hair off the position's own on the key before the last, so the last
+  key seats them afresh (16 source files); Cross-Throat Success now ends on NEARFALL instead of the pin. 29 source files
+  changed, and their 111 entries were exported again for both sexes; the index has 726 entries as before, plus the 8
+  mirror idles among the game originals.
+
+Results of 2026-12-01, for male and female (1,740 start and end comparisons per sex, 292 authored and 277 mirrored clips):
+
+| Check | Before | After |
+| --- | --- | --- |
+| Pelvis more than 1 cm or 2 degrees off the idle (FBX, `scan.mjs`) | 39 authored and 40 mirrored clips, each sex | none |
+| All joints within 0.5 cm, authored clips (male / female) | 616 / 447 of 896 comparisons | 712 / 542 |
+| All joints within 0.5 cm, mirrored clips against the mirror idles (male / female) | 565 / 414 of 844 | 663 / 511 |
+| The 39 clips and their 40 mirror counterparts, all joints | 8 to 85 cm off | 0.41 cm (male) and 0.32 cm (female) at most, apart from the two cases below |
+
+What remains over 0.5 cm is not specific to these clips:
+
+- **TIE**: every clip that starts or ends on TIE has the elbows in another place than the idle. A's left elbow is 22.9 cm
+  off (female 16.9 cm) and B's 1.0 cm (female 5.6 cm); the hands and the pelvis match (58 clips and 58 mirrored, 142
+  comparisons each sex). `TA`'s left hand holds B's elbow near the arm's shortest fold, where the editor bends the elbow
+  the other way than the game's Blender rig did. A fix is an elbow direction for `TA` and a new export of every tie clip.
+- **TOP, female**: the wrestler underneath (`OB`) has the elbows 1.49 cm off and the hands 0.45 cm (147 clips). His hands
+  are free targets on the mat beyond 98.5 % of the female arm, where `tools/dsl.mjs` stops a free hand, while the idle
+  has them at 99.4 %. A fix needs a longer reach for that pose and a new export of the female TOP clips.
+- **End grips** in 41 other clips (24 TOP, 9 BROKEN, 7 NEARFALL, 1 SINGLE; for example Low Single Success, Double-leg
+  Success, Breakdown Fail): 0.6 to 21 cm at a hand or an elbow, from a grip that keeps the offset of an earlier key. Each
+  needs the same change as the clips above.
 
 ### How the entries of the PNG were taken
 
@@ -1883,12 +1966,31 @@ Checked on 2026-12-01 (the near-fall ladder and the `Count` track):
   settle and the first 0.2 s of its escape. Every fall's 1 s count first completes on its 'Whistle' (Pinfall 1.90 s, the
   hold falls 1.50 s), after any rung. Of the 366 seams per sex, 361 are 0.000 cm; the others are Peterson Success into
   its rung 2 (0.10 cm male, 0.33 cm female), Tilt Success into its rung 2 (0.10 cm, both sides) and Cross-Throat Success
-  into the near-fall ladder (14 cm and 32 cm, see above).
+  into the near-fall ladder (14 cm and 32 cm, see above; 0.000 cm since 2026-12-01, with 0.53 s flat across that seam).
 - Pre-existing problems that the late turns and ladders carry: one contact that cannot be held in Near Cradle Success
-  (male, the base turn's) and in Standing Peterson Fail (both sexes), one unreachable target in the female late cradle
-  Fails and in some female scrambles of the holds, all on one or two frames at 60 fps.
+  (male, the base turn's) and in Standing Peterson Fail (both sexes; gone since 2026-12-01), one unreachable target in the
+  female late cradle Fails and in some female scrambles of the holds, all on one or two frames at 60 fps.
+
+Checked on 2026-12-01 (start and end positions against the game's idles, see "Start and end positions"):
+
+- The 29 changed source files exported again for male and female with `--spec`: 111 entries, 444 FBX, 0 failed;
+  `INDEX.md`, `manifest.json` and `clips.csv` rebuilt, 726 entries and 1,452 sex records as before. `mirror-idles` added
+  8 folders (16 sex records) to the game originals of the index and of `manifest.json` (`gameOriginals`, with
+  `mirrored: true` and `mirrorOf`).
+- The FBX check (root and pelvis of the first and last frame, both sexes): 1,740 of 1,740 comparisons per sex within
+  1 cm and 2 degrees, mirrored clips against the mirror idles; before, 133 per sex were off. Every root is static.
+- The all-joint check with the editor's probe: see the table in "Start and end positions".
+- Validation of the 111 entries at 60 fps: male 0 unreachable targets and 0 contacts that cannot be held (before 0 and
+  4); female 4 and 4 (before 4 and 8). What remains was there before. It is all on one frame of the female clips:
+  Standing Peterson Success (0.5 cm), Fireman's Scrap Drive Fail (0.6 cm), and Fireman's Carry, both branches, on the
+  frame after TIE.
 
 Not checked, or known to be wrong:
+
+- **Success and Fail before the boundary.** The two clips of a move share the setup keys, but at 60 fps they differ on
+  the frames before the boundary by 1 to 15 cm at a hand or an elbow (measured on 26 moves of the check above; the
+  same before and after it). The cause was not traced; probably the interpolation and the grip blends of the editor
+  also take the keys after the boundary into account, and those keys differ between the two branches.
 
 - **Leftover files.** The four Tilt escape rows of Near-Pin (`Escape Left / Right Tilt Fail / Success`) still hold the
   `T_EscapeTilt_*` files of the export of 2026-11-29 next to their current `T_NearPinEscapeTilt_*` clips, and
@@ -1997,11 +2099,14 @@ The game has eight positions. These clips end on (or start from) further positio
 | CRADLE_HOLD, CRADLE_HOLD_FAR, SPLADLE_HOLD | `moves/cradles/poses.mjs` | cradles and spladle |
 | NEUTRAL_START, TOP_RIGHT_SIDE | `moves/starts/poses.mjs` | starting positions |
 
-There are two deviations from the game's own positions:
+Until 2026-12-01 there were two deviations from the game's own positions; both are gone (see "Start and end positions:
+the game's idles" under The branch library):
 
-- In REAR, wrestler A stands 8 cm further to the side, so the head is beside B's back instead of inside it.
-- The bottom wrestler of FRONTHEAD solves about 22 cm closer to A than the pose is written, because its hands are
-  held on A's knees.
+- In REAR, wrestler A stood 8 cm further to the side (to keep the head beside B's back). `RA` is the game's again.
+- The bottom wrestler of FRONTHEAD solved about 22 cm (female 23 cm) closer to A than `FB` is written, because its
+  hands hold A's knees, which are out of reach, and the grips pull the pelvis. `FB0` in `tools/poses_base.mjs` is the
+  game's pose (the arms reach for the knees), and `state('FRONTHEAD')` is `[FA, FB0]`. `FB` stays for the poses that
+  hold the knees.
 
 ### Measurements reported for the full set
 

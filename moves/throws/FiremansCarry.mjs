@@ -5,6 +5,7 @@
 import { move, D } from '../../tools/dsl.mjs';
 import { state } from '../../tools/poses_base.mjs';
 import { TA, TB, PA, PB, air, mat, grip, SLAM_B, ARCH_B, COVER_A } from './poses.mjs';
+import { UNDER_REACH, nearGrip } from '../legs/poses.mjs';
 
 const tri = b => grip(b, 1, 'upperarm_r', [6, 0, -10], { name: 'Left hand on the triceps' });
 const crotch = b => grip(b, 1, 'thigh_r', [-6, 6, -8], { name: 'Right arm through the crotch' });
@@ -37,7 +38,7 @@ const bFeet = { fL: [29, -12, 14], fR: [71, 26, 14] };
 const hang = { fL: [30, 13, -58], fR: [24, -13, -60] };
 
 export default move({
-  id: 'FiremansCarry', name: "Fireman's carry", side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'FRONTHEAD', actor: 'A',
+  id: 'FiremansCarry', name: "Fireman's carry", side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
   setup: [
     [0, TA, TB],
     // A changes level and runs the left hand up to the triceps, popping B's arm off his neck
@@ -80,7 +81,9 @@ export default move({
     // A is flattened onto hands and knees under the sprawl and has to back out
     [21, mat({ ...aF21 }, { fL: [-58, 16, 11, 4], fR: [-58, -16, 11, 4], hL: [28, 22, 9], hR: [28, -22, 9] }),
          mat({ ...bF21, hR: grip(aF21, 0, 'neck_01', [2, 8, -8], { name: 'Right arm overhooks the head' }), hL: grip(aF21, 0, 'upperarm_r', [0, -6, -4], { name: 'Left hand on the arm' }) }, { fL: [112, -22, 13], fR: [116, 30, 13] })],
-    [29, D(FB2, { base: [-40, 0] }), D(FA2, { base: [70, 0] })],
+    // (A's hands are free until the last key and B's grips a hair off FA's, so the clip ends exactly on the game's
+    // FRONTHEAD with the roles exchanged: see UNDER_REACH in ../legs/poses.mjs; 2026-12-01)
+    [29, D(FB2, { base: [-40, 0], ...UNDER_REACH }), nearGrip(D(FA2, { base: [70, 0] }))],
     [37, FB2, FA2, { ease: 'out' }],
   ],
   marks: { success: [[19, 'Loaded'], [36, 'Impact']], defense: [[15, 'Sprawl'], [21, 'Front headlock']] },

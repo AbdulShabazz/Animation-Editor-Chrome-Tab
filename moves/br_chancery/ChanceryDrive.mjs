@@ -9,7 +9,7 @@
 // head up; A is carried up on the shoulder and cannot turn him, walks back round in front of the head and sprawls on it
 // while B is stretched out and reaches for the legs again (FRONTHEAD).
 import { move, D, O } from '../../tools/dsl.mjs';
-import { FA, FB, PA, PB } from '../../tools/poses_base.mjs';
+import { FA, FB, FB0, PA, PB } from '../../tools/poses_base.mjs';
 import { toQ, Q, V, up, out, KNEEL, CH_A, CH_B, cha, chb } from './poses.mjs';
 
 const fa = { ...toQ(FA), eRw: [-0.4, -0.7, -0.5] }, fb = toQ(FB), pa = toQ(PA), pb = toQ(PB);
@@ -88,8 +88,10 @@ export default move({
     [46, V(fa, -60, 6, -6, 57, 66, { hR: HEAD, hL: SHOULDER, fR: up([-90, 22, 13], fa.fR) }), null],
     [51, V(fa, -63, 1, -1, 57, 67, { hR: HEAD, hL: SHOULDER }), null],
     [53, null, V({ ...fb, hL: [-38, -28, 10], hR: [-38, 28, 10] }, 34, 0, 180, 41, 80, { head: -8 })],
-    [58, D(FA, { pel: [0, 0, 55], pitch: 68, hR: HEAD, hL: SHOULDER }), D(FB, { pel: [21, 0, 40], pitch: 81 })],
-    [66, FA, FB, { ease: 'out' }],
+    // B sits back to the game's FRONTHEAD and reaches for the knees (FB0; his hands are free until the last key, which seats
+    // FB0's grips, and A's grips are a hair off FA's: the clip ends exactly on the game's idle; 2026-12-01)
+    [58, D(FA, { pel: [0, 0, 55], pitch: 68, hR: HEAD, hL: SHOULDER }), D(FB0, { pel: [10, 0, 43], pitch: 81, hL: [84, 28, 33], hR: [84, -29, 32] })],
+    [66, FA, FB0, { ease: 'out' }],
   ],
   marks: { success: [[22, 'Drive'], [33, 'Exposure'], [38, 'Mat'], [48, 'Control']], defense: [[21, 'Base'], [27, 'Break'], [58, 'Stalemate']] },
 });
