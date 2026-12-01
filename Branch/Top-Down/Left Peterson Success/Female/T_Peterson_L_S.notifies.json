@@ -29,11 +29,12 @@
   "Phases",
   "Windows",
   "Events",
-  "Flow"
+  "Flow",
+  "Count"
  ],
  "notifies": [
   {
-   "id": "ntfmx23ickgk3",
+   "id": "ntfmx4n3xbi7d",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -51,7 +52,7 @@
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx23icklk6",
+   "id": "ntfmx4n3xbs7g",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -73,7 +74,7 @@
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx23ickpk8",
+   "id": "ntfmx4n3xcz7l",
    "name": "Grip",
    "type": "notify",
    "time": 0.166667,
@@ -91,7 +92,7 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23icknk7",
+   "id": "ntfmx4n3xbv7h",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.3,
@@ -113,7 +114,7 @@
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx23ickik4",
+   "id": "ntfmx4n3xbm7e",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.733333,
@@ -131,7 +132,7 @@
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx23ickkk5",
+   "id": "ntfmx4n3xbp7f",
    "name": "Branch",
    "type": "notify",
    "time": 0.733333,
@@ -150,7 +151,7 @@
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx23ickrk9",
+   "id": "ntfmx4n3xd17m",
    "name": "Lift",
    "type": "notify",
    "time": 0.866667,
@@ -168,7 +169,7 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23icktka",
+   "id": "ntfmx4n3xd37n",
    "name": "Exposure",
    "type": "notify",
    "time": 1.133333,
@@ -186,7 +187,47 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23ickvkb",
+   "id": "ntfmx4n3xcr7i",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.2,
+   "duration": 0.033333,
+   "frame": 72,
+   "durationFrames": 2,
+   "sourceFrame": 72,
+   "sourceDurationFrames": 2,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx4n3xcu7j",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.333333,
+   "duration": 0.316667,
+   "frame": 80,
+   "durationFrames": 19,
+   "sourceFrame": 80,
+   "sourceDurationFrames": 19,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx4n3xd57o",
    "name": "Control",
    "type": "notify",
    "time": 1.433333,
@@ -204,7 +245,27 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23ickxkc",
+   "id": "ntfmx4n3xcw7k",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.983333,
+   "duration": 0.55,
+   "frame": 119,
+   "durationFrames": 33,
+   "sourceFrame": 119,
+   "sourceDurationFrames": 33,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx4n3xd87p",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 2.433333,
@@ -221,7 +282,7 @@
     "result": "Success",
     "winner": "A",
     "winnerRole": "performer",
-    "next": "Left Peterson Series",
+    "next": "Left Peterson Near Fall 2 Points",
     "endsOn": "PETERSON_HOLD",
     "technique": "Peterson"
    },

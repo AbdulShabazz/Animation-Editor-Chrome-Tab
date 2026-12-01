@@ -5,10 +5,10 @@
  "inPng": true,
  "next": "Near-Pin",
  "path": "Pin Series/Turk Left Success",
- "clip": "T_Turk_L_S",
- "technique": "Turk",
- "title": "Turk",
- "source": "moves/pins/Turk.mjs",
+ "clip": "T_TurkLate_L_S",
+ "technique": "TurkLate",
+ "title": "Turk, hooked late",
+ "source": "moves/pins/TurkLate.mjs",
  "family": "pins",
  "kind": "success",
  "side": "L",
@@ -70,11 +70,32 @@
    "track": "Events"
   },
   {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.066667,
+   "duration": 0.033333,
+   "track": "Count"
+  },
+  {
    "name": "Back",
    "type": "notify",
    "time": 1.233333,
    "duration": 0,
    "track": "Events"
+  },
+  {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.366667,
+   "duration": 0.3,
+   "track": "Count"
+  },
+  {
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 1.433333,
+   "duration": 0.233333,
+   "track": "Count"
   },
   {
    "name": "Outcome_Success",
@@ -87,10 +108,10 @@
  "sexes": {
   "Female": {
    "files": {
-    "A": "Pin Series/Turk Left Success/Female/T_Turk_L_S_A.fbx",
-    "B": "Pin Series/Turk Left Success/Female/T_Turk_L_S_B.fbx",
-    "notifies": "Pin Series/Turk Left Success/Female/T_Turk_L_S.notifies.json",
-    "project": "Pin Series/Turk Left Success/Female/T_Turk_L_S.motion.json"
+    "A": "Pin Series/Turk Left Success/Female/T_TurkLate_L_S_A.fbx",
+    "B": "Pin Series/Turk Left Success/Female/T_TurkLate_L_S_B.fbx",
+    "notifies": "Pin Series/Turk Left Success/Female/T_TurkLate_L_S.notifies.json",
+    "project": "Pin Series/Turk Left Success/Female/T_TurkLate_L_S.motion.json"
    },
    "fps": 60,
    "frames": 101,
@@ -275,13 +296,12 @@
      "targetCharacter": "B",
      "targetBone": "neck",
      "startFrame": 60,
-     "endFrame": 100,
+     "endFrame": 74,
      "startTime": 1,
-     "endTime": 1.6667,
+     "endTime": 1.2333,
      "easeInFrames": 4,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
     },
     {
      "name": "Left hand hooking the far shoulder",
@@ -324,18 +344,49 @@
      "targetCharacter": "B",
      "targetBone": "thigh_l",
      "startFrame": 74,
-     "endFrame": 100,
+     "endFrame": 76,
      "startTime": 1.2333,
-     "endTime": 1.6667,
+     "endTime": 1.2667,
      "easeInFrames": 8,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on neck 01",
+     "curveName": "hand_r_Right_hand_on_neck_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "neck",
+     "startFrame": 86,
+     "endFrame": 88,
+     "startTime": 1.4333,
+     "endTime": 1.4667,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on thigh r",
+     "curveName": "hand_l_Left_hand_on_thigh_r",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "thigh_l",
+     "startFrame": 86,
+     "endFrame": 88,
+     "startTime": 1.4333,
+     "endTime": 1.4667,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx23i5u77t",
+     "id": "ntfmx4n3vdz2q",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -353,7 +404,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23i5ue7w",
+     "id": "ntfmx4n3ve92t",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -369,13 +420,13 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "Turk"
+      "technique": "TurkLate"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23i5ug7x",
+     "id": "ntfmx4n3vec2u",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.183333,
@@ -391,13 +442,13 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "Turk"
+      "technique": "TurkLate"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23i5u97u",
+     "id": "ntfmx4n3ve22r",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.466667,
@@ -415,7 +466,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23i5uc7v",
+     "id": "ntfmx4n3ve62s",
      "name": "Branch",
      "type": "notify",
      "time": 0.466667,
@@ -427,14 +478,14 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "Turk",
+      "technique": "TurkLate",
       "label": "Follow-through"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23i5uj7y",
+     "id": "ntfmx4n3vfe2y",
      "name": "TurkLifted",
      "type": "notify",
      "time": 0.6,
@@ -452,7 +503,27 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i5ul7z",
+     "id": "ntfmx4n3vf22v",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.066667,
+     "duration": 0.033333,
+     "frame": 64,
+     "durationFrames": 2,
+     "sourceFrame": 64,
+     "sourceDurationFrames": 2,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4n3vfh2z",
      "name": "Back",
      "type": "notify",
      "time": 1.233333,
@@ -470,7 +541,46 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i5un80",
+     "id": "ntfmx4n3vf62w",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.366667,
+     "duration": 0.3,
+     "frame": 82,
+     "durationFrames": 18,
+     "sourceFrame": 82,
+     "sourceDurationFrames": 18,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4n3vfa2x",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 1.433333,
+     "duration": 0.233333,
+     "frame": 86,
+     "durationFrames": 14,
+     "sourceFrame": 86,
+     "sourceDurationFrames": 14,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "B"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx4n3vfl30",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.566667,
@@ -489,7 +599,7 @@
       "winnerRole": "performer",
       "next": "Near-Pin",
       "endsOn": "NEARFALL",
-      "technique": "Turk"
+      "technique": "TurkLate"
      },
      "char": null,
      "color": "#f59e0b"
@@ -514,7 +624,8 @@
     }
    },
    "validation": {
-    "intersect": 11,
+    "intersect": 12,
+    "mat": 16,
     "limit": 1
    },
    "retimed": false,
@@ -522,10 +633,10 @@
   },
   "Male": {
    "files": {
-    "A": "Pin Series/Turk Left Success/Male/T_Turk_L_S_A.fbx",
-    "B": "Pin Series/Turk Left Success/Male/T_Turk_L_S_B.fbx",
-    "notifies": "Pin Series/Turk Left Success/Male/T_Turk_L_S.notifies.json",
-    "project": "Pin Series/Turk Left Success/Male/T_Turk_L_S.motion.json"
+    "A": "Pin Series/Turk Left Success/Male/T_TurkLate_L_S_A.fbx",
+    "B": "Pin Series/Turk Left Success/Male/T_TurkLate_L_S_B.fbx",
+    "notifies": "Pin Series/Turk Left Success/Male/T_TurkLate_L_S.notifies.json",
+    "project": "Pin Series/Turk Left Success/Male/T_TurkLate_L_S.motion.json"
    },
    "fps": 60,
    "frames": 101,
@@ -710,13 +821,12 @@
      "targetCharacter": "B",
      "targetBone": "neck",
      "startFrame": 60,
-     "endFrame": 100,
+     "endFrame": 74,
      "startTime": 1,
-     "endTime": 1.6667,
+     "endTime": 1.2333,
      "easeInFrames": 4,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
     },
     {
      "name": "Left hand hooking the far shoulder",
@@ -759,18 +869,49 @@
      "targetCharacter": "B",
      "targetBone": "thigh_l",
      "startFrame": 74,
-     "endFrame": 100,
+     "endFrame": 76,
      "startTime": 1.2333,
-     "endTime": 1.6667,
+     "endTime": 1.2667,
      "easeInFrames": 8,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on neck 01",
+     "curveName": "hand_r_Right_hand_on_neck_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "neck",
+     "startFrame": 86,
+     "endFrame": 88,
+     "startTime": 1.4333,
+     "endTime": 1.4667,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on thigh r",
+     "curveName": "hand_l_Left_hand_on_thigh_r",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "thigh_l",
+     "startFrame": 86,
+     "endFrame": 88,
+     "startTime": 1.4333,
+     "endTime": 1.4667,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx23i7fq83",
+     "id": "ntfmx4n3w0a2w",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -788,7 +929,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23i7fx86",
+     "id": "ntfmx4n3w0h2z",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -804,13 +945,13 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "Turk"
+      "technique": "TurkLate"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23i7fz87",
+     "id": "ntfmx4n3w0k30",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.183333,
@@ -826,13 +967,13 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "Turk"
+      "technique": "TurkLate"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23i7fs84",
+     "id": "ntfmx4n3w0d2x",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.466667,
@@ -850,7 +991,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23i7fv85",
+     "id": "ntfmx4n3w0f2y",
      "name": "Branch",
      "type": "notify",
      "time": 0.466667,
@@ -862,14 +1003,14 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "Turk",
+      "technique": "TurkLate",
       "label": "Follow-through"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23i7g188",
+     "id": "ntfmx4n3w1934",
      "name": "TurkLifted",
      "type": "notify",
      "time": 0.6,
@@ -887,7 +1028,27 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i7g389",
+     "id": "ntfmx4n3w1031",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.066667,
+     "duration": 0.033333,
+     "frame": 64,
+     "durationFrames": 2,
+     "sourceFrame": 64,
+     "sourceDurationFrames": 2,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4n3w1b35",
      "name": "Back",
      "type": "notify",
      "time": 1.233333,
@@ -905,7 +1066,46 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i7g68a",
+     "id": "ntfmx4n3w1332",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.35,
+     "duration": 0.316667,
+     "frame": 81,
+     "durationFrames": 19,
+     "sourceFrame": 81,
+     "sourceDurationFrames": 19,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4n3w1733",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 1.433333,
+     "duration": 0.233333,
+     "frame": 86,
+     "durationFrames": 14,
+     "sourceFrame": 86,
+     "sourceDurationFrames": 14,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "B"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx4n3w1e36",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.566667,
@@ -924,7 +1124,7 @@
       "winnerRole": "performer",
       "next": "Near-Pin",
       "endsOn": "NEARFALL",
-      "technique": "Turk"
+      "technique": "TurkLate"
      },
      "char": null,
      "color": "#f59e0b"
@@ -949,7 +1149,8 @@
     }
    },
    "validation": {
-    "intersect": 7,
+    "intersect": 8,
+    "mat": 15,
     "limit": 1
    },
    "retimed": false,

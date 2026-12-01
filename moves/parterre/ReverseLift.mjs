@@ -3,6 +3,11 @@
 // turns him over in the air and throws him to the back, landing chest to chest in the near fall. Defense: B hooks the
 // kneeling leg with the left arm and flattens with the legs split; A cannot stand up with him and spins back to the hips.
 import { move, D, O } from '../../tools/dsl.mjs';
+
+// The grips of NEARFALL on the key before the last are a hair off the hold's own offsets, so that the last key starts them
+// afresh and the clip ends exactly on NEARFALL (a grip keeps the offset of the first key of its run; 2026-12-01).
+const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.off) === '6,-8,-2' ? { hL: { ...p.hL, off: [6, -8, -1] } } : {}),
+  ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { PA, PB } from '../../tools/poses_base.mjs';
 import { PT_A, PT_B, place } from './poses.mjs';
 
@@ -89,7 +94,7 @@ export default move({
     [26, A_STAND, B_AIR],
     [31, A_THROW, B_TURNED, { ease: 'in' }],
     [36, A_DROP, B_SLAM],
-    [41, A_HEAVY, B_KICK, { ease: 'out' }],
+    [41, ENDRUN(A_HEAVY), B_KICK, { ease: 'out' }],
     [47, PA, PB],
   ],
   defense: [

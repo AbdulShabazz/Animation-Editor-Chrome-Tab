@@ -5,16 +5,16 @@
  "inPng": true,
  "next": "Top / Down",
  "path": "Near Cradle Series/Escape Near Cradle Scrap Fail",
- "clip": "T_EscapeNearCradleScrap_F",
- "technique": "EscapeNearCradleScrap",
- "title": "Scramble out of the near-side cradle",
- "source": "moves/br_esc_cradle/EscapeNearCradleScrap.mjs",
- "family": "br_esc_cradle",
+ "clip": "T_EscapeNearCradlePinScrap_F",
+ "technique": "EscapeNearCradlePinScrap",
+ "title": "Scramble out of the near-cradle pin",
+ "source": "moves/br_holdfall/EscapeNearCradlePinScrap.mjs",
+ "family": "br_holdfall",
  "kind": "defense",
  "side": null,
  "mirrored": false,
  "actor": "A",
- "from": "CRADLE_HOLD (A held)",
+ "from": "CRADLE_PIN (A held)",
  "endsOn": "TOP (A bottom)",
  "result": "ScrapFail",
  "winner": "B",
@@ -40,6 +40,20 @@
    "time": 0,
    "duration": 0.733333,
    "track": "Windows"
+  },
+  {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0,
+   "duration": 1.033333,
+   "track": "Count"
+  },
+  {
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 0,
+   "duration": 0.016667,
+   "track": "Count"
   },
   {
    "name": "BranchWindow_B",
@@ -101,10 +115,10 @@
  "sexes": {
   "Female": {
    "files": {
-    "A": "Near Cradle Series/Escape Near Cradle Scrap Fail/Female/T_EscapeNearCradleScrap_F_A.fbx",
-    "B": "Near Cradle Series/Escape Near Cradle Scrap Fail/Female/T_EscapeNearCradleScrap_F_B.fbx",
-    "notifies": "Near Cradle Series/Escape Near Cradle Scrap Fail/Female/T_EscapeNearCradleScrap_F.notifies.json",
-    "project": "Near Cradle Series/Escape Near Cradle Scrap Fail/Female/T_EscapeNearCradleScrap_F.motion.json"
+    "A": "Near Cradle Series/Escape Near Cradle Scrap Fail/Female/T_EscapeNearCradlePinScrap_F_A.fbx",
+    "B": "Near Cradle Series/Escape Near Cradle Scrap Fail/Female/T_EscapeNearCradlePinScrap_F_B.fbx",
+    "notifies": "Near Cradle Series/Escape Near Cradle Scrap Fail/Female/T_EscapeNearCradlePinScrap_F.notifies.json",
+    "project": "Near Cradle Series/Escape Near Cradle Scrap Fail/Female/T_EscapeNearCradlePinScrap_F.motion.json"
    },
    "fps": 60,
    "frames": 169,
@@ -408,7 +422,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx23i8osa8",
+     "id": "ntfmx4mpymx4m",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -426,7 +440,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23i8ozab",
+     "id": "ntfmx4mpyn54p",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -442,13 +456,51 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "EscapeNearCradleScrap"
+      "technique": "EscapeNearCradlePinScrap"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23i8p3ac",
+     "id": "ntfmx4mpyo54r",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 0,
+     "duration": 1.033333,
+     "frame": 0,
+     "durationFrames": 62,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 62,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4mpyo84s",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 0,
+     "duration": 0.016667,
+     "frame": 0,
+     "durationFrames": 1,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 1,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx4mpyn74q",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.3,
@@ -464,13 +516,13 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "EscapeNearCradleScrap"
+      "technique": "EscapeNearCradlePinScrap"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23i8oua9",
+     "id": "ntfmx4mpyn04n",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.733333,
@@ -488,7 +540,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23i8owaa",
+     "id": "ntfmx4mpyn24o",
      "name": "Branch",
      "type": "notify",
      "time": 0.733333,
@@ -500,14 +552,14 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "EscapeNearCradleScrap",
+      "technique": "EscapeNearCradlePinScrap",
       "label": "Defense"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23i8p7ad",
+     "id": "ntfmx4mpyoa4t",
      "name": "Break",
      "type": "notify",
      "time": 0.866667,
@@ -525,7 +577,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i8paae",
+     "id": "ntfmx4mpyod4u",
      "name": "HipsTurned",
      "type": "notify",
      "time": 1.333333,
@@ -543,7 +595,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i8peaf",
+     "id": "ntfmx4mpyof4v",
      "name": "Mat",
      "type": "notify",
      "time": 1.933333,
@@ -561,7 +613,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i8phag",
+     "id": "ntfmx4mpyoi4w",
      "name": "Base",
      "type": "notify",
      "time": 2.4,
@@ -579,7 +631,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i8plah",
+     "id": "ntfmx4mpyok4x",
      "name": "Outcome_ScrapFail",
      "type": "notify",
      "time": 2.7,
@@ -598,7 +650,7 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "TOP (A bottom)",
-      "technique": "EscapeNearCradleScrap"
+      "technique": "EscapeNearCradlePinScrap"
      },
      "char": null,
      "color": "#f59e0b"
@@ -623,7 +675,8 @@
     }
    },
    "validation": {
-    "intersect": 8,
+    "intersect": 9,
+    "mat": 10,
     "reach": 1
    },
    "retimed": false,
@@ -631,10 +684,10 @@
   },
   "Male": {
    "files": {
-    "A": "Near Cradle Series/Escape Near Cradle Scrap Fail/Male/T_EscapeNearCradleScrap_F_A.fbx",
-    "B": "Near Cradle Series/Escape Near Cradle Scrap Fail/Male/T_EscapeNearCradleScrap_F_B.fbx",
-    "notifies": "Near Cradle Series/Escape Near Cradle Scrap Fail/Male/T_EscapeNearCradleScrap_F.notifies.json",
-    "project": "Near Cradle Series/Escape Near Cradle Scrap Fail/Male/T_EscapeNearCradleScrap_F.motion.json"
+    "A": "Near Cradle Series/Escape Near Cradle Scrap Fail/Male/T_EscapeNearCradlePinScrap_F_A.fbx",
+    "B": "Near Cradle Series/Escape Near Cradle Scrap Fail/Male/T_EscapeNearCradlePinScrap_F_B.fbx",
+    "notifies": "Near Cradle Series/Escape Near Cradle Scrap Fail/Male/T_EscapeNearCradlePinScrap_F.notifies.json",
+    "project": "Near Cradle Series/Escape Near Cradle Scrap Fail/Male/T_EscapeNearCradlePinScrap_F.motion.json"
    },
    "fps": 60,
    "frames": 169,
@@ -938,7 +991,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx23ibahbo",
+     "id": "ntfmx4mpzdb4a",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -956,7 +1009,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23ibaobr",
+     "id": "ntfmx4mpzdh4d",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -972,13 +1025,51 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "EscapeNearCradleScrap"
+      "technique": "EscapeNearCradlePinScrap"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23ibaqbs",
+     "id": "ntfmx4mpzej4f",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 0,
+     "duration": 1.033333,
+     "frame": 0,
+     "durationFrames": 62,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 62,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4mpzem4g",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 0,
+     "duration": 0.016667,
+     "frame": 0,
+     "durationFrames": 1,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 1,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx4mpzdk4e",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.3,
@@ -994,13 +1085,13 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "EscapeNearCradleScrap"
+      "technique": "EscapeNearCradlePinScrap"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23ibakbp",
+     "id": "ntfmx4mpzdd4b",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.733333,
@@ -1018,7 +1109,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23ibambq",
+     "id": "ntfmx4mpzdf4c",
      "name": "Branch",
      "type": "notify",
      "time": 0.733333,
@@ -1030,14 +1121,14 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "EscapeNearCradleScrap",
+      "technique": "EscapeNearCradlePinScrap",
       "label": "Defense"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23ibasbt",
+     "id": "ntfmx4mpzeo4h",
      "name": "Break",
      "type": "notify",
      "time": 0.866667,
@@ -1055,7 +1146,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23ibaubu",
+     "id": "ntfmx4mpzer4i",
      "name": "HipsTurned",
      "type": "notify",
      "time": 1.333333,
@@ -1073,7 +1164,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23ibaxbv",
+     "id": "ntfmx4mpzet4j",
      "name": "Mat",
      "type": "notify",
      "time": 1.933333,
@@ -1091,7 +1182,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23ibazbw",
+     "id": "ntfmx4mpzew4k",
      "name": "Base",
      "type": "notify",
      "time": 2.4,
@@ -1109,7 +1200,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23ibb3bx",
+     "id": "ntfmx4mpzey4l",
      "name": "Outcome_ScrapFail",
      "type": "notify",
      "time": 2.7,
@@ -1128,7 +1219,7 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "TOP (A bottom)",
-      "technique": "EscapeNearCradleScrap"
+      "technique": "EscapeNearCradlePinScrap"
      },
      "char": null,
      "color": "#f59e0b"
@@ -1153,7 +1244,8 @@
     }
    },
    "validation": {
-    "intersect": 8
+    "intersect": 9,
+    "mat": 10
    },
    "retimed": false,
    "sourceSeconds": 2.8

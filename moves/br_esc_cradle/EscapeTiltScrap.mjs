@@ -79,6 +79,8 @@ const B_SET = X(B_END, { at: [6, -20, 55], pitch: 61, hR: B_WAIST2, hL: B_ARM })
 
 export default move({
   id: 'EscapeTiltScrap', name: 'Scramble out of the tilt', side: 'R', from: 'TILT_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
+  // A is the held wrestler: the near-fall criteria and the flat shoulders are measured on the export (2026-12-01)
+  count: { bottom: 'A', down: 'auto', criteria: 'auto' },
   setup: [...Base.setup],
   success: [
     [24, A_RIP, null, { ease: 'out' }],

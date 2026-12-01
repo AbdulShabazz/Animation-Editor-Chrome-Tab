@@ -43,6 +43,8 @@ const B_RIDE = W(B0, { at: [8, -20, 53], yaw: 166, pitch: 63, head: -36, hR: WAI
 
 export default move({
   id: 'EscapeHipOverScrap', name: 'Scramble out of the hip over hold', side: 'R', from: 'HIPOVER_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
+  // A is the held wrestler: the near-fall criteria and the flat shoulders are measured on the export (2026-12-01)
+  count: { bottom: 'A', down: 'auto', criteria: 'auto' },
   setup: Base.setup,
   success: [
     [23, null, B_DIVE, { easeB: 'out' }],

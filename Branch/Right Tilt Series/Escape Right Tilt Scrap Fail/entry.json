@@ -5,16 +5,16 @@
  "inPng": true,
  "next": "Top / Down",
  "path": "Right Tilt Series/Escape Right Tilt Scrap Fail",
- "clip": "T_EscapeTiltScrap_R_F",
- "technique": "EscapeTiltScrap",
- "title": "Scramble out of the tilt",
- "source": "moves/br_esc_cradle/EscapeTiltScrap.mjs",
- "family": "br_esc_cradle",
+ "clip": "T_EscapeTiltPinScrap_R_F",
+ "technique": "EscapeTiltPinScrap",
+ "title": "Scramble out of the tilt pin",
+ "source": "moves/br_holdfall/EscapeTiltPinScrap.mjs",
+ "family": "br_holdfall",
  "kind": "defense",
  "side": "R",
  "mirrored": false,
  "actor": "A",
- "from": "TILT_HOLD (A held)",
+ "from": "TILT_PIN (A held)",
  "endsOn": "TOP (A bottom)",
  "result": "ScrapFail",
  "winner": "B",
@@ -42,11 +42,32 @@
    "track": "Windows"
   },
   {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0,
+   "duration": 0.116667,
+   "track": "Count"
+  },
+  {
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 0,
+   "duration": 0.016667,
+   "track": "Count"
+  },
+  {
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.266667,
    "duration": 0.4,
    "track": "Windows"
+  },
+  {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0.283333,
+   "duration": 0.233333,
+   "track": "Count"
   },
   {
    "name": "Phase_Defense",
@@ -101,10 +122,10 @@
  "sexes": {
   "Female": {
    "files": {
-    "A": "Right Tilt Series/Escape Right Tilt Scrap Fail/Female/T_EscapeTiltScrap_R_F_A.fbx",
-    "B": "Right Tilt Series/Escape Right Tilt Scrap Fail/Female/T_EscapeTiltScrap_R_F_B.fbx",
-    "notifies": "Right Tilt Series/Escape Right Tilt Scrap Fail/Female/T_EscapeTiltScrap_R_F.notifies.json",
-    "project": "Right Tilt Series/Escape Right Tilt Scrap Fail/Female/T_EscapeTiltScrap_R_F.motion.json"
+    "A": "Right Tilt Series/Escape Right Tilt Scrap Fail/Female/T_EscapeTiltPinScrap_R_F_A.fbx",
+    "B": "Right Tilt Series/Escape Right Tilt Scrap Fail/Female/T_EscapeTiltPinScrap_R_F_B.fbx",
+    "notifies": "Right Tilt Series/Escape Right Tilt Scrap Fail/Female/T_EscapeTiltPinScrap_R_F.notifies.json",
+    "project": "Right Tilt Series/Escape Right Tilt Scrap Fail/Female/T_EscapeTiltPinScrap_R_F.motion.json"
    },
    "fps": 60,
    "frames": 153,
@@ -360,7 +381,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx23iapkgi",
+     "id": "ntfmx4mpz9i5s",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -378,7 +399,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23iapsgl",
+     "id": "ntfmx4mpz9o5v",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -394,13 +415,51 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "EscapeTiltScrap"
+      "technique": "EscapeTiltPinScrap"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23iapvgm",
+     "id": "ntfmx4mpzaj5x",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 0,
+     "duration": 0.116667,
+     "frame": 0,
+     "durationFrames": 7,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 7,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4mpzap5z",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 0,
+     "duration": 0.016667,
+     "frame": 0,
+     "durationFrames": 1,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 1,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx4mpz9r5w",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -416,13 +475,32 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "EscapeTiltScrap"
+      "technique": "EscapeTiltPinScrap"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23iapngj",
+     "id": "ntfmx4mpzam5y",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 0.283333,
+     "duration": 0.233333,
+     "frame": 17,
+     "durationFrames": 14,
+     "sourceFrame": 17,
+     "sourceDurationFrames": 14,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4mpz9k5t",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.666667,
@@ -440,7 +518,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23iapqgk",
+     "id": "ntfmx4mpz9m5u",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -452,14 +530,14 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "EscapeTiltScrap",
+      "technique": "EscapeTiltPinScrap",
       "label": "Defense"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23iapygn",
+     "id": "ntfmx4mpzar60",
      "name": "Break",
      "type": "notify",
      "time": 0.8,
@@ -477,7 +555,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iaq1go",
+     "id": "ntfmx4mpzat61",
      "name": "Covered",
      "type": "notify",
      "time": 1.3,
@@ -495,7 +573,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iaq4gp",
+     "id": "ntfmx4mpzax62",
      "name": "ArmChop",
      "type": "notify",
      "time": 1.5,
@@ -513,7 +591,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iaq6gq",
+     "id": "ntfmx4mpzaz63",
      "name": "Base",
      "type": "notify",
      "time": 2.166667,
@@ -531,7 +609,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iaq9gr",
+     "id": "ntfmx4mpzb264",
      "name": "Outcome_ScrapFail",
      "type": "notify",
      "time": 2.433333,
@@ -550,7 +628,7 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "TOP (A bottom)",
-      "technique": "EscapeTiltScrap"
+      "technique": "EscapeTiltPinScrap"
      },
      "char": null,
      "color": "#f59e0b"
@@ -575,17 +653,18 @@
     }
    },
    "validation": {
-    "intersect": 6
+    "mat": 11,
+    "intersect": 8
    },
    "retimed": false,
    "sourceSeconds": 2.5333
   },
   "Male": {
    "files": {
-    "A": "Right Tilt Series/Escape Right Tilt Scrap Fail/Male/T_EscapeTiltScrap_R_F_A.fbx",
-    "B": "Right Tilt Series/Escape Right Tilt Scrap Fail/Male/T_EscapeTiltScrap_R_F_B.fbx",
-    "notifies": "Right Tilt Series/Escape Right Tilt Scrap Fail/Male/T_EscapeTiltScrap_R_F.notifies.json",
-    "project": "Right Tilt Series/Escape Right Tilt Scrap Fail/Male/T_EscapeTiltScrap_R_F.motion.json"
+    "A": "Right Tilt Series/Escape Right Tilt Scrap Fail/Male/T_EscapeTiltPinScrap_R_F_A.fbx",
+    "B": "Right Tilt Series/Escape Right Tilt Scrap Fail/Male/T_EscapeTiltPinScrap_R_F_B.fbx",
+    "notifies": "Right Tilt Series/Escape Right Tilt Scrap Fail/Male/T_EscapeTiltPinScrap_R_F.notifies.json",
+    "project": "Right Tilt Series/Escape Right Tilt Scrap Fail/Male/T_EscapeTiltPinScrap_R_F.motion.json"
    },
    "fps": 60,
    "frames": 153,
@@ -841,7 +920,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx23iehng4",
+     "id": "ntfmx4mq03d5x",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -859,7 +938,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23iehug7",
+     "id": "ntfmx4mq03j60",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -875,13 +954,51 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "EscapeTiltScrap"
+      "technique": "EscapeTiltPinScrap"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23iehwg8",
+     "id": "ntfmx4mq04b62",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 0,
+     "duration": 0.116667,
+     "frame": 0,
+     "durationFrames": 7,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 7,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4mq04g64",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 0,
+     "duration": 0.016667,
+     "frame": 0,
+     "durationFrames": 1,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 1,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx4mq03l61",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -897,13 +1014,32 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "EscapeTiltScrap"
+      "technique": "EscapeTiltPinScrap"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23iehqg5",
+     "id": "ntfmx4mq04d63",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 0.283333,
+     "duration": 0.233333,
+     "frame": 17,
+     "durationFrames": 14,
+     "sourceFrame": 17,
+     "sourceDurationFrames": 14,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4mq03f5y",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.666667,
@@ -921,7 +1057,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23iehsg6",
+     "id": "ntfmx4mq03h5z",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -933,14 +1069,14 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "EscapeTiltScrap",
+      "technique": "EscapeTiltPinScrap",
       "label": "Defense"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23iehzg9",
+     "id": "ntfmx4mq04i65",
      "name": "Break",
      "type": "notify",
      "time": 0.8,
@@ -958,7 +1094,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iei1ga",
+     "id": "ntfmx4mq04k66",
      "name": "Covered",
      "type": "notify",
      "time": 1.3,
@@ -976,7 +1112,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iei4gb",
+     "id": "ntfmx4mq04m67",
      "name": "ArmChop",
      "type": "notify",
      "time": 1.5,
@@ -994,7 +1130,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iei7gc",
+     "id": "ntfmx4mq04o68",
      "name": "Base",
      "type": "notify",
      "time": 2.166667,
@@ -1012,7 +1148,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23ieiagd",
+     "id": "ntfmx4mq04q69",
      "name": "Outcome_ScrapFail",
      "type": "notify",
      "time": 2.433333,
@@ -1031,7 +1167,7 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "TOP (A bottom)",
-      "technique": "EscapeTiltScrap"
+      "technique": "EscapeTiltPinScrap"
      },
      "char": null,
      "color": "#f59e0b"
@@ -1056,7 +1192,8 @@
     }
    },
    "validation": {
-    "intersect": 5
+    "mat": 12,
+    "intersect": 7
    },
    "retimed": false,
    "sourceSeconds": 2.5333

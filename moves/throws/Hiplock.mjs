@@ -3,6 +3,11 @@
 // landing across the chest in the near fall.
 // Defense: B drops the hips under the whizzer, steps around the hip and keeps the underhook; the two square back up to the tie.
 import { move, D } from '../../tools/dsl.mjs';
+
+// The grips of NEARFALL on the key before the last are a hair off the hold's own offsets, so that the last key starts them
+// afresh and the clip ends exactly on NEARFALL (a grip keeps the offset of the first key of its run; 2026-12-01).
+const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.off) === '6,-8,-2' ? { hL: { ...p.hL, off: [6, -8, -1] } } : {}),
+  ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { TA, TB, PA, PB, air, mat, grip, ROLL_B, SLAM_B, ARCH_B, COVER_A } from './poses.mjs';
 
 const ELBOW = TA.hL, COLLAR = TB.hR;
@@ -63,7 +68,7 @@ export default move({
     [32, D(PA, { base: [36, 58], pel: [0, 0, 44], pitch: 68, spine: 12, head: -16, hL: grip(SLAM_B, 1, 'upperarm_r', [8, -4, -8]), fL: [-40, 26, 13], fR: [-44, -24, 13], fpL: -40, fpR: -40 }), null],
     [36, D(PA, { pel: [0, 0, 37], pitch: 73, head: -20 }), null, { ease: 'out' }],
     // B bridges and tries to turn in; A rides it with the hips high, then settles the near fall
-    [41, COVER_A, ARCH_B],
+    [41, ENDRUN(COVER_A), ARCH_B],
     [49, PA, PB, { ease: 'out' }],
   ],
   defense: [

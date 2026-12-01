@@ -6,6 +6,11 @@
 // the base holds, A buckles under the weight, loses the leg and the arm and turns in to the legs on hands and knees while
 // B sprawls back and settles on top of him with the front headlock (FRONTHEAD with the roles exchanged).
 import { move, D } from '../../tools/dsl.mjs';
+
+// The grips of NEARFALL on the key before the last are a hair off the hold's own offsets, so that the last key starts them
+// afresh and the clip ends exactly on NEARFALL (a grip keeps the offset of the first key of its run; 2026-12-01).
+const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.off) === '6,-8,-2' ? { hL: { ...p.hL, off: [6, -8, -1] } } : {}),
+  ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { state, PA, PB } from '../../tools/poses_base.mjs';
 import { ARCH_B, COVER_A } from '../throws/poses.mjs';
 import { mat, grip, kn, knees, carry, dumpKeys, fmA, FM_A, FM_B } from './poses.mjs';
@@ -64,7 +69,7 @@ export default move({
     [26, kn(a26o), b26],
     ...dumpKeys(34),
     [56, COVER_A, ARCH_B],
-    [64, a64, b64],
+    [64, ENDRUN(a64), b64],
     [72, PA, PB, { ease: 'out' }],
   ],
   defense: [

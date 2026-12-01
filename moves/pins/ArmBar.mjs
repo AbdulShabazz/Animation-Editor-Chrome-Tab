@@ -11,6 +11,9 @@ const WRIST = O('hand_r', [0, -2, 3], { name: 'Right hand on the far wrist' });
 const HIP = O('pelvis', [4, -4, 14], { name: 'Right hand over the top hip' });
 const ELBOW_OUT = [-0.3, 1, 0.3];
 const WD_FL = [-22, 80, 12];                 // where A's left foot lands when the walk is stopped
+// The grips of NEARFALL while B is still turning: a hair off the hold's own offsets, so that the last key starts the hold's
+// grips afresh and the clip ends exactly on NEARFALL (a grip keeps the offset of the first key of its run).
+const HL_RUN = O('neck_01', [6, -8, -1]), HR_RUN = O('thigh_r', [-12, -10, 7]);
 
 // A: the bar is in, hips up on the toes, ready to walk; and the body on the way round
 const A0 = M(KA, { base: [6, 18], pel: [0, 0, 40], pitch: 72, spine: 12, head: -36, hL: BAR, hR: WRIST, eR: [0.3, -1, -0.1] }, { fL: KA_FL, fR: KA_FR });
@@ -46,12 +49,12 @@ export default move({
     [27, null, D(B_T90, { head: -10, hyaw: -10, hL: [22, -16, 24], eL: [-0.3, -0.4, 1], hR: [36, 8, 8], eR: [-1, 0.5, 0.5] })],
     [28, M(mix(A1, A2, 0.33), { hL: BAR }, { fL: step(W_FL, PA_FL), fR: W_FR }), null],
     // past the top: B's own weight traps the arm, A's left arm goes around the head
-    [31, M(mix(A1, A2, 0.66), { hL: PA.hL }, { fL: PA_FL, fR: W_FR }), null],
+    [31, M(mix(A1, A2, 0.66), { hL: HL_RUN }, { fL: PA_FL, fR: W_FR }), null],
     [32, null, D(B_T135, { head: -6, hyaw: -20, hL: [22, -22, 12], eL: [-0.3, -1, 0], hR: [40, 26, 16], eR: [-1, 0.4, 0] })],
-    [34, M(mix(A1, A2, 0.85), { hL: PA.hL }, { fL: PA_FL, fR: step(W_FR, PA_FR) }), null],
+    [34, M(mix(A1, A2, 0.85), { hL: HL_RUN }, { fL: PA_FL, fR: step(W_FR, PA_FR) }), null],
     // on the back: B bridges at once, A sprawls the hips back and rides it
-    [37, D(A2, { hR: PA.hR }), D(BRIDGE_B, { hL: [30, -34, 14], hR: [44, 32, 24] }), { easeB: 'out' }],
-    [43, D(PA, { pel: [-2, 0, 34], pitch: 76 }), D(PB, { pel: [0, 0, 20], spine: -12, head: -8, hL: [50, -40, 24] })],
+    [37, D(A2, { hL: HL_RUN, hR: HR_RUN }), D(BRIDGE_B, { hL: [30, -34, 14], hR: [44, 32, 24] }), { easeB: 'out' }],
+    [43, D(PA, { pel: [-2, 0, 34], pitch: 76, hL: HL_RUN, hR: HR_RUN }), D(PB, { pel: [0, 0, 20], spine: -12, head: -8, hL: [50, -40, 24] })],
     [50, PA, PB, { ease: 'out' }],
   ],
   defense: [

@@ -5,16 +5,16 @@
  "inPng": true,
  "next": "Reversal Series",
  "path": "Far Cradle Series/Escape Far Cradle Success",
- "clip": "T_EscapeFarCradle_S",
- "technique": "EscapeFarCradle",
- "title": "Escape from the far-side cradle",
- "source": "moves/br_esc_cradle/EscapeFarCradle.mjs",
- "family": "br_esc_cradle",
+ "clip": "T_EscapeFarCradlePin_S",
+ "technique": "EscapeFarCradlePin",
+ "title": "Escape from the far-cradle pin",
+ "source": "moves/br_holdfall/EscapeFarCradlePin.mjs",
+ "family": "br_holdfall",
  "kind": "success",
  "side": null,
  "mirrored": false,
  "actor": "A",
- "from": "CRADLE_HOLD_FAR (A held)",
+ "from": "CRADLE_PIN_FAR (A held)",
  "endsOn": "TOP (A bottom)",
  "result": "Success",
  "winner": "A",
@@ -40,6 +40,20 @@
    "time": 0,
    "duration": 0.666667,
    "track": "Windows"
+  },
+  {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0,
+   "duration": 1.05,
+   "track": "Count"
+  },
+  {
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 0,
+   "duration": 0.016667,
+   "track": "Count"
   },
   {
    "name": "BranchWindow_B",
@@ -101,10 +115,10 @@
  "sexes": {
   "Female": {
    "files": {
-    "A": "Far Cradle Series/Escape Far Cradle Success/Female/T_EscapeFarCradle_S_A.fbx",
-    "B": "Far Cradle Series/Escape Far Cradle Success/Female/T_EscapeFarCradle_S_B.fbx",
-    "notifies": "Far Cradle Series/Escape Far Cradle Success/Female/T_EscapeFarCradle_S.notifies.json",
-    "project": "Far Cradle Series/Escape Far Cradle Success/Female/T_EscapeFarCradle_S.motion.json"
+    "A": "Far Cradle Series/Escape Far Cradle Success/Female/T_EscapeFarCradlePin_S_A.fbx",
+    "B": "Far Cradle Series/Escape Far Cradle Success/Female/T_EscapeFarCradlePin_S_B.fbx",
+    "notifies": "Far Cradle Series/Escape Far Cradle Success/Female/T_EscapeFarCradlePin_S.notifies.json",
+    "project": "Far Cradle Series/Escape Far Cradle Success/Female/T_EscapeFarCradlePin_S.motion.json"
    },
    "fps": 60,
    "frames": 153,
@@ -328,7 +342,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx23i8izc5",
+     "id": "ntfmx4mpxxe3q",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -346,7 +360,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23i8jac8",
+     "id": "ntfmx4mpxxn3t",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -362,13 +376,51 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "EscapeFarCradle"
+      "technique": "EscapeFarCradlePin"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23i8jec9",
+     "id": "ntfmx4mpxyi3v",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 0,
+     "duration": 1.05,
+     "frame": 0,
+     "durationFrames": 63,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 63,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4mpxym3w",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 0,
+     "duration": 0.016667,
+     "frame": 0,
+     "durationFrames": 1,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 1,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx4mpxxp3u",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -384,13 +436,13 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "EscapeFarCradle"
+      "technique": "EscapeFarCradlePin"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23i8j2c6",
+     "id": "ntfmx4mpxxi3r",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.666667,
@@ -408,7 +460,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23i8j5c7",
+     "id": "ntfmx4mpxxk3s",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -420,14 +472,14 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "EscapeFarCradle",
+      "technique": "EscapeFarCradlePin",
       "label": "Follow-through"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23i8jica",
+     "id": "ntfmx4mpxyo3x",
      "name": "Break",
      "type": "notify",
      "time": 0.8,
@@ -445,7 +497,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i8jlcb",
+     "id": "ntfmx4mpxyr3y",
      "name": "HipsTurned",
      "type": "notify",
      "time": 1.166667,
@@ -463,7 +515,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i8jocc",
+     "id": "ntfmx4mpxyt3z",
      "name": "Base",
      "type": "notify",
      "time": 1.9,
@@ -481,7 +533,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i8jscd",
+     "id": "ntfmx4mpxyv40",
      "name": "Escape",
      "type": "notify",
      "time": 2.133333,
@@ -499,7 +551,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i8jwce",
+     "id": "ntfmx4mpxyy41",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.433333,
@@ -518,7 +570,7 @@
       "winnerRole": "performer",
       "next": "Reversal Series",
       "endsOn": "TOP (A bottom)",
-      "technique": "EscapeFarCradle"
+      "technique": "EscapeFarCradlePin"
      },
      "char": null,
      "color": "#f59e0b"
@@ -543,17 +595,18 @@
     }
    },
    "validation": {
-    "intersect": 7
+    "mat": 10,
+    "intersect": 8
    },
    "retimed": false,
    "sourceSeconds": 2.5333
   },
   "Male": {
    "files": {
-    "A": "Far Cradle Series/Escape Far Cradle Success/Male/T_EscapeFarCradle_S_A.fbx",
-    "B": "Far Cradle Series/Escape Far Cradle Success/Male/T_EscapeFarCradle_S_B.fbx",
-    "notifies": "Far Cradle Series/Escape Far Cradle Success/Male/T_EscapeFarCradle_S.notifies.json",
-    "project": "Far Cradle Series/Escape Far Cradle Success/Male/T_EscapeFarCradle_S.motion.json"
+    "A": "Far Cradle Series/Escape Far Cradle Success/Male/T_EscapeFarCradlePin_S_A.fbx",
+    "B": "Far Cradle Series/Escape Far Cradle Success/Male/T_EscapeFarCradlePin_S_B.fbx",
+    "notifies": "Far Cradle Series/Escape Far Cradle Success/Male/T_EscapeFarCradlePin_S.notifies.json",
+    "project": "Far Cradle Series/Escape Far Cradle Success/Male/T_EscapeFarCradlePin_S.motion.json"
    },
    "fps": 60,
    "frames": 153,
@@ -777,7 +830,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx23iaxebc",
+     "id": "ntfmx4mpyxz3i",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -795,7 +848,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23iaxkbf",
+     "id": "ntfmx4mpyy63l",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -811,13 +864,51 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "EscapeFarCradle"
+      "technique": "EscapeFarCradlePin"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23iaxmbg",
+     "id": "ntfmx4mpyz63n",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 0,
+     "duration": 1.05,
+     "frame": 0,
+     "durationFrames": 63,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 63,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4mpyz93o",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 0,
+     "duration": 0.033333,
+     "frame": 0,
+     "durationFrames": 2,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 2,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx4mpyy83m",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -833,13 +924,13 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "EscapeFarCradle"
+      "technique": "EscapeFarCradlePin"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23iaxgbd",
+     "id": "ntfmx4mpyy13j",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.666667,
@@ -857,7 +948,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23iaxibe",
+     "id": "ntfmx4mpyy43k",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -869,14 +960,14 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "EscapeFarCradle",
+      "technique": "EscapeFarCradlePin",
       "label": "Follow-through"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23iaxobh",
+     "id": "ntfmx4mpyzc3p",
      "name": "Break",
      "type": "notify",
      "time": 0.8,
@@ -894,7 +985,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iaxpbi",
+     "id": "ntfmx4mpyze3q",
      "name": "HipsTurned",
      "type": "notify",
      "time": 1.166667,
@@ -912,7 +1003,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iaxrbj",
+     "id": "ntfmx4mpyzi3r",
      "name": "Base",
      "type": "notify",
      "time": 1.9,
@@ -930,7 +1021,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iaxtbk",
+     "id": "ntfmx4mpyzl3s",
      "name": "Escape",
      "type": "notify",
      "time": 2.133333,
@@ -948,7 +1039,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iaxvbl",
+     "id": "ntfmx4mpyzn3t",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.433333,
@@ -967,7 +1058,7 @@
       "winnerRole": "performer",
       "next": "Reversal Series",
       "endsOn": "TOP (A bottom)",
-      "technique": "EscapeFarCradle"
+      "technique": "EscapeFarCradlePin"
      },
      "char": null,
      "color": "#f59e0b"
@@ -992,6 +1083,7 @@
     }
    },
    "validation": {
+    "mat": 10,
     "intersect": 6
    },
    "retimed": false,

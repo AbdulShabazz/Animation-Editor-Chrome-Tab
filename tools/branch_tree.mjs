@@ -37,10 +37,12 @@ export const TREE = [
     entries: [
       e('Warmup', 'To_The_Starting_Line', 'Warmup', C),
       e('To_The_Starting_Line (whistle)', NEU, 'StartNeutral', C),
-      e('To_The_Starting_Line (Top / Down) (whistle)', TD, 'StartTopDown_BBottom_TopFromLeft', C, '', { children: [
-        e('A bottom, top from the left', TD, 'StartTopDown_ABottom_TopFromLeft', C, '', { extra: true }),
-        e('A bottom, top from the right', TD, 'StartTopDown_ABottom_TopFromRight', C, '', { extra: true }),
-        e('B bottom, top from the right', TD, 'StartTopDown_BBottom_TopFromRight', C, '', { extra: true }),
+      // The Top / Down starts end with the 1 s set (TODO.md 2.3): motionless on the position, the whistle at the end
+      // (the *Set specs, 2026-12-01; the starts without the set are under "Not in the branch").
+      e('To_The_Starting_Line (Top / Down) (whistle)', TD, 'StartTopDown_BBottom_TopFromLeftSet', C, '', { children: [
+        e('A bottom, top from the left', TD, 'StartTopDown_ABottom_TopFromLeftSet', C, '', { extra: true }),
+        e('A bottom, top from the right', TD, 'StartTopDown_ABottom_TopFromRightSet', C, '', { extra: true }),
+        e('B bottom, top from the right', TD, 'StartTopDown_BBottom_TopFromRightSet', C, '', { extra: true }),
       ] }),
       e('Neutral (idle movement)', '', 'NeutralIdleMovement', C),
       e('Idle / Closing', NEU, 'IdleClosing', C),
@@ -49,6 +51,10 @@ export const TREE = [
       e('Stalemate', 'To_The_Starting_Line_Done / To_The_Starting_Line', 'Stalemate', C, '', { children: [
         e('On the mat', 'To_The_Starting_Line', 'StalemateMat', C, '', { extra: true }),
       ] }),
+      // Looping ties (2026-12-01): the clip ends on its first frame and plays again until the first valid input (the PvP
+      // tie of TODO.md 2.4). The labels avoid the word Stalemate, which winnerOf (tools/branch.mjs) treats specially.
+      e('Tie Loop Top-Down', TD, 'StalemateLoopTopDown', C, '', { extra: true }),
+      e('Tie Loop Neutral', NEU, 'StalemateLoopNeutral', C, '', { extra: true }),
       e('F (Pinfall)', 'To_The_Starting_Line_Done', 'Pinfall', C),
       e('TF (Tech Fall)', 'To_The_Starting_Line_Done', 'TechFall', C),
       e('To_The_Starting_Line_Done', 'Winner Fail / Winner Success / Winner Tournament Success', 'ToTheStartingLineDone', C),
@@ -64,7 +70,7 @@ export const TREE = [
       e('Cross-Throat Fail', TD, 'CrossThroatPinfall', F, ''),
       ...lr((W, s) => [
         e(`${W} Standing Peterson Fail`, NEU, 'StandingPeterson', F, s),
-        e(`${W} Standing Peterson Success`, `${W} Peterson Series`, 'StandingPeterson', S, s),
+        e(`${W} Standing Peterson Success`, NP, 'StandingPeterson', S, s),     // ends in NEARFALL: the near-fall ladder (2026-12-01)
       ]),
       e('Sprawl - Downblock - Single-leg Fail', NEU, 'SingleLegShot', F),
       e('Single-leg Success', TD, 'SingleLegShot', S),
@@ -78,24 +84,60 @@ export const TREE = [
     ],
   },
   {
+    // The near-fall ladder (proposed 2026-12-01, TODO.md 2.5; not in the PNG): every rung starts and ends on NEARFALL and adds criteria time, so the
+    // points equal what the player saw: 2.5 s (2 points), +1 s (3), +1 s (4), then the fall. Each rung is one clip with
+    // both response windows open from its first frame to its settle; a response by the bottom wrestler leads to an
+    // escape (Neck Bridge, Turn in, Turn out, the escapes below), otherwise the clip goes on to its `next`.
     series: 'Near-Pin',
+    note: 'The near-fall ladder: Near Fall 2 Points, Near Fall 3 Points, Near Fall 4 Points, then F (Pinfall). Each rung starts and ends on NEARFALL; both response windows are open until the settle (the last 0.5 s, both shoulders down). A failed escape returns to the ladder. The Peterson and the hip over hold have ladders of their own (Left / Right ... Near Fall 2 Points to ... Fall), entered from Peterson and Hip Over Success of the Top / Down series.',
     entries: [
-      e('Neck Bridge Fail', '', 'NeckBridge', F),
+      e('Near Fall 2 Points', 'Near Fall 3 Points', 'NearFall2', C, '', { extra: true }),
+      e('Near Fall 3 Points', 'Near Fall 4 Points', 'NearFall3', C, '', { extra: true }),
+      e('Near Fall 4 Points', 'F (Pinfall)', 'NearFall4', C, '', { extra: true }),
+      e('Neck Bridge Fail', NP, 'NeckBridge', F),
       e('Neck Bridge Success', TD, 'NeckBridge', S),
-      e('Turn in Fail', '', 'TurnIn', F),
+      e('Turn in Fail', NP, 'TurnIn', F),
       e('Turn in Success', TD, 'TurnIn', S),
-      e('Turn out Fail', '', 'TurnOut', F),
+      e('Turn out Fail', NP, 'TurnOut', F),
       e('Turn out Success', TD, 'TurnOut', S),
       e('TF (Tech Fall)', 'To_The_Starting_Line_Done', 'TechFall', C),
       e('F (Pinfall)', 'To_The_Starting_Line_Done', 'Pinfall', C),
-      // The escapes of the Near-Pin series lead to Top / Down for Fail and for Success, so the winner ends on top:
-      // the NearPinEscape* specs (Success: the escaper reverses; Fail: he is off the back but underneath).
-      e('Escape Left Peterson Fail', '', 'NearPinEscapePeterson', F, 'L'),
-      e('Escape Left Peterson Success', TD, 'NearPinEscapePeterson', S, 'L'),
+      // The ladders of the Peterson and the hip over hold (moves/br_holdfall2, 2026-12-01): the same rungs from the hold's
+      // own position (A holds, B on his back), entered from Peterson / Hip Over Success of the Top / Down series.
+      ...lr((W, s) => [
+        e(`${W} Peterson Near Fall 2 Points`, `${W} Peterson Near Fall 3 Points`, 'PetersonNearFall2', C, s, { extra: true }),
+        e(`${W} Peterson Near Fall 3 Points`, `${W} Peterson Near Fall 4 Points`, 'PetersonNearFall3', C, s, { extra: true }),
+        e(`${W} Peterson Near Fall 4 Points`, `${W} Peterson Fall`, 'PetersonNearFall4', C, s, { extra: true }),
+        e(`${W} Peterson Fall`, 'To_The_Starting_Line_Done', 'PetersonFall', C, s, { extra: true }),
+        e(`${W} Hip Over Near Fall 2 Points`, `${W} Hip Over Near Fall 3 Points`, 'HipOverNearFall2', C, s, { extra: true }),
+        e(`${W} Hip Over Near Fall 3 Points`, `${W} Hip Over Near Fall 4 Points`, 'HipOverNearFall3', C, s, { extra: true }),
+        e(`${W} Hip Over Near Fall 4 Points`, `${W} Hip Over Fall`, 'HipOverNearFall4', C, s, { extra: true }),
+        e(`${W} Hip Over Fall`, 'To_The_Starting_Line_Done', 'HipOverFall', C, s, { extra: true }),
+      ]),
+      // The ladders of the cradles and the tilt (moves/br_holdfall, 2026-12-01). Each hold has its own pin pose
+      // (CRADLE_PIN, CRADLE_PIN_FAR, TILT_PIN; the holds themselves never have both shoulders down): rung 2 goes from the
+      // hold as the turn leaves it to the pin, rungs 3 and 4, the fall and the escapes (the hold's series) start on the pin.
+      ...[['Far Cradle', 'FarCradle'], ['Near Cradle', 'NearCradle']].flatMap(([n, id]) => [
+        e(`${n} Near Fall 2 Points`, `${n} Near Fall 3 Points`, `${id}NearFall2`, C, '', { extra: true }),
+        e(`${n} Near Fall 3 Points`, `${n} Near Fall 4 Points`, `${id}NearFall3`, C, '', { extra: true }),
+        e(`${n} Near Fall 4 Points`, `${n} Fall`, `${id}NearFall4`, C, '', { extra: true }),
+        e(`${n} Fall`, 'To_The_Starting_Line_Done', `${id}Fall`, C, '', { extra: true }),
+      ]),
+      ...lr((W, s) => [
+        e(`${W} Tilt Near Fall 2 Points`, `${W} Tilt Near Fall 3 Points`, 'TiltNearFall2', C, s, { extra: true }),
+        e(`${W} Tilt Near Fall 3 Points`, `${W} Tilt Near Fall 4 Points`, 'TiltNearFall3', C, s, { extra: true }),
+        e(`${W} Tilt Near Fall 4 Points`, `${W} Tilt Fall`, 'TiltNearFall4', C, s, { extra: true }),
+        e(`${W} Tilt Fall`, 'To_The_Starting_Line_Done', 'TiltFall', C, s, { extra: true }),
+      ]),
+      // The escapes of the Near-Pin series. Peterson and Hip Over (2026-12-01): the escaper builds to the base and the
+      // holder stays on top (EscapePeterson, EscapeHipOver): Success leads to Top / Down, Fail back to the ladder of the
+      // hold (the following rung). The Tilt escapes keep the NearPinEscapeTilt clips; the scrap rows are unchanged.
+      e('Escape Left Peterson Fail', NP, 'EscapePeterson', F, 'L'),
+      e('Escape Left Peterson Success', TD, 'EscapePeterson', S, 'L'),
       e('Escape Left Peterson Scrap Fail', TD, 'EscapePetersonScrap', F, 'L'),
       e('Escape Left Peterson Scrap Success', TD, 'EscapePetersonScrap', S, 'L'),
-      e('Escape Right Peterson Fail', TD, 'NearPinEscapePeterson', F, 'R'),
-      e('Escape Right Peterson Success', TD, 'NearPinEscapePeterson', S, 'R'),
+      e('Escape Right Peterson Fail', NP, 'EscapePeterson', F, 'R'),
+      e('Escape Right Peterson Success', TD, 'EscapePeterson', S, 'R'),
       e('Escape Right Peterson Scrap Fail', TD, 'EscapePetersonScrap', F, 'R'),
       e('Escape Right Peterson Scrap Success', TD, 'EscapePetersonScrap', S, 'R'),
       e('Escape Left Tilt Fail', '', 'NearPinEscapeTilt', F, 'L'),
@@ -106,8 +148,11 @@ export const TREE = [
       e('Escape Right Tilt Success', TD, 'NearPinEscapeTilt', S, 'R'),
       e('Escape Right Tilt Scrap Fail', TD, 'EscapeTiltScrap', F, 'R'),
       e('Escape Right Tilt Scrap Success', TD, 'EscapeTiltScrap', S, 'R'),
-      e('Escape Hip Over Near-Pin Fail', '', 'NearPinEscapeHipOver', F),
-      e('Escape Hip Over Near-Pin Success', TD, 'NearPinEscapeHipOver', S),
+      // The PNG names the hip over escape without a side; it is split into the right (the PNG's entry) and the left one.
+      e('Escape Left Hip Over Near-Pin Fail', NP, 'EscapeHipOver', F, 'L', { extra: true }),
+      e('Escape Left Hip Over Near-Pin Success', TD, 'EscapeHipOver', S, 'L', { extra: true }),
+      e('Escape Right Hip Over Near-Pin Fail', NP, 'EscapeHipOver', F, 'R', { png: 'Escape Hip Over Near-Pin Fail' }),
+      e('Escape Right Hip Over Near-Pin Success', TD, 'EscapeHipOver', S, 'R', { png: 'Escape Hip Over Near-Pin Success' }),
       e('Escape Hip Over Near-Pin Scrap Success', TD, 'EscapeHipOverScrap', S),
     ],
   },
@@ -130,17 +175,25 @@ export const TREE = [
     ],
   },
   {
+    // The Pin Series is now the entry to Near-Pin, with no response window between them (merge decided 2026-12-01,
+    // TODO.md 2.3): a successful turn goes straight on to the near-fall ladder, and breaking the opponent's base is no
+    // longer required. Arm Bar and Turk Success (their clips end in NEARFALL) lead to the near-fall ladder, Far / Near
+    // Cradle and Tilt Success to the ladder of their hold; here and in the Par Terre Series.
     series: 'Pin Series',
+    note: 'The entry to Near-Pin (merged 2026-12-01): a successful turn goes straight on to the near-fall ladder, with no response window between them.',
     entries: [
-      e('Arm Bar Fail', TD, 'ArmBar', F),
-      e('Arm Bar Success', 'Arm Bar Series', 'ArmBar', S),
-      e('Far Cradle Fail', TD, 'FarsideCradle', F),
-      e('Far Cradle Success', 'Far Cradle Series', 'FarsideCradle', S),
-      e('Near Cradle Fail', TD, 'NearsideCradle', F),
-      e('Near Cradle Success', 'Near Cradle Series', 'NearsideCradle', S),
-      e('Left Tilt Fail', TD, 'Tilt', F, 'L'),
-      e('Left Tilt Success', 'Left Tilt Series', 'Tilt', S, 'L'),
-      ...lr((W, s) => [e(`Turk ${W} Fail`, TD, 'Turk', F, s), e(`Turk ${W} Success`, NP, 'Turk', S, s)]),
+      // The turns are the late versions (2026-12-01): setup and Success are those of the base spec, the Fail is a late turn
+      // that the opponent punishes (cradles, tilt, Turk: B ends on top; arm bar: B stands up and escapes). Each Success
+      // leads to the ladder of its hold.
+      e('Arm Bar Fail', NEU, 'ArmBarLate', F),
+      e('Arm Bar Success', NP, 'ArmBarLate', S),
+      e('Far Cradle Fail', TD, 'FarsideCradleLate', F),
+      e('Far Cradle Success', 'Far Cradle Near Fall 2 Points', 'FarsideCradleLate', S),
+      e('Near Cradle Fail', TD, 'NearsideCradleLate', F),
+      e('Near Cradle Success', 'Near Cradle Near Fall 2 Points', 'NearsideCradleLate', S),
+      e('Left Tilt Fail', TD, 'TiltLate', F, 'L'),
+      e('Left Tilt Success', 'Left Tilt Near Fall 2 Points', 'TiltLate', S, 'L'),
+      ...lr((W, s) => [e(`Turk ${W} Fail`, TD, 'TurkLate', F, s), e(`Turk ${W} Success`, NP, 'TurkLate', S, s)]),
       e('Breakdown/Fail', '', 'ArmChopBreakdown', F),
       e('Clock Expires', 'To_The_Starting_Line_Done / To_The_Starting_Line', 'ClockExpiresTopDown', C),
       e('Breakdown/Success', PIN, 'ArmChopBreakdown', S),
@@ -179,8 +232,10 @@ export const TREE = [
     entries: [['High Gut', 'HighGut', 'HighGutFail'], ['Mid Gut', 'MidGut', 'MidGutFail'], ['Low Gut', 'LowGutWrench', 'LowGutFail']].flatMap(([n, spec, fail]) =>
       lr((W, s) => [e(`${n} ${W} Fail`, TD, fail, C, s), e(`${n} ${W} Success`, TD, spec, S, s)])),
   },
-  { series: 'Far Cradle Series', entries: esc4('Far Cradle', 'EscapeFarCradle') },
-  { series: 'Near Cradle Series', entries: esc4('Near Cradle', 'EscapeNearCradle') },
+  // The escapes of the cradles and the tilt start on the pin of their ladder (moves/br_holdfall, 2026-12-01): a response
+  // in a rung leads here; Success ends on the base, Fail back on the pin (the following rung).
+  { series: 'Far Cradle Series', entries: esc4('Far Cradle', 'EscapeFarCradlePin') },
+  { series: 'Near Cradle Series', entries: esc4('Near Cradle', 'EscapeNearCradlePin') },
   { series: 'Near Arm Bar Series', note: 'The PNG reaches this series as "Arm Bar Series".', entries: esc4('Near Arm Bar', 'EscapeNearArmBar') },
   { series: 'Far Arm Bar Series', entries: esc4('Far Arm Bar', 'EscapeFarArmBar') },
   { series: 'Double Arm Bar Series', entries: esc4('Double Arm Bar', 'EscapeDoubleArmBar') },
@@ -188,8 +243,8 @@ export const TREE = [
   { series: 'Right Peterson Series', entries: esc4('Right Peterson', 'EscapePeterson', 'R') },
   { series: 'Left Hip Over Series', entries: esc4('Left Hip Over', 'EscapeHipOver', 'L') },
   { series: 'Right Hip Over Series', entries: esc4('Right Hip Over', 'EscapeHipOver', 'R') },
-  { series: 'Left Tilt Series', entries: esc4('Left Tilt', 'EscapeTilt', 'L') },
-  { series: 'Right Tilt Series', entries: esc4('Right Tilt', 'EscapeTilt', 'R') },
+  { series: 'Left Tilt Series', entries: esc4('Left Tilt', 'EscapeTiltPin', 'L') },
+  { series: 'Right Tilt Series', entries: esc4('Right Tilt', 'EscapeTiltPin', 'R') },
   {
     // Turn Left leads to Near-Pin (scoring), Turn Right to the Pin Series (a precursor without exposure): the two
     // directions are different clips, not mirror images. In a Turn Right Fail the opponent ends on top.
@@ -243,8 +298,10 @@ export const TREE = [
       e('Granby Roll Success', NEU, 'GranbyRoll', S),
       e('Sit Out Fail', TD, 'SitOutTurn', F),
       e('Sit Out Success', 'Suck Back Series', 'SitOutTurn', S),
-      ...lr((W, s) => [e(`${W} Peterson Fail`, '', 'Peterson', F, s), e(`${W} Peterson Success`, `${W} Peterson Series`, 'Peterson', S, s)]),
-      ...lr((W, s) => [e(`${W} Hip Over Fail`, '', 'HipOver', F, s), e(`${W} Hip Over Success`, `${W} Hip Over Series`, 'HipOver', S, s)]),
+      // Peterson and Hip Over Success go straight on to the near-fall ladder of their hold (2026-12-01); the escape series
+      // of these holds (esc4 below) are no longer reached
+      ...lr((W, s) => [e(`${W} Peterson Fail`, '', 'Peterson', F, s), e(`${W} Peterson Success`, `${W} Peterson Near Fall 2 Points`, 'Peterson', S, s)]),
+      ...lr((W, s) => [e(`${W} Hip Over Fail`, '', 'HipOver', F, s), e(`${W} Hip Over Success`, `${W} Hip Over Near Fall 2 Points`, 'HipOver', S, s)]),
     ],
   },
   {
@@ -268,16 +325,17 @@ export const TREE = [
       e('Leg Lace Success', 'Leg Lace Success', 'LegLace', S),
       e('Standup Fail', '', 'StandupEscape', F),
       e('Standup Success', 'Mat Return Series', 'StandupEscape', S),
-      e('Arm Bar Fail', '', 'ArmBar', F),
-      e('Arm Bar Success', 'Arm Bar Series', 'ArmBar', S),
-      e('Far Cradle Fail', '', 'FarsideCradle', F),
-      e('Far Cradle Success', 'Far Cradle Series', 'FarsideCradle', S),
-      e('Near Cradle Fail', '', 'NearsideCradle', F),
-      e('Near Cradle Success', 'Near Cradle Series', 'NearsideCradle', S),
-      e('Left Tilt Fail', '', 'Tilt', F, 'L'),
-      e('Left Tilt Success', 'Left Tilt Series', 'Tilt', S, 'L'),
-      e('Right Tilt Fail', '', 'Tilt', F, 'R'),
-      e('Right Tilt Success', 'Right Tilt Series', 'Tilt', S, 'R'),
+      // the late turns and the ladders, as in the Pin Series (2026-12-01)
+      e('Arm Bar Fail', NEU, 'ArmBarLate', F),
+      e('Arm Bar Success', NP, 'ArmBarLate', S),
+      e('Far Cradle Fail', TD, 'FarsideCradleLate', F),
+      e('Far Cradle Success', 'Far Cradle Near Fall 2 Points', 'FarsideCradleLate', S),
+      e('Near Cradle Fail', TD, 'NearsideCradleLate', F),
+      e('Near Cradle Success', 'Near Cradle Near Fall 2 Points', 'NearsideCradleLate', S),
+      e('Left Tilt Fail', TD, 'TiltLate', F, 'L'),
+      e('Left Tilt Success', 'Left Tilt Near Fall 2 Points', 'TiltLate', S, 'L'),
+      e('Right Tilt Fail', TD, 'TiltLate', F, 'R'),
+      e('Right Tilt Success', 'Right Tilt Near Fall 2 Points', 'TiltLate', S, 'R'),
       e('Left Lift Fail', 'Right Tilt Series', 'ReverseLift', F, 'L'),
       e('Left Lift Success', 'Left Lift Series', 'LiftHold', C, 'L', { png: 'Left Lift Succes' }),
       e('Right Lift Fail', '', 'ReverseLift', F, 'R'),

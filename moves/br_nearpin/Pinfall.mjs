@@ -14,21 +14,26 @@ const B_LAST = D(PB, { pel: [0, 0, 30], pitch: 87, twist: 170, spine: -22, head:
 
 export default single({
   id: 'Pinfall', name: 'Pinfall', from: 'NEARFALL', to: 'FALL_END',
+  // near-fall criteria from the start to the release. Shoulders flat (measured on the export): the first frame, a few frames
+  // while the heels come in, and from 'Fall' to the end, so the 1 s count first completes on 'Whistle'
+  count: { criteria: [[0, 63]], down: 'auto' },
   keys: [
     [0, PA, PB],
-    // A sinks the weight: hips down beside B, chest across; B gets a hand on the head and walks the heels in
+    // A sinks the weight: hips down beside B, chest across; B turns into him at once (a shoulder off the mat), gets a hand on
+    // the head and walks the heels in
+    [3, null, D(PB, { twist: 170, head: 2, hL: PUSH_HEAD, hR: HIP_PUSH }), { ease: 'out' }],
     [5, D(PA, { pel: [4, 0, 27], pitch: 76, head: -26 }), null, { ease: 'out' }],
-    [6, null, D(PB, { head: 0, hL: PUSH_HEAD, hR: HIP_PUSH, fL: [-39, -21, 20] })],
-    [9, null, D(PB, { pel: [0, 0, 15], spine: -2, head: 8, hL: PUSH_HEAD, hR: HIP_PUSH, fL: B_HEELS.fL, fR: [-41, 22, 20] })],
+    [6, null, D(PB, { twist: 168, head: 0, hL: PUSH_HEAD, hR: HIP_PUSH, fL: [-39, -21, 20] })],
+    [9, null, D(PB, { pel: [0, 0, 15], twist: 170, spine: -2, head: 8, hL: PUSH_HEAD, hR: HIP_PUSH, fL: B_HEELS.fL, fR: [-41, 22, 20] })],
     [10, D(PA, { pel: [5, 0, 26], pitch: 74, head: -26, hyaw: -12 }), null],
-    [13, D(PA, { pel: [4, 0, 29], pitch: 75, head: -26, hyaw: -10 }), D(PB, { pel: [0, 0, 19], pitch: 87, spine: -14, head: -20, hL: PUSH_HEAD, hR: HIP_PUSH, ...B_HEELS })],
+    [13, D(PA, { pel: [4, 0, 29], pitch: 75, head: -26, hyaw: -10 }), D(PB, { pel: [0, 0, 19], pitch: 87, twist: 172, spine: -14, head: -20, hL: PUSH_HEAD, hR: HIP_PUSH, ...B_HEELS })],
     // the last bridge; A goes up with it on the toes
     [17, D(PA, { pel: [-2, 0, 37], pitch: 72, head: -28 }), B_LAST, { ease: 'out' }],
     // A drives across the high shoulder and the arch starts to shake
     [21, D(PA, { pel: [2, 0, 36], pitch: 72, head: -26 }), D(B_LAST, { pel: [0, 0, 28], twist: 164, roll: -4, spine: -20, head: -28 })],
-    [24, D(PA, { pel: [6, 0, 31], pitch: 74, head: -24 }), D(PB, { pel: [0, 0, 20], pitch: 87, twist: 176, spine: -12, head: -16, hL: PUSH_HEAD, hR: HIP_PUSH, fL: [-38, -22, 14], fR: [-40, 22, 14] })],
-    // both shoulders flat
-    [27, PRESS_A, D(FLAT_B, { hL: [52, -46, 20], hR: HIP_PUSH, fL: [-41, -21, 14], fR: [-42, 22, 14] }), { ease: 'in' }],
+    [24, D(PA, { pel: [6, 0, 31], pitch: 74, head: -24 }), D(PB, { pel: [0, 0, 20], pitch: 87, twist: 162, spine: -12, head: -16, hL: PUSH_HEAD, hR: HIP_PUSH, fL: [-38, -22, 14], fR: [-40, 22, 14] })],
+    // both shoulders flat: B holds the turn until the arch gives out at once, so the shoulders touch on 'Fall'
+    [27, PRESS_A, D(FLAT_B, { hL: [52, -46, 20], hR: HIP_PUSH, fL: [-41, -21, 14], fR: [-42, 22, 14] }), { ease: 'in', easeB: [0.9, 0, 1, 1] }],
     // the hold: B's hips buck and the heels scrape, A widens the toes and stays heavy
     [33, M(PRESS_A, { pel: [9, 0, 24], pitch: 72, head: -24 }, { fL: PA_FL, fR: step(PA_FR, WIDE_FR, 6) }),
          D(FLAT_B, { pel: [0, 0, 15], spine: -6, head: -8, hL: [54, -40, 24], hR: HIP_PUSH, fL: [-41, -21, 14], fR: [-42, 22, 14] })],

@@ -29,11 +29,12 @@
   "Phases",
   "Windows",
   "Flow",
-  "Events"
+  "Events",
+  "Count"
  ],
  "notifies": [
   {
-   "id": "ntfmx23i2131g",
+   "id": "ntfmx4n3urn19",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -51,7 +52,7 @@
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx23i21a1j",
+   "id": "ntfmx4n3urw1c",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -73,7 +74,7 @@
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx23i21c1k",
+   "id": "ntfmx4n3urz1d",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -95,7 +96,7 @@
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx23i2161h",
+   "id": "ntfmx4n3urr1a",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.4,
@@ -113,7 +114,7 @@
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx23i2181i",
+   "id": "ntfmx4n3uru1b",
    "name": "Branch",
    "type": "notify",
    "time": 0.4,
@@ -132,7 +133,7 @@
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx23i21e1l",
+   "id": "ntfmx4n3ut01g",
    "name": "HipDown",
    "type": "notify",
    "time": 0.533333,
@@ -150,7 +151,7 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23i21g1m",
+   "id": "ntfmx4n3ut21h",
    "name": "Back",
    "type": "notify",
    "time": 0.833333,
@@ -168,7 +169,46 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23i21i1n",
+   "id": "ntfmx4n3usu1e",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.166667,
+   "duration": 0.3,
+   "frame": 70,
+   "durationFrames": 18,
+   "sourceFrame": 70,
+   "sourceDurationFrames": 18,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx4n3usx1f",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 1.25,
+   "duration": 0.216667,
+   "frame": 75,
+   "durationFrames": 13,
+   "sourceFrame": 75,
+   "sourceDurationFrames": 13,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "down",
+    "bottom": "B"
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx4n3ut51i",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 1.366667,
@@ -185,7 +225,7 @@
     "result": "Success",
     "winner": "A",
     "winnerRole": "performer",
-    "next": "Left Peterson Series",
+    "next": "Near-Pin",
     "endsOn": "NEARFALL",
     "technique": "StandingPeterson"
    },

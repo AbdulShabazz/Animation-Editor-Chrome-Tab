@@ -45,6 +45,8 @@ const B_LIFT = W(PHELD_B, { at: [41, -31, 22], pitch: -62, twist: 30, spine: 20,
 
 export default move({
   id: 'EscapePeterson', name: 'Escape from the Peterson hold', side: 'R', from: 'PETERSON_HOLD (A held)', to: 'TOP (A bottom)', failTo: 'PETERSON_HOLD (A held)', actor: 'A',
+  // A is the held wrestler on his back: criteria until he turns out of them (Success) or to the end (Fail); shoulders down measured
+  count: { bottom: 'A', down: 'auto', S: { criteria: [[0, 24.5]] }, F: { criteria: [[0, 62]] } },
   setup: [
     [0, HELD_A, HELD_B],
     [5, A_BRACE, null, { ease: 'out' }],

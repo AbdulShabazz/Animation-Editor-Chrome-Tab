@@ -12,6 +12,11 @@
 // Spec 1 (SideLegsTurnSame) turns B the other way, over the right shoulder, with a bar arm and the legs thrown over
 // first; here the lace stays in and lifts until B is on his side.
 import { move, D, O } from '../../tools/dsl.mjs';
+
+// The grips of NEARFALL on the key before the last are a hair off the hold's own offsets, so that the last key starts them
+// afresh and the clip ends exactly on NEARFALL (a grip keeps the offset of the first key of its run; 2026-12-01).
+const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.off) === '6,-8,-2' ? { hL: { ...p.hL, off: [6, -8, -1] } } : {}),
+  ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { KA, KB, PA, PB, BRIDGE_B } from '../../tools/poses_base.mjs';
 import { SL_A, SL_B } from '../br_legs/poses.mjs';
 import { V, M, mix, step, dir, KA_FL, KA_FR, PA_FL, PA_FR, W_FR, sideA, halfA, overA } from './poses.mjs';
@@ -96,7 +101,7 @@ export default move({
     [55, S2, D(BRIDGE_B, { hL: [44, -40, 20], hR: [46, 32, 26] }), { easeB: 'out' }],
     // the bridge collapses; he lifts and turns the hips away once more and is ridden out
     [62, D(PA, { pel: [-2, 0, 34], pitch: 76 }), D(PB, { pel: [0, 0, 20], spine: -12, head: -8, hL: [50, -40, 24] })],
-    [69, D(PA, { pel: [-2, 0, 35], pitch: 75 }), D(PB, { pel: [0, 0, 22], twist: 190, spine: -14, head: -8, hL: [46, -40, 26], hR: [48, 36, 24] })],
+    [69, ENDRUN(D(PA, { pel: [-2, 0, 35], pitch: 75 })), D(PB, { pel: [0, 0, 22], twist: 190, spine: -14, head: -8, hL: [46, -40, 26], hR: [48, 36, 24] })],
     [76, PA, PB, { ease: 'out' }],
   ],
   defense: [

@@ -8,6 +8,11 @@
 // posts it wide, drags the near elbow down and pushes up; A keeps the hooks the whole time, slides back down, takes
 // the wrists and stretches him (LEGS_RIDE).
 import { move, D, O } from '../../tools/dsl.mjs';
+
+// The grips of NEARFALL on the key before the last are a hair off the hold's own offsets, so that the last key starts them
+// afresh and the clip ends exactly on NEARFALL (a grip keeps the offset of the first key of its run; 2026-12-01).
+const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.off) === '6,-8,-2' ? { hL: { ...p.hL, off: [6, -8, -1] } } : {}),
+  ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { PA, PB, BRIDGE_B } from '../../tools/poses_base.mjs';
 import { B_T60, B_T90, B_T135 } from '../pins/poses.mjs';
 import { LR_A, LR_B } from '../br_legs/poses.mjs';
@@ -100,7 +105,7 @@ export default move({
     [62, D(S2, { hR: PA.hR }), D(BRIDGE_B, { hL: [18, -16, 22], eL: [-0.4, -1, -0.2], hR: [20, 10, 18], eR: [-0.4, 1, -0.2] }), { easeB: 'out' }],
     // the bridge collapses with the arms still under him; a second lift drags them out, the chest stays on
     [69, D(PA, { pel: [-2, 0, 34], pitch: 76 }), D(PB, { pel: [0, 0, 21], spine: -12, head: -8, hL: [38, -38, 14], eL: [-1, -0.3, 0], hR: [38, 34, 16], eR: [-1, 0.3, 0] })],
-    [76, D(PA, { pel: [-2, 0, 35], pitch: 75 }), D(PB, { pel: [0, 0, 22], twist: 190, spine: -14, head: -8, hL: [46, -40, 24], hR: [46, 36, 22] })],
+    [76, ENDRUN(D(PA, { pel: [-2, 0, 35], pitch: 75 })), D(PB, { pel: [0, 0, 22], twist: 190, spine: -14, head: -8, hL: [46, -40, 24], hR: [46, 36, 22] })],
     [84, PA, PB, { ease: 'out' }],
   ],
   defense: [

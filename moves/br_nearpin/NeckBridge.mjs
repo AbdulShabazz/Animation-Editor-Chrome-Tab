@@ -26,18 +26,23 @@ const B_UP = D(BR_B, { pel: [-4, 0, 43], pitch: 70, head: -30, hL: NECK([-4, 6, 
 
 export default move({
   id: 'NeckBridge', name: 'Neck bridge', from: 'NEARFALL (A bottom)', to: 'TOP (A bottom)', failTo: 'NEARFALL (A bottom)', actor: 'A',
+  // A is the wrestler on the back. Success: criteria until A turns through past 45 degrees; Fail: the bridge is ridden out
+  // and A stays inside the criteria to the end
+  // (down, measured on the export: the first frame, the load of the bridge, and in the Fail the last 0.25 to 0.3 s)
+  count: { bottom: 'A', down: 'auto', S: { criteria: [[0, 30]] }, F: { criteria: [[0, 72]] } },
   setup: [
     [0, NF_A, NF_B],
-    // A gets the near hand under the armpit and walks the left heel in
-    [4, D(NF_A, { head: 0, hR: ARMPIT, eR: FRAME.eR, hL: [50, -36, 24], fL: [-39, -21, 20] }), null, { ease: 'out' }],
+    // A turns a little away at once (the near shoulder comes off the mat into the frame), gets the near hand under the armpit
+    // and walks the left heel in
+    [4, D(NF_A, { twist: 187, head: 0, hR: ARMPIT, eR: FRAME.eR, hL: [50, -36, 24], fL: [-39, -21, 20] }), null, { ease: 'out' }],
     // B feels the frame: hips low, chest heavy
     [6, null, D(NF_B, { pel: [1, 0, 28], pitch: 77, head: -26 })],
-    [8, D(NF_A, { spine: -6, head: -4, ...FRAME, fL: A_HEELS.fL, fR: [-39, 21, 20] }), null],
+    [8, D(NF_A, { twist: 188, spine: -6, head: -4, ...FRAME, fL: A_HEELS.fL, fR: [-39, 21, 20] }), null],
     // the hand on the jaw turns B's head away
     [11, null, D(NF_B, { pel: [2, 0, 27], pitch: 75, head: -24, hyaw: 16 })],
     // both heels under the knees, the chin tucks and the hips sink before the drive
-    [12, D(NF_A, { pel: [0, 0, 15], spine: -2, head: 10, ...FRAME, ...A_HEELS }), null],
-    [16, D(NF_A, { pel: [0, 0, 17], pitch: 87, spine: -10, head: -10, ...FRAME, ...A_HEELS }), null],
+    [12, D(NF_A, { pel: [0, 0, 15], twist: 186, spine: -2, head: 10, ...FRAME, ...A_HEELS }), null],
+    [16, D(NF_A, { pel: [0, 0, 17], pitch: 87, twist: 182, spine: -10, head: -10, ...FRAME, ...A_HEELS }), null],
     [17, null, D(NF_B, { pel: [2, 0, 30], pitch: 77, head: -26, hyaw: 12 })],
     // boundary: the head goes back, the hips leave the mat
     [20, A_LOAD, D(NF_B, { pel: [1, 0, 33], pitch: 77, head: -26, hyaw: 8 }), { easeA: 'in' }],
@@ -79,11 +84,12 @@ export default move({
     [37, D(A_ARCH, { pel: [0, 0, 33], pitch: 88, twist: 166, spine: -24, head: -28 }), M(B_UP, { pel: [4, 0, 37], pitch: 73, head: -26 }, WIDE)],
     [44, D(NF_A, { pel: [0, 0, 24], pitch: 88, twist: 174, spine: -16, head: -22, hR: ARMPIT, eR: FRAME.eR, hL: [54, -34, 30], ...A_HEELS }),
          M(NF_B, { pel: [4, 0, 33], pitch: 76, head: -24, hL: NECK([-5, 7, 3]) }, WIDE), { ease: 'in' }],
-    [51, D(NF_A, { pel: [0, 0, 15], spine: 0, head: 8, hR: ARMPIT, eR: FRAME.eR, hL: [52, -40, 22], fL: [-38, -22, 14], fR: [-37, 22, 14] }),
+    [51, D(NF_A, { pel: [0, 0, 15], twist: 172, spine: 0, head: 8, hR: ARMPIT, eR: FRAME.eR, hL: [52, -40, 22], fL: [-38, -22, 14], fR: [-37, 22, 14] }),
          M(NF_B, { pel: [3, 0, 29], pitch: 76, head: -24, hL: NECK([-6, 8, 0]) }, WIDE), { ease: 'out' }],
-    // flat again: A bucks once more, B walks the toes back in and settles the hold
+    // A keeps turning into B and bucks once more; B walks the toes back in and settles the hold, and A is flat only at the end
+    [55, D(NF_A, { pel: [0, 0, 17], twist: 166, spine: -4, head: 2, hR: ARMPIT, eR: FRAME.eR, hL: [54, -38, 26], fL: [-38, -22, 14], fR: [-37, 22, 14] }), null],
     [56, null, M(NF_B, { pel: [2, 0, 29], pitch: 76, head: -26, hL: NECK([-6, 8, 0]) }, { fL: step(WIDE.fL, B_FL0, 6), fR: WIDE.fR })],
-    [59, D(NF_A, { pel: [0, 0, 18], pitch: 87, spine: -10, head: -10, hR: [52, 34, 28], hL: [54, -42, 24], fL: [-41, -21, 14], fR: [-40, 22, 14] }), null],
+    [59, D(NF_A, { pel: [0, 0, 18], pitch: 87, twist: 168, spine: -10, head: -10, hR: [52, 34, 28], hL: [54, -42, 24], fL: [-41, -21, 14], fR: [-40, 22, 14] }), null],
     [61, null, M(NF_B, { pel: [1, 0, 32], pitch: 77, head: -26, hL: NECK([-6, 8, 0]) }, { fL: B_FL0, fR: step(WIDE.fR, B_FR0, 6) })],
     [66, D(NF_A, { pel: [0, 0, 15], spine: -2, head: 8 }), M(NF_B, { pel: [1, 0, 29], pitch: 77, head: -28, hL: NECK([-6, 7, -1]) }, { fL: B_FL0, fR: B_FR0 })],
     [72, NF_A, NF_B, { ease: 'out' }],

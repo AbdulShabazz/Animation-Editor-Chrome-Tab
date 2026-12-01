@@ -56,6 +56,8 @@ const B_BASE = X(B_DOWN, { at: [21, 0, 45], pitch: 85, head: -24 });
 
 export default move({
   id: 'NearPinEscapeTilt', name: 'Tilt escape (near-pin series)', side: 'R', from: 'TILT_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
+  // A is the held wrestler: the near-fall criteria and the flat shoulders are measured on the export (2026-12-01)
+  count: { bottom: 'A', down: 'auto', criteria: 'auto' },
   setup: Base.setup,
   success: [
     [24, A_FREE, B_SLOPPY, { ease: 'out' }],

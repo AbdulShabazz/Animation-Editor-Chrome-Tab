@@ -3,6 +3,11 @@
 // over and walks the left foot round: B is turned toward the lifted leg onto the back and bridges; A kicks out into the hold.
 // Defense: B locks the hooked leg straight, kicks it free and spreads flat on the stomach; A pulls the leg back out.
 import { move, D, O } from '../../tools/dsl.mjs';
+
+// The grips of NEARFALL on the key before the last are a hair off the hold's own offsets, so that the last key starts them
+// afresh and the clip ends exactly on NEARFALL (a grip keeps the offset of the first key of its run; 2026-12-01).
+const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.off) === '6,-8,-2' ? { hL: { ...p.hL, off: [6, -8, -1] } } : {}),
+  ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { KA, KB, PA, PB, BRIDGE_A, BRIDGE_B } from '../../tools/poses_base.mjs';
 import { M, mix, step, dir, KA_FL, KA_FR, PA_FL, PA_FR, LEGS } from './poses.mjs';
 
@@ -64,7 +69,7 @@ export default move({
     // flat for an instant, then the bridge; the laced leg still holds the thigh up
     [37, M(A2, { ...LACE, ...knee(-90, [0.4, -0.31, -0.86]) }, { fL: PA_FL, fR: [-20, 28, 34] }), D(BRIDGE_B, { hL: [44, -40, 20], hR: [46, 32, 26], fR: [-36, 26, 30], kR: [-0.2, 0.3, 1] }), { easeB: 'out' }],
     // A kicks the leg out and sprawls into the hold
-    [43, M(D(PA, { pel: [-2, 0, 34], pitch: 76 }), {}, { fL: PA_FL, fR: step([-20, 28, 34], PA_FR, 4) }),
+    [43, ENDRUN(M(D(PA, { pel: [-2, 0, 34], pitch: 76 }), {}, { fL: PA_FL, fR: step([-20, 28, 34], PA_FR, 4) })),
          D(PB, { pel: [0, 0, 20], spine: -12, head: -8, hL: [50, -40, 24] })],
     [50, PA, PB, { ease: 'out' }],
   ],

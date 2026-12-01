@@ -19,13 +19,16 @@ const seat = (o, mat) => M(D(TE_B, o), {}, mat);
 
 export default single({
   id: 'TechFall', name: 'Technical fall', from: 'NEARFALL', to: 'TECH_END',
+  // near-fall criteria (measured: B's chest at 45 degrees or less to the mat) until B gets onto the side, and again from
+  // when he is pressed back until he rolls away after the whistle
+  count: { criteria: [[0, 24], [37, 47]], down: 'auto' },    // down, measured on the export: the first frame only
   keys: [
     [0, PA, PB],
-    // the back points are held: A settles, B walks the heels in
-    [4, null, D(PB, { head: 0, hR: HIP_PUSH, fL: [-39, -21, 20] })],
+    // the back points are held: A settles, B turns into him at once (a shoulder off the mat) and walks the heels in
+    [4, null, D(PB, { twist: 168, head: 0, hR: HIP_PUSH, fL: [-39, -21, 20] }), { ease: 'out' }],
     [5, D(PA, { pel: [2, 0, 27], pitch: 76, head: -26 }), null],
-    [8, null, D(PB, { pel: [0, 0, 15], spine: -2, head: 8, hR: HIP_PUSH, fL: B_HEELS.fL, fR: [-41, 22, 20] })],
-    [12, D(PA, { pel: [2, 0, 29], pitch: 76, head: -28, hyaw: -8 }), D(PB, { pel: [0, 0, 18], pitch: 87, spine: -10, head: -14, hR: HIP_PUSH, ...B_HEELS })],
+    [8, null, D(PB, { pel: [0, 0, 15], twist: 170, spine: -2, head: 8, hR: HIP_PUSH, fL: B_HEELS.fL, fR: [-41, 22, 20] })],
+    [12, D(PA, { pel: [2, 0, 29], pitch: 76, head: -28, hyaw: -8 }), D(PB, { pel: [0, 0, 18], pitch: 87, twist: 166, spine: -10, head: -14, hR: HIP_PUSH, ...B_HEELS })],
     // B bridges and turns in toward A
     [17, D(PA, { pel: [-2, 0, 37], pitch: 72, head: -28 }), D(PB, { pel: [0, 0, 28], pitch: 88, twist: 152, roll: -4, spine: -20, head: -24, ...B_HEELS, hL: [52, -30, 36], hR: HIP_PUSH }), { ease: 'out' }],
     // he fights up onto the side; A sprawls the hips back and keeps the chest on the high shoulder

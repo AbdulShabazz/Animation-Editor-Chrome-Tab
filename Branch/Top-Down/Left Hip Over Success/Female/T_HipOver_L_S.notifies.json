@@ -29,11 +29,12 @@
   "Phases",
   "Windows",
   "Events",
-  "Flow"
+  "Flow",
+  "Count"
  ],
  "notifies": [
   {
-   "id": "ntfmx23id83nc",
+   "id": "ntfmx4n3xl597",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -51,7 +52,7 @@
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx23id8anf",
+   "id": "ntfmx4n3xld9a",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -73,7 +74,7 @@
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx23id8cng",
+   "id": "ntfmx4n3xlf9b",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.3,
@@ -95,7 +96,7 @@
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx23id8enh",
+   "id": "ntfmx4n3xmh9g",
    "name": "Grip",
    "type": "notify",
    "time": 0.366667,
@@ -113,7 +114,7 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23id85nd",
+   "id": "ntfmx4n3xl798",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.733333,
@@ -131,7 +132,7 @@
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx23id87ne",
+   "id": "ntfmx4n3xla99",
    "name": "Branch",
    "type": "notify",
    "time": 0.733333,
@@ -150,7 +151,7 @@
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx23id8hni",
+   "id": "ntfmx4n3xmj9h",
    "name": "Lift",
    "type": "notify",
    "time": 0.866667,
@@ -168,7 +169,7 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23id8knj",
+   "id": "ntfmx4n3xml9i",
    "name": "Exposure",
    "type": "notify",
    "time": 1.133333,
@@ -186,7 +187,27 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23id8nnk",
+   "id": "ntfmx4n3xm79c",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.3,
+   "duration": 0.416667,
+   "frame": 78,
+   "durationFrames": 25,
+   "sourceFrame": 78,
+   "sourceDurationFrames": 25,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx4n3xmn9j",
    "name": "Mat",
    "type": "notify",
    "time": 1.4,
@@ -204,7 +225,26 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23id8pnl",
+   "id": "ntfmx4n3xmc9e",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 1.416667,
+   "duration": 0.05,
+   "frame": 85,
+   "durationFrames": 3,
+   "sourceFrame": 85,
+   "sourceDurationFrames": 3,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "down",
+    "bottom": "B"
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx4n3xmp9k",
    "name": "Control",
    "type": "notify",
    "time": 1.666667,
@@ -222,7 +262,46 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23id8snm",
+   "id": "ntfmx4n3xma9d",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 2.1,
+   "duration": 0.433333,
+   "frame": 126,
+   "durationFrames": 26,
+   "sourceFrame": 126,
+   "sourceDurationFrames": 26,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx4n3xme9f",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 2.433333,
+   "duration": 0.1,
+   "frame": 146,
+   "durationFrames": 6,
+   "sourceFrame": 146,
+   "sourceDurationFrames": 6,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "down",
+    "bottom": "B"
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx4n3xmr9l",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 2.433333,
@@ -239,7 +318,7 @@
     "result": "Success",
     "winner": "A",
     "winnerRole": "performer",
-    "next": "Left Hip Over Series",
+    "next": "Left Hip Over Near Fall 2 Points",
     "endsOn": "HIPOVER_HOLD",
     "technique": "HipOver"
    },

@@ -33,12 +33,16 @@ const B_PRIED = D(NF_B, { base: [-36, -64], pel: [0, 0, 32], pitch: 76, head: -2
 
 export default move({
   id: 'TurnIn', name: 'Turn in', side: 'R', from: 'NEARFALL (A bottom)', to: 'TOP (A bottom)', failTo: 'NEARFALL (A bottom)', actor: 'A',
+  // A is the wrestler on the back. Success: criteria until A turns past 45 degrees over the elbow; Fail: walked flat
+  // again, inside the criteria to the end
+  // (down, measured on the export: the first frame, and in the Fail the last 0.25 to 0.3 s)
+  count: { bottom: 'A', down: 'auto', S: { criteria: [[0, 21]] }, F: { criteria: [[0, 68]] } },
   setup: [
     [0, NF_A, NF_B],
-    // a short bump makes room and the right hand slides inside
-    [4, D(NF_A, { pel: [0, 0, 18], spine: -8, head: 0, hR: [40, 30, 22], eR: E_IN, hL: [54, -40, 24] }), null, { ease: 'out' }],
+    // a short bump turning into B makes room (the far shoulder comes off the mat) and the right hand slides inside
+    [4, D(NF_A, { pel: [0, 0, 18], twist: 172, spine: -8, head: 0, hR: [40, 30, 22], eR: E_IN, hL: [54, -40, 24] }), null, { ease: 'out' }],
     [6, null, D(NF_B, { pel: [0, 0, 31], pitch: 79, head: -24 })],
-    [8, M(NF_A, { hR: FAR_SH, eR: E_IN, hL: [54, -38, 22] }, { fL: step(A_FL0, A_FL), fR: A_FR }), null],
+    [8, M(NF_A, { twist: 172, hR: FAR_SH, eR: E_IN, hL: [54, -38, 22] }, { fL: step(A_FL0, A_FL), fR: A_FR }), null],
     // B sinks the hips to take the room back
     [10, null, D(NF_B, { pel: [1, 0, 28], pitch: 76, head: -26, hyaw: -10 })],
     // the far foot is planted and the hips walk away from B
@@ -85,12 +89,12 @@ export default move({
     [31, M(A_HIP, { base: [0, 7], yaw: 187, pel: [0, 0, 17], twist: 164, spine: 0, head: -8, hyaw: 40, hR: [46, 34, 22], eR: [-0.4, 1, -0.3], hL: [56, -30, 30], eL: null }, { fL: A_FL, fR: A_FR }), null],
     [36, null, D(NF_B, { pel: [4, 0, 32], pitch: 76, head: -26, hL: CROSSFACE, hR: NEAR_HIP })],
     [38, M(NF_A, { base: [0, 3], yaw: 183, twist: 176, spine: -4, head: -4, hyaw: 36, hR: [50, 36, 24], hL: ON_WRIST }, { fL: A_FL, fR: A_FR }), null],
-    [44, M(NF_A, { base: [0, 1], yaw: 181, pel: [0, 0, 15], spine: -2, head: 0, hyaw: 28, hL: ON_WRIST }, { fL: A_FL, fR: A_FR }),
+    [44, M(NF_A, { base: [0, 1], yaw: 181, pel: [0, 0, 15], twist: 170, spine: -2, head: 0, hyaw: 28, hL: ON_WRIST }, { fL: A_FL, fR: A_FR }),
          D(NF_B, { pel: [2, 0, 29], pitch: 76, head: -26, hL: CROSSFACE, hR: THIGH([12, 9, 6]) })],
-    // B slides the arm back round the head; A's far foot walks back out
-    [50, M(NF_A, { pel: [0, 0, 17], spine: -8, head: -4, hyaw: 16, hL: [54, -40, 26] }, { fL: step(A_FL, A_FL0, 6), fR: A_FR }), null],
+    // B slides the arm back round the head; A keeps turning in against it, his far foot walks back out, and he is flat only at the end
+    [50, M(NF_A, { pel: [0, 0, 17], twist: 167, spine: -8, head: -4, hyaw: 16, hL: [54, -40, 26] }, { fL: step(A_FL, A_FL0, 6), fR: A_FR }), null],
     [52, null, D(NF_B, { pel: [1, 0, 29], pitch: 77, head: -26, hL: NECK([-6, 6, 2]), hR: THIGH([12, 10, 5]) })],
-    [56, D(NF_A, { pel: [0, 0, 16], spine: -6, head: 2, hyaw: 6 }), null],
+    [56, D(NF_A, { pel: [0, 0, 16], twist: 171, spine: -6, head: 2, hyaw: 6 }), null],
     [60, null, D(NF_B, { pel: [1, 0, 30], pitch: 78, head: -28, hL: NECK([-6, 7, 0]), hR: THIGH([12, 10, 5]) })],
     [62, D(NF_A, { pel: [0, 0, 15], spine: -2, head: 8 }), null],
     [68, NF_A, NF_B, { ease: 'out' }],

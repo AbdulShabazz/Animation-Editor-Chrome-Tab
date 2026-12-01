@@ -18,7 +18,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ANIM } from './cdp.mjs';
 import { Session, applyClip } from './session.mjs';
-import { buildMove, clipNames } from './dsl.mjs';
+import { buildMove, clipNames, SEX } from './dsl.mjs';
 import { TREE, flatten, folderOf } from './branch_tree.mjs';
 
 const argv = process.argv.slice(2), cmd = argv.shift(), opt = {};
@@ -125,6 +125,18 @@ function sameNextPairs(entries) {
   for (const list of groups.values()) if (list.length === 2 && list[0].next && list[0].next === list[1].next) for (const en of list) out.add(en.path.join('/'));
   return out;
 }
+// Count states of a spec: `count: { criteria: [[f0, f1], ...], down: [[f0, f1], ...] | 'auto', bottom: 'A' | 'B' }` for every
+// clip of the spec, or `count: { S: {...}, F: {...}, bottom, down }` per branch of a move. Frames are the spec's (30 per second);
+// bottom is the wrestler on his back (B unless given). down: 'auto' measures the flat shoulders on the baked clip (PAGE_PREPARE).
+// next of an entry that leads into a near-fall ladder
+const LADDER_NEXT = next => next === 'Near-Pin' || /Near Fall 2 Points$/.test(next || '');
+const DOWN_HEIGHT = 18;      // cm on the male rig: a shoulder joint at most this high is on the mat (15.9 cm in NEARFALL)
+const countOf = (spec, tag) => {
+  const c = spec.count;
+  if (!c) return null;
+  if (c[tag]) return { bottom: c.bottom, down: c.down, ...c[tag] };
+  return c.criteria || c.down ? c : null;
+};
 const pascal = s => s.replace(/[^A-Za-z0-9]+/g, ' ').trim().split(' ').map(w => w[0].toUpperCase() + w.slice(1)).join('');
 const swapLR = s => s.replace(/\b(left|right)\b/gi, m => { const o = m.toLowerCase() === 'left' ? 'right' : 'left'; return m[0] === m[0].toUpperCase() ? o[0].toUpperCase() + o.slice(1) : o; });
 
@@ -170,6 +182,51 @@ const PAGE_PREPARE = `(job => {
       const f0 = Math.max(0, Math.min(win[id][0], br.f - 1)), f1 = Math.max(f0 + 1, Math.min(win[id][1], br.f));
       add({ name: "BranchWindow_" + id, f: f0, dur: f1 - f0, track: "Windows", char: id, color: "#e06c9f",
         payload: { window: "branch", wrestler: id, role: id === "A" ? "performer" : "opponent", closes: "Branch", technique: job.technique } });
+    }
+  } else if (job.window && (job.window.A || job.window.B)) {
+    // A continuation clip (one clip, no branch; the rungs of the near-fall ladder): the spec's "window" gives the frames.
+    // Each window closes on its last frame, where the clip goes on to "next" unless a response came first; "closes" names
+    // the mark on that frame (for example Settle).
+    for (const id of ["A", "B"]) {
+      const w = job.window[id];
+      if (!w) continue;
+      const f0 = Math.max(0, Math.min(w[0], L - 1)), f1 = Math.max(f0 + 1, Math.min(w[1], L)), at = marks.find(m => m.f === f1 && m.kind !== "branch");
+      add({ name: "BranchWindow_" + id, f: f0, dur: f1 - f0, track: "Windows", char: id, color: "#e06c9f",
+        payload: { window: "continuation", wrestler: id, role: id === "A" ? "performer" : "opponent", closes: at ? at.name : "Window end", next: job.next, technique: job.technique } });
+    }
+  }
+  // Count states (track Count, both wrestlers): NearFall_Criteria where the wrestler on the bottom is inside the near-fall
+  // criteria, Shoulders_Down where both of his shoulders are on the mat. The game converts them to points and falls.
+  // "auto" measures the baked clip frame by frame on the bottom wrestler (h = job.downHeight: 18 cm on the male rig, scaled
+  // for the female rig; the chest angle is that of the line of the shoulders and the spine against the vertical):
+  //   down      both shoulder joints (upperarm_l, upperarm_r) at most h above the mat, the chest facing up (60 degrees or less)
+  //   criteria  not facing the mat (chest under 110 degrees from the ceiling) and: both shoulders within 1.4 h of the mat
+  //             (within about four inches of lying flat), or the lower shoulder on the mat (h) with the line of the shoulders
+  //             at 45 degrees or less to the mat, or the chest at 45 degrees or less with the head on the mat (a bridge)
+  // A clip that leads into a ladder gets both measured (exportAll) and its criteria carry scored: false: the points of a
+  // near fall start with the first rung.
+  const measure = (id, h) => {
+    const flags = [];
+    for (let f = 0; f <= L; f++) {
+      const j = api.probe(f).chars.find(x => x.id === id).joints, sL = j.upperarm_l, sR = j.upperarm_r;
+      const s = [sL[0] - sR[0], sL[1] - sR[1], sL[2] - sR[2]], u = [j.neck_01[0] - j.spine_01[0], j.neck_01[1] - j.spine_01[1], j.neck_01[2] - j.spine_01[2]];
+      const fr = [s[1] * u[2] - s[2] * u[1], s[2] * u[0] - s[0] * u[2], s[0] * u[1] - s[1] * u[0]], n = Math.hypot(fr[0], fr[1], fr[2]) || 1;
+      const chest = Math.acos(Math.max(-1, Math.min(1, fr[1] / n))) * 180 / Math.PI, low = Math.min(sL[1], sR[1]), high = Math.max(sL[1], sR[1]);
+      const tilt = Math.atan2(Math.abs(s[1]), Math.hypot(s[0], s[2])) * 180 / Math.PI;
+      const criteria = chest < 110 && (high <= 1.4 * h || (low <= h && tilt <= 45) || (chest <= 45 && j.head[1] <= 1.4 * h));
+      flags.push({ down: sL[1] <= h && sR[1] <= h && chest <= 60, criteria });
+    }
+    const ranges = key => { const out = []; let a = -1; flags.forEach((x, f) => { if (x[key] && a < 0) a = f; if (!x[key] && a >= 0) { out.push([a, f]); a = -1; } }); if (a >= 0) out.push([a, L]); return out; };
+    return { down: ranges("down"), criteria: ranges("criteria") };
+  };
+  const auto = job.count && (job.count.down === "auto" || job.count.criteria === "auto") ? measure(job.count.bottom || "B", job.downHeight) : null;
+  for (const [kind, name] of [["criteria", "NearFall_Criteria"], ["down", "Shoulders_Down"]]) {
+    const list = !job.count ? [] : job.count[kind] === "auto" ? auto[kind] : Array.isArray(job.count[kind]) ? job.count[kind] : [];
+    for (const r of list) {
+      const f0 = Math.max(0, Math.min(r[0], L - 1)), f1 = Math.min(r[1], L);
+      const payload = { count: kind, bottom: job.count.bottom || "B" };
+      if (kind === "criteria" && job.count.scored === false) payload.scored = false;
+      if (f1 > f0) add({ name, f: f0, dur: f1 - f0, track: "Count", color: kind === "down" ? "#e05252" : "#f0a030", payload });
     }
   }
   const used = new Set();
@@ -232,9 +289,16 @@ async function exportAll() {
             if (r.mirrored) await page.eval('window.__editor.api.mirror()');
             // the part after the boundary: a single clip takes it from its label (a Fail written as a single is a defense)
             const res = resultOf(en), phase = r.tag === 'S' ? 'FollowThrough' : r.tag === 'F' ? 'Defense' : res === 'Fail' ? 'Defense' : res === 'Success' ? 'FollowThrough' : 'Scrap';
+            // spec frames are 30 per second; window and count frames are scaled like every key
+            // a clip that leads into a ladder (next Near-Pin or a hold's "Near Fall 2 Points") and has no count of its own
+            // gets measured count states; its criteria are marked scored: false (the points start with the first rung)
+            const at60 = f => Math.round(f * FPS / 30), cnt = countOf(r.spec, r.tag) || (LADDER_NEXT(en.next)
+              ? { bottom: /\(A (bottom|held|under)/i.test(r.endsOn || '') ? 'A' : 'B', down: 'auto', criteria: 'auto', scored: false } : null);
             const arg = { clip: r.clip, fps: FPS, minSeconds: MIN_SECONDS, phase, technique: r.spec.id, mirrored: r.mirrored, result: res,
               series: en.series, entry: en.png || en.label, next: en.next || '', endsOn: r.endsOn || '', outcomeLead: 6, winner: winnerOf(en, r),
-              window: r.spec.window ? Object.fromEntries(Object.entries(r.spec.window).map(([k, v]) => [k, v.map(f => Math.round(f * FPS / 30))])) : null };
+              window: r.spec.window ? { A: r.spec.window.A ? r.spec.window.A.map(at60) : null, B: r.spec.window.B ? r.spec.window.B.map(at60) : null } : null,
+              count: cnt ? { criteria: cnt.criteria === 'auto' ? 'auto' : (cnt.criteria || []).map(v => v.map(at60)), down: cnt.down === 'auto' ? 'auto' : (cnt.down || []).map(v => v.map(at60)), bottom: cnt.bottom || 'B', scored: cnt.scored !== false } : null,
+              downHeight: +(DOWN_HEIGHT * SEX[sex].k).toFixed(2) };
             const prep = await page.eval(`${PAGE_PREPARE}({ ...${JSON.stringify(arg)}, pascal: ${pascal.toString()}, swapLR: ${swapLR.toString()} })`);
             const ex = await page.eval('window.__editor.api.exportClip({ step: 1 })');
             const dir = path.join(OUT, ...en.path, sex);
@@ -305,7 +369,8 @@ async function exportAll() {
 }
 
 // ---------------------------------------------------------------- index: INDEX.md, manifest.json, clips.csv
-const NEXT_POS = { 'Neutral': ['NEUTRAL'], 'Top / Down': ['TOP', 'BROKEN'], 'Top / Bottom': ['TOP', 'BROKEN'], 'Near-Pin': ['NEARFALL'], 'Pin Series': ['BROKEN'], 'Reversal Series': ['TOP'],
+// (Near-Pin includes the ladders of the holds since 2026-12-01: a clip that ends in such a hold leads back to its ladder)
+const NEXT_POS = { 'Neutral': ['NEUTRAL'], 'Top / Down': ['TOP', 'BROKEN'], 'Top / Bottom': ['TOP', 'BROKEN'], 'Near-Pin': ['NEARFALL', 'PETERSON_HOLD', 'HIPOVER_HOLD'], 'Pin Series': ['BROKEN'], 'Reversal Series': ['TOP'],
   'Mat Return Series': ['REAR'], 'Stalemate': ['OVER_UNDER', 'FRONTHEAD'] };
 const endMatches = (next, endsOn) => { const want = NEXT_POS[next]; return !want || !endsOn ? null : want.some(w => endsOn.toUpperCase().startsWith(w)); };
 

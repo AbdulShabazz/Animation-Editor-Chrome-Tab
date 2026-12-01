@@ -5,16 +5,16 @@
  "inPng": true,
  "next": "Reversal Series",
  "path": "Right Tilt Series/Escape Right Tilt Success",
- "clip": "T_EscapeTilt_R_S",
- "technique": "EscapeTilt",
- "title": "Escape from the tilt",
- "source": "moves/br_esc_cradle/EscapeTilt.mjs",
- "family": "br_esc_cradle",
+ "clip": "T_EscapeTiltPin_R_S",
+ "technique": "EscapeTiltPin",
+ "title": "Escape from the tilt pin",
+ "source": "moves/br_holdfall/EscapeTiltPin.mjs",
+ "family": "br_holdfall",
  "kind": "success",
  "side": "R",
  "mirrored": false,
  "actor": "A",
- "from": "TILT_HOLD (A held)",
+ "from": "TILT_PIN (A held)",
  "endsOn": "TOP (A bottom)",
  "result": "Success",
  "winner": "A",
@@ -42,11 +42,32 @@
    "track": "Windows"
   },
   {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0,
+   "duration": 0.116667,
+   "track": "Count"
+  },
+  {
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 0,
+   "duration": 0.016667,
+   "track": "Count"
+  },
+  {
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.266667,
    "duration": 0.4,
    "track": "Windows"
+  },
+  {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0.283333,
+   "duration": 0.233333,
+   "track": "Count"
   },
   {
    "name": "Phase_FollowThrough",
@@ -101,10 +122,10 @@
  "sexes": {
   "Female": {
    "files": {
-    "A": "Right Tilt Series/Escape Right Tilt Success/Female/T_EscapeTilt_R_S_A.fbx",
-    "B": "Right Tilt Series/Escape Right Tilt Success/Female/T_EscapeTilt_R_S_B.fbx",
-    "notifies": "Right Tilt Series/Escape Right Tilt Success/Female/T_EscapeTilt_R_S.notifies.json",
-    "project": "Right Tilt Series/Escape Right Tilt Success/Female/T_EscapeTilt_R_S.motion.json"
+    "A": "Right Tilt Series/Escape Right Tilt Success/Female/T_EscapeTiltPin_R_S_A.fbx",
+    "B": "Right Tilt Series/Escape Right Tilt Success/Female/T_EscapeTiltPin_R_S_B.fbx",
+    "notifies": "Right Tilt Series/Escape Right Tilt Success/Female/T_EscapeTiltPin_R_S.notifies.json",
+    "project": "Right Tilt Series/Escape Right Tilt Success/Female/T_EscapeTiltPin_R_S.motion.json"
    },
    "fps": 60,
    "frames": 153,
@@ -328,7 +349,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx23iaf5fr",
+     "id": "ntfmx4mpz5g5o",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -346,7 +367,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23iafbfu",
+     "id": "ntfmx4mpz5m5r",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -362,13 +383,51 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "EscapeTilt"
+      "technique": "EscapeTiltPin"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23iafdfv",
+     "id": "ntfmx4mpz6h5t",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 0,
+     "duration": 0.116667,
+     "frame": 0,
+     "durationFrames": 7,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 7,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4mpz6n5v",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 0,
+     "duration": 0.016667,
+     "frame": 0,
+     "durationFrames": 1,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 1,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx4mpz5o5s",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -384,13 +443,32 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "EscapeTilt"
+      "technique": "EscapeTiltPin"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23iaf8fs",
+     "id": "ntfmx4mpz6k5u",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 0.283333,
+     "duration": 0.233333,
+     "frame": 17,
+     "durationFrames": 14,
+     "sourceFrame": 17,
+     "sourceDurationFrames": 14,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4mpz5i5p",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.666667,
@@ -408,7 +486,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23iafaft",
+     "id": "ntfmx4mpz5k5q",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -420,14 +498,14 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "EscapeTilt",
+      "technique": "EscapeTiltPin",
       "label": "Follow-through"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23iafffw",
+     "id": "ntfmx4mpz6p5w",
      "name": "Break",
      "type": "notify",
      "time": 0.8,
@@ -445,7 +523,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iafhfx",
+     "id": "ntfmx4mpz6r5x",
      "name": "Post",
      "type": "notify",
      "time": 0.966667,
@@ -463,7 +541,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iafjfy",
+     "id": "ntfmx4mpz6t5y",
      "name": "Base",
      "type": "notify",
      "time": 1.433333,
@@ -481,7 +559,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iaflfz",
+     "id": "ntfmx4mpz6v5z",
      "name": "Escape",
      "type": "notify",
      "time": 1.9,
@@ -499,7 +577,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iafng0",
+     "id": "ntfmx4mpz6y60",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.433333,
@@ -518,7 +596,7 @@
       "winnerRole": "performer",
       "next": "Reversal Series",
       "endsOn": "TOP (A bottom)",
-      "technique": "EscapeTilt"
+      "technique": "EscapeTiltPin"
      },
      "char": null,
      "color": "#f59e0b"
@@ -543,17 +621,18 @@
     }
    },
    "validation": {
-    "intersect": 6
+    "mat": 10,
+    "intersect": 8
    },
    "retimed": false,
    "sourceSeconds": 2.5333
   },
   "Male": {
    "files": {
-    "A": "Right Tilt Series/Escape Right Tilt Success/Male/T_EscapeTilt_R_S_A.fbx",
-    "B": "Right Tilt Series/Escape Right Tilt Success/Male/T_EscapeTilt_R_S_B.fbx",
-    "notifies": "Right Tilt Series/Escape Right Tilt Success/Male/T_EscapeTilt_R_S.notifies.json",
-    "project": "Right Tilt Series/Escape Right Tilt Success/Male/T_EscapeTilt_R_S.motion.json"
+    "A": "Right Tilt Series/Escape Right Tilt Success/Male/T_EscapeTiltPin_R_S_A.fbx",
+    "B": "Right Tilt Series/Escape Right Tilt Success/Male/T_EscapeTiltPin_R_S_B.fbx",
+    "notifies": "Right Tilt Series/Escape Right Tilt Success/Male/T_EscapeTiltPin_R_S.notifies.json",
+    "project": "Right Tilt Series/Escape Right Tilt Success/Male/T_EscapeTiltPin_R_S.motion.json"
    },
    "fps": 60,
    "frames": 153,
@@ -777,7 +856,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx23iei0gg",
+     "id": "ntfmx4mpzzb5t",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -795,7 +874,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23iei9gj",
+     "id": "ntfmx4mpzzj5w",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -811,13 +890,51 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "EscapeTilt"
+      "technique": "EscapeTiltPin"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23ieicgk",
+     "id": "ntfmx4mq00e5y",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 0,
+     "duration": 0.116667,
+     "frame": 0,
+     "durationFrames": 7,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 7,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4mq00k60",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 0,
+     "duration": 0.016667,
+     "frame": 0,
+     "durationFrames": 1,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 1,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx4mpzzm5x",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -833,13 +950,32 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "EscapeTilt"
+      "technique": "EscapeTiltPin"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23iei3gh",
+     "id": "ntfmx4mq00i5z",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 0.283333,
+     "duration": 0.233333,
+     "frame": 17,
+     "durationFrames": 14,
+     "sourceFrame": 17,
+     "sourceDurationFrames": 14,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "A"
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4mpzze5u",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.666667,
@@ -857,7 +993,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23iei6gi",
+     "id": "ntfmx4mpzzh5v",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -869,14 +1005,14 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "EscapeTilt",
+      "technique": "EscapeTiltPin",
       "label": "Follow-through"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23ieiggl",
+     "id": "ntfmx4mq00m61",
      "name": "Break",
      "type": "notify",
      "time": 0.8,
@@ -894,7 +1030,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23ieijgm",
+     "id": "ntfmx4mq00o62",
      "name": "Post",
      "type": "notify",
      "time": 0.966667,
@@ -912,7 +1048,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23ieimgn",
+     "id": "ntfmx4mq00q63",
      "name": "Base",
      "type": "notify",
      "time": 1.433333,
@@ -930,7 +1066,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23ieipgo",
+     "id": "ntfmx4mq00s64",
      "name": "Escape",
      "type": "notify",
      "time": 1.9,
@@ -948,7 +1084,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23ieisgp",
+     "id": "ntfmx4mq00u65",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.433333,
@@ -967,7 +1103,7 @@
       "winnerRole": "performer",
       "next": "Reversal Series",
       "endsOn": "TOP (A bottom)",
-      "technique": "EscapeTilt"
+      "technique": "EscapeTiltPin"
      },
      "char": null,
      "color": "#f59e0b"
@@ -992,7 +1128,8 @@
     }
    },
    "validation": {
-    "intersect": 8
+    "mat": 12,
+    "intersect": 10
    },
    "retimed": false,
    "sourceSeconds": 2.5333

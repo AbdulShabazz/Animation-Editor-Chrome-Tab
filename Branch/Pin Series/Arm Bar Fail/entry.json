@@ -3,29 +3,29 @@
  "entry": "Arm Bar Fail",
  "png": "Arm Bar Fail",
  "inPng": true,
- "next": "Top / Down",
+ "next": "Neutral",
  "path": "Pin Series/Arm Bar Fail",
- "clip": "T_ArmBar_R_F",
- "technique": "ArmBar",
- "title": "Arm bar",
- "source": "moves/pins/ArmBar.mjs",
+ "clip": "T_ArmBarLate_R_F",
+ "technique": "ArmBarLate",
+ "title": "Arm bar, turned late",
+ "source": "moves/pins/ArmBarLate.mjs",
  "family": "pins",
  "kind": "defense",
  "side": "R",
  "mirrored": false,
  "actor": "A",
  "from": "BROKEN",
- "endsOn": "BROKEN",
+ "endsOn": "NEUTRAL",
  "result": "Fail",
  "winner": "B",
- "onTop": "A",
+ "onTop": null,
  "origin": "existing set",
  "gameClip": null,
  "fps": 60,
- "frames": 85,
- "duration": 1.4,
+ "frames": 153,
+ "duration": 2.5333,
  "retimed": false,
- "sourceSeconds": 1.4,
+ "sourceSeconds": 2.5333,
  "notifies": [
   {
    "name": "Phase_Setup",
@@ -52,7 +52,7 @@
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.433333,
-   "duration": 0.966667,
+   "duration": 2.1,
    "track": "Phases"
   },
   {
@@ -65,21 +65,49 @@
   {
    "name": "ElbowClamped",
    "type": "notify",
-   "time": 0.566667,
+   "time": 0.666667,
    "duration": 0,
    "track": "Events"
   },
   {
-   "name": "KneeUp",
+   "name": "Base",
    "type": "notify",
-   "time": 0.733333,
+   "time": 0.766667,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "StepUp",
+   "type": "notify",
+   "time": 1.133333,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "OnTheFeet",
+   "type": "notify",
+   "time": 1.566667,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "GripBroken",
+   "type": "notify",
+   "time": 1.766667,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "CutAway",
+   "type": "notify",
+   "time": 2,
    "duration": 0,
    "track": "Events"
   },
   {
    "name": "Outcome_Fail",
    "type": "notify",
-   "time": 1.3,
+   "time": 2.433333,
    "duration": 0,
    "track": "Flow"
   }
@@ -87,14 +115,14 @@
  "sexes": {
   "Female": {
    "files": {
-    "A": "Pin Series/Arm Bar Fail/Female/T_ArmBar_R_F_A.fbx",
-    "B": "Pin Series/Arm Bar Fail/Female/T_ArmBar_R_F_B.fbx",
-    "notifies": "Pin Series/Arm Bar Fail/Female/T_ArmBar_R_F.notifies.json",
-    "project": "Pin Series/Arm Bar Fail/Female/T_ArmBar_R_F.motion.json"
+    "A": "Pin Series/Arm Bar Fail/Female/T_ArmBarLate_R_F_A.fbx",
+    "B": "Pin Series/Arm Bar Fail/Female/T_ArmBarLate_R_F_B.fbx",
+    "notifies": "Pin Series/Arm Bar Fail/Female/T_ArmBarLate_R_F.notifies.json",
+    "project": "Pin Series/Arm Bar Fail/Female/T_ArmBarLate_R_F.motion.json"
    },
    "fps": 60,
-   "frames": 85,
-   "duration": 1.4,
+   "frames": 153,
+   "duration": 2.5333,
    "boundaryFrame": 26,
    "boundaryTime": 0.4333,
    "phases": [
@@ -108,9 +136,9 @@
     {
      "name": "Defense",
      "startFrame": 26,
-     "endFrame": 84,
+     "endFrame": 152,
      "startTime": 0.4333,
-     "endTime": 1.4
+     "endTime": 2.5333
     }
    ],
    "markers": [
@@ -124,16 +152,44 @@
     {
      "name": "Elbow clamped",
      "kind": "event",
-     "frame": 34,
-     "sourceFrame": 34,
-     "time": 0.5667
+     "frame": 40,
+     "sourceFrame": 40,
+     "time": 0.6667
     },
     {
-     "name": "Knee up",
+     "name": "Base",
      "kind": "event",
-     "frame": 44,
-     "sourceFrame": 44,
-     "time": 0.7333
+     "frame": 46,
+     "sourceFrame": 46,
+     "time": 0.7667
+    },
+    {
+     "name": "Step up",
+     "kind": "event",
+     "frame": 68,
+     "sourceFrame": 68,
+     "time": 1.1333
+    },
+    {
+     "name": "On the feet",
+     "kind": "event",
+     "frame": 94,
+     "sourceFrame": 94,
+     "time": 1.5667
+    },
+    {
+     "name": "Grip broken",
+     "kind": "event",
+     "frame": 106,
+     "sourceFrame": 106,
+     "time": 1.7667
+    },
+    {
+     "name": "Cut away",
+     "kind": "event",
+     "frame": 120,
+     "sourceFrame": 120,
+     "time": 2
     }
    ],
    "contacts": [
@@ -194,9 +250,9 @@
      "targetCharacter": "B",
      "targetBone": "lowerarm_l",
      "startFrame": 18,
-     "endFrame": 44,
+     "endFrame": 42,
      "startTime": 0.3,
-     "endTime": 0.7333,
+     "endTime": 0.7,
      "easeInFrames": 8,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -210,49 +266,161 @@
      "targetCharacter": "B",
      "targetBone": "hand_r",
      "startFrame": 18,
-     "endFrame": 38,
+     "endFrame": 32,
      "startTime": 0.3,
-     "endTime": 0.6333,
+     "endTime": 0.5333,
      "easeInFrames": 8,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
     {
-     "name": "Right hand on upperarm r",
-     "curveName": "hand_r_Right_hand_on_upperarm_r",
+     "name": "Right hand to the waist",
+     "curveName": "hand_r_Right_hand_to_the_waist",
      "type": "grip",
      "character": "A",
      "effector": "hand_r",
      "targetCharacter": "B",
-     "targetBone": "upperarm_r",
-     "startFrame": 44,
-     "endFrame": 84,
-     "startTime": 0.7333,
-     "endTime": 1.4,
+     "targetBone": "pelvis",
+     "startFrame": 42,
+     "endFrame": 44,
+     "startTime": 0.7,
+     "endTime": 0.7333,
+     "easeInFrames": 8,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on spine 01",
+     "curveName": "hand_r_Right_hand_on_spine_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "pelvis",
+     "startFrame": 48,
+     "endFrame": 60,
+     "startTime": 0.8,
+     "endTime": 1,
      "easeInFrames": 4,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
     {
-     "name": "Left hand on lowerarm l",
-     "curveName": "hand_l_Left_hand_on_lowerarm_l",
+     "name": "Left hand on upperarm l",
+     "curveName": "hand_l_Left_hand_on_upperarm_l",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "upperarm_l",
+     "startFrame": 52,
+     "endFrame": 54,
+     "startTime": 0.8667,
+     "endTime": 0.9,
+     "easeInFrames": 2,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand slides to the forearm",
+     "curveName": "hand_l_Left_hand_slides_to_the_forearm",
      "type": "grip",
      "character": "A",
      "effector": "hand_l",
      "targetCharacter": "B",
      "targetBone": "lowerarm_l",
-     "startFrame": 54,
-     "endFrame": 84,
-     "startTime": 0.9,
-     "endTime": 1.4,
+     "startFrame": 60,
+     "endFrame": 62,
+     "startTime": 1,
+     "endTime": 1.0333,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand locked at the waist",
+     "curveName": "hand_l_Left_hand_locked_at_the_waist",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "pelvis",
+     "startFrame": 68,
+     "endFrame": 94,
+     "startTime": 1.1333,
+     "endTime": 1.5667,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand locked at the waist",
+     "curveName": "hand_r_Right_hand_locked_at_the_waist",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "pelvis",
+     "startFrame": 68,
+     "endFrame": 94,
+     "startTime": 1.1333,
+     "endTime": 1.5667,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on the wrist at the waist",
+     "curveName": "hand_r_Right_hand_on_the_wrist_at_the_waist",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "hand_r",
+     "startFrame": 68,
+     "endFrame": 120,
+     "startTime": 1.1333,
+     "endTime": 2,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on the wrist at the waist",
+     "curveName": "hand_l_Left_hand_on_the_wrist_at_the_waist",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_l",
+     "targetCharacter": "A",
+     "targetBone": "hand_l",
+     "startFrame": 78,
+     "endFrame": 94,
+     "startTime": 1.3,
+     "endTime": 1.5667,
      "easeInFrames": 8,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand slipping off the hip",
+     "curveName": "hand_l_Left_hand_slipping_off_the_hip",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "thigh_l",
+     "startFrame": 106,
+     "endFrame": 108,
+     "startTime": 1.7667,
+     "endTime": 1.8,
+     "easeInFrames": 10,
      "easeOutFrames": 8,
      "holdsOrientation": false
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx23i5b975",
+     "id": "ntfmx4n3ut1t",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -270,7 +438,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23i5bh78",
+     "id": "ntfmx4n3utgw",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -286,13 +454,13 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "ArmBar"
+      "technique": "ArmBarLate"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23i5bj79",
+     "id": "ntfmx4n3utlx",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -308,21 +476,21 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "ArmBar"
+      "technique": "ArmBarLate"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23i5bc76",
+     "id": "ntfmx4n3ut5u",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.433333,
-     "duration": 0.966667,
+     "duration": 2.1,
      "frame": 26,
-     "durationFrames": 58,
+     "durationFrames": 126,
      "sourceFrame": 26,
-     "sourceDurationFrames": 58,
+     "sourceDurationFrames": 126,
      "track": "Phases",
      "class": "",
      "payload": {
@@ -332,7 +500,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23i5bf77",
+     "id": "ntfmx4n3ut8v",
      "name": "Branch",
      "type": "notify",
      "time": 0.433333,
@@ -344,21 +512,21 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "ArmBar",
+      "technique": "ArmBarLate",
       "label": "Defense"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23i5bm7a",
+     "id": "ntfmx4n3utpy",
      "name": "ElbowClamped",
      "type": "notify",
-     "time": 0.566667,
+     "time": 0.666667,
      "duration": 0,
-     "frame": 34,
+     "frame": 40,
      "durationFrames": 0,
-     "sourceFrame": 34,
+     "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
      "class": "",
@@ -369,32 +537,104 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i5bp7b",
-     "name": "KneeUp",
+     "id": "ntfmx4n3utrz",
+     "name": "Base",
      "type": "notify",
-     "time": 0.733333,
+     "time": 0.766667,
      "duration": 0,
-     "frame": 44,
+     "frame": 46,
      "durationFrames": 0,
-     "sourceFrame": 44,
+     "sourceFrame": 46,
      "sourceDurationFrames": 0,
      "track": "Events",
      "class": "",
      "payload": {
-      "label": "Knee up"
+      "label": "Base"
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i5bt7c",
+     "id": "ntfmx4n3utv10",
+     "name": "StepUp",
+     "type": "notify",
+     "time": 1.133333,
+     "duration": 0,
+     "frame": 68,
+     "durationFrames": 0,
+     "sourceFrame": 68,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Step up"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx4n3uty11",
+     "name": "OnTheFeet",
+     "type": "notify",
+     "time": 1.566667,
+     "duration": 0,
+     "frame": 94,
+     "durationFrames": 0,
+     "sourceFrame": 94,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "On the feet"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx4n3uu212",
+     "name": "GripBroken",
+     "type": "notify",
+     "time": 1.766667,
+     "duration": 0,
+     "frame": 106,
+     "durationFrames": 0,
+     "sourceFrame": 106,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Grip broken"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx4n3uu713",
+     "name": "CutAway",
+     "type": "notify",
+     "time": 2,
+     "duration": 0,
+     "frame": 120,
+     "durationFrames": 0,
+     "sourceFrame": 120,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Cut away"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx4n3uub14",
      "name": "Outcome_Fail",
      "type": "notify",
-     "time": 1.3,
+     "time": 2.433333,
      "duration": 0,
-     "frame": 78,
+     "frame": 146,
      "durationFrames": 0,
-     "sourceFrame": 78,
+     "sourceFrame": 146,
      "sourceDurationFrames": 0,
      "track": "Flow",
      "class": "",
@@ -404,9 +644,9 @@
       "result": "Fail",
       "winner": "B",
       "winnerRole": "opponent",
-      "next": "Top / Down",
-      "endsOn": "BROKEN",
-      "technique": "ArmBar"
+      "next": "Neutral",
+      "endsOn": "NEUTRAL",
+      "technique": "ArmBarLate"
      },
      "char": null,
      "color": "#f59e0b"
@@ -431,22 +671,22 @@
     }
    },
    "validation": {
-    "intersect": 7,
-    "limit": 1
+    "intersect": 13,
+    "mat": 17
    },
    "retimed": false,
-   "sourceSeconds": 1.4
+   "sourceSeconds": 2.5333
   },
   "Male": {
    "files": {
-    "A": "Pin Series/Arm Bar Fail/Male/T_ArmBar_R_F_A.fbx",
-    "B": "Pin Series/Arm Bar Fail/Male/T_ArmBar_R_F_B.fbx",
-    "notifies": "Pin Series/Arm Bar Fail/Male/T_ArmBar_R_F.notifies.json",
-    "project": "Pin Series/Arm Bar Fail/Male/T_ArmBar_R_F.motion.json"
+    "A": "Pin Series/Arm Bar Fail/Male/T_ArmBarLate_R_F_A.fbx",
+    "B": "Pin Series/Arm Bar Fail/Male/T_ArmBarLate_R_F_B.fbx",
+    "notifies": "Pin Series/Arm Bar Fail/Male/T_ArmBarLate_R_F.notifies.json",
+    "project": "Pin Series/Arm Bar Fail/Male/T_ArmBarLate_R_F.motion.json"
    },
    "fps": 60,
-   "frames": 85,
-   "duration": 1.4,
+   "frames": 153,
+   "duration": 2.5333,
    "boundaryFrame": 26,
    "boundaryTime": 0.4333,
    "phases": [
@@ -460,9 +700,9 @@
     {
      "name": "Defense",
      "startFrame": 26,
-     "endFrame": 84,
+     "endFrame": 152,
      "startTime": 0.4333,
-     "endTime": 1.4
+     "endTime": 2.5333
     }
    ],
    "markers": [
@@ -476,16 +716,44 @@
     {
      "name": "Elbow clamped",
      "kind": "event",
-     "frame": 34,
-     "sourceFrame": 34,
-     "time": 0.5667
+     "frame": 40,
+     "sourceFrame": 40,
+     "time": 0.6667
     },
     {
-     "name": "Knee up",
+     "name": "Base",
      "kind": "event",
-     "frame": 44,
-     "sourceFrame": 44,
-     "time": 0.7333
+     "frame": 46,
+     "sourceFrame": 46,
+     "time": 0.7667
+    },
+    {
+     "name": "Step up",
+     "kind": "event",
+     "frame": 68,
+     "sourceFrame": 68,
+     "time": 1.1333
+    },
+    {
+     "name": "On the feet",
+     "kind": "event",
+     "frame": 94,
+     "sourceFrame": 94,
+     "time": 1.5667
+    },
+    {
+     "name": "Grip broken",
+     "kind": "event",
+     "frame": 106,
+     "sourceFrame": 106,
+     "time": 1.7667
+    },
+    {
+     "name": "Cut away",
+     "kind": "event",
+     "frame": 120,
+     "sourceFrame": 120,
+     "time": 2
     }
    ],
    "contacts": [
@@ -546,9 +814,9 @@
      "targetCharacter": "B",
      "targetBone": "lowerarm_l",
      "startFrame": 18,
-     "endFrame": 44,
+     "endFrame": 42,
      "startTime": 0.3,
-     "endTime": 0.7333,
+     "endTime": 0.7,
      "easeInFrames": 8,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -562,49 +830,161 @@
      "targetCharacter": "B",
      "targetBone": "hand_r",
      "startFrame": 18,
-     "endFrame": 38,
+     "endFrame": 32,
      "startTime": 0.3,
-     "endTime": 0.6333,
+     "endTime": 0.5333,
      "easeInFrames": 8,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
     {
-     "name": "Right hand on upperarm r",
-     "curveName": "hand_r_Right_hand_on_upperarm_r",
+     "name": "Right hand to the waist",
+     "curveName": "hand_r_Right_hand_to_the_waist",
      "type": "grip",
      "character": "A",
      "effector": "hand_r",
      "targetCharacter": "B",
-     "targetBone": "upperarm_r",
-     "startFrame": 44,
-     "endFrame": 84,
-     "startTime": 0.7333,
-     "endTime": 1.4,
+     "targetBone": "pelvis",
+     "startFrame": 42,
+     "endFrame": 44,
+     "startTime": 0.7,
+     "endTime": 0.7333,
+     "easeInFrames": 8,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on spine 01",
+     "curveName": "hand_r_Right_hand_on_spine_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "pelvis",
+     "startFrame": 48,
+     "endFrame": 60,
+     "startTime": 0.8,
+     "endTime": 1,
      "easeInFrames": 4,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
     {
-     "name": "Left hand on lowerarm l",
-     "curveName": "hand_l_Left_hand_on_lowerarm_l",
+     "name": "Left hand on upperarm l",
+     "curveName": "hand_l_Left_hand_on_upperarm_l",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "upperarm_l",
+     "startFrame": 52,
+     "endFrame": 54,
+     "startTime": 0.8667,
+     "endTime": 0.9,
+     "easeInFrames": 2,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand slides to the forearm",
+     "curveName": "hand_l_Left_hand_slides_to_the_forearm",
      "type": "grip",
      "character": "A",
      "effector": "hand_l",
      "targetCharacter": "B",
      "targetBone": "lowerarm_l",
-     "startFrame": 54,
-     "endFrame": 84,
-     "startTime": 0.9,
-     "endTime": 1.4,
+     "startFrame": 60,
+     "endFrame": 62,
+     "startTime": 1,
+     "endTime": 1.0333,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand locked at the waist",
+     "curveName": "hand_l_Left_hand_locked_at_the_waist",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "pelvis",
+     "startFrame": 68,
+     "endFrame": 94,
+     "startTime": 1.1333,
+     "endTime": 1.5667,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand locked at the waist",
+     "curveName": "hand_r_Right_hand_locked_at_the_waist",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "pelvis",
+     "startFrame": 68,
+     "endFrame": 94,
+     "startTime": 1.1333,
+     "endTime": 1.5667,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on the wrist at the waist",
+     "curveName": "hand_r_Right_hand_on_the_wrist_at_the_waist",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "hand_r",
+     "startFrame": 68,
+     "endFrame": 120,
+     "startTime": 1.1333,
+     "endTime": 2,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on the wrist at the waist",
+     "curveName": "hand_l_Left_hand_on_the_wrist_at_the_waist",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_l",
+     "targetCharacter": "A",
+     "targetBone": "hand_l",
+     "startFrame": 78,
+     "endFrame": 94,
+     "startTime": 1.3,
+     "endTime": 1.5667,
      "easeInFrames": 8,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand slipping off the hip",
+     "curveName": "hand_l_Left_hand_slipping_off_the_hip",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "thigh_l",
+     "startFrame": 106,
+     "endFrame": 108,
+     "startTime": 1.7667,
+     "endTime": 1.8,
+     "easeInFrames": 10,
      "easeOutFrames": 8,
      "holdsOrientation": false
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx23i6sv71",
+     "id": "ntfmx4n3vfi1b",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -622,7 +1002,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23i6t574",
+     "id": "ntfmx4n3vfu1e",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -638,13 +1018,13 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "ArmBar"
+      "technique": "ArmBarLate"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23i6t975",
+     "id": "ntfmx4n3vfy1f",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -660,21 +1040,21 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "ArmBar"
+      "technique": "ArmBarLate"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23i6sz72",
+     "id": "ntfmx4n3vfn1c",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.433333,
-     "duration": 0.966667,
+     "duration": 2.1,
      "frame": 26,
-     "durationFrames": 58,
+     "durationFrames": 126,
      "sourceFrame": 26,
-     "sourceDurationFrames": 58,
+     "sourceDurationFrames": 126,
      "track": "Phases",
      "class": "",
      "payload": {
@@ -684,7 +1064,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23i6t273",
+     "id": "ntfmx4n3vfq1d",
      "name": "Branch",
      "type": "notify",
      "time": 0.433333,
@@ -696,21 +1076,21 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "ArmBar",
+      "technique": "ArmBarLate",
       "label": "Defense"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23i6tc76",
+     "id": "ntfmx4n3vg21g",
      "name": "ElbowClamped",
      "type": "notify",
-     "time": 0.566667,
+     "time": 0.666667,
      "duration": 0,
-     "frame": 34,
+     "frame": 40,
      "durationFrames": 0,
-     "sourceFrame": 34,
+     "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
      "class": "",
@@ -721,32 +1101,104 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i6te77",
-     "name": "KneeUp",
+     "id": "ntfmx4n3vg71h",
+     "name": "Base",
      "type": "notify",
-     "time": 0.733333,
+     "time": 0.766667,
      "duration": 0,
-     "frame": 44,
+     "frame": 46,
      "durationFrames": 0,
-     "sourceFrame": 44,
+     "sourceFrame": 46,
      "sourceDurationFrames": 0,
      "track": "Events",
      "class": "",
      "payload": {
-      "label": "Knee up"
+      "label": "Base"
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23i6th78",
+     "id": "ntfmx4n3vga1i",
+     "name": "StepUp",
+     "type": "notify",
+     "time": 1.133333,
+     "duration": 0,
+     "frame": 68,
+     "durationFrames": 0,
+     "sourceFrame": 68,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Step up"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx4n3vgd1j",
+     "name": "OnTheFeet",
+     "type": "notify",
+     "time": 1.566667,
+     "duration": 0,
+     "frame": 94,
+     "durationFrames": 0,
+     "sourceFrame": 94,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "On the feet"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx4n3vgh1k",
+     "name": "GripBroken",
+     "type": "notify",
+     "time": 1.766667,
+     "duration": 0,
+     "frame": 106,
+     "durationFrames": 0,
+     "sourceFrame": 106,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Grip broken"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx4n3vgk1l",
+     "name": "CutAway",
+     "type": "notify",
+     "time": 2,
+     "duration": 0,
+     "frame": 120,
+     "durationFrames": 0,
+     "sourceFrame": 120,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Cut away"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx4n3vgn1m",
      "name": "Outcome_Fail",
      "type": "notify",
-     "time": 1.3,
+     "time": 2.433333,
      "duration": 0,
-     "frame": 78,
+     "frame": 146,
      "durationFrames": 0,
-     "sourceFrame": 78,
+     "sourceFrame": 146,
      "sourceDurationFrames": 0,
      "track": "Flow",
      "class": "",
@@ -756,9 +1208,9 @@
       "result": "Fail",
       "winner": "B",
       "winnerRole": "opponent",
-      "next": "Top / Down",
-      "endsOn": "BROKEN",
-      "technique": "ArmBar"
+      "next": "Neutral",
+      "endsOn": "NEUTRAL",
+      "technique": "ArmBarLate"
      },
      "char": null,
      "color": "#f59e0b"
@@ -783,11 +1235,11 @@
     }
    },
    "validation": {
-    "intersect": 9,
-    "limit": 1
+    "intersect": 16,
+    "mat": 17
    },
    "retimed": false,
-   "sourceSeconds": 1.4
+   "sourceSeconds": 2.5333
   }
  }
 }

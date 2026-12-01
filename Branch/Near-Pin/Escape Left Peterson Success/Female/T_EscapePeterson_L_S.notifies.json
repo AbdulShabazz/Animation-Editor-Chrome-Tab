@@ -8,8 +8,8 @@
  "fps": 60,
  "sourceFps": 60,
  "step": 1,
- "frames": 129,
- "length": 2.133333,
+ "frames": 133,
+ "length": 2.2,
  "skeleton": "SK_Female.fbx",
  "characters": [
   {
@@ -27,13 +27,14 @@
  ],
  "tracks": [
   "Phases",
+  "Windows",
+  "Count",
   "Events",
-  "Flow",
-  "Windows"
+  "Flow"
  ],
  "notifies": [
   {
-   "id": "n000",
+   "id": "ntfmx4moo6m5f",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -51,7 +52,70 @@
    "color": "#5fb878"
   },
   {
-   "id": "n001",
+   "id": "ntfmx4moo6v5i",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.666667,
+   "frame": 0,
+   "durationFrames": 40,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 40,
+   "track": "Windows",
+   "class": "",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "EscapePeterson"
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx4moo7w5k",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0,
+   "duration": 0.816667,
+   "frame": 0,
+   "durationFrames": 49,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 49,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "criteria",
+    "bottom": "A"
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx4moo6y5j",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.266667,
+   "duration": 0.4,
+   "frame": 16,
+   "durationFrames": 24,
+   "sourceFrame": 16,
+   "sourceDurationFrames": 24,
+   "track": "Windows",
+   "class": "",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "EscapePeterson"
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx4moo805l",
    "name": "Bridge",
    "type": "notify",
    "time": 0.4,
@@ -69,15 +133,15 @@
    "color": "#4db6e6"
   },
   {
-   "id": "n002",
+   "id": "ntfmx4moo6p5g",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.666667,
-   "duration": 1.466667,
+   "duration": 1.533333,
    "frame": 40,
-   "durationFrames": 88,
+   "durationFrames": 92,
    "sourceFrame": 40,
-   "sourceDurationFrames": 88,
+   "sourceDurationFrames": 92,
    "track": "Phases",
    "class": "",
    "payload": {
@@ -87,7 +151,7 @@
    "color": "#5fb878"
   },
   {
-   "id": "n003",
+   "id": "ntfmx4moo6t5h",
    "name": "Branch",
    "type": "notify",
    "time": 0.666667,
@@ -99,14 +163,14 @@
    "track": "Flow",
    "class": "",
    "payload": {
-    "label": "Follow-through",
-    "technique": "EscapePeterson"
+    "technique": "EscapePeterson",
+    "label": "Follow-through"
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "n004",
+   "id": "ntfmx4moo845m",
    "name": "Break",
    "type": "notify",
    "time": 0.8,
@@ -124,7 +188,7 @@
    "color": "#4db6e6"
   },
   {
-   "id": "n005",
+   "id": "ntfmx4moo875n",
    "name": "Escape",
    "type": "notify",
    "time": 1.1,
@@ -142,91 +206,44 @@
    "color": "#4db6e6"
   },
   {
-   "id": "n006",
-   "name": "ResponseWindow_A",
-   "type": "state",
-   "time": 1.533333,
-   "duration": 0.6,
-   "frame": 92,
-   "durationFrames": 36,
-   "sourceFrame": 92,
-   "sourceDurationFrames": 36,
-   "track": "Windows",
-   "class": "",
-   "payload": {
-    "decides": "next clip",
-    "opens": "Flat",
-    "role": "performer",
-    "technique": "EscapePeterson",
-    "window": "response",
-    "wrestler": "A"
-   },
-   "char": "A",
-   "color": "#e06c9f"
-  },
-  {
-   "id": "n007",
-   "name": "ResponseWindow_B",
-   "type": "state",
-   "time": 1.533333,
-   "duration": 0.6,
-   "frame": 92,
-   "durationFrames": 36,
-   "sourceFrame": 92,
-   "sourceDurationFrames": 36,
-   "track": "Windows",
-   "class": "",
-   "payload": {
-    "decides": "next clip",
-    "opens": "Flat",
-    "role": "opponent",
-    "technique": "EscapePeterson",
-    "window": "response",
-    "wrestler": "B"
-   },
-   "char": "B",
-   "color": "#e06c9f"
-  },
-  {
-   "id": "n008",
-   "name": "Flat",
+   "id": "ntfmx4moo895o",
+   "name": "Base",
    "type": "notify",
-   "time": 1.533333,
+   "time": 1.6,
    "duration": 0,
-   "frame": 92,
+   "frame": 96,
    "durationFrames": 0,
-   "sourceFrame": 92,
+   "sourceFrame": 96,
    "sourceDurationFrames": 0,
    "track": "Events",
    "class": "",
    "payload": {
-    "label": "Flat"
+    "label": "Base"
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "n009",
+   "id": "ntfmx4moo8b5p",
    "name": "Outcome_Success",
    "type": "notify",
-   "time": 2.033333,
+   "time": 2.1,
    "duration": 0,
-   "frame": 122,
+   "frame": 126,
    "durationFrames": 0,
-   "sourceFrame": 122,
+   "sourceFrame": 126,
    "sourceDurationFrames": 0,
    "track": "Flow",
    "class": "",
    "payload": {
-    "endsOn": "BROKEN (A bottom)",
-    "entry": "Escape Left Peterson Success",
-    "next": "Top / Down",
-    "onTop": "B",
-    "result": "Success",
     "series": "Near-Pin",
-    "technique": "EscapePeterson",
+    "entry": "Escape Left Peterson Success",
+    "result": "Success",
     "winner": "A",
-    "winnerRole": "performer"
+    "winnerRole": "performer",
+    "next": "Top / Down",
+    "endsOn": "TOP (A bottom)",
+    "technique": "EscapePeterson"
    },
    "char": null,
    "color": "#f59e0b"

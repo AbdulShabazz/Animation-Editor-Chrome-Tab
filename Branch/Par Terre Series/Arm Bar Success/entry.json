@@ -3,12 +3,12 @@
  "entry": "Arm Bar Success",
  "png": "Arm Bar Success",
  "inPng": true,
- "next": "Arm Bar Series",
+ "next": "Near-Pin",
  "path": "Par Terre Series/Arm Bar Success",
- "clip": "T_ArmBar_R_S",
- "technique": "ArmBar",
- "title": "Arm bar",
- "source": "moves/pins/ArmBar.mjs",
+ "clip": "T_ArmBarLate_R_S",
+ "technique": "ArmBarLate",
+ "title": "Arm bar, turned late",
+ "source": "moves/pins/ArmBarLate.mjs",
  "family": "pins",
  "kind": "success",
  "side": "R",
@@ -70,11 +70,32 @@
    "track": "Events"
   },
   {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.066667,
+   "duration": 0.066667,
+   "track": "Count"
+  },
+  {
    "name": "Back",
    "type": "notify",
    "time": 1.233333,
    "duration": 0,
    "track": "Events"
+  },
+  {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.366667,
+   "duration": 0.3,
+   "track": "Count"
+  },
+  {
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 1.433333,
+   "duration": 0.233333,
+   "track": "Count"
   },
   {
    "name": "Outcome_Success",
@@ -87,10 +108,10 @@
  "sexes": {
   "Female": {
    "files": {
-    "A": "Par Terre Series/Arm Bar Success/Female/T_ArmBar_R_S_A.fbx",
-    "B": "Par Terre Series/Arm Bar Success/Female/T_ArmBar_R_S_B.fbx",
-    "notifies": "Par Terre Series/Arm Bar Success/Female/T_ArmBar_R_S.notifies.json",
-    "project": "Par Terre Series/Arm Bar Success/Female/T_ArmBar_R_S.motion.json"
+    "A": "Par Terre Series/Arm Bar Success/Female/T_ArmBarLate_R_S_A.fbx",
+    "B": "Par Terre Series/Arm Bar Success/Female/T_ArmBarLate_R_S_B.fbx",
+    "notifies": "Par Terre Series/Arm Bar Success/Female/T_ArmBarLate_R_S.notifies.json",
+    "project": "Par Terre Series/Arm Bar Success/Female/T_ArmBarLate_R_S.motion.json"
    },
    "fps": 60,
    "frames": 101,
@@ -243,13 +264,12 @@
      "targetCharacter": "B",
      "targetBone": "neck",
      "startFrame": 62,
-     "endFrame": 100,
+     "endFrame": 86,
      "startTime": 1.0333,
-     "endTime": 1.6667,
+     "endTime": 1.4333,
      "easeInFrames": 4,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
     },
     {
      "name": "Right hand on thigh r",
@@ -260,18 +280,17 @@
      "targetCharacter": "B",
      "targetBone": "thigh_r",
      "startFrame": 74,
-     "endFrame": 100,
+     "endFrame": 86,
      "startTime": 1.2333,
-     "endTime": 1.6667,
+     "endTime": 1.4333,
      "easeInFrames": 4,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx23ie1ame",
+     "id": "ntfmx4n3xxx8u",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -289,7 +308,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23ie1gmh",
+     "id": "ntfmx4n3xy78x",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -305,13 +324,13 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "ArmBar"
+      "technique": "ArmBarLate"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23ie1imi",
+     "id": "ntfmx4n3xyb8y",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -327,13 +346,13 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "ArmBar"
+      "technique": "ArmBarLate"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23ie1cmf",
+     "id": "ntfmx4n3xy18v",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.433333,
@@ -351,7 +370,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23ie1emg",
+     "id": "ntfmx4n3xy48w",
      "name": "Branch",
      "type": "notify",
      "time": 0.433333,
@@ -363,14 +382,14 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "ArmBar",
+      "technique": "ArmBarLate",
       "label": "Follow-through"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23ie1kmj",
+     "id": "ntfmx4n3xz192",
      "name": "BarLifted",
      "type": "notify",
      "time": 0.566667,
@@ -388,7 +407,27 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23ie1mmk",
+     "id": "ntfmx4n3xys8z",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.066667,
+     "duration": 0.066667,
+     "frame": 64,
+     "durationFrames": 4,
+     "sourceFrame": 64,
+     "sourceDurationFrames": 4,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4n3xz493",
      "name": "Back",
      "type": "notify",
      "time": 1.233333,
@@ -406,7 +445,46 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23ie1oml",
+     "id": "ntfmx4n3xyv90",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.366667,
+     "duration": 0.3,
+     "frame": 82,
+     "durationFrames": 18,
+     "sourceFrame": 82,
+     "sourceDurationFrames": 18,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4n3xyy91",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 1.433333,
+     "duration": 0.233333,
+     "frame": 86,
+     "durationFrames": 14,
+     "sourceFrame": 86,
+     "sourceDurationFrames": 14,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "B"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx4n3xz694",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.566667,
@@ -423,9 +501,9 @@
       "result": "Success",
       "winner": "A",
       "winnerRole": "performer",
-      "next": "Arm Bar Series",
+      "next": "Near-Pin",
       "endsOn": "NEARFALL",
-      "technique": "ArmBar"
+      "technique": "ArmBarLate"
      },
      "char": null,
      "color": "#f59e0b"
@@ -450,17 +528,18 @@
     }
    },
    "validation": {
-    "intersect": 14
+    "intersect": 14,
+    "mat": 19
    },
    "retimed": false,
    "sourceSeconds": 1.6667
   },
   "Male": {
    "files": {
-    "A": "Par Terre Series/Arm Bar Success/Male/T_ArmBar_R_S_A.fbx",
-    "B": "Par Terre Series/Arm Bar Success/Male/T_ArmBar_R_S_B.fbx",
-    "notifies": "Par Terre Series/Arm Bar Success/Male/T_ArmBar_R_S.notifies.json",
-    "project": "Par Terre Series/Arm Bar Success/Male/T_ArmBar_R_S.motion.json"
+    "A": "Par Terre Series/Arm Bar Success/Male/T_ArmBarLate_R_S_A.fbx",
+    "B": "Par Terre Series/Arm Bar Success/Male/T_ArmBarLate_R_S_B.fbx",
+    "notifies": "Par Terre Series/Arm Bar Success/Male/T_ArmBarLate_R_S.notifies.json",
+    "project": "Par Terre Series/Arm Bar Success/Male/T_ArmBarLate_R_S.motion.json"
    },
    "fps": 60,
    "frames": 101,
@@ -613,13 +692,12 @@
      "targetCharacter": "B",
      "targetBone": "neck",
      "startFrame": 62,
-     "endFrame": 100,
+     "endFrame": 86,
      "startTime": 1.0333,
-     "endTime": 1.6667,
+     "endTime": 1.4333,
      "easeInFrames": 4,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
     },
     {
      "name": "Right hand on thigh r",
@@ -630,18 +708,17 @@
      "targetCharacter": "B",
      "targetBone": "thigh_r",
      "startFrame": 74,
-     "endFrame": 100,
+     "endFrame": 86,
      "startTime": 1.2333,
-     "endTime": 1.6667,
+     "endTime": 1.4333,
      "easeInFrames": 4,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx23ijr9mj",
+     "id": "ntfmx4n3yh69o",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -659,7 +736,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23ijrfmm",
+     "id": "ntfmx4n3yhc9r",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -675,13 +752,13 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "ArmBar"
+      "technique": "ArmBarLate"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23ijrhmn",
+     "id": "ntfmx4n3yhf9s",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -697,13 +774,13 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "ArmBar"
+      "technique": "ArmBarLate"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23ijrbmk",
+     "id": "ntfmx4n3yh89p",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.433333,
@@ -721,7 +798,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23ijrdml",
+     "id": "ntfmx4n3yha9q",
      "name": "Branch",
      "type": "notify",
      "time": 0.433333,
@@ -733,14 +810,14 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "ArmBar",
+      "technique": "ArmBarLate",
       "label": "Follow-through"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23ijrimo",
+     "id": "ntfmx4n3yhx9w",
      "name": "BarLifted",
      "type": "notify",
      "time": 0.566667,
@@ -758,7 +835,27 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23ijrkmp",
+     "id": "ntfmx4n3yhr9t",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.066667,
+     "duration": 0.083333,
+     "frame": 64,
+     "durationFrames": 5,
+     "sourceFrame": 64,
+     "sourceDurationFrames": 5,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4n3yi09x",
      "name": "Back",
      "type": "notify",
      "time": 1.233333,
@@ -776,7 +873,46 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23ijrmmq",
+     "id": "ntfmx4n3yht9u",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.35,
+     "duration": 0.316667,
+     "frame": 81,
+     "durationFrames": 19,
+     "sourceFrame": 81,
+     "sourceDurationFrames": 19,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4n3yhv9v",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 1.433333,
+     "duration": 0.233333,
+     "frame": 86,
+     "durationFrames": 14,
+     "sourceFrame": 86,
+     "sourceDurationFrames": 14,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "B"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx4n3yi29y",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.566667,
@@ -793,9 +929,9 @@
       "result": "Success",
       "winner": "A",
       "winnerRole": "performer",
-      "next": "Arm Bar Series",
+      "next": "Near-Pin",
       "endsOn": "NEARFALL",
-      "technique": "ArmBar"
+      "technique": "ArmBarLate"
      },
      "char": null,
      "color": "#f59e0b"
@@ -820,7 +956,8 @@
     }
    },
    "validation": {
-    "intersect": 12
+    "intersect": 11,
+    "mat": 19
    },
    "retimed": false,
    "sourceSeconds": 1.6667

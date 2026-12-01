@@ -82,6 +82,8 @@ The library uses these notifies. Keep them so that the game can treat all clips 
 | `Flow` | `Branch` | On the boundary frame |
 | `Flow` | `Outcome_Success`, `Outcome_Fail`, `Outcome_ScrapSuccess`, `Outcome_ScrapFail`, `Outcome_Scrap`, `Outcome_Done` | 6 frames before the last frame. Payload: `{"series": "…", "entry": "…", "result": "…", "winner": "A", "winnerRole": "performer", "next": "Top / Down", "endsOn": "TOP"}` |
 | `Events` | One per event, for example `Grip`, `LevelChange`, `Lift`, `Impact`, `Mat`, `Exposure`, `Control`, `Break`, `Fall`, `Whistle` | On the frame of the event |
+| `Count` | `NearFall_Criteria` (state, **Wrestler** = All wrestlers) | Where the wrestler on the bottom is inside the near-fall criteria (high bridge or both elbows; one shoulder or the head on the mat and the other shoulder at 45 degrees or less; both shoulders within 4 inches of the mat). Payload: `{"count": "criteria", "bottom": "B"}` |
+| `Count` | `Shoulders_Down` (state, **Wrestler** = All wrestlers) | Every frame on which both shoulders of the bottom wrestler are flat on the mat. Payload: `{"count": "down", "bottom": "B"}` |
 
 A is the left character and performs the named technique. Success is A's (`"winner": "A"`), Fail is B's
 (`"winner": "B"`). Where Fail and Success of a move lead to the same place, the winner ends on top.
@@ -91,7 +93,23 @@ To move a window, drag the state or its end on the NOTIFY row; both must close o
 Success and the Fail clip are identical up to it. A move written as a text file can set its own windows with
 `window: { A: [0, 20], B: [8, 20] }` (frames of the file, 30 per second).
 
-In Unreal the tracks arrive as `ME_Phases`, `ME_Windows`, `ME_Flow` and `ME_Events`.
+A clip without a boundary that goes on to another clip (a continuation clip, such as the rungs of the near-fall ladder
+in `Branch/Near-Pin/`) has both windows too: they open on its first frame and close where the clip can no longer be
+answered (the `Settle` event of a rung; in a looping tie, 0.1 s before the end, so they reopen on every pass). Give
+them the payload `{"window": "continuation", "wrestler": "A", "role":
+"performer", "closes": "Settle", "next": "Near Fall 3 Points"}` (for B: `"wrestler": "B", "role": "opponent"`). In a
+text file: `window: { A: [0, 60], B: [0, 60] }` on a `single`.
+
+The `Count` states carry what the referee counts, not points: the game adds up uninterrupted `NearFall_Criteria`
+time for near-fall points and uninterrupted `Shoulders_Down` time for the fall (1 s), across the seams of clips. Set
+`"bottom"` to the wrestler on his back (A in a clip performed from underneath). No sequence other than a fall may show
+the shoulders flat for 1 s in a row, across seams included. In a clip that leads into a ladder (a turn or a throw into
+the near fall), add `"scored": false` to the `NearFall_Criteria` payload: the points start with the first rung. In a text file:
+`count: { criteria: [[0, 75]], down: [[60, 75]] }`, or `down: 'auto'` to have the export measure the flat frames of each
+sex (both shoulder joints at most 18 cm above the mat, 17 cm female), or per branch of a move
+`count: { bottom: 'A', down: 'auto', S: {...}, F: {...} }`.
+
+In Unreal the tracks arrive as `ME_Phases`, `ME_Windows`, `ME_Flow`, `ME_Events` and `ME_Count`.
 
 ## 6. Export into the proper folder
 

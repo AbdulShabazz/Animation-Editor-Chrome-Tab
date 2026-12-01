@@ -29,11 +29,12 @@
   "Phases",
   "Windows",
   "Flow",
-  "Events"
+  "Events",
+  "Count"
  ],
  "notifies": [
   {
-   "id": "ntfmx23iey4m5",
+   "id": "ntfmx4n58bw63",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -51,7 +52,7 @@
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx23ieyam8",
+   "id": "ntfmx4n58c466",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -73,7 +74,7 @@
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx23ieycm9",
+   "id": "ntfmx4n58c667",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.2,
@@ -95,7 +96,7 @@
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx23iey6m6",
+   "id": "ntfmx4n58bz64",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.5,
@@ -113,7 +114,7 @@
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx23iey9m7",
+   "id": "ntfmx4n58c165",
    "name": "Branch",
    "type": "notify",
    "time": 0.5,
@@ -132,7 +133,7 @@
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx23ieyema",
+   "id": "ntfmx4n58cu6a",
    "name": "ReverseLock",
    "type": "notify",
    "time": 0.5,
@@ -150,7 +151,7 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23ieygmb",
+   "id": "ntfmx4n58cw6b",
    "name": "Lift",
    "type": "notify",
    "time": 0.866667,
@@ -168,7 +169,7 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23ieyimc",
+   "id": "ntfmx4n58cz6c",
    "name": "Throw",
    "type": "notify",
    "time": 1.033333,
@@ -186,7 +187,27 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23ieykmd",
+   "id": "ntfmx4n58cm68",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.15,
+   "duration": 0.416667,
+   "frame": 69,
+   "durationFrames": 25,
+   "sourceFrame": 69,
+   "sourceDurationFrames": 25,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx4n58d26d",
    "name": "BackOnTheMat",
    "type": "notify",
    "time": 1.2,
@@ -204,7 +225,7 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23ieymme",
+   "id": "ntfmx4n58d56e",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 1.466667,
@@ -227,6 +248,25 @@
    },
    "char": null,
    "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx4n58cp69",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 1.55,
+   "duration": 0.016667,
+   "frame": 93,
+   "durationFrames": 1,
+   "sourceFrame": 93,
+   "sourceDurationFrames": 1,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "down",
+    "bottom": "B"
+   },
+   "char": null,
+   "color": "#e05252"
   }
  ]
 }

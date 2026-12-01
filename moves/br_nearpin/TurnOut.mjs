@@ -31,13 +31,17 @@ const B_OFF = M(NF_B, { base: [-36, -66], pel: [0, 0, 31], pitch: 77, head: -22 
 
 export default move({
   id: 'TurnOut', name: 'Turn out', side: 'R', from: 'NEARFALL (A bottom)', to: 'TOP (A bottom)', failTo: 'NEARFALL (A bottom)', actor: 'A',
+  // A is the wrestler on the back. Success: criteria until A turns past 45 degrees over the far shoulder; Fail: the
+  // shoulders are pulled back, inside the criteria to the end
+  // (down, measured on the export: the first frames, and in the Fail the last 0.25 to 0.3 s)
+  count: { bottom: 'A', down: 'auto', S: { criteria: [[0, 23]] }, F: { criteria: [[0, 70]] } },
   setup: [
     [0, NF_A, NF_B],
-    // the near hand goes down between the bodies to the hip
-    [4, D(NF_A, { head: 0, hyaw: 10, hR: [40, 44, 22] }), null, { ease: 'out' }],
+    // the near hand goes down between the bodies to the hip; the hips already turn away (the near shoulder comes off the mat)
+    [4, D(NF_A, { twist: 187, head: 0, hyaw: 10, hR: [40, 44, 22] }), null, { ease: 'out' }],
     [6, null, D(NF_B, { pel: [1, 0, 29], pitch: 77, head: -26 })],
-    [7, M(NF_A, { hyaw: 15, hR: POST, eR: E_POST }, { fL: step(A_FL0, A_FL), fR: A_FR }), null],
-    [11, M(NF_A, { pel: [0, 0, 17], hyaw: 20, hR: POST, eR: E_POST, hL: [56, -40, 20] }, { fL: A_FL, fR: A_FR }), null],
+    [7, M(NF_A, { twist: 188, hyaw: 15, hR: POST, eR: E_POST }, { fL: step(A_FL0, A_FL), fR: A_FR }), null],
+    [11, M(NF_A, { pel: [0, 0, 17], twist: 188, hyaw: 20, hR: POST, eR: E_POST, hL: [56, -40, 20] }, { fL: A_FL, fR: A_FR }), null],
     // B sinks; the straight arm holds his hips off and they slide back
     [12, null, D(NF_B, { pel: [1, 0, 28], pitch: 76, head: -24 })],
     [15, M(NF_A, { base: [0, 3], yaw: 183, pel: [0, 0, 17], twist: 190, spine: -4, head: 0, hyaw: 25, hR: POST, eR: E_POST, hL: [52, -46, 16] }, { fL: A_FL, fR: A_FR }), null],
@@ -79,13 +83,13 @@ export default move({
     [34, null, M(NF_B, { base: [-32, -62], pel: [7, 0, 32], pitch: 76, head: -24, hL: HOOK, eL: E_HOOK, hR: NEAR_HIP }, HIPS)],
     [36, M(NF_A, { base: [0, 4], yaw: 183, pel: [0, 0, 17], twist: 198, spine: -4, head: 0, hyaw: 0, hR: [44, 38, 14], eR: [0.2, 1, -0.3], hL: [50, -30, 30] }, { fL: A_FL, fR: A_FR }), null],
     [40, null, M(NF_B, { base: [-33, -62], pel: [4, 0, 32], pitch: 76, head: -24, hL: HOOK, eL: E_HOOK, hR: NEAR_HIP }, HIPS)],
-    // flat again
-    [43, M(NF_A, { base: [0, 1], yaw: 181, pel: [0, 0, 15], twist: 182, spine: -2, head: 6, hR: [48, 36, 22], eR: [0.2, 1, -0.3], hL: [52, -34, 28] }, { fL: A_FL, fR: A_FR }), null, { ease: 'out' }],
+    // nearly flat again
+    [43, M(NF_A, { base: [0, 1], yaw: 181, pel: [0, 0, 15], twist: 186, spine: -2, head: 6, hR: [48, 36, 22], eR: [0.2, 1, -0.3], hL: [52, -34, 28] }, { fL: A_FL, fR: A_FR }), null, { ease: 'out' }],
     [47, null, M(NF_B, { base: [-35, -62], pel: [1, 0, 29], pitch: 76, head: -24, hL: HOOK, eL: E_HOOK, hR: THIGH([12, 9, 6]) }, { fL: step(HIPS.fL, B_FL0, 5), fR: HIPS.fR })],
-    // A pushes under the armpit and bucks once more; B lets the hooked arm go and takes the head again
-    [51, M(NF_A, { pel: [0, 0, 18], pitch: 85, spine: -8, head: -4, hR: [50, 34, 28], hL: [54, -40, 24] }, { fL: step(A_FL, A_FL0, 6), fR: A_FR }), null],
+    // A pushes under the armpit, bucks and turns away once more; B lets the hooked arm go and takes the head again, and A is flat only at the end
+    [51, M(NF_A, { pel: [0, 0, 18], pitch: 85, twist: 189, spine: -8, head: -4, hR: [50, 34, 28], hL: [54, -40, 24] }, { fL: step(A_FL, A_FL0, 6), fR: A_FR }), null],
     [54, null, M(NF_B, { base: [-35, -62], pel: [1, 0, 30], pitch: 77, head: -26, hL: NECK([-6, 6, 2]), hR: THIGH([12, 10, 5]) }, { fL: B_FL0, fR: step(HIPS.fR, B_FR0, 5) })],
-    [58, D(NF_A, { pel: [0, 0, 15], spine: -2, head: 8, hR: [50, 34, 28] }), null],
+    [58, D(NF_A, { pel: [0, 0, 15], twist: 187, spine: -2, head: 8, hR: [50, 34, 28] }), null],
     [62, null, D(NF_B, { pel: [1, 0, 30], pitch: 78, head: -28, hL: NECK([-6, 7, 0]), hR: THIGH([12, 10, 5]) })],
     [64, D(NF_A, { pel: [0, 0, 16], spine: -4, head: 4 }), null],
     [70, NF_A, NF_B, { ease: 'out' }],

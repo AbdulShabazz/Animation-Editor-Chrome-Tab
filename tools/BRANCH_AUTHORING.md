@@ -67,6 +67,35 @@ The export adds two notify states, `BranchWindow_A` and `BranchWindow_B`: the fr
 wrestler can still decide the branch. Both close on the boundary. By default A's opens on frame 0 and B's at 40 % of the
 setup. A spec can set its own with `window: { A: [from, to], B: [from, to] }` (frames of the spec); `to` is the boundary.
 
+A `single` that continues into another clip (the rungs of the near-fall ladder in `moves/br_nearpin/`) has no boundary;
+its `window` alone gives both states. Each closes on its `to` frame (the payload names the mark on that frame in
+`closes`, and `next` the clip that follows when nobody responds). A `single` without `window` has no windows.
+
+## Count states
+
+Clips with back exposure carry `count: { criteria: [[from, to], ...], down: [[from, to], ...] }` (frames of the spec;
+`bottom: 'A'` when A is the wrestler on the back, B otherwise). The export writes them on the notify track `Count`:
+`NearFall_Criteria` where the bottom wrestler is inside the near-fall criteria (high bridge or both elbows; one shoulder
+or the head on the mat and the other shoulder at 45 degrees or less; both shoulders within 4 inches of the mat), and
+`Shoulders_Down` where both shoulders are held to the mat. A `move` can give them per branch:
+`count: { bottom: 'A', S: { criteria: [...] }, F: { criteria: [...] } }`. A state runs from `from` to `to`, where `to` is
+the first frame on which the condition no longer holds (or the last frame).
+
+`down: 'auto'` (used by every clip of the near-fall ladders) lets the export measure the shoulders on the baked 60 fps
+clip of each sex: a frame is flat when both shoulder joints (`upperarm_l`, `upperarm_r`) of the bottom wrestler are at
+most 18 cm above the mat (17 cm on the female rig; NEARFALL has them at 15.9 cm) with the chest facing up (60 degrees or
+less from the ceiling). The states then show exactly what the clip shows. `criteria: 'auto'` measures the criteria the
+same way: not facing the mat, and both shoulders within 25 cm of the mat (24 cm female), or the lower shoulder on the
+mat with the line of the shoulders at 45 degrees or less, or the chest at 45 degrees or less with the head on the mat.
+
+A clip that leads into a ladder (its entry's `next` is Near-Pin or a hold's `Near Fall 2 Points`) and has no `count` of
+its own gets `{ down: 'auto', criteria: 'auto' }` from the export, with `bottom` from its end position, and its
+`NearFall_Criteria` carry `scored: false`: the near-fall points start with the first rung. A clip that ends on a hold
+whose grips are written as `O(...)` should start those grips afresh on its last key (a grip keeps the offset of the first
+key of its run): give the key before the last a hair-different offset, as `ENDRUN` in `moves/throws/Hiplock.mjs` does. The game adds up contiguous `Shoulders_Down` time across clips, so no sequence other than a fall may show the
+shoulders flat for 1 s: a clip that can follow a near fall lifts a shoulder within about 0.3 s, and a clip that leads
+back into the ladder ends with at most about 0.4 s flat.
+
 ## Files
 
 - Write your specs to `moves/<your family>/<Id>.mjs`; the file name equals the `id`. Use exactly the ids of your task.

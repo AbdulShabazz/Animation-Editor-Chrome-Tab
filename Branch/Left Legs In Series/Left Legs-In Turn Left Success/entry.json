@@ -84,6 +84,13 @@
    "track": "Events"
   },
   {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.833333,
+   "duration": 0.066667,
+   "track": "Count"
+  },
+  {
    "name": "Mat",
    "type": "notify",
    "time": 1.966667,
@@ -91,11 +98,32 @@
    "track": "Events"
   },
   {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 2.133333,
+   "duration": 0.533333,
+   "track": "Count"
+  },
+  {
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 2.2,
+   "duration": 0.033333,
+   "track": "Count"
+  },
+  {
    "name": "Outcome_Success",
    "type": "notify",
    "time": 2.566667,
    "duration": 0,
    "track": "Flow"
+  },
+  {
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 2.616667,
+   "duration": 0.05,
+   "track": "Count"
   }
  ],
  "sexes": {
@@ -255,13 +283,12 @@
      "targetCharacter": "B",
      "targetBone": "neck",
      "startFrame": 104,
-     "endFrame": 160,
+     "endFrame": 132,
      "startTime": 1.7333,
-     "endTime": 2.6667,
+     "endTime": 2.2,
      "easeInFrames": 4,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
     },
     {
      "name": "Left hand on thigh r",
@@ -272,18 +299,49 @@
      "targetCharacter": "B",
      "targetBone": "thigh_l",
      "startFrame": 118,
-     "endFrame": 160,
+     "endFrame": 132,
      "startTime": 1.9667,
-     "endTime": 2.6667,
+     "endTime": 2.2,
      "easeInFrames": 6,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on neck 01",
+     "curveName": "hand_r_Right_hand_on_neck_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "neck",
+     "startFrame": 146,
+     "endFrame": 148,
+     "startTime": 2.4333,
+     "endTime": 2.4667,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on thigh r",
+     "curveName": "hand_l_Left_hand_on_thigh_r",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "thigh_l",
+     "startFrame": 146,
+     "endFrame": 148,
+     "startTime": 2.4333,
+     "endTime": 2.4667,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx23iaz6gh",
+     "id": "ntfmx4n3x3g68",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -301,7 +359,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23iazdgk",
+     "id": "ntfmx4n3x3o6b",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -323,7 +381,7 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23iazfgl",
+     "id": "ntfmx4n3x3r6c",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.3,
@@ -345,7 +403,7 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23iaz9gi",
+     "id": "ntfmx4n3x3i69",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.733333,
@@ -363,7 +421,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23iazbgj",
+     "id": "ntfmx4n3x3l6a",
      "name": "Branch",
      "type": "notify",
      "time": 0.733333,
@@ -382,7 +440,7 @@
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23iazigm",
+     "id": "ntfmx4n3x4o6h",
      "name": "ArmThrough",
      "type": "notify",
      "time": 0.866667,
@@ -400,7 +458,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iazkgn",
+     "id": "ntfmx4n3x4r6i",
      "name": "LegsOut",
      "type": "notify",
      "time": 1.1,
@@ -418,7 +476,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iazngo",
+     "id": "ntfmx4n3x4t6j",
      "name": "Exposure",
      "type": "notify",
      "time": 1.633333,
@@ -436,7 +494,27 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iazpgp",
+     "id": "ntfmx4n3x4c6d",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.833333,
+     "duration": 0.066667,
+     "frame": 110,
+     "durationFrames": 4,
+     "sourceFrame": 110,
+     "sourceDurationFrames": 4,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4n3x4w6k",
      "name": "Mat",
      "type": "notify",
      "time": 1.966667,
@@ -454,7 +532,46 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23iazrgq",
+     "id": "ntfmx4n3x4g6e",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 2.133333,
+     "duration": 0.533333,
+     "frame": 128,
+     "durationFrames": 32,
+     "sourceFrame": 128,
+     "sourceDurationFrames": 32,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4n3x4j6f",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 2.2,
+     "duration": 0.033333,
+     "frame": 132,
+     "durationFrames": 2,
+     "sourceFrame": 132,
+     "sourceDurationFrames": 2,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "B"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx4n3x4z6l",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.566667,
@@ -477,6 +594,25 @@
      },
      "char": null,
      "color": "#f59e0b"
+    },
+    {
+     "id": "ntfmx4n3x4l6g",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 2.616667,
+     "duration": 0.05,
+     "frame": 157,
+     "durationFrames": 3,
+     "sourceFrame": 157,
+     "sourceDurationFrames": 3,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "B"
+     },
+     "char": null,
+     "color": "#e05252"
     }
    ],
    "start": {
@@ -498,6 +634,7 @@
     }
    },
    "validation": {
+    "mat": 17,
     "intersect": 12
    },
    "retimed": false,
@@ -659,13 +796,12 @@
      "targetCharacter": "B",
      "targetBone": "neck",
      "startFrame": 104,
-     "endFrame": 160,
+     "endFrame": 132,
      "startTime": 1.7333,
-     "endTime": 2.6667,
+     "endTime": 2.2,
      "easeInFrames": 4,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
     },
     {
      "name": "Left hand on thigh r",
@@ -676,18 +812,49 @@
      "targetCharacter": "B",
      "targetBone": "thigh_l",
      "startFrame": 118,
-     "endFrame": 160,
+     "endFrame": 132,
      "startTime": 1.9667,
-     "endTime": 2.6667,
+     "endTime": 2.2,
      "easeInFrames": 6,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on neck 01",
+     "curveName": "hand_r_Right_hand_on_neck_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "neck",
+     "startFrame": 146,
+     "endFrame": 148,
+     "startTime": 2.4333,
+     "endTime": 2.4667,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on thigh r",
+     "curveName": "hand_l_Left_hand_on_thigh_r",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "thigh_l",
+     "startFrame": 146,
+     "endFrame": 148,
+     "startTime": 2.4333,
+     "endTime": 2.4667,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx23if0jhb",
+     "id": "ntfmx4n3x875n",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -705,7 +872,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23if0phe",
+     "id": "ntfmx4n3x8e5q",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -727,7 +894,7 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23if0rhf",
+     "id": "ntfmx4n3x8h5r",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.3,
@@ -749,7 +916,7 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx23if0lhc",
+     "id": "ntfmx4n3x8a5o",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.733333,
@@ -767,7 +934,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx23if0nhd",
+     "id": "ntfmx4n3x8c5p",
      "name": "Branch",
      "type": "notify",
      "time": 0.733333,
@@ -786,7 +953,7 @@
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx23if0uhg",
+     "id": "ntfmx4n3x9c5w",
      "name": "ArmThrough",
      "type": "notify",
      "time": 0.866667,
@@ -804,7 +971,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23if0whh",
+     "id": "ntfmx4n3x9e5x",
      "name": "LegsOut",
      "type": "notify",
      "time": 1.1,
@@ -822,7 +989,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23if0yhi",
+     "id": "ntfmx4n3x9h5y",
      "name": "Exposure",
      "type": "notify",
      "time": 1.633333,
@@ -840,7 +1007,27 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23if10hj",
+     "id": "ntfmx4n3x915s",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.833333,
+     "duration": 0.066667,
+     "frame": 110,
+     "durationFrames": 4,
+     "sourceFrame": 110,
+     "sourceDurationFrames": 4,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4n3x9j5z",
      "name": "Mat",
      "type": "notify",
      "time": 1.966667,
@@ -858,7 +1045,46 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx23if12hk",
+     "id": "ntfmx4n3x945t",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 2.1,
+     "duration": 0.566667,
+     "frame": 126,
+     "durationFrames": 34,
+     "sourceFrame": 126,
+     "sourceDurationFrames": 34,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx4n3x975u",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 2.2,
+     "duration": 0.083333,
+     "frame": 132,
+     "durationFrames": 5,
+     "sourceFrame": 132,
+     "sourceDurationFrames": 5,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "B"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx4n3x9m60",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.566667,
@@ -881,6 +1107,25 @@
      },
      "char": null,
      "color": "#f59e0b"
+    },
+    {
+     "id": "ntfmx4n3x995v",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 2.583333,
+     "duration": 0.083333,
+     "frame": 155,
+     "durationFrames": 5,
+     "sourceFrame": 155,
+     "sourceDurationFrames": 5,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "B"
+     },
+     "char": null,
+     "color": "#e05252"
     }
    ],
    "start": {
@@ -902,7 +1147,8 @@
     }
    },
    "validation": {
-    "intersect": 12
+    "mat": 17,
+    "intersect": 13
    },
    "retimed": false,
    "sourceSeconds": 2.6667

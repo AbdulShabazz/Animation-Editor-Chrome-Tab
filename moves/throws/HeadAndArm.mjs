@@ -3,6 +3,11 @@
 // landing in the headlock with the chest on B's chest, then settles across him into the near fall.
 // Defense: B lowers the level, ducks the head out the back of the arm and comes behind; ends in rear standing with B in control.
 import { move, D, O } from '../../tools/dsl.mjs';
+
+// The grips of NEARFALL on the key before the last are a hair off the hold's own offsets, so that the last key starts them
+// afresh and the clip ends exactly on NEARFALL (a grip keeps the offset of the first key of its run; 2026-12-01).
+const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.off) === '6,-8,-2' ? { hL: { ...p.hL, off: [6, -8, -1] } } : {}),
+  ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { state } from '../../tools/poses_base.mjs';
 import { TA, TB, PA, PB, air, mat, grip, SLAM_B, ARCH_B, COVER_A } from './poses.mjs';
 
@@ -64,7 +69,7 @@ export default move({
     [31, mat({ ...aHead, hR: lock(bHeld) }, { ...headFeet, hL: [94, 30, 8] }), bHeld, { ease: 'out' }],
     // B bridges into him to turn the headlock; A rides it, lets go of the head and turns across the chest
     [37, mat({ ...aHead, pel: [0, 0, 40], pitch: 54, hR: lock(ARCH_B) }, { ...headFeet, hL: [88, 28, 22] }), D(ARCH_B, { hR: [56, 50, 16] })],
-    [42, D(COVER_A, { base: [37, 54], yaw: -70 }), D(PB, { pel: [0, 0, 22], spine: -10 })],
+    [42, ENDRUN(D(COVER_A, { base: [37, 54], yaw: -70 })), D(PB, { pel: [0, 0, 22], spine: -10 })],
     [48, PA, PB, { ease: 'out' }],
   ],
   defense: [

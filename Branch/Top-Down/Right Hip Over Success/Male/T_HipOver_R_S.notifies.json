@@ -29,11 +29,12 @@
   "Phases",
   "Windows",
   "Events",
-  "Flow"
+  "Flow",
+  "Count"
  ],
  "notifies": [
   {
-   "id": "ntfmx23iiccld",
+   "id": "ntfmx4n3ybj91",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -51,7 +52,7 @@
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx23iicmlg",
+   "id": "ntfmx4n3ybs94",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -73,7 +74,7 @@
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx23iicplh",
+   "id": "ntfmx4n3ybv95",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.3,
@@ -95,7 +96,7 @@
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx23iicsli",
+   "id": "ntfmx4n3yd29b",
    "name": "Grip",
    "type": "notify",
    "time": 0.366667,
@@ -113,7 +114,7 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23iicgle",
+   "id": "ntfmx4n3ybm92",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.733333,
@@ -131,7 +132,7 @@
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx23iicilf",
+   "id": "ntfmx4n3ybp93",
    "name": "Branch",
    "type": "notify",
    "time": 0.733333,
@@ -150,7 +151,7 @@
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx23iicvlj",
+   "id": "ntfmx4n3yd49c",
    "name": "Lift",
    "type": "notify",
    "time": 0.866667,
@@ -168,7 +169,7 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23iicylk",
+   "id": "ntfmx4n3yd69d",
    "name": "Exposure",
    "type": "notify",
    "time": 1.133333,
@@ -186,7 +187,46 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23iid1ll",
+   "id": "ntfmx4n3ycq96",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.3,
+   "duration": 0.466667,
+   "frame": 78,
+   "durationFrames": 28,
+   "sourceFrame": 78,
+   "sourceDurationFrames": 28,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx4n3ycy99",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 1.35,
+   "duration": 0.166667,
+   "frame": 81,
+   "durationFrames": 10,
+   "sourceFrame": 81,
+   "sourceDurationFrames": 10,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "down",
+    "bottom": "B"
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx4n3yd89e",
    "name": "Mat",
    "type": "notify",
    "time": 1.4,
@@ -204,7 +244,7 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23iid4lm",
+   "id": "ntfmx4n3yda9f",
    "name": "Control",
    "type": "notify",
    "time": 1.666667,
@@ -222,7 +262,66 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx23iid7ln",
+   "id": "ntfmx4n3yct97",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.9,
+   "duration": 0.083333,
+   "frame": 114,
+   "durationFrames": 5,
+   "sourceFrame": 114,
+   "sourceDurationFrames": 5,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx4n3ycv98",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 2.066667,
+   "duration": 0.466667,
+   "frame": 124,
+   "durationFrames": 28,
+   "sourceFrame": 124,
+   "sourceDurationFrames": 28,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx4n3yd09a",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 2.366667,
+   "duration": 0.166667,
+   "frame": 142,
+   "durationFrames": 10,
+   "sourceFrame": 142,
+   "sourceDurationFrames": 10,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "down",
+    "bottom": "B"
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx4n3ydd9g",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 2.433333,
@@ -239,7 +338,7 @@
     "result": "Success",
     "winner": "A",
     "winnerRole": "performer",
-    "next": "Right Hip Over Series",
+    "next": "Right Hip Over Near Fall 2 Points",
     "endsOn": "HIPOVER_HOLD",
     "technique": "HipOver"
    },

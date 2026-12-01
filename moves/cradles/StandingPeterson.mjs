@@ -48,7 +48,9 @@ export default move({
     [27, DW(PA, { base: [30, 60], yaw: -98, pel: [0, 0, 40], pitch: 68, twist: 40, head: -30, kR: [0.3, -0.6, -0.3] }, { hL: [56, -2, 42], fL: [54, 112, 12], fR: [8, 106, 12] }), null],
     // B bridges and kicks to turn out; A rides it chest to chest
     [32, D(BRIDGE_A, { pel: [-6, 0, 42], pitch: 66, head: -36 }), BRIDGE_B],
-    [38, D(PA, { pel: [-2, 0, 33], pitch: 77, head: -24 }), D(PB, { pel: [0, 0, 15], spine: -2, hL: [52, -56, 14], hR: [50, 50, 16] }), { easeB: 'out' }],
+    // (A's grips a hair off the hold's own offsets, so the last key starts the hold's grips afresh and the clip ends exactly
+    // on NEARFALL: a grip keeps the offset of the first key of its run; 2026-12-01)
+    [38, D(PA, { pel: [-2, 0, 33], pitch: 77, head: -24, hL: O('neck_01', [6, -8, -1]), hR: O('thigh_r', [-12, -10, 7]) }), D(PB, { pel: [0, 0, 15], spine: -2, hL: [52, -56, 14], hR: [50, 50, 16] }), { easeB: 'out' }],
     [44, PA, PB, { ease: 'out' }],
   ],
   defense: [

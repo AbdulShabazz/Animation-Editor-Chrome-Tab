@@ -1630,7 +1630,7 @@ length, end position and winner. `Branch/WALKTHROUGH.md` shows how to load, crea
 | `Branch/<Series>/<Move>/` | One entry of the tree. Names follow the PNG; `/` becomes `-` and the apostrophe is dropped. Series that the PNG nests (the four Fireman's series, the four Head Chancery series) are folders inside their series, and outcomes that the PNG nests under a move are folders inside that move. |
 | `…/<Move>/Male/`, `…/Female/` | `<clip>_A.fbx` (the wrestler who performs the technique), `<clip>_B.fbx` (the opponent), `<clip>.notifies.json` (the notifies sidecar) and `<clip>.motion.json` (the editable project). |
 | `…/<Move>/sheet.png`, `entry.json` | Eight frames of the male clip, and the record of the entry: source file, side, start and end position, timing, notifies, validation counts per sex. |
-| `Branch/Match Flow/` | The clips around the wrestling: Warmup, the walk to the starting line, Neutral, Out of Bounds, Clock Expires, Stalemate, Pinfall, Tech Fall, and the result. |
+| `Branch/Match Flow/` | The clips around the wrestling: Warmup, the walk to the starting line (the Top / Down starts with the 1 s set and the whistle), Neutral, Out of Bounds, Clock Expires, Stalemate, the two looping ties (Tie Loop Top-Down, Tie Loop Neutral), Pinfall, Tech Fall, and the result. |
 | `Branch/Not in the branch/` | Clips of the set that the PNG does not name: whole techniques, and the other side of a sided technique that the PNG lists without a side. |
 | `Branch/Mirror images/` | The mirror image of every technique that has no side. |
 | `Branch/Game originals/` | The clips that were in the game (`Techniques`, `Position idles`, `Locomotion`), imported from the Unreal export and baked at 60 fps; `original 30 fps/` in each sex folder holds the files as Unreal exported them. The nine locomotion clips have one wrestler. |
@@ -1638,7 +1638,13 @@ length, end position and winner. `Branch/WALKTHROUGH.md` shows how to load, crea
 Numbers of 2026-11-29: the PNG has 341 entries in 40 series. 126 of them are served by clips of the first set and
 215 by 90 source files written for the branch (`moves/br_*`). With the clips outside the PNG and the mirror images the
 library has 620 entries and 75 game originals, for male and female: 2,480 FBX files of the set and 264 of the game
-originals, about 890 MB.
+originals, about 890 MB. On 2026-12-01 the near-fall ladder added three entries to Near-Pin (`moves/br_nearpin/NearFall2.mjs`
+to `NearFall4.mjs`) and their three mirror images: 626 entries, 2,504 FBX files of the set. The integration of the same
+day (the Peterson and hip over ladders, their escapes to the base, the Top / Down starts with the set, the tie loops, and
+the clips these replaced, now under `Not in the branch`), and that of the late turns and the cradle and tilt ladders,
+bring the library to 726 entries, all exported, for male and female: 1,452 sex records in `manifest.json`, 2,904 FBX
+files of the set (with 726 `entry.json`, 726 sheets, 1,452 sidecars and 1,452 projects), plus the 75 game originals.
+341 entries are those of the PNG, 51 of them end on another position than the PNG's parenthesis.
 
 ### Conventions
 
@@ -1649,8 +1655,12 @@ originals, about 890 MB.
   same place, for example both to Top / Down, the label alone says who wins, and the winner ends on top. Such a Fail
   clip shows the opponent taking advantage of sloppy execution by A; the game delivers it as the result of ill-timed
   earlier choices by A. `INDEX.md` would mark a clip that breaks the rule with **not on top**; there is none.
-- **The Pin Series is a precursor, Near-Pin scores.** A clip that leads to the Pin Series shows no back exposure. A
-  clip that leads to Near-Pin shows the exposure.
+- **The Pin Series is the entry to Near-Pin, Near-Pin scores.** Since 2026-12-01 a successful turn of the Pin Series goes
+  straight on to the near-fall ladder, with no response window between them, and breaking the opponent's base is no
+  longer required. Arm Bar and Turk Success lead to the near-fall ladder; Far / Near Cradle and Tilt Success lead to the
+  ladder of their hold; in the Pin and the Par Terre Series. The turns are the late versions (`*Late` specs): setup and
+  Success are those of the turn, the Fail is a late turn that the opponent punishes. A clip that leads to the Pin Series
+  shows no back exposure; a clip that leads to Near-Pin shows the exposure.
 - **60 fps, durations unchanged.** The sources are written with 30 key frames per second; the export doubles every
   frame number and bakes every frame. Clips written for the branch are 2 to 3 s long. Clips of the first set and the
   game originals keep their length.
@@ -1665,24 +1675,139 @@ originals, about 890 MB.
 | `Phases` | `Phase_Setup`, then `Phase_FollowThrough`, `Phase_Defense` or `Phase_Scrap` (states) | Frame 0 to the boundary; the boundary to the end | Which part of the clip is playing |
 | `Windows` | `BranchWindow_A` (state, on A's sequence only) | Frame 0 to the boundary | The frames in which A's player or NPC can decide the branch |
 | `Windows` | `BranchWindow_B` (state, on B's sequence only) | 40 % of the setup to the boundary | The same for B. The game compares the two responses |
+| `Windows` | `BranchWindow_A`, `BranchWindow_B` of a continuation clip (states, one per sequence) | The frames of the spec's `window`; the rungs of the near-fall ladders open both on frame 0 and close them where the settle begins; the tie loops open them on 'LoopStart' (frame 0) and close them 0.1 s before the end | A clip without a boundary that goes on to another clip. Payload: `window: "continuation"`, `wrestler`, `role`, `closes` (the mark on the closing frame, `Settle`, or `Window end`), `next` (the clip that follows when nobody responds), `technique` |
+| `Count` | `NearFall_Criteria` (state, both sequences) | Where the wrestler on the bottom is inside the near-fall criteria: the source's frames, or measured (`criteria: 'auto'`: the chest at 45 degrees or less to the ceiling with the lower shoulder or the head within 25 cm of the mat, 24 cm female) | Near-fall points: the game adds up uninterrupted criteria time across clips. Payload: `count: "criteria"`, `bottom` (`A` or `B`, the wrestler on the back), and `scored: false` in a clip that leads into a ladder (the points start with the first rung) |
+| `Count` | `Shoulders_Down` (state, both sequences) | Every frame on which both shoulders of the bottom wrestler are flat on the mat, measured on the baked clip of each sex (`down: 'auto'`: both shoulder joints at most 18 cm above the mat, 17 cm female, with the chest facing up, 60 degrees or less) | The fall: the game adds up contiguous down time across clips, and 1 s is a fall. No sequence other than a fall shows 1 s. Payload: `count: "down"`, `bottom` |
 | `Flow` | `Branch` | The boundary frame | The last frame that the Success and the Fail clip share |
 | `Flow` | `Outcome_Success`, `Outcome_Fail`, `Outcome_ScrapSuccess`, `Outcome_ScrapFail`, `Outcome_Scrap`, `Outcome_ScrapStalemate`, `Outcome_Done` | 6 frames before the last frame | The result. Payload: `series`, `entry`, `result`, `winner` (`A`, `B` or `none`), `winnerRole`, `next` (the parenthesis of the PNG), `endsOn`, `technique` |
 | `Events` | One per mark of the source, for example `Grip`, `LevelChange`, `Lift`, `Impact`, `Mat`, `Exposure`, `Control`, `Break`, `Whistle` | The frame of the event | Sound, effects, scoring |
 
-A clip without a branch (starting positions, match flow, hold clips) has the `Outcome` notify and its events only. A
-source file can set its own windows with `window: { A: [from, to], B: [from, to] }`. In the editor the windows appear
+A clip without a branch (starting positions, match flow, hold clips) has the `Outcome` notify and its events only, unless
+its source gives `window` (a continuation clip, above) or `count`. A source file can set its own windows with
+`window: { A: [from, to], B: [from, to] }`, and count states with `count: { criteria: [[from, to]], down: [[from, to]] }`
+or `down: 'auto'` (per branch of a move: `count: { bottom: 'A', down: 'auto', S: {...}, F: {...} }`; frames of the source,
+see `tools/BRANCH_AUTHORING.md`).
+In the editor the windows appear
 in the WINDOWS rows of the timeline, where they can be moved and resized and an ideal frame can be marked as
 `SweetSpot_A` or `SweetSpot_B` (see [Response windows](#response-windows-windows-lane)); the library clips have no sweet
 spots yet. In Unreal the tracks arrive as
-`ME_Phases`, `ME_Windows`, `ME_Flow` and `ME_Events`; the payload stays in the sidecar and the manifest.
+`ME_Phases`, `ME_Windows`, `ME_Flow`, `ME_Events` and `ME_Count`; the payload stays in the sidecar and the manifest.
+
+### The near-fall ladder (Near-Pin, 2026-12-01)
+
+The near fall is a ladder of single clips (`moves/br_nearpin/NearFall2.mjs`, `NearFall3.mjs`, `NearFall4.mjs`; proposed
+in `TODO.md` 2.5). Every rung starts and ends exactly on NEARFALL (`PA`, `PB`: A on top across B), so the rungs chain
+into each other, into F (Pinfall) and TF (Tech Fall), and, with the roles exchanged, into Neck Bridge, Turn in and Turn
+out. Each rung adds criteria time, so the points equal what the player saw; the last 0.5 s of each is the settle, B flat
+with both shoulders down, below the 1 s fall count. The Fail entries of Neck Bridge, Turn in and Turn out lead back to
+Near-Pin (the ladder continues); a response by the bottom wrestler inside a rung leads to an escape.
+
+| Entry | Clip | Seconds | `BranchWindow_A`, `_B` | `NearFall_Criteria` | `Shoulders_Down` | Next | Events |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Near Fall 2 Points | `T_NearFall2` | 2.50 | 0 to 2.00 s | 0 to 2.50 s | the first frame; 2.00 s (male 1.98 s) to the end | Near Fall 3 Points | Turn, Bridge, Elbows, Buck, Settle |
+| Near Fall 3 Points | `T_NearFall3` | 1.00 | 0 to 0.50 s | 0 to 1.00 s | the first frame; 0.50 s (male 0.48 s) to the end | Near Fall 4 Points | Frame, Shrimp, Regrip, Settle |
+| Near Fall 4 Points | `T_NearFall4` | 1.00 | 0 to 0.50 s | 0 to 1.00 s | the first frame; 0.50 s (male 0.48 s) to the end | F (Pinfall) | Heels, Bridge, Flattened, Settle |
+
+Criteria held without a break: 2.5 s after the first rung (2 points under NCAA), 3.5 s after the second (3), 4.5 s after
+the third (4). The second and third rungs are 1 s long on purpose: each adds one second. In the first rung B turns in,
+walks the heels in and bridges, posts on the elbows, bucks and turns in once more while A sinks the hips, rides the
+bridge on the toes, walks both toes wide and re-grips the head; in the second B frames on the neck and the hip and
+shrimps away while A follows the hips and re-grips the near thigh; in the third, tiring, B bridges over the far shoulder
+to roll away while A walks the left toe out and squeezes the head. Each rung is one clip, so `Outcome_Done` carries
+`winner: none`; `next` names the following rung.
+
+Count states of the other Near-Pin clips. `Shoulders_Down` marks every frame on which the bottom wrestler's shoulders are
+flat, measured on the exported clip of each sex (`down: 'auto'`); male first, female in parentheses where it differs:
+
+| Clip | Bottom | `NearFall_Criteria` | `Shoulders_Down` |
+| --- | --- | --- | --- |
+| `T_Pinfall` | B | 0 to 2.10 s (to the Release) | the first frame; 0.35 to 0.47 s (0.40 to 0.45 s) while the heels come in; 0.90 s (Fall) to the end, so the 1 s count completes on Whistle (1.90 s) |
+| `T_TechFall` | B | 0 to 0.80 s, 1.23 to 1.57 s (B is on his side in between) | the first frame |
+| `T_NeckBridge_S`, `_F` | A | 0 to 1.00 s (A turns through); the whole clip | the first frames (0.05 s); 0.23 to 0.68 s (0.45 to 0.67 s) while the bridge is loaded; Fail also 2.12 s (2.15 s) to the end |
+| `T_TurnIn_R_S`, `_F` | A | 0 to 0.70 s (A turns past 45 degrees); the whole clip | the first frame; Fail also 1.23 to 1.37 s (male only) and 1.97 s (2.02 s) to the end |
+| `T_TurnOut_R_S`, `_F` | A | 0 to 0.77 s; the whole clip | the first frames (0.05 s); Fail also 1.38 to 1.48 s (male only) and 2.02 s (2.08 s) to the end |
+
+The ranges were measured in the editor, frame by frame and for both sexes: criteria where the chest of the bottom
+wrestler faces the ceiling at 45 degrees or less (the line of his shoulders and spine), down where both shoulder joints are
+within 18 cm of the mat (17 cm female; 15.9 cm in NEARFALL). Inside the rungs the chest stays at 33.5 degrees or less
+(NearFall2; 31.6 female), 30.4 (NearFall3; 29.9) and 26.0 (NearFall4; 23.6), and the bottom wrestler lifts his
+shoulders within 0.05 s of the start. The last frame of every rung equals the first frame of NearFall2, NearFall3,
+NearFall4, Pinfall and TechFall, and, with A and B exchanged, of Neck Bridge, Turn in and Turn out (both branches), to
+the 0.1 cm of the editor's probe (all 23 joints of both wrestlers, male and female, measured on the exported 60 fps
+projects); so do the last frame of the Fail clips of Neck Bridge, Turn in and Turn out and the last frame of Arm Bar
+Success (Pin Series and Par Terre Series) against the first rung.
+
+**No sequence other than a fall shows the shoulders flat for 1 s** (decided 2026-12-01). The game adds up contiguous
+`Shoulders_Down` time across clips. Measured on the exported 60 fps clips for every allowed sequence (each rung to each
+rung, to Pinfall, to TechFall and, with the roles exchanged, to both branches of Neck Bridge, Turn in and Turn out; the
+Fail clips of Neck Bridge, Turn in and Turn out back to the first rung), the longest contiguous flat time is 0.57 s
+(male) and 0.52 s (female): a rung's settle and the first frames of the next clip. For this the openings of Neck
+Bridge, Turn in, Turn out, TechFall and Pinfall were changed on 2026-12-01: the bottom wrestler turns into the top man
+at once (in Neck Bridge and Turn out a little away from him, into the frame) and lifts a shoulder within 0.05 s. The
+Fail clips of Neck Bridge, Turn in and Turn
+out keep A turning until late and end with at most 0.32 s flat. In Pinfall B holds the turn until the arch gives out
+on 'Fall' (0.90 s), so after any rung the 1 s count first completes on 'Whistle' (1.90 s).
+
+**The ladders of the holds** (`moves/br_holdfall2/`, 2026-12-01). The Peterson and the hip over hold have ladders of
+their own in Near-Pin, written right-handed (the left ones are mirror images): `Left / Right Peterson Near Fall 2
+Points` (2.5 s), `… 3 Points` (1.0 s), `… 4 Points` (1.0 s), then `Left / Right Peterson Fall`, and the same for `Hip
+Over`. A holds and scores, B is on his back (`bottom: 'B'`). Peterson and Hip Over Success of the Top / Down series lead
+straight to the first rung of their hold (its first frame is where the roll leaves the pair: 0.10 cm male and 0.33 cm
+female from the end of Peterson Success, 0.000 cm for the hip over); the rungs and the falls start and end on
+`PETERSON_HOLD` and `HIPOVER_HOLD`. Windows 0 to 2.00 s and 0 to 0.50 s as in the generic ladder; each fall has
+'Fall' at 0.50 s and 'Whistle' at 1.50 s, and the 1 s count first completes on the whistle. In the Peterson hold B's
+far shoulder stays at about 21 cm, so `Shoulders_Down` there covers only part of each settle (0.25 to 0.32 s) and the
+fall; in the hip over hold it covers the first frame, each settle (0.50 s) and the fall.
+
+**Escapes to the base.** The Peterson and Hip Over rows of the Near-Pin escapes are `EscapePeterson` and
+`EscapeHipOver` (`moves/br_peterson/`): the held wrestler (A, `bottom: 'A'`) builds to the base and the holder stays on
+top. Success leads to Top / Down; Fail ends in the hold and leads back to the ladder (the following rung). Measured on
+the exports, both sexes, for every sequence of these ladders (entry to the first rung, rung to rung, rung to the fall,
+rung to both escapes with the roles exchanged, the Fail of an escape back to a rung): the longest contiguous flat time
+is 0.72 s (male) and 0.70 s (female), a hip over settle followed by the first 0.2 s of the escape, and every seam is
+0.000 cm except the entry into the Peterson ladder above.
+
+**The ladders of the cradles and the tilt** (`moves/br_holdfall/`, 2026-12-01). `Far Cradle` and `Near Cradle` (no
+side; their mirror images are under `Mirror images`) and `Left / Right Tilt` each have `… Near Fall 2 Points` (2.5 s),
+`… 3 Points`, `… 4 Points` (1.0 s each) and `… Fall` in Near-Pin. The holds themselves never have both shoulders down,
+so each has a pin of its own (`CRADLE_PIN`, `CRADLE_PIN_FAR`, `TILT_PIN`): rung 2 goes from the hold as the turn leaves
+it to the pin; rungs 3 and 4, the fall and the escapes start on the pin. Far / Near Cradle and Tilt Success of the Pin
+and the Par Terre Series lead to rung 2 of their hold (Tilt Success into its rung 2: 0.10 cm; the cradles 0.000 cm). The
+escape series of these holds (`Far Cradle Series`, `Near Cradle Series`, `Left / Right Tilt Series`) now hold
+`EscapeFarCradlePin`, `EscapeNearCradlePin`, `EscapeTiltPin` and their scrambles, which start on the pin: Success ends
+on the base, Fail back on the pin (the following rung). The earlier escapes from the holds (`EscapeFarCradle`,
+`EscapeNearCradle`, `EscapeTilt`) are under `Not in the branch`.
+
+**Clips that lead into a ladder.** Every clip whose `next` is Near-Pin or a hold's `Near Fall 2 Points` and that has
+no count of its own (the turns and throws into NEARFALL, the cradle and tilt turns, Peterson, Hip Over and Standing
+Peterson Success, the escapes back into a hold) gets measured count states on export: `Shoulders_Down` and
+`NearFall_Criteria` as the clip shows them, with `bottom` from its end position. Their `NearFall_Criteria` carry
+`scored: false`: the game can check the 1 s rule across the seam into rung 2 from the notifies, but the near-fall points
+start with rung 2, as the ladder is designed. Thirteen of these clips ended a few centimetres off NEARFALL because A's
+grips kept the offsets of an earlier key (as Arm Bar and Standing Peterson Success did); their key before the last now
+restarts the hold's grips (`ENDRUN` in each file), so they end exactly on NEARFALL. Cross-Throat Success still ends with B
+turned in on a bridge, 14 cm (A's head, male) and 32 cm (B's right hand) off NEARFALL.
+
+**Starts with the set, and the tie loops** (`moves/starts/*Set.mjs`, `moves/br_flow/StalemateLoop*.mjs`). The four Top
+/ Down starts of the Match Flow now play the start, then hold the position for the 1 s set (TODO.md 2.3) with one breath,
+with 'Whistle' 0.07 s before the end (6.33 s clips). They carry no response windows: the window belongs to the clip that
+plays after the whistle. `Tie Loop Top-Down` and `Tie Loop Neutral` are looping clips for a tie (TODO.md 2.4): the last
+frame is the first, so the clip plays again until the first valid input; the 'LoopStart' event marks each pass, and
+both continuation windows open on it and close 0.1 s before the end, so the game reopens them on every pass.
+
+**Late turns** (`moves/cradles/*Late.mjs`, `moves/tilts/TiltLate.mjs`, `moves/pins/TurkLate.mjs`, `ArmBarLate.mjs`). The
+Far / Near Cradle, Tilt, Turk and Arm Bar entries of the Pin and the Par Terre Series play the late versions: setup and
+Success are the base turn's (the same frames), the Fail is a late turn the opponent punishes. The cradle, tilt and Turk
+Fails end in Top / Down with B on top; the arm bar Fail ends in Neutral (B stands up and escapes).
 
 ### How the entries of the PNG were taken
 
 | Entry of the PNG | Clip |
 | --- | --- |
-| To_The_Starting_Line (whistle); … (Top / Down) | `StartNeutral`; the four `StartTopDown_*` clips |
+| To_The_Starting_Line (whistle); … (Top / Down) | `StartNeutral`; the four `StartTopDown_*Set` clips (since 2026-12-01: the start, the 1 s set and the whistle; the starts without the set are under `Not in the branch`) |
 | Cross-Throat; Breakdown; Hip Heist; Switch; Sit Out; Standup, Escape (under Reversal Fail) | `CrossThroatPinfall`; `ArmChopBreakdown`; `LowLegOutHighLegBack`; `Reversal`; `SitOutTurn`; `StandupEscape` |
-| Far Cradle, Near Cradle; Left / Right Tilt; Gut; High / Mid / Low Gut; Leg Lace Hold | `FarsideCradle`, `NearsideCradle`; `Tilt`; `GutWrench`; `HighGut`, `MidGut`, `LowGutWrench`; `AnkleLace` |
+| Far Cradle, Near Cradle; Left / Right Tilt; Turk; Arm Bar (Pin and Par Terre Series) | `FarsideCradleLate`, `NearsideCradleLate`, `TiltLate`, `TurkLate`, `ArmBarLate` (since 2026-12-01): the setup and the Success of `FarsideCradle`, `NearsideCradle`, `Tilt`, `Turk`, `ArmBar`, which are now under `Not in the branch`, and a late-turn Fail (B ends on top; after the arm bar B stands up and escapes) |
+| Gut; High / Mid / Low Gut; Leg Lace Hold | `GutWrench`; `HighGut`, `MidGut`, `LowGutWrench`; `AnkleLace` |
 | Left / Right Headlock; Left / Right HipToss; Hip Toss Left / Right; Arm Throw | `HeadAndArm`; `Hiplock`; `HipToss`; `ArmSpin` |
 | Single-leg, Double-leg (Mat Return Series) | `SingleLegShot`, `DoubleLegShot`, new; the Fail is the sprawl with the downblock |
 | Fireman's Carry Success / Fail | `FiremansCarryEntry`, new: it stops in the loaded carry (`FIREMANS`) or the stuffed carry (`FIREMANS_SCRAP`), where the four Fireman's series start. The full throw of the first set is under `Not in the branch` |
@@ -1691,7 +1816,7 @@ spots yet. In Unreal the tracks arrive as
 | "Arm Bar Series"; "Left / Right Legs Series"; "Escape Legs Series" | The Near Arm Bar Series; the Left / Right Legs In Series; the escape rows of the Legs Series |
 | High / Mid / Low Gut Fail (Top / Down) | `HighGutFail`, `MidGutFail`, `LowGutFail`, new: the wrench is sloppy, the lock slips and the opponent ends on top. The defenses of the first set, in which the attacker stays on top, are under `Not in the branch` |
 | Legs-In Turn Left; Legs-In Turn Right (all three legs series) | Two different pairs, not mirror images. Turn Left: Success ends in the near fall, Fail in the ride (`LegsTurn`, `SideLegsTurnSame`, `SideLegsTurnAway`). Turn Right: Success ends in the ride with the rider in control and no exposure, Fail with the opponent riding (`LegsTurnPin`, `SideLegsTurnSamePin`, `SideLegsTurnAwayPin`) |
-| The escape rows of the Near-Pin series | Scrap Fail and Scrap Success are the clips of the Peterson, Tilt and Hip Over series. Fail and Success are `NearPinEscapePeterson`, `NearPinEscapeTilt` and `NearPinEscapeHipOver`: both lead to Top / Down there, so in the Success the escaper reverses and ends on top, and in the Fail he is off the back but underneath |
+| The escape rows of the Near-Pin series | Scrap Fail and Scrap Success are the clips of the Peterson, Tilt and Hip Over series. Peterson and Hip Over (since 2026-12-01): `EscapePeterson`, `EscapeHipOver`, the escaper builds to the base and the holder stays on top; Success leads to Top / Down, Fail back to the ladder of the hold. The unsided Hip Over row of the PNG is split into Right (the PNG's) and Left. Tilt: `NearPinEscapeTilt`, both lead to Top / Down, in the Success the escaper reverses and ends on top, in the Fail he is off the back but underneath. `NearPinEscapePeterson` and `NearPinEscapeHipOver` are now under `Not in the branch` |
 | (Stalemate) | Standing, the clip ends stalled in the over-under clinch (`OVER_UNDER`); on the mat, in the front headlock (`FRONTHEAD`). `Stalemate` and `StalemateMat` of the Match Flow start there |
 | (Reversal Series) | The clip ends in Top / Down with the wrestler who just escaped underneath, on the base |
 | (… Series) of a hold | The clip ends in the hold in which the clips of that series start |
@@ -1722,7 +1847,53 @@ Checked on 2026-11-29 with headless Chrome and Node 25:
   `unreal` module of the test suites.
 - The four test suites that read the sample projects pass with the projects in `tools/tests/fixtures/` (412 checks).
 
+Checked on 2026-12-01 (the near-fall ladder and the `Count` track):
+
+- Re-exported for male and female with `--spec` and `--only`: the 24 entries served by NearFall2, NearFall3,
+  NearFall4, Pinfall, TechFall, NeckBridge, TurnIn and TurnOut (Near-Pin, Match Flow, Not in the branch, Mirror images),
+  and the three Arm Bar Success entries (Pin Series, Par Terre Series, Not in the branch). `INDEX.md`, `manifest.json`
+  and `clips.csv` are rebuilt from the `entry.json` files on disk: no entry was lost (12 sex records added for the
+  rungs), and a file put by hand into a clip folder was left in place.
+- `tools/notifies_decode.py` accepts the sidecar and the FBX of the new clips; the `Count` states are in the sidecar,
+  the FBX of both wrestlers, `entry.json` and `manifest.json`. The measured `Shoulders_Down` states equal the flat frames
+  of every Near-Pin clip, frame for frame at 60 fps, for both sexes.
+- At 60 fps no clip of `moves/br_nearpin/` and no Arm Bar Success has an unreachable target or a contact that cannot
+  be held (the female Neck Bridge had one before its opening was changed; the Peterson scrap escapes of the Near-Pin
+  series, from another family, still report one unreachable target in the female clip). In the rungs the editor reports only what NEARFALL
+  contains by itself (A's right upper arm 10 to 12 cm into B's thigh, A's toes 6.5 cm into the mat, and in the female rig
+  the torsos 14 to 15 cm into each other), plus B's elbows 1.8 to 2.3 cm into the mat on a few frames of NearFall2 and
+  NearFall4, A's left arm 8.3 cm into B's head on one frame of the female NearFall2, and A's head 14 cm into B's torso on
+  two frames of the female NearFall3. The new openings add one or two frames of torso overlap at the level of the hold
+  (14 to 15 cm, female).
+- The integration: the 16 entries of the hold ladders, the 16 Peterson and Hip Over escape entries (Near-Pin and the
+  hold series), 8 `Not in the branch` entries of the replaced near-pin escapes, Peterson, Hip Over and Standing Peterson
+  Success, the 4 set starts and the 2 tie loops with their mirror images, and the 4 starts without the set, for male and
+  female. Afterwards `manifest.json` has 1,324 sex records; the only folders that left it are the two unsided Hip Over
+  escape rows of Near-Pin, now Left and Right. The hold ladders and their escapes have no unreachable target and no
+  contact that cannot be held; Peterson Success (one contact, both sexes) and the female Standing Peterson Success
+  (one unreachable target) report what they reported before.
+- Part 2 of the integration (the late turns, the cradle and tilt ladders and their pin escapes, the measured count
+  states of every clip that leads into a ladder, the end-grip fixes, the loop windows): every entry exported again that
+  it touched, 726 of 726 entries exported afterwards, none lost.
+- All the ladders, measured on the exported 60 fps clips for male and female (`node` scripts in the session scratchpad,
+  not in `tools/`): 144 clips per sex, 366 sequences per sex (every entry into rung 2, rung to rung, rung to the fall,
+  rung to every escape and scramble with the roles exchanged, every escape Fail back to a rung; generic ladder, Peterson,
+  Hip Over, both cradles and the tilt, left mirrors included). The notified `Shoulders_Down` states equal the flat frames
+  in every clip. The longest contiguous flat time outside a fall is 0.717 s (male) and 0.700 s (female): a hip over
+  settle and the first 0.2 s of its escape. Every fall's 1 s count first completes on its 'Whistle' (Pinfall 1.90 s, the
+  hold falls 1.50 s), after any rung. Of the 366 seams per sex, 361 are 0.000 cm; the others are Peterson Success into
+  its rung 2 (0.10 cm male, 0.33 cm female), Tilt Success into its rung 2 (0.10 cm, both sides) and Cross-Throat Success
+  into the near-fall ladder (14 cm and 32 cm, see above).
+- Pre-existing problems that the late turns and ladders carry: one contact that cannot be held in Near Cradle Success
+  (male, the base turn's) and in Standing Peterson Fail (both sexes), one unreachable target in the female late cradle
+  Fails and in some female scrambles of the holds, all on one or two frames at 60 fps.
+
 Not checked, or known to be wrong:
+
+- **Leftover files.** The four Tilt escape rows of Near-Pin (`Escape Left / Right Tilt Fail / Success`) still hold the
+  `T_EscapeTilt_*` files of the export of 2026-11-29 next to their current `T_NearPinEscapeTilt_*` clips, and
+  `Match Flow/Warmup/Male` holds an export made by hand in the editor. The exporter leaves files it did not write; they
+  are not in `manifest.json`.
 
 - **Unreal.** Nothing of the library has been imported into the engine or played in the game.
 - **Quality was judged from contact sheets**, not from playback. The male sheets of every new clip were looked at;
