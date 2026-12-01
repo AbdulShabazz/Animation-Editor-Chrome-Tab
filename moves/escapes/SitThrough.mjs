@@ -67,7 +67,7 @@ export default move({
     [16, A_STUFFED, B_DROP, { easeB: 'out' }],
     [22, A_FLAT1, B_SPRAWL],
     [27, A_FLAT2, null],
-    [32, FLAT_A, RIDE_FLAT_B, { ease: 'out' }],
+    [32, FLAT_A, RIDE_FLAT_B, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[16, 'Hip heist'], [28, 'Facing']], defense: [[16, 'Weight on the hips'], [22, 'Flattened']] },
 });

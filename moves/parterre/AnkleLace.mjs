@@ -90,7 +90,7 @@ export default move({
     [22, null, B_KNEES],
     [24, A_CHASE, null],
     [30, A_COVER, D(OB, { pel: [0, 0, 44], hL: [60, 24, 8], hR: [60, -24, 8] })],
-    [36, OA, OB, { ease: 'out' }],
+    [36, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { setup: [[5, 'Ankles cinched']], success: [[16, 'Shoulder down'], [22, 'Exposure']], defense: [[15, 'Scissor'], [22, 'Knees']] },
 });

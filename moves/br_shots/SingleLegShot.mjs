@@ -68,7 +68,7 @@ export default move({
     [70, D(OA, COVER_A), D(OB, COVER_B)],
     // B bases up and pushes back into him; A rides it and settles
     [75, D(OA, RISE_A), D(OB, RISE_B)],
-    [80, OA, OB, { ease: 'out' }],
+    [80, OA, OB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // down-block: the right forearm meets the shoulder, the left hand covers the neck, the lead leg is already leaving

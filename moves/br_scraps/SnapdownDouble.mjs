@@ -30,7 +30,7 @@ export default move({
   id: 'SnapdownDouble', name: 'Snap-down double', from: 'TIE', to: 'TOP', failTo: 'OVER_UNDER', actor: 'A',
   setup: [
     // frame 0 is the collar tie itself; the hands on the elbows let go as soon as the bodies move
-    [0, D(TA, { hL: O('lowerarm_r', [0, 0, 1], { extend: false, blendOut: 1 }) }), D(TB, { hL: O('lowerarm_r', [0, 0, 1], { extend: false, blendOut: 1 }) })],
+    [0, D(TA, { hL: { ...TA.hL, extend: false, blendOut: 1 } }), D(TB, { hL: { ...TB.hL, extend: false, blendOut: 1 } })],
     // the lead foot steps out to the left while the collar is loaded
     [3, W({ ...ta, at: [-49, -5, 77], yaw: -2, pitch: 36, spine: 22, head: -30, wfL: [-30, 22, 21], wfR: AR0, hL: bicepsA }), null],
     // the snap: head and arm are ripped down toward the right hip; B's back foot has to come in under him

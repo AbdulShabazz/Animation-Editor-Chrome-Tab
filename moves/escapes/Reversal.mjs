@@ -73,7 +73,7 @@ export default move({
     [18, A_MISS, B_STEP, { easeB: 'out' }],
     [24, A_TURNBACK, B_BEHIND],
     [31, A_REBASE, B_COVER],
-    [37, BOT_A, RIDE_B, { ease: 'out' }],
+    [37, BOT_A, RIDE_B, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[19, 'Hips kicked away'], [26, 'Behind'], [33, 'Reversal']], defense: [[18, 'Thigh pulled away'], [24, 'Hips followed']] },
 });

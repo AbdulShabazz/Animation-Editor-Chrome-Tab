@@ -67,7 +67,7 @@ export default move({
     // the feet come down and B bridges to drag the arms out; A sprawls and rides it
     [42, D(A2, { hR: PA.hR }), D(BRIDGE_B, { hL: [18, -16, 22], eL: [-0.4, -1, -0.2], hR: [20, 10, 18], eR: [-0.4, 1, -0.2] }), { easeB: 'out' }],
     [48, D(PA, { pel: [-2, 0, 34], pitch: 76 }), D(PB, { pel: [0, 0, 21], spine: -12, head: -8, hL: [38, -38, 14], hR: [38, 34, 16] })],
-    [54, PA, PB, { ease: 'out' }],
+    [54, PA, PB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B tears the far wrist out of the grip and slaps the hand back on the mat
@@ -82,7 +82,7 @@ export default move({
          D(BASE_B, { pel: [0, 0, 37], pitch: 87, roll: 0, head: -32, hL: [52, 22, 9], hR: [60, -24, 8], fL: [-60, 19, 11], fR: [-60, -19, 11] })],
     [33, M(OA, { base: [-7, 20], pel: [0, 0, 53], pitch: 64 }, { fL: OA_FL, fR: step(C_FR, OA_FR, 7) }), null],
     [36, M(OA, { pel: [0, 0, 55], pitch: 60 }, { fL: OA_FL, fR: OA_FR }), D(OB, { pel: [-3, 0, 44], pitch: 82, head: -36, hL: [60, 23, 8], hR: [61, -23, 8], fL: [-46, 17, 11], fR: [-46, -17, 11] })],
-    [42, OA, OB, { ease: 'out' }],
+    [42, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[18, 'Wrist across'], [27, 'Stack'], [37, 'Back'], [42, 'Bridge']], defense: [[18, 'Wrist free'], [29, 'Base']] },
 });

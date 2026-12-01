@@ -57,7 +57,7 @@ export default move({
     // on the back with the arms trapped: B bridges high to pull them out, A sprawls and rides it
     [41, D(A2, { hR: PA.hR }), D(BRIDGE_B, { hL: [18, -16, 22], eL: [-0.4, -1, -0.2], hR: [20, 10, 18], eR: [-0.4, 1, -0.2] }), { easeB: 'out' }],
     [47, D(PA, { pel: [-2, 0, 34], pitch: 76 }), D(PB, { pel: [0, 0, 21], spine: -12, head: -8, hL: [38, -38, 14], hR: [38, 34, 16] })],
-    [54, PA, PB, { ease: 'out' }],
+    [54, PA, PB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B rips the far arm out before the bar closes and reaches for the mat
@@ -75,7 +75,7 @@ export default move({
          D(KB, { pel: [0, 0, 18], head: -24, hL: [50, 28, 9], eL: [-0.6, 0.9, 0.2], hR: [60, -34, 9], fL: [-73, 26, 12], fR: [-72, -30, 12] })],
     [35, M(mix(A0, KA, 0.8), { hL: KA.hL, hR: KA.hR }, { fL: step(WD_FL, KA_FL), fR: KA_FR }), null],
     [38, M(KA, { pel: [0, 0, 37] }, { fL: KA_FL, fR: KA_FR }), D(KB, { pel: [0, 0, 16], head: -18 })],
-    [43, KA, KB, { ease: 'out' }],
+    [43, KA, KB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[18, 'Both arms barred'], [41, 'Back']], defense: [[18, 'Arm free'], [22, 'Post']] },
 });

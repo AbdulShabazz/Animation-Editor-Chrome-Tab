@@ -61,13 +61,13 @@ export default move({
     [25, A_CROSS, null],
     [28, A_TOP1, B_BACK1, { easeB: 'out' }],
     [35, BRIDGE_A, BRIDGE_B],
-    [43, PA, PB, { ease: 'out' }],
+    [43, PA, PB, { ease: 'out', reseat: true }],
   ],
   defense: [
     [17, A_TRY, B_POST, { easeB: 'out' }],
     [23, A_STUCK, B_FREE],
     [29, A_REBASE, B_COVER],
-    [35, BOT_A, RIDE_B, { ease: 'out' }],
+    [35, BOT_A, RIDE_B, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[17, 'Shoulder down'], [22, 'Over the top'], [28, 'On the back']], defense: [[17, 'Hand posted'], [23, 'Arm free']] },
 });

@@ -26,7 +26,9 @@ export function setKeys(keys) {
     [SET + 24, a, null],
     [SET + 27, null, b],
     // set: the position itself through the whistle to the end
-    [WHISTLE, a, b],
+    // (the grips start afresh on the whistle, when both bodies are the position itself, so that the last frames are the
+    // game's idle exactly; 2026-12-01)
+    [WHISTLE, a, b, { reseat: true }],
     [END, a, b],
   ];
 }

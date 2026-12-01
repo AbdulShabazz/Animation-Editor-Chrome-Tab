@@ -75,7 +75,7 @@ export default single({
     [47, a47, b47, { ease: 'out' }],
     [54, a54, b54],
     [62, a62, b62],
-    [70, XT_A, XT_B, { ease: 'out' }],
+    [70, XT_A, XT_B, { ease: 'out', reseat: true }],
   ],
   marks: [[boundary, 'Defense', 'branch'], [21, 'Lock slips', 'event'], [25, 'Break', 'event'], [29, 'Mat', 'event'], [47, 'Control', 'event']],
 });

@@ -42,7 +42,7 @@ export default move({
     [31, null, D(FALL_B2, { base: [46, 0], hR: [42, -18, 30] })],
     [36, CLIMB_A, null],
     [42, D(OA, { pel: [0, 0, 50], pitch: 66 }), D(OB, { pel: [0, 0, 36], pitch: 88, hL: [56, 26, 8], hR: [58, -24, 8] })],
-    [48, OA, OB, { ease: 'out' }],
+    [48, OA, OB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B snatches the foot back before the hand closes and drops his chest toward A's back

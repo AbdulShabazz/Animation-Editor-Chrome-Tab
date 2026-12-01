@@ -8,7 +8,7 @@ import { X, DX, HC_A, HC_B } from './poses.mjs';
 
 const AL = [-29, 12], AR = [-71, -26], AL1 = [-14, 22], BL = [29, -12], BR = [71, 26];
 const OVER = O('head', [5, 9, -3], { name: 'Right arm over the back of the head' });
-const LET_GO = O('lowerarm_r', [0, 0, 1], { blendOut: 1, extend: false });
+const LET_GO = { ...TA.hL, blendOut: 1, extend: false }, LET_GO_B = { ...TB.hL, blendOut: 1, extend: false };   // TIE's own grips (2026-12-01: per-sex offset and elbow, see TA)
 const TRICEPS = O('upperarm_r', [3, 7, -7], { name: 'Left hand on the triceps' });
 const B_PUSH = O('upperarm_l', [3, -2, -4], { name: 'Right hand pushes the shoulder' });
 const B_POST = O('upperarm_r', [4, 2, -3], { name: 'Left hand posts on the shoulder' });
@@ -22,7 +22,7 @@ const B12 = X({ base: [47, -6], yaw: 186, pel: [0, 0, 76], pitch: 54, spine: 24,
 export default move({
   id: 'HeadChancery', name: 'Head chancery', side: 'R', from: 'TIE', to: 'HEAD_CHANCERY', failTo: 'TIE', actor: 'A',
   setup: [
-    [0, D(TA, { hL: LET_GO }), D(TB, { hL: LET_GO })],     // TA / TB; the hands on the elbows let go at once
+    [0, D(TA, { hL: LET_GO }), D(TB, { hL: LET_GO_B })],     // TA / TB; the hands on the elbows let go at once
     // snap: A hangs the weight on the collar tie; B's head is pulled down and B posts on the shoulder
     [4, DX(TA, { pel: [-3, 0, 74], pitch: 38, spine: 24, head: -28, hL: TRICEPS }, {}), null, { ease: 'out' }],
     [6, null, DX(TB, { base: [48, 4], yaw: 182, pel: [0, 0, 76], pitch: 50, spine: 26, head: -8, hL: B_POST, eL: [0.2, 0.5, -0.8] }, { fL: BL, fR: BR })],

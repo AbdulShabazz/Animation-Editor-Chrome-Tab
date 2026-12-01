@@ -182,7 +182,8 @@ or four rounds per technique is normal. Keep a technique between 6 and 12 keys p
   place, reaching for the knees: that is `FB0`, which `state('FRONTHEAD')` uses; start and end a clip on it.
 - **Start and end exactly on the game's idle.** The first and the last frame must match `Branch/Game originals/Position
   idles/<POS>` on every joint (0.5 cm). Use `state('<POS>')`, or `state('<POS>', true)` with "(A bottom)" / "(A held)"
-  in `from` / `to`. Seat the position's grips afresh on the last key by giving the key before the last a grip a hair off.
+  in `from` / `to`. Seat the position's grips afresh on the last key: `[f, poseA, poseB, { reseat: true }]` (or give the
+  key before the last a grip a hair off).
 - **A hand closer than about 8 cm to its own shoulder** is reported as "cannot be held: N cm short". It is the
   arm's minimum fold, not a long reach. TIE's hand on the elbow sits near that edge.
 - **The female arm is proportionally shorter** (44.3 cm against 46.7 cm for the scaled male arm). Keep reaches

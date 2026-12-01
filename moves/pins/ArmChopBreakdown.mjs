@@ -36,7 +36,7 @@ export default move({
          D(KB, { pel: [4, 0, 19], roll: -5, head: -10, hyaw: -10, hL: [64, 30, 9], hR: [66, -30, 9], fL: [-70, 20, 12], fR: [-64, -20, 12] }), { easeB: 'out' }],
     [31, null, D(KB, { pel: [2, 0, 22], pitch: 85, head: -22, hL: [58, 32, 9], hR: [62, -32, 9], fL: [-72, 20, 12], fR: [-72, -20, 12] })],
     [33, D(KA, { pel: [0, 0, 39], pitch: 77 }), null],
-    [40, KA, KB, { ease: 'out' }],
+    [40, KA, KB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B locks the elbow, re-posts the hand wide and starts to sit back before the chest can settle
@@ -49,7 +49,7 @@ export default move({
     // B comes back up to a square base; A settles the chest and the waist again
     [29, M(OA, { base: [-10, 21], pel: [0, 0, 57], pitch: 57 }, { fL: A_FL, fR: A_FR }),
          D(OB, { pel: [-7, 0, 45], pitch: 83, spine: -5, head: -36, hL: [57, 32, 8], hR: [57, -24, 8] })],
-    [36, OA, OB, { ease: 'out' }],
+    [36, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[15, 'Chop'], [20, 'Chest down']], defense: [[15, 'Post']] },
 });

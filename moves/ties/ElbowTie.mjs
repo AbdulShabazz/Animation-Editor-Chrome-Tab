@@ -7,7 +7,7 @@ import { TA, TB, NA, NB } from '../../tools/poses_base.mjs';
 import { X, DX, ET_A, ET_B } from './poses.mjs';
 
 const AL = [-29, 12], AR = [-71, -26], BL = [29, -12], BR = [71, 26];
-const LET_GO = O('lowerarm_r', [0, 0, 1], { blendOut: 2 });
+const LET_GO = { ...TA.hL, blendOut: 2 }, LET_GO_B = { ...TB.hL, blendOut: 2 };   // TIE's own grips (2026-12-01: per-sex offset and elbow, see TA)
 const B_POST_L = O('upperarm_r', [6, 4, -8], { name: 'Left hand pushes on the chest' });
 
 // boundary: the elbow is cupped and the collar is held, A's weight starts back; B has the hips back and pulls the elbow home
@@ -19,7 +19,7 @@ const B12 = X({ base: [52, 8], yaw: 180, pel: [-3, 0, 75], pitch: 40, spine: 22,
 export default move({
   id: 'ElbowTie', name: 'Elbow tie', side: 'R', from: 'TIE', to: 'ELBOW_TIE', failTo: 'NEUTRAL', actor: 'A',
   setup: [
-    [0, D(TA, { hL: LET_GO }), D(TB, { hL: LET_GO })],     // TA / TB; the hands on the elbows let go at once
+    [0, D(TA, { hL: LET_GO }), D(TB, { hL: LET_GO_B })],     // TA / TB; the hands on the elbows let go at once
     // the collar hand drops outside B's left arm, the left hand goes up for the collar; B pushes on the chest
     [4, DX(TA, { pel: [0, 0, 75], pitch: 37, spine: 23, eR: [0, -0.8, -0.6], eL: [0.2, 0.8, -0.4] }, { hR: [6, -30, 98], hL: [0, 20, 108] }), null],
     [6, null, DX(TB, { pel: [-1, 0, 76], pitch: 38, hL: B_POST_L, eL: [-0.2, 0.5, -0.8] }, { fL: BL, fR: BR })],

@@ -87,7 +87,7 @@ export default move({
     [32, M(KA, { base: [0, 19], pel: [0, 0, 40], pitch: 74, kR: [0, 1, 0.4] }, { fL: KA_FL, fR: [-46, 10, 24] }), null],
     [33, null, D(KB, { head: -18, fL: [-74, 22, 12], fR: [-74, -26, 12] })],
     [36, M(KA, { pel: [0, 0, 37] }, { fL: KA_FL, fR: KA_FR }), null],
-    [41, KA, KB, { ease: 'out' }],
+    [41, KA, KB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[18, 'Turk lifted'], [37, 'Back']], defense: [[18, 'Leg straight'], [22, 'Kick free']] },
 });

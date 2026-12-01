@@ -80,7 +80,7 @@ export default move({
     [31, M(mix(A0, KA, 0.4), { pel: [0, 0, 40], hL: KA.hL, hR: KA.hR, eR: null }, { fL: C_FL, fR: step(C_FR, KA_FR, 7) }), null],
     [33, null, D(KB, { pel: [0, 0, 19], head: -8, hL: [58, 30, 9], hR: [60, -30, 9], fL: [-72, 22, 12], fR: [-70, -24, 12] })],
     [35, M(mix(A0, KA, 0.75), { hL: KA.hL, hR: KA.hR, eR: null }, { fL: step(C_FL, KA_FL, 7), fR: KA_FR }), null],
-    [40, KA, KB, { ease: 'out' }],
+    [40, KA, KB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[17, 'Lever'], [41, 'Back'], [48, 'Fall']], defense: [[18, 'Chin tucked'], [22, 'Bridge']] },
 });

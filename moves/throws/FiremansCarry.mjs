@@ -72,7 +72,7 @@ export default move({
     [41, D(PA, { pel: [0, 0, 37], pitch: 73, head: -20 }), D(PB, { hR: [56, 32, 32] }), { ease: 'out' }],
     // B bridges and turns in; A rides it with the hips high, then settles the near fall
     [46, COVER_A, ARCH_B],
-    [54, PA, PB, { ease: 'out' }],
+    [54, PA, PB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B kicks the legs back and drops the hips; his chest lands on A's shoulders and the right arm wraps the head

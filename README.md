@@ -1856,32 +1856,39 @@ named. The fixes:
   Fail end on `FRONTHEAD (A bottom)`; Arm Spin (Arm Throw) Fail on `TOP (A bottom)`; Head and Arm (Headlock) Fail on
   `REAR (A held)`; Standing Peterson starts (and its Fail ends) on `REAR (A held)`; Spladle, Whizzer Hip-over and Arm
   Whizzer start on `SINGLE (A held)` (Arm Whizzer said "(A defending)", which no tool reads as exchanged).
-- Grips that kept the offset of an earlier key are a hair off the position's own on the key before the last, so the last
-  key seats them afresh (16 source files); Cross-Throat Success now ends on NEARFALL instead of the pin. 29 source files
-  changed, and their 111 entries were exported again for both sexes; the index has 726 entries as before, plus the 8
-  mirror idles among the game originals.
+- Grips that kept the offset of an earlier key are seated afresh on the last key: a hair off the position's own on the
+  key before the last (16 source files of the first pass), or `reseat: true` on the last key (`tools/dsl.mjs`; 37 source
+  files of the second pass, and the whistle of the four Top / Down starts with the set in `moves/starts/_set.mjs`). Cross-Throat Success now ends
+  on NEARFALL instead of the pin.
+- **TIE.** `TA`'s left hand holds B's elbow near the arm's shortest fold. The default elbow of `tools/dsl.mjs` pointed in
+  and down there (its estimate of B's forearm is a pass behind), 22.9 cm (female 16.9 cm) from the idle's, which points
+  out and up. `TA` now gives that elbow as a swivel (-57.3 degrees, female -94) that holds while the hand keeps that grip;
+  keys that move the hand elsewhere keep the default. The female hand and the male collar grip take the idle's offsets.
+  The new forms are `eL: { swivel, bySex, with: 'onElbow' }` with the grip tagged `onElbow: true`, and `O(..., { bySex })`.
+  `TB` is `rot180(TA)`, so both wrestlers match.
+- **TOP, female.** The bottom wrestler's hands (`OB`) are free targets that `tools/dsl.mjs` stops at 98.5 % of the arm;
+  the female idle has them at 99.6 %, which bent her elbows 1.5 cm. `OB` has `reach: { Female: 0.995 }`, used only on the
+  keys of a clip's start and end (the first and the last key and the keys next to them that repeat the same pose). On the
+  keys in between it is not used: two keys with nearly straight arms would be out of reach on the frames between them.
+  The male hands are at 97.5 % and do not change.
+
+Both passes changed 29 and then 128 source files, all of them exported again for both sexes (111 and then 492 entries).
+The index still has 726 entries and 1,452 sex records, and 148 game originals with the 16 records of the mirror idles.
 
 Results of 2026-12-01, for male and female (1,740 start and end comparisons per sex, 292 authored and 277 mirrored clips):
 
 | Check | Before | After |
 | --- | --- | --- |
 | Pelvis more than 1 cm or 2 degrees off the idle (FBX, `scan.mjs`) | 39 authored and 40 mirrored clips, each sex | none |
-| All joints within 0.5 cm, authored clips (male / female) | 616 / 447 of 896 comparisons | 712 / 542 |
-| All joints within 0.5 cm, mirrored clips against the mirror idles (male / female) | 565 / 414 of 844 | 663 / 511 |
-| The 39 clips and their 40 mirror counterparts, all joints | 8 to 85 cm off | 0.41 cm (male) and 0.32 cm (female) at most, apart from the two cases below |
+| All joints within 0.5 cm, authored clips (male / female) | 616 / 447 of 896 comparisons | 896 / 896 (largest 0.45 cm male, 0.33 cm female) |
+| All joints within 0.5 cm, mirrored clips against the mirror idles (male / female) | 565 / 414 of 844 | 844 / 844 (the same largest) |
 
-What remains over 0.5 cm is not specific to these clips:
-
-- **TIE**: every clip that starts or ends on TIE has the elbows in another place than the idle. A's left elbow is 22.9 cm
-  off (female 16.9 cm) and B's 1.0 cm (female 5.6 cm); the hands and the pelvis match (58 clips and 58 mirrored, 142
-  comparisons each sex). `TA`'s left hand holds B's elbow near the arm's shortest fold, where the editor bends the elbow
-  the other way than the game's Blender rig did. A fix is an elbow direction for `TA` and a new export of every tie clip.
-- **TOP, female**: the wrestler underneath (`OB`) has the elbows 1.49 cm off and the hands 0.45 cm (147 clips). His hands
-  are free targets on the mat beyond 98.5 % of the female arm, where `tools/dsl.mjs` stops a free hand, while the idle
-  has them at 99.4 %. A fix needs a longer reach for that pose and a new export of the female TOP clips.
-- **End grips** in 41 other clips (24 TOP, 9 BROKEN, 7 NEARFALL, 1 SINGLE; for example Low Single Success, Double-leg
-  Success, Breakdown Fail): 0.6 to 21 cm at a hand or an elbow, from a grip that keeps the offset of an earlier key. Each
-  needs the same change as the clips above.
+The seams into the near-fall ladder of the clips that now end exactly on NEARFALL (Cross-Throat, Blast Double, Double
+Arm Bar, Double Butcher, Back-step, Fireman's Carry, Stuff Head to Crossface Tilt and Sit Roll Success) are 0.000 cm, as
+are the loops of both tie loops. No ladder clip moved on its first frame or on an end in a hold or in NEARFALL. Durations,
+boundaries, windows and the measured `Count` states are unchanged. The exception is the `NearFall_Criteria` of Inside and
+Outside Trip Success: they now come out shorter and broken into pieces, from the measure of the present exporter, on a
+clip whose motion did not change (0.00 cm on every frame).
 
 ### How the entries of the PNG were taken
 
@@ -1973,17 +1980,17 @@ Checked on 2026-12-01 (the near-fall ladder and the `Count` track):
 
 Checked on 2026-12-01 (start and end positions against the game's idles, see "Start and end positions"):
 
-- The 29 changed source files exported again for male and female with `--spec`: 111 entries, 444 FBX, 0 failed;
-  `INDEX.md`, `manifest.json` and `clips.csv` rebuilt, 726 entries and 1,452 sex records as before. `mirror-idles` added
-  8 folders (16 sex records) to the game originals of the index and of `manifest.json` (`gameOriginals`, with
-  `mirrored: true` and `mirrorOf`).
+- The changed source files exported again for male and female with `--spec` (29 files and 111 entries in the first
+  pass, 128 files and 492 entries in the second, 0 failed); `INDEX.md`, `manifest.json` and `clips.csv` rebuilt, 726
+  entries and 1,452 sex records as before. `mirror-idles` added 8 folders (16 sex records) to the game originals of the
+  index and of `manifest.json` (`gameOriginals`, with `mirrored: true` and `mirrorOf`; 148 records).
 - The FBX check (root and pelvis of the first and last frame, both sexes): 1,740 of 1,740 comparisons per sex within
   1 cm and 2 degrees, mirrored clips against the mirror idles; before, 133 per sex were off. Every root is static.
-- The all-joint check with the editor's probe: see the table in "Start and end positions".
-- Validation of the 111 entries at 60 fps: male 0 unreachable targets and 0 contacts that cannot be held (before 0 and
-  4); female 4 and 4 (before 4 and 8). What remains was there before. It is all on one frame of the female clips:
-  Standing Peterson Success (0.5 cm), Fireman's Scrap Drive Fail (0.6 cm), and Fireman's Carry, both branches, on the
-  frame after TIE.
+- The all-joint check with the editor's probe: every start and end within 0.5 cm, see "Start and end positions".
+- Validation at 60 fps, whole library (`manifest.json`, one record per clip and sex): male 4 unreachable targets and 10
+  contacts that cannot be held (16 at the start of 2026-12-01), female 26 and 8 (30). No clip has a problem it did not
+  have before; what remains is on one or two frames, for example Standing Peterson Success (female, 0.5 cm) and
+  Fireman's Scrap Drive Fail (female, 0.6 cm).
 
 Not checked, or known to be wrong:
 
@@ -2099,14 +2106,16 @@ The game has eight positions. These clips end on (or start from) further positio
 | CRADLE_HOLD, CRADLE_HOLD_FAR, SPLADLE_HOLD | `moves/cradles/poses.mjs` | cradles and spladle |
 | NEUTRAL_START, TOP_RIGHT_SIDE | `moves/starts/poses.mjs` | starting positions |
 
-Until 2026-12-01 there were two deviations from the game's own positions; both are gone (see "Start and end positions:
-the game's idles" under The branch library):
+Until 2026-12-01 the positions deviated from the game's own in these points; all are corrected (see "Start and end
+positions: the game's idles" under The branch library):
 
 - In REAR, wrestler A stood 8 cm further to the side (to keep the head beside B's back). `RA` is the game's again.
 - The bottom wrestler of FRONTHEAD solved about 22 cm (female 23 cm) closer to A than `FB` is written, because its
   hands hold A's knees, which are out of reach, and the grips pull the pelvis. `FB0` in `tools/poses_base.mjs` is the
   game's pose (the arms reach for the knees), and `state('FRONTHEAD')` is `[FA, FB0]`. `FB` stays for the poses that
   hold the knees.
+- TIE and the female TOP did not match the idles at the elbows (TIE 22.9 cm, female TOP 1.5 cm); `TA` and `OB` carry
+  the idle's elbow and reach since then.
 
 ### Measurements reported for the full set
 

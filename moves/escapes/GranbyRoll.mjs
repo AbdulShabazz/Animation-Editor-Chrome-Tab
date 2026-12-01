@@ -71,7 +71,7 @@ export default move({
     [17, A_STALL, B_STOP, { ease: 'out' }],
     [24, A_BACK, B_SAG, { easeA: 'in' }],
     [30, A_FLAT1, B_FLAT1],
-    [36, FLAT_A, RIDE_FLAT_B, { ease: 'out' }],
+    [36, FLAT_A, RIDE_FLAT_B, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[16, 'Over the shoulder'], [20, 'Legs overhead'], [29, 'Facing']], defense: [[17, 'Roll stalled'], [30, 'Flattened']] },
 });

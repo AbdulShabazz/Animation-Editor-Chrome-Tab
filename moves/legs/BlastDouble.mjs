@@ -46,7 +46,7 @@ export default move({
          W({ ...pb, at: [4, -4, 20], pitch: 82, spine: 4, head: 14, wfL: [-32, -22, 34], wfR: [-30, -6, 38], kR: [-0.2, -0.2, 1], whL: [52, -50, 13], whR: [58, 38, 14] }), { easeB: 'out' }],
     [33, W({ ...pa, at: [12, 48, 40], yaw: -62, pitch: 74, wfL: [34, 106, 12], wfR: [-14, 92, 12] }),
          W({ ...pb, at: [1, -1, 18], pitch: 84, spine: -4, head: 10, wfL: [-44, -20, 14], wfR: [-40, 10, 20] })],
-    [39, PA, PB, { ease: 'out' }],
+    [39, PA, PB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B kicks both legs back as the arms close and drives the right forearm across A's face

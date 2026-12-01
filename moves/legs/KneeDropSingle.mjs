@@ -39,7 +39,7 @@ export default move({
     [25, W({ at: [-37, -5, 57], pitch: 40, spine: 18, head: -34, hyaw: -6, wfL: [-14, 14], wfR: [-68, -20, 17], fpR: -60, kR: [1, -0.1, -0.5], hR: SA.hR, hL: SA.hL }),
          W({ at: [47, 3, 81], yaw: 181, pitch: 34, spine: 24, head: -24, wfL: [18, -13, 15], wfR: [76, 22, 22], fpR: -25, hL: SB.hL, hR: SB.hR })],
     [30, W({ ...sa, at: [-39, -4, 53] }), W({ ...sb, at: [41, 4, 79], pitch: 38 })],
-    [36, SA, SB, { ease: 'out' }],
+    [36, SA, SB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B's legs go back before the hands lock and the right forearm is driven across A's face

@@ -44,7 +44,7 @@ const B43 = lay(b43, {}, { fL: [-12, 16, 11, 0], fR: [-16, -16, 11, 0], hL: [90,
 export default move({
   id: 'BodyLockInsideTrip', name: 'Body lock inside trip', side: 'R', from: 'TIE', to: 'TOP', failTo: 'TIE', actor: 'A',
   setup: [
-    [0, TA, D(TB, { hL: O('lowerarm_r', [0, 0, 1], { blendOut: 2 }) })],     // TB; the hand on the elbow lets go at once
+    [0, TA, D(TB, { hL: { ...TB.hL, blendOut: 2 } })],     // TB; the hand on the elbow lets go at once
     // pummel: the collar hand dips inside B's left arm; B clamps that elbow
     [3, DX(TA, { pel: [0, 0, 73], pitch: 40, spine: 24, stw: 8, head: -28 }, { hR: [6, -8, 100] }), null],
     [5, null, DX(TB, { pel: [-2, 0, 77], pitch: 35, spine: 21, head: -27, eL: [0.1, 0.3, -1] }, { hL: [8, -14, 99] })],

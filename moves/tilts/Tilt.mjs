@@ -52,7 +52,7 @@ export default move({
     [24, DW(D(OA, { base: [-10, 18], pel: [0, 0, 50], pitch: 66, hL: O('lowerarm_l', [2, 0, 4]) }), { wfL: [-8, 49, 20] }), null],
     [28, null, D(OB, { pel: [0, 0, 45], head: -34 })],
     [30, D(OA, { pel: [0, 0, 52] }), null],
-    [35, OA, OB, { ease: 'out' }],
+    [35, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[17, 'Step through'], [30, 'Back exposed']], defense: [[16, 'Elbow in'], [22, 'Base']] },
 });

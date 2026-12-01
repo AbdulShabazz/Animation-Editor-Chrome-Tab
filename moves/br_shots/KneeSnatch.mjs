@@ -65,7 +65,7 @@ export default move({
     [62, D(OA, COVER_A), D(OB, COVER_B)],
     // B bases up and pushes back into him; A rides it and settles
     [68, D(OA, RISE_A), D(OB, RISE_B)],
-    [75, OA, OB, { ease: 'out' }],
+    [75, OA, OB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B blocks the reaching arm and kicks the leg back before the hand closes

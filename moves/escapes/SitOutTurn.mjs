@@ -67,7 +67,7 @@ export default move({
     [22, A_PULLED, B_DRAG],
     [28, A_TUCK, B_COVER],
     [33, A_REBASE, null],
-    [38, BOT_A, RIDE_B, { ease: 'out' }],
+    [38, BOT_A, RIDE_B, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[17, 'Hands stripped'], [23, 'Turn in'], [29, 'Facing']], defense: [[16, 'Arm chopped'], [22, 'Dragged back']] },
 });

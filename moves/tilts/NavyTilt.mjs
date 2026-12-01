@@ -53,7 +53,7 @@ export default move({
     [24, D(OA, { base: [-10, 20], pel: [0, 0, 50], pitch: 66, fL: [6, 30, 22], hL: O('upperarm_l', [4, 2, -14], { blendIn: 2 }) }), null],
     [27, null, D(OB, { pel: [2, 0, 46], hR: [62, -26, 8], fR: [-44, -18, 11], head: -36 })],
     [30, D(OA, { pel: [0, 0, 52] }), null],
-    [36, OA, OB, { ease: 'out' }],
+    [36, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[17, 'Sit back'], [30, 'Back exposed']], defense: [[16, 'Leg kicked out'], [21, 'Wrist free']] },
 });

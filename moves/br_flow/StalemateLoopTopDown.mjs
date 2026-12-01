@@ -65,6 +65,7 @@ export default single({
   id: 'StalemateLoopTopDown', name: 'Stalemate loop, top / down: hold, shift, hand fight, reset', from: 'TOP', to: 'TOP', loop: true,
   // both response windows open with each pass (LoopStart) and close 0.1 s before the end, where the clip plays again
   window: { A: [0, 72], B: [0, 72] },
-  keys: pair(A, B),
+  // the last key starts the grips afresh (reseat), so that the last frame is the first frame and the game's TOP (2026-12-01)
+  keys: pair(A, B).map((r, i, all) => (i === all.length - 1 ? [r[0], r[1], r[2], { ...r[3], reseat: true }] : r)),
   marks: [[0, 'LoopStart', 'event'], [16, 'Hand fight', 'event'], [36, 'Feint', 'event'], [47, 'Reset', 'event']],
 });

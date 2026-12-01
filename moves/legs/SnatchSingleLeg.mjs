@@ -52,7 +52,7 @@ export default move({
     [47, W({ at: [-18, 12, 48], yaw: -10, pitch: 66, spine: 14, head: -36, wfL: [-22, 40, 13], wfR: [-58, 6, 12], fpL: -50, fpR: -70, hL: O('spine_01', [0, 8, 4]), hR: O('spine_01', [0, -8, 4]) }),
          W({ at: [34, 2, 24], yaw: 0, pitch: 72, twist: -78, spine: 10, head: -4, wfL: [-2, -4, 12], wfR: [6, -26, 14], fpL: -60, fpR: -40, whL: [74, -4, 9], whR: [66, -22, 28] })],
     [52, D(OA, { pel: [0, 0, 50], pitch: 66 }), D(OB, { pel: [0, 0, 36], pitch: 88, hL: [56, 26, 8], hR: [58, -24, 8] })],
-    [57, OA, OB, { ease: 'out' }],
+    [57, OA, OB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // the knee still comes off the mat, but B's whizzer is in to the armpit and the hips are back

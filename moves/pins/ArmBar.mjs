@@ -74,7 +74,7 @@ export default move({
     [32, M(mix(A0, KA, 0.5), { hL: KA.hL, hR: KA.hR, eR: null }, { fL: step(WD_FL, KA_FL), fR: KA_FR }),
          D(KB, { twist: 3, pel: [0, 0, 20], head: -24, hL: [58, 24, 9], eL: [-0.7, 0.8, 0], fL: [-73, 26, 12], fR: [-60, -34, 12], kR: [0.4, -0.8, -0.8] })],
     [37, M(KA, { pel: [0, 0, 37] }, { fL: KA_FL, fR: KA_FR }), D(KB, { pel: [0, 0, 16], head: -18, fR: [-72, -24, 12] })],
-    [42, KA, KB, { ease: 'out' }],
+    [42, KA, KB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[17, 'Bar lifted'], [37, 'Back']], defense: [[17, 'Elbow clamped'], [22, 'Knee up']] },
 });

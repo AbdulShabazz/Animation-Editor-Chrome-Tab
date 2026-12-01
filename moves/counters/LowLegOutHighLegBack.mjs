@@ -56,7 +56,7 @@ export default move({
     // A turns back to the knees under B; B settles into the ride
     [30, G(TOPX_A, { base: [-28, 3], pel: [0, 0, 40], pitch: 76, roll: 4, spine: 4, head: -22 }, { fL: [4, -18, 11], fR: [0, 20, 11], hR: [-84, 24, 8], hL: [-84, -22, 8] }),
          G(TOPX_B, { base: [2, -18], yaw: 167, pel: [0, 0, 53], pitch: 62 }, { fL: [-12, -46, 14], fR: [40, -22, 11] })],
-    [37, TOPX_A, TOPX_B, { ease: 'out' }],
+    [37, TOPX_A, TOPX_B, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[18, 'Low leg out'], [22, 'High leg back'], [27, 'Facing']], defense: [[17, 'Waist hooked']] },
 });

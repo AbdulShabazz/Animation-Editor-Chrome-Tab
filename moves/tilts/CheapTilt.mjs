@@ -50,7 +50,7 @@ export default move({
     [22, null, D(OB, { pel: [0, 0, 44], head: -40, hL: [58, 20, 8], fL: [-37, 15, 11], fR: [-38, -20, 11] })],
     [25, D(OA, { pel: [0, 0, 52], pitch: 64 }), null],
     [28, null, D(OB, { pel: [0, 0, 45], head: -34 })],
-    [33, OA, OB, { ease: 'out' }],
+    [33, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { setup: [[9, 'Head stuffed']], success: [[17, 'Pull back'], [30, 'Back exposed']], defense: [[16, 'Head up, elbow in']] },
 });

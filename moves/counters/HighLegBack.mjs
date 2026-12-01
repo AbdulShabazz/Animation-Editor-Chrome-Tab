@@ -52,7 +52,7 @@ export default move({
     // flat on the stomach; B drops the leg and covers the hips
     [30, G(BRKX_A, { base: [-26, 0], pel: [0, 0, 18] }, { fL: [46, -20, 14], fR: [48, 20, 12] }),
          D(BRKX_B, { base: [8, -20], yaw: 168, pel: [0, 0, 42], pitch: 70 })],
-    [36, BRKX_A, BRKX_B, { ease: 'out' }],
+    [36, BRKX_A, BRKX_B, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[18, 'Kick'], [27, 'Turn']], defense: [[17, 'Ankle lifted'], [24, 'Broken down']] },
 });

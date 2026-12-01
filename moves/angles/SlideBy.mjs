@@ -54,7 +54,7 @@ export default move({
     // A gives the angle up and both circle back to the tie
     [27, G({ base: [-52, -13], yaw: 3, pel: [0, 0, 75], pitch: 38, hL: BICEPS_A, hR: NECK, FL: AL, FR: [-66, -36, 20] }, TA),
          G({ base: [52, 9], yaw: 183, pel: [0, 0, 75], pitch: 38, hL: BICEPS_B, FL: [37, -16, 20], YL: 198, FR: BR }, TB)],
-    [34, TA, TB, { ease: 'out' }],
+    [34, TA, TB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[14, 'Elbow across'], [25, 'Behind']], defense: [[15, 'Elbow down']] },
 });

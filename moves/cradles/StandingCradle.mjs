@@ -64,7 +64,7 @@ export default move({
          PW({ base: [60, 8], yaw: 180, pel: [0, 0, 76], pitch: 34, spine: 20, head: -30 }, { hL: [22, -10, 100], hR: [22, 22, 104], fL: [50, -16, 14], fR: [78, 28, 14] })],
     // both step back in and reach for the collar
     [28, DW(TA, { base: [-50, -8], pel: [0, 0, 76], pitch: 36 }, { fL: A_L, fR: A_R }), DW(TB, { base: [50, 8], pel: [0, 0, 76], pitch: 36 }, { fL: [40, -14, 20], fR: B_R })],
-    [34, TA, TB, { ease: 'out' }],
+    [34, TA, TB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[16, 'Lock'], [26, 'Mat'], [31, 'Back']], defense: [[15, 'Leg kicked back']] },
 });

@@ -48,7 +48,7 @@ export default move({
     [37, W({ ...oa, at: [-12, 10, 58], yaw: -16, pitch: 60, wfL: [4, 18, 22], wfR: [-42, 2, 14] }),
          W({ ...ob, at: [26, 2, 48], yaw: 40, pitch: 88, spine: 4, head: -26, wfL: [-10, 10, 12], wfR: [2, -18, 12], whL: [70, 56, 8], whR: [84, 20, 8] })],
     [43, D(OA, { pel: [0, 0, 50], pitch: 66 }), D(OB, { pel: [0, 0, 40], pitch: 86, hL: [58, 24, 8], hR: [60, -24, 8] })],
-    [48, OA, OB, { ease: 'out' }],
+    [48, OA, OB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B drops the whizzer over the reaching arm and throws the leg back; the arm never gets behind the thigh

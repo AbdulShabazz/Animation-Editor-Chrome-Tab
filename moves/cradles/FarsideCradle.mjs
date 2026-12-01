@@ -68,7 +68,7 @@ export default move({
     // A drops back behind the hips to ride
     [27, DW(OA, { base: [4, 24], yaw: -22, pel: [0, 0, 55], pitch: 60 }, { fL: [16, 62, 22], fR: [-28, 40, 18] }),
          DW(OB, { pel: [-2, 0, 46], pitch: 83, spine: -3, head: -38 }, { hL: BH_L, hR: BH_R })],
-    [35, OA, OB, { ease: 'out' }],
+    [35, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[16, 'Knee hooked'], [26, 'Lock'], [31, 'Back']], defense: [[15, 'Leg back']] },
 });

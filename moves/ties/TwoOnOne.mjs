@@ -9,7 +9,7 @@ import { X, DX } from './poses.mjs';
 
 const AL = [-29, 12], AR = [-71, -26], BL = [29, -12], BR = [71, 26];
 const A2L = [-19.5, -5.9], A2R = [-32.5, -58.1], B2L = [12.2, -13.8], B2R = [58.8, 13.1];   // mat marks of the feet in TWO_ON_ONE
-const LET_GO = O('lowerarm_r', [0, 0, 1], { blendOut: 2 });
+const LET_GO = { ...TA.hL, blendOut: 2 }, LET_GO_B = { ...TB.hL, blendOut: 2 };   // TIE's own grips (2026-12-01: per-sex offset and elbow, see TA)
 const POST = O('upperarm_r', [-4, -4, 6], { name: 'Free hand posted on the shoulder', blendIn: 3 });   // T2B's own grip
 const FRONT = O('upperarm_l', [-4, -2, -6], { name: 'Left hand on the front of the upper arm' });
 
@@ -21,7 +21,7 @@ const B12 = X({ base: [50, 8], yaw: 180, pel: [-2, 0, 75], pitch: 38, spine: 22,
 export default move({
   id: 'TwoOnOne', name: 'Two-on-one (Russian tie)', side: 'R', from: 'TIE', to: 'TWO_ON_ONE', failTo: 'TIE', actor: 'A',
   setup: [
-    [0, D(TA, { hL: LET_GO }), D(TB, { hL: LET_GO })],     // TA / TB; the hands on the elbows let go at once
+    [0, D(TA, { hL: LET_GO }), D(TB, { hL: LET_GO_B })],     // TA / TB; the hands on the elbows let go at once
     // A shucks the elbow free and drops the collar hand toward the wrist, the left hand starts across
     [4, DX(TA, { pel: [0, 0, 75], pitch: 37, spine: 23, stw: -4, eR: [0.1, -0.6, -0.8], eL: [0.1, 0.5, -0.9] }, { hR: [6, -24, 104], hL: [-6, 8, 100] }), null],
     [5, null, DX(TB, { pel: [-1, 0, 76], pitch: 38, eL: [0, 0.5, -1] }, { fL: BL, fR: BR, hL: [2, -15, 104] })],

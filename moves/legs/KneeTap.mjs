@@ -38,7 +38,7 @@ export default move({
     [34, CLIMB_A, FALL_B2, { ease: 'out' }],
     // B turns to the base; A covers the hips in the top position
     [41, D(OA, { pel: [0, 0, 50], pitch: 66 }), D(OB, { pel: [0, 0, 36], pitch: 88, hL: [56, 26, 8], hR: [58, -24, 8] })],
-    [48, OA, OB, { ease: 'out' }],
+    [48, OA, OB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B kicks the leg back out of reach, turns the hip away and drops his chest on the shoulder; the tap closes on air

@@ -53,7 +53,7 @@ export default move({
     [33, D(PA, { base: [34, 54], pel: [0, 0, 36], pitch: 74 }), D(PB, { pel: [0, 0, 17], fL: [-50, -18, 30], fR: [-48, 24, 22] }), { ease: 'out' }],
     // B bridges once; A rides it out chest to chest
     [38, BRIDGE_A, BRIDGE_B],
-    [44, PA, PB, { ease: 'out' }],
+    [44, PA, PB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B sits the hips back, stiff-arms A's hip and pulls the head out

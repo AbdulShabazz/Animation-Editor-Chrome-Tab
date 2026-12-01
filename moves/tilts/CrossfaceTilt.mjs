@@ -47,7 +47,7 @@ export default move({
     // B bridges and turns; A settles the weight chest to chest
     [37, null, D(PB, { pel: [0, 0, 26], twist: 168, spine: -22, head: -16, hL: [54, -38, 30], hR: [50, 32, 34] })],
     [38, BRIDGE_A, null],
-    [44, PA, PB, { ease: 'out' }],
+    [44, PA, PB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B turns the face into the crossface so the forearm slides over the back of the head, and reaches for the hand

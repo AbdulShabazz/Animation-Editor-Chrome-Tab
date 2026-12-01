@@ -22,7 +22,7 @@ const B13 = X({ base: [50, 6], yaw: 180, pel: [-3, 0, 75], pitch: 36, spine: 20,
 export default move({
   id: 'DoubleUnderhook', name: 'Double underhooks', from: 'TIE', to: 'DOUBLE_UNDERHOOK', failTo: 'TIE', actor: 'A',
   setup: [
-    [0, TA, D(TB, { hL: O('lowerarm_r', [0, 0, 1], { blendOut: 2 }) })],     // TB; the hand on the elbow lets go at once
+    [0, TA, D(TB, { hL: { ...TB.hL, blendOut: 2 } })],     // TB; the hand on the elbow lets go at once
     // the collar hand dips inside B's left arm; B clamps that elbow
     [4, DX(TA, { pel: [0, 0, 73], pitch: 40, spine: 24, stw: 8, head: -28 }, { hR: [6, -8, 100] }), null],
     [6, null, DX(TB, { pel: [-2, 0, 77], pitch: 35, spine: 21, head: -27, eL: [0.1, 0.3, -1] }, { hL: [8, -14, 99] })],

@@ -8,13 +8,23 @@ import { P, D, O, R, rot180 } from './dsl.mjs';
 export const STANCE = P();
 export const NA = D(STANCE, { base: [-R, 0] });
 export const NB = D(STANCE, { base: [R, 0], yaw: 180 });
-export const TA = P({ base: [-49, -8], pel: [0, 0, 76], pitch: 38, spine: 22, head: -30, hR: O('neck_01', [9, 2, 5]), hL: O('lowerarm_r', [0, 0, 1]), fL: [20, 20, 14], fR: [-22, -18, 14], eR: [0.2, -0.9, -0.5] });
+// TA as the game's TIE idle has it (2026-12-01): the left hand on B's elbow sits near the arm's shortest fold, where the
+// default elbow of tools/dsl.mjs (its estimate of B's forearm is a pass behind) pointed in and down, 22.9 cm (female 16.9)
+// from the idle's, which points out and up. eL gives that elbow while the hand holds B's elbow (the grip tagged onElbow);
+// keys that move the hand elsewhere keep the default. The female hand is a little further out (her arm folds less), and
+// the male collar grip 0.3 cm off [9, 2, 5]; both measured on the idles, which [TA, TB] now match within 0.3 cm.
+export const TA = P({ base: [-49, -8], pel: [0, 0, 76], pitch: 38, spine: 22, head: -30, hR: O('neck_01', [8.8, 1.8, 5], { bySex: { Female: [9, 2, 5] } }),
+  hL: O('lowerarm_r', [0, 0, 1], { bySex: { Female: [1.27, -0.74, 1.48] }, onElbow: true }), fL: [20, 20, 14], fR: [-22, -18, 14],
+  eL: { swivel: -57.3, bySex: { Female: -94 }, with: 'onElbow' }, eR: [0.2, -0.9, -0.5] });
 export const TB = rot180(TA);
 export const SA = P({ base: [-40, -4], pel: [0, 0, 50], pitch: 38, spine: 20, head: -32, hyaw: -10, hL: O('calf_l', [3, 8, 8]), hR: O('calf_l', [4, -6, 2]), fL: [26, 18, 14], fR: [-34, -16, 12], fpR: -70, fyR: 0, kR: [1, -0.1, -0.8] });
 export const SB = P({ base: [34, 4], yaw: 180, pel: [-6, 0, 78], pitch: 42, spine: 25, head: -25, hL: O('spine_03', [-4, -14, 12]), hR: O('spine_03', [-4, 14, 12]), fL: [22, 16, 14], fR: [-34, -22, 14] });
 export const FA = P({ base: [-64, 0], pel: [0, 0, 58], pitch: 66, spine: 22, head: -40, hL: O('upperarm_r', [4, 6, -8]), hR: O('neck_01', [6, -8, -8]), fL: [-34, 26, 13], fR: [-40, -26, 13], fpL: -40, fpR: -40, kL: [0.4, 0.5, -0.6], kR: [0.4, -0.5, -0.6] });
 export const FB = P({ base: [52, 0], yaw: 180, pel: [0, 0, 47], pitch: 80, spine: 14, head: -8, hL: O('calf_r', [8, -4, 6]), hR: O('calf_l', [8, 4, 6]), fL: [-34, 15, 11], fR: [-34, -15, 11], fpL: -75, fpR: -75, kL: [1, 0.2, -0.8], kR: [1, -0.2, -0.8] });
-export const OB = P({ base: [22, 0], yaw: 0, pel: [0, 0, 46], pitch: 84, spine: -2, head: -30, hL: [62, 22, 8], hR: [62, -22, 8], fL: [-36, 16, 11], fR: [-36, -16, 11], fpL: -75, fpR: -75, kL: [1, 0.2, -0.8], kR: [1, -0.2, -0.8], eL: [-0.6, 0.6, 0.1], eR: [-0.6, -0.6, 0.1] });
+// OB's hands reach 99.6 % of the female arm in the game's idle; reach lets them go that far on the female rig on the first
+// and the last key of a clip (the default stop is 98.5 %, which bent her elbows 1.5 cm off the idle; tools/dsl.mjs). The
+// male hands are at 97.5 % and unaffected (2026-12-01).
+export const OB = P({ base: [22, 0], yaw: 0, pel: [0, 0, 46], pitch: 84, spine: -2, head: -30, hL: [62, 22, 8], hR: [62, -22, 8], fL: [-36, 16, 11], fR: [-36, -16, 11], fpL: -75, fpR: -75, kL: [1, 0.2, -0.8], kR: [1, -0.2, -0.8], eL: [-0.6, 0.6, 0.1], eR: [-0.6, -0.6, 0.1], reach: { Female: 0.995 } });
 export const OA = P({ base: [-6, 20], yaw: -14, pel: [0, 0, 54], pitch: 62, spine: 20, head: -38, hL: O('upperarm_l', [4, 2, -14]), hR: O('spine_01', [8, -13, -8]), fL: [6, 30, 14], fR: [-36, -4, 11], fpR: -75, fyL: 25, kR: [1, 0, -0.8] });
 export const KB = P({ base: [22, 0], yaw: 0, pel: [0, 0, 15], pitch: 88, spine: -6, head: -14, hL: [60, 30, 9], hR: [60, -30, 9], fL: [-74, 20, 12], fR: [-74, -20, 12], fpL: -85, fpR: -85, kL: [0.1, 0.3, -1], kR: [0.1, -0.3, -1], eL: [-0.4, 1, 0.1], eR: [-0.4, -1, 0.1] });
 export const KA = P({ base: [-2, 18], yaw: -12, pel: [0, 0, 36], pitch: 76, spine: 10, head: -40, hL: O('lowerarm_l', [2, 0, 6]), hR: O('upperarm_r', [-4, -6, 8]), fL: [-52, 34, 12], fR: [-58, -6, 12], fpL: -65, fpR: -65, kL: [0.4, 0.8, -0.6], kR: [0.8, -0.1, -0.8] });

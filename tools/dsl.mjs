@@ -100,7 +100,7 @@ const flipSide = n => n.replace(/_(l|r)$/, (m, s) => "_" + (s === "l" ? "r" : "l
 export function mirror(p) {
   const v = a => (a ? [a[0], -a[1], ...a.slice(2)] : a);
   const hand = h => (h && h.on ? { ...h, on: flipSide(h.on), off: v(h.off), ...(h.bySex ? { bySex: mapSex(h.bySex, v) } : {}) } : v(h));
-  const pole = e => (typeof e === "number" ? e : v(e));
+  const pole = e => (typeof e === "number" || (e && typeof e === "object" && !Array.isArray(e)) ? e : v(e));
   return {
     ...p, base: v(p.base), yaw: -p.yaw, pel: v(p.pel), twist: -p.twist, roll: -p.roll, stw: -p.stw, sbend: -p.sbend, hyaw: -p.hyaw, htilt: -p.htilt,
     hL: hand(p.hR), hR: hand(p.hL), fL: v(p.fR), fR: v(p.fL), fpL: p.fpR, fpR: p.fpL, fyL: -p.fyR, fyR: -p.fyL,
@@ -189,11 +189,20 @@ function arms(s, other) {
       if (!grip.bone) throw new Error(`O('${h.on}'): unknown bone. Use one of ${Object.keys(ATTACH).join(', ')}`);
     } else {
       T = s.W(h);
-      const reach = (rig.arm[0] + rig.arm[1]) * .985, dist = len(sub(T, sh));
+      // p.reach: the fraction of the arm's length at which a free hand target is stopped (default 0.985), a number or per
+      // character set ({ Female: 0.995 }), used on the keys of the start and the end of a clip only (s.atEnd: in between,
+      // nearly straight arms on two keys would be out of reach on the frames between them). OB of tools/poses_base.mjs sets it so that a
+      // clip that starts or ends on TOP is the game's idle on the female rig too (2026-12-01).
+      const rf = p.reach == null || !s.atEnd ? .985 : typeof p.reach === 'number' ? p.reach : (p.reach[rig.sex] ?? .985);
+      const reach = (rig.arm[0] + rig.arm[1]) * rf, dist = len(sub(T, sh));
       if (dist > reach) { s.clamped = (s.clamped || []).concat(`${sd === "l" ? "left" : "right"} hand ${(dist - reach).toFixed(0)} cm`); T = add(sh, mul(sub(T, sh), reach / dist)); }
     }
     const pole0 = qrot(s.Dchest, norm([sign * .35, -1, -.45]));
-    const e = p['e' + S];
+    let e = p['e' + S];
+    // e as { swivel, bySex, with }: an elbow swivel (degrees, per character set if bySex has one) that holds only while this
+    // hand keeps a grip tagged with the property named in `with`; with any other hand target the elbow takes the default
+    // direction. TA of tools/poses_base.mjs uses it for the hand on the opponent's elbow (2026-12-01).
+    if (e && typeof e === 'object' && !Array.isArray(e)) e = (!e.with || (h && h[e.with])) ? ((e.bySex && e.bySex[rig.sex] != null) ? e.bySex[rig.sex] : e.swivel) : null;
     let swivel;
     if (typeof e === 'number') swivel = e;
     else {
@@ -219,7 +228,8 @@ function jointsAt(keys, f) {
 // ------------------------------------------------------------------ clip builder
 /**
  * Builds one editor clip.
- *   keys   [[frame, poseA | null, poseB | null, { ease, easeA, easeB }?], ...]   ascending frames
+ *   keys   [[frame, poseA | null, poseB | null, { ease, easeA, easeB, reseat }?], ...]   ascending frames
+ *          reseat: true starts the grips of that key afresh (see the grips below)
  *   marks  [[frame, name, kind?], ...]   kind: 'marker' | 'branch' | 'event'
  * `ease` names the timing of the motion that ARRIVES at the key: linear (default), in, out, inout, snap, anticipate, hold.
  */
@@ -234,10 +244,18 @@ export function buildClip({ name, keys, marks = [], sex = 'Male', length }) {
       if (track[ci].length && track[ci][track[ci].length - 1].f === f) throw new Error(`${name}: two keys for ${'AB'[ci]} on frame ${f}`);
       const ease = opt['ease' + 'AB'[ci]] ?? opt.ease ?? 'linear';
       if (!(ease in EASE) && !Array.isArray(ease)) throw new Error(`${name}: unknown ease "${ease}"`);
-      track[ci].push({ f, p, ease, s: body(rig, ci, p) });
+      track[ci].push({ f, p, ease, s: body(rig, ci, p), reseat: !!opt.reseat });
     });
   }
   for (const ci of [0, 1]) if (!track[ci].length || track[ci][0].f !== 0) throw new Error(`${name}: both wrestlers need a key on frame 0`);
+  // the keys of the start and of the end of a clip: the first and the last key, and the keys next to them that repeat the
+  // very same pose (a held position); p.reach applies on these only (see arms)
+  for (const ci of [0, 1]) {
+    const tr = track[ci], n = tr.length;
+    tr.forEach(key => { key.s.atEnd = false; });
+    for (let i = 0; i < n && tr[i].p === tr[0].p; i++) tr[i].s.atEnd = true;
+    for (let i = n - 1; i >= 0 && tr[i].p === tr[n - 1].p; i--) tr[i].s.atEnd = true;
+  }
   // arms: two passes, so that hands placed on the opponent see the opponent's estimated joints
   for (let pass = 0; pass < 2; pass++) for (const ci of [0, 1]) for (const key of track[ci]) arms(key.s, pass ? jointsAt(track[1 - ci], key.f) : null);
 
@@ -292,7 +310,9 @@ export function buildClip({ name, keys, marks = [], sex = 'Male', length }) {
       tr.forEach((key, i) => {
         const g = key.s.hand[sd].grip;
         if (!g) return close();
-        if (run && run.key === g.key) { run.c.end = key.f; return; }
+        // a key with { reseat: true } starts every grip afresh, so it is placed with this key's own offsets (a grip keeps
+        // the offset of the first key of its run); used on the last key of a clip that ends on a position (2026-12-01)
+        if (run && run.key === g.key && !key.reseat) { run.c.end = key.f; return; }
         close();
         const gap = i ? key.f - tr[i - 1].f : 0;
         run = { key: g.key, c: { type: 'grip', name: g.name || `${sd === 'l' ? 'Left' : 'Right'} hand on ${g.ref.replace(/_/g, ' ')}`, char: ci, eff: `hand_${sd}`, tChar: 1 - ci, tBone: g.bone, ref: g.ref,

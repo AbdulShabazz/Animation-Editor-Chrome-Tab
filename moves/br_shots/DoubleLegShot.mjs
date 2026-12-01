@@ -62,7 +62,7 @@ export default move({
     [62, D(OA, COVER_A), D(OB, COVER_B)],
     // B bases up and pushes back into him; A rides it and settles
     [68, D(OA, RISE_A), D(OB, RISE_B)],
-    [74, OA, OB, { ease: 'out' }],
+    [74, OA, OB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // down-block: both hands drop on the shoulders and both feet are already leaving the mat

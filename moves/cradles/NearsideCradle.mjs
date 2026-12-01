@@ -66,7 +66,7 @@ export default move({
     // A gives up the head and goes back behind the hips
     [26, DW(OA, { base: [0, 36], yaw: -30, pel: [0, 0, 54], pitch: 60 }, { fL: [10, 84, 22], fR: RIDE_R }),
          DW(OB, { pel: [-2, 0, 46], pitch: 83, spine: -3, head: -38 }, { hL: BH_L, hR: BH_R })],
-    [34, OA, OB, { ease: 'out' }],
+    [34, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[20, 'Lock'], [31, 'Back']], defense: [[15, 'Leg kicked free']] },
 });
