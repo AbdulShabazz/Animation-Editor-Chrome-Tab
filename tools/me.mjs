@@ -66,7 +66,9 @@ async function check() {
             if (frames.length > max) { const keep = new Set(clip.markers.map(m => m.f).concat([0, clip.length])); const step = (frames.length - 1) / (max - 1); frames = frames.filter((fr, i) => keep.has(fr) || Math.abs(i - Math.round(Math.round(i / step) * step)) < 1e-9).slice(0, max + 3); }
             const out = path.join(WORK, 'sheets', `${clip.name}_${sex}.png`);
             await sheet(page, out, { frames, views: String(opt.views || 'profile,top').split(','), cellW: +(opt.cell || 330), cols: +(opt.cols || 5), title: `${clip.name}  ${sex}  ${clip.length + 1} frames  ${(clip.length / 30).toFixed(2)} s  ${spec.name || ''}` });
-            const hard = v.ranges.filter(r => r.type !== 'limit');
+            // Hard problems set the exit code: reach, contact and intersect. Joint limits and parts below the mat
+            // (type "mat") are listed but do not count.
+            const hard = v.ranges.filter(r => r.type !== 'limit' && r.type !== 'mat');
             console.log(`${clip.name} ${sex}: ${clip.length} f, ${info.contacts} contacts, problems ${v.problems} ${JSON.stringify(v.byType)}  sheet ${path.relative(ANIM, out).replace(/\\/g, '/')}`);
             for (const w of clip.warnings) console.log('   build: ' + w);
             for (const r of v.ranges.slice(0, +(opt.list || 14))) console.log('   ' + short(r));
@@ -191,7 +193,7 @@ async function review() {
           const data = await page.eval("window.__editor.api.sheet(" + JSON.stringify({ frames: fr, views: String(opt.views || "profile").split(","), cellW: +(opt.cell || 205), cols: n, overlay: false,
             title: clip.name + "   " + (spec.name || "") + "   " + clip.length + " f   boundary " + (b ? b.f : "-") + "   " + JSON.stringify(v.byType) }) + ")");
           rows.push({ fam: path.basename(path.dirname(f)), data });
-          table.push([path.basename(path.dirname(f)), clip.name, clip.length, b ? b.f : "", v.byType.reach || 0, v.byType.contact || 0, v.byType.intersect || 0, v.byType.limit || 0].join("\t"));
+          table.push([path.basename(path.dirname(f)), clip.name, clip.length, b ? b.f : "", v.byType.reach || 0, v.byType.contact || 0, v.byType.intersect || 0, v.byType.limit || 0, v.byType.mat || 0].join("\t"));
         }
       }
     }
@@ -208,7 +210,7 @@ async function review() {
         console.log("review sheet " + path.relative(ANIM, file).split(path.sep).join("/"));
       }
     }
-    console.log(["family","clip","frames","boundary","reach","contact","intersect","limit"].join("\t"));
+    console.log(["family","clip","frames","boundary","reach","contact","intersect","limit","mat"].join("\t"));
     console.log(table.join("\n"));
   } finally { await s.close(); }
 }

@@ -163,7 +163,8 @@ or four rounds per technique is normal. Keep a technique between 6 and 12 keys p
   than 150 degrees add a middle key so the direction is not ambiguous.
 - A wrestler lying down: `pel` height 13 to 16, `pitch` 86 to 90, feet with `u` 11 to 14 and `fp` near -80
   (face down) or `fy` 180 with knees up (on the back, see `PB`).
-- A knee on the mat: ankle `u` 11 or 12, `fp` -65 to -80, and `k` pointing forward and down, or use `kp`.
+- A knee on the mat: ankle `u` 11 or 12, `fp` -65 to -80, and `k` pointing forward and down, or use `kp`. (With
+  `u` 11 or 12 the mat check reports the ball of that foot; see below.)
 - A lifted wrestler: raise `pel` height above 90 and put the feet where they hang, with `u` above 14.
 - If a grip is reported as short, move the gripping wrestler's `base` or `pel` closer, or grip a nearer joint.
 - `--probe <frame>` prints joint positions in editor axes (x = A's left, y = up, z = forward).
@@ -192,7 +193,11 @@ or four rounds per technique is normal. Keep a technique between 6 and 12 keys p
 - **`roll`** positive raises the wrestler's left side.
 - **The validation report lists the deepest intersecting pair per frame**, and only above 60 % of the sum of the
   two radii (about 14 cm for torso against head, 17 cm for torso against torso). Fixing one pair can reveal another.
-  The mat is not checked: look for elbows and knees below the floor on the sheet.
+- **Parts below the mat are reported as `mat`** ("left knee 9.0 cm below the mat"): the head, chest, pelvis,
+  shoulders, elbows, hands, knees and feet, when their body volume goes more than 1.5 cm into the mat. A foot
+  pitched toes-down (`fp` -65 to -80) with the ankle at `u` 11 or 12 puts the ball of the foot about 6 cm into
+  the mat; such a foot needs the ankle at about `u` 16.
 - With the roles exchanged the bottom wrestler is behind the opponent in `profile`; use `--views profileR,top`.
 - `check` returns exit code 2 when any reach, contact, or intersect problem remains, including the small overlaps
-  that TOP, BROKEN, NEARFALL and FRONTHEAD contain by themselves.
+  that TOP, BROKEN, NEARFALL and FRONTHEAD contain by themselves. It lists `limit` and `mat` problems but does not
+  count them in the exit code.

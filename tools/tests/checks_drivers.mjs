@@ -828,6 +828,9 @@ try {
       api.drivers.addPreset('lookat', 0); api.drivers.addPreset('spine-twist', 1);
       await new Promise(res => setTimeout(res, 300));
       const grp = t.D.layer.group, opts = { frames: [60], views: ['profile'], cellW: 360 };
+      // A first sheet is not compared: depending on what the viewport drew before, its picture can differ from
+      // the sheets that follow (seen in about half of the full runs, with and without the floor anchor).
+      api.sheet(opts);
       // what the renderer is asked to draw: is the layer in the scene and visible?
       const R = vp.renderer, render0 = R.render, seen = [];
       R.render = function (scene, cam) { seen.push(grp.parent === scene && grp.visible); return render0.apply(this, arguments); };

@@ -12,8 +12,12 @@ tabs and an automation API. Version 1.2 adds the following:
 - an undo history with reasons that survives a reload, together with recovery snapshots;
 - three-axis FK offsets on every bone and an IK/FK blend per limb;
 - Drivers: viewport primitives, assignments and scripts;
-- Anim Notifies for Unreal;
-- an FBX round trip that restores the editor data exactly.
+- Anim Notifies for Unreal, with a timeline lane for the response windows of the branch clips;
+- an FBX round trip that restores the editor data exactly;
+- a mat check in the validation, and one-click fixes of the validation report (Push apart, Lift) as tracks;
+- foot lock, which finds planted feet (and, on request, knees and hands) and pins them to the mat;
+- a floor anchor that moves and turns a wrestler on the mat (an editing aid that is never exported);
+- a chain drawer above the timeline that previews animations of the clip list one after another.
 
 This folder also holds everything exported from and for the Unreal project `NCWChampionships`, including the
 wrestling animation set made with the editor (see [The branch library](#the-branch-library) and
@@ -39,7 +43,7 @@ wrestling animation set made with the editor (see [The branch library](#the-bran
 ## Opening the editor
 
 Double-click `MotionEditor.html`. The page runs from `file://` and needs no server and no installation. Keep the
-`editor/` folder next to it, because the page loads fourteen script files from there. To get one self-contained
+`editor/` folder next to it, because the page loads nineteen script files from there. To get one self-contained
 file, run `node editor-src/build.mjs --single`, which also writes `MotionEditor.single.html`.
 
 The editor is developed and tested in Chromium browsers. The headless suites drive Chrome; `tools/cdp.mjs` accepts
@@ -69,6 +73,105 @@ once, and **Forget**, which stops offering the folder. The timeline itself comes
 never deletes or changes a file on disk; it writes into a connected folder only with **Write bundle to “<folder>”**
 (into its subfolder `MotionEditorExports`).
 
+**The chain drawer.** A clip of the game ends on a position (for example TOP or NEUTRAL) on which the next clip
+begins. The chain drawer plays several animations of the clip list one after another in the viewport, so a chain can
+be watched without loading anything into the timeline.
+
+The drawer is docked at the bottom of the viewport column, directly above the timeline. The viewport gives up the
+space of the drawer (it gets smaller), so the drawer covers neither the viewport nor the timeline and its controls.
+
+- **Collapsed**, the drawer is a handle bar that shows **Chain**, the number of cards, **Seam hints**, **Play** and
+  **Loop**.
+- **Opening and closing.** Drag the handle up to open the drawer and set its height (96 px up to 480 px; the
+  viewport keeps at least 160 px). Drag it down to the timeline, or double-click it, to collapse it. A click on the
+  handle opens or collapses it once the time of a double-click has passed, so a double-click never opens it on the
+  way. The height is remembered in this browser.
+- **Adding cards.** Drag an entry of the clip list onto the drawer: it becomes a card at the drop position (a mark
+  shows where). Dropped on the handle, the card goes to the end and the drawer opens. **Ctrl+click** on an entry
+  appends a card and opens the drawer. One entry can give several cards.
+- **Cards.** Each card shows its number, name and length (a file of a connected folder shows its type until it has been
+  read; with **Seam hints** on it is read in the background) and a × button. Drag a card to move it. **Clear** removes every card. A row of the clip list that has cards
+  shows their numbers on its corner.
+- **Pairs.** A card of one wrestler (an FBX imported for A or for B) acts as its Quick Load acts: it replaces that
+  wrestler, and the other wrestler plays what the timeline holds. The A entry and the B entry of one clip on adjacent
+  cards form one step and are shown as one card, marked **A + B**.
+- **Playing.** **Play** plays the cards back to back, each at its own frame rate and length, and becomes **Stop**.
+  **Loop** starts again after the last card. A double-click on a card plays from that card. The card that plays is
+  highlighted and scrolled into view, and its rows in the clip list are marked. The viewport shows a bar with the
+  number and name of the card, the frame, the time, a progress bar per card (a click plays from that card), Pause,
+  Loop and Stop. Esc stops; Space pauses; Left and Right step one frame (Shift: ten frames). Without Loop the last
+  frame stays for half a second, then the timeline shows again.
+- **The context menu** of a card (right-click) offers **Play from here**, **Return to Quick Load** and **Remove from
+  chain**. Esc or a click elsewhere closes it. **Return to Quick Load** puts the card's animation back into the clip
+  list as an imported entry, which is kept after a reload like the other imported entries, so it can be quick-loaded
+  and saved (**Save timeline as clip** or **Save**). A card of a folder file returns with the animation read from the
+  file, so it no longer needs the folder. If the entry the card came from is still listed, nothing is added: that
+  entry is selected and a message says so. The card stays in the drawer.
+
+Cards and entries are independent. Each card keeps its own copy of what it plays, taken when it is added: the clip
+data, or for a file of a connected folder its file handle. The × of a card removes only the card. The × of an entry
+(a saved clip, an imported file, a folder file, a hidden preset) leaves its cards in the drawer, and they still play.
+The cards belong to the tab and are not stored; a reload empties the drawer.
+
+How a card plays:
+
+- A card holding both wrestlers replaces everything and plays at its own frame rate.
+- A card of one wrestler is converted to the frame rate of the timeline, as Quick Load converts it.
+- A file of a connected folder is read from disk when the preview starts. An FBX or GLB whose name ends on a wrestler
+  (`…_A`, `…_B`) is read for that wrestler, any other one for the wrestler that was selected when the card was added.
+  A file that cannot be read is skipped with a message, its card gets a dashed red border, and the other cards play.
+- A card lasts (frames − 1) / frame rate. Its last frame and the first frame of the next card fall on the same moment,
+  and the next card is shown.
+
+**Seams.** The preview does not blend. When a clip ends on the pose the next clip begins with (within 0.5 cm and 1°
+for every bone), the seam plays without a visible cut. Otherwise the pose jumps from the last frame of one card to the
+first frame of the next. The card after such a cut has an amber left edge, the bar in the viewport marks it, and the
+message at the start lists every cut with the largest distance of a joint. Left and Right step across a seam frame by
+frame, so both poses of a seam can be compared.
+
+**Seam hints** show where and how two neighbouring cards do not meet, and suggest what to change. They are hints only:
+they change no clip, card, entry of the clip list, project, undo history or stored data (apart from their own
+switch). The **Seam hints** switch of the handle turns them on and off (on by default; remembered in this browser).
+
+- **Measuring.** While the hints are on, every seam between neighbouring cards (a pair counts as one card) is measured
+  whenever the cards change, without a preview: the last frame of the earlier card against the first frame of the later
+  one, per wrestler, for Root Travel (position and yaw), the pelvis (position and rotation) and every joint. Each card is
+  built as for a preview, so files of a connected folder are read in the background. The seams of cards of one wrestler
+  are measured again when the timeline changes, because the other wrestler plays the timeline.
+- **Badges.** A clean seam (within 0.5 cm and 1°) shows nothing between its cards. A cut shows an amber badge with its
+  largest gap, for example **95 cm** (or the largest turn in degrees when no joint moves). "…" marks a seam that is not
+  measured yet; a seam next to a card that cannot be read stays unmeasured.
+- **The hint panel.** A click on a badge opens it; a second click, Esc or a click elsewhere closes it. It lists per
+  wrestler the largest differences in words, with their direction in the wrestler's own frame (forward is where the
+  wrestler faces at the end of the earlier card): Root Travel, the pelvis, then up to three body parts. For example:
+  "Right foot: card 4 starts 91 cm further left than card 3 ends." A wrestler that meets is named as meeting. One
+  suggestion follows:
+  - **Needs a transition clip** when a wrestler starts more than 40 cm away from where it ends, faces more than 45°
+    apart, changes level (the pelvis more than 30 cm higher or lower), or any joint is more than 60 cm away;
+  - **the Root Travel differs** when a wrestler's pose matches within 3 cm once its Root Travel is moved and turned:
+    change the Root Travel at the end of the earlier card (or at the start of the later one);
+  - **Small gap** (up to 15 cm): key the last frames of the earlier card to the first pose of the later card, naming
+    the body parts that differ most, or change the start of the later card instead;
+  - **Medium gap**: change the end of the earlier card toward the first pose of the later card, or put a short
+    transition clip between them.
+
+  The end of the earlier card is suggested first because a clip begins on a position that the clip before it should
+  end on.
+- **The seam view.** **Show in viewport** in the panel opens the preview paused on the last frame of the earlier card.
+  The viewport draws an outline of the first pose of the later card (a stick figure with a point on every joint,
+  without fingers) and a line from every joint of the pose shown to its place in the outline, for the joints more than
+  0.5 cm away: yellow under 5 cm, orange under 20 cm, red above. The bar in the viewport names the seam. Esc or Stop
+  closes it; Space plays on from there.
+- **During a preview** the same outline shows during the last 0.4 s before every cut.
+
+**What the preview leaves alone.** The preview does not change the tab's work. When it stops, the project, the
+playhead frame, the selection and the active tab are as before. It adds no undo step and no history snapshot, writes
+no autosave and does not change the clip library. Each card is built on a copy of the project by the Quick Load of the
+editor. The poses are solved on the UI thread and written straight into the viewport. While the preview runs, the
+camera can be turned, moved and zoomed, but nothing in the viewport can be selected or dragged; handles, paths, contact
+marks, driver primitives and the floor anchors are hidden. A change of the timeline (a moved playhead, an edit, undo, Quick Load,
+playback) stops the preview, and so does a change of the cards.
+
 Use **Save** (Ctrl+S) to download a portable `<name>.motion.json`. Projects are saved as file version 2. Files of
 version 1 (1.1) open unchanged. A file with a newer version opens with a warning.
 
@@ -83,11 +186,15 @@ removes it.
 | | `motion-editor.ui.v1` | Interface settings. |
 | | `motion-editor.clips.v1`, `motion-editor.poses.v1` | The user clip library and the user pose library. |
 | | `motion-editor.clips.hidden.v1` | The built-in presets hidden in the clip list. |
+| | `motion-editor.chain.drawer.v1` | The open height of the chain drawer. |
+| | `motion-editor.chain.hints.v1` | The **Seam hints** switch of the chain drawer. |
 | | `motion-editor.clipboard.v1` | The shared clipboard: keys, markers, contacts and notifies. |
 | | `motion-editor.poseclip.v1` | The pose clipboard of the Tracks tab. |
 | | `motion-editor.history.settings.v1` | The History settings, shared by all tabs. |
 | | `motion-editor.fbx-roundtrip.v1` | The two FBX round-trip switches. |
 | | `motion-editor.drivers.ui.v1` | The Drivers interface: visibility, Place mode and the script window. |
+| | `motion-editor.footlock.v1` | The foot-lock settings (limbs, wrestlers and limits), shared by all tabs. |
+| | `motion-editor.anchor.ui.v1` | Whether the floor anchors are shown (the **Anchor** button). |
 | | `motion-editor.driver.<group id>.<key>` | What driver scripts store through their `localStorage`. |
 | | `motion-editor.handoff.<id>` | A temporary hand-off for **Clone to new tab**. |
 | sessionStorage | `motion-editor.project.v1` | The autosave of this tab. A reload restores it. |
@@ -114,7 +221,12 @@ holds the Web Lock `motion-editor.tab.<id>`.
 | `editor/ext/ext-1.1.js` | source | Markers, mirror, clone, the shared clipboard and the automation API. |
 | `editor/ext/core-1.2.js` | source | The 1.2 foundation (global `EXT12`): data model, FK, the compile pipeline, the revision counter, tabs, timeline lanes, the selection owner and the shared store. |
 | `editor/ext/cliplist.js` | source | The clip list across a reload: the imported files and the connected folder are kept in IndexedDB and put back on start; Reconnect and Forget for a folder that needs access again. |
+| `editor/ext/anchor.js` | source | The floor anchor: a handle on the mat behind each wrestler that moves and turns the whole wrestler, holds or re-pins its contact pins, and is never saved or exported. |
+| `editor/ext/chain.js` | source | The chain drawer above the timeline: cards copied from the clip list, drag and drop, the context menu, the preview of the cards one after another in the viewport, and the seam hints (badges, hint panel, outline). |
+| `editor/ext/footlock.js` | source | Foot lock: planted feet, knees and hands found from the solved pose, the FOOT LOCK section of the Contacts tab, its timeline rows and the mat pins it makes. |
 | `editor/ext/tracks.js` | source | The Tracks tab, the TRACKS lane and the pose operations. |
+| `editor/ext/matcheck.js` | source | The mat check of the validation (type `mat`, the viewport marks) and the Push apart and Lift buttons of the validation report. |
+| `editor/ext/windowlane.js` | source | The WINDOWS lane: the response windows and sweet spots of each wrestler on the timeline, edited by dragging (they stay notifies of `notifies.js`). |
 | `editor/ext/history.js` | source | Undo steps with reasons, the persistent history, the autosave and the recovery snapshots. |
 | `editor/ext/drivers.js` | source | The Drivers tab, the viewport primitives, assignments and scripts. |
 | `editor/ext/notifies.js` | source | Anim Notifies: the timeline rows, the panel and the export. |
@@ -142,11 +254,11 @@ The digits 1 to 9 switch tabs.
 | Key | Tab | Purpose |
 | --- | --- | --- |
 | 1 | **Pose** | Pose library, paired presets for both wrestlers, Pose Strength, Mirror, Copy to other; the inspector. |
-| 2 | **Animate** | The main workspace: viewport, inspector, and a timeline with keys, contact bars, markers, notify rows and the FK, TRACKS and Drivers lanes. |
+| 2 | **Animate** | The main workspace: viewport, inspector, and a timeline with keys, contact bars, markers, notify rows and the WINDOWS, FK, TRACKS and Drivers lanes. |
 | 3 | **Curves** | Value curves per channel of the base layer, key dragging, an ease curve per key, and the path type (Spline or Linear). |
-| 4 | **Contacts** | Grips and mat pins (ADD, SOLVE PRIORITY, GRIPS AND MAT PINS): attach and release times, blend, orientation hold. |
+| 4 | **Contacts** | Grips and mat pins (ADD, SOLVE PRIORITY, FOOT LOCK, GRIPS AND MAT PINS): attach and release times, blend, orientation hold; [foot lock](#foot-lock-tab-4). |
 | 5 | **Rig** | Character import (FBX or GLB) or the built-in mannequin, bone mapping, joint limits and rig profile JSON. |
-| 6 | **Bake & Export** | Bake, validation report, export for Unreal, FBX round trip, Anim Notifies, starting offsets, performance, recovery. |
+| 6 | **Bake & Export** | Bake, validation report (with Push apart and Lift), export for Unreal, FBX round trip, Anim Notifies, starting offsets, performance, recovery. |
 | 7 | **Markers & Notifies** | Frame markers and branch boundaries, Anim Notifies, the shared clipboard, and the mirror and clone tools. |
 | 8 | **Tracks** | Track layers per wrestler, their targets, the pose selection, the pose clipboard and the pose operations. |
 | 9 | **Drivers** | Driver groups with primitives, assignments, LookAt and scripts; presets. |
@@ -526,7 +638,8 @@ the end, a state is shortened to the last frame; on the last frame no state is a
 **Notify** and **Notify state** in the section ANIM NOTIFIES of the Markers & Notifies tab.
 
 **The NOTIFIES rows.** The timeline shows one row per notify track at the top, labelled with the track name and
-the tag NOTIFY. The name of an instant notify is cut before the next notify of its row.
+the tag NOTIFY. The name of an instant notify is cut before the next notify of its row. The track `Windows` is shown
+by the WINDOWS rows instead (see [Response windows](#response-windows-windows-lane)).
 
 - A click selects a notify, shows its card and moves the playhead there.
 - A drag moves a notify, and a drag on the end of a state changes its duration.
@@ -609,6 +722,52 @@ The notify name goes into the property `notify_name` of the new notify. The two 
 does a custom class that declares it (for example a Blueprint notify with a variable `NotifyName`). A `notify_name`
 in `payload.properties` takes precedence. The Unreal Python API has no setter for the name of the notify event
 itself, so a custom class without that property shows its class name in Unreal; the script warns once per class.
+
+### Response windows (WINDOWS lane)
+
+A clip of the branch library gives each wrestler a response window: a notify state on the notify track `Windows`,
+limited to that wrestler and named `BranchWindow_A` or `BranchWindow_B` (see
+[Anim Notifies of every clip](#anim-notifies-of-every-clip)). While it is open, that wrestler's player or NPC can
+respond, and the game compares the two timed responses. The ideal frame of a window can be marked with an instant
+notify `SweetSpot_A` or `SweetSpot_B` on the same track.
+
+The timeline shows them in the WINDOWS rows: one row per wrestler under the NOTIFIES rows, labelled with the
+wrestler's name and the tag WINDOW, and drawn in the wrestler's colour.
+
+- Every notify state of the track `Windows` with that wrestler is a bar, labelled with its name and frames (for
+  example `BranchWindow_B 8–20`).
+- Every instant notify of the track with that wrestler is a diamond: the sweet spot.
+
+The rows are shown when the clip has a notify on the track `Windows`, and on the Markers & Notifies tab.
+
+| Action | Result |
+| --- | --- |
+| Click | Selects the window or the sweet spot and moves the playhead to it (to the closing frame for a click on the end of a bar). The notify card of tab 7 shows the same selection. |
+| Drag a bar | Moves the window; its sweet spots move with it. |
+| Drag either end of a bar | Changes the length while the other end stays. A window lasts at least one frame and stays inside the clip. |
+| Drag a diamond | Moves the sweet spot. It stays on a frame on which its window is open: from the first frame of the window to the frame before the window closes. |
+| Double-click on an empty part of a row | Adds `BranchWindow_A` or `BranchWindow_B` of 0.35 s (21 frames at 60 fps) from that frame, moved back when it would end after the clip, with `SweetSpot_A` or `SweetSpot_B` in its middle. |
+| Double-click on a bar | Puts the sweet spot of that window on that frame, or adds one when the window has none. |
+| Delete, Backspace | Removes the selected sweet spot, or the selected window together with its sweet spots. |
+| Esc | Cancels a drag; otherwise clears the selection. |
+
+Every change is one undo step, named "Windows" in the History panel. The cursor shows what a drag does: a
+resize arrow over the ends of a bar, a hand over its body.
+
+A sweet spot belongs to the window of its wrestler that is open on its frame, else to the nearest window of that
+wrestler. A window that becomes shorter takes its sweet spot along. The lane and `api.windows` keep a sweet spot inside
+its window; the notify card and `api.updateNotify` can still move it out, and the lane then draws it with a dashed
+amber outline.
+
+The items stay ordinary notifies. The card of tab 7, the clipboard, mirror and retime treat them as any notify; the
+sidecar, the metadata, the FBX block and the GLB carry them unchanged; an edit in the card shows in the lane. New items
+get the colour of the library (`#e06c9f`) and the payload `{ "window": "branch", "wrestler": "A" }` or
+`{ "sweetSpot": true, "wrestler": "A" }`.
+
+The lane replaces the NOTIFIES row of the track `Windows`, on which the windows of both wrestlers would lie over each
+other. That row comes back while the track holds a notify that belongs to no wrestler, which the lane cannot show.
+
+Automation: `api.windows` (see [Automation API](#automation-api)).
 
 ### FBX round trip
 
@@ -711,6 +870,213 @@ set the clip to 30 fps with **Keep duration**.
 Automation: `api.timing()` and `api.setTiming(request)`; `api.setFps(fps, { rescale: true })` (see
 [Automation API](#automation-api)).
 
+### Floor anchor
+
+Each wrestler has an anchor: a handle that lies flat on the mat 50 cm behind the pelvis, against the facing,
+joined to the spot under the pelvis by a thin line. It is away from the body, so it is easy to grab, and it moves
+the whole wrestler on the mat:
+
+| Part | Drag |
+| --- | --- |
+| Disc (four arrows) | Moves the wrestler on both axes of the mat (x and z of the editor, X and Y in Unreal). The height never changes. |
+| Ring (curved arrows) | Turns the wrestler about the vertical axis through the pelvis. |
+
+Ctrl moves in steps of 5 cm or 5°. Alt at the press moves the whole clip (below). Esc cancels the drag and restores
+everything. A press on the anchor of the other wrestler selects that wrestler. The pointer over the anchor shows
+what a press would do, and during a drag a label under the anchor shows the move and the state of the pins. The
+anchor of the selected wrestler is bright, the other one dimmed. The **Anchor** button of the viewport toolbar
+shows or hides both; the choice is kept in this browser (`motion-editor.anchor.ui.v1`). The gizmo of the selected
+control and the driver primitives take a press before the anchor; a press on empty space still orbits the camera.
+
+**Root Travel.** A drag writes Root Travel (`root.pos`, and for a turn also `root.yaw`) on the frame of the
+playhead, by the Auto Key rules of every control: it keys the frame when Auto Key is on or the frame has a key;
+without keys it changes the rest value; when Root Travel is animated and the frame has no key, the drag is refused
+with a message. With an active track that targets Root Travel, the drag keys the track, as the root control does.
+One drag is one undo step ("Anchor").
+
+**Contact pins.** The pins of the wrestler are its enabled contacts that act on the frame: mat pins (feet, hands,
+knees, elbows) and grips on the opponent. During a drag they are in one of two states, all of them together:
+
+- **Held.** The pinned limbs stay where they are and the body moves or turns over them. The rim of the anchor is teal and
+  the label says "n pins held". Nothing of the pins changes.
+- **Released.** As soon as the move makes a pin impossible to hold, the pins are released for the rest of the drag
+  and travel with the wrestler: the pose of the start of the drag, moved and turned. A pin is impossible to hold
+  when the solver reports a contact error for it that grows by more than 0.5 cm, when the pins hold the pelvis back
+  more than 1 cm further than at the start of the drag, or when a planted foot would be twisted more than 70° away
+  from the facing. The rim of the anchor and the label turn red, each pinned limb shows a red ring and each mat pin a grey ring
+  where it was, and a message gives the reason. On release every pin is stored where it is then: a mat pin at its
+  new place on the mat (same height, turned with the wrestler), a grip with a new offset on the same bone of the
+  opponent. The opponent does not move.
+
+All pins are released together, so the result is either the planted limbs with the body moved over them, or the
+unchanged pose at another place; never a pose with one foot left behind. A pin has one place for its whole
+interval, so a pin stored at a new place is there on all its frames.
+
+**Whole clip (Alt).** Alt at the press moves every key and the rest value of Root Travel of the wrestler (base
+layer and tracks; the keys of an additive track are differences, which are only turned) and every mat pin of the wrestler through the same move, on every
+frame. No key is added and Auto Key does not matter. Grips stay as they are, because they are relative to the
+opponent. The rim of the anchor and the label are yellow during an Alt
+drag.
+
+**Not exported.** The anchor is an editing aid like a gizmo. It is drawn in a group of its own in the viewport (not
+in a character), it adds no bone, node, mesh, primitive or field, and contact sheets do not show it. A saved project,
+the autosave, the FBX (with its editor block), the GLB, the metadata, `contacts.csv`, the notifies sidecar, the baked
+JSON, the bundle ZIP and `api.exportClip` hold only what the drag wrote: the Root Travel keys or rest values and the
+new places of the re-pinned contacts. `checks_anchor` compares every one of them with the same motion made without
+the anchor.
+
+Automation: `api.anchor` (see [Automation API](#automation-api)).
+
+### Foot lock (tab 4)
+
+Sliding feet are the flaw that comes up most often in the authored clips. The section **FOOT LOCK** of the Contacts
+tab, between SOLVE PRIORITY and GRIPS AND MAT PINS, finds the frame ranges in which a foot is planted and pins the
+foot there with a mat pin, the contact type of the base build that holds a limb on the mat. Knees and hands on the mat
+can be included. Nothing changes until **Apply**.
+
+**Detect** solves every frame of the clip for both wrestlers, from the final pose (tracks, drivers, contacts and FK
+included; on the UI thread, as the automation API does), and lists the planted ranges. A limb is planted on a frame
+when its contact point is at most **Max height** above the mat (any depth below the mat counts as on it) and moves
+slower than **Max speed**, and a planted range lasts at least **Min hold**. The speed is measured over the
+neighbouring frames, so the limits do not depend on the frame rate. Breaks of up to 1/30 s (2 frames at 60 fps, 1 at
+30 fps) inside a range do not end it.
+
+| Limb | Contact point | Height 0 (on the mat) |
+| --- | --- | --- |
+| Foot | The ball joint (the ankle when the rig has no ball bone). The foot roll of the editor turns about the ball, so the ball is the point a planted foot keeps still. | The ball at its rest height: the sole on the mat. |
+| Knee | The knee joint (calf bone). | The joint one shin radius above the mat. |
+| Hand | The wrist joint (hand bone). | The joint one hand radius above the mat. |
+
+| Setting | Default | Range |
+| --- | --- | --- |
+| **Feet**, **Knees**, **Hands** | Feet | The limbs that are examined. |
+| Wrestlers | Both wrestlers | Both, or one wrestler. |
+| **Max height** (cm) | 3 | 0 to 50 |
+| **Max speed** (cm/s) | 25 | 1 to 500 |
+| **Min hold** (s) | 0.1: 6 frames at 60 fps, 3 at 30 fps | 0.01 to 5 (at least 2 frames) |
+| **Max slide** (cm) | 10 | 0.5 to 500 |
+| **Blend** (s) | 0.05: 3 frames at 60 fps, 2 at 30 fps | 0 to 1 |
+
+The defaults suit the clips of the library: a planted foot there stays within 0.2 cm of the mat and moves at 0 to
+15 cm/s, while a step leaves the mat by more than 3 cm within a few frames and moves at 40 cm/s or more. The line
+under the fields states the rule in frames at the clip's rate, for example "At 60 fps: planted means within 3.0 cm of
+the mat and slower than 25 cm/s for at least 6 frames". A change of a setting detects again while a list is shown.
+The settings are kept in `motion-editor.footlock.v1` for all tabs.
+
+**The list** has one row per range: a checkbox, the wrestler (A or B, with its colour), the limb, the frames, and how
+far the limb slides now (the largest distance between two positions of its contact point in the range). The arrow
+goes to the first frame of the range. A note under a row explains these cases:
+
+- the range was cut around a contact of the same limb, which is named;
+- a contact holds the whole range already: the row names it, and its checkbox is off and cannot be checked;
+- the limb slides more than **Max slide** or turns more than 20° in the range, probably a step or a pivot: the
+  checkbox is off but can be checked;
+- a foot or knee lies deeper than **Max height** below the mat (a rolled foot of a wrestler lying down): the pin keeps
+  the average height.
+
+Every other range is checked. While a list is shown, the timeline has a row per wrestler and limb, for example
+"Lock: L foot", under the rows of that wrestler. A checked range is an amber bar with its blends, an unchecked one an
+amber outline and a held one a grey bar; a click on a bar checks or unchecks it. **Clear** removes the list and the
+rows. After an edit of the timeline the list is out of date: its bars are dimmed, a note says so, and **Apply** waits
+for **Detect**.
+
+**Apply** creates one mat pin per checked range, as one undo step (Foot lock):
+
+- the name is `Foot lock: <limb>` and the pin carries `footLock: true`;
+- the pin holds at full weight from the first to the last frame of the range. Its blends in and out (**Blend**) lie
+  outside the range; they are shortened at the ends of the clip and between two ranges of one limb;
+- it sits at the average position of the limb over the range, flat on the mat. For a foot this is the ankle at its
+  rest height (the sole on the mat) with the average yaw (Hold orientation on). For a knee it is the joint one shin
+  radius above the mat, without orientation. A hand keeps its average height, but not lower than one hand radius,
+  because the height of the wrist depends on how the hand is placed; it keeps its average orientation.
+
+Each range is measured again at the moment of Apply. After Apply the list is detected again, so it shows the ranges
+held by the new pins. The pins are ordinary mat pins: they are listed under GRIPS AND MAT PINS, can be edited there,
+and are exported like any contact (`motion_metadata.json`, `contacts.csv`, the contact curves in Unreal).
+
+**Existing contacts.** Foot lock never duplicates or fights a contact of the same wrestler and limb: a pin, or a grip
+of that hand, enabled or not. A range is cut where such a contact acts (its blends included), with room for the
+blends of both, so that no frame is under two of them. Pieces shorter than **Min hold** are dropped. Apply checks the
+ranges again and skips, with the reason, a range that overlaps a contact or another range of the same call.
+
+**Remove foot-lock pins (n)** deletes every pin with `footLock: true` or a name that starts with `Foot lock: `, as one
+undo step (Foot lock removed). Pins made by hand stay. Mirror swaps the side words of the names (`Foot lock: Right
+foot`) and keeps the flag.
+
+Automation: `api.footLock` (see [Automation API](#automation-api)).
+
+### Mat check and Push apart
+
+**Mat check.** The validation has a problem type for body parts below the mat, `mat`. A part is reported on a frame
+when its body volume goes more than 1.5 cm (times the rig scale) into the mat, the plane y = 0. The message gives the
+depth, for example "left knee 9.0 cm below the mat". The volumes are spheres on the solved bones; their radii are the
+body radii of the rig (the **Rig** tab), the radii that the intersection check uses:
+
+| Part (`eff`) | Volume |
+| --- | --- |
+| `head` | The head radius, centred 9 cm above the head joint. |
+| `chest`, `pelvis` | 0.8 × the torso radius, on the chest bone and on the pelvis. |
+| `shoulder_l`, `shoulder_r` | The upper-arm radius, on the shoulder joint. |
+| `elbow_l`, `elbow_r` | The forearm radius, on the elbow. |
+| `hand_l`, `hand_r` | The hand radius on the wrist, and 0.75 × it on the knuckles (8 cm along the hand). |
+| `knee_l`, `knee_r` | The shin radius, on the knee. |
+| `foot_l`, `foot_r` | The heel (0.8 × the foot radius, below and behind the ankle) and the ball of the foot (the height of the ball joint in the rest pose, 2 to 6 cm). In the rest pose both touch the mat. |
+
+The depth is the radius minus the height of the centre; for a hand or a foot the deeper sphere counts. The check
+runs wherever the validation runs:
+
+- the VALIDATION REPORT of Bake & Export, with one range per part as for the other types (orange rows);
+- the ruler of the timeline, with orange marks;
+- the VISIBLE ERRORS of the inspector and the status bar, for the frame on screen;
+- the viewport, which marks each part below the mat on the frames where it occurs: an orange ring and disc on the
+  mat where the volume crosses it, and a line from the part down to the mat;
+- `api.validate`, `api.probe`, `api.sheet` and `validation` in `motion_metadata.json`.
+
+The check works on the solved joint positions on the UI thread, after the solver (the solver itself is unchanged).
+`tools/me.mjs check` lists the mat ranges but does not count them in its exit code (see
+[Headless pipeline](#headless-pipeline)).
+
+**Push apart and Lift.** Every intersection range of the VALIDATION REPORT has a **Push apart** button, and every
+mat range a **Lift** button. One click adds an additive track to the wrestler that moves, as one undo step
+("Push apart"), then bakes again so that the report shows the result:
+
+| Setting of the track | Value |
+| --- | --- |
+| Name | `Push apart: <limb> <first>–<last>` (for example `Push apart: left shin 41–47`), or `Lift: <part> <first>–<last>` |
+| Mode and target | Additive, with one target channel: the hand or foot target of the limb (`hand_l.pos`, `foot_r.pos`, ...), its elbow or knee direction (`hand_l.swivel`, `foot_r.swivel`), or the pelvis offset (`pelvis.pos`) |
+| Keys | The offset on as few frames of the range as reproduce the needed offset on every frame |
+| Weight curve | 0 outside the range and its ease; an ease in and out (ease in-out keys) of 0.1 s, longer for a large move so that the part moves at most about 1.5 m/s (at most 0.4 s); 100 % on the frames of the range |
+| Note | What was moved, out of what, on which frames and through which channel |
+
+The track can be seen, muted, changed or deleted in the Tracks tab like any other; Ctrl+Z removes it.
+
+How the offset is found: on every frame of the range the channel is moved with the UI-thread solver until the
+overlap is half the report threshold (an intersection), or until the volume just touches the mat (a part below the
+mat). An intersection is pushed away from the opponent's segment, in the direction that separates the two segments
+(blended with its average over the range; a segment within 25 cm of the mat is not pushed down); a part below the mat
+is lifted straight up. The result is then solved with the track in place, and a frame still above 90 % of the
+threshold (an intersection) or above half the tolerance (the mat) gets a key of its own. The range is cleared when no
+frame of it is above the report threshold any more.
+
+Which body moves, and through which channel:
+
+1. Intersections: a limb before the torso or the head; a limb whose hand or foot no contact holds (no grip or pin of
+   the hand, foot, elbow or knee on the frames) before a held one; then the smaller, more distal segment (hand,
+   forearm, foot, shin, upper arm, thigh); then the wrestler who is not the driver of SOLVE PRIORITY. The channels
+   of both limbs come before the pelvis. An upper arm or a thigh tries its elbow or knee direction first (the hand or
+   foot stays where it is), the other limb segments their hand or foot target first.
+2. Parts below the mat: a hand through its target; an elbow through the hand target or the elbow direction; a knee
+   through the foot target or the knee direction; a foot through its target; the head, chest, pelvis and shoulders
+   through the pelvis offset; the pelvis offset is the last choice for every part.
+3. Of these, the first that clears the range without a new problem on the frames of the track is used; otherwise the
+   one that clears the range with the fewest frames of new problems; otherwise the one that leaves the least overlap.
+   The message of the fix gives the overlap or depth before and after, and says when the move adds other problems
+   nearby (for example a lifted leg that now touches the opponent).
+
+A range that no channel can improve (for example a limb that contacts hold on both sides) is left unchanged with a
+message. Automation: `api.pushApart(rangeIndex, { mover, channel, dryRun })` and `api.matCheck(frame)` (see
+[Automation API](#automation-api)).
+
 ## From 1.1, still present
 
 **Markers and branch boundaries.**
@@ -775,6 +1141,7 @@ or a window marked `data-own-keys`, such as the script window (`EXT12.isTypingTa
 | Delete, Backspace | anywhere | Delete the selected keys |
 | Delete, Backspace | TRACKS row, or Tracks tab | Delete the selected track keys, else the pose selection range |
 | Delete, Backspace | NOTIFIES row | Delete the selected notify |
+| Delete, Backspace | WINDOWS row | Delete the selected sweet spot, or the selected window with its sweet spots |
 | W / E | anywhere | Gizmo: move / rotate |
 | W / E | Place mode | Place gizmo: move / rotate |
 | P | Drivers tab, or Place mode | Start or end Place mode |
@@ -796,14 +1163,25 @@ or a window marked `data-own-keys`, such as the script window (`EXT12.isTypingTa
 | Alt+V / Alt+Shift+V | anywhere | Overlay / Blend; Paste as new track |
 | Ctrl+C / Ctrl+V | NOTIFIES row | Copy the selected notify / paste at the playhead |
 | Ctrl+Enter, Ctrl+S | script window | Run the script |
-| Esc | during a timeline drag | Cancel the drag: on the NOTIFIES, TRACKS, Drivers and FK rows, a base key drag, a box selection or a contact drag |
+| Esc | during a timeline drag | Cancel the drag: on the NOTIFIES, WINDOWS, TRACKS, Drivers and FK rows, a base key drag, a box selection or a contact drag |
 | Esc | anywhere else | Discard an unconfirmed edit (draft); then close the History panel |
 | Esc | dragging a primitive, Place mode | Cancel the primitive drag or the Place drag; else end Place mode |
+| Esc | dragging the floor anchor | Cancel the drag: Root Travel and the contact pins are as before |
 | Esc | NOTIFIES row | Clear the notify selection |
+| Esc | WINDOWS row | Clear the selection of a window or sweet spot |
 | Esc | Clip timing panel open | Close the panel without applying |
 | Enter | Clip timing panel | Apply |
 | Up / Down | Clip timing field | Step the frame rate, the frames or the duration (by one frame) |
 | Shift / Ctrl while dragging a primitive | viewport | Fine movement / snap |
+| Ctrl while dragging the floor anchor | viewport | Steps of 5 cm or 5° |
+| Alt at the press on the floor anchor | viewport | Move or turn the whole clip of the wrestler |
+| Ctrl+click | clip list entry | Append a card to the chain drawer (and open it) |
+| Esc | chain preview | Stop the preview |
+| Space | chain preview | Pause / continue the preview (the timeline does not play) |
+| Left / Right | chain preview | Previous / next frame of the preview, across the seams (Shift: 10 frames) |
+| Esc | dragging an entry or a card of the chain | Cancel the drag |
+| Esc | context menu of a card | Close the menu |
+| Esc | hint panel of a seam | Close the panel |
 
 These rules apply to the table:
 
@@ -814,9 +1192,10 @@ These rules apply to the table:
   (Ctrl+C on base keys, Ctrl+Shift+C) or the pose clipboard (Ctrl+C on a TRACKS row). Ctrl+V merges the pose copy
   only on a TRACKS row; Ctrl+Shift+V merges it on a TRACKS row and in the Tracks tab.
 - "TRACKS row" and "NOTIFIES row" mean that the last press on the timeline was on such a row and the timeline has
-  the focus.
-- **Alt.** A key pressed with Alt does only what an Alt shortcut defines: Alt+V and Alt+Shift+V, and Alt+drag and
-  Alt+click on a TRACKS row. Alt+digit and Alt+arrow do nothing.
+  the focus. "WINDOWS row" means that the last press on the timeline took a window or a sweet spot of such a row, or
+  added one with a double-click.
+- **Alt.** A key pressed with Alt does only what an Alt shortcut defines: Alt+V and Alt+Shift+V, Alt+drag and
+  Alt+click on a TRACKS row, and Alt+drag of the floor anchor. Alt+digit and Alt+arrow do nothing.
 - **Held keys.** Auto-repeat does not repeat N, Shift+N, Alt+V, Alt+Shift+V, or Delete, Ctrl+X and Merge on the
   TRACKS rows.
 - Esc does not cancel a gizmo drag or a marker drag.
@@ -836,9 +1215,14 @@ result directly. Bake, validate and export run on the UI thread.
 | 1.1 tools | `mirror({ keepOriginal })`, `mirrorProject(p, { rename })`, `clone(name)`, `addMarker(f, name, kind)`, `markBoundary(f, name)`, `phases()` |
 | History | `history()`, `undo()`, `redo()`, `historyGoto(i)`, `await autosaves()`, `await restoreAutosave(id)`, `await checkpoint(reason)` |
 | Notifies | `notifies()`, `addNotify(fields)`, `updateNotify(id, fields)`, `removeNotify(id)`, `copyNotifies({ selectedOnly })`, `pasteNotifies({ atPlayhead })`, `notifiesDoc(step)` (the sidecar) |
+| Response windows | `windows.list()`, `windows.add(ci, frame, frames, { spot, select })`, `windows.addSpot(id, frame)`, `windows.update(id, { f, dur })`, `windows.remove(id)`, `windows.select(id)`, `windows.selected()`, `windows.rows()` |
 | FBX | `fbxRoundTrip()` |
 | Drivers | `trustScripts(on)`; `drivers.groups()`, `status(gid)`, `storage(gid)`, `clearStorage(gid)`, `presets()`, `addPreset(id, ci)`, `addGroup(ci, fields)`, `addPrimitive(gid, type, fields)`, `setScript(gid, text)`, `setValue(gid, pid, v)`, `value(gid, pid, f)`, `run()`, `trusted()`, `select(gid, pid)`, `openScript(gid)`, `closeScript()` |
 | Tracks | `tracks.list`, `add`, `update`, `duplicate`, `remove`, `move`, `setActive`, `active`, `keyWeight`; `select`, `selection`, `selectionInfo`; `copy`, `cut`, `delete`, `deleteRange`, `clone`, `merge`, `overlay`, `pasteTrack`, `clipboard`, `clearClipboard`, `paste`; `keys.select`, `keys.selected`, `keys.move`, `keys.remove`; `layerValue`, `ownValue`, `channelKind`, `regionOf`, `state` |
+| Mat check and Push apart | `matCheck(frame)`, `pushApart(rangeIndex, { mover, channel, dryRun })` |
+| Foot lock | `footLock.detect(opts)`, `proposals()`, `check(id, on)`, `apply(ranges)`, `remove()`, `pins()`, `settings(patch)`, `clear()`, `stale()`, `isFootLock(contact)` |
+| Floor anchor | `anchor.move(ci, { dx, dz, dyaw, clip })`, `anchor.begin(ci, { kind, clip })`, `anchor.drag({ dx, dz, dyaw })`, `anchor.end()`, `anchor.cancel()`, `anchor.state()`, `anchor.info(ci)`, `anchor.show(on)`, `anchor.shown` |
+| Chain | `chain.entries()`, `set(list)`, `add(list, at)`, `remove(card)`, `move(card, to)`, `clear()`, `loop(on)`, `drawer({ open, height })`, `await returnToList(card)`; `await preview({ from, loop, paused })`, `stop()`, `pause(on)`, `seek(seconds)`, `seek({ step, frame })`, `step(frames)`, `state()`, `shown()`; `seams()`, `await measure()`, `hints(on)`, `await seamView(card)`, `outline()` |
 
 The timing calls work as follows:
 
@@ -848,6 +1232,69 @@ The timing calls work as follows:
 | `setTiming({ fps, frames, duration, keep, fit })` | Applies the change as **Apply** does, as one undo step "timing". Every field is optional; `frames` and `duration` are alternatives. `keep` is `"duration"` (default) or `"frames"`; `fit` is `"extend"` (default) or `"retime"`. Returns `{ ok: true, fps, frames, lastFrame, duration, merged, scale, snapped, changed, outside }` or `{ ok: false, error }`. A request without a change returns `changed: false` and adds no step. |
 | `setFps(fps)` | Unchanged from 1.1: sets the frame rate and moves nothing (undo step "Settings"). |
 | `setFps(fps, { rescale: true })` | As `setTiming({ fps, keep: "duration" })`; returns the frame rate and throws a `RangeError` for an invalid one. |
+
+The calls of the mat check and Push apart work as follows:
+
+| Call | Result |
+| --- | --- |
+| `validate({ step })` | As in 1.1; `ranges` and `byType` include the type `mat` (`eff` is the part, `value` the depth in cm). |
+| `matCheck(frame)` | Solves the frame and returns `{ frame, tolerance, parts }`: for every part of every wrestler `{ char, eff, label, depth, y, r, tolerance, reported }` (depth in cm, negative above the mat; `y` and `r` of the deeper volume). |
+| `pushApart(rangeIndex, opts)` | What the button of range `rangeIndex` of the report does (the index into `validate().ranges`; the last bake is used when it is current, otherwise every frame is validated first), without the bake afterwards. `mover` (a wrestler id or index) chooses the wrestler of an intersection that moves, `channel` the channel, and `dryRun: true` works the track out without adding it. Returns `{ ok: true, track, name, char, channel, part, kind, frames, ease, keys, before, after, threshold, clear, stillReported, newProblems, newProblemFrames }` (depths in cm; `clear`: no frame of the range is above the report threshold; `newProblemFrames`: frames of the track on which the validation reports a problem it did not report before) or `{ ok: false, error }`. |
+
+For extensions, `window.MotionEditorMatCheck` has `pushApart(range, opts)` (a range object of the report, as
+`MotionEditor.internals.Ou` makes them), `pushApartIndex(i, opts)`, `currentRanges()`, `matCheck(frame)`,
+`volumes(ci)` (the volumes of a wrestler), `fixButton(range)` and the constants `TOLERANCE`, `EASE_S`, `AIM` and
+`ACCEPT`.
+
+The foot-lock calls work as follows ([Foot lock](#foot-lock-tab-4)):
+
+| Call | Result |
+| --- | --- |
+| `footLock.detect(opts)` | Detects as **Detect** does and shows the list. `opts` changes the settings first (and keeps them): `feet`, `knees`, `hands` (booleans), `who` (`"both"` or a wrestler id), `height`, `speed`, `hold`, `maxSlide`, `blend`. Returns `{ fps, frames, ms, hold, blend, limbs, settings, stale, ranges }`; `hold` and `blend` are in frames, `limbs` counts the limbs examined. |
+| `footLock.proposals()` | The ranges of the list. Each has `id` (`"A:foot_l:0-66"`), `char`, `ci`, `eff`, `limb`, `start`, `end`, `frames`, `status` (`new`, `trimmed` or `held`), `selectable`, `checked`, `slide`, `height` (average, cm), `turn` (degrees), `snapped`, `lift` (cm the pin moves the limb up), `blendIn`, `blendOut`, `note`, `by` (the contacts that cut or hold it), `run` (the planted frames before the cut) and `pin` (`pos`, `orient`, `yaw` or `rot`). |
+| `footLock.check(id, on)` | Checks or unchecks a range (toggles without `on`); `false` for a held or unknown range. |
+| `footLock.apply(ranges)` | Creates the pins as **Apply** does, as one undo step "foot lock". Without `ranges`, the checked ranges of the list; otherwise an array of range ids, ranges, or `{ char` or `ci, eff, start, end, blendIn, blendOut }` (blends default to **Blend**). Returns `{ ok, added, skipped, step }`; every skipped range has a `reason`. |
+| `footLock.remove()` | Deletes the foot-lock pins as one undo step "foot lock removed"; returns `{ removed, step }`. |
+| `footLock.pins()`, `settings(patch)`, `clear()`, `stale()` | The foot-lock pins; the settings (changed by `patch`, which detects again while a list is shown); removes the list; whether the list is out of date. |
+
+`api.anchor` runs the code of a pointer drag of the [floor anchor](#floor-anchor). `move` is a whole drag: `begin`,
+one `drag` and `end`. `dx` and `dz` are cm on the mat (`dy` is read as `dz`), `dyaw` is degrees, and `clip: true`
+is the Alt drag. `kind` is `"move"`, `"turn"` or `"both"` (the default). `move` and `end` return `{ ok, cancelled,
+ci, frame, mode, dx, dz, dyaw, pivot, suspended, why, pins }`, where `suspended` tells that the pins were released
+and `pins` lists each pin with `repinned`; a refused drag returns `{ ok: false, error }`. `state()` describes the
+running drag and `info(ci)` the placement of the anchor (world and page coordinates).
+
+The chain calls work as follows. Cards count from 1, in the order of the drawer; a pair of A and B entries is one card.
+
+| Call | Result |
+| --- | --- |
+| `entries()` | The clip list as the panel shows it: `[{ index, name, kind, file, wrestlers }]`. |
+| `set(list)`, `add(list, at)` | Make cards of entries of the clip list (an index, a name, `{ name, kind, wrestler }` or the entry object) and replace the chain with them, or insert them before card `at` (at the end without it). |
+| `remove(card)`, `move(card, to)`, `clear()` | Remove a card, move card `card` so that it becomes card `to`, remove every card. |
+| `drawer({ open, height })` | Opens or collapses the drawer and sets its open height; returns `{ open, height, openHeight }`. |
+| `returnToList(card)` | **Return to Quick Load** of the context menu; resolves to `{ added, found, failed }` (names). |
+| `preview({ from, loop, paused })` | Prepares and starts the preview (from card `from`); resolves to `state()` once it plays. |
+| `seek(seconds)`, `seek({ step, frame })`, `step(frames)`, `pause(on)`, `stop()` | Move within the preview (`step` is a card number), pause, stop. |
+| `state()` | `{ chain, cards, loop, previewing, phase, seams, ended, drawer }`; while the preview plays also `card`, `cardCount`, `name`, `frame`, `lastFrame`, `fps`, `time`, `elapsed`, `total`, `paused`, `atEnd`, `loops`, `skipped` and `played` (the cards that play, with frame rate, frames and duration). |
+| `shown()` | The world position of every bone of both wrestlers as the viewport shows it, with the card and frame during a preview. |
+| `seams()` | `{ hints, measuring, seams }`: per seam between neighbouring cards `{ from, to, cut, cm, deg, badge, wrestlers, lines, suggestion }`. `wrestlers` holds per wrestler `root` (`cm`, `yaw`), `pelvis` (`cm`, `deg`) and `joints` (`part`, `bone`, `cm`), each with `up`, `forward` and `right` in the wrestler's frame, and `rel` (the pose gap once the Root Travel is moved and turned); `lines` and `suggestion` are the words of the hint panel. |
+| `measure()` | Measures the seams now; resolves to `seams()`. |
+| `hints(on)` | Reads or sets the **Seam hints** switch. |
+| `seamView(card)` | Opens the seam view of the seam into card `card`. |
+| `outline()` | What the viewport draws for the hints: `{ visible, from, to, cm, seamView, segments, joints, gaps, maxGap }`. |
+
+The calls of `windows` act as the WINDOWS lane does ([Response windows](#response-windows-windows-lane)). Each change is
+one undo step "windows".
+
+| Call | Result |
+| --- | --- |
+| `windows.list()` | Every window and sweet spot that the lane shows, per wrestler in frame order: `{ id, kind: "window" \| "spot", char, ci, name, f, dur, end, track }`. A sweet spot also has `window` (the id of its window, or `null`) and `inside`. |
+| `windows.add(ci, frame, frames, { spot, select })` | Adds `BranchWindow_<id>` for wrestler `ci` (index or id) at `frame` (default: the playhead) for `frames` frames (default 0.35 s), moved back so that it ends on the last frame at the latest, with `SweetSpot_<id>` in its middle unless `spot` is `false`. Returns `{ window, spot }` as in `list()`, or `null`. |
+| `windows.addSpot(id, frame)` | Puts the sweet spot of window `id` on `frame` (kept inside the window), or adds one. Returns the sweet spot. |
+| `windows.update(id, { f, dur })` | A window: new start and length, kept inside the clip; its sweet spots move with it and stay inside. A sweet spot: new frame, kept inside its window. Returns the item. |
+| `windows.remove(id)` | Removes a sweet spot, or a window with its sweet spots. Returns `true` when something was removed. |
+| `windows.select(id)`, `windows.selected()` | `select` selects an item and returns whether it did (`null` clears the selection, which is the notify selection); `selected` returns the id of the selected window or sweet spot, or `null`. |
+| `windows.rows()` | The WINDOWS rows: `{ ci, char, label, index, y, mid }`, with `index` in the timeline rows and `y`, `mid` in pixels of the timeline canvas. |
 
 `exportClip` returns `{ files, meta, project }`. `files` holds `A.fbx` and `B.fbx` (with `glb: true`, also
 `A.glb.b64` and `B.glb.b64`) and, when the clip has notifies, `<clip>.notifies.json`. `meta` is the content of
@@ -859,8 +1306,8 @@ Extensions use these globals:
 - `MotionEditor` (`version`, `internals`, `register`, `extensions()`, `start()`);
 - `EXT12`, for example `compile`, `addCompileStage`, `addTab`, `timelineLanes` (with `reveal(id)`),
   `addInspectorSection`, `sharedStore`, `isTypingTarget`, `claimSelection(owner)` and `selectionOwner`, `boneAxes`,
-  `allChannelIds`, `history`, `checkpoint`, `on` and `emit`;
-- `window.__editor` (`app`, `vp`, `io`, `tl`, `ce`, `ext`, `api`, `ext12`, `drivers`, `notifies`).
+  `allChannelIds`, `history`, `checkpoint`, `notifies`, `windows`, `on` and `emit`;
+- `window.__editor` (`app`, `vp`, `io`, `tl`, `ce`, `ext`, `api`, `ext12`, `drivers`, `notifies`, `anchor`).
 
 A grip may carry `wOff`, a world-space offset from the joint named by `ref`, instead of a bone-space offset.
 `resolveContacts` converts it on the grip's first frame.
@@ -874,7 +1321,10 @@ Bake & Export offers the following:
   **Every 2nd frame (15 fps)**. The line under them gives the export, for example "Export: 121 frames · 4.000 s at
   30 fps.", and warns when every 2nd frame does not reach an odd last frame or the export rate is not a whole
   number.
-- **Validate and bake**, which fills the VALIDATION REPORT.
+- **Validate and bake**, which fills the VALIDATION REPORT: unreachable targets (`reach`), broken contacts (`contact`),
+  joint limits (`limit`), body intersections (`intersect`) and parts below the mat (`mat`), each as frame ranges. A
+  click on a row goes to its peak frame; **Push apart** and **Lift** fix an intersection or a mat range with a track
+  (see [Mat check and Push apart](#mat-check-and-push-apart)).
 - EXPORT FOR UNREAL: **Export bundle (.zip)**; **FBX** and **GLB** per wrestler; **Metadata**, **Contacts CSV**,
   **Baked JSON**, **Project file** and **Helper scripts**.
 - **Notifies JSON**.
@@ -886,7 +1336,7 @@ Bake and export warn when a driver script is not trusted in this tab, because th
 | --- | --- |
 | `<clip>_<wrestler>.fbx` | ASCII FBX 7.4: skeleton and baked animation for the existing Unreal skeleton, with the editor data block when enabled. `CustomFrameRate` is the export rate (`TimeMode` 14, custom, for rates without an FBX constant such as 25 or 12.5). Key i is at i × 46 186 158 000 / rate ticks, rounded half up from the exact value. |
 | `<clip>_<wrestler>.glb` | Binary glTF: mesh, skeleton and baked animation; the wrestler's notifies in `animations[0].extras`. |
-| `motion_metadata.json` | `generator`, `clip`, `take`, `fps`, `frameCount`, `duration`, `units`, `rootSpace`, `rootMotion`, `characters` (with start offsets), `relativeStart`, `contacts`, `validation`, `markers`, `phases`, `notifies`, `notifiesFile`. `fps` is the export rate and `duration` is (`frameCount` − 1) / `fps`, the length of the exported curves. Markers, phases and contacts that start after the exported clip are left out; those that end after it end on its last frame and carry `clamped: true`. |
+| `motion_metadata.json` | `generator`, `clip`, `take`, `fps`, `frameCount`, `duration`, `units`, `rootSpace`, `rootMotion`, `characters` (with start offsets), `relativeStart`, `contacts`, `validation`, `markers`, `phases`, `notifies`, `notifiesFile`. `validation` holds the ranges of the VALIDATION REPORT (`character`, `type`: `reach`, `contact`, `limit`, `intersect` or `mat`, `startFrame`, `endFrame`, `message`). `fps` is the export rate and `duration` is (`frameCount` − 1) / `fps`, the length of the exported curves. Markers, phases and contacts that start after the exported clip are left out; those that end after it end on its last frame and carry `clamped: true`. |
 | `contacts.csv` | One row per contact: name, type, wrestler, effector, target, start and end frame and time. |
 | `<clip>.notifies.json` | The notifies sidecar, only for a clip with notifies (see [Anim Notifies](#anim-notifies-tab-7)). |
 | `<clip>.motion.json`, `<clip>_baked.json` | The project and the baked joint data. |
@@ -940,7 +1390,11 @@ node tools/me.mjs review [--family legs] [--rows 6]   montage sheets (_work/revi
 node tools/me.mjs export [spec.mjs...] [--sex both] [--out Wrestling] [--tabs 3] [--verify <n>]
 ```
 
-`check` exits with code 2 when a clip has hard problems or fails to build. `export` works as follows:
+`check` exits with code 2 when a clip has hard problems (`reach`, `contact` or `intersect`) or fails to build. It also
+lists `limit` and `mat` problems, which do not count: the clips of the library were authored before the mat check and
+many of them report some parts below the mat (often the ball of a foot pitched toes-down by a few centimetres), and
+the volumes of the check are approximations; the depth in the list tells which ones need work. `review` adds a
+`mat` column to its table. `export` works as follows:
 
 1. It opens several editor tabs per character set (`--tabs`, default 3).
 2. It loads every clip of `moves/<family>/*.mjs` (or the files given), as authored and mirrored.
@@ -984,8 +1438,15 @@ It publishes the `INTERNALS` (getters) and `WRITABLE` (setters as well) as `Moti
 `<script src>` per file. Every patch must match exactly `count` times, or the build stops.
 
 **Feature modules.** `editor-src/patches/*.mjs` are applied in file-name order: `15-transport` (the play button),
-`16-cliplist` (`cliplist.js`: the remove buttons of the clip list, and the list kept across a reload), `20-tracks`, `30-history`, `40-drivers`, `50-notifies` (which
-covers `notifies.js` and `fbx-roundtrip.js`) and `60-timing`. Each module
+`16-cliplist` (`cliplist.js`: the remove buttons of the clip list, and the list kept across a reload), `17-anchor`
+(`anchor.js`: the floor anchor; one patch in each solver copy lets a solve request carry the contact pins that
+travel with a drag), `18-chain` (`chain.js`: the chain drawer above the timeline and its preview; Quick Load gets the
+option `dry`, which builds the project and stops before the selection, the playhead, the undo step and the message),
+`19-footlock` (`footlock.js`: the FOOT LOCK section in the Contacts panel), `20-tracks`, `21-matcheck` (`matcheck.js`:
+the mat check, and the Push apart and Lift buttons of the validation report; it makes `Lo`, the message entry of the
+UI-thread solver, writable), `23-windowlane`
+(`windowlane.js`: the WINDOWS lane; no core patch), `30-history`, `40-drivers`, `50-notifies` (which covers
+`notifies.js` and `fbx-roundtrip.js`) and `60-timing`. Each module
 default-exports `{ extensions, internals, writable, patches, workerPatches, needs, workerNeeds }`; all fields are
 optional and have the formats of the lists in `build.mjs`.
 
@@ -1022,8 +1483,15 @@ time do not share a browser.
 | `checks_notifies` | Notifies, sidecar, Unreal scripts (against a mock `unreal` module), FBX round trip | 9893 | `PYTHON` (default `python3`) | 127 |
 | `checks_timing` | Clip timing: defaults, Keep duration and Keep frame numbers, Extend, cut and Retime, collisions, undo, errors, export at 25, 30 and 7 fps (FBX key times, metadata, sidecar), Bake & Export, Unreal sample rate (mock), the panel with real mouse and keyboard at 1680×1000 and 1440×900 | 9705 | `MOTION_ONLY=<regexp>`, `PYTHON` (default `python3`) | 89 |
 | `checks_cliplist` | Clip list: a remove button on every entry, saved clips, imported files, hidden presets kept after a reload, **Show hidden presets**, Quick Load afterwards; Import of two FBX files kept after a reload, a removal kept, a connected folder listed again after a reload, Reconnect and Forget (with the origin private file system in place of the folder picker) | 9465 | | 21 |
+| `checks_anchor` | Floor anchor: placement, the Anchor button, contact sheets without it, the Auto Key rules, held pins (move and turn), released pins and their storage on release (move, turn, grips), Esc and interruptions, undo and redo, the whole clip (Alt), tracks, real mouse and keyboard (hover, drag of the disc and the ring, held then released pins, Esc, Ctrl, Alt, the other wrestler, orbit beside it), and that nothing of it is saved or exported (project, bundle files and ZIP, `api.exportClip`, compared with the same motion made without the anchor) | 9470 | `MOTION_ONLY=<regexp>` | 81 |
+| `checks_chain` | Chain drawer, with real mouse and keyboard: docked above the timeline without covering it; opened, resized, kept within its limits, collapsed (drag, click, double-click) and its height remembered; entries dragged onto the handle and between cards, Ctrl+click, cards moved, removed and cleared, Esc cancelling a drag; a preview of presets, an FBX pair for A and B (one card), folder files and an unreadable file (skipped); the card and frame shown at given times compared with Quick Load in the timeline; the end, Loop, Esc and Stop; the tab unchanged afterwards (project, frame, selection, tab, undo history, autosave, library, no storage writes); cards and entries independent both ways; the context menu and Return to Quick Load (a folder card, a removed saved clip and a pair card, no duplicate for a listed entry, kept after a reload); seam hints: clean seams without a badge, badges of cuts, the hint panel (open, close, words and suggestions), the seam view and its outline, the outline before a cut in time, the switch, the gaps against Quick Load of both cards, and nothing changed or stored but the switch | 9475 | | 100 |
+| `checks_footlock` | Foot lock: a drifting foot on the mannequin (detection, list, timeline rows, Apply holds it within 0.5 cm), a kneeling knee and a posted hand, ranges cut around existing pins and no duplicate pins, one undo step with exact undo and redo, Remove, mirror, the section and the timeline bars with real mouse and keys, 30 fps, settings after a reload, Knee Tap on SK_Male; screenshots in `MOTION_WORK/footlock` | 9480 | `MOTION_ONLY=<regexp>` | 84 |
+| `checks_matcheck` | Mat check: knees and an elbow below the mat reported with the frames and depths worked out from `api.probe` and the body radii, the metadata, the viewport marks, the visible errors and the status bar, a clip without such poses (feet of a standing pose on the mat); Push apart on an intersection and Lift on a knee: the range cleared, one additive track with its keys and weight curve, one undo step, exact undo and redo; the report buttons with real mouse clicks; screenshots of the report and of the viewport before and after (in `MOTION_WORK/matcheck`) | 9485 | `MOTION_ONLY=<regexp>` | 24 |
+| `checks_windowlane` | WINDOWS lane on the library clips Knee Tap Left Success and Fail, with real mouse and keyboard at 1680×1000: the rows, their order and pixels, the replaced NOTIFIES row, cursors, click selection shared with the notify card, moving and resizing windows by dragging, adding with a double-click, sweet spots kept inside their windows, Esc and Ctrl+Z during a drag, Delete, undo and redo exact, the lane against `api.notifies()`, the cards, the sidecar and the export, an edit in the card, `api.windows`; screenshots in `MOTION_WORK/windowlane` | 9490 | | 46 |
 
-`MOTION_BROWSER`, `MOTION_PORT` and `MOTION_WORK` apply to every suite.
+`MOTION_BROWSER`, `MOTION_PORT` and `MOTION_WORK` apply to every suite. The 1.1 issue baseline of `editor_checks_12`
+("bake issues ... are those of 1.1") hashes the issues of the solver and leaves the `mat` issues of the mat check out;
+it still compares the whole lists of the worker and of the UI thread.
 
 ## Known limitations and open issues
 
@@ -1046,6 +1514,26 @@ time do not share a browser.
 - Joint-limit diagnostics describe the IK pose before FK and the IK/FK blend.
 - Esc does not cancel a gizmo drag or a marker drag.
 - The top bar needs about 1270 px; below that its buttons are cut.
+- Only the WINDOWS lane and `api.windows` keep a sweet spot inside its window. The notify card, `api.updateNotify`,
+  a paste or the rounding of a timing change can leave it outside; the lane then draws it with an amber outline, and
+  the next drag of it or of its window in the lane brings it back inside.
+
+**Chain drawer**
+
+- The cards are not stored: a reload empties the drawer (its height is kept). Return a card to Quick Load to keep its
+  animation.
+- The preview cuts at every seam whose poses differ; it does not blend.
+- A card of one wrestler plays the timeline for the other wrestler, at the frame rate of the timeline, as Quick Load
+  does; an edit of the timeline afterwards makes the measured seams of such a chain stale until the next preview.
+- The frames are solved on the UI thread when they are first shown, and the files of a connected folder are read (FBX
+  files fitted) when the preview starts, so a long chain takes a moment to prepare.
+- The cards are not part of the undo history: × and Clear cannot be undone.
+- Seam hints are rules of thumb. The directions use the Root Travel yaw of each wrestler at the end of the earlier card,
+  so they read oddly for a wrestler lying on the mat. Body parts are named from Unreal bone names; other bones keep their
+  own names.
+- The measurement after each change of the cards builds every card again; with many cards of connected-folder FBX files
+  this takes a moment, and a fitted file shows its import messages when it is first read.
+- The outline in the viewport is drawn with 1-pixel lines and has no fingers; the hints offer no automatic fix, by design.
 
 **Drivers**
 
@@ -1056,6 +1544,49 @@ time do not share a browser.
   viewport, the bake and the export lack their motion (with a warning). There is no fallback to the baked curves of
   an FBX.
 - The script scope is not a sandbox, and a single long statement without a loop is not interrupted.
+
+**Validation, mat check and Push apart**
+
+- The mat check uses spheres on the joints. It does not see a shin or a forearm lying flat between two joints, the
+  fingers or the toes beyond the ball of the foot, and a mat that is not the plane y = 0.
+- The tolerance (1.5 cm) and the volumes are fixed in `editor/ext/matcheck.js`; only the body radii come from the rig
+  profile.
+- Push apart moves one channel of one wrestler and checks the frames of its track only. A move can cause other
+  problems on those frames (the message says so) and, through Body Follow or a grip of the opponent, on others; the
+  bake after the click shows them in the report.
+- A limb that contacts hold, or a part that no channel can move far enough within 60 cm or 90°, is not cleared; the
+  fix is refused, or the message counts the frames that are still reported.
+- Push apart works on the report as it was baked. After an edit it acts on the frames of the row as they are now.
+- The offsets are found with the UI-thread solver, so a click on a long range takes a moment (about 30 ms for a range
+  of ten frames on the test machine).
+
+**Foot lock**
+
+- The contact point of a foot is the ball, about which the foot roll of the editor turns. A heel planted with the
+  toes raised is not found, and a foot that pivots on its heel is held at the ball.
+- A foot pin holds the ankle target at zero roll and the yaw; the roll stays as keyed. A foot that turns more than 20°
+  in a range is listed unchecked, because its pin would hold one direction.
+- The wrist height of a hand on the mat depends on how the hand is placed. A hand that rests on its back or its
+  knuckles can lie higher than the default **Max height**; raise it to find such hands.
+- Detection solves every frame on the UI thread. It takes a few hundredths of a second for the clips of the library
+  (about 0.1 ms per frame and wrestler); the page waits meanwhile.
+- A pin that the limb cannot reach is reported by the validation as for any contact ("cannot be held").
+
+**Floor anchor**
+
+- A re-pinned contact moves for its whole interval. On the frames of that interval where Root Travel did not move
+  with it (a key of the drag on one frame of an animated Root Travel), the contact can then show a problem. Alt
+  moves the whole clip consistently; to re-pin only from the playhead on, split the contact in the Contacts tab
+  first.
+- With Body Follow smoothing or lag (`follow.smooth`, `follow.lag`), the body follows the Root Travel of the
+  neighbouring frames. A key that the anchor sets on one frame therefore bends the body towards the frames around
+  it, in the preview as in the result; the pinned limbs land where the move puts them.
+- Once released, the pins stay released for the rest of the drag, even when the drag comes back within reach. Esc
+  cancels the drag.
+- All pins of the wrestler are released together, not only the one that cannot be held.
+- The anchor is picked on the plane of the mat, so it cannot be grabbed in a view that sees the mat edge-on (the
+  orthographic side views).
+- The anchor is drawn over the bodies, like a gizmo, and a press on it takes precedence over the body behind it.
 
 **Export and Unreal**
 
@@ -1139,7 +1670,10 @@ originals, about 890 MB.
 | `Events` | One per mark of the source, for example `Grip`, `LevelChange`, `Lift`, `Impact`, `Mat`, `Exposure`, `Control`, `Break`, `Whistle` | The frame of the event | Sound, effects, scoring |
 
 A clip without a branch (starting positions, match flow, hold clips) has the `Outcome` notify and its events only. A
-source file can set its own windows with `window: { A: [from, to], B: [from, to] }`. In Unreal the tracks arrive as
+source file can set its own windows with `window: { A: [from, to], B: [from, to] }`. In the editor the windows appear
+in the WINDOWS rows of the timeline, where they can be moved and resized and an ideal frame can be marked as
+`SweetSpot_A` or `SweetSpot_B` (see [Response windows](#response-windows-windows-lane)); the library clips have no sweet
+spots yet. In Unreal the tracks arrive as
 `ME_Phases`, `ME_Windows`, `ME_Flow` and `ME_Events`; the payload stays in the sidecar and the manifest.
 
 ### How the entries of the PNG were taken
@@ -1308,7 +1842,7 @@ on the full set made with editor 1.1.
 | Unreal export of the existing assets (`unreal_export_all.py`) | 2 skeletal meshes and 282 animation sequences written, 0 failed. |
 | Source clips | 79 files: 68 techniques (two clips each), 6 one-second clips and 5 starting positions, 147 clips in total. |
 | Export | 588 clips = 1,176 FBX (147 clips × male and female × authored and mirrored), 0 failed, 146 MB. |
-| Editor validation of all 588 clips | 0 unreachable targets and 0 contacts that cannot be held. Body-intersection ranges: 1,294 male, 1,666 female (4.4 and 5.7 per clip, most of them overlaps that the positions contain). Joint-limit warnings: 66 male, 70 female. |
+| Editor validation of all 588 clips | 0 unreachable targets and 0 contacts that cannot be held. Body-intersection ranges: 1,294 male, 1,666 female (4.4 and 5.7 per clip, most of them overlaps that the positions contain). Joint-limit warnings: 66 male, 70 female. Measured before the mat check of 1.2, which these counts do not include. |
 | Joint positions in Unreal (`unreal_verify_wrestling.py`) | 25 sampled clips, both wrestlers, 3,450 joint samples on three frames each: the largest difference from the editor was 0.08 cm. |
 | Import of the whole set (`unreal_import_wrestling.py`, dry run) | 1,176 sequences imported onto `SK_Male_Skeleton` and `SK_Female_Skeleton` with sync markers and curves, 0 failed. Nothing was saved to the project. |
 

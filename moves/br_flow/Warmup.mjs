@@ -1,103 +1,100 @@
 // Warm-up before the match: each wrestler loosens up on his own end of the starting line (STAND_OUT to STAND_OUT).
-// A bounces on the toes, swings both arms through two forward circles, steps into a stance, takes a short practice
-// level change, steps back and shakes out. B rubs the hands, drops straight into a stance with a short penetration
-// step, comes back up, bounces with loose arms and finishes with a windmill (one arm forward, one back).
-// The two orders are different on purpose: the wrestlers never do the same thing at the same time.
+// Both stay on their marks. They shift from foot to foot and now and then bob the head from side to side, shake out
+// the arms, and lift and shake out each leg in turn; the chest rises and falls with the breath throughout.
+// To look alive the motion is never regular: the shifts and bobs come at uneven intervals and with uneven size, a
+// shake starts big and dies down, a leg is lifted knee first and set down toes first, and the weight settles after.
+// The two wrestlers do the same things in a different order and at different times, so they never move in unison:
+// A shifts and bobs first, shakes out the arms, then the right leg and the left; B starts with the left leg and the
+// right, shakes out the arms while A does his legs, and ends shifting and bobbing.
 import { single } from '../../tools/dsl.mjs';
-import { stand, walk, pair, heelUp } from '../starts/poses.mjs';
+import { stand, pair, heelUp } from '../starts/poses.mjs';
 import { STAND_OUT_A, STAND_OUT_B } from './_stand.mjs';
-import { stance, FEET } from './_a.mjs';
+import { FEET } from './_a.mjs';
 
 const loose = { eL: [-0.8, 0.5, -0.2], eR: [-0.8, -0.5, -0.2] };
-/** Hand of a swinging arm: ang 0 hangs down, 90 points forward, 180 up, 270 back; h is the pelvis height. */
-const arm = (ang, side, h = 90, r = 45) => {
-  const t = ang * Math.PI / 180, s = Math.sin(t), c = Math.cos(t), back = Math.max(0, -s);
-  return [+(2 + r * s * (s < 0 ? 0.8 : 1)).toFixed(1), +(side * (22 + 12 * back)).toFixed(1), +(h + 46 - r * c).toFixed(1)];
-};
+const r1 = v => +v.toFixed(1);
 
-// ---------------------------------------------------------------- A: bounce, arm circles, stance and level change, shake out
-const sa = FEET.SA, onA = { at: [-128, 0], yaw: 0, ...sa };
-const toesA = deg => ({ L: heelUp(sa.L, deg), R: heelUp(sa.R, deg) });
-const circleA = [];                                     // two forward circles of both arms, frames 26 to 50
-for (let f = 28; f <= 50; f += 2) {
-  const ang = -(f - 26) * 30, top = Math.max(0, -Math.cos(ang * Math.PI / 180));     // down, back, up, front
-  circleA.push([f, stand({ ...onA, ...toesA(16 * top), h: 89.5 + 2 * top, pitch: 2 - 3 * Math.sin(ang * Math.PI / 180), spine: 4 - 6 * top, head: -4 - 6 * top,
-    hL: arm(ang, 1, 89.5 + 2 * top), hR: arm(ang, -1, 89.5 + 2 * top), eL: [0, 1, -0.3], eR: [0, -1, -0.3], shL: 14 * top, shR: 14 * top })]);
-}
-const aw = { at: [-128, 0], yaw: 0, L: sa.L, R: sa.R, f: 50 };
-const inStance = { pitch: 29, spine: 24, head: -34, hL: [42, 16, 93], hR: [42, -16, 93], eL: null, eR: null, stw: 0 };
-const A = [
-  [0, STAND_OUT_A],
-  // bounces on the toes: the heels pump, the balls of the feet stay where they are
-  [3, stand({ ...onA, h: 88.5, pitch: 4, hL: [6, 24, 90], hR: [5, -24, 90] })],
-  [6, stand({ ...onA, ...toesA(28), h: 93, hL: [3, 27, 97.5], hR: [5, -26, 97.5], shL: 8, shR: 8 })],
-  [10, stand({ ...onA, ...toesA(5), at: [-128, 1], h: 88.5, pitch: 4, hL: [7, 24, 89], hR: [2, -25, 91], htilt: 7 })],
-  [14, stand({ ...onA, ...toesA(30), h: 93.3, hL: [2, 26, 97.5], hR: [6, -27, 98], shL: 8, shR: 8 })],
-  [18, stand({ ...onA, ...toesA(5), at: [-128, -1], h: 88.5, pitch: 4, hL: [3, 25, 91], hR: [7, -24, 89], htilt: -7 })],
-  [22, stand({ ...onA, ...toesA(26), h: 92.8, hL: [5, 27, 97], hR: [3, -26, 97], shL: 6, shR: 6 })],
-  [26, stand({ ...onA, h: 89, pitch: 3, hL: arm(0, 1, 89), hR: arm(0, -1, 89) })],
-  ...circleA,                                                                                    // ends with the arms down on 50
-  // steps the left foot forward into a stance
-  ...walk(aw, [{ foot: 'L', to: [-106, 16], footYaw: 12, n: 9, at: [-116.5, 2], h: 73.5, lift: 6, pose: inStance,
-    midPose: { h: 83, pitch: 14, spine: 14, head: -18, hL: [26, 20, 92], hR: [24, -20, 92], eL: null, eR: null } }]),         // 59
-  [62, stance({ at: [-117, 2.5], L: aw.L, R: aw.R, h: 72, pitch: 31, hL: [43, 15, 91], hR: [40, -17, 94] })],
-  // practice level change: the hips drop under the shoulders, the rear heel peels, the hands go to knee height
-  [66, stance({ at: [-110.5, 3], L: aw.L, R: heelUp(aw.R, 32), h: 55, pitch: 38, spine: 16, head: -44, hL: [40, 13, 56], hR: [38, -13, 54], kR: [1, -0.1, -0.5] }), 'in'],
-  [70, stance({ at: [-116, 2], L: aw.L, R: aw.R, h: 72.5, pitch: 28, hL: [41, 17, 92], hR: [42, -15, 91] }), 'out'],
-  [72, stance({ at: [-117, 1.5], L: aw.L, R: aw.R, h: 74, pitch: 26, spine: 22, head: -30, hL: [38, 18, 92], hR: [38, -17, 92] })],
-  ...walk({ ...aw, at: [-117, 1.5], f: 72 }, [{ foot: 'L', to: [-128, 11], footYaw: 8, n: 9, at: [-128, 0], lift: 6, pose: { pitch: 3, stw: 0, hL: [5, 25, 90], hR: [4, -25, 90] },
-    midPose: { h: 84, pitch: 12, spine: 12, head: -14, hL: [20, 22, 90], hR: [20, -21, 90] } }]),                             // 81
-  // shakes out: shoulders up and down, the hands flap, the head rolls from side to side
-  [84, stand({ ...onA, at: [-128, 1.5], h: 89.5, shL: 12, shR: 4, hL: [7, 28, 96.5], hR: [1, -24, 92], htilt: 9, wL: [25, 0, 0], wR: [-20, 0, 0], ...loose })],
-  [87, stand({ ...onA, at: [-128, -1], h: 89.2, shL: 3, shR: 11, hL: [1, 24, 92], hR: [7, -28, 96.5], htilt: -7, wL: [-20, 0, 0], wR: [25, 0, 0], ...loose })],
-  [90, STAND_OUT_A],
-];
+/**
+ * Keys [[frame, pose, ease], ...] of one wrestler warming up on his mark.
+ *   mark, yaw, feet   where he stands (feet: ankles in pair space, as FEET gives them)
+ *   plan              the parts in time order:
+ *                       { shift: [[frame, side, bob, amount], ...] }  weight over a foot (1 = his left, 0 = centred),
+ *                                                                       with a bob of the head to a side (0 = none)
+ *                       { arms: frame, n }                              shake out the arms from that frame
+ *                       { leg: side, at: frame }                        lift and shake out a leg (1 = left)
+ */
+function athlete({ mark, yaw, feet, plan, start, end, last = 90 }) {
+  const fwd = Math.cos(yaw * Math.PI / 180), keys = [[0, start]];
+  // breathing: the chest lifts and the shoulders rise a little with each breath (about 1.4 s)
+  const breath = f => { const s = (1 - Math.cos(2 * Math.PI * f / 42)) / 2; return { spine: r1(4 - 2.5 * s), sh: r1(2.5 * s) }; };
+  const add = (f, o, ease) => {
+    const b = breath(f), { shL = 0, shR = 0, ...rest } = o;
+    keys.push([f, stand({ at: mark, yaw, L: feet.L, R: feet.R, h: 89.5, spine: b.spine, ...loose, ...rest, shL: r1(shL + b.sh), shR: r1(shR + b.sh) }), ease]);
+  };
+  /** weight over one foot (1 = left): the pelvis moves over it, that hip rises, the shoulders turn against it, the other heel peels */
+  const over = (side, amt = 1) => {
+    if (!side) return {};
+    const f = side > 0 ? feet.L : feet.R, other = side > 0 ? 'R' : 'L';
+    return { at: [mark[0], r1(0.36 * amt * f[1])], roll: r1(2.5 * side * amt), stw: r1(-2 * side * amt), h: 89, [other]: heelUp(feet[other], r1(11 * amt)) };
+  };
+  /** a bob of the head toward one shoulder (1 = left), turned a little the same way */
+  const bob = (side, amt = 1) => (side ? { htilt: r1(20 * side * amt), hyaw: r1(7 * side * amt), head: -6 } : {});
 
-// ---------------------------------------------------------------- B: hands, stance with a penetration step, bounce, windmill
-const sb = FEET.SB, onB = { at: [128, 0], yaw: 180, ...sb };
-const toesB = deg => ({ L: heelUp(sb.L, deg), R: heelUp(sb.R, deg) });
-const bw = { at: [128, -1], yaw: 180, L: sb.L, R: sb.R, f: 8 };
-const BACK_R = [150, 16, 14, 166], LEAD = [113, -12, 14, 190];                // rear foot of the stance, lead foot after the penetration step
-const windmill = [];                                    // left arm forward circle, right arm backward circle, frames 70 to 86
-for (let f = 72; f <= 86; f += 2) {
-  const ang = (f - 70) * 22.5, t = ang * Math.PI / 180;
-  windmill.push([f, stand({ ...onB, h: 89.5, pitch: 2, spine: 3, stw: 9 * Math.sin(t), head: -4,
-    hL: arm(-ang, 1, 89.5), hR: arm(ang, -1, 89.5), eL: [0, 1, -0.3], eR: [0, -1, -0.3], shL: 7 - 7 * Math.cos(t), shR: 7 - 7 * Math.cos(t) })]);
+  for (const part of plan) {
+    if (part.shift) for (const [f, side, b, amt = 1] of part.shift) add(f, { ...over(side, amt), ...bob(b, amt) }, 'inout');
+    if (part.arms !== undefined) {
+      const f0 = part.arms, n = part.n || 7;
+      add(f0 - 3, { shL: 9, shR: 9, hL: [6, 29, 92], hR: [6, -29, 92], head: -10 }, 'out');           // a shrug, the arms come loose
+      for (let k = 0; k < n; k++) {                                                                   // the hands flap, the shake dies down
+        const ph = k % 2 ? -1 : 1, a = 1 - 0.55 * k / (n - 1);
+        add(f0 + 2 * k, { h: r1(88.8 + 0.6 * (k % 2)), pitch: 3, head: -10, hL: [5, 28, r1(89.5 + 6 * a * ph)], hR: [4, -28, r1(89.5 - 6 * a * ph)],
+          wL: [r1(34 * a * ph), 0, 0], wR: [r1(-34 * a * ph), 0, 0], shL: ph > 0 ? r1(8 * a) : 1, shR: ph > 0 ? 1 : r1(8 * a) });
+      }
+    }
+    if (part.leg) {
+      const side = part.leg, f0 = part.at, key = side > 0 ? 'L' : 'R', ft = feet[key], on = feet[side > 0 ? 'R' : 'L'];
+      const up = (dz, pitch, dx) => ({ [key]: [r1(ft[0] + dx * fwd), ft[1], r1(ft[2] + dz), ft[3], pitch] });
+      const oneLeg = { at: [mark[0], r1(0.72 * on[1])], roll: r1(-3 * side), h: 88.5, head: -14, hL: [6, 31, 92], hR: [6, -31, 92] };
+      add(f0, { ...over(-side), head: -12, hL: [6, 30, 92], hR: [6, -30, 92] }, 'inout');               // weight onto the other foot
+      add(f0 + 3, { ...oneLeg, ...up(16, -12, 8) }, 'out');                                            // the knee comes up first
+      [1, -1, 1, -1].forEach((ph, k) => {                                                              // shaken out from the ankle, dying down
+        const a = 1 - 0.18 * k;
+        add(f0 + 5 + 2 * k, { ...oneLeg, ...up(r1(12 + 3 * a * ph), r1(-26 * a * ph), 6) });
+      });
+      add(f0 + 14, { ...over(-side, 0.5), head: -8 }, 'in');                                           // set down toes first, where it was
+    }
+  }
+  keys.push([last, end, 'inout']);
+  keys.sort((x, y) => x[0] - y[0]);
+  keys.forEach((k, i) => { if (i && k[0] === keys[i - 1][0]) throw new Error(`Warmup: two keys on frame ${k[0]}`); });
+  return keys;
 }
-const B = [
-  [0, STAND_OUT_B],
-  // rubs the hands in front of the chest, looks down the line
-  [4, stand({ ...onB, at: [128, -1.5], h: 89.5, pitch: 5, head: 2, hL: [25, 4, 108], hR: [24, -5, 107], eL: null, eR: null })],
-  [8, stand({ ...onB, at: [128, -1], h: 89, pitch: 5, head: 0, hL: [22, 6, 104], hR: [26, -4, 106], eL: null, eR: null })],
-  // the right foot drops back: stance
-  ...walk(bw, [{ foot: 'R', to: [BACK_R[0], BACK_R[1]], footYaw: BACK_R[3], n: 9, at: [139, 2], h: 73.5, lift: 6, pose: { ...inStance, hL: [41, 17, 92], hR: [43, -15, 94] },
-    midPose: { h: 83, pitch: 16, spine: 14, head: -18, hL: [30, 16, 98], hR: [30, -16, 98], eL: null, eR: null } }]),         // 17
-  [20, stance({ at: [139.5, 2], yaw: 180, L: sb.L, R: BACK_R, h: 72, pitch: 30, hL: [40, 18, 93], hR: [44, -14, 90] })],
-  // short penetration step: the lead foot goes in, the hips drop, the rear heel peels
-  [23, stance({ at: [134, 1], yaw: 180, L: [121, -11.5, 20, 189, -8], R: BACK_R, h: 65, pitch: 35, spine: 20, head: -40, hL: [42, 15, 76], hR: [42, -14, 74] })],
-  [26, stance({ at: [127, 0], yaw: 180, L: LEAD, R: heelUp(BACK_R, 34), h: 54, pitch: 40, spine: 15, head: -46, hL: [40, 13, 54], hR: [38, -13, 52], kR: [1, -0.1, -0.5] }), 'in'],
-  [31, stance({ at: [131, 1], yaw: 180, L: LEAD, R: BACK_R, h: 70, pitch: 30, hL: [42, 16, 90], hR: [41, -16, 91] }), 'out'],
-  // back out of it: lead foot back, then the rear foot up beside it
-  ...walk({ at: [131, 1], yaw: 180, L: LEAD, R: BACK_R, f: 31 }, [
-    { foot: 'L', to: [128, -11], footYaw: 188, n: 8, at: [138.5, 2], h: 79, lift: 6, pose: { pitch: 18, spine: 16, head: -20, hL: [28, 19, 92], hR: [28, -19, 92], eL: null, eR: null, stw: 0 },
-      midPose: { h: 75, pitch: 26, spine: 22, head: -30, hL: [38, 17, 92], hR: [38, -17, 92], eL: null, eR: null } },
-    { foot: 'R', to: [128, 11], footYaw: 172, n: 9, at: [128, 0], lift: 6, pose: { pitch: 3, stw: 0, hL: [4, 25, 90], hR: [5, -25, 90] },
-      midPose: { h: 85, pitch: 9, spine: 9, head: -10, hL: [14, 23, 90], hR: [14, -23, 90] } },
-  ]),                                                                                            // 48
-  // bounces with loose arms and shoulders
-  [51, stand({ ...onB, ...toesB(27), h: 92.8, hL: [5, 27, 97.5], hR: [2, -26, 97.5], shL: 9, shR: 9 })],
-  [55, stand({ ...onB, ...toesB(5), at: [128, 1], h: 88.5, pitch: 4, hL: [2, 24, 90], hR: [7, -25, 89], htilt: -8, wL: [20, 0, 0], wR: [-20, 0, 0] })],
-  [58, stand({ ...onB, ...toesB(30), h: 93.2, hL: [6, 26, 98], hR: [3, -27, 97], shL: 10, shR: 4 })],
-  [62, stand({ ...onB, ...toesB(5), at: [128, -1], h: 88.5, pitch: 4, hL: [7, 25, 89], hR: [2, -24, 91], htilt: 8, wL: [-20, 0, 0], wR: [20, 0, 0] })],
-  [65, stand({ ...onB, ...toesB(26), h: 92.6, hL: [3, 27, 97], hR: [5, -26, 98], shL: 4, shR: 10 })],
-  [70, stand({ ...onB, h: 89.5, pitch: 2, hL: arm(0, 1, 89.5), hR: arm(0, -1, 89.5) })],
-  ...windmill,                                                                                   // arms come down on 86
-  [90, STAND_OUT_B],
-];
+
+const A = athlete({
+  mark: [-128, 0], yaw: 0, feet: FEET.SA, start: STAND_OUT_A, end: STAND_OUT_A,
+  plan: [
+    { shift: [[5, 1, 1], [11, -1, -1, 0.9], [16, 1, 1, 0.7], [21, 0, 0]] },
+    { arms: 25, n: 7 },                                   // 22 to 37
+    { shift: [[40, 0, -1, 0.8]] },
+    { leg: -1, at: 43 },                                  // the right leg, 43 to 57
+    { shift: [[60, 0, 1, 0.6]] },
+    { leg: 1, at: 62 },                                   // the left leg, 62 to 76
+    { shift: [[79, 1, -1, 0.7], [84, -1, 1, 0.5]] },
+  ],
+});
+const B = athlete({
+  mark: [128, 0], yaw: 180, feet: FEET.SB, start: STAND_OUT_B, end: STAND_OUT_B,
+  plan: [
+    { leg: 1, at: 3 },                                    // the left leg, 3 to 17
+    { leg: -1, at: 20 },                                  // the right leg, 20 to 34
+    { arms: 40, n: 7 },                                   // 37 to 52, while A shakes out his legs
+    { shift: [[56, 1, 1], [62, -1, -1, 0.8], [68, 1, 1, 0.6], [74, -1, 0, 0.7], [80, 0, -1, 0.6], [85, 1, 1, 0.4]] },
+  ],
+});
 
 export default single({
   id: 'Warmup', name: 'Warm-up on the two ends of the line',
   from: 'STAND_OUT', to: 'STAND_OUT',
   keys: pair(A, B),
-  marks: [[26, 'Level change', 'event'], [50, 'Stance', 'event'], [66, 'Level change', 'event'], [81, 'Shake out', 'event']],
+  marks: [[3, 'Shake out legs', 'event'], [25, 'Shake out arms', 'event'], [40, 'Shake out arms', 'event'], [43, 'Shake out legs', 'event']],
 });

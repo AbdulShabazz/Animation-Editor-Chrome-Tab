@@ -67,7 +67,9 @@ function installHelpers() {
     }
     return { chars, diag: out.diag, hash: t.hash(out.buf) };
   };
-  // Bake of every frame by the solver worker and by the UI-thread copy of the solver.
+  // Bake of every frame by the solver worker and by the UI-thread copy of the solver. `issues` hashes the issues of
+  // the solver (the types of 1.1); the mat check (editor/ext/matcheck.js, type "mat") adds its issues after them on the
+  // UI thread and is left out of the hash. `sameIssues` compares the whole lists, mat issues included.
   t.bakes = async () => {
     e.io.exp.exportOptions.step = 1;
     const w = await e.io.exp.bake(), wb = w.buf.slice(), issues = JSON.stringify(w.issues);
@@ -75,7 +77,8 @@ function installHelpers() {
     const u = T.baked;
     let diff = wb.length === u.buf.length ? 0 : Infinity;
     for (let i = 0; i < wb.length && diff !== Infinity; i++) diff = Math.max(diff, Math.abs(wb[i] - u.buf[i]));
-    return { worker: t.hash(wb), ui: t.hash(u.buf), diff, frames: u.count, sameIssues: issues === JSON.stringify(u.issues), issues: t.hashText(JSON.stringify(u.issues)), threaded: T.solver.stats.threaded };
+    return { worker: t.hash(wb), ui: t.hash(u.buf), diff, frames: u.count, sameIssues: issues === JSON.stringify(u.issues),
+      issues: t.hashText(JSON.stringify(u.issues.filter(x => x.type !== 'mat'))), threaded: T.solver.stats.threaded };
   };
   // Largest difference between two pose buffers, in cm for positions (Infinity when their sizes differ).
   t.bufDiff = (a, b) => { let d = a.length === b.length ? 0 : Infinity; for (let i = 0; i < a.length && d !== Infinity; i++) d = Math.max(d, Math.abs(a[i] - b[i])); return d; };

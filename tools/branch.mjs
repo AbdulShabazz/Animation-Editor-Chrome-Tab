@@ -186,6 +186,18 @@ const PAGE_PREPARE = `(job => {
   return { timing: t, retimed: short, sourceSeconds: seconds, notifies: api.notifies().length };
 })`;
 
+// Deletes the files that this tool wrote into a sex folder of an entry: those that the entry.json of the last export
+// names for that sex, and the given file names of this clip. Anything else in the folder (files put there by hand, an
+// unzipped export of the editor) is left alone.
+function removeOwn(entryDir, sex, names) {
+  const dir = path.join(entryDir, sex), own = new Set(names.map(n => path.join(dir, n)));
+  try {
+    const prev = JSON.parse(fs.readFileSync(path.join(entryDir, 'entry.json'), 'utf8'));
+    for (const f of Object.values(((prev.sexes || {})[sex] || {}).files || {})) own.add(path.join(OUT, f));
+  } catch {}
+  for (const f of own) if (path.dirname(f) === dir && fs.existsSync(f)) fs.rmSync(f, { force: true });
+}
+
 async function exportAll() {
   const { specs, errors } = await loadSpecs();
   for (const e of errors) console.log('SPEC ERROR ' + e);
@@ -226,7 +238,7 @@ async function exportAll() {
             const prep = await page.eval(`${PAGE_PREPARE}({ ...${JSON.stringify(arg)}, pascal: ${pascal.toString()}, swapLR: ${swapLR.toString()} })`);
             const ex = await page.eval('window.__editor.api.exportClip({ step: 1 })');
             const dir = path.join(OUT, ...en.path, sex);
-            fs.rmSync(dir, { recursive: true, force: true });
+            removeOwn(path.join(OUT, ...en.path), sex, [`${r.clip}_A.fbx`, `${r.clip}_B.fbx`, `${r.clip}.notifies.json`, `${r.clip}.motion.json`]);
             fs.mkdirSync(dir, { recursive: true });
             const files = {};
             for (const id of ['A', 'B']) { files[id] = `${r.clip}_${id}.fbx`; fs.writeFileSync(path.join(dir, files[id]), ex.files[id + '.fbx']); }
@@ -498,7 +510,7 @@ async function game() {
           const prep = await page.eval(`${PAGE_IMPORT}(${JSON.stringify({ urls, clip: stem, fps: FPS, result: g.result, entry: g.label })})`);
           const ex = await page.eval('window.__editor.api.exportClip({ step: 1 })');
           const out = path.join(OUT, ...parts, sex), files = {};
-          fs.rmSync(out, { recursive: true, force: true });
+          removeOwn(path.join(OUT, ...parts), sex, [`${stem}.fbx`, `${stem}_A.fbx`, `${stem}_B.fbx`, `${stem}.notifies.json`, `${stem}.motion.json`]);
           fs.mkdirSync(path.join(out, 'original 30 fps'), { recursive: true });
           for (const f of pairFiles) fs.copyFileSync(path.join(dir, f), path.join(out, 'original 30 fps', f));
           if (solo) { files.A = `${stem}.fbx`; fs.writeFileSync(path.join(out, files.A), ex.files['A.fbx']); }
