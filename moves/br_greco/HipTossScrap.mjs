@@ -45,6 +45,7 @@ const B37 = lay(b37, {}, { fL: [-56, 18, 12, 0], fR: [-54, -12, 12, 0], hL: [72,
 
 export default single({
   id: 'HipTossScrap', name: 'Hip toss scrap', side: 'R', from: 'TIE', to: 'TOP', actor: 'A',
+  branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
     ...Base.setup,
     // A sinks and turns under, but B sits back and hangs on his back: the hip gets only half of him

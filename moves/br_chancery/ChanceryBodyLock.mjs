@@ -22,6 +22,7 @@ const B18 = V(csb, 46, 2, 176, 47, 58, { head: -4, hR: [0, 24, 54] });
 
 export default move({
   id: 'ChanceryBodyLock', name: 'Head chancery scrap, body lock', side: 'R', from: 'CHANCERY_SCRAP', to: 'CHANCERY_LOCK', failTo: 'CHANCERY_NOLOCK', actor: 'A',
+  share: { frame: 19, mode: 'mid', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, CS_A, CS_B],
     // B pushes on the belly and comes up; A is pulled tall

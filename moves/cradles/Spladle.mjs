@@ -32,6 +32,7 @@ const sit = { kL: [0.3, 0.4, 1], kR: [0.6, -0.5, 1], fpL: -20 };
 
 export default move({
   id: 'Spladle', name: 'Spladle', side: 'R', from: 'SINGLE (A held)', to: 'SPLADLE', failTo: 'SINGLE (A held)', actor: 'A',
+  share: { frame: 14, mode: 'hold', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, A0, B0],
     // B shuffles the trail knee up and drives in to finish

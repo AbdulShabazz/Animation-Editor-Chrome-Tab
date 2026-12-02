@@ -15,6 +15,7 @@ const waistL = O('spine_01', [12, 8, 2], { name: 'Left arm around the waist' }),
 
 export default single({
   id: 'LegSweepScrap', name: 'Foot sweep scrap', side: 'R', from: 'TIE', to: 'TOP', actor: 'A',
+  branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
     ...Base.setup,
     // the sole catches the ankle and carries it across; the hands on the forearms slip off, but B clamps the collar

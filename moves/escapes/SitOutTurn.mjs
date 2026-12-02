@@ -49,6 +49,7 @@ const A_REBASE = W(A0, { base: [-24, 2], pel: [0, 0, 40], pitch: 82, spine: 2, h
 
 export default move({
   id: 'SitOutTurn', name: 'Sit out, turn in', side: 'R', from: 'TOP (A bottom)', to: 'NEUTRAL', failTo: 'TOP (A bottom)', actor: 'A',
+  share: { frame: 13, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, BOT_A, RIDE_B],
     [3, A_POST, B_DRIVE, { easeA: 'out' }],

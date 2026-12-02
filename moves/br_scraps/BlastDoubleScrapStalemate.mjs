@@ -3,7 +3,7 @@
 // the shoulders away; both fight back to their feet, separate and square up again (NEUTRAL).
 import { single, D, O } from '../../tools/dsl.mjs';
 import { NA, NB } from '../../tools/poses_base.mjs';
-import { SETUP, BOUNDARY } from './BlastDoubleScrap.mjs';
+import Base, { SETUP, BOUNDARY } from './BlastDoubleScrap.mjs';
 import { W, TOES } from './poses.mjs';
 
 const AL = [-12, 36];                                    // A's lead foot (planted since the penetration step)
@@ -13,6 +13,7 @@ const shoveL = O('upperarm_r', [-2, -4, 4], { name: 'Left hand shoves the should
 
 export default single({
   id: 'BlastDoubleScrapStalemate', name: 'Blast double scrap, stalemate', from: 'NEUTRAL', to: 'NEUTRAL', actor: 'A',
+  branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
     ...SETUP,
     // A drives into the leg on his knee; B gives a hop of ground with the back foot and sits his hips back on the shoulder

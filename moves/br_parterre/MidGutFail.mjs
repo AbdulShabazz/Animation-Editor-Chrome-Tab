@@ -62,7 +62,8 @@ const a60 = xtA({ base: [-20, 0], pel: [0, 0, 47], pitch: 80, spine: 2, head: -1
 const b60 = xtB({ base: [7, -20], pel: [0, 0, 56], pitch: 60, head: -34 });
 
 export default single({
-  id: 'MidGutFail', name: 'Mid gut wrench, fail', side: 'R', from: 'GUT', to: 'TOP (A bottom)',
+  id: 'MidGutFail', name: 'Mid gut wrench, fail', side: 'R', from: 'GUT', to: 'TOP (A bottom)',
+  branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
     ...Base.setup,
     [15, null, b15, { ease: 'out' }],

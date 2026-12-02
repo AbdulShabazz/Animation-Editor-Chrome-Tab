@@ -62,6 +62,7 @@ const A_EASE = V(LR_A, { at: [10, 0, 38], head: -32, hL: wristL, hR: wristR });
 
 export default move({
   id: 'LegsInBarArm', name: 'Legs-in bar arm', side: 'R', from: 'LEGS_RIDE', to: 'NEARFALL', failTo: 'LEGS_RIDE', actor: 'A',
+  share: { frame: 24, mode: 'avg', ease: 'inout' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, LR_A, LR_B],
     // the stretch: hips down, hooks lifted and spread

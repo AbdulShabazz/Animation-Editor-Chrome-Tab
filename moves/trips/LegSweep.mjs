@@ -10,6 +10,7 @@ const GRIPS = { hR: TA.hR, hL: TA.hL }, BGRIPS = { hR: TB.hR, hL: TB.hL };     /
 
 export default move({
   id: 'LegSweep', name: 'Foot sweep', side: 'R', from: 'TIE', to: 'TOP', failTo: 'TIE', actor: 'A',
+  share: { frame: 13, mode: 'hold', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, TA, TB],
     // A circles to his left with the lead foot and draws the collar; B pulls back, then has to step in to follow

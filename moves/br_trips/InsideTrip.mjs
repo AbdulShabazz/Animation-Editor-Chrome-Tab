@@ -27,6 +27,7 @@ const BACK = O('spine_02', [8, -6, 12], { name: 'Left hand on the back' });
 
 export default move({
   id: 'InsideTrip', name: 'Inside trip', side: 'R', from: 'OVER_UNDER', to: 'NEARFALL', failTo: 'TOP (A bottom)', actor: 'A',
+  share: { frame: 25, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, OU_A, OU_B],
     // A lifts the underhook and starts to give ground; B sits back against the pull

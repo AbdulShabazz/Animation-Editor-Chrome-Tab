@@ -12,6 +12,7 @@ const POST1 = [32, 48, 14, 150], POST2 = [50, 42, 14, 160];                    /
 
 export default single({
   id: 'InsideTripScrap', name: 'Inside trip, scrap', side: 'R', from: 'OVER_UNDER', to: 'OVER_UNDER', actor: 'A',
+  branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
     ...Base.setup,
     // A lifts the hook and drives; B throws the free leg back and wide and gets the hips away

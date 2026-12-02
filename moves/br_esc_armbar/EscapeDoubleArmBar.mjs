@@ -70,6 +70,7 @@ const D5b = X(B0, { at: [-36, -62, 31], pitch: 79, head: -24, hL: NECK(-1.5), hR
 
 export default move({
   id: 'EscapeDoubleArmBar', name: 'Escape double arm bar', from: 'ARMBAR_DOUBLE (A held)', to: 'TOP (A bottom)', failTo: 'ARMBAR_DOUBLE (A held)', actor: 'A',
+  share: { frame: 26, mode: 'avg' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, a0, b0],
     // heels walk in tight under the hips; B settles

@@ -41,6 +41,7 @@ const aFeet16 = { fL: [10, 56, 14, 100], fR: [44, 20, 14, 70] }, bFeet16 = { fL:
 
 export default move({
   id: 'LateralDrop', name: 'Lateral drop', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'TIE', actor: 'A',
+  share: { frame: 17, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, TA, TB],
     // A steps in and pummels: right arm over B's left, left arm swimming under his right
@@ -58,7 +59,7 @@ export default move({
   success: [
     // A arches back and lifts with the underhook; B's feet come off the mat and he tips over the overhooked arm
     [20, mat({ ...a20, hR: over(b20), hL: under(b20) }, aFeet16),
-         mat({ ...b20, hL: bUnder(a20), hR: bOver(a20) }, { fL: [40, 78, 24], fR: [14, 86, 30] }), { ease: 'out' }],
+         mat({ ...b20, hL: bUnder(a20), hR: bOver(a20) }, { fL: [40, 78, 24], fR: [14, 86, 31] }), { ease: 'out' }],   // fR 1 cm higher: in reach after the shared key (2026-12-01)
     // A twists to the right under him; B goes over sideways, flat in the air
     [24, mat({ ...a24, hR: over(b24), hL: under(b24) }, { fL: [10, 56, 14, 60], fR: [50, 30, 20, 0] }),
          air(b24, { fL: [10, 14, -70], fR: [-10, -12, -68], hL: [20, 40, 50], hR: [24, -16, 46] })],

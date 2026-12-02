@@ -73,6 +73,7 @@ const b58 = nearGrip(mat({ ...FA2, base: [66, 0], pel: [0, 0, 60], pitch: 64 }, 
 
 export default move({
   id: 'FiremansScrapDrive', name: "Fireman's scrap drive", side: 'R', from: 'FIREMANS_SCRAP', to: 'NEARFALL', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
+  share: { frame: 27, mode: 'avg' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, FS_A0, FS_B],
     [4, a4, null, { ease: 'out' }],

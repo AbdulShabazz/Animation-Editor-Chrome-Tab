@@ -30,6 +30,7 @@ const stack = (base, h, pitch, twist, o) => D(KB, { base, pel: [0, 0, h], pitch,
 
 export default move({
   id: 'DoubleButcher', name: 'Double butcher', side: 'R', from: 'BROKEN', to: 'NEARFALL', failTo: 'TOP', actor: 'A',
+  share: { frame: 15, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, KA, KB],
     // A crawls up; the left hand slips under the near elbow

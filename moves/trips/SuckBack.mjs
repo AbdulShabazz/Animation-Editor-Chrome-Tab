@@ -14,6 +14,7 @@ const BL = [30, 20, 14], BR = [4, -20, 14];            // B's feet
 
 export default move({
   id: 'SuckBack', name: 'Suck-back', side: 'R', from: 'REAR', to: 'TOP', failTo: 'REAR', actor: 'A',
+  share: { frame: 12, mode: 'mid', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, RA, RB],
     // B leans away and gets the hands on the lock; A steps the right foot back and out to open the side

@@ -16,6 +16,7 @@ const GUARD = { hL: [48, 14, 88], hR: [48, -14, 88] };                 // open h
 
 export default move({
   id: 'ArmDrag', name: 'Arm drag', side: 'R', from: 'NEUTRAL', to: 'REAR', failTo: 'NEUTRAL', actor: 'A',
+  share: { frame: 16, mode: 'mid', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, NA, NB],
     // both close the distance behind their hands

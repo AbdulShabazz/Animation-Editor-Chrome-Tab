@@ -23,6 +23,7 @@ const B14 = X({ ...B_BODY, pel: [0, 0, 72], pitch: 39, hR: B_IN_R, eL: [0.2, 0.5
 
 export default move({
   id: 'OutsideToInsideTie', name: 'Outside to inside tie', from: 'NEUTRAL', to: 'INSIDE_TIE', failTo: 'OUTSIDE_TIE', actor: 'A',
+  share: { frame: 15, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, NA, NB],
     // both reach; B is lower and quicker to the inside, A's hands land outside on the triceps

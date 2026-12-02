@@ -46,6 +46,7 @@ const aFeet13 = { fL: [10, -18, 14, 180], fR: [14, 10, 14, 160] }, aFeetTop = { 
 
 export default move({
   id: 'HeadAndArm', name: 'Head and arm', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'REAR (A held)', actor: 'A',
+  share: { frame: 14, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, TA, TB],
     // A snaps the collar and pulls the far arm; B answers by standing up out of it

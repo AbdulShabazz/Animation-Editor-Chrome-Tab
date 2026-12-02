@@ -83,6 +83,7 @@ const A_RIDE = V(OA, { at: [-7, 21, 53], pitch: 60, spine: 22, head: -34, hL: el
 
 export default move({
   id: 'LegsInEntry', name: 'Legs-in entry', from: 'SITOUT_REAR', to: 'LEGS_RIDE', failTo: 'TOP', actor: 'A',
+  share: { frame: 24, mode: 'avg', ease: 'inout' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, SR_A, SR_B],
     [4, null, B_SCOOT, { ease: 'out' }],

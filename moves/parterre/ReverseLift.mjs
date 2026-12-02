@@ -81,6 +81,7 @@ const A_BACK = place({ yaw: -50, pitch: 72, spine: 20, head: -26, hyaw: 20, hLW:
 
 export default move({
   id: 'ReverseLift', name: 'Reverse lift', side: 'R', from: 'PARTERRE', to: 'NEARFALL', failTo: 'PARTERRE', actor: 'A',
+  share: { frame: 16, mode: 'avg', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, PT_A, PT_B],
     [3, A_LIFT, null],

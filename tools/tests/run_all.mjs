@@ -18,7 +18,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const ANIM = path.resolve(here, '..', '..');
 const WORK = process.env.MOTION_WORK || path.join(ANIM, '_work');
 const PORT = +(process.env.MOTION_PORT || 9500);
-const SUITES = ['editor_checks', 'editor_checks_12', 'checks_tracks', 'checks_history', 'checks_drivers', 'checks_notifies', 'checks_timing', 'checks_cliplist', 'checks_quickload', 'checks_anchor', 'checks_chain', 'checks_footlock', 'checks_matcheck', 'checks_windowlane'];
+const SUITES = ['editor_checks', 'editor_checks_12', 'checks_tracks', 'checks_history', 'checks_drivers', 'checks_notifies', 'checks_timing', 'checks_cliplist', 'checks_quickload', 'checks_anchor', 'checks_chain', 'checks_footlock', 'checks_matcheck', 'checks_windowlane', 'checks_mscript'];
 
 const wanted = process.argv.slice(2);
 const list = wanted.length ? SUITES.filter(s => wanted.some(w => s === w || s === 'checks_' + w || s.endsWith(w))) : SUITES;

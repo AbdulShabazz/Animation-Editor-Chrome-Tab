@@ -20,6 +20,7 @@ const B12 = X({ base: [50, 8], yaw: 180, pel: [-2, 0, 75], pitch: 38, spine: 22,
 
 export default move({
   id: 'TwoOnOne', name: 'Two-on-one (Russian tie)', side: 'R', from: 'TIE', to: 'TWO_ON_ONE', failTo: 'TIE', actor: 'A',
+  share: { frame: 13, mode: 'mid', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, D(TA, { hL: LET_GO }), D(TB, { hL: LET_GO_B })],     // TA / TB; the hands on the elbows let go at once
     // A shucks the elbow free and drops the collar hand toward the wrist, the left hand starts across

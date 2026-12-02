@@ -19,6 +19,7 @@ const XF_B = D(OB, { pel: [0, -2, 45], pitch: 86, roll: 4, spine: 4, stw: -10, h
 
 export default move({
   id: 'CrossfaceTilt', name: 'Stuff head to crossface tilt', side: 'R', from: 'TOP', to: 'NEARFALL', failTo: 'TOP', actor: 'A',
+  share: { frame: 17, mode: 'avg', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, OA, OB],
     // left hand to the back of the head; A starts to swing the hips out to the side; B bulls the neck

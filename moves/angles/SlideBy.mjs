@@ -13,6 +13,7 @@ const AR2 = [-46, -42, 14];                       // A's right foot stepped outs
 
 export default move({
   id: 'SlideBy', name: 'Slide-by', side: 'R', from: 'TIE', to: 'REAR', failTo: 'TIE', actor: 'A',
+  share: { frame: 13, mode: 'avg', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, TA, TB],
     // A drives into the collar; B is stood up and gives ground (both re-pummel to the biceps as they move)

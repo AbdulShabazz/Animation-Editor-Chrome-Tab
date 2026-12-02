@@ -17,6 +17,7 @@ const xface = O('upperarm_l', [4, 4, 0], { name: 'Crossface to the far arm' }), 
 
 export default move({
   id: 'BlastDouble', name: 'Blast double', from: 'NEUTRAL', to: 'NEARFALL', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
+  share: { frame: 14, mode: 'hold', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, NA, NB],
     // A's hands come up to stiff-arm; B lunges in with the lead foot to push through them

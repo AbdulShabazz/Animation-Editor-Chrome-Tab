@@ -43,6 +43,7 @@ const B_RIDE = W(B0, { at: [8, -20, 53], yaw: 166, pitch: 63, head: -36, hR: WAI
 
 export default move({
   id: 'EscapePetersonScrap', name: 'Scramble out of the Peterson hold', side: 'R', from: 'PETERSON_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
+  share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   // A is the held wrestler: the near-fall criteria and the flat shoulders are measured on the export (2026-12-01)
   count: { bottom: 'A', down: 'auto', criteria: 'auto' },
   setup: Base.setup,

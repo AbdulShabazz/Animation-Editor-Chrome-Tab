@@ -17,6 +17,7 @@ const KNEES = { kL: [1, 0.2, -0.8], kR: [1, -0.2, -0.8], fpL: -75, fpR: -75 };
 
 export default move({
   id: 'SnapDownFrontHeadlock', name: 'Snap-down to front headlock', from: 'TIE', to: 'FRONTHEAD', failTo: 'TIE', actor: 'A',
+  share: { frame: 15, mode: 'avg', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, TA, TB],
     // A circles left behind the collar: lead foot out, then the trail foot; B is turned and has to follow

@@ -20,6 +20,7 @@ const chop = O('lowerarm_l', [2, 0, 6], { name: 'Left hand chops the near arm' }
 
 export default single({
   id: 'BackHeelTripScrap', name: 'Back heel trip, scrap', side: 'R', from: 'REAR', to: 'TOP', actor: 'A',
+  branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
     ...Base.setup,
     // B picks the foot up over the block; A is already sitting back hard

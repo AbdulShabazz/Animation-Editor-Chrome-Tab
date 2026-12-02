@@ -14,6 +14,7 @@ const outside = { wkR: [0.4, -0.7, 0.5] };
 
 export default single({
   id: 'OutsideTripScrap', name: 'Outside trip, scrap', side: 'R', from: 'OVER_UNDER', to: 'OVER_UNDER', actor: 'A',
+  branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
     ...Base.setup,
     // A drives across the block; B lifts the leg and steps it back over the foot

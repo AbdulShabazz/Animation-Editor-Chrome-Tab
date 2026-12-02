@@ -76,6 +76,7 @@ const B_HOLD = X(B0, { spine: 21, head: -34 });
 
 export default move({
   id: 'EscapeNearCradle', name: 'Escape from the near-side cradle', from: 'CRADLE_HOLD (A held)', to: 'TOP (A bottom)', failTo: 'CRADLE_HOLD (A held)', actor: 'A',
+  share: { frame: 24, mode: 'avg' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, NEAR_HELD[0], NEAR_HELD[1]],
     [4, A_BRIDGE, null, { ease: 'out' }],

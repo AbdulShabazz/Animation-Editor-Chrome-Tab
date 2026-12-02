@@ -64,6 +64,7 @@ const R_SQUEEZE = V(LR_A, { at: [10, 0, 38], pitch: 83, head: -32, hyaw: -16, hL
 
 export default move({
   id: 'EscapeLegs', name: 'Escape legs', from: 'LEGS_RIDE (A bottom)', to: 'TOP (A bottom)', failTo: 'LEGS_RIDE (A bottom)', actor: 'A',
+  share: { frame: 19, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: keys([
     [0, LR_B, LR_A],
     [4, U_ELBOWS, null, { ease: 'out' }],

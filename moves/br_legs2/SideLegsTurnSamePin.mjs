@@ -82,6 +82,7 @@ const at = (ang, a, b) => [spin(a, ang, PIVOT), spin(b, ang, PIVOT)];
 
 export default move({
   id: 'SideLegsTurnSamePin', name: 'Side legs ride: turn toward the legs (Pin Series)', side: 'R', from: 'SIDE_LEGS_RIDE', to: 'BROKEN', failTo: 'BROKEN (A bottom)', actor: 'A',
+  share: { frame: 23, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, SL_A, SL_B],
     // A arches: the laced leg is lifted and B is tipped onto the far hip

@@ -21,6 +21,7 @@ const aPost = O('upperarm_r', [-6, -2, -6], { name: 'Left hand under the right a
 
 export default move({
   id: 'KneeSnatch', name: 'Knee snatch', side: 'R', from: 'TIE', to: 'TOP', failTo: 'NEUTRAL', actor: 'A',
+  share: { frame: 19, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, TA, TB],
     // the collar is pulled down and toward A's right hip; B's head comes with it and the lead foot comes off the mat

@@ -1,4 +1,4 @@
-PASS drivers extension started after the foundation  1.1 markers, mirror, clone, shared clipboard, automation API: ok; 1.2 foundation: ok; 1.2 clip list: ok; 1.2 tracks: ok; 1.2 history: ok; drivers: ok; 1.2 notifies: ok; 1.2 FBX round trip: ok; 1.2 timing: ok
+PASS drivers extension started after the foundation  1.1 markers, mirror, clone, shared clipboard, automation API: ok; 1.2 foundation: ok; 1.2 clip list: ok; anchor: ok; 1.2 chain: ok; 1.2 foot lock: ok; 1.2 tracks: ok; 1.2 mat check and Push apart: ok; 1.2 windows: ok; 1.2 script: ok; 1.2 history: ok; drivers: ok; 1.2 notifies: ok; 1.2 FBX round trip: ok; 1.2 timing: ok
 PASS tab 9 is Drivers  drivers:Drivers
 PASS API: trustScripts and drivers
 PASS load SK_Male  SK_Male.fbx
@@ -19,10 +19,10 @@ PASS Bake: worker and UI thread give the same poses  diff 0, 241 frames
 PASS deterministic: a second bake gives the same hash
 PASS slider: dragged along its axis  12.50
 PASS slider: limited to its range  20.00
-PASS plane: the puck moves in u and v  [14.999991881480605,-7.999994197658481]
-PASS plane: keyed as [u, v]  [{"f":60,"v":[14.999991881480605,-7.999994197658481]}]
-PASS edge-on ring: the angle follows the mouse along the ring on screen  70.00° -> 157.72° (expected 157.72°; view at 0.0° to the ring plane)
-PASS LookAt wrestler A: the head aims at the puck  error 0.000°, head [-43.79455421056536,-35.07532234784465,0]
+PASS plane: the puck moves in u and v  [15.000001230564482,-8.000002180272205]
+PASS plane: keyed as [u, v]  [{"f":60,"v":[15.000001230564482,-8.000002180272205]}]
+PASS edge-on ring: the angle follows the mouse along the ring on screen  70.00° -> 162.20° (expected 162.20°; view at 0.0° to the ring plane)
+PASS LookAt wrestler A: the head aims at the puck  error 0.000°, head [-43.725410671353664,-35.42159084832178,0]
 PASS LookAt wrestler B (facing the other way): the head aims at the puck  error 0.000°, head [-28.48475573362838,16.070835048360454,0]
 PASS LookAt picker offers the bones it aims exactly (head, neck, limbs; not pelvis, spine, clavicles)  neck_01, head, upperarm_l, lowerarm_l, upperarm_r, lowerarm_r, thigh_l, calf_l, ball_l, thigh_r, calf_r, ball_r
 PASS LookAt on neck_01 (trunk) and upperarm_l (limb) aims exactly  neck_01 0.000°, upperarm_l 0.000°
@@ -30,14 +30,14 @@ PASS lookAt() of a script on spine_03 runs and is reported as approximate  lookA
 PASS a LookAt card on a bone that is not offered keeps it, marked approximate  {"value":"spine_03","label":"spine_03 (approximate)","hint":"spine_03 yaw and pitch aim at the puck (approximate: the solver moves this bone after the aim)"}
 PASS mirror (SK_Male): every handle lands on the mirror image of its old position  Look target 0.0000, Dial Y 0.0000, Dial Z 0.0000, Slide X 0.0000, Pad Y 0.0000, Hand slide 0.0000
 PASS mirror (SK_Male): every driven channel is the mirror image of its old value (frames 0, 60, last)  worst fk.upperarm_l.rot 0.000000 (LookAt head 0.000000°)
-PASS mirror (SK_Male): the LookAt head aims at the mirrored puck as well as before  2.047° before, 2.047° after
+PASS mirror (SK_Male): the LookAt head aims at the mirrored puck as well as before  1.959° before, 1.959° after
 PASS mirror (SK_Male): values, keys, ranges and assignments of the primitives are mapped  Dial Z 150 [105,240] keys 170, 139.7, 200 -> fk.upperarm_r.rot -0.400 × v + 77.000; Slide X -12 [-30,20]
 PASS mirror (SK_Male): mirroring twice restores the driver groups  largest difference 1.4210854715202004e-14
 PASS spine twist: rotator drives spine_01..03  fk.spine_01.rot,fk.spine_02.rot,fk.spine_03.rot
 PASS spine twist: falloff 20 / 30 / 50 %  8.00, 12.00, 20.00
 PASS spine twist: the chest turns the full angle against the pelvis (follow off)  39.73° for 40°
 PASS the example uses the localStorage lines verbatim
-PASS preset script runs (written here, so trusted)  Ran on 241 frames in 0.5 ms.
+PASS preset script runs (written here, so trusted)  Ran on 241 frames in 0.6 ms.
 PASS the value is cached in localStorage  {"currentRot":"-5.836120316863625"}
 PASS the script drives the head (lagged)  10.48, 57.37, 23.34
 PASS console capture with frames  f0 frame 0 head yaw 0.0 | f30 frame 30 head yaw 19.4
@@ -48,11 +48,11 @@ PASS a failing group contributes nothing; the other groups run  head [5,10,0]
 PASS $bone.world is a point of the previous solve  number 3
 PASS one message per error (no repeat on the next pass)  2 then 2
 PASS a runaway loop is stopped by the time budget  TimeBudgetError: the script used more than 200 ms for one pass over the frames
-PASS the editor stays responsive and other groups run  809 ms for both runaway groups
+PASS the editor stays responsive and other groups run  810 ms for both runaway groups
 PASS a script written here runs
 PASS a script that came with an opened project does not run  Not run: this script came with the project, a clip or another tab. Read it, then tick “Trust scripts in this project”.
 PASS the user is told once  warn: The script of driver group “Imported” is not run until you trust it: Drivers tab (9), “Trust scripts in this project”.
-PASS "Trust scripts in this project" runs it  Ran on 241 frames in 0.3 ms.
+PASS "Trust scripts in this project" runs it  Ran on 241 frames in 0.2 ms.
 PASS trust is not stored in the project
 PASS Duplicate of an untrusted group: both stay untrusted (and after undo)  {"count":2,"after":["untrusted","untrusted"],"head":-0.6833224826388888,"box":false,"undone":["untrusted"],"headUndone":-0.6833224826388888,"viaApi":"untrusted"}
 PASS a script given to api.drivers.addGroup is not trusted by it  untrusted
@@ -61,12 +61,64 @@ PASS its syntax error is located without running it (line 3)  SyntaxError: the s
 PASS a trusted text that escapes the wrapper is a syntax error and runs nothing  SyntaxError: the script closes more blocks or brackets than it opens @3
 PASS Ctrl+S on an edit of an untrusted script keeps the text and does not trust it  untrusted; warn: The script of driver group “Imported” is not run until you trust it: Drivers tab (9), “Trust scripts in this project”. | warn: The text is kept. It is an edit of a script that is not trusted, so it runs only after “Trust scripts in this project”.
 PASS after a reload the script is not run until trusted  Not run: this script came with the project, a clip or another tab. Read it, then tick “Trust scripts in this project”.
-PASS the cache survives the reload  -5.836120316863625 / -5.836120316863625 drvmx3egfzn1c motion-editor.driver.drvmx3egfzn1c.currentRot,motion-editor.project.v1,motion-editor.drivers.ui.v1,motion-editor.ui.v1
+PASS the cache survives the reload  -5.836120316863625 / -5.836120316863625 drvmx52qv9l1c motion-editor.project.v1,motion-editor.drivers.ui.v1,motion-editor.ui.v1,motion-editor.driver.drvmx52qv9l1c.currentRot
 PASS api.trustScripts(true) runs it  Ran on 241 frames in 0.7 ms.; head 57.37
-PASS a script trusted in this tab still runs after a reload of the tab  Ran on 241 frames in 0.2 ms (result kept: nothing it reads has changed).
+PASS a script trusted in this tab still runs after a reload of the tab  Ran on 241 frames in 0.4 ms (result kept: nothing it reads has changed).
 PASS ticking "Trust scripts in this project" also trusts the earlier texts in the undo history  ok: Ran on 241 frames in 0.2 ms.
 PASS an unrelated edit and an undo give the same motion and leave the stored keys alone  yaw 5.00 / 5.00 / 5.00; stored 1 / 1
 PASS Run stores the end state once and shows the pass from it; later compiles repeat it  yaw 5.00 -> 10.00 -> 10.00; stored 1 -> 2
 PASS an edit of the last key solves the frames after the third key from the end, not the whole clip  97 of 241 frames solved (follow hand_r,none)
 PASS the reused poses give the result of a full solve  worst 0
 PASS the order of the group list across wrestlers does not change the motion  B,A: 1.30, 4.38, 23.29  A,B: 1.30, 4.38, 23.29
+PASS the inspector lists the driven components of the wrestler  DRIVEN CHANNELSHead (head.rot) YFixed yawThese channel components take the output of the driver groups. Unless a script adds to the value it reads, an edit of t | 1
+PASS an edit of a driven component that does not show is reported  warn: The edit of Head (head.rot) Y of Wrestler A does not show: driver group “Fixed yaw” sets it. Change the group, or switch it off, to change this channel.
+PASS an edit of a component the group does not drive, or one a relative script adds to, is not reported
+PASS a let read before its declaration gets a hint in the error  ReferenceError: Cannot access 'currentRot' before initialization (a variable declared with let or const cannot be read before its declaration: read the cache first, for example let currentRot = JSON.parse(localStorage['currentRot']); at the top, and store it at the end)
+PASS lookAt of the head with an FK offset on the neck is reported as approximate  lookAt of “head” is approximate on frames where fk.neck_01.rot has an offset: the head control also turns the neck, and the aim does not correct for that offset exactly and can be off by a few degrees.
+PASS an export without an untrusted script names it and warns  ["From file"] | warn: Baked without the script of driver group “From file”: it is not trusted in this tab, so the bake and the export lack its motion. Read it, tick “Trust scripts in this project” (Drivers tab, 9), then bake or export again.
+PASS api.sheet hides the primitives (same PNG as with the layer out of the scene)  48946 bytes; layer drawn in 0 of 1 renders
+PASS without the wrapper the same sheet shows them (the check above can fail)
+PASS Insert: every primitive of both groups is drawn (the copies keep their primitive ids)  2 groups, 2 primitives, 2 drawn
+PASS Insert: a drag previews and keys the dragged group only  drafts drvmx52r6wy1t|prmmx52r6wy1u; keys 60:20 10 / none
+PASS Insert: frames before the insert point keep the motion of the timeline (tracks and driver groups)  worst 8.881784197001252e-16
+PASS Insert: the inserted group acts on the inserted frames only, the timeline group not on them  [[30,511]] / [[0,29],[512,null]]
+PASS Insert: inside the inserted frames the clip group drives and the timeline layers do not act  head mid 7.00 20.00 0.00, after 15.00 30.00 0.00; torso composite 7.82 base 7.82
+PASS load SK_Female  23 bones, scale 0.929
+PASS LookAt SK_Female A: the head aims at the puck  error 0.000°, head [-18.908190480445228,-10.673285800092302,0]
+PASS LookAt SK_Female B: the head aims at the puck  error 0.000°, head [-26.40291442379112,21.19637531189473,0]
+PASS spine twist on SK_Female B  -6.00, -9.00, -15.00
+PASS mirror (SK_Female): every handle lands on the mirror image of its old position  Look target 0.0000, Dial Y 0.0000, Dial Z 0.0000, Slide X 0.0000, Pad Y 0.0000, Hand slide 0.0000
+PASS mirror (SK_Female): every driven channel is the mirror image of its old value (frames 0, 60, last)  worst fk.upperarm_l.rot 0.000000 (LookAt head 0.000000°)
+PASS mirror (SK_Female): the LookAt head aims at the mirrored puck as well as before  0.000° before, 0.000° after
+PASS mirror (SK_Female): values, keys, ranges and assignments of the primitives are mapped  Dial Z 150 [105,240] keys 170, 139.7, 200 -> fk.upperarm_r.rot -0.400 × v + 77.000; Slide X -12 [-30,20]
+PASS mirror (SK_Female): mirroring twice restores the driver groups  largest difference 1.4210854715202004e-14
+PASS P starts Place mode with a second gizmo  {"place":true,"attached":true,"main":false,"helper":false,"mode":"translate"}
+PASS W / E switch the place gizmo between move and rotate
+PASS the X arrow of the place gizmo is found
+PASS a gizmo drag moves the primitive in X  [8.5,113.56,11.34] -> [23.408,113.56,11.34]
+PASS one gizmo drag is one undo step  history +1
+PASS the primitive follows the gizmo during the drag  23.41 / 23.41
+PASS the place gizmo follows setView
+PASS Esc ends Place mode and gives the gizmo back  {"place":false,"main":true,"attached":false}
+PASS anchoring to a bone keeps the primitive in place  [-7.289,-8.473,14.241]
+PASS a bone-anchored primitive moves with the bone  moved 14.89 cm with hand_r
+PASS a row per group with keys, after its wrestler  Drivers: Lane at row 13
+PASS dragging a diamond moves the keys of that frame (one undo step)  keys 18, 30, history +1
+PASS K keys the selected primitive, Shift+K the whole group (Drivers tab)
+PASS P and K typed into a text field stay text  {"place":false,"value":"pk","keys":1}
+PASS the group switch turns the group off and on again (one undo step each)  [{"enabled":false,"dh":1},{"enabled":true,"dh":1}]
+PASS Edit script… opens the script window
+PASS line numbers follow the text  3 lines
+PASS unsaved changes are marked and not yet in the project  $head.yaw = v * 0.5;
+PASS Ctrl+Enter keeps the text (one undo step) and runs it  Ran on 964 frames in 1.0 ms.
+PASS the console shows the lines of the last pass  f 0 0 | f 60 0 | f 120 0
+PASS an error marks its line (gutter, highlight, banner)  Error at line 2:1 on frame 0: ReferenceError: undefinedName is not definedGo to line
+PASS syntax errors show while typing  Syntax error at line 4: SyntaxError: Unexpected strict mode reserved wordGo to line
+PASS layout 1680x1000: the panel has no horizontal overflow  overflow 0px 
+PASS layout 1680x1000: the script window fits the window  390, 70, 1050, 630
+     screenshots: D:\crc_wav\NCWChampionships\Animations\_work\checks_drivers\drivers-shots\drivers-panel-1680x1000.png, D:\crc_wav\NCWChampionships\Animations\_work\checks_drivers\drivers-shots\drivers-panel-lower-1680x1000.png, D:\crc_wav\NCWChampionships\Animations\_work\checks_drivers\drivers-shots\drivers-script-1680x1000.png
+PASS layout 1440x900: the panel has no horizontal overflow  overflow 0px 
+PASS layout 1440x900: the script window fits the window  390, 70, 1050, 630
+     screenshots: D:\crc_wav\NCWChampionships\Animations\_work\checks_drivers\drivers-shots\drivers-panel-1440x900.png, D:\crc_wav\NCWChampionships\Animations\_work\checks_drivers\drivers-shots\drivers-panel-lower-1440x900.png, D:\crc_wav\NCWChampionships\Animations\_work\checks_drivers\drivers-shots\drivers-script-1440x900.png
+PASS no uncaught errors in the page console
+all checks passed

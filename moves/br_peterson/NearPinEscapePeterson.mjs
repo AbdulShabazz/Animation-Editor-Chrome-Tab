@@ -35,6 +35,7 @@ const B_FIGHT = W(TOP_B, { at: [23, 0, 45], pitch: 86, head: -20, whR: [70, -26,
 
 export default move({
   id: 'NearPinEscapePeterson', name: 'Near-pin escape from the Peterson hold', side: 'R', from: 'PETERSON_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
+  share: { frame: 22, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: Base.setup,
   success: [
     [23, null, B_SLOPPY, { easeB: 'out' }],

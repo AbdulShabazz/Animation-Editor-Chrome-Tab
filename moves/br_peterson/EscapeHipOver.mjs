@@ -43,6 +43,7 @@ const B_LOW = W(HHELD_B, { at: [-14, -32, 26], pitch: 64, head: -24 });
 
 export default move({
   id: 'EscapeHipOver', name: 'Escape from the hip over hold', side: 'R', from: 'HIPOVER_HOLD (A held)', to: 'TOP (A bottom)', failTo: 'HIPOVER_HOLD (A held)', actor: 'A',
+  share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   // A is the held wrestler on his back: criteria until he turns out of them (Success) or to the end (Fail); shoulders down measured
   count: { bottom: 'A', down: 'auto', S: { criteria: [[0, 22.5]] }, F: { criteria: [[0, 62]] } },
   setup: [

@@ -376,7 +376,9 @@ export function clipNames(spec, mirrored = false) {
 export function buildMove(spec, sex = 'Male') {
   const names = clipNames(spec);
   if (spec.kind === 'single') {
-    return { C: buildClip({ name: names.C, keys: spec.keys, marks: spec.marks || [], sex, length: spec.length }) };
+    const out = { C: buildClip({ name: names.C, keys: spec.keys, marks: spec.marks || [], sex, length: spec.length }) };
+    Object.defineProperty(out, 'shared', { value: spec.branchOf && spec.share !== false ? shareWithBase(out.C, spec.branchOf, sex) : null, enumerable: false });
+    return out;
   }
   const { setup, success, defense } = spec;
   if (!setup || !success || !defense) throw new Error(`${spec.id}: a move needs setup, success and defense key lists`);
@@ -388,7 +390,138 @@ export function buildMove(spec, sex = 'Male') {
     name: names[branch === success ? 'S' : 'F'], sex, keys: [...setup, ...branch],
     marks: [[b, label, 'branch'], ...(m.setup || []), ...((branch === success ? m.success : m.defense) || []).map(x => [x[0], x[1], x[2] || 'event'])],
   });
-  return { S: mk(success, 'Follow-through'), F: mk(defense, 'Defense') };
+  const out = { S: mk(success, 'Follow-through'), F: mk(defense, 'Defense') };
+  Object.defineProperty(out, 'shared', { value: shareBranches(out.S, out.F, b, spec.share), enumerable: false });
+  return out;
+}
+
+// ------------------------------------------------------------------ the frames that Success and Fail share
+// The editor's curves are local cubics: the segment that ends on a key also depends on the key after it and on the
+// timing stored with the key. Success and Fail share their keys up to the boundary, but their first keys after it differ,
+// so the frames before the boundary differed as well (up to 16 cm at 60 fps, 2026-12-01). shareBranches() gives both
+// clips one more key after the boundary, the same in both: every channel at the average of the two branches on that
+// frame, reached with the default timing. The frames up to the boundary are then the same in both clips. The key goes,
+// between boundary + 1 and boundary + 4 and before the first key of either branch, on the frame where it changes the
+// acceleration of the two branches least (the channels sampled at 60 fps with and without it). A move whose branches
+// already share the frames before the boundary is left alone. A single that branches off a move's setup (a scramble)
+// names the move in spec.branchOf and gets the same key.
+// spec.share: false keeps the branches as written; { frame, mode, ease } sets the shared key: frame (spec frames), mode
+// 'avg' (the average, default), 'hold' (the average, with the elbow and knee planes held from the boundary) or 'mid'
+// (halfway between the average and the setup's own motion carried on), ease the timing from the boundary into the key,
+// weight the Success branch's share of the average (0.5 unless given; above it the key leans toward the Success pose).
+export const SHARE = { window: 4, rotCm: 0.5, swivelCm: 0.3, minorCm: 0.2 };
+const POS_CH = /^(pelvis|hand_[lr]|foot_[lr])\.pos$/, ROT_CH = /^(pelvis|torso|head)\.rot$/, SW_CH = /\.swivel$/;
+const vmap = (a, b, f) => (Array.isArray(a) ? a.map((x, i) => f(x, b[i])) : f(a, b));
+/** Value of a channel on frame f: a cubic through the keys (tangents from the neighbouring keys) with the stored timing. */
+function chanAt(keys, f) {
+  if (f <= keys[0].f) return keys[0].v;
+  const n = keys.length;
+  if (f >= keys[n - 1].f) return keys[n - 1].v;
+  let i = 0; while (keys[i + 1].f < f) i++;
+  const k0 = keys[i], k1 = keys[i + 1], km = keys[i - 1] || k0, kp = keys[i + 2] || k1, h = k1.f - k0.f;
+  const ez = k0.e == null ? null : (Array.isArray(k0.e) || k0.e === 'step' ? k0.e : null);
+  let u = (f - k0.f) / h;
+  if (ez === 'step') return k0.v;
+  if (ez) u = easeValue(ez, u);
+  const t0 = km === k0 ? null : (k1.f - km.f), t1 = kp === k1 ? null : (kp.f - k0.f);
+  const h00 = 2 * u ** 3 - 3 * u ** 2 + 1, h10 = u ** 3 - 2 * u ** 2 + u, h01 = -2 * u ** 3 + 3 * u ** 2, h11 = u ** 3 - u ** 2;
+  const one = (p0, p1, pm, pp) => {
+    const m0 = t0 ? (p1 - pm) / t0 * h : p1 - p0, m1 = t1 ? (pp - p0) / t1 * h : p1 - p0;
+    return h00 * p0 + h10 * m0 + h01 * p1 + h11 * m1;
+  };
+  return Array.isArray(k0.v) ? k0.v.map((p0, c) => one(p0, k1.v[c], km.v[c], kp.v[c])) : one(k0.v, k1.v, km.v, kp.v);
+}
+const weightOf = id => (POS_CH.test(id) ? 1 : ROT_CH.test(id) ? SHARE.rotCm : SW_CH.test(id) ? SHARE.swivelCm : SHARE.minorCm);
+const sameV = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+/** Puts the shared key into both clips (see above). Returns { frame, scores } or null when the branches already agree. */
+function shareBranches(S, F, b, opt) {
+  if (opt === false) return null;
+  const chans = ci => Object.keys(S.chars[ci].channels);
+  const firstAfter = (keys, f) => keys.find(k => k.f > f);
+  const keyAt = (keys, f) => keys.find(k => k.f === f);
+  // do the branches already agree on what the frames up to the boundary see (the first key after it and the timing on it)?
+  let differ = false;
+  for (const ci of [0, 1]) for (const id of chans(ci)) {
+    const ks = S.chars[ci].channels[id].keys, kf = F.chars[ci].channels[id].keys, bs = keyAt(ks, b), bf = keyAt(kf, b), ns = firstAfter(ks, b), nf = firstAfter(kf, b);
+    if (!sameV(bs && bs.e, bf && bf.e) || !sameV(ns && [ns.f, ns.v], nf && [nf.f, nf.v])) differ = true;
+  }
+  if (!differ) return null;
+  // the window: after the boundary, before the first pose key of either wrestler in either branch
+  let next = Infinity;
+  for (const C of [S, F]) for (const ci of [0, 1]) { const k = firstAfter(C.chars[ci].channels['pelvis.pos'].keys, b); if (k) next = Math.min(next, k.f); }
+  const last = Math.min(b + SHARE.window, next - 1);
+  let frame = opt && Number.isInteger(opt.frame) ? opt.frame : null;
+  const scores = [], mode = (opt && opt.mode) || SHARE.mode || 'avg', ease = opt && opt.ease ? EASE[opt.ease] : null;
+  const w = opt && opt.weight != null ? opt.weight : 0.5;
+  if (!(w >= 0 && w <= 1)) throw new Error(`share: weight ${w} is not between 0 and 1`);
+  if (frame == null) {
+    // the frame where the shared key changes the acceleration of the two branches least: every channel sampled at 60 fps
+    // from the boundary to the first branch key, with and without the key (cm, rotations weighted, see weightOf)
+    const accOf = (keys, t) => { const a = chanAt(keys, t - 0.5), c = chanAt(keys, t), d = chanAt(keys, t + 0.5);
+      return Array.isArray(c) ? c.map((x, i) => a[i] - 2 * x + d[i]) : [a - 2 * c + d]; };
+    for (let f = b + 1; f <= last; f++) {
+      let s = 0;
+      for (const ci of [0, 1]) for (const id of chans(ci)) {
+        const ks = S.chars[ci].channels[id].keys, kf = F.chars[ci].channels[id].keys;
+        const v = sharedValue(ks, kf, b, f, mode, id, w);
+        for (const keys of [ks, kf]) {
+          const tmp = keys.map(k => ({ ...k })); insertShared(tmp, b, f, v, ease);
+          let worst = 0;
+          for (let t = b - 1; t <= next + 1; t += 0.5) { const o = accOf(keys, t), n = accOf(tmp, t); worst = Math.max(worst, Math.hypot(...n.map((x, i) => x - o[i]))); }
+          s += weightOf(id) * worst;
+        }
+      }
+      scores.push([f, +s.toFixed(3)]);
+    }
+    if (!scores.length) return { frame: null, note: `no frame free between the boundary ${b} and the first branch key ${next}` };
+    frame = scores.reduce((p, q) => (q[1] < p[1] - 1e-9 ? q : p))[0];
+  }
+  if (!(frame > b && frame < next)) throw new Error(`share: frame ${frame} is not between the boundary ${b} and the first branch key ${next}`);
+  for (const ci of [0, 1]) for (const id of chans(ci)) {
+    const ks = S.chars[ci].channels[id].keys, kf = F.chars[ci].channels[id].keys, sv = sharedValue(ks, kf, b, frame, mode, id, w);
+    const v = Array.isArray(sv) ? sv.map(x => +x.toFixed(3)) : +sv.toFixed(3);
+    for (const keys of [ks, kf]) insertShared(keys, b, frame, v, ease);
+  }
+  return { frame, scores, boundary: b, mode, ease: (opt && opt.ease) || null, weight: w };
+}
+/**
+ * The value of the shared key. avg: the average of the two branches on that frame (w: the Success branch's share, 0.5
+ * unless spec.share.weight gives it). momentum: the setup's own motion carried on from the boundary (the last setup
+ * segment's speed). mid: halfway between the two.
+ */
+function sharedValue(ks, kf, b, frame, mode, id = '', w = 0.5) {
+  const avg = vmap(chanAt(ks, frame), chanAt(kf, frame), (x, y) => w * x + (1 - w) * y);
+  if (mode === 'avg') return avg;
+  if (mode === 'hold') return SW_CH.test(id) ? ks.find(k => k.f === b).v : avg;      // elbow and knee planes held from the boundary
+  const kb = ks.find(k => k.f === b), kp = [...ks].reverse().find(k => k.f < b);
+  const mom = !kp ? kb.v : vmap(kb.v, kp.v, (x, y) => x + (x - y) * (frame - b) / (b - kp.f));
+  return mode === 'momentum' ? mom : vmap(avg, mom, (x, y) => (x + y) / 2);
+}
+/** The shared key into one channel: the boundary reaches it with the default timing, it carries the branch's own timing on. */
+function insertShared(keys, b, frame, v, ease = null) {
+  const kb = keys.find(k => k.f === b), eb = kb ? kb.e : undefined;
+  for (let i = keys.length - 1; i >= 0; i--) if (keys[i].f > b && keys[i].f <= frame) keys.splice(i, 1);   // (sub-keys of a turn)
+  if (kb) { delete kb.e; if (ease) kb.e = ease; }
+  const at = keys.findIndex(k => k.f > frame), key = eb == null ? { f: frame, v } : { f: frame, v, e: eb };
+  keys.splice(at < 0 ? keys.length : at, 0, key);
+}
+/**
+ * A single clip that branches off a move's setup (a scramble: spec.branchOf is that move) gets the move's shared key, so
+ * that its frames up to the boundary are those of the move's Success and Fail as well.
+ */
+function shareWithBase(C, base, sex) {
+  const bc = buildMove(base, sex), sh = bc.shared;
+  if (!sh || sh.frame == null) return null;
+  const b = sh.boundary, frame = sh.frame;
+  for (const ci of [0, 1]) {
+    const k = C.chars[ci].channels['pelvis.pos'].keys.find(x => x.f > b);
+    if (k && k.f <= frame) throw new Error(`${C.name}: its first key after the boundary (${k.f}) comes before the shared key of ${base.id} (${frame})`);
+  }
+  for (const ci of [0, 1]) for (const id of Object.keys(C.chars[ci].channels)) {
+    const sk = bc.S.chars[ci].channels[id].keys.find(x => x.f === frame);
+    insertShared(C.chars[ci].channels[id].keys, b, frame, sk.v, sh.ease ? EASE[sh.ease] : null);
+  }
+  return { frame, boundary: b, base: base.id };
 }
 
 export const util = { E, add, sub, mul, qY, qrot, body, EASE };

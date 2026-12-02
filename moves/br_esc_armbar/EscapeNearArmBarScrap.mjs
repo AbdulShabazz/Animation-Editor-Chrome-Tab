@@ -65,6 +65,7 @@ const G12 = X(RIDE_B, { at: [5, -20, 53], pitch: 63, hL: O('upperarm_l', [-4, -2
 
 export default move({
   id: 'EscapeNearArmBarScrap', name: 'Escape near arm bar, scramble', from: 'ARMBAR_NEAR (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
+  share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: Base.setup,
   success: [
     [23, null, B5, { ease: 'out' }],

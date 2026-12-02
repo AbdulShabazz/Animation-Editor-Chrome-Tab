@@ -1,0 +1,92 @@
+# placement
+PASS the anchor of the selected wrestler is shown on the mat, 50 cm behind the pelvis against the facing  pelvis 0,-68, anchor 0,0,-118
+PASS the other wrestler has one too, behind its own facing (180 degrees), and it is dimmed  anchor 0,0,118, opacity 0.4 against 0.9
+PASS it is drawn in a group of its own: not a control handle, not part of a character  tether, band, arrows, disc, rim, glyph
+PASS selecting the other wrestler makes its anchor the bright one
+PASS the Anchor button of the viewport toolbar hides it; the choice is kept in localStorage and the project is untouched  {"show":false}
+PASS the button shows it again
+PASS contact sheets never show the anchor  49830 characters; with the anchor drawn the picture differs: true
+# Auto Key rules
+PASS Auto Key on: a move keys root.pos on the frame (exactly the move added); the rest value and root.yaw are untouched  [[0,[30,0,50.000000000000014]]]
+PASS the whole wrestler moved by that amount
+PASS one drag is one undo step named "Anchor"  {"index":1,"length":2,"reason":"anchor","label":"Anchor"}
+PASS Auto Key off, no keys: the move changes the rest value  [[-20,0,70.00000000000001],180]
+PASS Auto Key off, animated, no key on the frame: the move is refused with a message and nothing changes  Root Travel is animated but has no key on this frame. Turn on Auto Key, key the root control (K), or hold Alt to move every frame.
+PASS on a frame with a key the move changes that key and adds none  [[0,[0,0,62]],[60,[65,0,62]]]
+PASS with Auto Key on, the same frame takes a new key  [[0,[0,0,62]],[30,[32.5,0,72]],[60,[65,0,62]]]
+PASS a turn keys root.yaw and root.pos: the wrestler turns about the vertical axis through the pelvis  pelvis 0,76,68 -> 0,76,68, yaw 220
+PASS every joint went through that turn (the pose is unchanged)
+PASS the anchor swings round with the wrestler and stays behind it  anchor 32.1,0,106.3
+PASS a move by nothing is no undo step
+PASS an unknown wrestler is refused  There is no wrestler 7.
+PASS dy is read as dz, the second axis of the mat (the anchor never changes the height)  [[0,[6.143274341880764,0,59.40373334128614]]]
+# pins that are held
+PASS during the drag the pins are held: the label says so, no pin is marked  Wrestler A  +20, +10 cm  ·  2 pins held
+PASS the feet stay planted while the body moves  pelvis 0,76,-68 -> 20,76,-58, left foot 21,8,-48
+PASS on release the pins are exactly as they were, and Root Travel has the move  [[0,[20,0,-52.000000000000014]]]
+PASS no problem is reported on the frame
+PASS a turn of 30 degrees is held as well: feet planted, pelvis in place, facing turned  pelvis 0,76,-68
+# pins that are released
+PASS 30 cm are still within reach of the planted feet
+PASS a move beyond reach releases the pins for the rest of the drag, with the reason  The pinned limbs of Wrestler A are out of reach (they hold the body back by 63.2 cm) | Wrestler A  +120, −30 cm  ·  2 pins released: they snap here on release
+PASS feedback: the anchor and the label turn red, each pin shows a red ring at the limb and a grey ring where it was, a message explains it  The pinned limbs of Wrestler A are out of reach (they hold the body back by 63.2 cm). The 2 contact pins of Wrestler A travel with the wrestler and snap to the new place on release (Esc cancels).
+PASS the grey rings are at the old places of the pins, the red rings at the feet
+PASS while released the whole wrestler travels as one rigid body (the pose of the start of the drag)  left foot 21,8,-48 -> 141,8,-78
+PASS nothing is stored before the release
+PASS the pins stay released when the drag comes back within reach
+PASS on release every pin is stored at its new place on the mat: exactly the move added, same height, yaw and interval  Left foot pin [141,8,-78], Right foot pin [99,8,-108]
+PASS the pose is the pose of before, at the new place, and the opponent did not move
+PASS the pins hold there: no problem on the frame, the marks are gone
+PASS it is one undo step
+PASS undo restores Root Travel and the pins exactly, redo brings the move back exactly
+PASS the pins are at the new place on all their frames (frame 120: same pose, no problem)
+PASS a turn of 120 degrees releases the pins (a planted foot would be twisted) and stores them turned about the pelvis  Left foot pin would be twisted 110° away from the facing; yaw 130,106
+PASS the pose is unchanged, turned about the pelvis
+# Esc and interruptions
+PASS Esc during a drag with released pins cancels it: project, history and pose are as before
+PASS api.anchor.cancel() does the same
+PASS a change of frame ends the drag without a step
+PASS an edit made elsewhere during the drag ends the drag and keeps only that edit
+# grips
+PASS on frame 100 of Arm Drag wrestler A has two foot pins and a grip; a move away releases all three  The pinned limbs of Wrestler A are out of reach (they hold the body back by 39.8 cm)
+PASS the grip keeps its bone and its interval and takes a new offset; the mat pins took the move; the other contacts are untouched  offset [-13,0,0] -> [-25.9,80.8,-15.1]
+PASS the pinned limbs of A (both feet, the gripping hand) are where the move puts them, and the grip holds there (no contact problem)  right hand -13.5,86.1,32.7 -> -83.5,86.1,-12.3
+PASS the opponent did not move
+PASS with the smoothing of Body Follow off, wrestler A is exactly the pose of before at the new place, hand included  largest joint difference 0.0000 cm
+# whole clip (Alt)
+PASS Alt moves every Root Travel key of the wrestler by the move and adds none  0: [30,0,-82], 96: [30,0,-82], 190: [-16,0,-26], 240: [-16,0,-26]
+PASS every mat pin of the wrestler moves with it on all its intervals; the grip, the opponent and its pins are untouched
+PASS it is one undo step
+PASS the motion is the same at the new place (frames 0, 20 and 236: every joint of A moved by the move, B unchanged)
+PASS the whole-clip move does not depend on Auto Key (the same turn on the frame alone is refused there)
+PASS a turn of the whole clip turns every root.pos key about the pelvis of the frame on screen and adds the angle to every root.yaw key, mat pin yaw included  0: 90, 96: 90, 190: 132, 240: 132
+PASS on frame 0 the wrestler is the pose of before, turned about that pivot, feet pinned without a problem
+# tracks
+PASS with an active track that targets Root Travel the move is keyed in the track, as for the root control; the base layer is untouched  {"keys":[{"f":0,"v":[15,0,-57.000000000000014]}]}
+PASS the whole-clip move shifts the keys of the track and the rest value of the base layer alike
+# pointer
+PASS the disc and the ring of the anchor lie on the canvas of the viewport, where the real pointer events below reach them  null
+PASS the pointer over the disc shows what a press does  Move Wrestler A  ·  Alt: every frame
+PASS over the ring it offers the turn  Turn Wrestler A  ·  Alt: every frame
+PASS a click on the disc without a movement is no undo step
+PASS a real pointer drag of the disc moves the wrestler on the mat: the anchor stays under the pointer  moved -2.9,23.7 cm; anchor on screen 534.9,541.2, pointer 534.9,541.2
+PASS it is one undo step, and the camera did not orbit
+PASS a pointer drag within reach of the planted feet holds the pins: the feet stay, the body moves over them  Wrestler A  +8, −20 cm  ·  2 pins held
+PASS dragged further, the pins are released on the way and stored at the new place on release; the anchor ends under the pointer, its label inside the viewport  moved 45,-55 cm; Wrestler A  +45, −55 cm  ·  2 pins released: they snap here on release
+PASS a real pointer drag of the ring turns the wrestler about the pelvis by the angle the pointer went round it  turned -38.2 degrees, the pointer went -38.2
+PASS Esc during a pointer drag cancels it; the release that follows changes nothing
+PASS Ctrl moves in steps of 5 cm  [-10,25]
+PASS a press on the anchor of the other wrestler selects that wrestler and moves it  [[0,[-9.6,0,42.1]]]
+PASS Alt-drag moves the whole clip: every root.pos key by the same amount, none added  moved -18,-16.6 cm
+PASS a drag on the empty viewport still orbits the camera
+# nothing of the anchor is saved or exported
+PASS with the anchor: the first move is held (the pins are unchanged), the second releases the pins and re-pins them turned at the new place  The pinned limbs of Wrestler A are out of reach (they hold the body back by 73.1 cm)
+PASS the saved project (api.project(), the project file, the autosave text) is identical to the one of the same motion made without the anchor
+PASS every file of the export bundle is identical: FBX (with the MotionEditor-Project block), GLB, metadata, contacts.csv, notifies sidecar, project file, baked JSON, scripts  12 files, 2944744 characters compared
+PASS the bundle ZIP holds exactly the files of the bundle, and the same in both cases (apart from the time stamps)  12 entries, 5741913 bytes
+PASS api.exportClip gives the same files (FBX, GLB, notifies sidecar), metadata and project in both cases  A.fbx, A.glb.b64, B.fbx, B.glb.b64, Mat_test.notifies.json
+PASS no exported file, no ZIP entry and no project text contains the word "anchor" (no bone, node, field or key of that name)
+PASS the moves add no field to the project except the Root Travel keys they made (chars.channels.root.pos, root.yaw)  .chars[].channels.root.pos, .chars[].channels.root.pos.keys, .chars[].channels.root.pos.keys[].f, .chars[].channels.root.pos.keys[].v, .chars[].channels.root.yaw, .chars[].channels.root.yaw.keys, .chars[].channels.root.yaw.keys[].f, .chars[].channels.root.yaw.keys[].v
+PASS the GLB and FBX files hold the skeleton of the wrestler and nothing else: no anchor node or model  55 nodes, 55 nodes; 53 models, 53 models
+PASS during a drag the project (and so the autosave) holds nothing of the drag; the only stored key of the anchor is its visibility  motion-editor.anchor.ui.v1
+all checks passed

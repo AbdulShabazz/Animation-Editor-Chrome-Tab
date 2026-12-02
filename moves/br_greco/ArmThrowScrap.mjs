@@ -43,6 +43,7 @@ const B33 = lay(b33, {}, { fL: [-34, 18, 11, 0], fR: [-38, -14, 11, 0], hL: [68,
 
 export default single({
   id: 'ArmThrowScrap', name: 'Arm throw scrap', side: 'R', from: 'TIE', to: 'TOP', actor: 'A',
+  branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
     ...Base.setup,
     // A bows and pulls the arm down; B comes onto the shoulder but gets the free hand on A's hip

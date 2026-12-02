@@ -65,6 +65,7 @@ const B_RIDE = W(B0, { at: [9, -20, 51], yaw: 167, pitch: 64, head: -36, hR: WAI
 
 export default move({
   id: 'Peterson', name: 'Peterson roll', side: 'R', from: 'TOP (A bottom)', to: 'PETERSON_HOLD', failTo: 'TOP (A bottom)', actor: 'A',
+  share: { frame: 23, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, BOT_A, RIDE_B],
     [5, A_TRAP, null, { ease: 'out' }],

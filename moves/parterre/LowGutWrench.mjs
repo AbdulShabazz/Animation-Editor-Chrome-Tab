@@ -16,6 +16,7 @@ const B_SETTLE = D(GUT_B, { base: [22, 1], twist: -2, hL: [60, 42, 8], fL: [-64,
 
 export default move({
   id: 'LowGutWrench', name: 'Low gut wrench', side: 'R', from: 'GUT', to: 'GUT', failTo: 'GUT', actor: 'A',
+  share: { frame: 14, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, GUT_A, GUT_B],
     // the lock slides from the waist down to the hips, A's chest drops onto B's seat

@@ -47,6 +47,7 @@ const B_LAND = W(B0, { pel: [0, 0, 55], pitch: 62, hL: LOCK_L, hR: LOCK_R });
 
 export default move({
   id: 'StandupEscape', name: 'Standup and escape', side: 'R', from: 'TOP (A bottom)', to: 'NEUTRAL', failTo: 'TOP (A bottom)', actor: 'A',
+  share: { frame: 16, mode: 'avg', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, BOT_A, RIDE_B],
     [4, A_CLEAR, B_CHASE, { easeA: 'out' }],

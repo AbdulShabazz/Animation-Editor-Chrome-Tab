@@ -26,6 +26,7 @@ const A18 = V(hold, -34, 22, -12, 62, 34), B18 = V(hips, 45, 2, 178, 48, 51, { h
 
 export default move({
   id: 'ChanceryNoLockStalemate', name: 'Head chancery missed lock, stalemate', side: 'R', from: 'CHANCERY_NOLOCK', to: 'NEUTRAL', failTo: 'TOP (A bottom)', actor: 'A',
+  share: { frame: 19, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, CN_A, CN_B],
     // B pulls the hips in and drives; A gives a little and sags the hips back

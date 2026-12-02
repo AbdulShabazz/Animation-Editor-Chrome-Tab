@@ -35,6 +35,7 @@ const B18 = V(chb, 40, -1, 180, 44, 77, { roll: -8, head: 0, hR: HIP, hL: [-8, -
 
 export default move({
   id: 'ChanceryDrive', name: 'Head chancery, drive the opponent', side: 'R', from: 'CHANCERY', to: 'NEARFALL', failTo: 'FRONTHEAD', actor: 'A',
+  share: { frame: 19, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, CH_A, CH_B],
     // A squeezes and lifts the hooked elbow; B's right shoulder comes up and he pushes on the hip

@@ -17,6 +17,7 @@ const BF = { fL: [-4, -44, 14], fR: [46, -20, 11] };
 
 export default move({
   id: 'LowLegOutHighLegBack', name: 'Low leg out, high leg back (hip heist)', side: 'R', from: 'TOP (A bottom)', to: 'NEUTRAL', failTo: 'TOP (A bottom)', actor: 'A',
+  share: { frame: 15, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, TOPX_A, TOPX_B],
     // A steps the inside foot up and throws the right hand back; B keeps the chest on the back

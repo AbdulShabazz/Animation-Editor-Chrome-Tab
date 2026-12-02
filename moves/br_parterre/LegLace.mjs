@@ -75,6 +75,7 @@ const b56 = D(PT_B, { pel: [0, 0, 17], spine: -16, head: -34, hL: [72, 20, 8], h
 
 export default move({
   id: 'LegLace', name: 'Leg lace', side: 'R', from: 'PARTERRE', to: 'LACE', failTo: 'PARTERRE', actor: 'A',
+  share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, PT_A, PT_B],
     [4, a4, null, { ease: 'out' }],

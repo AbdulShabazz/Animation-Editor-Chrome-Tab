@@ -13,6 +13,7 @@ const WAIST = OA.hR;
 
 export default move({
   id: 'ArmChopBreakdown', name: 'Arm chop to a breakdown', side: 'R', from: 'TOP', to: 'BROKEN', failTo: 'TOP', actor: 'A',
+  share: { frame: 12, mode: 'mid', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, OA, OB],
     // the hand slides from the upper arm to the crook of the elbow; A rises on the toes to load the chest

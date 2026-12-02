@@ -19,6 +19,7 @@ const tieA = { hR: collar, hL: elbow }, tieB = { hR: bCollar, hL: bElbow };
 
 export default move({
   id: 'CollarTieUp', name: 'Collar tie-up', side: 'R', from: 'NEUTRAL', to: 'TIE', failTo: 'NEUTRAL', actor: 'A',
+  share: { frame: 21, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, NA, NB],
     // A steps in and probes for the wrist with the lead hand; B's hands come up and slap it down

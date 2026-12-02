@@ -29,7 +29,7 @@ export default move({
     [17, DW(P({ base: [-41, 28], yaw: -15, pel: [0, 0, 30], pitch: 47, spine: 24, head: -18, hyaw: 15, hL: GRIP_WRIST, hR: GRIP_THIGH,
       fpL: -40, fpR: -20, kL: [0.6, 0.8, 0], kR: [0.7, -0.2, 0.7] }), { wfL: [-60, 32, 12], wfR: [-28, 0, 12] }), null, { ease: 'out' }],
     [18, null, DW(D(OB, { base: [14, 3], pel: [0, 0, 42], twist: -45, spine: 6, head: -20, hyaw: -10, kR: [-0.3, 0, -1] }),
-      { whL: [24, 22, 26], whR: [60, -26, 10], wfL: [-14, 16, 11], wfR: [-28, -10, 30] })],
+      { whL: [24, 22, 26], whR: [56, -24, 12], wfL: [-14, 16, 11], wfR: [-28, -10, 30] })],   // whR a little closer: in reach after the shared key (2026-12-01)
     [23, DW(D(TH_A, { base: [-23, 39], yaw: -55, pel: [0, 0, 20], pitch: 22, spine: 28 }), { wfL: [-8, 14, 12], wfR: [-14, -14, 12] }), null],
     // B is on the side across the lap, the posting hand has left the mat
     [24, null, D(TH_B, { base: [4, 5], pel: [0, 0, 38], pitch: 83, twist: -92, spine: 10, head: 0, hyaw: 10, hL: [24, -16, 38], hR: [46, -24, 46],

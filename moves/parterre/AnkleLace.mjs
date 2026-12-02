@@ -67,6 +67,7 @@ const A_COVER = D(OA, { base: [-12, 18], yaw: -10, pel: [0, 0, 52], pitch: 60, f
 
 export default move({
   id: 'AnkleLace', name: 'Ankle lace', side: 'R', from: 'LACE', to: 'LACE', failTo: 'TOP', actor: 'A',
+  share: { frame: 13, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, LACE_A, LACE_B],
     [5, A_CINCH, null, { ease: 'out' }],

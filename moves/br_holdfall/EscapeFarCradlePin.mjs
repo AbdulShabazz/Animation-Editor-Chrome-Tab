@@ -16,6 +16,7 @@ const LAST = Base.defense[Base.defense.length - 1];                     // the F
 export default move({
   ...Base,
   id: 'EscapeFarCradlePin', name: 'Escape from the far-cradle pin', from: 'CRADLE_PIN_FAR (A held)',
+  share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [[0, A0, B0], ...Base.setup.slice(1)],
   failTo: 'CRADLE_PIN_FAR (A held)',
   defense: [...Base.defense.slice(0, -1), [LAST[0], A0, B0, LAST[3]]],

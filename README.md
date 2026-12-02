@@ -17,7 +17,10 @@ tabs and an automation API. Version 1.2 adds the following:
 - a mat check in the validation, and one-click fixes of the validation report (Push apart, Lift) as tracks;
 - foot lock, which finds planted feet (and, on request, knees and hands) and pins them to the mat;
 - a floor anchor that moves and turns a wrestler on the mat (an editing aid that is never exported);
-- a chain drawer above the timeline that previews animations of the clip list one after another.
+- a chain drawer above the timeline that previews animations of the clip list one after another;
+- a Script panel (key S): the clip as a Motion Script that is edited with completions and parameter hints and applied to
+  the timeline as you type, with an exact round trip and kinematic checks (see
+  [Motion Script](#motion-script-the-script-panel-key-s)).
 
 This folder also holds everything exported from and for the Unreal project `NCWChampionships`, including the
 wrestling animation set made with the editor (see [The branch library](#the-branch-library) and
@@ -35,7 +38,8 @@ wrestling animation set made with the editor (see [The branch library](#the-bran
 | `Branch/manifest.json`, `clips.csv`, `verify.json` | One record per clip (files, frames, boundary, markers, phases, contacts, notifies, start placement), and the sampled clips that `tools/unreal_verify_wrestling.py` compares in Unreal. |
 | `Existing/`, `Wrestling/` | Superseded by `Branch/`: the Unreal export of the game's own clips, and the 30 fps export of the first 147 clips. Every animation of both is in `Branch/`; the folders can be deleted. |
 | `moves/` | The authored source of every clip: the twelve families of the first set (see [Contents](#contents-68-techniques-6-one-second-clips-5-starting-positions)) and the `br_*` families written for the branch. |
-| `tools/` | The command lines (`me.mjs`, `branch.mjs`), the branch tree (`branch_tree.mjs`), the authoring library (`dsl.mjs`, `poses_*.mjs`; the pose language is described in `tools/AUTHORING.md`, the rules of the branch set in `tools/BRANCH_AUTHORING.md`), the rig descriptions (`rigs/`), the browser automation (`cdp.mjs`, `session.mjs`), the Unreal scripts, `notifies_decode.py` and the test suites (`tests/`, with their two sample projects in `tests/fixtures/`). |
+| `tools/` | The command lines (`me.mjs`, `branch.mjs`), the branch tree (`branch_tree.mjs`), the authoring library (`dsl.mjs`, `poses_*.mjs`; the pose language is described in `tools/AUTHORING.md`, the rules of the branch set in `tools/BRANCH_AUTHORING.md`), the Motion Script command line (`mscript.mjs`; the
+language in `tools/MSCRIPT.md`, examples in `mscript_examples/`), the rig descriptions (`rigs/`), the browser automation (`cdp.mjs`, `session.mjs`), the Unreal scripts, `notifies_decode.py` and the test suites (`tests/`, with their two sample projects in `tests/fixtures/`). |
 
 `editor-src/ext.js` is the obsolete location of the 1.1 extension code, which now lives in
 `editor/ext/ext-1.1.js`; the build no longer reads it, and it can be deleted.
@@ -43,7 +47,7 @@ wrestling animation set made with the editor (see [The branch library](#the-bran
 ## Opening the editor
 
 Double-click `MotionEditor.html`. The page runs from `file://` and needs no server and no installation. Keep the
-`editor/` folder next to it, because the page loads nineteen script files from there. To get one self-contained
+`editor/` folder next to it, because the page loads twenty-two script files from there. To get one self-contained
 file, run `node editor-src/build.mjs --single`, which also writes `MotionEditor.single.html`.
 
 The editor is developed and tested in Chromium browsers. The headless suites drive Chrome; `tools/cdp.mjs` accepts
@@ -250,6 +254,9 @@ holds the Web Lock `motion-editor.tab.<id>`.
 | `editor/ext/drivers.js` | source | The Drivers tab, the viewport primitives, assignments and scripts. |
 | `editor/ext/notifies.js` | source | Anim Notifies: the timeline rows, the panel and the export. |
 | `editor/ext/fbx-roundtrip.js` | source | Bone translation curves, the editor data block in the FBX, exact restore and the residual fit; a clip of one wrestler read for the other wrestler is turned into its place. |
+| `editor/ext/mscript-core.js` | source | Motion Script: the schema of the language, the parser, compiler and decompiler, the kinematic checks and the completion, hint and tooltip queries (global `MScript`; `tools/mscript.mjs` loads the same file in Node). |
+| `editor/ext/mscript-poses.js` | generated | The named positions for `pose(NAME)` (`node tools/mscript.mjs poses`). |
+| `editor/ext/mscript.js` | source | The Script panel: the code editor, live decompile, apply as undo steps, the marks of errors, warnings and validation problems. |
 | `editor/ext/timing.js` | source | Clip timing: the timing control and panel, the rescale and retime of every time-bearing item, the export line of Bake & Export, exact FBX key times and the metadata duration. |
 | `editor/boot.js` | source | Calls `MotionEditor.start()`. |
 
@@ -1098,6 +1105,61 @@ A range that no channel can improve (for example a limb that contacts hold on bo
 message. Automation: `api.pushApart(rangeIndex, { mover, channel, dryRun })` and `api.matCheck(frame)` (see
 [Automation API](#automation-api)).
 
+### Motion Script: the Script panel (key S)
+
+A Motion Script is the clip as readable text: one time block per key frame (`delay(<ms>)`), simultaneous moves joined by
+`+`, values in each wrestler's own frame (forward, left, up in cm; angles in degrees), grips as `snapTo` / `release`,
+markers as `mark('Bridge')`, a key that equals a game position as `pose(NEARFALL)`, and a closing `extras({...})` with the
+data the statements do not show. Compiling the decompiled script gives back the same project, exactly. The language, its
+frames of reference, the standard movements and the round-trip guarantee are described in
+[`tools/MSCRIPT.md`](tools/MSCRIPT.md), which is generated from the schema of the language.
+
+```js
+A.hand_r.snapTo(B.elbow_r)
+A.hand_r.push(-12, -8, 8, { ease: 'inOut', ms: 800 }) + A.pelvis.push(0, -0.08, 0.08, { ease: 'inOut', ms: 800 })
+delay(500)
+B.elbow_l.impulse(10, 9.5, -7.8, { settle: 300 })
+A.stance('mid') ; A.circle(30) ; A.duck(16) ; A.penetrationStep() + B.sprawl()
+```
+
+**The panel.** **S** (or the **Script** button of the viewport bar) docks the panel at the right edge of the viewport
+column; the viewport gives up its width (drag the panel's left edge to resize it). It is a panel rather than a tenth tab,
+so the tabs and their digit keys stay as they are.
+
+- It shows the clip decompiled and writes it anew after every change made elsewhere (keys, undo and redo, Quick Load,
+  timing), keeping the scroll position and the caret line. **Absolute** / **Relative** switches between `to()` and
+  `push()`.
+- Typing recompiles 300 ms after the last key (Ctrl+Enter at once). A script without errors is applied as one undo step
+  "Script" per burst of typing; while the script has an error the project is left as it is. New grips and mat pins are
+  captured from the solved pose; the others keep their solved offsets.
+- The block at the playhead is highlighted; a click on a line number moves the playhead to that line's time.
+- Completion lists, parameter hints (the current parameter in bold, with its unit, standard value and description) and
+  tooltips come from the schema; see [Keyboard](#keyboard) for the keys.
+- Errors, warnings, kinematic findings (speed and acceleration above human limits, calls shorter than their minimum, a limb
+  lifting while it is the only support, moves clamped at joint limits) and the problems of the editor's validation are
+  marked on the line that caused them: a dot in the gutter, a wavy underline, the message on hover, and a list under the
+  code. The status line counts them.
+
+**Standard movements.** `stepTo` (lift, travel and plant in 300 ms after a weight shift over the stance foot, ending in a mat
+pin), `snapTo` (200 ms blend) and `release` (100 ms), and the movements `dashTo`, `hopTo`, `duck`, `face`, `retreat`,
+`sidestep` / `shuffle`, `circle`, `stance`, `penetrationStep`, `sprawl`, `standUp` and `lunge` compile into ordinary keys and
+mat pins; their standard durations and sizes are part of the schema and change with `defaults({ ... })` or per call.
+
+**Command line and tests.**
+
+```
+node tools/mscript.mjs decompile <clip>.motion.json [--relative] [--out <file>.ms]
+node tools/mscript.mjs compile <script>.ms [--out <file>.motion.json] [--check]
+node tools/mscript.mjs roundtrip <clip>.motion.json [...]
+node tools/mscript.mjs poses | docs        rewrite editor/ext/mscript-poses.js | tools/MSCRIPT.md
+node tools/tests/mscript_roundtrip.mjs [--all] [--no-editor]
+```
+
+On 2026-12-01 all 1,627 projects of `Branch/` decompile and compile back to the identical project, in the absolute and the
+relative view (`mscript_roundtrip.mjs --all`); the solved poses of a sample of 10 are equal to 0.000 cm in the editor.
+Examples are in `tools/mscript_examples/` (the first proposal in its own words, the same in the language's form, the
+movements, steps and pins).
+
 ## From 1.1, still present
 
 **Markers and branch boundaries.**
@@ -1170,6 +1232,14 @@ or a window marked `data-own-keys`, such as the script window (`EXT12.isTypingTa
 | M / Shift+M | anywhere | Add a marker / a branch boundary |
 | N / Shift+N | anywhere | Add a notify / a notify state of 10 frames |
 | H | anywhere | Open or close the History panel |
+| S | anywhere | Open or close the Script panel |
+| Ctrl+Space | Script panel | Open the completion list |
+| Up / Down | Script panel, completion list open | Move in the list |
+| Tab, Enter | Script panel, completion list open | Accept the completion |
+| Esc | Script panel | Close the completion list; then hide the parameter hint |
+| Tab | Script panel, no list open | Insert two spaces |
+| Ctrl+Enter | Script panel | Compile and apply now (otherwise 300 ms after the last key) |
+| Click on a line number | Script panel | Move the playhead to the time of that line |
 | Ctrl+Z | anywhere | Undo |
 | Ctrl+Shift+Z, Ctrl+Y | anywhere | Redo |
 | Ctrl+S | anywhere | Download the project file |
@@ -1243,6 +1313,7 @@ result directly. Bake, validate and export run on the UI thread.
 | Mat check and Push apart | `matCheck(frame)`, `pushApart(rangeIndex, { mover, channel, dryRun })` |
 | Foot lock | `footLock.detect(opts)`, `proposals()`, `check(id, on)`, `apply(ranges)`, `remove()`, `pins()`, `settings(patch)`, `clear()`, `stale()`, `isFootLock(contact)` |
 | Floor anchor | `anchor.move(ci, { dx, dz, dyaw, clip })`, `anchor.begin(ci, { kind, clip })`, `anchor.drag({ dx, dz, dyaw })`, `anchor.end()`, `anchor.cancel()`, `anchor.state()`, `anchor.info(ci)`, `anchor.show(on)`, `anchor.shown` |
+| Script | `script.open(on)`, `close()`, `isOpen()`, `text()`, `setText(text, { apply })`, `render()`, `view(mode)`, `markers()`, `validate()`, `state()` (the Script panel; the language itself is the global `MScript`: `compile`, `decompile`, `canon`, `complete`, `signature`, `hover`, see `tools/MSCRIPT.md`) |
 | Chain | `chain.entries()`, `set(list)`, `add(list, at)`, `remove(card)`, `move(card, to)`, `clear()`, `loop(on)`, `drawer({ open, height })`, `await returnToList(card)`; `await preview({ from, loop, paused })`, `stop()`, `pause(on)`, `seek(seconds)`, `seek({ step, frame })`, `step(frames)`, `state()`, `shown()`; `seams()`, `await measure()`, `hints(on)`, `await seamView(card)`, `outline()` |
 
 The timing calls work as follows:
@@ -1469,7 +1540,8 @@ option `dry`, which builds the project and stops before the selection, the playh
 `19-footlock` (`footlock.js`: the FOOT LOCK section in the Contacts panel), `20-tracks`, `21-matcheck` (`matcheck.js`:
 the mat check, and the Push apart and Lift buttons of the validation report; it makes `Lo`, the message entry of the
 UI-thread solver, writable), `23-windowlane`
-(`windowlane.js`: the WINDOWS lane; no core patch), `30-history`, `40-drivers`, `50-notifies` (which covers
+(`windowlane.js`: the WINDOWS lane; no core patch), `24-mscript` (`mscript-poses.js`, `mscript-core.js`, `mscript.js`:
+the Script panel; no core patch), `30-history`, `40-drivers`, `50-notifies` (which covers
 `notifies.js` and `fbx-roundtrip.js`; it makes Quick Load `uo` and Insert `qx` writable) and `60-timing`. Each module
 default-exports `{ extensions, internals, writable, patches, workerPatches, needs, workerNeeds }`; all fields are
 optional and have the formats of the lists in `build.mjs`.
@@ -1513,6 +1585,12 @@ time do not share a browser.
 | `checks_footlock` | Foot lock: a drifting foot on the mannequin (detection, list, timeline rows, Apply holds it within 0.5 cm), a kneeling knee and a posted hand, ranges cut around existing pins and no duplicate pins, one undo step with exact undo and redo, Remove, mirror, the section and the timeline bars with real mouse and keys, 30 fps, settings after a reload, Knee Tap on SK_Male; screenshots in `MOTION_WORK/footlock` | 9480 | `MOTION_ONLY=<regexp>` | 84 |
 | `checks_matcheck` | Mat check: knees and an elbow below the mat reported with the frames and depths worked out from `api.probe` and the body radii, the metadata, the viewport marks, the visible errors and the status bar, a clip without such poses (feet of a standing pose on the mat); Push apart on an intersection and Lift on a knee: the range cleared, one additive track with its keys and weight curve, one undo step, exact undo and redo; the report buttons with real mouse clicks; screenshots of the report and of the viewport before and after (in `MOTION_WORK/matcheck`) | 9485 | `MOTION_ONLY=<regexp>` | 24 |
 | `checks_windowlane` | WINDOWS lane on the library clips Knee Tap Left Success and Fail, with real mouse and keyboard at 1680×1000: the rows, their order and pixels, the replaced NOTIFIES row, cursors, click selection shared with the notify card, moving and resizing windows by dragging, adding with a double-click, sweet spots kept inside their windows, Esc and Ctrl+Z during a drag, Delete, undo and redo exact, the lane against `api.notifies()`, the cards, the sidecar and the export, an edit in the card, `api.windows`; screenshots in `MOTION_WORK/windowlane` | 9490 | | 46 |
+
+| `checks_mscript` | Script panel, with real mouse and keyboard at 1680×1000: S opens it on the decompiled clip and gives it the viewport's width; the block at the playhead and a click on a line number; typing applies one undo step "Script" and undo shows the clip again; an error on its line (status, underline, tooltip) leaves the project alone; completion with Tab, targets after `snapTo(`, Esc; parameter hints that follow the parameter, with units; a hover tooltip; a typed grip captured; the Relative view compiles to the same clip; live updates after an edit elsewhere, undo, timing and Quick Load; the kinematic checks (an unreachable push, a push too fast, a step with and without the weight shift, a lift of the only support, an impulse clamped at a joint limit), each on its line; screenshots in `MOTION_WORK/mscript` | 9495 | | 25 |
+
+`tools/tests/mscript_roundtrip.mjs` (not in `run_all`; port 10320) checks the round trip of the library: 110 projects
+(`--all`: every project) in both views, a project with tracks, foot-lock pins and a driver group, the solved poses of 10,
+three edits loaded and validated in the editor, and the examples with their contact sheets (`MOTION_WORK/mscript`).
 
 `MOTION_BROWSER`, `MOTION_PORT` and `MOTION_WORK` apply to every suite. The 1.1 issue baseline of `editor_checks_12`
 ("bake issues ... are those of 1.1") hashes the issues of the solver and leaves the `mat` issues of the mat check out;
@@ -1697,6 +1775,18 @@ files of the set (with 726 `entry.json`, 726 sheets, 1,452 sidecars and 1,452 pr
   game originals keep their length.
 - **A Scrap is a scramble.** Scrap Success ends with A in the better place, Scrap Fail with B there. A scrap shares the
   first frames of its technique.
+- **Success and Fail are the same up to the boundary.** Since 2026-12-01 the two clips of a move, and a scrap that
+  branches off its setup, are identical on every frame from 0 to the boundary at 60 fps (0.000 cm, every joint, both
+  sexes). The editor's curves are local cubics: the last setup segment also follows the first key after the boundary,
+  and that key differed between the branches (up to 16 cm at a hand or an elbow). The spec builder (`tools/dsl.mjs`,
+  `shareBranches`) therefore gives both clips one more key after the boundary, the same in both: every channel at a
+  blend of the two branches on that frame, between boundary + 1 and boundary + 4 (spec frames, 30 per second) and
+  before the first key of either branch. The frame, the blend (`avg` the average, `hold` the average with the elbow and
+  knee planes held from the boundary, `mid` halfway to the setup's own motion carried on), the timing into the key and
+  the weight of the Success branch are the ones that add the least joint acceleration in a search over the baked 60 fps
+  clips, then give the fewest validation findings; the spec records the choice as `share: { frame, mode, ease, weight }`.
+  A scrap names its move in `branchOf` and gets the same key. `share: false` keeps a move as written. The 11 moves whose
+  branches already agreed (the late turns among them) get no key and were not exported again.
 - **Left and right.** A sided technique is written right-handed; the left clip is its mirror image.
 
 ### Anim Notifies of every clip
@@ -1992,12 +2082,37 @@ Checked on 2026-12-01 (start and end positions against the game's idles, see "St
   have before; what remains is on one or two frames, for example Standing Peterson Success (female, 0.5 cm) and
   Fireman's Scrap Drive Fail (female, 0.6 cm).
 
+Checked on 2026-12-01 (Success and Fail up to the boundary, see "Conventions"):
+
+- Before: 125 of 136 moves and the 11 scraps that branch off a move differed on the frames up to the boundary by more
+  than 0.05 cm (median 2.6 cm, largest 16.4 cm: Hip Lock, male, B's left lower arm). After: 0.000 cm in all 294
+  comparisons (136 moves and 11 scraps, both sexes), the sources built as the export builds them.
+- Exported again for male and female: the 136 changed specs, 546 entries, 0 failed; the other 180 entries are
+  untouched. `INDEX.md`, `manifest.json` and `clips.csv`: 726 entries, 1,452 sex records, 148 game originals.
+- Starts and ends: 1,740 of 1,740 FBX comparisons per sex, every joint within 0.5 cm of the idle or the mirror idle.
+  The seams into the near-fall ladder and the tie loops stay at 0.000 cm.
+- Joint acceleration (cm per frame² at 60 fps, every joint of both wrestlers, from 3 spec frames before the boundary to
+  6 after, against the clips before the change): 90 of 522 clips, in 45 specs, have a peak above 1.2 times the old one
+  and 2 more. The excess over that limit is up to 1 in 15 specs, 1 to 3 in 17, 3 to 6 in 11 and 6 to 10 in 2. The
+  largest: Low Gut Fail (19.1 to 32.4, male), the Peterson scrap escape (27 to 39), Escape Far Arm Bar Fail (13.6 to
+  22.1), Chancery Body Lock Success (5.8 to 12.9, female), Spladle Success (31.5 to 42.9). The peak of a move rises by
+  1.9 at the median and by 13.2 at most; 14 moves have the same or a lower peak.
+- Validation, flagged frames of the 546 entries before and after: unreachable targets male 4 and 4, female 28 and 22;
+  contacts that cannot be held 6 and 6 for both; limits male 462 and 448, female 474 and 456; mat male 146,339 and
+  146,208, female 141,366 and 141,277; overlaps male 18,980 and 18,988, female 20,532 and 20,491. No clip has a new
+  unreachable target or contact. Whole library: male 4 unreachable targets and 10 contacts, female 20 and 8 (26 and 8
+  before). For this, four sources changed after the boundary: Lateral Drop (B's right foot 1 cm higher on the lift),
+  Navy Tilt (B's posted hand about 5 cm closer), Sit Through (A's posted hand about 6 cm closer) and Fireman's Drive
+  (B 4 degrees further over on the drive).
+- Notifies: frame counts, durations, boundaries, windows, events and `Shoulders_Down` unchanged. The measured
+  `NearFall_Criteria` of the Peterson and Hip Over scrap escapes (26 sex records) moved by a few frames at the
+  boundary: spans of 0.02 to 0.15 s.
+
 Not checked, or known to be wrong:
 
-- **Success and Fail before the boundary.** The two clips of a move share the setup keys, but at 60 fps they differ on
-  the frames before the boundary by 1 to 15 cm at a hand or an elbow (measured on 26 moves of the check above; the
-  same before and after it). The cause was not traced; probably the interpolation and the grip blends of the editor
-  also take the keys after the boundary into account, and those keys differ between the two branches.
+- **Acceleration at the shared key.** Success and Fail are the same up to the boundary since 2026-12-01 (see
+  "Conventions"). Where the two branches leave the boundary in opposite directions, the key between them adds joint
+  acceleration in 45 specs (see the check above); the clips were judged from the numbers, not in playback.
 
 - **Leftover files.** The four Tilt escape rows of Near-Pin (`Escape Left / Right Tilt Fail / Success`) still hold the
   `T_EscapeTilt_*` files of the export of 2026-11-29 next to their current `T_NearPinEscapeTilt_*` clips, and

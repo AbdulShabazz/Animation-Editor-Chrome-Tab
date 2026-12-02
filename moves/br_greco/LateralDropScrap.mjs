@@ -43,6 +43,7 @@ const B37 = lay(b37, {}, { fL: [-56, 16, 12, 0], fR: [-54, -14, 12, 0], hL: [72,
 
 export default single({
   id: 'LateralDropScrap', name: 'Lateral drop scrap', side: 'R', from: 'TIE', to: 'TOP', actor: 'A',
+  branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
     ...Base.setup,
     // A arches and twists; B has sunk his hips and sprawled the right leg, the left toes still drag on the mat

@@ -16,6 +16,7 @@ const B12 = X({ base: [50, 4], yaw: 182, pel: [-2, 0, 76], pitch: 34, spine: 20,
 
 export default move({
   id: 'Underhook', name: 'Underhook', side: 'R', from: 'TIE', to: 'UNDERHOOK', failTo: 'NEUTRAL', actor: 'A',
+  share: { frame: 14, mode: 'avg' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, TA, D(TB, { hL: { ...TB.hL, blendOut: 2 } })],     // TB; the hand on the elbow lets go at once
     // A lets go of the collar and dips the right hand inside B's left arm; B feels it and clamps the elbow to the ribs

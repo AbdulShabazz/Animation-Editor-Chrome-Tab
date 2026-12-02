@@ -123,6 +123,7 @@ const defense = [
 
 export default move({
   id: 'EscapeSideLegs', name: 'Escape the side legs ride', side: 'R', from: 'SIDE_LEGS_RIDE (A bottom)', to: 'TOP (A bottom)', failTo: 'SIDE_LEGS_RIDE (A bottom)', actor: 'A',
+  share: { frame: 21, mode: 'hold', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: under(setup), success: under(success), defense: under(defense),
   marks: { success: [[23, 'Break'], [33, 'Knees under'], [39, 'Base']], defense: [[23, 'Lock'], [29, 'Arm pulled'], [39, 'Second effort'], [46, 'Mat']] },
 });

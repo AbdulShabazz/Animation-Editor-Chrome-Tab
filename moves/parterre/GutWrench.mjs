@@ -22,6 +22,7 @@ const B_FREE = D(PT_B, { base: [22, 1], twist: -2, spine: -10, head: -26, hyaw: 
 
 export default move({
   id: 'GutWrench', name: 'Gut wrench', side: 'R', from: 'PARTERRE', to: 'GUT', failTo: 'PARTERRE', actor: 'A',
+  share: { frame: 18, mode: 'avg' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, PT_A, PT_B],
     // A slides the hips off to the right, the left arm reaches around the waist

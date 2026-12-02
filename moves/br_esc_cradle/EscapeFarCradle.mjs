@@ -73,6 +73,7 @@ const B_HOLD = X(B0, { at: [-20, -60, 41], pitch: 65, spine: 21, head: -34 });
 
 export default move({
   id: 'EscapeFarCradle', name: 'Escape from the far-side cradle', from: 'CRADLE_HOLD_FAR (A held)', to: 'TOP (A bottom)', failTo: 'CRADLE_HOLD_FAR (A held)', actor: 'A',
+  share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, FAR_HELD[0], FAR_HELD[1]],
     // bridge on the free foot and push the shoulder; B is lifted and rides it

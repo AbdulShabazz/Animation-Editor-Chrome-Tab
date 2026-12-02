@@ -34,7 +34,7 @@ const b18 = carry(a18o, { yaw: 198, pitch: 95, spine: 18, head: 6 }, { fL: [26, 
 
 // ---- success: around the corner and off the front
 const a26o = { ...fmA, base: [46, 18], yaw: 185, pel: [0, 0, 52], pitch: 28, head: -18, ...toes };
-const b26 = carry(a26o, { yaw: 281, pitch: 88, head: 4 }, { fL: [34, 14, -52], fR: [26, -13, -56] });
+const b26 = carry(a26o, { yaw: 281, pitch: 92, head: 4 }, { fL: [34, 14, -52], fR: [26, -13, -56] });   // pitch 92 (was 88): the arm grip holds after the shared key (2026-12-01)
 // B bridges and turns in, A rides it with the hips high; the bridge is pressed flat again
 const a64 = D(PA, { pel: [-2, 0, 34], pitch: 76, head: -24 }), b64 = D(PB, { pel: [0, 0, 19], spine: -10, head: -4, hL: [52, -48, 18], fL: [-40, -24, 14] });
 

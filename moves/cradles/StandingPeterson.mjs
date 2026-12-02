@@ -32,6 +32,7 @@ const B25 = D(PB, { base: [3, -3], pel: [0, 0, 18], pitch: 82, spine: 8, head: 1
 
 export default move({
   id: 'StandingPeterson', name: 'Standing Peterson', side: 'R', from: 'REAR (A held)', to: 'NEARFALL', failTo: 'REAR (A held)', actor: 'A',
+  share: { frame: 13, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, A0x, B0r],
     // the right hand finds the wrist at the waist, the level starts down

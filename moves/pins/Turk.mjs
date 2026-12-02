@@ -34,6 +34,7 @@ const turn = (base, h, pitch, twist, o) => D(KB, { base, pel: [0, 0, h], pitch, 
 
 export default move({
   id: 'Turk', name: 'Turk', side: 'R', from: 'BROKEN', to: 'NEARFALL', failTo: 'BROKEN', actor: 'A',
+  share: { frame: 15, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, KA, KB],
     // A's weight goes to the left knee and the right foot lifts over B's near leg

@@ -86,6 +86,7 @@ const b56d = mat({ ...fsB, pel: [0, 0, 61], pitch: 48, head: -28, ...FS_STUFF },
 
 export default move({
   id: 'FiremansCarryEntry', name: "Fireman's carry entry", side: 'R', from: 'TIE', to: 'FIREMANS', failTo: 'FIREMANS_SCRAP', actor: 'A',
+  share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, TA, TB],
     [4, a4, null, { ease: 'out' }],

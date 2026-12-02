@@ -21,7 +21,8 @@ const B_OVER = W(B0, { base: [2, -21], yaw: 162, pel: [0, 0, 55], pitch: 62, spi
 
 // ---- follow-through
 // heist: the hips are through, A sits on the left hip propped on the left hand, left leg kicked out long, belly out
-const A_HEIST = W(A_THREAD, { base: [-30, 14], yaw: 100, pel: [0, 0, 25], pitch: -2, twist: 0, roll: -26, spine: 20, head: -12, hyaw: -30, whL: [-72, 6, 8], hR: [34, -20, 56], wfL: [-46, 78, 14], fpL: 20, wfyL: 95, kL: [0.3, 0.2, 1] });
+// (the left hand a little closer than first written, [-72, 6, 8]: in reach after the shared key, 2026-12-01)
+const A_HEIST = W(A_THREAD, { base: [-30, 14], yaw: 100, pel: [0, 0, 25], pitch: -2, twist: 0, roll: -26, spine: 20, head: -12, hyaw: -30, whL: [-66, 8, 9], hR: [34, -20, 56], wfL: [-46, 78, 14], fpL: 20, wfyL: 95, kL: [0.3, 0.2, 1] });
 const B_STRIPPED = W(B0, { base: [13, -24], yaw: 168, pel: [0, 0, 54], pitch: 46, spine: 18, head: -28, whR: [-20, -8, 52], whL: [-30, -34, 44] });
 // the turn: left hand comes off the mat, right hand reaches for it on the far side, the legs start to whip back
 const A_TURN = W(A_HEIST, { base: [-40, 17], yaw: 70, pel: [0, 0, 29], pitch: 30, roll: -6, spine: 20, head: -22, hyaw: 0, hL: [30, 22, 40], hR: [40, -16, 24], wfL: [-72, 52, 17], fpL: -20, wfyL: 70, kL: [0.8, 0.5, 0.3],

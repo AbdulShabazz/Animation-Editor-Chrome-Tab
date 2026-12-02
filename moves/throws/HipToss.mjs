@@ -40,6 +40,7 @@ const bFeetF = { fL: [52, 12, 14], fR: [80, 52, 14] };
 
 export default move({
   id: 'HipToss', name: 'Hip toss', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'TIE', actor: 'A',
+  share: { frame: 15, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, TA, TB],
     // A lets go of the collar and swims the right arm under, head outside B's shoulder; B clamps an overhook on that arm

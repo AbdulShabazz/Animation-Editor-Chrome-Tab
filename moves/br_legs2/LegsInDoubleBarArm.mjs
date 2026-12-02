@@ -66,6 +66,7 @@ const B_STRETCH = V(LR_B, { at: [22, 0, 14], spine: -14, head: -26, hyaw: 26, wh
 
 export default move({
   id: 'LegsInDoubleBarArm', name: 'Legs-in to double bar arm', from: 'LEGS_RIDE', to: 'NEARFALL', failTo: 'LEGS_RIDE', actor: 'A',
+  share: { frame: 25, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, LR_A, LR_B],
     // A crawls up; both hands slide from the wrists to the elbows

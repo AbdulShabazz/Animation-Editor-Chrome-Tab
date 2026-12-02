@@ -41,6 +41,7 @@ const aFeet12 = { fL: [14, -6, 14, 180], fR: [18, 26, 14, 165] };
 
 export default move({
   id: 'ArmSpin', name: 'Arm spin', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'TOP (A bottom)', actor: 'A',
+  share: { frame: 14, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, TA, TB],
     // A lets go of the neck and takes the collar-tie arm in both hands: right on the wrist, left under the elbow

@@ -13,6 +13,7 @@ const lift = { fpL: -30, kL: [1, 0, 0.6], eL: [0, 1, 0.8] };
 
 export default move({
   id: 'SnatchSingleLeg', name: 'Snatch single leg, run the pipe', side: 'R', from: 'NEUTRAL', to: 'TOP', failTo: 'NEUTRAL', actor: 'A',
+  share: { frame: 15, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, NA, NB],
     // step in reaching for the lead wrist; B comes forward to hand-fight

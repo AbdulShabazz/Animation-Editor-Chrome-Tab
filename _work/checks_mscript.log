@@ -1,0 +1,26 @@
+PASS S opens the Script panel; it shows the clip decompiled  255 lines; first block lines 6-13
+PASS the viewport gives the panel its width  viewport right 680, panel left 680, panel 600 px
+PASS the block at the playhead is highlighted  frame 10: lines 26-30
+PASS a click on a line number moves the playhead to that line's time  line 44 -> frame 20 (want 20)
+PASS typing applies after a pause as one undo step "Script"  history 0 -> 1 (Script); pelvis key forward 30 on frame 8; the text kept as typed
+PASS undo restores the clip and the panel shows it again  history at 0
+PASS an error is marked on its line and the project is left as it is  line 20: A has no part pelvisx. Did you mean pelvis?
+PASS hovering the marked name shows the error  error: A has no part pelvisx. Did you mean pelvis?
+PASS the corrected script equals the clip: nothing is applied
+PASS completion lists the moves of A.hand_r filtered as typed; Tab accepts  list after "sn": snapTo; inserted "A.hand_r.snapTo("
+PASS after the parenthesis the grip targets are offered and the hint names the target  37 targets; hint {"name":"snapTo","active":0}
+PASS Esc closes the completion list
+PASS parameter hints follow the parameter index  to( -> 0, "42, " -> 1, "-16, " -> 2, "96, { " -> 3 with options ease, leave, ms, raw
+PASS the hint shows the current parameter in bold with its unit and description   to( forward cm , left cm , up cm , { ease, leave, ms, raw } ) up (cm): Up. Key the effector's position (cm, the wrestler's own frame). Without values: hold (ke
+PASS hovering a move shows its description and an example  snapTo(target, { ms, name, offset, ref, at, blend, … })Grip a joint of the opponent, or pin the limb to the mat. Blends in from the cursor o
+PASS the typed lines are applied: a grip on B's right elbow blending in over 200 ms, its offset captured  start 108, blendIn 12, wOff [0, 3, 2], bone-space offset captured [-0.919, 3.026, 1.733]
+PASS Relative shows push() and rotBy(); it compiles to the same clip  84 push, 74 rotBy
+PASS the panel follows edits made elsewhere, undo, timing and Quick Load  marker true, undo true, timing true, undo true, Quick Load true
+PASS an unreachable push: the validation marks it on its line  line 4: A reach: right hand target is 52.9 cm out of reach (frames 3-12)
+PASS a push too fast for a human: a kinematic warning on its line  line 4: A.hand_r moves at 11.8 m/s around frame 8, above the human limit of 6.0 m/s.
+PASS stepTo shifts the weight over the stance foot first; { shift: false } does not  pelvis keys 4 (left 0 -> 0 -> -10.2 -> 0.5 cm, roll 0/0/-3/0) vs 1; pins foot_r, foot_l
+PASS a step that lifts the only support is marked on its line  line 5: A.foot_r lifts while it is the only support (no other foot, knee or hand on the mat, and no contact holds A).
+PASS an impulse is clamped at the joint limit, with a warning on its line  line 4: Clamped to the joint limit of hand_r.shrug: 63.435 -> 45 (-30 to 45).; shrug keys 0, 0, 45, -22.202, 7.771, 0
+PASS S closes the panel and the viewport takes its width back  viewport right ""
+PASS no errors in the console
+all passed

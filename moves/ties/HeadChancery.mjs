@@ -21,6 +21,7 @@ const B12 = X({ base: [47, -6], yaw: 186, pel: [0, 0, 76], pitch: 54, spine: 24,
 
 export default move({
   id: 'HeadChancery', name: 'Head chancery', side: 'R', from: 'TIE', to: 'HEAD_CHANCERY', failTo: 'TIE', actor: 'A',
+  share: { frame: 13, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, D(TA, { hL: LET_GO }), D(TB, { hL: LET_GO_B })],     // TA / TB; the hands on the elbows let go at once
     // snap: A hangs the weight on the collar tie; B's head is pulled down and B posts on the shoulder

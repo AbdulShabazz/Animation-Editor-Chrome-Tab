@@ -14,6 +14,7 @@ const backL = O('spine_03', [-2, -10, 12], { name: 'Left hand on the back' }), b
 
 export default move({
   id: 'LowSingle', name: 'Low single', side: 'R', from: 'NEUTRAL', to: 'TOP', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
+  share: { frame: 14, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, NA, NB],
     // A slides the lead foot back and sinks; B follows him in, reaching for a tie

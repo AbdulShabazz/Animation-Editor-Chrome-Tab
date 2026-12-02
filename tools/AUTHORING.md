@@ -184,6 +184,12 @@ or four rounds per technique is normal. Keep a technique between 6 and 12 keys p
   idles/<POS>` on every joint (0.5 cm). Use `state('<POS>')`, or `state('<POS>', true)` with "(A bottom)" / "(A held)"
   in `from` / `to`. Seat the position's grips afresh on the last key: `[f, poseA, poseB, { reseat: true }]` (or give the
   key before the last a grip a hair off).
+- **Success and Fail are identical up to the boundary.** The editor's curves are local cubics, so the last setup
+  segment also follows the first key after the boundary. `move()` therefore adds one key after the boundary, the same
+  in both branches (a blend of the two, boundary + 1 to + 4, before the first branch key). `share: { frame, mode, ease,
+  weight }` on the spec sets it (`mode` `avg`, `hold` or `mid`; `weight` the Success branch's share, 0.5 by default),
+  `share: false` leaves the branches as written. A `single` that branches off a move's setup (a scramble) gives
+  `branchOf: <that move's spec>` and gets the same key. A new branch key must come after the shared key.
 - **A hand closer than about 8 cm to its own shoulder** is reported as "cannot be held: N cm short". It is the
   arm's minimum fold, not a long reach. TIE's hand on the elbow sits near that edge.
 - **The female arm is proportionally shorter** (44.3 cm against 46.7 cm for the scaled male arm). Keep reaches

@@ -15,6 +15,7 @@ const OVER_A = DW(D(KA, { base: [4, 2], yaw: 6, pel: [0, 0, 37], pitch: 78, spin
 
 export default move({
   id: 'ReverseTilt', name: 'Reverse tilt', side: 'R', from: 'BROKEN', to: 'TILT_HOLD_REV', failTo: 'BROKEN', actor: 'A',
+  share: { frame: 14, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, KA, KB],
     // the fake: A sits back toward his own side and hauls the far shoulder up

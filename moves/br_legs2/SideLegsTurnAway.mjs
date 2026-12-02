@@ -70,6 +70,7 @@ const B_DOWN = D(KB, { pel: [0, 0, 14], spine: -2, head: -8, hyaw: 22, hL: [62, 
 
 export default move({
   id: 'SideLegsTurnAway', name: 'Side legs ride: turn away from the legs', side: 'R', from: 'SIDE_LEGS_RIDE', to: 'NEARFALL', failTo: 'BROKEN', actor: 'A',
+  share: { frame: 22, mode: 'avg' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, SL_A, SL_B],
     // the hook slides down under the far elbow; B tucks the arm

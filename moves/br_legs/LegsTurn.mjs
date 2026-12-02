@@ -67,6 +67,7 @@ const A_RIDE = M(KA, { pel: [0, 0, 37], hyaw: -10, hL: NEAR, hR: FAR }, { fL: KA
 
 export default move({
   id: 'LegsTurn', name: 'Legs-in turn', side: 'R', from: 'LEGS_RIDE', to: 'NEARFALL', failTo: 'BROKEN', actor: 'A',
+  share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, LR_A, LR_B],
     [4, A_SLIP, null, { ease: 'out' }],

@@ -55,6 +55,7 @@ const B_COVER = W(B0, { base: [4, -18], yaw: 164, pel: [0, 0, 57], pitch: 60, hL
 
 export default move({
   id: 'Reversal', name: 'Switch', side: 'R', from: 'TOP (A bottom)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
+  share: { frame: 17, mode: 'avg', ease: 'inout' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, BOT_A, RIDE_B],
     [4, A_SHIFT, B_LOAD, { easeA: 'out' }],

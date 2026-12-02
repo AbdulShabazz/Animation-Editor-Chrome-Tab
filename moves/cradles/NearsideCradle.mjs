@@ -32,6 +32,7 @@ const B37 = D(CRADLE_HOLD_B, { yaw: 6, pel: [0, 0, 34], pitch: 112, twist: 158, 
 
 export default move({
   id: 'NearsideCradle', name: 'Near-side cradle', side: 'R', from: 'TOP', to: 'CRADLE', failTo: 'TOP', actor: 'A',
+  share: { frame: 13, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, OA, OB],
     // the arm comes over the neck, the outside foot starts around; B feels it and gets the head up

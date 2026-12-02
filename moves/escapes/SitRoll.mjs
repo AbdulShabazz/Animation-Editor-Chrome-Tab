@@ -49,6 +49,7 @@ const B_COVER = W(B0, { base: [4, -19], pel: [0, 0, 57], pitch: 60, hR: WAIST, h
 
 export default move({
   id: 'SitRoll', name: 'Sit out and roll', side: 'R', from: 'TOP (A bottom)', to: 'NEARFALL', failTo: 'TOP (A bottom)', actor: 'A',
+  share: { frame: 14, mode: 'mid', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, BOT_A, RIDE_B],
     [3, A_POST, B_DRIVE, { easeA: 'out' }],

@@ -25,6 +25,7 @@ const B20 = V(lockB, 46, 2, 178, 57, 60, { head: -4, fL: BL, fpL: 0, kL: [1, 0.3
 
 export default move({
   id: 'ChanceryLockStalemate', name: 'Head chancery body lock, stalemate', side: 'R', from: 'CHANCERY_LOCK', to: 'NEUTRAL', failTo: 'TOP', actor: 'A',
+  share: { frame: 22, mode: 'avg', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, CL_A, CL_B],
     // B gets the left foot up under him; A squeezes
