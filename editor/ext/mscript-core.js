@@ -1583,12 +1583,14 @@ var MScript = (() => {
   const vfmt = v => (Array.isArray(v) ? v.map(fmt).join(", ") : fmt(v));
   const sfmt = s => "'" + String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, "\\n") + "'";
   function jfmt(v, ind = "") {                     // a value as a script literal (single-quoted strings, bare keys)
-    if (v === null) return "null";
+    // undefined is written as JSON writes it: null inside an array, left out inside an object (built-in presets
+    // and projects made in this tab can hold it; a saved file never does)
+    if (v === null || v === undefined) return "null";
     if (typeof v === "string") return sfmt(v);
     if (typeof v === "number") return fmt(v);
     if (typeof v === "boolean") return String(v);
-    if (Array.isArray(v)) return "[" + v.map(x => jfmt(x, ind)).join(", ") + "]";
-    const ks = Object.keys(v);
+    if (Array.isArray(v)) return "[" + Array.from(v, x => jfmt(x, ind)).join(", ") + "]";
+    const ks = Object.keys(v).filter(k => v[k] !== undefined);
     if (!ks.length) return "{}";
     return "{ " + ks.map(k => (/^[A-Za-z_$][\w$]*$/.test(k) ? k : sfmt(k)) + ": " + jfmt(v[k], ind)).join(", ") + " }";
   }

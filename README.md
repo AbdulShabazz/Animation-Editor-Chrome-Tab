@@ -1264,6 +1264,7 @@ or a window marked `data-own-keys`, such as the script window (`EXT12.isTypingTa
 | Enter | Clip timing panel | Apply |
 | Up / Down | Clip timing field | Step the frame rate, the frames or the duration (by one frame) |
 | Shift / Ctrl while dragging a primitive | viewport | Fine movement / snap |
+| Ctrl, Cmd or Alt + wheel | timeline, Curves tab | Zoom the time axis (Curves: Shift + wheel pans, plain wheel zooms the value axis). The step follows the wheel distance: about 7 % per notch of a mouse wheel, smaller for trackpad events, at most 15 % per event; with Shift as well, a fine step of about 2.5 % per notch |
 | Ctrl while dragging the floor anchor | viewport | Steps of 5 cm or 5° |
 | Alt at the press on the floor anchor | viewport | Move or turn the whole clip of the wrestler |
 | Ctrl+click | clip list entry | Append a card to the chain drawer (and open it) |
@@ -1541,7 +1542,8 @@ option `dry`, which builds the project and stops before the selection, the playh
 the mat check, and the Push apart and Lift buttons of the validation report; it makes `Lo`, the message entry of the
 UI-thread solver, writable), `23-windowlane`
 (`windowlane.js`: the WINDOWS lane; no core patch), `24-mscript` (`mscript-poses.js`, `mscript-core.js`, `mscript.js`:
-the Script panel; no core patch), `30-history`, `40-drivers`, `50-notifies` (which covers
+the Script panel; no core patch), `25-wheelzoom` (no extension: the wheel zoom of the timeline and the Curves tab
+follows the wheel distance instead of a fixed 15 % per event), `30-history`, `40-drivers`, `50-notifies` (which covers
 `notifies.js` and `fbx-roundtrip.js`; it makes Quick Load `uo` and Insert `qx` writable) and `60-timing`. Each module
 default-exports `{ extensions, internals, writable, patches, workerPatches, needs, workerNeeds }`; all fields are
 optional and have the formats of the lists in `build.mjs`.
