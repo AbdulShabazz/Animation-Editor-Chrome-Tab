@@ -8,8 +8,8 @@
  "fps": 60,
  "sourceFps": 60,
  "step": 1,
- "frames": 95,
- "length": 1.566667,
+ "frames": 177,
+ "length": 2.933333,
  "skeleton": "SK_Female.fbx",
  "characters": [
   {
@@ -28,13 +28,13 @@
  "tracks": [
   "Phases",
   "Windows",
-  "Flow",
   "Events",
+  "Flow",
   "Count"
  ],
  "notifies": [
   {
-   "id": "ntfmx524p2t4l",
+   "id": "ntfmx7spwfbx",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -52,7 +52,7 @@
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx524p314o",
+   "id": "ntfmx7spwfv10",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -74,7 +74,7 @@
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx524p344p",
+   "id": "ntfmx7spwg111",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.2,
@@ -96,15 +96,33 @@
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx524p2w4m",
+   "id": "ntfmx7spwi215",
+   "name": "WeightShift",
+   "type": "notify",
+   "time": 0.333333,
+   "duration": 0,
+   "frame": 20,
+   "durationFrames": 0,
+   "sourceFrame": 20,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "",
+   "payload": {
+    "label": "Weight shift"
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx7spwfgy",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.5,
-   "duration": 1.066667,
+   "duration": 2.433333,
    "frame": 30,
-   "durationFrames": 64,
+   "durationFrames": 146,
    "sourceFrame": 30,
-   "sourceDurationFrames": 64,
+   "sourceDurationFrames": 146,
    "track": "Phases",
    "class": "",
    "payload": {
@@ -114,7 +132,7 @@
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx524p2z4n",
+   "id": "ntfmx7spwfmz",
    "name": "Branch",
    "type": "notify",
    "time": 0.5,
@@ -133,32 +151,32 @@
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx524p3r4s",
-   "name": "ReverseLock",
+   "id": "ntfmx7spwi816",
+   "name": "StepOver",
    "type": "notify",
-   "time": 0.5,
+   "time": 0.633333,
    "duration": 0,
-   "frame": 30,
+   "frame": 38,
    "durationFrames": 0,
-   "sourceFrame": 30,
+   "sourceFrame": 38,
    "sourceDurationFrames": 0,
    "track": "Events",
    "class": "",
    "payload": {
-    "label": "Reverse lock"
+    "label": "Step over"
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx524p3u4t",
+   "id": "ntfmx7spwid17",
    "name": "Lift",
    "type": "notify",
-   "time": 0.866667,
+   "time": 1,
    "duration": 0,
-   "frame": 52,
+   "frame": 60,
    "durationFrames": 0,
-   "sourceFrame": 52,
+   "sourceFrame": 60,
    "sourceDurationFrames": 0,
    "track": "Events",
    "class": "",
@@ -169,14 +187,32 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx524p3w4u",
+   "id": "ntfmx7spwij18",
+   "name": "Turn",
+   "type": "notify",
+   "time": 1.666667,
+   "duration": 0,
+   "frame": 100,
+   "durationFrames": 0,
+   "sourceFrame": 100,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "",
+   "payload": {
+    "label": "Turn"
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx7spwio19",
    "name": "Throw",
    "type": "notify",
-   "time": 1.033333,
+   "time": 1.866667,
    "duration": 0,
-   "frame": 62,
+   "frame": 112,
    "durationFrames": 0,
-   "sourceFrame": 62,
+   "sourceFrame": 112,
    "sourceDurationFrames": 0,
    "track": "Events",
    "class": "",
@@ -187,15 +223,15 @@
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx524p3m4q",
+   "id": "ntfmx7spwhj12",
    "name": "NearFall_Criteria",
    "type": "state",
-   "time": 1.15,
-   "duration": 0.416667,
-   "frame": 69,
-   "durationFrames": 25,
-   "sourceFrame": 69,
-   "sourceDurationFrames": 25,
+   "time": 2,
+   "duration": 0.116667,
+   "frame": 120,
+   "durationFrames": 7,
+   "sourceFrame": 120,
+   "sourceDurationFrames": 7,
    "track": "Count",
    "class": "",
    "payload": {
@@ -207,32 +243,106 @@
    "color": "#f0a030"
   },
   {
-   "id": "ntfmx524p3z4v",
-   "name": "BackOnTheMat",
+   "id": "ntfmx7spwit1a",
+   "name": "Impact",
    "type": "notify",
-   "time": 1.2,
+   "time": 2,
    "duration": 0,
-   "frame": 72,
+   "frame": 120,
    "durationFrames": 0,
-   "sourceFrame": 72,
+   "sourceFrame": 120,
    "sourceDurationFrames": 0,
    "track": "Events",
    "class": "",
    "payload": {
-    "label": "Back on the mat"
+    "label": "Impact"
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx524p424w",
+   "id": "ntfmx7spwiy1b",
+   "name": "Exposure",
+   "type": "notify",
+   "time": 2.033333,
+   "duration": 0,
+   "frame": 122,
+   "durationFrames": 0,
+   "sourceFrame": 122,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "",
+   "payload": {
+    "label": "Exposure"
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx7spwj31c",
+   "name": "RollEnd",
+   "type": "notify",
+   "time": 2.133333,
+   "duration": 0,
+   "frame": 128,
+   "durationFrames": 0,
+   "sourceFrame": 128,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "",
+   "payload": {
+    "label": "Roll end"
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx7spwhp13",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 2.266667,
+   "duration": 0.666667,
+   "frame": 136,
+   "durationFrames": 40,
+   "sourceFrame": 136,
+   "sourceDurationFrames": 40,
+   "track": "Count",
+   "class": "",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx7spwj81d",
+   "name": "Cover",
+   "type": "notify",
+   "time": 2.5,
+   "duration": 0,
+   "frame": 150,
+   "durationFrames": 0,
+   "sourceFrame": 150,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "",
+   "payload": {
+    "label": "Cover"
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx7spwjd1e",
    "name": "Outcome_Success",
    "type": "notify",
-   "time": 1.466667,
+   "time": 2.833333,
    "duration": 0,
-   "frame": 88,
+   "frame": 170,
    "durationFrames": 0,
-   "sourceFrame": 88,
+   "sourceFrame": 170,
    "sourceDurationFrames": 0,
    "track": "Flow",
    "class": "",
@@ -250,15 +360,15 @@
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx524p3p4r",
+   "id": "ntfmx7spwhw14",
    "name": "Shoulders_Down",
    "type": "state",
-   "time": 1.55,
-   "duration": 0.016667,
-   "frame": 93,
-   "durationFrames": 1,
-   "sourceFrame": 93,
-   "sourceDurationFrames": 1,
+   "time": 2.866667,
+   "duration": 0.066667,
+   "frame": 172,
+   "durationFrames": 4,
+   "sourceFrame": 172,
+   "sourceDurationFrames": 4,
    "track": "Count",
    "class": "",
    "payload": {

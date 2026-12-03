@@ -96,6 +96,20 @@ key of its run): give the key before the last a hair-different offset, as `ENDRU
 shoulders flat for 1 s: a clip that can follow a near fall lifts a shoulder within about 0.3 s, and a clip that leads
 back into the ladder ends with at most about 0.4 s flat.
 
+## Planted feet
+
+A foot that stands still between keys can still drift a little, because the editor's curves are cubics through the
+neighbouring keys. A spec can list the ranges in which a foot is planted:
+`footLock: { all: [[wrestler, foot, first, last], ...], S: [...], F: [...], C: [...] }` (frames of the spec; `foot` is
+`foot_l` or `foot_r` of a right-handed spec; `all` applies to every clip of the spec, the others to one branch).
+`tools/branch.mjs export` holds each range with a mat pin of the editor's foot lock (the pin sits where the foot is on
+average, flat on the mat, with blends of 2 spec frames outside the range); in a mirrored clip the feet are exchanged.
+Pin only flat feet (not a toes-down kneeling foot), key the step itself (the foot lifted on one key, planted on the
+next), keep the ranges of one foot at least 5 frames apart, let the ranges of `all` end by the boundary and those of a
+branch start 3 frames after it (Success and Fail stay identical up to the boundary), and leave the first and the last
+frames of a clip unpinned when another clip must join it exactly. Used by `moves/parterre/ReverseLift.mjs` and
+`moves/br_parterre/LiftHold.mjs`.
+
 ## Files
 
 - Write your specs to `moves/<your family>/<Id>.mjs`; the file name equals the `id`. Use exactly the ids of your task.

@@ -7,7 +7,7 @@ Each sex folder holds `<clip>_A.fbx` (the wrestler who performs the technique), 
 Status: **existing** = the clip was in the set and was re-exported; **new** = written for the branch; **MISSING** = no clip yet.
 "Ends on" is the position of the last frame. It is bold where it differs from the position that the parenthesis of the PNG asks for.
 
-Entries: 726 (341 of the PNG, 385 further clips of the set). Existing: 340. New: 386. Missing: 0. Exported: 726. End position differs from the PNG: 51. Winner not on top: 0.
+Entries: 726 (341 of the PNG, 385 further clips of the set). Existing: 338. New: 388. Missing: 0. Exported: 726. End position differs from the PNG: 51. Winner not on top: 0.
 "Winner" is who wins the hold: A performs the named technique, so Success is A and Fail is B. Where Fail and Success of a move lead to the same place, the winner must end on top; **not on top** marks the clips that break this.
 
 
@@ -435,10 +435,10 @@ Leads to: Par Terre Series.
 | Left Tilt Success | Left Tilt Near Fall 2 Points | `T_TiltLate_L_S` | existing | 1.47 | TILT_HOLD | A |
 | Right Tilt Fail | Top / Down | `T_TiltLate_R_F` | existing | 2.07 | TOP (A bottom) | B |
 | Right Tilt Success | Right Tilt Near Fall 2 Points | `T_TiltLate_R_S` | existing | 1.47 | TILT_HOLD | A |
-| Left Lift Fail | Right Tilt Series | `T_ReverseLift_L_F` | existing | 1.33 | PARTERRE | B |
-| Left Lift Success *(PNG: "Left Lift Succes")* | Left Lift Series | `T_LiftHold_L` | new | 2.33 | LIFT_HOLD | A |
-| Right Lift Fail |  | `T_ReverseLift_R_F` | existing | 1.33 | PARTERRE | B |
-| Right Lift Success *(PNG: "Right Lift Succes")* | Right Lift Series | `T_LiftHold_R` | new | 2.33 | LIFT_HOLD | A |
+| Left Lift Fail | Right Tilt Series | `T_LiftHold_L_F` | new | 2.80 | PARTERRE | B |
+| Left Lift Success *(PNG: "Left Lift Succes")* | Left Lift Series | `T_LiftHold_L_S` | new | 2.33 | LIFT_HOLD | A |
+| Right Lift Fail |  | `T_LiftHold_R_F` | new | 2.80 | PARTERRE | B |
+| Right Lift Success *(PNG: "Right Lift Succes")* | Right Lift Series | `T_LiftHold_R_S` | new | 2.33 | LIFT_HOLD | A |
 
 ## Left Lift Series
 
@@ -446,8 +446,8 @@ The Reverse Lift on this side. The PNG names the series without moves.
 
 | Entry | Next | Clip | Status | Seconds | Ends on | Winner |
 | --- | --- | --- | --- | --- | --- | --- |
-| Reverse Lift Left Fail *(not in the PNG)* |  | `T_ReverseLift_L_F` | existing | 1.33 | PARTERRE | B |
-| Reverse Lift Left Success *(not in the PNG)* | Near-Pin | `T_ReverseLift_L_S` | existing | 1.57 | NEARFALL | A |
+| Reverse Lift Left Fail *(not in the PNG)* |  | `T_ReverseLift_L_F` | existing | 2.27 | PARTERRE | B |
+| Reverse Lift Left Success *(not in the PNG)* | Near-Pin | `T_ReverseLift_L_S` | existing | 2.93 | NEARFALL | A |
 
 ## Right Lift Series
 
@@ -455,8 +455,8 @@ The Reverse Lift on this side. The PNG names the series without moves.
 
 | Entry | Next | Clip | Status | Seconds | Ends on | Winner |
 | --- | --- | --- | --- | --- | --- | --- |
-| Reverse Lift Right Fail *(not in the PNG)* |  | `T_ReverseLift_R_F` | existing | 1.33 | PARTERRE | B |
-| Reverse Lift Right Success *(not in the PNG)* | Near-Pin | `T_ReverseLift_R_S` | existing | 1.57 | NEARFALL | A |
+| Reverse Lift Right Fail *(not in the PNG)* |  | `T_ReverseLift_R_F` | existing | 2.27 | PARTERRE | B |
+| Reverse Lift Right Success *(not in the PNG)* | Near-Pin | `T_ReverseLift_R_S` | existing | 2.93 | NEARFALL | A |
 
 ## Snatch Series
 

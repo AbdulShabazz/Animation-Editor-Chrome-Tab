@@ -1,28 +1,48 @@
 // Par terre series of the animation branch: the hold of the lift series and the end of the leg lace tech fall.
 // Same conventions as moves/parterre/poses.mjs (B flat with the head toward +x; right-handed).
-import { P, D, O } from '../../tools/dsl.mjs';
+import { P, D, O, util, loadRig } from '../../tools/dsl.mjs';
 import { state } from '../../tools/poses_base.mjs';
 import { mat } from '../throws/poses.mjs';
-import { PT_B, place } from '../parterre/poses.mjs';
-import ReverseLift from '../parterre/ReverseLift.mjs';
+import { PT_A, PT_B, place } from '../parterre/poses.mjs';
 
-// ---------------------------------------------------------------- LIFT_HOLD
-// The reverse lift is locked and B's hips are off the mat. A stands in a half squat at B's left side, facing his feet,
-// arms closed under the belly (the reverse lock of moves/parterre/ReverseLift.mjs), back straight, hips under the load.
-// B hangs from the lock with the hips high: the left hand is posted on the mat, the right hand pulls at A's wrist,
-// the toes drag.
-export const REV_L = ReverseLift.setup[5][1].hL, REV_R = ReverseLift.setup[5][1].hR;        // the lock of A_LOCK
-export const REV_ELBOWS = { eLW: [0.3, -1, 0.5], eRW: [-0.2, 1, 0.1] };
-export const LH_FEET = { fRW: [34, 42, 14], kRW: [-0.6, -0.7, 0.4], fpR: 0, fyRW: -130, fLW: [64, 46, 14], kLW: [-0.3, -0.9, 0.3], fpL: 0, fyLW: -110 };
-/** A in the reverse lift: `o` over the squat of the hold, the neck at the pair-space point `at`. */
-export const liftA = (o, at) => place({ yaw: -122, pitch: 50, spine: 20, head: -16, hyaw: -10, hL: REV_L, hR: REV_R, ...REV_ELBOWS, ...LH_FEET, ...o }, at);
-export const PEEL = O('hand_l', [2, -4, 1], { name: 'Right hand pulls at the lock' });
-/** B hanging in the reverse lift: `o` over the pose of the hold. */
-export const liftB = o => D(PT_B, { base: [22, 3], pel: [0, 0, 50], pitch: 116, spine: 8, head: -22, hyaw: 20,
-  hL: [58, 26, 8], hR: PEEL, eL: [-0.5, 0.8, 0.3], eR: [-0.3, -0.9, 0.2], fL: [-60, 30, 12], fR: [-60, -28, 12], fpL: -70, fpR: -70, kL: [0.3, 0.3, -1], kR: [0.3, -0.3, -1], ...o });
-export const LH_A = liftA({}, [26, 9, 76]);
-export const LH_B = liftB({});
+// ---------------------------------------------------------------- the reverse lift (2026-12-03)
+// Right-handed, as the rest of the par terre family: A works from B's right side (-y). A stands at B's right shoulder,
+// faces B's feet across his back and closes the reverse lock: both arms around the waist, the hands locked under the
+// belly (left hand on the near side, right hand round the far side). Every pose of the lift clips is written in pair
+// space with place() (moves/parterre/poses.mjs): `at` is where a joint is (A: the neck; B: the pelvis), and the limbs
+// with the W suffix are points of the mat, so that a planted foot or hand stays where it is between keys.
+//
+// Legal defence of the bottom wrestler (Mr Shabazz, 2026-12-03, and UWW Art. 44): B never grips, peels or hand-fights
+// the lock or A's arms. He flattens and widens his base, shuffles along the mat, and buries his head and arms between
+// A's legs, the arms open (no closed arms, no blocking with the elbows or the knees, no active use of the legs).
+export const REV_L = O('spine_01', [1, -4, -11], { name: 'Reverse lock, left hand' });
+export const REV_R = O('spine_01', [1, 3, -11], { name: 'Reverse lock, right hand' });
+/** A pose of A placed with its neck at `at` (pair space); limbs with the W suffix are pair-space points. */
+export const aAt = (o, at) => place({ yaw: 150, pitch: 60, spine: 20, head: -18, hyaw: 0, ...o }, at);
+/** A pose of A placed with its pelvis at `at`. */
+export const aAtP = (o, at) => place({ yaw: 150, pitch: 60, spine: 20, head: -18, hyaw: 0, ...o }, at, 'pelvis');
+/** A pose of B placed with its pelvis at `at`. */
+export const bAt = (o, at) => place({ ...PT_B, ...o }, at, 'pelvis');
+/** Pair-space directions of a body facing `yaw`: forward, and the side `s` (1 left, -1 right) with a height `up`. */
+const RAD = Math.PI / 180;
+export const fwd = yaw => [Math.cos(yaw * RAD), Math.sin(yaw * RAD)];
+export const lat = (yaw, s, up = 0) => [+(-s * Math.sin(yaw * RAD)).toFixed(2), +(s * Math.cos(yaw * RAD)).toFixed(2), up];
+/** A point of pair space `a` cm ahead and `b` cm to the left of `at` for a body facing `yaw`, at height `h`. */
+export const rel = (at, yaw, a, b, h) => { const f = fwd(yaw); return [+(at[0] + a * f[0] - b * f[1]).toFixed(1), +(at[1] + a * f[1] + b * f[0]).toFixed(1), h]; };
+/** Where a joint of a pose is (pair space [fwd, left, up], male rig; the torso and the head are exact, limbs estimated). */
+export const jointOf = (p, bone) => { const j = util.body(loadRig('Male'), 1, p).j[bone]; return [+j[2].toFixed(1), +j[0].toFixed(1), +j[1].toFixed(1)]; };
+/** The lock with its elbows out to the sides of a body facing `yaw`. */
+export const lockAt = (yaw, up = 0.3) => ({ hL: REV_L, hR: REV_R, eLW: lat(yaw, 1, up), eRW: lat(yaw, -1, up) });
+// the feet of the hold: the right foot by B's right ear, the left one by his right ribs; B's head between them
+export const LH_FR = [95, -2, 14], LH_FL = [64, -46, 14];
+export const LH_A = aAt({ pitch: 64, spine: 22, head: -16, hyaw: 6, hL: REV_L, hR: REV_R, eLW: [-0.2, -1, 0.3], eRW: [0.3, 1, 0.3],
+  fRW: LH_FR, kRW: [-0.5, 0.6, 0.6], fyRW: 120, fLW: LH_FL, kLW: [-0.5, -0.8, 0.5], fyLW: 170 }, [40, -8, 74]);
+// B: hips off the mat, chest low, head and both arms pushed in between A's legs, the hands open on the mat beyond them
+export const LH_B = bAt({ yaw: -14, pitch: 112, twist: 0, spine: 14, stw: -10, sbend: -8, head: -10, hyaw: -36, htilt: -10,
+  hLW: [96, -30, 9], hRW: [88, -44, 9], eLW: [0, 0.6, 0.8], eRW: [0, -0.6, 0.8],
+  fLW: [-30, 26, 18], fRW: [-28, -28, 18], fpL: -70, fpR: -70, kLW: [0.3, 0.4, -1], kRW: [0.3, -0.4, -1] }, [26, -2, 51]);
 export const LIFT_HOLD = [LH_A, LH_B];
+export { PT_A, PT_B };
 
 // ---------------------------------------------------------------- TECH_END_LACE
 // After the whistle of the leg lace tech fall. A has let go of the ankles and kneels upright behind B's feet, hands

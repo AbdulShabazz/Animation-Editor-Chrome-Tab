@@ -225,6 +225,93 @@ function jointsAt(keys, f) {
   return lerpJoints(keys[i].s.j, keys[i + 1].s.j, (f - keys[i].f) / (keys[i + 1].f - keys[i].f));
 }
 
+// ------------------------------------------------------------------ calm (2026-12-03)
+// Mr Shabazz: "Make the movements fluid, with no unnecessary movement, to properly demonstrate the technique being
+// performed." Every wrestler's keys are thinned before the clip is built: a key goes when the straight motion between
+// its neighbours passes every key it replaces within a tolerance for each part of the body (CALM, cm): the trunk
+// (pelvis, spine, neck, shoulders, hips) `trunk`, the head `head`, the elbows and the hands `arm`, the knees `knee`, a
+// planted foot `foot`. That removes the head bobs, the rocking of the hips and the trunk, the elbows and free hands
+// that wave, and the half steps that come back. A foot that travels between the two remaining keys (more than
+// `travel`) may leave the straight line by `step`; it then takes one step (see calmSteps), so a shuffle of several
+// small steps becomes one. Never dropped: the first and the last key and the held keys next to them, the boundary
+// (and the frames of spec.calm.keep), a key that starts or ends a grip or a knee pin, a { reseat } key and the keys
+// around a 'hold'. spec.calm: false keeps every key as written; { trunk, head, arm, ... } tunes it for one spec.
+export const CALM = { trunk: 5, head: 8, arm: 8, knee: 7, foot: 2.5, step: 10, travel: 3, plant: 1.5 };
+const gripOf = (k, sd) => { const g = k.s.hand[sd].grip; return g ? g.ref : null; };
+const pinOf = (k, sd) => (k.s.foot[sd].kneePin ? 1 : 0);
+const partOf = id => (/^(lowerarm|hand)_/.test(id) ? 'arm' : id === 'head' || id === 'neck_01' ? 'head' : /^calf_/.test(id) ? 'knee' : /^foot_/.test(id) ? 'foot' : 'trunk');
+function calmTrack(tr, keep, o) {
+  const n = tr.length;
+  if (n < 3) return tr;
+  const edge = (i, f) => ['l', 'r'].some(sd => (i > 0 && f(tr[i], sd) !== f(tr[i - 1], sd)) || (i < n - 1 && f(tr[i], sd) !== f(tr[i + 1], sd)));
+  const fixed = tr.map((k, i) => i === 0 || i === n - 1 || k.s.atEnd || keep.has(k.f) || k.reseat || k.ease === 'hold' || (i < n - 1 && tr[i + 1].ease === 'hold')
+    || edge(i, gripOf) || edge(i, pinOf));
+  const alive = tr.map(() => true);
+  // the worst joint of every key between L and R against the straight motion from L to R, as a share of its tolerance
+  const err = (L, R) => {
+    const a = tr[L].s, b = tr[R].s, k = a.k || 1;
+    const travel = { l: len(sub(a.j.foot_l, b.j.foot_l)) / k > o.travel, r: len(sub(a.j.foot_r, b.j.foot_r)) / k > o.travel };
+    let worst = 0;
+    for (let j = L + 1; j < R; j++) {
+      const t = (tr[j].f - tr[L].f) / (tr[R].f - tr[L].f), m = tr[j].s.j;
+      for (const id in m) {
+        if (!b.j[id] || !a.j[id]) continue;
+        const part = partOf(id), sd = id.slice(-1), tol = part === 'foot' && travel[sd] ? o.step : part === 'knee' && travel[sd] ? o.step : o[part];
+        const e = len(sub(m[id], lerp3(a.j[id], b.j[id], t))) / k / tol;
+        if (e > worst) { worst = e; err.who = id; }
+      }
+    }
+    return worst;
+  };
+  for (;;) {
+    let best = -1, bestE = Infinity;
+    for (let i = 1; i < n - 1; i++) {
+      if (!alive[i] || fixed[i]) continue;
+      let L = i - 1, R = i + 1;
+      while (!alive[L]) L--;
+      while (!alive[R]) R++;
+      const e = err(L, R);
+      if (e < bestE) { bestE = e; best = i; }
+    }
+    if (best < 0 || bestE > 1) break;
+    alive[best] = false;
+  }
+  if (process.env.CALM_DEBUG) console.log(tr.map((k, i) => `${k.f}${fixed[i] ? '*' : ''}${alive[i] ? '' : 'x'}:${i > 0 && i < n - 1 ? err(i - 1, i + 1).toFixed(1) + err.who : '-'}`).join(' '));
+  return tr.filter((_, i) => alive[i]);
+}
+// One step for a foot that travels between two remaining keys L and R: the foot stays planted where it was until the
+// last replaced key that still had it there, swings through the highest point the replaced keys gave it, and is
+// planted at the place of R from the first replaced key that had it there (foot_?.pos keys only; 'step' timing holds
+// the planted spans still).
+function calmSteps(ch, full, kept, local, o) {
+  for (let i = 0; i + 1 < kept.length; i++) {
+    const L = kept[i], R = kept[i + 1], mid = full.filter(k => k.f > L.f && k.f < R.f);
+    if (!mid.length) continue;
+    for (const sd of ['l', 'r']) {
+      const id = `foot_${sd}.pos`, keys = ch[id].keys, pL = local(L.s, L.s.foot[sd].T), pR = local(R.s, R.s.foot[sd].T), k = L.s.k || 1;
+      if (len(sub(pL, pR)) / k <= o.travel) continue;
+      const q = mid.map(m => ({ f: m.f, v: local(m.s, m.s.foot[sd].T) }));
+      let S = L.f, E = R.f;
+      for (const x of q) { if (len(sub(x.v, pL)) / k < o.plant) S = x.f; else break; }
+      for (const x of [...q].reverse()) { if (len(sub(x.v, pR)) / k < o.plant) E = x.f; else break; }
+      if (S >= E) continue;
+      const add = [];
+      if (S > L.f) add.push({ f: S, v: pL.slice() });
+      const swing = q.filter(x => x.f > S && x.f < E);
+      if (swing.length) {
+        const hi = swing.reduce((p, x) => (x.v[1] - lerp3(pL, pR, (x.f - S) / (E - S))[1] > p.v[1] - lerp3(pL, pR, (p.f - S) / (E - S))[1] ? x : p));
+        const base = lerp3(pL, pR, (hi.f - S) / (E - S)), lift = hi.v[1] - base[1];
+        if (lift > 1 * k) add.push({ f: hi.f, v: r3([base[0], hi.v[1], base[2]]) });
+      }
+      if (E < R.f) add.push({ f: E, v: pR.slice(), e: 'step' });
+      if (!add.length) continue;
+      const kL = keys.find(x => x.f === L.f);
+      if (kL && S > L.f) { const e = kL.e; kL.e = 'step'; add[0].e = e; if (add[0].e == null) delete add[0].e; }
+      for (const x of add) { if (x.e == null) delete x.e; keys.splice(keys.findIndex(y => y.f > x.f), 0, x); }
+    }
+  }
+}
+
 // ------------------------------------------------------------------ clip builder
 /**
  * Builds one editor clip.
@@ -233,7 +320,7 @@ function jointsAt(keys, f) {
  *   marks  [[frame, name, kind?], ...]   kind: 'marker' | 'branch' | 'event'
  * `ease` names the timing of the motion that ARRIVES at the key: linear (default), in, out, inout, snap, anticipate, hold.
  */
-export function buildClip({ name, keys, marks = [], sex = 'Male', length }) {
+export function buildClip({ name, keys, marks = [], sex = 'Male', length, calm, protect = [] }) {
   const rig = loadRig(sex), track = [[], []];
   let last = -1;
   for (const [f, a, b, opt = {}] of keys) {
@@ -258,6 +345,16 @@ export function buildClip({ name, keys, marks = [], sex = 'Male', length }) {
   }
   // arms: two passes, so that hands placed on the opponent see the opponent's estimated joints
   for (let pass = 0; pass < 2; pass++) for (const ci of [0, 1]) for (const key of track[ci]) arms(key.s, pass ? jointsAt(track[1 - ci], key.f) : null);
+  // calm (2026-12-03): the keys that only add small motion are dropped (see calmTrack), then the arms are placed again
+  // on the opponent's remaining keys
+  const full = [null, null];
+  let calmOpt = null;
+  if (calm !== false) {
+    const o = { ...CALM, ...(calm || {}) }; if (process.env.CALM_SCALE) for (const k of ['trunk', 'head', 'arm', 'knee', 'foot', 'step']) o[k] *= +process.env.CALM_SCALE; const _o = o, keep = new Set([...protect, ...marks.filter(m => m[2] === 'branch').map(m => m[0])]);
+    for (const ci of [0, 1]) { full[ci] = track[ci].slice(); track[ci] = calmTrack(track[ci], keep, o); }
+    calmOpt = o;
+    for (let pass = 0; pass < 2; pass++) for (const ci of [0, 1]) for (const key of track[ci]) arms(key.s, pass ? jointsAt(track[1 - ci], key.f) : null);
+  }
 
   const total = length ?? Math.max(track[0][track[0].length - 1].f, track[1][track[1].length - 1].f);
   const chars = [], contacts = [], warnings = [];
@@ -289,6 +386,7 @@ export function buildClip({ name, keys, marks = [], sex = 'Male', length }) {
         put(`foot_${sd}.swivel`, f, +turn('f' + sd, ft.swivel).toFixed(2), e);
       }
     });
+    if (calmOpt && full[ci].length > tr.length) calmSteps(ch, full[ci], tr, local, calmOpt);
     // pelvis rotation: Euler keys, with slerped sub-keys across large turns and rolls so the body follows the shortest arc
     tr.forEach((key, i) => {
       const nx = tr[i + 1], ez = nx ? (Array.isArray(nx.ease) ? nx.ease : EASE[nx.ease]) : null;
@@ -376,7 +474,9 @@ export function clipNames(spec, mirrored = false) {
 export function buildMove(spec, sex = 'Male') {
   const names = clipNames(spec);
   if (spec.kind === 'single') {
-    const out = { C: buildClip({ name: names.C, keys: spec.keys, marks: spec.marks || [], sex, length: spec.length }) };
+    // a scramble keeps the boundary of the move it branches off, so that its frames up to there stay the move's
+    const protect = [...((spec.calm && spec.calm.keep) || []), ...(spec.branchOf ? [spec.branchOf.setup[spec.branchOf.setup.length - 1][0]] : [])];
+    const out = { C: buildClip({ name: names.C, keys: spec.keys, marks: spec.marks || [], sex, length: spec.length, calm: spec.calm, protect }) };
     Object.defineProperty(out, 'shared', { value: spec.branchOf && spec.share !== false ? shareWithBase(out.C, spec.branchOf, sex) : null, enumerable: false });
     return out;
   }
@@ -387,7 +487,7 @@ export function buildMove(spec, sex = 'Male') {
   for (const [n, list] of [['success', success], ['defense', defense]]) if (list[0][0] <= b) throw new Error(`${spec.id}: ${n} keys must come after the boundary frame ${b}`);
   const m = spec.marks || {};
   const mk = (branch, label) => buildClip({
-    name: names[branch === success ? 'S' : 'F'], sex, keys: [...setup, ...branch],
+    name: names[branch === success ? 'S' : 'F'], sex, keys: [...setup, ...branch], calm: spec.calm, protect: (spec.calm && spec.calm.keep) || [],
     marks: [[b, label, 'branch'], ...(m.setup || []), ...((branch === success ? m.success : m.defense) || []).map(x => [x[0], x[1], x[2] || 'event'])],
   });
   const out = { S: mk(success, 'Follow-through'), F: mk(defense, 'Defense') };

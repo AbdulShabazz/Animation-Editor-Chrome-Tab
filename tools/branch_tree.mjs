@@ -336,14 +336,18 @@ export const TREE = [
       e('Left Tilt Success', 'Left Tilt Near Fall 2 Points', 'TiltLate', S, 'L'),
       e('Right Tilt Fail', TD, 'TiltLate', F, 'R'),
       e('Right Tilt Success', 'Right Tilt Near Fall 2 Points', 'TiltLate', S, 'R'),
-      e('Left Lift Fail', 'Right Tilt Series', 'ReverseLift', F, 'L'),
-      e('Left Lift Success', 'Left Lift Series', 'LiftHold', C, 'L', { png: 'Left Lift Succes' }),
-      e('Right Lift Fail', '', 'ReverseLift', F, 'R'),
-      e('Right Lift Success', 'Right Lift Series', 'LiftHold', C, 'R', { png: 'Right Lift Succes' }),
+      // The Lift (2026-12-03): one move from PARTERRE, LiftHold. Success locks and lifts into LIFT_HOLD, where the Lift
+      // Series start; Fail is B's legal defence holding, back to PARTERRE. (Before, the Fail entries played the Reverse
+      // Lift's Fail, which now starts on LIFT_HOLD.)
+      e('Left Lift Fail', 'Right Tilt Series', 'LiftHold', F, 'L'),
+      e('Left Lift Success', 'Left Lift Series', 'LiftHold', S, 'L', { png: 'Left Lift Succes' }),
+      e('Right Lift Fail', '', 'LiftHold', F, 'R'),
+      e('Right Lift Success', 'Right Lift Series', 'LiftHold', S, 'R', { png: 'Right Lift Succes' }),
     ],
   },
   // The PNG names the two Lift series without moves. They are the Reverse Lift, one series per side (Mr Shabazz, 2026-11-29).
-  // "Left / Right Lift Success" of the Par Terre series locks and lifts (LiftHold) and ends in the hold these series start from.
+  // "Left / Right Lift Success" of the Par Terre series locks and lifts (LiftHold) and ends in the hold these series start from
+  // (LIFT_HOLD); the Reverse Lift starts there (2026-12-03), so the last frame of the one is the first frame of the other.
   ...lr((W, s) => [{
     series: `${W} Lift Series`, note: 'The Reverse Lift on this side. The PNG names the series without moves.',
     entries: [

@@ -1901,7 +1901,8 @@ files of the set (with 726 `entry.json`, 726 sheets, 1,452 sidecars and 1,452 pr
   shows no back exposure; a clip that leads to Near-Pin shows the exposure.
 - **60 fps, durations unchanged.** The sources are written with 30 key frames per second; the export doubles every
   frame number and bakes every frame. Clips written for the branch are 2 to 3 s long. Clips of the first set and the
-  game originals keep their length.
+  game originals keep their length, except the Reverse Lift (`moves/parterre/ReverseLift.mjs`), redone on 2026-12-03
+  at Mr Shabazz's request: 2.27 s (Fail) and 2.93 s (Success), before 1.33 s and 1.57 s.
 - **A Scrap is a scramble.** Scrap Success ends with A in the better place, Scrap Fail with B there. A scrap shares the
   first frames of its technique.
 - **Success and Fail are the same up to the boundary.** Since 2026-12-01 the two clips of a move, and a scrap that
@@ -1917,6 +1918,16 @@ files of the set (with 726 `entry.json`, 726 sheets, 1,452 sidecars and 1,452 pr
   A scrap names its move in `branchOf` and gets the same key. `share: false` keeps a move as written. The 11 moves whose
   branches already agreed (the late turns among them) get no key and were not exported again.
 - **Left and right.** A sided technique is written right-handed; the left clip is its mirror image.
+- **Par terre: the bottom wrestler's legal defence** (Mr Shabazz, 2026-12-03; UWW Art. 44). In every lift from par
+  terre (the Lift of the Par Terre Series and the Reverse Lift of the Lift Series, Success and Fail) the bottom
+  wrestler never grips, peels or hand-fights the lock, the top wrestler's grips or his arms. His only defences are
+  flattening and widening his base, shuffling along the mat (short scoots, never fleeing, which Art. 44 forbids) and
+  burying his head and arms between the top wrestler's legs, the arms open: no closed arms and no blocking with the
+  elbows or knees, no active use of the legs (Greco-Roman), no two closed arms (freestyle). In a Fail the defence works;
+  in a Success the top wrestler overcomes it.
+- **Planted feet.** A spec can list the ranges in which a foot is planted (`footLock`, `tools/BRANCH_AUTHORING.md`);
+  the export holds each with a mat pin of the editor's foot lock, so the foot does not slide. Used by the two lift
+  clips since 2026-12-03.
 
 ### Anim Notifies of every clip
 
@@ -2109,6 +2120,67 @@ boundaries, windows and the measured `Count` states are unchanged. The exception
 Outside Trip Success: they now come out shorter and broken into pieces, from the measure of the present exporter, on a
 clip whose motion did not change (0.00 cm on every frame).
 
+### The par terre lift and the reverse lift (2026-12-03)
+
+Redone after Mr Shabazz's notes: the bottom wrestler defends only as the rules allow (see "Conventions"), and the
+reverse lift follows the USA Wrestling film "Level 1 - Olympic Styles - Reverse Lift" (frames he sent: the lock across
+the back, the standing inverted hold, the rotational back arch, the landing and roll). Both specs are right-handed:
+A works from B's right side and turns to his right; the Left entries are the mirror images.
+
+**The chain.** Before, the Lift Series played `ReverseLift`, which started on PARTERRE and locked again, and the Par
+Terre Series' Lift Fail played the same clip's Fail. Now:
+
+| Entry | Clip | From | Ends on | Seconds |
+| --- | --- | --- | --- | --- |
+| Par Terre Series / Left, Right Lift Success | `T_LiftHold_L_S`, `T_LiftHold_R_S` | PARTERRE | LIFT_HOLD | 2.33 |
+| Par Terre Series / Left, Right Lift Fail | `T_LiftHold_L_F`, `T_LiftHold_R_F` | PARTERRE | PARTERRE | 2.80 |
+| Left, Right Lift Series / Reverse Lift Success | `T_ReverseLift_L_S`, `T_ReverseLift_R_S` | LIFT_HOLD | NEARFALL (Near-Pin) | 2.93 |
+| Left, Right Lift Series / Reverse Lift Fail | `T_ReverseLift_L_F`, `T_ReverseLift_R_F` | LIFT_HOLD | PARTERRE | 2.27 |
+
+`LiftHold` (`moves/br_parterre/`) is a move: Success and Fail share its setup. The last frame of Lift Success equals the
+first frame of both Reverse Lift clips, 0.000 cm on every joint of both wrestlers, both sexes and both sides (its last
+key seats the lock afresh, `reseat: true`, and no foot pin acts on the seam frames). Reverse Lift Success ends on
+NEARFALL (0.22 cm male, 0.20 cm female from the idle) and its last frame equals the first frame of `T_NearFall2`
+(the mirror image for the Left clip) at 0.000 cm. The clip names of the Par Terre Lift changed (`T_LiftHold_R` became
+`T_LiftHold_R_S` and `_F`); nothing outside `Animations/` named them. LIFT_HOLD itself was redefined: A at B's right
+shoulder in the reverse lock, B's hips off the mat, his head and both arms pushed in between A's legs.
+
+**What the clips show** (times at 60 fps, the names of the `Events` notifies):
+
+- *Lift Success.* A comes up off the hips, swings the left foot over B's legs ('StepOver' 0.33 s) and walks up B's
+  right side to the shoulder; B reads it, flattens and widens, turns his head into A's legs. Boundary 1.00 s
+  ('ArmsRound': B is flat, so A's hands are round both sides of the waist). A sits under and pulls, the lock closes
+  under the belly as the hips come up ('Lock' 1.20 s); B shuffles his knees and buries his head and arms between A's
+  legs ('HeadBuried' 1.47 s); A pops the hips ('Lift' 1.73 s), B drops his weight ('Heavy' 2.00 s), A hitches him back
+  up into LIFT_HOLD.
+- *Lift Fail.* The same setup; B scoots his hips away from the pull and stays flat and wide with the head and arms
+  between A's legs ('Shuffle' 1.20 s); the hips come up a hand and drop back, A gives up ('Break' 1.63 s), lifts the
+  right foot back over B's head, side-steps to the hips, steps over B's legs and covers them ('Cover' 2.57 s).
+- *Reverse Lift Success.* A re-sets his hips and shifts his weight to the left foot ('WeightShift' 0.33 s); B sinks and
+  shuffles his knees back. Boundary 0.50 s. A steps the right foot back over B's head ('StepOver' 0.63 s), pivots right
+  under the load, steps in with the left and rips B up into the standing inverted hold of the film ('Lift' 1.00 s: A
+  upright facing +y, B upside down, head by A's right knee, hips at A's chest, the right leg over A's left shoulder).
+  Four steps forward carry B over the place where he lay until A's back is to the centre of the pair ('Turn' 1.67 s).
+  A looks over his right shoulder and turns his hips and shoulders right in a back arch ('Throw' 1.87 s); B goes over
+  his right shoulder head first, his shoulders land flat behind A ('Impact' 2.00 s, 'Exposure' 2.03 s) and he rolls on
+  over them onto his back ('RollEnd' 2.13 s) while A goes down on his right side beside him. A comes up on his knees,
+  B turns in to get a shoulder up, A covers chest to chest ('Cover' 2.50 s) and sinks into NEARFALL at its placement.
+- *Reverse Lift Fail.* A cannot free his right foot: B jams his head against the inside of A's knee, keeps his arms
+  through and drops his hips ('HeadBuried' 0.67 s); the rip brings the hips up a hand ('LiftStalls' 0.90 s); B flattens
+  out wide ('Flat' 1.13 s); A's hands slip off the belly, he goes back to the hips as in the Lift Fail (PARTERRE).
+
+**Footwork and planted feet.** Every step of the top wrestler is keyed (the foot lifted on one key, planted on the
+next) and every planted foot of A is held by a mat pin over its range: `footLock` in the two specs, applied by
+`tools/branch.mjs export` after the mirror (`api.footLock.apply`; the pin sits where the foot is on average, flat on
+the mat). Inside the pinned ranges the ankle moves 0.00 cm at 60 fps, both sexes; the one exception is the right foot
+at the start of the Reverse Lift, whose heel comes up about the ball (4.9 cm male, 4.0 cm female at the ankle). Pins
+of a branch start after the boundary, so Success and Fail stay identical up to it.
+
+**Counts.** Reverse Lift Success leads to Near-Pin, so the export measures its `Count` states (`scored: false`):
+`NearFall_Criteria` 2.00 to 2.13 s and 2.27 s to the end; `Shoulders_Down` 2.03 s (one frame, male) and the last
+0.28 s (male) or 0.07 s (female). With the first frame of the ladder that is 0.30 s (male) and 0.08 s (female) flat
+across the seam, well under the 1 s of a fall.
+
 ### How the entries of the PNG were taken
 
 | Entry of the PNG | Clip |
@@ -2120,7 +2192,7 @@ clip whose motion did not change (0.00 cm on every frame).
 | Left / Right Headlock; Left / Right HipToss; Hip Toss Left / Right; Arm Throw | `HeadAndArm`; `Hiplock`; `HipToss`; `ArmSpin` |
 | Single-leg, Double-leg (Mat Return Series) | `SingleLegShot`, `DoubleLegShot`, new; the Fail is the sprawl with the downblock |
 | Fireman's Carry Success / Fail | `FiremansCarryEntry`, new: it stops in the loaded carry (`FIREMANS`) or the stuffed carry (`FIREMANS_SCRAP`), where the four Fireman's series start. The full throw of the first set is under `Not in the branch` |
-| Left / Right Lift Success; the Left / Right Lift Series | `LiftHold`, new: the reverse lift locked and lifted. The series hold the Reverse Lift of each side (`ReverseLift`) |
+| Left / Right Lift Success and Fail; the Left / Right Lift Series | `LiftHold`, a move since 2026-12-03: Success locks and lifts into `LIFT_HOLD`, Fail is the bottom wrestler's legal defence holding (back to PARTERRE). The series hold the Reverse Lift of each side (`ReverseLift`), which starts on `LIFT_HOLD` (see "The par terre lift and the reverse lift") |
 | Pummeling Series, Wrist Tie Series; Pummel (Greco) | One hold clip each, `PummelHold` and `WristTieHold`, new, followed by the tie-ups of the first set |
 | "Arm Bar Series"; "Left / Right Legs Series"; "Escape Legs Series" | The Near Arm Bar Series; the Left / Right Legs In Series; the escape rows of the Legs Series |
 | High / Mid / Low Gut Fail (Top / Down) | `HighGutFail`, `MidGutFail`, `LowGutFail`, new: the wrench is sloppy, the lock slips and the opponent ends on top. The defenses of the first set, in which the attacker stays on top, are under `Not in the branch` |
@@ -2237,7 +2309,27 @@ Checked on 2026-12-01 (Success and Fail up to the boundary, see "Conventions"):
   `NearFall_Criteria` of the Peterson and Hip Over scrap escapes (26 sex records) moved by a few frames at the
   boundary: spans of 0.02 to 0.15 s.
 
+Checked on 2026-12-03 (the par terre lift and the reverse lift, see above):
+
+- `LiftHold` and `ReverseLift` built as the export builds them (60 fps, foot lock, mirror) and then exported for male
+  and female with `--spec LiftHold,ReverseLift`: 8 entries, 32 FBX, 0 failed. `INDEX.md`, `manifest.json` and
+  `clips.csv`: 726 entries, 1,452 sex records, 148 game originals; `T_LiftHold_L`/`_R` left `clips`, their `_S` and
+  `_F` came in. `tools/notifies_decode.py` accepts all 16 sidecars and 32 FBX.
+- Validation at 60 fps, every clip and sex: 0 unreachable targets, 0 contacts that cannot be held. Overlaps deeper
+  than 12 cm last at most 3 frames at 60 fps (A's arms in the lock and B's arm as B goes over A's shoulder, 12 to
+  16 cm); the leg hooked over A's shoulder in the inverted hold sits 7 to 9 cm into A's upper arm; the end on NEARFALL
+  keeps what NEARFALL contains. Whole library unchanged: male 4 unreachable targets and 10 contacts, female 20 and 8.
+- Success against Fail on frames 0 to the boundary: 0.000 cm (both specs, both sexes, authored and mirrored). Seams
+  (exported projects): Lift Success into both Reverse Lift clips and Reverse Lift Success into the first rung 0.000 cm.
+- The FBX idle scan: 1,740 of 1,740 comparisons per sex; the all-joint check: the Reverse Lift Success ends 0.22 cm
+  (male) and 0.20 cm (female) from NEARFALL and its mirror idle.
+- Quality was judged from contact sheets of every key (profile, front, perspective and top views, both sexes), not
+  in playback.
+
 Not checked, or known to be wrong:
+
+- **The lifts in playback.** The throw (1.87 to 2.13 s of Reverse Lift Success) is fast and was judged frame by frame;
+  the four-step walk carrying B is brisk (0.67 s). The Par Terre setup walks A from the hips to the shoulder in 1 s.
 
 - **Acceleration at the shared key.** Success and Fail are the same up to the boundary since 2026-12-01 (see
   "Conventions"). Where the two branches leave the boundary in opposite directions, the key between them adds joint

@@ -245,6 +245,19 @@ const PAGE_PREPARE = `(job => {
   return { timing: t, retimed: short, sourceSeconds: seconds, notifies: api.notifies().length };
 })`;
 
+// Planted feet (2026-12-03, the reverse lift): a spec's `footLock: { all, S, F, C }` lists [wrestler, foot, first, last]
+// ranges (spec frames, 30 per second; `all` for every clip of the spec, the others per branch) that the editor's foot
+// lock holds with mat pins (api.footLock.apply: the pin sits where the foot is on average over the range, flat on the
+// mat). It runs on the clip as built, after the mirror; in a mirrored clip the feet are exchanged. Specs without it
+// are not touched.
+const PAGE_FOOTLOCK = `(job => {
+  const fl = window.__editor.api.footLock, spec = job.spec || {};
+  const list = Array.isArray(spec) ? spec : [...(spec.all || []), ...(spec[job.tag] || [])];
+  const swap = e => (job.mirrored ? e.replace(/_(l|r)$/, (m, s) => "_" + (s === "l" ? "r" : "l")) : e);
+  const r = fl.apply(list.map(([char, eff, start, end]) => ({ char, eff: swap(eff), start, end })));
+  return { ok: !!r.ok, added: (r.added || []).length, skipped: r.skipped || [], error: r.error || null };
+})`;
+
 // Deletes the files that this tool wrote into a sex folder of an entry: those that the entry.json of the last export
 // names for that sex, and the given file names of this clip. Anything else in the folder (files put there by hand, an
 // unzipped export of the editor) is left alone.
@@ -289,6 +302,10 @@ async function exportAll() {
             const clip = buildMove(r.spec, sex)[r.tag];
             await applyClip(page, clip);
             if (r.mirrored) await page.eval('window.__editor.api.mirror()');
+            if (r.spec.footLock) {
+              const fl = await page.eval(`${PAGE_FOOTLOCK}(${JSON.stringify({ spec: r.spec.footLock, tag: r.tag, mirrored: r.mirrored })})`);
+              if (!fl.ok || fl.skipped.length) throw new Error('foot lock: ' + JSON.stringify(fl.error || fl.skipped));
+            }
             // the part after the boundary: a single clip takes it from its label (a Fail written as a single is a defense)
             const res = resultOf(en), phase = r.tag === 'S' ? 'FollowThrough' : r.tag === 'F' ? 'Defense' : res === 'Fail' ? 'Defense' : res === 'Success' ? 'FollowThrough' : 'Scrap';
             // spec frames are 30 per second; window and count frames are scaled like every key
