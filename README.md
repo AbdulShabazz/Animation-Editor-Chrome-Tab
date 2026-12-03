@@ -20,7 +20,10 @@ tabs and an automation API. Version 1.2 adds the following:
 - a chain drawer above the timeline that previews animations of the clip list one after another;
 - a Script panel (key S): the clip as a Motion Script that is edited with completions and parameter hints and applied to
   the timeline as you type, with an exact round trip and kinematic checks (see
-  [Motion Script](#motion-script-the-script-panel-key-s)).
+  [Motion Script](#motion-script-the-script-panel-key-s));
+- every joint of both wrestlers selectable (spine bones, neck, clavicles, shoulders, elbows, hips, knees, toes) and moved
+  with a translate, rotate or combined gizmo that observes IK, FK and contacts, switched by two toggles in the lower-left
+  corner of the viewport (see [Joints and the transform gizmo](#joints-and-the-transform-gizmo)).
 
 This folder also holds everything exported from and for the Unreal project `NCWChampionships`, including the
 wrestling animation set made with the editor (see [The branch library](#the-branch-library) and
@@ -47,7 +50,7 @@ language in `tools/MSCRIPT.md`, examples in `mscript_examples/`), the rig descri
 ## Opening the editor
 
 Double-click `MotionEditor.html`. The page runs from `file://` and needs no server and no installation. Keep the
-`editor/` folder next to it, because the page loads twenty-two script files from there. To get one self-contained
+`editor/` folder next to it, because the page loads twenty-three script files from there. To get one self-contained
 file, run `node editor-src/build.mjs --single`, which also writes `MotionEditor.single.html`.
 
 The editor is developed and tested in Chromium browsers. The headless suites drive Chrome; `tools/cdp.mjs` accepts
@@ -218,6 +221,7 @@ removes it.
 | | `motion-editor.drivers.ui.v1` | The Drivers interface: visibility, Place mode and the script window. |
 | | `motion-editor.footlock.v1` | The foot-lock settings (limbs, wrestlers and limits), shared by all tabs. |
 | | `motion-editor.anchor.ui.v1` | Whether the floor anchors are shown (the **Anchor** button). |
+| | `motion-editor.gizmo.v1` | The **Translate** and **Rotate** toggles of the gizmo (`{ translate, rotate }`). |
 | | `motion-editor.driver.<group id>.<key>` | What driver scripts store through their `localStorage`. |
 | | `motion-editor.handoff.<id>` | A temporary hand-off for **Clone to new tab**. |
 | sessionStorage | `motion-editor.project.v1` | The autosave of this tab. A reload restores it. |
@@ -258,6 +262,7 @@ holds the Web Lock `motion-editor.tab.<id>`.
 | `editor/ext/mscript-poses.js` | generated | The named positions for `pose(NAME)` (`node tools/mscript.mjs poses`). |
 | `editor/ext/mscript.js` | source | The Script panel: the code editor, live decompile, apply as undo steps, the marks of errors, warnings and validation problems. |
 | `editor/ext/timing.js` | source | Clip timing: the timing control and panel, the rescale and retime of every time-bearing item, the export line of Bake & Export, exact FBX key times and the metadata duration. |
+| `editor/ext/jointgizmo.js` | source | Joints and the transform gizmo (global `MotionEditorJoints`): a handle on every joint, the joints in the SCENE tree, the IK/FK rules of a joint drag, the Translate / Rotate toggles and the combined gizmo, W / E and Shift+W / Shift+E. |
 | `editor/boot.js` | source | Calls `MotionEditor.start()`. |
 
 Edit the source files directly. A browser reload picks up the change without a build. The generated files change
@@ -475,7 +480,9 @@ To use them in the UI, open the inspector section **FK BONES** in the Pose, Anim
 - **Offset**, for the root, the pelvis and any bone without a parent;
 - **IK ↔ FK**, for the bones of a limb.
 
-The rows key like any control. A timeline row **FK Bones** per wrestler shows the frames with FK keys; click a
+The rows key like any control. In the viewport, a rotation of a trunk joint, of the toes or of a limb bone in FK writes
+`fk.<bone>.rot`, and the section follows the selected joint (see
+[Joints and the transform gizmo](#joints-and-the-transform-gizmo)). A timeline row **FK Bones** per wrestler shows the frames with FK keys; click a
 diamond to go to its frame, or drag it to move those keys. The other bones receive `fk.<bone>.pos` from tracks
 (the **Targets…** picker lists it for every bone), driver assignments and scripts, the API or the residual fit of an
 FBX import.
@@ -1160,6 +1167,86 @@ relative view (`mscript_roundtrip.mjs --all`); the solved poses of a sample of 1
 Examples are in `tools/mscript_examples/` (the first proposal in its own words, the same in the language's form, the
 movements, steps and pins).
 
+### Joints and the transform gizmo
+
+Every joint of both wrestlers, from the hands and feet up to and including the torso, can be selected and moved with the
+gizmo of the viewport. Besides the eight controls of 1.0 (Root, Pelvis, Chest, Head, Left and Right Hand at the wrist,
+Left and Right Foot at the ankle), the joints are:
+
+| Joint | Bone (mannequin and game characters) | Belongs to the control |
+| --- | --- | --- |
+| Spine 1, Spine 2, Spine 3 | `spine_01` to `spine_03` (every bone of the rig's spine; the last one is the chest bone) | Chest |
+| Neck | `neck_01` | Head |
+| Left / Right Clavicle, Shoulder, Elbow | `clavicle_l`, `upperarm_l`, `lowerarm_l` (and `_r`) | Left / Right Hand (the arm) |
+| Left / Right Hip, Knee, Toes | `thigh_l`, `calf_l`, `ball_l` (and `_r`) | Left / Right Foot (the leg) |
+
+**Selecting.**
+
+- In the viewport each joint of the selected wrestler has a small sphere (2 cm). The joints of the other wrestler appear
+  while the pointer is over it (within 28 px of its bones on screen), so the view is not cluttered. A click within 10 px of
+  a joint selects it; a handle of the 1.0 controls under the pointer whose centre is nearer wins. A click on a body selects
+  the joint or control of that wrestler nearest to the point clicked. The selected joint is drawn in the selection
+  colour, with its name above it. The **Controls** switch of the viewport bar shows and hides the joint handles with the
+  other handles; **Paths** is unchanged (it shows the path of the control that owns the joint).
+- The SCENE tree lists the joints of each wrestler with their bone names: Spine 1 to 3 before Chest, Neck before Head,
+  clavicle, shoulder and elbow before each hand, hip and knee before each foot and the toes after it.
+- A selected joint keeps the control it belongs to as the selected control, so the inspector shows that control
+  (Target, Wrist, Elbow Swivel, Shoulder Raise for an arm joint), titled with the joint's name. **FK BONES** shows the
+  joint's bone, and a section **JOINT** says what Rotate and Move do on this frame, and why a drag would be refused.
+- K keys the control the joint belongs to and the joint's `fk.<bone>.rot` (when the gizmo writes it or it holds data),
+  as one step.
+
+**What a drag writes.** A limb is in FK on a frame when its IK ↔ FK blend is 100 there, and in IK otherwise. A hand or
+foot is *held* when an enabled grip or mat pin of it acts on the frame.
+
+| Joint | Rotate | Move (translate) |
+| --- | --- | --- |
+| Spine 1–3, Neck, Clavicle | `fk.<bone>.rot`. These are trunk bones, turned before the limbs are solved, so hands and feet stay on their targets. | Not offered: the rotate gizmo shows, as for Chest and Head. |
+| Shoulder, IK | The whole arm turns about the shoulder: `hand_<s>.pos` and `hand_<s>.swivel` are set so that elbow and wrist are their start positions turned about the shoulder (the hand keeps its angle to the forearm). Hand held: `hand_<s>.swivel` only, the part of the turn about the shoulder–wrist line. | The clavicle turns (`fk.clavicle_<s>.rot`) so that the shoulder moves toward the pointer at the clavicle's length; in IK the hand stays on its target. |
+| Elbow, IK | Bends: the target turns about the elbow and the swivel keeps the elbow where it is (the upper arm does not move). Hand held: refused. | The shoulder stays; the elbow goes toward the pointer at the upper-arm length and the arm turns about the shoulder with it (target and swivel). Hand held: `hand_<s>.swivel` only; the elbow moves round the shoulder–wrist line toward the pointer. |
+| Hip, IK | As the shoulder, with `foot_<s>.pos`, `foot_<s>.swivel` and `foot_<s>.yaw`: the foot turns with the leg about the vertical and keeps its heel lift. Foot held: the swivel only. | The pelvis moves by the drag (`pelvis.pos`): both hips; the feet stay on their targets. |
+| Knee, IK | As the elbow (foot yaw as for the hip). | As the elbow. |
+| Toes | `fk.ball_<s>.rot` | Not offered. |
+| Shoulder, Elbow, Hip, Knee of a limb in FK | `fk.<bone>.rot`. Hand or foot held: refused. | Elbow and knee: `fk.upperarm_<s>.rot` / `fk.thigh_<s>.rot` turns so that the joint goes toward the pointer (held: refused). Shoulder and hip: as in IK. |
+| Hand, Foot of a limb in FK | `fk.hand_<s>.rot` / `fk.foot_<s>.rot` (the wrist and foot channels do not act in pure FK). The handle of such a hand sits on the hand, not on its unused IK target. | The IK target, as before. |
+| Root, Pelvis, Chest, Head; Hand and Foot in IK | The controls of 1.0, unchanged (`root.yaw`, `pelvis.rot`, `torso.rot`, `head.rot`, the wrist, the foot yaw and heel lift). | Unchanged (`root.pos`, `pelvis.pos`, the hand and foot targets). |
+
+An elbow or knee held by a contact of its own refuses every drag of the shoulder, elbow, hip or knee of that limb. A
+refused drag writes nothing; a message says why, and the label of the joint says "refused" while the pointer is held.
+
+How the values are found:
+
+- `fk.<bone>.rot` for a world turn q of the gizmo: e(v′) = e(v) · W⁻¹ q W, with W the world rotation of the bone at the
+  press and e() the Euler angles of the editor (order Y, X, Z). This is exact for trunk bones and for limb bones in
+  pure IK or pure FK (`editor/solver-ext.js`).
+- A target moves exactly with the drag (a hand target is the root position plus the root yaw applied to `hand_<s>.pos`).
+  The swivel, and for a foot that turns its target, are found by solving the frame on the UI thread and correcting by what
+  is measured, until the elbow or knee is on the wanted side within 0.0001° and the wrist or ankle on its place within
+  0.001 mm (two solves per pointer move, at most six). The elbow swivel wraps at ±180°; the knee swivel stops at ±120°.
+- Every drag follows the Auto Key rules of the editor: before anything is written, each channel of the drag is checked;
+  with Auto Key on or a key on the frame the frame is keyed, without keys the rest value changes, and a channel that is
+  animated and has no key on the frame refuses the drag with a message (the foot yaw is then left as it is instead). One
+  drag is one undo step "Joint"; a press without a move writes nothing.
+
+**The gizmo: Translate and Rotate.** Two icon toggles float in the lower-left corner of the viewport: **Translate**
+(three arrows) and **Rotate** (three rings). ("Lower left panel" is read as this corner of the viewport, not the lower part
+of the left side panel.)
+
+- Either one or both can be on. With both on the gizmo is combined, like the combined transform widget of Unreal: the
+  arrows and the rings around the same centre, the rings 1.45 times larger so that they lie outside the arrows. The
+  pointer decides: over an arrow, a plane square or the centre the drag translates, over a ring it rotates (the
+  translate handles win where both are).
+- They can never both be off: turning off the only one that is on switches to the other one.
+- W shows translate only and E rotate only, as before; Shift+W and Shift+E add or remove translate or rotate. The move and
+  rotate buttons of the viewport bar do what W and E do and show the modes that are on.
+- The choice is kept in this browser (`motion-editor.gizmo.v1`).
+- X is red, Y green and Z blue. The arrows are on the world axes; the rings of a joint turn about the bone's own axes,
+  those of a control about the axes the control had in 1.0.
+- An element without the chosen mode shows the mode it has: Chest, Head, the spine bones, the neck, the clavicles and
+  the toes only rotate. The Root shows its arrows and its ring about the vertical only, while Root Travel is shown.
+
+Automation: `api.joints` (see [Automation API](#automation-api)).
+
 ## From 1.1, still present
 
 **Markers and branch boundaries.**
@@ -1218,14 +1305,15 @@ or a window marked `data-own-keys`, such as the script window (`EXT12.isTypingTa
 | `,` / `.` | anywhere | Previous / next key of the selected control (of any control when it has none) |
 | `[` / `]` | anywhere | Previous / next marker |
 | 1 to 9 | anywhere | Switch tab |
-| K | anywhere | Key the selected control, or the active track's targets |
+| K | anywhere | Key the selected control, or the active track's targets; with a joint selected, the control it belongs to and the joint's FK rotation |
 | Shift+K | anywhere | Key the whole pose: every stock control except Body Follow, plus the FK and IK/FK channels in use |
 | K / Shift+K | Drivers tab | Key or unkey the selected primitive / key its group |
 | Delete, Backspace | anywhere | Delete the selected keys |
 | Delete, Backspace | TRACKS row, or Tracks tab | Delete the selected track keys, else the pose selection range |
 | Delete, Backspace | NOTIFIES row | Delete the selected notify |
 | Delete, Backspace | WINDOWS row | Delete the selected sweet spot, or the selected window with its sweet spots |
-| W / E | anywhere | Gizmo: move / rotate |
+| W / E | anywhere | Gizmo: translate only / rotate only (the **Translate** and **Rotate** toggles of the viewport) |
+| Shift+W / Shift+E | anywhere | Gizmo: add or remove translate / rotate; removing the only mode that is on switches to the other one |
 | W / E | Place mode | Place gizmo: move / rotate |
 | P | Drivers tab, or Place mode | Start or end Place mode |
 | F | anywhere | Frame both wrestlers |
@@ -1316,6 +1404,7 @@ result directly. Bake, validate and export run on the UI thread.
 | Floor anchor | `anchor.move(ci, { dx, dz, dyaw, clip })`, `anchor.begin(ci, { kind, clip })`, `anchor.drag({ dx, dz, dyaw })`, `anchor.end()`, `anchor.cancel()`, `anchor.state()`, `anchor.info(ci)`, `anchor.show(on)`, `anchor.shown` |
 | Script | `script.open(on)`, `close()`, `isOpen()`, `text()`, `setText(text, { apply })`, `render()`, `view(mode)`, `markers()`, `validate()`, `state()` (the Script panel; the language itself is the global `MScript`: `compile`, `decompile`, `canon`, `complete`, `signature`, `hover`, see `tools/MSCRIPT.md`) |
 | Chain | `chain.entries()`, `set(list)`, `add(list, at)`, `remove(card)`, `move(card, to)`, `clear()`, `loop(on)`, `drawer({ open, height })`, `await returnToList(card)`; `await preview({ from, loop, paused })`, `stop()`, `pause(on)`, `seek(seconds)`, `seek({ step, frame })`, `step(frames)`, `state()`, `shown()`; `seams()`, `await measure()`, `hints(on)`, `await seamView(card)`, `outline()` |
+| Joints and gizmo | `joints.list(ci)`, `select(ci, joint)`, `selected()`, `rule(ci, joint, mode)`, `rotate(ci, joint, { axis, deg, quat, space })`, `translate(ci, joint, [dx, dy, dz])`, `lastDrag()`; `modes()`, `setModes({ translate, rotate })`, `toggle(mode)`, `gizmo()`, `gizmoPoint(mode, axis)`, `hit(x, y)`, `pick(x, y)`, `shown()`, `hover()` |
 
 The timing calls work as follows:
 
@@ -1376,6 +1465,21 @@ The chain calls work as follows. Cards count from 1, in the order of the drawer;
 | `seamView(card)` | Opens the seam view of the seam into card `card`. |
 | `outline()` | What the viewport draws for the hints: `{ visible, from, to, cm, seamView, segments, joints, gaps, maxGap }`. |
 
+The calls of `joints` act as the viewport does ([Joints and the transform gizmo](#joints-and-the-transform-gizmo)). A
+`joint` is a bone name of a joint (`"lowerarm_l"`) or the name of a 1.0 control (`"hand_l"`, `"pelvis"`, ...).
+
+| Call | Result |
+| --- | --- |
+| `joints.list(ci)` | Every selectable element of wrestler `ci` (default: the selected one): `{ joint, stock, bone, kind, side, label, owner, limb, modes, world, screen, shown }`; `screen` is the page position of its handle. |
+| `joints.select(ci, joint)`, `selected()` | Selects a joint (the inspector, FK BONES and the SCENE tree follow) or a control; returns `true` when it did. `selected()` returns `{ ci, joint, control, label }` (`joint` is `null` for a control). |
+| `joints.rule(ci, joint, mode)` | What a drag in `mode` (`"rotate"` or `"translate"`) does on this frame: `{ kind, writes, note, refused }`. `kind` is `stock`, `fk`, `orbit`, `twist`, `bend`, `swing`, `swivel`, `swing-fk`, `shoulder`, `hip` or `none`; `writes` lists the channels. |
+| `joints.rotate(ci, joint, { axis, deg, quat, space })`, `translate(ci, joint, [dx, dy, dz])` | Selects the element and runs the code of a gizmo drag (press, one move, release) for a world turn (`axis` and `deg`, or a quaternion `quat`; `space: "local"` takes the axis in the gizmo's own frame) or a world move in cm. Returns `lastDrag()`, or `{ ok: true, kind: "stock" }` for a control of 1.0, or `{ ok: false, error }`. |
+| `joints.lastDrag()` | The last joint drag: `{ ok, refused, ci, joint, mode, kind, note, writes, input: { q, v }, committed }` (`q` the world turn, `v` the world move). |
+| `joints.modes()`, `setModes({ translate, rotate })`, `toggle(mode)` | The toggles; `setModes` with both off turns translate on, `toggle` of the only mode that is on switches to the other one. Each returns the modes. |
+| `joints.gizmo()` | `{ attached, mode, twin, combined, space, shown, twinShown, size, twinSize, center, world, quat, axis, enabled, gizmoMode, effective, bar, panel }`: the interactive gizmo (`mode`), the one drawn beside it in combined mode (`twin`), the centre on the page, the buttons of the viewport bar and the toggles (page positions). |
+| `joints.gizmoPoint(mode, axis)`, `hit(x, y)` | A page point on the arrow or ring of `axis` (`"X"`, `"Y"`, `"Z"`) that a press takes (its neighbours 2 px away take it too), or `null`; the gizmo handle `{ mode, axis }` at a page point. |
+| `joints.pick(x, y)`, `shown()`, `hover()` | What a click at a page point selects (`{ ci, joint }`, `{ ci, control }`, `{ pathKey: true }` or `null`); the joint handles drawn now; the wrestler and joint under the pointer. |
+
 The calls of `windows` act as the WINDOWS lane does ([Response windows](#response-windows-windows-lane)). Each change is
 one undo step "windows".
 
@@ -1400,7 +1504,7 @@ Extensions use these globals:
 - `EXT12`, for example `compile`, `addCompileStage`, `addTab`, `timelineLanes` (with `reveal(id)`),
   `addInspectorSection`, `sharedStore`, `isTypingTarget`, `claimSelection(owner)` and `selectionOwner`, `boneAxes`,
   `allChannelIds`, `history`, `checkpoint`, `notifies`, `windows`, `on` and `emit`;
-- `window.__editor` (`app`, `vp`, `io`, `tl`, `ce`, `ext`, `api`, `ext12`, `drivers`, `notifies`, `anchor`).
+- `window.__editor` (`app`, `vp`, `io`, `tl`, `ce`, `ext`, `api`, `ext12`, `drivers`, `notifies`, `anchor`, `joints`).
 
 A grip may carry `wOff`, a world-space offset from the joint named by `ref`, instead of a bone-space offset.
 `resolveContacts` converts it on the grip's first frame.
@@ -1543,7 +1647,9 @@ the mat check, and the Push apart and Lift buttons of the validation report; it 
 UI-thread solver, writable), `23-windowlane`
 (`windowlane.js`: the WINDOWS lane; no core patch), `24-mscript` (`mscript-poses.js`, `mscript-core.js`, `mscript.js`:
 the Script panel; no core patch), `25-wheelzoom` (no extension: the wheel zoom of the timeline and the Curves tab
-follows the wheel distance instead of a fixed 15 % per event), `30-history`, `40-drivers`, `50-notifies` (which covers
+follows the wheel distance instead of a fixed 15 % per event), `26-jointgizmo` (`jointgizmo.js`: every joint selectable and
+the translate / rotate / combined gizmo; the SCENE tree takes the joints and the inspector title names a selected joint,
+and `Io`, the key command K, is made writable), `30-history`, `40-drivers`, `50-notifies` (which covers
 `notifies.js` and `fbx-roundtrip.js`; it makes Quick Load `uo` and Insert `qx` writable) and `60-timing`. Each module
 default-exports `{ extensions, internals, writable, patches, workerPatches, needs, workerNeeds }`; all fields are
 optional and have the formats of the lists in `build.mjs`.
@@ -1587,7 +1693,7 @@ time do not share a browser.
 | `checks_footlock` | Foot lock: a drifting foot on the mannequin (detection, list, timeline rows, Apply holds it within 0.5 cm), a kneeling knee and a posted hand, ranges cut around existing pins and no duplicate pins, one undo step with exact undo and redo, Remove, mirror, the section and the timeline bars with real mouse and keys, 30 fps, settings after a reload, Knee Tap on SK_Male; screenshots in `MOTION_WORK/footlock` | 9480 | `MOTION_ONLY=<regexp>` | 84 |
 | `checks_matcheck` | Mat check: knees and an elbow below the mat reported with the frames and depths worked out from `api.probe` and the body radii, the metadata, the viewport marks, the visible errors and the status bar, a clip without such poses (feet of a standing pose on the mat); Push apart on an intersection and Lift on a knee: the range cleared, one additive track with its keys and weight curve, one undo step, exact undo and redo; the report buttons with real mouse clicks; screenshots of the report and of the viewport before and after (in `MOTION_WORK/matcheck`) | 9485 | `MOTION_ONLY=<regexp>` | 24 |
 | `checks_windowlane` | WINDOWS lane on the library clips Knee Tap Left Success and Fail, with real mouse and keyboard at 1680×1000: the rows, their order and pixels, the replaced NOTIFIES row, cursors, click selection shared with the notify card, moving and resizing windows by dragging, adding with a double-click, sweet spots kept inside their windows, Esc and Ctrl+Z during a drag, Delete, undo and redo exact, the lane against `api.notifies()`, the cards, the sidecar and the export, an edit in the card, `api.windows`; screenshots in `MOTION_WORK/windowlane` | 9490 | | 46 |
-
+| `checks_jointgizmo` | Joints and the gizmo, with real mouse and keyboard at 1680×1000: every joint listed for both wrestlers and in the SCENE tree; a click on each of the 16 joints of A and of B (also while the other wrestler is selected), the joints of the other wrestler shown on hover, the Controls switch, a click in the SCENE tree (inspector title, FK BONES, one marked leaf), a stock handle as before; ring drags of the shoulder and the hip in IK (hand and foot orbit the joint within 0.05 cm, bone lengths exact, one undo step "Joint", the foot yaw), bends of the elbow and the knee (the joint stays); the elbow moved with a pinned hand (the hand within 0.5 cm, swivel only), a refused elbow turn and a swivel-only shoulder turn with the hand held; elbow, shoulder (clavicle), hip (pelvis) and knee moved; FK writes `fk.<bone>.rot` (shoulder, elbow, hip, knee, the Hand of an arm in FK) and FK BONES follows; each spine bone, the neck and the clavicles turned with hands and feet on their targets, Pelvis, Chest and Head as before, K on a joint; the toggles (lower-left corner, combined gizmo, the pointer choosing ring or arrow, real drags of both, never both off, localStorage, kept after a reload); W, E, Shift+W, Shift+E; undo and redo exact; Hand, Pelvis, Head, Foot and Root as before; the Auto Key rules; screenshots in `MOTION_WORK/jointgizmo` | 10600 | `MOTION_ONLY=<regexp>` | 84 |
 | `checks_mscript` | Script panel, with real mouse and keyboard at 1680×1000: S opens it on the decompiled clip and gives it the viewport's width; the block at the playhead and a click on a line number; typing applies one undo step "Script" and undo shows the clip again; an error on its line (status, underline, tooltip) leaves the project alone; completion with Tab, targets after `snapTo(`, Esc; parameter hints that follow the parameter, with units; a hover tooltip; a typed grip captured; the Relative view compiles to the same clip; live updates after an edit elsewhere, undo, timing and Quick Load; the kinematic checks (an unreachable push, a push too fast, a step with and without the weight shift, a lift of the only support, an impulse clamped at a joint limit), each on its line; screenshots in `MOTION_WORK/mscript` | 9495 | | 25 |
 
 `tools/tests/mscript_roundtrip.mjs` (not in `run_all`; port 10320) checks the round trip of the library: 110 projects
@@ -1610,9 +1716,10 @@ it still compares the whole lists of the worker and of the UI thread.
 - The clip and pose libraries of two open tabs can overwrite each other's additions.
 - Insert uses the stock insert of 1.0 for the base channels. It can still change the cubic segments next to the
   insert point (about 2.6° in a probe); tracks and driver groups keep their values there.
-- FK channels have no gizmo and do not appear in the Curves tab. The inspector offers the FK **Offset** only for the
-  root, the pelvis and bones without a parent; other bones get `fk.<bone>.pos` through tracks, drivers, the API or
-  the residual fit.
+- FK rotations have a gizmo only through the joints of the viewport (the trunk bones, the toes, and the limb bones in
+  FK); the fingers have none, FK offsets (`fk.<bone>.pos`) have none, and FK channels do not appear in the Curves tab.
+  The inspector offers the FK **Offset** only for the root, the pelvis and bones without a parent; other bones get
+  `fk.<bone>.pos` through tracks, drivers, the API or the residual fit.
 - The Curves tab edits the base layer only; with an active track it warns instead of editing the track.
 - Composited channels are sampled per integer frame and are linear in between, so a scrub between frames can differ
   slightly from a pure spline.
@@ -1628,6 +1735,26 @@ it still compares the whole lists of the worker and of the UI thread.
 - A project file (`.motion.json`) carries no rig scale. Quick Load of a library project onto SK_Male therefore scales
   its distances as if it had been made on the built-in character (A at z -69.4 instead of -70, about 0.6 cm on every
   position channel); **Open** keeps them as they are, and the FBX files of the library carry the scale of their rig.
+
+**Joints and the gizmo**
+
+- The foot control has a yaw and a heel lift only. A leg turned about the hip turns the foot about the vertical with it
+  and keeps the heel lift; the foot does not pitch or roll with the shin, and a knee bend does not pitch it.
+- With IK ↔ FK between 1 and 99 the IK rules apply to the targets; the limb on screen is a blend of the two poses, so it
+  follows the drag only in part.
+- When Body Follow is driven by the limb that is dragged, moving its target moves the trunk as well, so the hand or foot
+  orbits a shoulder or hip that itself moves. The bone lengths stay exact.
+- With an active track the drag writes the track (as every control does). The swivel is corrected on the solved
+  composite; `fk.<bone>.rot` is computed from the layer value, which is exact on the base layer and for override tracks
+  at full weight.
+- The knee swivel stops at ±120°, so a hip turn beyond it leaves the knee at the limit. Moving the shoulder keeps the
+  clavicle's length, so the part of the drag along the clavicle is dropped.
+- In combined mode the free-rotation ball at the centre of the rotate gizmo lies under the translate centre and cannot
+  be taken; use rotate only for it. Esc does not cancel a gizmo drag (as before).
+- Joint handles are picked on screen (10 px). Where two joints of a pose fall on the same pixel, the joint of the
+  selected wrestler wins; turn the view to reach the other.
+- A joint drag of an IK limb solves the frame on the UI thread two to six times per pointer move.
+- The Hand of an arm in pure FK is moved by its IK target, which the arm ignores until IK ↔ FK goes below 100.
 
 **Chain drawer**
 
