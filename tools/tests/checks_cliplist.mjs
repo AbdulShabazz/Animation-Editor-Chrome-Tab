@@ -34,7 +34,9 @@ const reload = async p => {
 };
 try {
   const p = await b.newPage();
-  await p.waitFor('window.__editor && window.__editor.api');
+  // the stored list is put back on start (MotionEditorClipList.ready); entries added before that would be replaced
+  await p.waitFor('window.__editor && window.__editor.api && window.MotionEditorClipList && window.MotionEditorClipList.ready');
+  await p.eval('window.MotionEditorClipList.ready');
 
   // ---- remove buttons
   // a saved clip and two imported clips (the Import button puts files into the same list as these)

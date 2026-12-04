@@ -98,6 +98,34 @@ place the receiving wrestler has on frame 0, as before. An entry imported by an 
 for the selected wrestler, is turned the same way when it is quick-loaded or inserted (the entry in the list stays as
 it is); import the file again to have it on the wrestler of its name.
 
+**Drag and drop.** Files dragged from the file explorer can be dropped anywhere on the editor: the viewport, the
+timeline, the panels, the top bar or the status bar. While files are over the window, an outline reads **Drop to Quick
+Load**. A drop opens FBX, GLB, glTF and Motion Editor JSON files:
+
+1. The files are imported exactly as **Import** imports them, by the rule of the file name above, and join the clip
+   list. They are kept for the next reload, and the last one is selected.
+2. The first animation of each file is quick-loaded, one file per wrestler. A pair such as `S_NEUTRAL_A.fbx` with
+   `S_NEUTRAL_B.fbx` loads A and B together, and a Motion Editor clip JSON loads every wrestler it holds. A further file
+   for a wrestler that the drop has already filled, and the further takes of a file with several animations, are only
+   added to the list; a message names them.
+3. Everything one drop loads is one undo step. The timeline takes the length of the longest clip. When the two clips of
+   a pair have different names that end on their wrestlers (the fitted Unreal files `S_NEUTRAL_A`, `S_NEUTRAL_B`), the
+   timeline is named after the pair (`S_NEUTRAL`), so exports are named as the pair again.
+
+A **project file** (`.motion.json` as **Save** writes it, with `"app": "MotionEditor"`) is opened as **Open** opens it:
+the whole project with its own frame rate, length, keys, layers and characters, unscaled, as one undo step. It is not
+converted to the timeline's frame rate and not scaled to the loaded rig. It joins the clip list as an entry tagged
+**project**, kept for the next reload; Quick Load of that entry (its play button, **+ Quick Load** or a double-click)
+opens the project again in the same way, while **Open Copy**, **Insert** and the chain drawer use it as a clip. Any other
+files of the same drop are only added to the list. (A project file added with **Import** is still listed as a clip.)
+
+Other files are refused with a message, and so is a folder (connect a folder with the folder button of the Animations
+panel instead). An FBX or GLB without animation, such as `Characters/SK_Male.fbx`, is not a clip: the message points
+to **Rig > Import character…**. A JSON file that is not a Motion Editor project or clip (a `.notifies.json` sidecar)
+gives the message of **Import**. A drop made while an earlier drop is still being read is refused with a message. Drags
+that carry no files, such as the cards of the chain drawer, are not affected. **Import** still opens the file picker and
+only imports.
+
 **The chain drawer.** A clip of the game ends on a position (for example TOP or NEUTRAL) on which the next clip
 begins. The chain drawer plays several animations of the clip list one after another in the viewport, so a chain can
 be watched without loading anything into the timeline.
@@ -248,6 +276,7 @@ holds the Web Lock `motion-editor.tab.<id>`.
 | `editor/ext/ext-1.1.js` | source | Markers, mirror, clone, the shared clipboard and the automation API. |
 | `editor/ext/core-1.2.js` | source | The 1.2 foundation (global `EXT12`): data model, FK, the compile pipeline, the revision counter, tabs, timeline lanes, the selection owner and the shared store. |
 | `editor/ext/cliplist.js` | source | The clip list across a reload: the imported files and the connected folder are kept in IndexedDB and put back on start; Reconnect and Forget for a folder that needs access again. The rule of the wrestler of a file name (`nameTail`, `wrestlerOf`), shared by Import, Quick Load and the chain drawer. |
+| `editor/ext/dropload.js` | source | Drag and drop of animation files anywhere on the editor: the outline while files are over the window; the dropped files are imported as **Import** imports them and quick-loaded, one file per wrestler, as one undo step; a project file is opened as **Open** opens it. `window.MotionEditorDrop.open(files)` does what a drop does. |
 | `editor/ext/anchor.js` | source | The floor anchor: a handle on the mat behind each wrestler that moves and turns the whole wrestler, holds or re-pins its contact pins, and is never saved or exported. |
 | `editor/ext/chain.js` | source | The chain drawer above the timeline: cards copied from the clip list, drag and drop, the context menu, the preview of the cards one after another in the viewport, and the seam hints (badges, hint panel, outline). |
 | `editor/ext/footlock.js` | source | Foot lock: planted feet, knees and hands found from the solved pose, the FOOT LOCK section of the Contacts tab, its timeline rows and the mat pins it makes. |
@@ -1649,7 +1678,10 @@ UI-thread solver, writable), `23-windowlane`
 the Script panel; no core patch), `25-wheelzoom` (no extension: the wheel zoom of the timeline and the Curves tab
 follows the wheel distance instead of a fixed 15 % per event), `26-jointgizmo` (`jointgizmo.js`: every joint selectable and
 the translate / rotate / combined gizmo; the SCENE tree takes the joints and the inspector title names a selected joint,
-and `Io`, the key command K, is made writable), `30-history`, `40-drivers`, `50-notifies` (which covers
+and `Io`, the key command K, is made writable), `27-dropload` (`dropload.js`: drag and drop of files; the import of
+the Animations panel takes the dropped files and returns what it read, and the panel publishes
+`MotionEditor.animationsPanel` with `importFiles`, `select` and `keyEvery`; **Open** of the top bar takes a dropped
+project file and is published as `MotionEditor.openProject(file)`; a list entry with `project` is tagged **project**), `30-history`, `40-drivers`, `50-notifies` (which covers
 `notifies.js` and `fbx-roundtrip.js`; it makes Quick Load `uo` and Insert `qx` writable) and `60-timing`. Each module
 default-exports `{ extensions, internals, writable, patches, workerPatches, needs, workerNeeds }`; all fields are
 optional and have the formats of the lists in `build.mjs`.
@@ -1688,6 +1720,7 @@ time do not share a browser.
 | `checks_timing` | Clip timing: defaults, Keep duration and Keep frame numbers, Extend, cut and Retime, collisions, undo, errors, export at 25, 30 and 7 fps (FBX key times, metadata, sidecar), Bake & Export, Unreal sample rate (mock), the panel with real mouse and keyboard at 1680×1000 and 1440×900 | 9705 | `MOTION_ONLY=<regexp>`, `PYTHON` (default `python3`) | 89 |
 | `checks_cliplist` | Clip list: a remove button on every entry, saved clips, imported files, hidden presets kept after a reload, **Show hidden presets**, Quick Load afterwards; Import of two FBX files kept after a reload, a removal kept, a connected folder listed again after a reload, Reconnect and Forget (with the origin private file system in place of the folder picker) | 9465 | | 21 |
 | `checks_quickload` | Quick Load of the files of one wrestler, on SK_Male with the game idles NEUTRAL and TOP (male), both the 60 fps editor FBX and the `original 30 fps` Unreal FBX: the rule of the file name; `_B` then `_A` and `_A` then `_B` with A and with B selected, from Import and from a connected folder (origin private file system), with the play button and **+ Quick Load**: both wrestlers on every joint as in the pair project (pelvises, places), one undo step per Quick Load (undo and redo exact), the message; the chain drawer reads the same wrestlers; the pair project unchanged; a clip of one wrestler on the other wrestler turned into its place (restored, fitted with changed curves, an entry imported by an earlier version on Quick Load and Insert), a file without editor data keeping the place of the receiving wrestler; screenshots in `MOTION_WORK/quickload` | 9467 | | 87 |
+| `checks_dropload` | Drag and drop, on SK_Male with the game idles NEUTRAL and TOP (male): a real drag through Chrome (DevTools `Input.dispatchDragEvent` with the files on disk) shows the outline, and the drop of `S_NEUTRAL_A.fbx` + `S_NEUTRAL_B.fbx` loads both wrestlers on every joint as in the pair project as one undo step (undo and redo exact), lists both files for their wrestlers, selects the last, shows the Animations list and stores the list for a reload; drops on eight parts of the window (top bar, SCENE tree, clip list, viewport, chain drawer, timeline, inspector, status bar); the `original 30 fps` pair (fitted) named after the pair; a project file opened as **Open** opens it (its 60 fps, length and keys unchanged over a 30 fps timeline, unscaled on SK_Male, one undo step, undo exact), listed and selected as a stored **project** entry whose Quick Load opens it again, alone and with an FBX (only listed); a clip JSON quick-loaded; a second file for a wrestler only listed, a text file refused, a `.notifies.json` reported; an FBX without animation (SK_Female) and other files change nothing; a drag without files left alone; the outline going away; a drop during a drop refused; **Import** unchanged; no console errors; screenshot in `MOTION_WORK/dropload` | 9469 | | 24 |
 | `checks_anchor` | Floor anchor: placement, the Anchor button, contact sheets without it, the Auto Key rules, held pins (move and turn), released pins and their storage on release (move, turn, grips), Esc and interruptions, undo and redo, the whole clip (Alt), tracks, real mouse and keyboard (hover, drag of the disc and the ring, held then released pins, Esc, Ctrl, Alt, the other wrestler, orbit beside it), and that nothing of it is saved or exported (project, bundle files and ZIP, `api.exportClip`, compared with the same motion made without the anchor) | 9470 | `MOTION_ONLY=<regexp>` | 81 |
 | `checks_chain` | Chain drawer, with real mouse and keyboard: docked above the timeline without covering it; opened, resized, kept within its limits, collapsed (drag, click, double-click) and its height remembered; entries dragged onto the handle and between cards, Ctrl+click, cards moved, removed and cleared, Esc cancelling a drag; a preview of presets, an FBX pair for A and B (one card), folder files and an unreadable file (skipped); the card and frame shown at given times compared with Quick Load in the timeline; the end, Loop, Esc and Stop; the tab unchanged afterwards (project, frame, selection, tab, undo history, autosave, library, no storage writes); cards and entries independent both ways; the context menu and Return to Quick Load (a folder card, a removed saved clip and a pair card, no duplicate for a listed entry, kept after a reload); seam hints: clean seams without a badge, badges of cuts, the hint panel (open, close, words and suggestions), the seam view and its outline, the outline before a cut in time, the switch, the gaps against Quick Load of both cards, and nothing changed or stored but the switch | 9475 | | 100 |
 | `checks_footlock` | Foot lock: a drifting foot on the mannequin (detection, list, timeline rows, Apply holds it within 0.5 cm), a kneeling knee and a posted hand, ranges cut around existing pins and no duplicate pins, one undo step with exact undo and redo, Remove, mirror, the section and the timeline bars with real mouse and keys, 30 fps, settings after a reload, Knee Tap on SK_Male; screenshots in `MOTION_WORK/footlock` | 9480 | `MOTION_ONLY=<regexp>` | 84 |
