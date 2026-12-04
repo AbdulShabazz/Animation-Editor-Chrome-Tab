@@ -74,6 +74,13 @@ export const TREE = [
         ...['GuardHigh', 'GuardLow', 'ReachLowL', 'ReachLowR', 'ReachHighL', 'ReachHighR'].map(k => e(`Hands ${k.replace(/([A-Z])/g, ' $1').trim()}`, '', `Hands${k}`, C, '', { extra: true })),
         ...['RightLead', 'Square'].flatMap(st => ['F', 'B', 'L', 'R'].map(d => e(`Step ${st.replace(/([A-Z])/g, ' $1').trim()} ${d}`, '', `Step${st}${d}`, C, '', { extra: true }))),
       ],
+    }, {
+      // Position idles of the library (2026-12-04): positions that clips end on and the game has no idle for
+      series: 'Position idles', note: 'Idles of the positions that clips end on and the game has no idle for (those the game has are under Game originals / Position idles): 1.2 s loops, one breath.',
+      entries: [
+        e('PARTERRE', '', 'PARTERRE', C, '', { extra: true }),
+        e('TOP_RIGHT_SIDE', '', 'TOP_RIGHT_SIDE', C, '', { extra: true }),
+      ],
     }],
   },
   {

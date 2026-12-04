@@ -195,7 +195,9 @@ function arms(s, other) {
       // clip that starts or ends on TOP is the game's idle on the female rig too (2026-12-01).
       // Between the start and the end a free hand stops at 0.97 of the arm (2026-12-03): the curves between two nearly
       // straight arms otherwise pass a centimetre beyond reach on the frames between the keys (the export validates every frame).
-      const rf = !s.atEnd ? .97 : p.reach == null ? .985 : typeof p.reach === 'number' ? p.reach : (p.reach[rig.sex] ?? .985);
+      // p.keepReach: a key in between that keeps the start and end reach (the breath of a position idle, which must not
+      // pull a straight arm in)
+      const rf = !s.atEnd && !p.keepReach ? .97 : p.reach == null ? .985 : typeof p.reach === 'number' ? p.reach : (p.reach[rig.sex] ?? .985);
       const reach = (rig.arm[0] + rig.arm[1]) * rf, dist = len(sub(T, sh));
       if (dist > reach) { s.clamped = (s.clamped || []).concat(`${sd === "l" ? "left" : "right"} hand ${(dist - reach).toFixed(0)} cm`); T = add(sh, mul(sub(T, sh), reach / dist)); }
     }

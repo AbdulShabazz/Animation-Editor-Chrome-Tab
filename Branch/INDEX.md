@@ -7,7 +7,7 @@ Each sex folder holds `<clip>_A.fbx` (the wrestler who performs the technique), 
 Status: **existing** = the clip was in the set and was re-exported; **new** = written for the branch; **MISSING** = no clip yet.
 "Ends on" is the position of the last frame. It is bold where it differs from the position that the parenthesis of the PNG asks for.
 
-Entries: 753 (341 of the PNG, 412 further clips of the set). Existing: 338. New: 415. Missing: 0. Exported: 753. End position differs from the PNG: 51. Winner not on top: 0.
+Entries: 757 (341 of the PNG, 416 further clips of the set). Existing: 338. New: 419. Missing: 0. Exported: 757. End position differs from the PNG: 51. Winner not on top: 0.
 "Winner" is who wins the hold: A performs the named technique, so Success is A and Fail is B. Where Fail and Success of a move lead to the same place, the winner must end on top; **not on top** marks the clips that break this.
 
 
@@ -72,6 +72,15 @@ What a wrestler shows in the neutral stance: the cues from which the entries fro
 | Step Square B *(not in the PNG)* |  | `N_StepSquareB` | new | 0.83 | CUE_SQUARE_UPRIGHT |  |
 | Step Square L *(not in the PNG)* |  | `N_StepSquareL` | new | 0.83 | CUE_SQUARE_UPRIGHT |  |
 | Step Square R *(not in the PNG)* |  | `N_StepSquareR` | new | 0.83 | CUE_SQUARE_UPRIGHT |  |
+
+### Match Flow / Position idles
+
+Idles of the positions that clips end on and the game has no idle for (those the game has are under Game originals / Position idles): 1.2 s loops, one breath.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| PARTERRE *(not in the PNG)* |  | `S_PARTERRE` | new | 1.20 | PARTERRE |  |
+| TOP_RIGHT_SIDE *(not in the PNG)* |  | `S_TOP_RIGHT_SIDE` | new | 1.20 | TOP_RIGHT_SIDE |  |
 
 ## Mat Return Series
 
@@ -1025,6 +1034,8 @@ Leads to: Front Headlock Series, Head Chancery Series.
 | ↳ Near Cradle Near Fall 2 Points (mirror image) *(not in the PNG)* |  | `T_NearCradleNearFall2_Mirror` | new | 2.50 | CRADLE_PIN |  |
 | ↳ Near Cradle Near Fall 3 Points (mirror image) *(not in the PNG)* |  | `T_NearCradleNearFall3_Mirror` | new | 1.00 | CRADLE_PIN |  |
 | ↳ Near Cradle Near Fall 4 Points (mirror image) *(not in the PNG)* |  | `T_NearCradleNearFall4_Mirror` | new | 1.00 | CRADLE_PIN |  |
+| ↳ Par terre position idle (loop) (mirror image) *(not in the PNG)* |  | `S_PARTERRE_Mirror` | new | 1.20 | PARTERRE |  |
+| ↳ Top / down position idle, top wrestler on the right side (loop) (mirror image) *(not in the PNG)* |  | `S_TOP_RIGHT_SIDE_Mirror` | new | 1.20 | TOP_RIGHT_SIDE |  |
 | ↳ Escape a leg (mirror image) *(not in the PNG)* |  | `T_EscapeALeg_Mirror` | new | 2.27 | TOP (A bottom) |  |
 | ↳ Escape legs (mirror image) Success *(not in the PNG)* |  | `T_EscapeLegs_Mirror_S` | new | 2.27 | TOP (A bottom) | A |
 | ↳ Escape legs (mirror image) Fail *(not in the PNG)* |  | `T_EscapeLegs_Mirror_F` | new | 2.07 | LEGS_RIDE (A bottom) | B |

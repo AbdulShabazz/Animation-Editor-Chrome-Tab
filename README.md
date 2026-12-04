@@ -1972,6 +1972,24 @@ This was checked on the FBX curves: root translation 0 throughout, pelvis X and 
 `L_Idle`. `manifest.json` marks them `solo: true`. The import script brings each one in as a single sequence named
 like the clip. B stands still on his mark in the editor projects and is not exported.
 
+### Position idles of the library (2026-12-04)
+
+Mr Shabazz: "These require idles (1s-1.5s)". Two positions that clips end on had no idle of their own, unlike the
+game's eight under `Game originals/Position idles/`. `Branch/Match Flow/Position idles/` now holds one for each,
+from `moves/br_idles/PositionIdles.mjs`:
+- `S_PARTERRE`: the par terre down position, where the Par Terre and Lift Series clips end;
+- `S_TOP_RIGHT_SIDE`: the referee's position with the top wrestler on the bottom wrestler's right side, where the
+  Top / Down starts from the right end.
+
+Each is a paired loop of 1.2 s, male and female, that starts and ends exactly on the position, with one breath and
+nothing else. The breath key keeps the start's reach (`keepReach`), so straight arms stay where they are. A clip that
+ends on a position with the roles exchanged, "(A bottom)", plays the same idle with the characters exchanged, as the
+game does with `S_TOP`. The mirror images in `Mirror images/` serve the Left clips.
+
+Checked on all joints with the editor's probe: every clip that starts or ends on either position, authored and
+mirrored, both sexes, matches the idle (or its mirror image) within 0.5 cm. Covering the Hips (par terre) and the
+Leg Lace Fail needed `reseat` on their last key so that the end grips seat afresh.
+
 ### Anim Notifies of every clip
 
 | Notify track | Name | Where | For |

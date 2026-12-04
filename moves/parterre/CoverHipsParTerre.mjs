@@ -36,7 +36,7 @@ export default single({
     [19, null, B_FLAT, { ease: 'out' }],
     [22, A_SETTLE, null],
     [25, null, B_PUSH],
-    [30, PT_A, PT_B, { ease: 'out' }],
+    [30, PT_A, PT_B, { ease: 'out', reseat: true }],
   ],
   marks: [[6, 'Chest on the hips', 'event'], [19, 'Flat', 'event']],
 });

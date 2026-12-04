@@ -88,7 +88,7 @@ export default move({
     [43, null, b43, { ease: 'out' }],
     [47, PT_A, null, { ease: 'out' }],
     [50, null, PT_B, { ease: 'out' }],
-    [62, PT_A, PT_B],
+    [62, PT_A, PT_B, { reseat: true }],
   ],
   marks: { setup: [[9, 'Slide']], success: [[24, 'Grip'], [30, 'Lock'], [35, 'Control']], defense: [[23, 'Break'], [29, 'Knees'], [37, 'Cover']] },
 });
