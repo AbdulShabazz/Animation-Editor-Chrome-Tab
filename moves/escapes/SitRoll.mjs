@@ -1,9 +1,13 @@
 // Sit out and roll (right): A sits out to the hips; B follows and reaches the right arm over A's right shoulder to
 // drag him back, and A clamps that arm to his chest with both hands. Follow-through: A drops the right shoulder and
-// rolls through to the right under B, who is pulled over the top onto his back; A turns in chest to chest (near fall).
+// rolls through to the right under B, who is pulled over the top onto his back; A turns in chest to chest and B, who
+// lands with the near shoulder still turned up, is pressed flat once (near fall).
 // Defense: B posts the free left hand wide and sprawls the hips back, the roll stalls on A's shoulder and B covers.
+// Calmed 2026-12-03 (no bridge after B lands and no rise of A's hips with it: B keeps a shoulder up and is pressed flat
+// in one motion, his feet planted where NEARFALL has them; A's hips do not rise as he sits through; in the defense B's
+// feet come back from the sprawl in one step each, without the shuffle on the cover).
 import { move, D, O } from '../../tools/dsl.mjs';
-import { PA, PB, BRIDGE_A, BRIDGE_B } from '../../tools/poses_base.mjs';
+import { PA, PB } from '../../tools/poses_base.mjs';
 import { W, A0, B0, BOT_A, RIDE_B } from './poses.mjs';
 
 const WAIST = O('spine_01', [-8, 13, -8]), ELBOW = O('upperarm_l', [-4, -2, -14]);
@@ -24,7 +28,7 @@ const B_SIT = W(B_FOLLOW, { base: [12, 2], yaw: 178, pel: [0, 0, 52], pitch: 40,
 
 // ---- follow-through
 // the right shoulder drops back to the mat; B's weight comes over the top on the trapped arm
-const A_BACK = W(A_SIT, { base: [-26, 24], yaw: 45, pel: [0, 0, 22], pitch: 78, twist: 150, spine: 20, head: 14, wfL: [-66, -2, 34], wfR: [-72, 20, 26], fpL: -20, fpR: -20, wfyL: 225, wfyR: 225, kL: [-0.4, 0.2, 1], kR: [-0.4, -0.2, 1] });
+const A_BACK = W(A_SIT, { base: [-26, 24], yaw: 45, pel: [0, 0, 20], pitch: 78, twist: 150, spine: 20, head: 14, wfL: [-66, -2, 34], wfR: [-72, 20, 26], fpL: -20, fpR: -20, wfyL: 225, wfyR: 225, kL: [-0.4, 0.2, 1], kR: [-0.4, -0.2, 1] });
 const B_OVER1 = D(B0, { base: [6, -14], yaw: 110, pel: [0, 0, 55], pitch: 68, twist: 36, spine: 16, head: -14, hyaw: 0, hR: OVER, eR: [0, -1, 0.5], hL: [34, 22, 42], fL: [-40, 18, 12], fR: [-40, -14, 12], fpL: -70, fpR: -70, fyL: 12, fyR: -12,
   kL: [1, 0.3, -0.6], kR: [1, -0.3, -0.6] });
 // A is through underneath and on his right side; B goes over the shoulder onto his back
@@ -34,7 +38,8 @@ const B_OVER2 = D(B0, { base: [2, -4], yaw: 42, pel: [0, 0, 28], pitch: 80, twis
 const A_CROSS = D(PA, { base: [18, 64], yaw: -34, pel: [0, 0, 38], pitch: 66, twist: 36, spine: 12, head: -20, hL: CLAMP_L, hR: CLAMP_R, fL: [-56, 22, 13], fR: [-52, -24, 13], fpL: -50, fpR: -50 });
 // A turns in on top, chest across the chest
 const A_TOP1 = D(PA, { base: [31, 62], yaw: -72, pel: [0, 0, 33], pitch: 76, twist: 14, spine: 12, head: -24 });
-const B_BACK1 = D(PB, { base: [0, -1], yaw: 10, pel: [0, 0, 18], pitch: 86, twist: 170 });
+// B lands on his back where NEARFALL has him, the near shoulder still turned up off the mat (not flat until the end)
+const B_BACK1 = D(PB, { pel: [0, 0, 18], pitch: 86, twist: 160 });
 
 // ---- defense
 // B posts the left hand wide past A's shoulder and sprawls the hips back; the roll has nothing to pull over
@@ -43,7 +48,7 @@ const B_POST = W(B_SIT, { base: [18, -4], yaw: 170, pel: [0, 0, 42], pitch: 70, 
   kR: [0.5, -0.2, -0.9] });
 // the arm is ripped free; A is left on the hip and B comes back onto the hips
 const A_STUCK = W(A_SIT, { base: [-32, 16], yaw: 150, pel: [0, 0, 22], pitch: 34, roll: 14, spine: 22, head: -10, hR: [34, -22, 14], hL: [36, 14, 30], wfL: [-70, -4, 14], wfR: [-74, 28, 13], fpL: 0, fpR: 0 });
-const B_FREE = W(B_SIT, { base: [10, -14], yaw: 168, pel: [0, 0, 52], pitch: 60, spine: 20, head: -34, hyaw: 0, hR: O('spine_01', [-6, 10, 4], { name: 'Right arm over the hips' }), hL: [48, 22, 34], wfL: [-10, -44, 14], wfR: [46, -18, 11] });
+const B_FREE = W(B_SIT, { base: [10, -14], yaw: 168, pel: [0, 0, 52], pitch: 60, spine: 20, head: -34, hyaw: 0, hR: O('spine_01', [-6, 10, 4], { name: 'Right arm over the hips' }), hL: [48, 22, 34], wfL: [-7, -48, 14], wfR: [42, -25, 11] });
 const A_REBASE = W(A0, { base: [-26, 4], yaw: 178, pel: [0, 0, 40], pitch: 80, spine: 4, head: -22, wfL: [10, -16, 12], wfR: [10, 16, 12] });
 const B_COVER = W(B0, { base: [4, -19], pel: [0, 0, 57], pitch: 60, hR: WAIST, hL: ELBOW });
 
@@ -61,7 +66,6 @@ export default move({
     [22, A_SIDE, B_OVER2],
     [25, A_CROSS, null],
     [28, A_TOP1, B_BACK1, { easeB: 'out' }],
-    [35, BRIDGE_A, BRIDGE_B],
     [43, PA, PB, { ease: 'out', reseat: true }],
   ],
   defense: [

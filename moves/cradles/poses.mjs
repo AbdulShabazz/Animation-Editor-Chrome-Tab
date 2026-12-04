@@ -61,3 +61,39 @@ export const cradleLock = (b, knee = 'calf_l', d = [0, 0, 0], elbows = {}) => {
   return { hL: onAt(b, 'neck_01', plus(at, [3, 0, 0]), { name: 'Left arm around the head, hands locked' }),
     hR: onAt(b, knee, plus(at, [-3, 0, 0]), { name: 'Right arm behind the knee, hands locked' }), eL: [0.5, 0.8, -0.3], eR: [-0.5, -0.5, 0.7], ...elbows };
 };
+
+// ---------------------------------------------------------------- calm (2026-12-03)
+/** The pair-space [x, y, z] of a pose's numeric hand or foot target (the inverse of loc). */
+export const world = (o, v) => { const y = (o.yaw || 0) * RAD, c = Math.cos(y), s = Math.sin(y);
+  return [+(o.base[0] + v[0] * c - v[1] * s).toFixed(1), +(o.base[1] + v[0] * s + v[1] * c).toFixed(1), v[2]]; };
+/** `to` standing on the feet of `from`: the same places on the mat, foot yaw and pitch, so the feet stay planted between them. */
+export const sameFeet = (to, from) => {
+  const q = { ...to };
+  for (const sd of ['L', 'R']) {
+    q['f' + sd] = loc(to, world(from, from['f' + sd]));
+    const fy = (from.yaw || 0) + (from['fy' + sd] ?? (sd === 'L' ? 12 : -12)) - (to.yaw || 0);
+    q['fy' + sd] = Math.round(((fy % 360) + 540) % 360 - 180);
+    if (from['fp' + sd] !== undefined) q['fp' + sd] = from['fp' + sd];
+  }
+  return q;
+};
+/** The tail of the late cradles (tailKeys() of ./_late.mjs, passed in), calmed: B comes out of the roll on the knees at the
+ *  height of the exposure instead of rising high on the elbow and dropping again (a bounce), and every foot moves once
+ *  between its plants: A's feet stay where they land on the back through the bridge and go straight to the base; B's knees
+ *  stay where he takes the exposure through the bridge, go once to the near side and once into the ride. */
+export function calmTail(tk) {
+  const [[f0, aOver, bUnder], [f1, aBack, bElbow, o1], [f2, aNfx, bTop0, o2], [f3, aBridge, bRide, o3], [f4, aTurn, bFollow, o4], [f5, aPush, bHip, o5], [f6, aBase, bRide2, o6], [f7, aEnd, bEnd, o7]] = tk;
+  const bTop = D(bTop0, { pel: [0, 0, 34] });
+  // the feet are still coming down on f1 (8 cm above the plants), so that they do not slide on past them
+  const up = p => ({ ...p, fL: [p.fL[0], p.fL[1], p.fL[2] + 8], fR: [p.fR[0], p.fR[1], p.fR[2] + 8] });
+  return [
+    [f0, aOver, { ...bUnder, fR: [bUnder.fR[0], bUnder.fR[1], 22] }],   // B's right foot clear of the mat as he rolls out
+    [f1, up(sameFeet(aBack, aNfx)), up(sameFeet(D(bElbow, { pel: [0, 0, 36] }), bTop)), o1],
+    [f2, aNfx, bTop, o2],
+    [f3, sameFeet(aBridge, aNfx), sameFeet(bRide, bTop), o3],
+    [f4, aTurn, sameFeet(bFollow, bHip), o4],
+    [f5, sameFeet(aPush, aBase), bHip, o5],
+    [f6, aBase, sameFeet(bRide2, bEnd), o6],
+    [f7, aEnd, bEnd, o7],
+  ].map(k => (k[3] ? k : k.slice(0, 3)));
+}

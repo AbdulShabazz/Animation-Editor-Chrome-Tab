@@ -1,12 +1,14 @@
 // Knee-drop single (right): A switches his lead with a hop so the right foot is forward, and when B steps in to
 // tie up he drives off the back foot and drops the right knee to the mat on the penetration step, head inside,
-// both hands behind B's left knee; he posts the trail foot, comes up off the knee with the leg and settles (SINGLE).
+// both hands behind B's left knee; he posts the trail foot and settles on the knee with the leg (SINGLE).
 // Defense: B throws both legs back, drives a crossface over the head and flattens A under a front headlock.
-import { move, O } from '../../tools/dsl.mjs';
+// Calmed 2026-12-03 (no hand flash on the switch; A stays on the knee instead of coming up off it and back down;
+// one settle key into each end position, then a hold; see CALM of tools/dsl.mjs).
+import { move, D, O } from '../../tools/dsl.mjs';
 import { NA, NB, SA, SB, state } from '../../tools/poses_base.mjs';
-import { W, toW, UNDER_POST, UNDER_REACH, nearGrip } from './poses.mjs';
+import { W, UNDER_POST, UNDER_REACH, nearGrip } from './poses.mjs';
 
-const [FHA, FHB] = state('FRONTHEAD', true), fha = toW(FHA), fhb = toW(FHB), sa = toW(SA), sb = toW(SB);
+const [FHA, FHB] = state('FRONTHEAD', true);
 const BR0 = [84, 17];
 const AL = [-78, 16], AR = [-60, -19, 13];                     // A after the switch: left foot back, right foot forward (then the right ankle with the knee down)
 const whiz = O('upperarm_r', [-4, 2, -12], { name: 'Whizzer over the right arm' });
@@ -17,9 +19,9 @@ export default move({
   id: 'KneeDropSingle', name: 'Knee-drop single', side: 'R', from: 'NEUTRAL', to: 'SINGLE', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
   setup: [
     [0, NA, NB],
-    // hop switch with the hands flashed high: the right foot comes forward, the left goes back; B's guard comes up and he steps in
-    [4, W({ at: [-70, 0, 75], pitch: 26, spine: 24, head: -34, wfL: [-66, 17, 19], wfR: [-72, -18, 19], hL: [40, 16, 100], hR: [40, -16, 100] }), null],
-    [5, null, W({ at: [66, 0, 73], yaw: 180, pitch: 28, spine: 25, head: -34, wfL: [48, -17, 19], wfR: BR0, hL: [40, 18, 100], hR: [40, -18, 102] })],
+    // hop switch: the right foot comes forward, the left goes back; B steps in
+    [4, W({ at: [-70, 0, 74], pitch: 28, spine: 24, head: -34, wfL: [-66, 17, 19], wfR: [-72, -18, 19], hL: [42, 16, 88], hR: [42, -16, 88] }), null],
+    [5, null, W({ at: [66, 0, 73], yaw: 180, pitch: 29, spine: 25, head: -34, wfL: [48, -17, 19], wfR: BR0, hL: [42, 16, 94], hR: [42, -16, 96] })],
     [7, W({ at: [-68, -2, 65], pitch: 40, spine: 20, head: -40, wfL: [-80, 17], wfR: [-62, -19], hL: [40, 16, 72], hR: [40, -14, 68] }), null, { ease: 'out' }],
     [9, null, W({ at: [57, 0, 72], yaw: 180, pitch: 31, spine: 25, head: -32, wfL: [34, -17], wfR: BR0, fpR: -15, hL: [46, 12, 96], hR: [48, -10, 98] })],
     // drive off the back foot under the reaching hands, the lead knee going down
@@ -35,10 +37,10 @@ export default move({
     // trail foot steps up; the knee is pulled in and B's foot starts to slide
     [20, W({ at: [-34, -6, 53], yaw: 0, pitch: 46, spine: 16, head: -38, wfL: [-46, 16, 22], ...kneeDown, fpR: -60, hR: SA.hR, hL: SA.hL }), null],
     [21, null, W({ at: [52, 3, 75], yaw: 182, pitch: 36, spine: 22, head: -24, wfL: [26, -15, 17], wfR: BR0, fpR: -25, hL: SB.hL, hR: SB.hR })],
-    // A comes up off the knee with the leg; B has to hop the back foot in
-    [25, W({ at: [-37, -5, 57], pitch: 40, spine: 18, head: -34, hyaw: -6, wfL: [-14, 14], wfR: [-68, -20, 17], fpR: -60, kR: [1, -0.1, -0.5], hR: SA.hR, hL: SA.hL }),
+    // the trail foot is planted; the knee is pulled in to the chest and B has to hop the back foot in
+    [25, W({ at: [-38, -5, 51], pitch: 39, spine: 19, head: -33, hyaw: -8, wfL: [-14, 14], wfR: [-68, -20, 15], fpR: -62, kR: [1, -0.1, -0.7], hR: SA.hR, hL: SA.hL }),
          W({ at: [47, 3, 81], yaw: 181, pitch: 34, spine: 24, head: -24, wfL: [18, -13, 15], wfR: [76, 22, 22], fpR: -25, hL: SB.hL, hR: SB.hR })],
-    [30, W({ ...sa, at: [-39, -4, 53] }), W({ ...sb, at: [41, 4, 79], pitch: 38 })],
+    [30, SA, SB, { ease: 'inout' }],
     [36, SA, SB, { ease: 'out', reseat: true }],
   ],
   defense: [
@@ -50,9 +52,8 @@ export default move({
     [21, W({ at: [-44, -4, 43], pitch: 76, spine: 12, head: -14, hyaw: -20, wfL: [-84, 15, 12], fpL: -70, kL: [1, 0.2, -0.8], wfR: [-72, -18, 12], fpR: -70, kR: [1, -0.2, -0.8], ...UNDER_POST }), null],
     // (A's hands are free until the last key and B's grips a hair off FA's, so the clip ends exactly on the game's
     // FRONTHEAD with the roles exchanged: see UNDER_REACH in poses.mjs; 2026-12-01)
-    [23, null, nearGrip(W({ ...fhb, at: [63, 0, 57], pitch: 64 }))],
-    [28, W({ ...fha, at: [-49, -2, 45], ...UNDER_REACH }), nearGrip(W({ ...fhb, at: [64, 0, 58] }))],
+    [28, D(FHA, UNDER_REACH), nearGrip(FHB), { ease: 'inout' }],
     [34, FHA, FHB, { ease: 'out' }],
   ],
-  marks: { setup: [[4, 'Stance switch']], success: [[15, 'Leg captured'], [25, 'Up off the knee']], defense: [[14, 'Sprawl'], [18, 'Crossface']] },
+  marks: { setup: [[4, 'Stance switch']], success: [[15, 'Leg captured']], defense: [[14, 'Sprawl'], [18, 'Crossface']] },
 });

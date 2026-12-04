@@ -1902,7 +1902,7 @@ files of the set (with 726 `entry.json`, 726 sheets, 1,452 sidecars and 1,452 pr
 - **60 fps, durations unchanged.** The sources are written with 30 key frames per second; the export doubles every
   frame number and bakes every frame. Clips written for the branch are 2 to 3 s long. Clips of the first set and the
   game originals keep their length, except the Reverse Lift (`moves/parterre/ReverseLift.mjs`), redone on 2026-12-03
-  at Mr Shabazz's request: 2.27 s (Fail) and 2.93 s (Success), before 1.33 s and 1.57 s.
+  at Mr Shabazz's request: 2.07 s (Fail) and 2.63 s (Success) since the second pass of the same day (two deliberate steps, a continuous lift into the throw), before 1.33 s and 1.57 s.
 - **A Scrap is a scramble.** Scrap Success ends with A in the better place, Scrap Fail with B there. A scrap shares the
   first frames of its technique.
 - **Success and Fail are the same up to the boundary.** Since 2026-12-01 the two clips of a move, and a scrap that
@@ -1928,6 +1928,49 @@ files of the set (with 726 `entry.json`, 726 sheets, 1,452 sidecars and 1,452 pr
 - **Planted feet.** A spec can list the ranges in which a foot is planted (`footLock`, `tools/BRANCH_AUTHORING.md`);
   the export holds each with a mat pin of the editor's foot lock, so the foot does not slide. Used by the two lift
   clips since 2026-12-03.
+- **No unnecessary movement** (Mr Shabazz, 2026-12-03: "Make the movements fluid, with no unnecessary movement, to
+  properly demonstrate the technique being performed"). A clip shows the technique and nothing else.
+  - No feints, test bridges, probing or slapping hands, hand fights that are not the technique, second attempts, or
+    exchanges after the technique has worked (snap-downs, re-posts, drives).
+  - At most three distinct steps per wrestler in a clip (Mr Shabazz: "no wrestler's footwork should employ more than
+    three distinct steps"). Both feet moving together (a hop, a sprawl, the heels walked in) are one step. Planted feet
+    stay planted.
+  - The end is one settle key into the position, then a hold, with no head bobs and no rocking of the hips.
+  - No bounces after a landing ("dramatically reduce the defensive player bounces from throws"). A wrestler who is
+    thrown, tripped or taken down absorbs the impact in one motion and stays down, settling by at most about 3 cm.
+  - Every spec was re-authored this way on 2026-12-03, except the two lift clips (the choreography Mr Shabazz asked for,
+    `calm: false`).
+  - The spec builder also thins the keys (`CALM` in `tools/dsl.mjs`). A key goes when the straight motion between its
+    neighbours passes it within a tolerance for each part of the body: trunk 7 cm, head 12, elbows and hands 12,
+    knees 10, a planted foot 3.5.
+  - A foot that travels between the remaining keys takes one step: it stays planted, swings at the highest point the
+    removed keys gave it, and is planted again (a shuffle becomes one step).
+  - Never dropped: the first and last keys, the boundary, a key that starts or ends a grip or a knee pin, `reseat`
+    keys and the keys around a `hold`.
+  - `calm: false` keeps a spec as written, and `calm: { trunk, head, arm, knee, foot, step, keep: [frames] }` tunes it.
+    `CALM_DEBUG=1` prints which keys stay.
+
+### Neutral cues (2026-12-03)
+
+The entries from neutral are chosen from what the opponent shows, never at random (`TODO.md` 2.6, approved by
+Mr Shabazz). `Branch/Match Flow/Neutral cues/` holds what a wrestler can show (source
+`moves/br_neutral/NeutralCues.mjs`, 26 clips for both sexes):
+- six stance loops: left lead, right lead or square, each upright or low;
+- six stance changes, each one hop;
+- six hand clips (guard high or low; a reach low or high with either hand), layered from the spine in the game;
+- the in-place steps of the right-lead and the square stance (the game's `L_StepF/B/L/R` serve the left lead).
+`Neutral (idle movement)` now plays `N_StanceLeftLeadUpright`, which is the NEUTRAL idle with one breath, and
+`NeutralIdleMovement` is under `Not in the branch`.
+
+They are the one exception to "one paired clip per entry": one wrestler each (`solo: true` in the spec). They follow
+the convention of the game's `L_` clips exactly:
+- one FBX `<clip>.fbx`;
+- the left player's slot (X = -70, facing +X);
+- the root bone static and the hips not travelling: no root motion; the character's movement carries the wrestler,
+  and a planted foot slides back under the hips at the speed of travel, as in `L_StepF`.
+This was checked on the FBX curves: root translation 0 throughout, pelvis X and Z constant, as in `L_StepF` and
+`L_Idle`. `manifest.json` marks them `solo: true`. The import script brings each one in as a single sequence named
+like the clip. B stands still on his mark in the editor projects and is not exported.
 
 ### Anim Notifies of every clip
 
@@ -2133,9 +2176,9 @@ Terre Series' Lift Fail played the same clip's Fail. Now:
 | Entry | Clip | From | Ends on | Seconds |
 | --- | --- | --- | --- | --- |
 | Par Terre Series / Left, Right Lift Success | `T_LiftHold_L_S`, `T_LiftHold_R_S` | PARTERRE | LIFT_HOLD | 2.33 |
-| Par Terre Series / Left, Right Lift Fail | `T_LiftHold_L_F`, `T_LiftHold_R_F` | PARTERRE | PARTERRE | 2.80 |
-| Left, Right Lift Series / Reverse Lift Success | `T_ReverseLift_L_S`, `T_ReverseLift_R_S` | LIFT_HOLD | NEARFALL (Near-Pin) | 2.93 |
-| Left, Right Lift Series / Reverse Lift Fail | `T_ReverseLift_L_F`, `T_ReverseLift_R_F` | LIFT_HOLD | PARTERRE | 2.27 |
+| Par Terre Series / Left, Right Lift Fail | `T_LiftHold_L_F`, `T_LiftHold_R_F` | PARTERRE | PARTERRE | 2.57 |
+| Left, Right Lift Series / Reverse Lift Success | `T_ReverseLift_L_S`, `T_ReverseLift_R_S` | LIFT_HOLD | NEARFALL (Near-Pin) | 2.63 |
+| Left, Right Lift Series / Reverse Lift Fail | `T_ReverseLift_L_F`, `T_ReverseLift_R_F` | LIFT_HOLD | PARTERRE | 2.07 |
 
 `LiftHold` (`moves/br_parterre/`) is a move: Success and Fail share its setup. The last frame of Lift Success equals the
 first frame of both Reverse Lift clips, 0.000 cm on every joint of both wrestlers, both sexes and both sides (its last
@@ -2147,39 +2190,44 @@ shoulder in the reverse lock, B's hips off the mat, his head and both arms pushe
 
 **What the clips show** (times at 60 fps, the names of the `Events` notifies):
 
-- *Lift Success.* A comes up off the hips, swings the left foot over B's legs ('StepOver' 0.33 s) and walks up B's
-  right side to the shoulder; B reads it, flattens and widens, turns his head into A's legs. Boundary 1.00 s
-  ('ArmsRound': B is flat, so A's hands are round both sides of the waist). A sits under and pulls, the lock closes
-  under the belly as the hips come up ('Lock' 1.20 s); B shuffles his knees and buries his head and arms between A's
-  legs ('HeadBuried' 1.47 s); A pops the hips ('Lift' 1.73 s), B drops his weight ('Heavy' 2.00 s), A hitches him back
-  up into LIFT_HOLD.
+- *Lift Success.* A spins on his knees round B's right hip to his shoulder ('Spin' 0.27 s) and comes up on his feet
+  there, the right foot going round B's head ('Up' 0.67 s); B reads it, flattens and widens, turns his head into A's
+  legs. Boundary 1.00 s ('ArmsRound': B is flat, so A's hands are round both sides of the waist). A sits under and
+  pulls, the lock closes under the belly as the hips come up ('Lock' 1.20 s); B shuffles his knees and buries his head
+  and arms between A's legs ('HeadBuried' 1.47 s); A pops the hips ('Lift' 1.73 s), B drops his weight ('Heavy'
+  2.00 s), A hitches him back up into LIFT_HOLD.
 - *Lift Fail.* The same setup; B scoots his hips away from the pull and stays flat and wide with the head and arms
   between A's legs ('Shuffle' 1.20 s); the hips come up a hand and drop back, A gives up ('Break' 1.63 s), lifts the
-  right foot back over B's head, side-steps to the hips, steps over B's legs and covers them ('Cover' 2.57 s).
-- *Reverse Lift Success.* A re-sets his hips and shifts his weight to the left foot ('WeightShift' 0.33 s); B sinks and
-  shuffles his knees back. Boundary 0.50 s. A steps the right foot back over B's head ('StepOver' 0.63 s), pivots right
-  under the load, steps in with the left and rips B up into the standing inverted hold of the film ('Lift' 1.00 s: A
-  upright facing +y, B upside down, head by A's right knee, hips at A's chest, the right leg over A's left shoulder).
-  Four steps forward carry B over the place where he lay until A's back is to the centre of the pair ('Turn' 1.67 s).
-  A looks over his right shoulder and turns his hips and shoulders right in a back arch ('Throw' 1.87 s); B goes over
-  his right shoulder head first, his shoulders land flat behind A ('Impact' 2.00 s, 'Exposure' 2.03 s) and he rolls on
-  over them onto his back ('RollEnd' 2.13 s) while A goes down on his right side beside him. A comes up on his knees,
-  B turns in to get a shoulder up, A covers chest to chest ('Cover' 2.50 s) and sinks into NEARFALL at its placement.
-- *Reverse Lift Fail.* A cannot free his right foot: B jams his head against the inside of A's knee, keeps his arms
-  through and drops his hips ('HeadBuried' 0.67 s); the rip brings the hips up a hand ('LiftStalls' 0.90 s); B flattens
-  out wide ('Flat' 1.13 s); A's hands slip off the belly, he goes back to the hips as in the Lift Fail (PARTERRE).
+  right foot back over B's head, drops to his knees and spins back round B's right side to cover the hips ('Cover'
+  2.33 s).
+- *Reverse Lift Success.* One continuous motion from the rip to the throw (Mr Shabazz: two deliberate steps, no stop,
+  the throw uses B's momentum). A sits his hips under ('WeightShift' 0.33 s); B sinks and shuffles his knees back.
+  Boundary 0.50 s. A rips B up from where he stands; B's head and arms come out from between A's legs and B passes
+  through the standing inverted hold of the film ('Lift' 0.97 s: A upright, B upside down, head by A's right knee, hips
+  at A's chest, the right leg over A's left shoulder) while A already turns right. Two steps, the right foot ('Step'
+  1.10 s) and then the left, bring A's back to the centre of the pair ('Turn' 1.33 s). A looks over his right shoulder
+  and turns his hips and shoulders right in a back arch ('Throw' 1.53 s); B goes over his right shoulder head first,
+  his shoulders land flat behind A ('Impact' 1.67 s, 'Exposure' 1.70 s) and he rolls on over them onto his back
+  ('RollEnd' 1.83 s) in one motion, without a rebound, while A goes down on his right side beside him. A rolls in with
+  his hips low, B turns in to get a shoulder up, A covers chest to chest ('Cover' 2.20 s) and sinks into NEARFALL at its
+  placement.
+- *Reverse Lift Fail.* The rip stalls: B jams his head against the inside of A's knee, keeps his arms through and
+  drops his hips ('HeadBuried' 0.67 s); the hips come up a hand ('LiftStalls' 0.90 s); B flattens out wide ('Flat'
+  1.13 s); A's hands slip off the belly, he drops to his knees and spins back to the hips as in the Lift Fail ('Cover'
+  1.83 s, PARTERRE).
 
-**Footwork and planted feet.** Every step of the top wrestler is keyed (the foot lifted on one key, planted on the
-next) and every planted foot of A is held by a mat pin over its range: `footLock` in the two specs, applied by
+**Footwork and planted feet.** No wrestler takes more than three distinct steps in a clip (Mr Shabazz, 2026-12-03;
+both feet moving together, as in the spin on the knees or the fall, count as one): the top wrestler takes three in
+Reverse Lift Success (two steps and the fall), at most two in the other three clips; the bottom wrestler at most
+three. Pivots on a planted foot are not steps. Every step is keyed (the foot lifted on one key, planted on the next)
+and every planted foot of A is held by a mat pin over its range: `footLock` in the two specs, applied by
 `tools/branch.mjs export` after the mirror (`api.footLock.apply`; the pin sits where the foot is on average, flat on
-the mat). Inside the pinned ranges the ankle moves 0.00 cm at 60 fps, both sexes; the one exception is the right foot
-at the start of the Reverse Lift, whose heel comes up about the ball (4.9 cm male, 4.0 cm female at the ankle). Pins
-of a branch start after the boundary, so Success and Fail stay identical up to it.
+the mat). Inside the pinned ranges the ankle moves 0.00 cm at 60 fps, both sexes. Pins of a branch start after the
+boundary, so Success and Fail stay identical up to it. The specs keep `calm: false`: their keys are built as written.
 
-**Counts.** Reverse Lift Success leads to Near-Pin, so the export measures its `Count` states (`scored: false`):
-`NearFall_Criteria` 2.00 to 2.13 s and 2.27 s to the end; `Shoulders_Down` 2.03 s (one frame, male) and the last
-0.28 s (male) or 0.07 s (female). With the first frame of the ladder that is 0.30 s (male) and 0.08 s (female) flat
-across the seam, well under the 1 s of a fall.
+**Counts.** Reverse Lift Success leads to Near-Pin, so the export measures its `Count` states (`scored: false`) from
+the landing on. B lies flat on the last 18 frames (male) and 5 frames (female) at 60 fps; with the first frame of the
+ladder that is about 0.3 s and 0.1 s flat across the seam, well under the 1 s of a fall.
 
 ### How the entries of the PNG were taken
 
@@ -2212,6 +2260,45 @@ Positions added for the branch, each in the `poses.mjs` of its family: `FIREMANS
 position it is to hold.
 
 ### What was checked, and what was not
+
+Checked on 2026-12-03 (no unnecessary movement, the three-step limit, no bounces, the neutral cues):
+
+- **Rework:**
+  - Every technique file except the two lift clips was re-authored by hand (`Calmed 2026-12-03` in each header), and
+    the spec builder now thins the keys (`CALM` in `tools/dsl.mjs`).
+  - `node tools/steps.mjs --all`: 0 of 372 clips have a wrestler with more than three steps, on both rigs; there were
+    90 before (male).
+  - Bounces after a landing: 59 clips had one; 13 male and 11 female clips are still flagged, and none is a rebound:
+    - the lifts of Blast Double, High Crotch and the Backstep;
+    - the level changes and stand-ups of the shots (Single Leg, Knee Snatch, High Single scrap, Snap-Down Double scrap);
+    - the jump of Winner Tournament Success;
+    - three that are part of the hold: the hip lift that seats Peterson Success on the Peterson hold (7 cm), the switch
+      lever in Tilt Late Fail (8 cm) and A's stand-up attempt in the Double Arm Bar scramble Fail;
+    - a 3 cm settle in Neck Bridge Fail (male), within the 3 cm a landing may settle.
+- **Export:** 753 entries, both sexes, 0 failed.
+- **Validation at 60 fps** (the 692 clips that existed before, per sex), before → after:
+
+  | | Intersect | Mat | Limit | Reach | Contact |
+  | --- | --- | --- | --- | --- | --- |
+  | Male | 4,282 → 3,888 | 5,160 → 4,778 | 178 → 170 | 4 → 6 | 10 → 6 |
+  | Female | 5,186 → 4,706 | 5,236 → 4,922 | 206 → 184 | 20 → 14 | 8 → 10 |
+
+  - A few clips have a new reach finding (0.5 to 2.2 cm, 1 to 5 frames): Turn in Success, Escape Tilt (and its pin
+    wrapper and Near-Pin escape), Side Legs Turn Same Pin Success (B's foot).
+  - A few have a new contact finding (1.6 to 2.3 cm, 1 or 2 frames, female): Pinfall, Collar Tie Success.
+  - The builder rules that keep these small: a key is not thinned when a hand would leave its reach on the straight
+    motion; the key before the last is never thinned (the end grips seat as written); between the start and the end a
+    free hand stops at 0.97 of the arm instead of 0.985.
+- **Start and end on the idles:** all-joint check of every authored and mirrored clip against the game's idles and
+  mirror idles: 0 over 0.5 cm, both sexes.
+  - The neutral cues other than the left lead start and end on their own stances (`CUE_*` in `entry.json`).
+  - Turn in Success and Back Heel Trip Success needed `reseat` on their last key to seat the end grips afresh.
+- **Success against Fail** up to the boundary: identical in every move, both sexes. The one exception is the Far Arm
+  Bar scramble (`share: false`): its channels differ in B's left hand, which a grip holds, as before the rework.
+- **Notifies:** `tools/notifies_decode.py` accepts all 1,749 sidecars and checked FBX files.
+- **Test suites:** all 16 pass.
+- **Not checked:** playback. The rework was judged from sheets, the counters and the validation. Long holds now end
+  several Fail clips, because the clip lengths are fixed.
 
 Checked on 2026-11-29 with headless Chrome and Node 25:
 
@@ -2309,7 +2396,9 @@ Checked on 2026-12-01 (Success and Fail up to the boundary, see "Conventions"):
   `NearFall_Criteria` of the Peterson and Hip Over scrap escapes (26 sex records) moved by a few frames at the
   boundary: spans of 0.02 to 0.15 s.
 
-Checked on 2026-12-03 (the par terre lift and the reverse lift, see above):
+Checked on 2026-12-03 (the par terre lift and the reverse lift, see above; the first pass of the day. The second pass
+the same day gave the Reverse Lift two deliberate steps and a continuous lift into the throw (2.63 s, Fail 2.07 s); it
+was re-exported with the whole library, see the check above):
 
 - `LiftHold` and `ReverseLift` built as the export builds them (60 fps, foot lock, mirror) and then exported for male
   and female with `--spec LiftHold,ReverseLift`: 8 entries, 32 FBX, 0 failed. `INDEX.md`, `manifest.json` and

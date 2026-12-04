@@ -3,9 +3,11 @@
 // both topple sideways and hit the mat on their sides, belly to belly, heads the same way, the over-under still locked.
 // Scramble: B turns his chest to the mat to save his back; A lets the overhook go, comes up on the hip and swings over
 // the top onto B's back as he turns, rides him flat, and covers the hips when B builds his base (TOP).
+// Calmed 2026-12-03 (no separate key for the trailing leg; from the ride both settle once into TOP, without the flat
+// base, the second base key or the push-up against A's weight).
 import { single, D } from '../../tools/dsl.mjs';
 import Base from '../throws/LateralDrop.mjs';
-import { lay, grip, mat, coverToTop, KA, KB, BREAK_A, BREAK_B, BASE_A, BASE_B } from './poses.mjs';
+import { lay, grip, mat, coverToTop, KA, KB } from './poses.mjs';
 
 const BOUNDARY = Base.setup[Base.setup.length - 1][0];                             // frame 16
 const aFeet16 = { fL: [10, 56, 14, 100], fR: [44, 20, 14, 70] };                    // A's feet on the boundary (pair space)
@@ -35,9 +37,9 @@ const b37 = { base: [18, 3], yaw: 0, pel: [0, 0, 16], pitch: 88, twist: -14, spi
 const A20 = mat(a20, aFeet16), B20 = mat(b20, { fL: [40, 74, 16, 250], fR: [12, 88, 30] });
 const A24 = lay(a24, { fL: [8, 12, -64], fR: [28, -9, -40] }), B24 = lay(b24, { fL: [14, 10, -60], fR: [-10, -12, -64] });
 const A28 = lay(a28, { fR: [0, 0, -75], fL: [4, 9, -70] }, { kR: [0.3, 1, 0.1], eR: [0.3, 0.2, 1] });
-const B28 = lay(b28, { fL: [0, 2, -73], fR: [-2, -9, -70] }, { kL: [0.3, -1, 0.1], eL: [0.3, -0.2, 1] });
+const B28 = lay({ ...b28, fpL: -60 }, { fR: [-2, -9, -70] }, { fL: [-56, 16, 12, 0], kL: [0.3, -1, 0.1], eL: [0.3, -0.2, 1] });   // the lower foot lands where it stays
 const A32 = lay(a32, {}, { fR: [0, -50, 12, 10], kR: [0.9, -0.1, -0.25], fL: [-32, 2, 36, 30], kL: [0.2, 0.5, 0.8] });
-const B32 = lay(b32, { fL: [0, 4, -70], fR: [-2, -8, -70] }, { kL: [0.3, -1, 0.1], eL: [0, 0.3, 1] });
+const B32 = lay({ ...b32, fpL: -80, fpR: -80 }, {}, { fL: [-56, 16, 12, 0], fR: [-54, -14, 12, 0], kL: [0.3, -1, 0.1], eL: [0, 0.3, 1] });   // the feet already where he lies belly down
 const A37 = lay(a37, {}, { fR: [-36, -24, 12, 10], kR: [0.9, -0.3, -0.5], fL: [-26, 26, 14, 20], kL: [0.7, 0.5, 0.5] });
 const B37 = lay(b37, {}, { fL: [-56, 16, 12, 0], fR: [-54, -14, 12, 0], hL: [72, 30, 9], hR: [78, -26, 9], kL: [0, 1, -0.3], kR: [0, -1, -0.3], eL: [-0.4, 1, 0.1], eR: [-0.4, -1, 0.1] });
 
@@ -58,13 +60,8 @@ export default single({
          lay(B32, {}, { hL: [56, 32, 8], hR: [76, -18, 14], eR: [0.2, -0.6, 0.8] })],
     // B is belly down, reaching for the mat; A swings over the top with the chest on his back
     [37, D(A37, { hL: grip(B37, 1, 'upperarm_l', [-8, 4, -8], { name: 'Left hand on the near arm' }), hR: grip(B37, 1, 'spine_02', [-12, -12, 0], { name: 'Right hand on the far ribs' }) }), B37],
-    // the right leg follows over B's calves
-    [40, lay({ base: [0, 6], yaw: 2, pel: [0, 0, 42], pitch: 72, spine: 14, head: -34, hL: grip(B37, 1, 'upperarm_l', [-8, 4, -8], { name: 'Left hand on the near arm' }), hR: grip(B37, 1, 'spine_02', [-12, -12, 0], { name: 'Right hand on the far ribs' }) },
-      {}, { fR: [-54, -2, 32, 0], fL: [-26, 26, 14, 20], kR: [0.5, -0.4, 0.4], kL: [0.7, 0.6, 0.3] }), null],
     // A rides him flat from the left side; B gets the elbows under him
     [43, D(KA, { base: [-4, 16], pel: [0, 0, 40], pitch: 72 }), D(KB, { pel: [0, 0, 16], head: -22, hL: [56, 28, 9], hR: [58, -30, 9] }), { ease: 'out' }],
-    [49, BREAK_A, BREAK_B],
-    [55, BASE_A, BASE_B],
     ...coverToTop(60),
   ],
   marks: [[BOUNDARY, 'Scrap', 'branch'], [20, 'Lift', 'event'], [28, 'Mat', 'event'], [43, 'Control', 'event']],

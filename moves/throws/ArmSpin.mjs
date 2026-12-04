@@ -1,7 +1,8 @@
 // Arm spin (right): A takes B's right arm in both hands (wrist and above the elbow), steps in and spins underneath it
 // with the back to B, drops the level to the knees and throws B over the right shoulder by the arm,
-// then follows the arm down chest on chest into the near fall.
+// then follows the arm down chest on chest into the near fall. B lands on the back and stays down.
 // Defense: B sits the hips back and pulls the arm and A down; A lands on hands and knees and B covers on top.
+// Calmed 2026-12-03 (no bridge and no rebound after the landing; one settle into NEARFALL).
 import { move, D, O } from '../../tools/dsl.mjs';
 
 // The grips of NEARFALL on the key before the last are a hair off the hold's own offsets, so that the last key starts them
@@ -9,7 +10,7 @@ import { move, D, O } from '../../tools/dsl.mjs';
 const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.off) === '6,-8,-2' ? { hL: { ...p.hL, off: [6, -8, -1] } } : {}),
   ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { state } from '../../tools/poses_base.mjs';
-import { TA, TB, PA, PB, air, mat, grip, SLAM_B, ARCH_B, COVER_A } from './poses.mjs';
+import { TA, TB, PA, PB, air, mat, grip, LAND_B } from './poses.mjs';
 import { nearGrip } from '../legs/poses.mjs';
 
 const FOREARM = TA.hL;
@@ -64,12 +65,11 @@ export default move({
          air(b20, { fL: [6, 14, -62], fR: [-8, -12, -60], hL: [30, 30, 56], hR: [36, -20, 44] })],
     [22, mat({ ...a22, hR: arm(b22) }, { ...knees, hL: [44, 14, 44] }),
          air(b22, { fL: [16, 14, -60], fR: [0, -12, -64], hL: [28, 32, 58], hR: [36, -24, 44] })],
-    [25, null, D(SLAM_B, { hR: [58, 34, 30] }), { ease: 'in' }],
+    [25, null, D(LAND_B, { twist: 170, hR: [58, 34, 30], hL: [36, -60, 20] }), { ease: 'in' }],
     // A keeps the arm and drops across the chest from the knees
-    [26, mat({ ...PA, base: [36, 54], pel: [0, 0, 42], pitch: 66, spine: 12, head: -16, hL: WRIST, hR: arm(SLAM_B), fpL: -75, fpR: -75 }, { fL: [52, 88, 12], fR: [18, 92, 12] }), null],
-    [30, D(PA, { pel: [0, 0, 37], pitch: 73, head: -20, hL: WRIST, hR: arm(PB) }), D(PB, { hR: [56, 32, 32] }), { ease: 'out' }],
-    // B bridges and fights the arm free; A rides it with the hips high, then settles the near fall
-    [36, ENDRUN(COVER_A), ARCH_B],
+    [26, mat({ ...PA, base: [36, 54], pel: [0, 0, 42], pitch: 66, spine: 12, head: -16, hL: WRIST, hR: arm(D(LAND_B, { twist: 170 })), fpL: -75, fpR: -75 }, { fL: [52, 88, 12], fR: [18, 92, 12] }), null],
+    // he lets the arm go and settles across the chest; B's turn ends flat under him: the near fall, held
+    [36, ENDRUN(PA), PB, { ease: 'out' }],
     [44, PA, PB, { ease: 'out' }],
   ],
   defense: [

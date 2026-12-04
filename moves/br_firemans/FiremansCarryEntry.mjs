@@ -1,9 +1,11 @@
-// Fireman's carry entry (right): from the collar tie A tugs the head, changes level as B posts back up, runs the left
-// hand to the triceps and steps in on the right knee with the head outside B's right hip and the right arm through the crotch.
+// Fireman's carry entry (right): from the collar tie A runs the left hand to the triceps, changes level under the
+// rising arm and steps in on the right knee with the head outside B's right hip and the right arm through the crotch.
 // Success ("Fireman's Carry Success", Fireman's Series): A slides both knees under and turns across, B folds over the
-// shoulders and comes off the mat; A hitches him up and holds the loaded carry while B kicks and reaches for the mat (FIREMANS).
+// shoulders and comes off the mat; A straightens under him and holds the loaded carry (FIREMANS).
 // Defense ("Fireman's Carry Fail", Fireman's Scrap Series): B kicks the legs back and drops the hips, the chest lands on
-// A's shoulders and the left arm whizzers; A keeps the arm and the leg and they fight in the stuffed carry (FIREMANS_SCRAP).
+// A's shoulders and the left arm whizzers; A keeps the arm and the leg and both settle in the stuffed carry (FIREMANS_SCRAP).
+// Calmed 2026-12-03 (no head tug and post-up before the level change; after the load no kick, hitch or second settle, one
+// settle into FIREMANS; after the sprawl no hip drive, fight back up or arm rip, one settle into FIREMANS_SCRAP).
 import { move } from '../../tools/dsl.mjs';
 import { TA, TB } from '../../tools/poses_base.mjs';
 import { mat, grip, kn, knees, carry, tri, crotch, fmA, FM_A, FM_B, FM_ARM, fsA, fsB, FS_A, FS_B, FS_HOLD, FS_STUFF, FS_WHIZ, FS_FEET } from './poses.mjs';
@@ -14,12 +16,9 @@ const tieA = { hR: TA.hR, hL: TA.hL, eR: TA.eR }, tieB = { hR: TB.hR, hL: TB.hL,
 const onKnee = { fpR: -75, kR: [1, -0.2, -0.8] };
 
 // ---- setup
-// A sits back on the collar and slides the left hand from the elbow up to the triceps, where it stays;
-// B's head is pulled down, then he posts back up into the tie
+// A slides the left hand from the elbow up to the triceps, where it stays
 const triS = tri(TB);
-const a4 = mat({ base: [-52, -8], pel: [0, 0, 75], pitch: 39, spine: 23, head: -30, ...tieA, hL: triS }, { fL: AL0, fR: AR0 });
-const b6 = mat({ base: [50, 8], yaw: 180, pel: [0, 0, 74], pitch: 40, spine: 26, head: -20, ...tieB }, bFeet);
-const b9 = mat({ base: [52, 8], yaw: 180, pel: [0, 0, 78], pitch: 32, spine: 20, head: -28, ...tieB }, bFeet);
+const a4 = mat({ base: [-49, -8], pel: [0, 0, 76], pitch: 38, spine: 22, head: -30, ...tieA, hL: triS }, { fL: AL0, fR: AR0 });
 // level change under the rising arm: the collar hand lets go and drops to the knee line, the left hand lifts the arm
 const a10o = { base: [-48, 4], yaw: 4, pel: [0, 0, 58], pitch: 42, spine: 20, head: -32 };
 const a10 = mat({ ...a10o, hL: triS }, { fL: AL0, fR: AR0, hR: [0, -12, 70] });
@@ -53,17 +52,6 @@ const b30 = carry(a30o, { pitch: 72, spine: 16, head: -8, hyaw: 0, fpL: -30, fpR
 // loaded: A straightens under the weight, the legs swing through
 const a36o = { ...fmA, pel: [0, 0, 49], pitch: 30 };
 const b36 = carry(a36o, { head: -6 }, { fL: [36, 14, -52], fR: [26, -13, -58] }, { hLd: [-11, -2, -33] });
-// B kicks and pushes off the back to slide his hips away; A pulls the arm down and keeps him
-const a42o = { ...fmA, pel: [0, 0, 48], pitch: 30, stw: 8, sbend: -4, head: -16 };
-const b42 = carry(a42o, { pitch: 84, roll: 5, spine: 14, head: -12, hyaw: 30 }, { fL: [14, 16, -70], fR: [30, -13, -52] },
-  { hL: grip(fmA, 0, 'spine_03', [-13, 6, 0], { name: 'Left hand pushes on the back' }) }, [-7.8, -4, 12.6]);
-// A hitches him higher on the shoulders
-const a49o = { ...fmA, pel: [0, 0, 54], pitch: 24, head: -24 };
-const b49 = carry(a49o, { pitch: 90, spine: 20, head: 6 }, { fL: [24, 14, -62], fR: [34, -13, -50] }, { hLd: [-13, 0, -33] });
-const a56o = { ...fmA, pel: [0, 0, 49], pitch: 29 };
-const b56 = carry(a56o, { pitch: 89, spine: 20, head: 8, hyaw: 10 }, { fL: [34, 14, -54], fR: [20, -13, -62] }, { hLd: [-17, 4, -42] });
-const a62o = { ...fmA, pel: [0, 0, 51], pitch: 27, stw: -4 };
-const b62 = carry(a62o, { head: 0 }, { fL: [30, 14, -58], fR: [26, -13, -58] }, { hLd: [-13, 0, -37] });
 
 // ---- defense: the sprawl
 const KN = knees(fsA.base, fsA.yaw);
@@ -72,17 +60,6 @@ const b23 = mat({ base: [60, 6], yaw: 183, pel: [0, 0, 70], pitch: 48, spine: 18
 // the sprawl lands on A's shoulders; A is stretched out on both knees but keeps the arm and the leg
 const a26 = kn({ ...fsA, base: [2, 20], yaw: 8, pel: [0, 0, 42], pitch: 72, spine: 10, head: -10, ...FS_HOLD }, KN);
 const b26 = mat({ ...fsB, base: [75, 5], pel: [0, 0, 56], pitch: 55, head: -32, ...FS_STUFF }, FS_FEET);
-// B drives the hips down and cranks the whizzer
-const a32 = kn({ ...fsA, base: [3, 21], yaw: 7, pel: [0, 0, 41], pitch: 74, spine: 10, head: -6, ...FS_HOLD }, KN);
-const b32 = mat({ ...fsB, base: [74, 5], pel: [0, 0, 54], pitch: 58, spine: 24, head: -34, ...FS_STUFF }, FS_FEET);
-// A fights back up on the knees and pulls the leg in; B gives a little and rides
-const a40 = kn({ ...fsA, base: [7, 21], pel: [0, 0, 47], pitch: 62, spine: 14, head: -24, ...FS_HOLD }, KN);
-const b40 = mat({ ...fsB, base: [73, 4], pel: [0, 0, 62], pitch: 45, spine: 20, head: -24, ...FS_STUFF }, FS_FEET);
-// B twists on the whizzer and tries to rip the arm out; A's head is turned
-const a48 = kn({ ...fsA, base: [5, 22], pel: [0, 0, 43], pitch: 70, spine: 12, sbend: 6, head: -14, hyaw: 22, ...FS_HOLD }, KN);
-const b48 = mat({ ...fsB, base: [73, 3], pel: [0, 0, 57], pitch: 53, spine: 22, stw: -10, roll: -4, head: -30, ...FS_STUFF }, FS_FEET);
-const a56d = kn({ ...fsA, base: [5, 21], pel: [0, 0, 45], pitch: 66, head: -20, ...FS_HOLD }, KN);
-const b56d = mat({ ...fsB, pel: [0, 0, 61], pitch: 48, head: -28, ...FS_STUFF }, FS_FEET);
 
 export default move({
   id: 'FiremansCarryEntry', name: "Fireman's carry entry", side: 'R', from: 'TIE', to: 'FIREMANS', failTo: 'FIREMANS_SCRAP', actor: 'A',
@@ -90,8 +67,6 @@ export default move({
   setup: [
     [0, TA, TB],
     [4, a4, null, { ease: 'out' }],
-    [6, null, b6],
-    [9, null, b9],
     [10, a10, null, { ease: 'out' }],
     [12, null, b12],
     [13, a13, null],
@@ -103,20 +78,16 @@ export default move({
     [25, a25, b25],
     [30, kn(a30o), b30, { ease: 'out' }],
     [36, kn(a36o), b36],
-    [42, kn(a42o), b42],
-    [49, kn(a49o), b49, { ease: 'out' }],
-    [56, kn(a56o), b56],
-    [62, kn(a62o), b62],
+    // A straightens under him: the carry is loaded, held
+    [46, FM_A, FM_B, { ease: 'out' }],
     [68, FM_A, FM_B, { ease: 'out' }],
   ],
   defense: [
     [23, null, b23, { ease: 'out' }],
     [26, a26, b26, { easeB: 'out' }],
-    [32, a32, b32],
-    [40, a40, b40, { ease: 'out' }],
-    [48, a48, b48],
-    [56, a56d, b56d],
+    // both settle in the stuffed carry, held
+    [38, FS_A, FS_B, { ease: 'out' }],
     [63, FS_A, FS_B, { ease: 'out' }],
   ],
-  marks: { setup: [[10, 'Level change']], success: [[30, 'Lift'], [36, 'Control']], defense: [[26, 'Sprawl'], [40, 'Scrap']] },
+  marks: { setup: [[10, 'Level change']], success: [[30, 'Lift'], [36, 'Control']], defense: [[26, 'Sprawl'], [38, 'Scrap']] },
 });

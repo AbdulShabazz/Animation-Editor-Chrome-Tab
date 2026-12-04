@@ -1,6 +1,8 @@
 // "To_The_Starting_Line_Done": the match is over. From STAND_OUT both wrestlers walk to the centre, stop upright
 // facing each other 90 cm apart and shake hands. A walks three long steps, arrives first and holds the hand out;
-// B takes four shorter steps and takes the hand. Ends on CENTER (both upright at the centre, hands released).
+// B walks three steps a little slower and takes the hand. Ends on CENTER (both upright at the centre, hands released).
+// Calmed 2026-12-03 (no weight shift before the first step, three steps for B instead of four, no pumping of the
+// handshake and no nod, one key for the release).
 import { single, O } from '../../tools/dsl.mjs';
 import { stand, walk, pair } from '../starts/poses.mjs';
 import { STAND_OUT_A, STAND_OUT_B } from './_stand.mjs';
@@ -16,7 +18,7 @@ const lean = { pitch: 8, spine: 8, stw: 12, head: -6, ...REACH_R };
 const a = { ...outA(), f: 5 };
 const A = [
   [0, STAND_OUT_A],
-  [5, stand({ ...a, at: [-127, -2], head: -6 })],                                              // weight onto the right foot
+  [5, STAND_OUT_A],
   ...walk(a, [
     { foot: 'L', to: [-87, 11], n: 13, heel: 14 },
     { foot: 'R', to: [-45, -11], footYaw: -8, n: 13, heel: 14, pose: { head: -6 } },
@@ -26,10 +28,8 @@ const A = [
   ]),                                                                                           // a.f = 43
   [50, stand({ ...ca, pitch: 7, spine: 7, stw: 10, head: -6, hR: hw(ca, [-11, -3, 104]), ...REACH_R })],   // hand held out
   [58, stand({ ...caIn, ...lean, hR: GRIP })],
-  [64, stand({ ...caIn, ...lean, head: -1, hR: GRIP })],                                       // nods
   [70, stand({ ...caIn, ...lean, pitch: 7, hR: GRIP })],
   [75, stand({ ...ca, pitch: 5, spine: 5, stw: 5, head: -5, hR: [22, -19, 99], ...REACH_R })],
-  [82, stand({ ...ca, at: [-45, 0.5], head: -5, hR: [6, -25, 92] })],
   [88, CENTER_A],
 ];
 
@@ -37,21 +37,16 @@ const A = [
 const b = { ...outB(), f: 8 };
 const B = [
   [0, STAND_OUT_B],
-  [8, stand({ ...b, at: [127, -2], head: -2 })],                                               // weight onto the left foot
+  [8, STAND_OUT_B],
   ...walk(b, [
-    { foot: 'R', to: [96, 11], n: 12, heel: 14 },
-    { foot: 'L', to: [66, -11], n: 12, heel: 14 },
-    { foot: 'R', to: [45, 11], footYaw: 172, n: 12, heel: 10, pose: { head: -6 } },
-    { foot: 'L', to: [45, -11], footYaw: 188, n: 10, at: [45, 0], midPose: { hR: [14, -22, 96], ...REACH_R },
+    { foot: 'R', to: [87, 11], n: 16, heel: 14 },
+    { foot: 'L', to: [45, -11], footYaw: 188, n: 16, heel: 10, pose: { head: -6 } },
+    { foot: 'R', to: [45, 11], footYaw: 172, n: 14, at: [45, 0], midPose: { hR: [14, -22, 96], ...REACH_R },
       pose: { pitch: 6, spine: 6, stw: 8, head: -6, hL: [2, 25, 91], hR: hw(cb, [15, 4, 101]), ...REACH_R } },
   ]),                                                                                           // b.f = 54
   [58, stand({ ...cbIn, ...lean, hR: hw(cbIn, HB(104)) })],                                    // takes the hand
-  [61, stand({ ...cbIn, ...lean, hR: hw(cbIn, HB(98.5)) })],
-  [64, stand({ ...cbIn, ...lean, head: -2, hR: hw(cbIn, HB(107)) })],
-  [67, stand({ ...cbIn, ...lean, hR: hw(cbIn, HB(99.5)) })],
-  [70, stand({ ...cbIn, ...lean, hR: hw(cbIn, HB(103.5)) })],
+  [70, stand({ ...cbIn, ...lean, hR: hw(cbIn, HB(103)) })],
   [76, stand({ ...cb, pitch: 5, spine: 5, stw: 5, head: -5, hR: [22, -19, 99], ...REACH_R })],
-  [84, stand({ ...cb, at: [45, -0.5], head: -5, hR: [5, -25, 92] })],
   [88, CENTER_B],
 ];
 

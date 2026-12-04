@@ -156,3 +156,21 @@ export const behind = f => [
   [f + 40, Q({ ...oa, base: [-5, 20], pel: [0, 0, 53], pitch: 64, hR: WAIST(0), hL: ELBOW(0) }), D(OB, { pel: [1, 0, 44], pitch: 86, head: -26 })],
   [f + 46, OA, OB, { ease: 'out' }],
 ];
+/**
+ * behind() without the exchange at the end (calm, 2026-12-03): the run round the hips as in behind(), but the left leg
+ * swings round and over in one arc (it is not set down half way), so the legs take one step together; then one settle
+ * key into TOP on frame f + 28 (A wraps the waist and takes the elbow as the left foot lands, B bases up on hands and
+ * knees) and the hold to TOP on f + 46. No attempt by B to rise, no rocking.
+ */
+export const behindCalm = f => {
+  const rows = behind(f).slice(0, 8);
+  // f + 7: the left foot stays off the mat on its way round
+  rows[2] = [f + 7, run(0, 38, -72, 58, 66, { hL: Oy('thigh_r', [0, -6, 8], 255, { name: 'Left hand on the near hip' }), hR: Oy('spine_01', [0, 3, 11], 255, { name: 'Right hand over the back' }),
+    ...legs(0, 38, -72, [-42, 22, 24], [-42, -22, 20]) }), null];
+  // f + 14: and higher over the near leg
+  rows[4] = [f + 14, run(-4, 30, -46, 58, 64, { hL: Oy('spine_01', [0, 10, 8], 300, { name: 'Left hand on the hip' }), hR: Oy('spine_01', [0, -10, 8], 300, { name: 'Right hand on the hip' }),
+    ...legs(-4, 30, -46, [-36, 26, 28], [-44, -16]) }), null];
+  return [...rows,
+    [f + 28, Q({ ...oa, hR: WAIST(0), hL: ELBOW(0) }), OB, { ease: 'out' }],
+    [f + 46, OA, OB, { ease: 'out' }]];
+};

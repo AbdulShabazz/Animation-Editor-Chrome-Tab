@@ -2,6 +2,8 @@
 // the belly and steps the hips in (setup). Follow-through: A loads B onto the hip, bridges and rolls across the
 // shoulders; B's back turns through the mat and both finish in the gut hold. Defense: B hand-fights the lock, peels
 // the near wrist out from under the belly and A falls back to covering the hips.
+// Calmed 2026-12-03 (both reach the end position in one settle and hold it: no separate cover key after the landing,
+// no extra settle of B before par terre).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { PT_A, PT_B, GUT_A, GUT_B, LOCK_L, SIDE, TOPREL, relMix, ride, gutTurn, LEGS_BACK, LEGS_DRIVE } from './poses.mjs';
 
@@ -39,7 +41,8 @@ export default move({
     [29, ...T.bridge],
     [35, ...T.over],
     [41, ...T.land],
-    [47, ...T.cover],
+    // A slides back beside the hip into the gut hold and holds it
+    [47, GUT_A, GUT_B, { ease: 'inout' }],
     [54, GUT_A, GUT_B, { ease: 'out' }],
   ],
   defense: [
@@ -51,7 +54,7 @@ export default move({
       hRW: [38, -34, 9], eRW: [0.3, -1, 0.4], ...LEGS_BACK, fpL: -70, fpR: -70 }), B_PEEL, { easeB: 'out' }],
     // A gives the side up and climbs back onto the hips
     [30, ride(B_FREE, relMix(SIDE, TOPREL, .7), { spine: 20, head: -22, hyaw: 26, hL: HIP_L, eL: [0, 1, -0.2], hR: HIP_R, eR: [0, -1, -0.2],
-      fLW: [-52, 14, 18], kLW: [0.7, 0.4, 0.4], fpL: -30, fRW: [-58, -38, 12], kRW: [1, -1, -1], fpR: -70, fyLW: 10, fyRW: -8 }), B_FREE],
+      fLW: [-52, 14, 18], kLW: [0.7, 0.4, 0.4], fpL: -30, fRW: [-58, -38, 12], kRW: [1, -1, -1], fpR: -70, fyLW: 10, fyRW: -8 }), PT_B, { easeB: 'inout' }],
     [37, PT_A, PT_B, { ease: 'out' }],
   ],
   marks: { setup: [[11, 'Lock']], success: [[20, 'Load'], [29, 'Exposure'], [41, 'Mat']], defense: [[19, 'Hand fight'], [24, 'Wrist peeled']] },

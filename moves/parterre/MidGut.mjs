@@ -2,6 +2,8 @@
 // hip and lifts while B widens the base and posts. Follow-through: A loads B onto the hip, bridges and rolls across the
 // shoulders; B's back turns through the mat and both finish in the gut hold. Defense: B lifts the near elbow into the
 // lock and turns the hips down; A cannot load and resets the hold.
+// Calmed 2026-12-03 (both reach the gut hold in one settle and hold it: no separate cover key after the landing, no
+// two-key reset after the lock is broken).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { GUT_A, GUT_B, LOCK_R, gutTurn, LEGS_BACK, LEGS_DRIVE } from './poses.mjs';
 
@@ -13,7 +15,6 @@ const B_ELBOW = D(T.set[1], { pel: [0, 0, 21], twist: 15, spine: -2, head: -10, 
 // ... then the hips turn down flat, the far leg kicks out wide and the elbow pries the lock open
 const B_DOWN = D(GUT_B, { base: [23, 3], pel: [0, 0, 14.5], twist: -10, spine: -14, head: -30, hyaw: -34,
   hR: [30, -26, 16], eR: [-0.7, -0.8, 0.7], hL: [70, 30, 8], fL: [-60, 54, 12], fR: [-72, -16, 12] });
-const B_SETTLE = D(GUT_B, { base: [22, 1], twist: -3, hR: [50, -36, 8], eR: [-0.6, -0.8, 0.3], fL: [-66, 44, 12], fR: [-70, -18, 12] });
 
 export default move({
   id: 'MidGut', name: 'Mid gut wrench', side: 'R', from: 'GUT', to: 'GUT', failTo: 'GUT', actor: 'A',
@@ -31,7 +32,8 @@ export default move({
     [25, ...T.bridge],
     [31, ...T.over],
     [37, ...T.land],
-    [43, ...T.cover],
+    // A settles beside the hip, and both hold the gut hold
+    [43, GUT_A, GUT_B, { ease: 'inout' }],
     [50, GUT_A, GUT_B, { ease: 'out' }],
   ],
   defense: [
@@ -41,9 +43,8 @@ export default move({
     // hips turned down, far leg wide: the lift dies, A is bumped back off the hip and the near hand is pried out
     [21, null, B_DOWN, { ease: 'out' }],
     [24, T.A(B_DOWN, -.2, { lead: -6, spine: 12, head: 4, hyaw: 6, nudge: [-5, -6, 4], hR: O('spine_01', [-8, -15, 0], { name: 'Right hand pried off the lock' }), eRB: [-1, 0.3, 0.3], ...LEGS_BACK }), null],
-    [30, null, B_SETTLE],
-    // A works the hand back under the belly and resets the hold
-    [32, T.A(B_SETTLE, .04, { head: -14, hR: LOCK_R, ...LEGS_BACK }), null],
+    // A works the hand back under the belly and resets the hold; both hold the gut hold
+    [31, GUT_A, GUT_B, { ease: 'inout' }],
     [38, GUT_A, GUT_B, { ease: 'out' }],
   ],
   marks: { success: [[16, 'Load'], [25, 'Exposure'], [37, 'Mat']], defense: [[15, 'Elbow in'], [21, 'Hips down'], [24, 'Lock broken']] },

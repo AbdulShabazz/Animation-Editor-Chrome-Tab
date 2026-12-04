@@ -1,14 +1,16 @@
 // Lateral drop (right): A pummels into the over-under (right arm over B's left, left arm under his right) and circles;
 // he steps the left foot outside and deep, pops the hips in, arches and twists to the right, and B is thrown
-// sideways over him onto the back with A turning in on top, chest on chest, for the near fall.
+// sideways over him onto the back with A turning in on top, chest on chest, for the near fall. B lands on the back and
+// stays down while A settles across him.
 // Defense: B squares the hips, sinks and widens the base; the arch lifts nothing, the throw stalls and both work back to the tie.
+// Calmed 2026-12-03 (no bridge and no rebound after the landing, one settle into NEARFALL).
 import { move, D } from '../../tools/dsl.mjs';
 
 // The grips of NEARFALL on the key before the last are a hair off the hold's own offsets, so that the last key starts them
 // afresh and the clip ends exactly on NEARFALL (a grip keeps the offset of the first key of its run; 2026-12-01).
 const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.off) === '6,-8,-2' ? { hL: { ...p.hL, off: [6, -8, -1] } } : {}),
   ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
-import { TA, TB, PA, PB, air, mat, grip, SLAM_B, ARCH_B, COVER_A } from './poses.mjs';
+import { TA, TB, PA, PB, air, mat, grip, LAND_B } from './poses.mjs';
 
 const over = b => grip(b, 1, 'upperarm_l', [0, 8, -10], { name: 'Right overhook' });
 const under = b => grip(b, 1, 'spine_03', [-12, -9, -4], { name: 'Left underhook on the back' });
@@ -65,12 +67,11 @@ export default move({
          air(b24, { fL: [10, 14, -70], fR: [-10, -12, -68], hL: [20, 40, 50], hR: [24, -16, 46] })],
     [28, mat({ ...a28, hR: over(b28), hL: under(b28) }, { fL: [48, 84, 13, -60], fR: [16, 72, 13, -60] }),
          air(b28, { fL: [20, 14, -62], fR: [2, -12, -70], hL: [14, 44, 50], hR: [8, -42, 40] })],
-    [31, null, SLAM_B, { ease: 'in' }],
+    [31, null, LAND_B, { ease: 'in' }],
     // A finishes the turn on top, over-under still locked, chest on the chest
-    [32, D(PA, { base: [36, 58], pel: [0, 0, 44], pitch: 68, spine: 12, head: -16, hL: grip(SLAM_B, 1, 'upperarm_r', [0, -8, -6], { name: 'Left arm under the near arm' }), fL: [-40, 26, 13], fR: [-44, -24, 13], fpL: -40, fpR: -40 }), null],
-    [36, D(PA, { pel: [0, 0, 37], pitch: 73, head: -20 }), null, { ease: 'out' }],
-    // B bridges and turns in; A rides it with the hips high, then settles the near fall
-    [41, ENDRUN(COVER_A), ARCH_B],
+    [32, D(PA, { base: [36, 58], pel: [0, 0, 44], pitch: 68, spine: 12, head: -16, hL: grip(LAND_B, 1, 'upperarm_r', [0, -8, -6], { name: 'Left arm under the near arm' }), fL: [-40, 26, 13], fR: [-44, -24, 13], fpL: -40, fpR: -40 }), null],
+    // A settles across the chest and B's turn ends flat under him: the near fall, held
+    [41, ENDRUN(PA), PB, { ease: 'out' }],
     [49, PA, PB, { ease: 'out' }],
   ],
   defense: [

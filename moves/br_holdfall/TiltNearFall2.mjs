@@ -5,10 +5,14 @@
 // posts the left foot out toward B's head and rides every effort down. The last 0.5 s ('Settle') B lies with both
 // shoulders on the mat across A's thighs and the pair arrives on the pin. The left tilt is the mirror image.
 // Windows and count states: frames of this file (30 per second; tools/BRANCH_AUTHORING.md).
+// Calmed 2026-12-03 (the weak push at the face after the bridge and A's head turn from it, B's left foot shuffling under
+// the buck, B's breathing key and A's extra settle key are taken out; B stays turned on the near shoulder until he settles).
 import { single } from '../../tools/dsl.mjs';
 import { TE_A, TE_AX, TE_B, TP_A, TP_B, bT, aT, step, TA_FL, TA_FL_POST, FACE, WRIST_SET, THIGH_SET } from './_tilt.mjs';
 
 const POST = { fL: TA_FL_POST };
+// B down from the bridge, still turned on the near shoulder, until the arch gives out on 'Settle'
+const DOWN = bT(TE_B, { pel: [0, 0, 33], pitch: 106, twist: -163, spine: 6, head: 8, hR: [50, 30, 14], eR: [0, 1, 0.2] });
 
 export default single({
   id: 'TiltNearFall2', name: 'Tilt Near Fall 2 Points', side: 'R', from: 'TILT_HOLD', to: 'TILT_PIN',
@@ -24,10 +28,10 @@ export default single({
     [9, null, bT(TE_B, { pel: [0, 0, 34], pitch: 90, twist: -156, spine: 8, head: 6, hR: FACE, eR: null })],
     // the hips: B kicks the hooked leg and drives the free foot, bucking off the lap; A lifts the thigh
     [14, aT(TE_AX, { pel: [0, 0, 18], pitch: 10, spine: 28, head: -14, hyaw: 26 }, { fL: TA_FL }), null],
-    [15, null, bT(TE_B, { pel: [0, 0, 38], pitch: 92, twist: -150, spine: 10, head: 10, hR: FACE, eR: null, fL: [-62, -28, 12], fR: [-62, -20, 48], kR: [-0.3, -0.8, 0.6] }), { ease: 'out' }],
+    [15, null, bT(TE_B, { pel: [0, 0, 38], pitch: 92, twist: -150, spine: 10, head: 10, hR: FACE, eR: null, fR: [-62, -20, 48], kR: [-0.3, -0.8, 0.6] }), { ease: 'out' }],
     // A comes over him with the chest
     [20, aT(TE_AX, { yaw: -70, pel: [0, 0, 19], pitch: 22, spine: 26, head: -18, hyaw: 22 }, { fL: TA_FL }), null],
-    [21, null, bT(TE_B, { pel: [0, 0, 34], pitch: 100, twist: -164, spine: 6, head: 8, hR: [40, 30, 30], eR: [0, 1, 0.3], fL: [-64, -22, 12], fR: [-52, -14, 50] })],
+    [21, null, bT(TE_B, { pel: [0, 0, 34], pitch: 100, twist: -164, spine: 6, head: 8, hR: [40, 30, 30], eR: [0, 1, 0.3], fR: [-52, -14, 50] })],
     // B posts the free hand above his head and curls up to turn back; A posts the left foot out toward the head
     [26, aT(TE_AX, { yaw: -66, pel: [0, 0, 19], pitch: 24, spine: 26, head: -18 }, { fL: step(TA_FL, TA_FL_POST, 9) }), null],
     [27, null, bT(TE_B, { pel: [0, 0, 33], pitch: 94, twist: -160, spine: 18, head: 20, hR: [58, 34, 10], eR: [0.2, 1, 0.3] }), { ease: 'out' }],
@@ -40,15 +44,10 @@ export default single({
     [44, aT(TE_AX, { yaw: -62, pel: [0, 0, 21], pitch: 22, spine: 24, head: -18, kL: [0.4, 0.6, 0.6] }, POST), null],
     [45, null, bT(TE_B, { pel: [0, 0, 38], pitch: 100, twist: -170, spine: -12, head: -16, hR: [60, 30, 10], eR: [0, 1, 0.2] }), { ease: 'out' }],
     [50, aT(TE_AX, { yaw: -61, pel: [0, 0, 20], pitch: 32, spine: 24, head: -22, kL: [0.4, 0.6, 0.6] }, POST), null],
-    [51, null, bT(TE_B, { pel: [0, 0, 33], pitch: 106, twist: -170, spine: 2, head: 4, hR: [46, 30, 28], eR: [0, 1, 0.2] }), { ease: 'in' }],
-    // one more weak push at the face
-    [55, null, bT(TE_B, { pel: [0, 0, 33], pitch: 104, twist: -160, spine: 6, head: 8, hR: FACE, eR: null })],
-    [56, aT(TE_AX, { yaw: -60, pel: [0, 0, 20], pitch: 31, spine: 24, head: -14, hyaw: 34, kL: [0.4, 0.6, 0.6] }, POST), null],
-    [59, null, bT(TE_B, { pel: [0, 0, 33], pitch: 106, twist: -163, spine: 6, head: 8, hR: [50, 30, 14], eR: [0, 1, 0.2] })],
-    // the settle: both shoulders on the mat, B breathes; A settles the wrist and the thigh
+    [51, null, DOWN, { ease: 'in' }],
+    [59, null, DOWN],
+    // the settle: both shoulders on the mat; A settles the wrist and the thigh, then both hold
     [60, null, bT(TP_B, { twist: -175, spine: 3, head: 5 })],
-    [62, aT(TE_AX, { yaw: -60, pel: [0, 0, 20], pitch: 31, spine: 24, head: -22, kL: [0.4, 0.6, 0.6] }, POST), null],
-    [67, null, bT(TP_B, { pel: [0, 0, 31.5], spine: 6, head: 8, hR: [57, 33, 11] })],
     [69, aT(TP_A, { pitch: 30.5, hL: WRIST_SET, hR: THIGH_SET }, POST), null],
     [75, TP_A, TP_B, { ease: 'out' }],
   ],

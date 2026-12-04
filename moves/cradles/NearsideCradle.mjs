@@ -1,7 +1,8 @@
 // Near-side cradle (right): from the top position A lays the left arm over B's neck, swings the hips out square to B and
 // hooks the right arm behind the near knee. Follow-through: A drives the head down to the knee, locks the hands under
-// B's chest and rocks B over the far hip onto the shoulders; B posts, kicks the free leg and bridges into the cradle.
+// B's chest and rocks B over the far hip onto the shoulders, and both settle into the cradle.
 // Defense: B kicks the near leg straight back out of the hook, gets the head up and bases; A has to ride again (top).
+// Calmed 2026-12-03 (no bridge against the lock after B is on the back: one settle key into the hold, then a hold).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { PW, DW, jointOf, onAt, mid, plus, CRADLE_HOLD_A, CRADLE_HOLD_B } from './poses.mjs';
@@ -28,7 +29,6 @@ const B20 = DW(OB, { base: [22, -2], yaw: -8, pel: [0, 0, 38], pitch: 84, twist:
 const B26 = PW({ base: [20, -4], yaw: -22, pel: [0, 0, 30], pitch: 88, twist: 88, spine: 62, head: 24, fyL: 180, fpL: -20, kL: [1, 0.5, 0], kR: [1, 0.6, -0.2], fpR: -40, eR: [1, 0.3, 0.3] },
   { hL: [50, 14, 30], hR: [70, 24, 9], fL: [20, 24, 40], fR: [14, 22, 10] });
 const B31 = D(CRADLE_HOLD_B, { base: [18, -4], yaw: -4, pel: [0, 0, 26], pitch: 106, twist: 142, spine: 60, head: 26, hL: [58, -36, 12], hR: [62, 44, 10], fR: [-58, 30, 34], kR: [0, 0.4, 1] });
-const B37 = D(CRADLE_HOLD_B, { yaw: 6, pel: [0, 0, 34], pitch: 112, twist: 158, spine: 46, head: 8, hR: [66, 42, 10], fR: [-30, 22, 14] });
 
 export default move({
   id: 'NearsideCradle', name: 'Near-side cradle', side: 'R', from: 'TOP', to: 'CRADLE', failTo: 'TOP', actor: 'A',
@@ -53,8 +53,8 @@ export default move({
     [26, PW({ base: [20, 62], yaw: -58, pel: [0, 0, 48], pitch: 62, spine: 22, head: -22, ...lock(B26, [0, -2, 0]), ...aLeg }, { fL: SQ_L, fR: SQ_R }), B26, { easeB: 'in' }],
     // on the back: B kicks the free leg and posts to turn out
     [31, PW({ base: [20, 60], yaw: -56, pel: [0, 0, 42], pitch: 66, spine: 20, head: -28, ...lock(B31, [0, -4, -2]), ...aLeg }, { fL: SQ_L, fR: SQ_R }), B31],
-    // bridge: the hips come up against the lock, A sinks the chest
-    [37, PW({ base: [20, 60], yaw: -55, pel: [0, 0, 44], pitch: 64, spine: 20, head: -30, ...lock(B37, [0, -4, -2]), ...aLeg }, { fL: SQ_L, fR: SQ_R }), B37, { easeB: 'out' }],
+    // both settle into the hold and hold it
+    [37, CRADLE_HOLD_A, CRADLE_HOLD_B, { ease: 'inout' }],
     [45, CRADLE_HOLD_A, CRADLE_HOLD_B, { ease: 'out' }],
   ],
   defense: [

@@ -1,7 +1,8 @@
 // Head chancery (right): from the collar tie A snaps the head down, steps the left foot outside and slides the collar arm
 // over the back of the head; B posts and fights to keep the head up. Follow-through: the forearm sinks under the chin line,
-// hand at the far jaw, left hand on B's right elbow; B is bent double with the head at A's right hip.
+// hand at the far jaw, left hand on B's right elbow; B is bent double with the head at A's right hip, and both hold it.
 // Defense: B drives the hips under and postures up, peels the wrist with the left hand and pops the head free; both re-tie.
+// Calmed 2026-12-03 (no attempt by B to stand up after the hold is on, one settle key each; a shorter push back in the defense).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB } from '../../tools/poses_base.mjs';
 import { X, DX, HC_A, HC_B } from './poses.mjs';
@@ -38,11 +39,9 @@ export default move({
     [16, X({ base: [-35, 6], yaw: -7, pel: [0, 0, 74], pitch: 40, spine: 24, stw: -8, head: -30, hyaw: -6, shR: -6,
       hR: HC_A.hR, hL: HC_A.hL, eR: [0.2, -0.7, -0.7], eL: [0, 0.8, -0.4] }, { fL: AL1, fR: [-60, -21, 21] }), null, { ease: 'out' }],
     [18, null, DX(HC_B, { base: [46, -6], pel: [0, 0, 75], pitch: 58, spine: 26, head: -12, hL: B_POST }, { fL: BL, fR: [67, 24, 20] })],
-    // B's head is at the hip; B grabs the wrist and tries to stand, A's chest keeps him bent
-    [22, DX(HC_A, { pel: [0, 0, 72], pitch: 43 }), null],
-    [24, null, DX(HC_B, { pel: [0, 0, 73], pitch: 64, head: 0 })],
-    [30, DX(HC_A, { pel: [0, 0, 75], pitch: 38, shR: -14 }), null],
-    [32, null, DX(HC_B, { pel: [2, 0, 78], pitch: 55, spine: 22, head: -8 })],
+    // B's head is at the hip and B hangs on the wrist; both settle into the hold (one key each) and keep it
+    [22, HC_A, null, { ease: 'inout' }],
+    [24, null, HC_B, { ease: 'inout' }],
     [40, HC_A, HC_B, { ease: 'out' }],
   ],
   defense: [
@@ -53,10 +52,10 @@ export default move({
     [19, null, X({ base: [50, -4], yaw: 183, pel: [0, 0, 78], pitch: 38, spine: 18, head: -32,
       hL: O('hand_r', [2, -4, 0]), hR: B_PUSH, eL: [0.3, 0.6, -0.6] }, { fL: BL, fR: [58, 22] })],
     // the head pops out behind the elbow; the peeled arm is carried down and away and both stand apart
-    [22, X({ base: [-56, 2], yaw: -2, pel: [0, 0, 78], pitch: 28, spine: 20, head: -28, hL: [38, 24, 98] }, { fL: [-22, 17, 21], fR: AR, hR: [-12, -24, 100] }), null],
-    [23, null, X({ base: [56, -2], yaw: 181, pel: [0, 0, 78], pitch: 28, spine: 18, head: -28,
+    [22, X({ base: [-52, 2], yaw: -2, pel: [0, 0, 78], pitch: 28, spine: 20, head: -28, hL: [38, 24, 98] }, { fL: [-22, 17, 21], fR: AR, hR: [-12, -24, 100] }), null],
+    [23, null, X({ base: [53, -2], yaw: 181, pel: [0, 0, 78], pitch: 28, spine: 18, head: -28,
       hR: [38, -18, 98], eL: [0.2, 0.6, -0.7] }, { fL: BL, fR: [58, 22], hL: [8, -22, 98] })],
-    [28, DX(TA, { base: [-53, -6], pel: [0, 0, 76], pitch: 34, hR: [40, -10, 102], hL: [42, 28, 96] }, { fL: AL, fR: AR }),
+    [28, DX(TA, { base: [-52, -6], pel: [0, 0, 76], pitch: 34, hR: [40, -10, 102], hL: [42, 28, 96] }, { fL: AL, fR: AR }),
          DX(TB, { base: [53, 6], pel: [0, 0, 76], pitch: 34, hR: [40, -10, 102], hL: [42, 28, 96] }, { fL: BL, fR: [65, 24, 20] })],
     [33, D(TA, { hR: [60, 14, 114], hL: [44, 17, 110] }), D(TB, { hR: [60, 14, 114], hL: [44, 17, 110] })],
     [38, TA, TB, { ease: 'out' }],

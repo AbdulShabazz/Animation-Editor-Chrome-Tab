@@ -1,8 +1,10 @@
 // Escape a leg: A is underneath in the double leg ride. A shifts the weight to the left hip, kicks the right leg
 // straight so the right hook slides off, whips that knee up under him and posts the hands; the rider hangs on with the
 // left hook and moves to the near side. A comes up on the right knee, pulls the left knee under and builds the base;
-// the rider gives up the last hook, posts the left foot and takes the ordinary ride with the waist.
+// the rider gives up the last hook, posts the left foot and takes the ordinary ride with the waist; both settle once.
 // "Escape a Leg Success (Top / Down)": ends on TOP with A underneath.
+// Calmed 2026-12-03 (no rider re-sprawl at the start, no head turns or rocking on the base, one settle key each into
+// TOP and a hold; see CALM of tools/dsl.mjs).
 //
 // The poses are written in the frame of LEGS_RIDE (rider R at (10, 0), wrestler underneath U at (22, 0), heads toward
 // +x) and turned half a circle for the clip, where U is A and R is B.
@@ -19,7 +21,6 @@ const IN = { eL: [-0.8, 0.6, 0.5], eR: [-0.8, -0.6, 0.5] };          // elbows p
 
 // weight to the left hip, elbows in, eyes to the right
 const U_SHIFT = V(LR_B, { twist: -5, head: -24, hyaw: -16, whL: [70, 22, 9], whR: [72, -24, 9], ...IN });
-const R_HEAVY = V(LR_A, { at: [12, 1, 37], pitch: 84, head: -36, hyaw: -30 });
 // the right leg is driven straight and inward: the hook slides down the shin and off
 const U_KICK = V(LR_B, { twist: -6, spine: -10, head: -28, hyaw: -10, whL: [68, 22, 9], whR: [70, -24, 9], ...IN, wfR: [-54, -12, 12], wkR: [0.1, -0.2, -1] });
 const R_LOSE = V(LR_A, { at: [11, 2, 40], pitch: 82, roll: -6, head: -34, hyaw: -24, wfR: [-46, -40, 30], fpR: -30, wnR: [-20, -12, 27] });
@@ -36,30 +37,31 @@ const U_KNEE_L = V(OB, { at: [22, 0, 40], pitch: 85, spine: 0, head: -30, wfL: [
 const R_GIVE = V(OA, { at: [0, 15, 50], yaw: -10, pitch: 66, spine: 16, head: -36, hL: elbow, hR: waist, wfL: [-12, 46, 22], wfyL: 6, wnL: [8, 42, 38], wfR: [-42, 10, 11], wnR: [-6, 4, 9] });
 const U_UP = V(OB, { at: [22, 0, 44], pitch: 84, spine: 0, head: -30, wfL: [-13, 16, 11], wfR: [-14, -16, 11] });
 const R_SIDE = V(OA, { at: [-4, 18, 52], yaw: -12, pitch: 64, spine: 18, head: -36, hL: elbow, hR: waist, wfR: [-42, 12, 11], wnR: [-6, 5, 9] });
-const U_BASE = V(OB, { at: [21, 0, 46], pitch: 83, spine: 2, head: -36, hyaw: -12, whL: [83, 22, 8], whR: [83, -22, 8] });
-const R_RIDE = V(OA, { at: [-7, 21, 53], pitch: 60, spine: 22, head: -34, hL: elbow, hR: waist, wfR: [-42, 14, 11], wnR: [-6, 6, 10] });
-const U_WORK = V(OB, { at: [23, 0, 45], pitch: 85, spine: -4, head: -26, hyaw: 10, whL: [85, 24, 8], whR: [84, -23, 8] });
+
+// TOP turned for the clip, one object each so that the settle key and the last key are the same pose (a hold)
+const END_U = rot180(OB), END_R = rot180(OA);
 
 export default single({
   id: 'EscapeALeg', name: 'Escape a leg', from: 'LEGS_RIDE (A bottom)', to: 'TOP (A bottom)', actor: 'A',
-  keys: keys([
-    [0, LR_B, LR_A],
-    [5, U_SHIFT, null, { ease: 'out' }],
-    [7, null, R_HEAVY],
-    [12, U_KICK, null, { ease: 'in' }],
-    [14, null, R_LOSE, { ease: 'out' }],
-    [20, U_KNEE_R, null],
-    [22, null, R_ONE],
-    [28, U_POSTED, null],
-    [30, null, R_HOLD],
-    [36, U_KNEE_L, null],
-    [38, null, R_GIVE],
-    [44, U_UP, null, { ease: 'out' }],
-    [46, null, R_SIDE],
-    [52, U_BASE, null],
-    [54, null, R_RIDE],
-    [60, U_WORK, null],
-    [68, OB, OA, { ease: 'out' }],
-  ]),
+  keys: [
+    ...keys([
+      [0, LR_B, LR_A],
+      [5, U_SHIFT, null, { ease: 'out' }],
+      [12, U_KICK, null, { ease: 'in' }],
+      [14, null, R_LOSE, { ease: 'out' }],
+      [20, U_KNEE_R, null],
+      [22, null, R_ONE],
+      [28, U_POSTED, null],
+      [30, null, R_HOLD],
+      [36, U_KNEE_L, null],
+      [38, null, R_GIVE],
+      [44, U_UP, null, { ease: 'out' }],
+      [46, null, R_SIDE],
+    ]),
+    // both settle once into TOP and hold it
+    [51, END_U, null, { ease: 'inout' }],
+    [54, null, END_R, { ease: 'inout' }],
+    [68, END_U, END_R, { ease: 'out' }],
+  ],
   marks: [[14, 'Break', 'event'], [28, 'Knee under', 'event'], [38, 'Hook released', 'event'], [44, 'Base', 'event']],
 });

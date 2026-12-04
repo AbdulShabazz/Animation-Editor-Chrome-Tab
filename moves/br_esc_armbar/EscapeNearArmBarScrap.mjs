@@ -6,6 +6,7 @@
 // (TOP, A on top).
 // Scrap fail: B stays on the near side with the arm locked round the waist; A hip-heists away to his knees but B
 // follows up onto the back and covers. A is on the base underneath (TOP, A bottom).
+// Calmed 2026-12-03: both settle once at the end, without the head bobbing (see CALM of tools/dsl.mjs).
 import { move } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import Base, { A4, B0 } from './EscapeNearArmBar.mjs';
@@ -35,10 +36,6 @@ const B9 = X(DOWN_B, { at: [14, -10, 43], yaw: 14, pitch: 86, head: -24, whL: [7
 const S5 = X(TOP_A, { at: [-8, 19, 46], yaw: -10, pitch: 44, spine: 22, head: -30, hL: O('upperarm_l', [2, 6, -8], { name: 'Left hand on the near arm' }), hR: O('spine_01', [8, -13, -5], { name: 'Right arm round the waist' }) });
 const B10 = X(DOWN_B, { at: [19, -3, 45], yaw: 5, pitch: 85, head: -28, whL: [79, 20, 8], whR: [78, -24, 8], wfL: [-18, 12, 11], wfR: [-17, -20, 11] });
 const S6 = X(TOP_A, { at: [-7, 20, 51], yaw: -13, pitch: 56, hL: O('upperarm_l', [3, 2, -12], { name: 'Left hand on the near arm' }), hR: O('spine_01', [8, -13, -7], { name: 'Right arm round the waist' }) });
-const S7 = X(TOP_A, { at: [-5, 20, 56], pitch: 59, head: -42, hL: O('upperarm_l', [4, 2, -13], { name: 'Left hand on the near arm' }), hR: O('spine_01', [8, -13, -9], { name: 'Right arm round the waist' }) });
-const B11 = X(DOWN_B, { at: [24, 0, 47], pitch: 82, spine: 2, head: -36, whL: [86, 22, 8], whR: [86, -22, 8] });
-const S8 = X(TOP_A, { at: [-7, 20, 53], pitch: 64, head: -36, hL: O('upperarm_l', [4, 2, -13.5], { name: 'Left hand on the near arm' }), hR: O('spine_01', [8, -13, -8.5], { name: 'Right arm round the waist' }) });
-const B12 = X(DOWN_B, { at: [21, 0, 45], pitch: 85, spine: -4, head: -26 });
 
 // ---------------------------------------------------------------- scrap fail: A turns away to the knees, B keeps the waist and covers
 const LOCK = off => O('spine_01', off, { name: 'Right arm locked round the waist' });
@@ -58,10 +55,7 @@ const F4 = X(BASE_A, { at: [-14, 6, 35], yaw: 118, pitch: 75, roll: 0, spine: 12
 const G9 = mix(B0, RIDE_B, 0.7, { ...SPR, at: [0, -30, 49], yaw: 134, pitch: 65, head: -36, hL: O('upperarm_l', [-2, -7, 0], { name: 'Left hand on the near arm' }), hR: LOCK([4, 13, 2]), wfR: [36, -72, 12], wfL: step([-34, -102, 12], [-20, -78, 12]) });
 const F5 = X(BASE_A, { at: [-19, 2, 42], yaw: 162, pitch: 80, spine: 6, head: -24, whL: [-76, -14, 8], whR: [-74, 28, 8], wfL: [12, -18, 11], wfR: [16, 18, 11] });
 const G10 = mix(B0, RIDE_B, 0.9, { kL: [0.3, 0.6, -0.7], kR: [1, 0, -0.8], at: [5, -23, 53], yaw: 156, pitch: 62, head: -38, hL: O('upperarm_l', [-3, -4, -9], { name: 'Left hand on the near arm' }), hR: LOCK([-8, 13, -6]), wfL: [-20, -78, 12], wfR: step([36, -72, 12], RIDE_FR, 10) });
-const F6 = X(BASE_A, { at: [-24, 0, 46], pitch: 87, spine: -4, head: -34 });
 const G11 = X(RIDE_B, { at: [7, -20, 55], pitch: 61, hL: O('upperarm_l', [-4, -3, -12], { name: 'Left hand on the near arm' }), hR: LOCK([-8, 13, -7]), wfL: step([-20, -78, 12], RIDE_FL, 10) });
-const F7 = X(BASE_A, { at: [-21, -1, 45], pitch: 85, spine: 0, head: -26 });
-const G12 = X(RIDE_B, { at: [5, -20, 53], pitch: 63, hL: O('upperarm_l', [-4, -2, -13], { name: 'Left hand on the near arm' }), hR: LOCK([-8, 13, -9]) });
 
 export default move({
   id: 'EscapeNearArmBarScrap', name: 'Escape near arm bar, scramble', from: 'ARMBAR_NEAR (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
@@ -79,9 +73,9 @@ export default move({
     [48, S5, B9],
     [55, S6, null],
     [56, null, B10],
-    [63, S7, B11],
-    [70, S8, B12],
-    [78, OA, OB, { ease: 'out' }],
+    // A settles on top, B on the base (no more head movement)
+    [68, OA, OB, { ease: 'inout' }],
+    [78, OA, OB, { ease: 'inout' }],
   ],
   defense: [
     [23, null, G5, { ease: 'out' }],
@@ -94,11 +88,11 @@ export default move({
     [41, F4, G8],
     [47, F5, null],
     [48, null, G9],
-    [54, F6, null, { ease: 'out' }],
+    // A settles on the base and holds; B steps onto the ride and settles
+    [54, BASE_A, null, { ease: 'inout' }],
     [55, null, G10],
-    [62, F7, G11],
-    [69, BASE_A, G12],
-    [76, BASE_A, RIDE_B, { ease: 'out' }],
+    [62, null, G11],
+    [76, BASE_A, RIDE_B, { ease: 'inout' }],
   ],
   marks: {
     success: [[25, 'Break'], [44, 'Hips free'], [55, 'Control']],

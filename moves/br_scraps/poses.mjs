@@ -32,17 +32,21 @@ export const RIDE_R = O('spine_01', [8, -13, -7.5], { name: 'Right arm around th
 export const RIBS_L = O('spine_03', [0, 14, 2], { name: 'Left hand on the ribs' });
 
 /**
- * The last keys of a scrap that ends in TOP: the bottom wrestler is flattened under the weight, builds his base back
- * up against the ride, and both settle. `t` is the last frame; returns three keys (t - 13, t - 6, t).
+ * The last keys of a scrap that ends in TOP: one settle key on frame t - 13 (repeated on t - 12 so that nothing drifts),
+ * then the last frame t. Returns three keys.
+ * By default the settle key is the position itself, held to the end (the rider takes the position's own grips there).
+ * `rise`: the bottom wrestler comes up from his side (FALL_B2) and is still rising to the base on the settle key; the
+ * rider's grips sit a hair off the position's own there, so the last key seats them afresh.
  * `swapped` gives the same keys with the roles exchanged (B rides, A is underneath).
+ * Calmed 2026-12-03: the bottom wrestler is no longer flattened and built back up before the end (used only by this
+ * family: BlastDoubleScrap, HighSingleScrap, SnapdownDouble, SnapdownDoubleScrap).
  */
-export function settleTop(t, swapped = false) {
-  const flat = [D(OA, { pel: [2, 0, 49], pitch: 68, spine: 16, head: -30, hL: RIBS_L, hR: RIDE_R }),
-                D(OB, { pel: [2, 0, 37], pitch: 88, spine: 2, head: -16, hL: [56, 27, 8], hR: [59, -25, 8] })];
-  const build = [D(OA, { pel: [-2, 0, 56], pitch: 60, spine: 22, head: -34, hL: RIDE_L, hR: RIDE_R }),
-                 D(OB, { pel: [-4, 0, 48], pitch: 80, spine: 4, head: -40, hL: [64, 23, 8], hR: [63, -22, 8] })];
-  const end = [OA, OB];
-  const x = p => (swapped ? swap(p) : p);
-  const [f1, f2, f3] = [x(flat), x(build), x(end)];
-  return [[t - 13, f1[0], f1[1]], [t - 6, f2[0], f2[1], { ease: 'inout' }], [t, f3[0], f3[1], { ease: 'out' }]];
+export function settleTop(t, swapped = false, rise = false) {
+  const near = rise
+    ? [D(OA, { pel: [0, 0, 51], pitch: 66, spine: 17, head: -32, hL: RIDE_L, hR: RIDE_R }), D(OB, { pel: [2, 0, 37], pitch: 88, spine: 2, head: -24, hL: [56, 27, 8], hR: [59, -25, 8] })]
+    : [OA, OB];
+  const end = swapped ? swap([OA, OB]) : [OA, OB], mid = !rise ? end : swapped ? swap(near) : near;
+  // the frame after the settle key repeats it ('hold'), so the curves are flat from there to the last key: the hold
+  // does not drift (2026-12-03)
+  return [[t - 13, mid[0], mid[1], { ease: 'inout' }], [t - 12, mid[0], mid[1], { ease: 'hold' }], [t, end[0], end[1], { ease: 'out' }]];
 }

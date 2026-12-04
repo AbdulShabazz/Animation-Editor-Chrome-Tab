@@ -2,6 +2,7 @@
 // and stacks the left hand above it. B leans back and bends the arm to pull it home. Follow-through: A steps off line to the
 // right and pulls the wrist to the hip; B's arm is straightened, the shoulder drops and B is dragged onto the lead foot.
 // Defense: B turns the wrist out against the thumbs, rips the arm up and back and re-squares; A is left reaching.
+// Calmed 2026-12-03 (follow-through: no sink and rise of A, no rocking of B's trunk after the arm is straight; one settle key each).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NA, NB } from '../../tools/poses_base.mjs';
 import { X, DX, WT_A, WT_B, WT_GRIP_R, WT_GRIP_L } from './poses.mjs';
@@ -34,11 +35,9 @@ export default move({
       eR: [-0.3, -0.7, -0.6], eL: [0.3, 0.5, -0.8] }, { fL: AL1, fR: [-76, -34, 21] }), null, { ease: 'out' }],
     [19, null, X({ base: [62, 1], yaw: 174, pel: [0, 0, 72], pitch: 40, roll: -6, spine: 24, stw: -4, head: -30, hyaw: 6, eL: [0, 0.4, -1], eR: [0.2, -0.5, -0.8] },
       { fL: [42, -15, 21], fR: BR, hL: [-12, -24, 86], hR: [14, 8, 90] })],
-    [23, DX(WT_A, { pel: [-2, 0, 70], pitch: 37 }), null],
-    // the arm is straight, the shoulder is down and B is on the lead foot
-    [25, null, DX(WT_B, { pel: [2, 0, 69], pitch: 50, roll: -14, head: -20 })],
-    [30, DX(WT_A, { pel: [0, 0, 71], pitch: 35 }), null],
-    [32, null, DX(WT_B, { pel: [-2, 0, 72], pitch: 43, roll: -10 }, { fL: [30, -12], fR: BR, hL: [-31, -33, 80], hR: [10, 10, 88] })],
+    // the arm is straight, the shoulder is down and B is on the lead foot; both settle into the tie (one key each) and hold it
+    [23, WT_A, null, { ease: 'inout' }],
+    [25, null, WT_B, { ease: 'inout' }],
     [38, WT_A, WT_B, { ease: 'out' }],
   ],
   defense: [

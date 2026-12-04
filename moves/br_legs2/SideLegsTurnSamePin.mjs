@@ -11,8 +11,10 @@
 // Defense ("... Turn Right Fail", Pin Series): A is sloppy. He lets the figure-four go before he has the arm and
 // lunges up the back for it, far too far: his hips pass B's spine and his chest hangs over the far shoulder, hands
 // on the mat. B kicks the freed leg flat and scoots the hips back and out under A's legs; A slides off onto the
-// mat, B comes up on the knees behind him, covers the hips, follows him round as he tries to square up and
-// flattens him (BROKEN with the roles exchanged: A flat on the stomach, B riding).
+// mat, B comes up on the knees behind him, covers the hips, follows him round as he turns on the mat to square up
+// and flattens him (BROKEN with the roles exchanged: A flat on the stomach, B riding).
+// Calmed 2026-12-03 (no wriggle of B after the legs are out; A stays down after he slides off (no push-ups, no bounce)
+// and B takes one step with each foot; one settle key each into BROKEN and a hold; see CALM of tools/dsl.mjs).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { KA, KB, state } from '../../tools/poses_base.mjs';
 import { SL_A, SL_B } from '../br_legs/poses.mjs';
@@ -50,8 +52,6 @@ const A_OUT = V(A_RIDE1, { at: [8, -6, 42], yaw: 40, wfL: [-38, -14, 20], fpL: -
 const B_FREE = V(B_DOWN2, { head: -24, hyaw: 10, wfR: [-53, -26, 12], fpR: -85, wkR: [0.1, -0.3, -1] });
 const A_STEP = V(A_OUT, { at: [5, 4, 43], yaw: 18, pitch: 76, hL: KA_L, hR: KA_R, wfL: [-45, 28, 28], wfyL: 10, wkL: [0.4, 0.6, -0.7], wfR: [-61, -2, 14], ...OUT_R });
 const A_SIDE = M(KA, { base: [0, 16], yaw: -8, pel: [0, 0, 42], pitch: 73, hL: KA_L, hR: KA_R }, { fL: KA_FL, fR: [-61, 11, 21] });
-const B_TIED = D(KB, { pel: [0, 0, 15], spine: -8, head: -24, hyaw: -10, hL: [56, 24, 9], eL: [-0.8, 0.7, 0.3], hR: [62, -32, 9] });
-const B_SQUIRM = D(KB, { pel: [0, 0, 16], spine: -10, head: -28, hyaw: 12, hL: [58, 26, 9], hR: [58, -28, 9] });
 
 // ---- defense: the dive over the far shoulder, the slide off, B out from under the legs and behind
 const [FA, FB] = state('BROKEN', true);       // A flat at (-22, 0) with the head toward -x, B riding at A's left side
@@ -59,7 +59,6 @@ const PIVOT = [11.5, 3.8], T0 = -130;         // the pair still has 130 degrees 
 // B's grips while the pair turns: hips first, the arms once the chest is down (offsets as they are when each grip starts)
 const WAIST = O('spine_01', turned([0, 12, 4], T0), { name: 'Right arm over the waist' });
 const LOW_BACK = O('spine_02', turned([0, -8, 8], T0), { name: 'Left hand on the back' });
-const ARM_L = O('lowerarm_l', turned([-2, 0, 7], -8), { name: 'Left hand chops the near forearm' }), ARM_R = O('upperarm_r', turned([4, 6, 9], -8), { name: 'Right hand on the far shoulder' });
 
 // the legs let go and A lunges up the back and over the far shoulder
 const A_DIVE = V(A0, { at: [16, 2, 45], yaw: 48, pitch: 78, spine: 10, head: -30, whL: [36, 56, 30], whR: [62, 44, 26], wfL: [-46, -36, 42], fpL: -30, wfyL: 40, wkL: [0.2, 0, -1], wfR: [-36, -46, 40], fpR: -30, wfyR: 50, wkR: [0.2, 0, -1] });
@@ -73,10 +72,6 @@ const B_OUT = K(B_SCOOT, { at: [7, 16, 30], yaw: 12, twist: 0, pitch: 80, spine:
 // from here on: the end position turned back about PIVOT
 const A_MAT = D(FA, { pel: [0, 0, 17], spine: -10, head: -24, hyaw: -10, hL: [56, 26, 9], hR: [58, -26, 9], eL: [-0.5, 1, 0.3], eR: [-0.5, -1, 0.3] });
 const B_COVER = D(FB, { pel: [0, 0, 44], pitch: 68, spine: 16, head: -36, hR: WAIST, hL: LOW_BACK });
-const A_PUSH = D(A_MAT, { pel: [0, 0, 24], pitch: 86, spine: -14, head: -30, hyaw: 0, hL: [56, 24, 9], hR: [56, -24, 9] });
-const A_PUSH2 = D(A_PUSH, { pel: [0, 0, 26], pitch: 85, spine: -12, head: -32, hyaw: 14 });
-const A_SAG = D(A_MAT, { pel: [0, 0, 20], spine: -6, head: -18, hyaw: 10, hL: [52, 34, 9], hR: [58, -28, 9] });
-const A_FLAT = D(FA, { pel: [0, 0, 14], spine: -2, head: -8, hyaw: 20, hL: [62, 36, 9], hR: [62, -36, 9] });
 const stepR = p => D(p, { fR: [p.fR[0], p.fR[1], p.fR[2] + 8] }), stepL = p => D(p, { fL: [p.fL[0], p.fL[1], p.fL[2] + 8] });
 const at = (ang, a, b) => [spin(a, ang, PIVOT), spin(b, ang, PIVOT)];
 
@@ -109,12 +104,9 @@ export default move({
     [41, A_OUT, null],
     [43, null, B_FREE],
     [46, A_STEP, null],
-    [51, A_SIDE, null],
-    [52, null, B_TIED],
-    [56, M(KA, { pel: [0, 0, 39], pitch: 75, hL: KA_L, hR: KA_R }, { fL: KA_FL, fR: KA_FR }), null],
-    [58, null, B_SQUIRM],
-    [62, D(KA, { base: [0, 18], pel: [0, 0, 36], pitch: 79, hL: KA_L, hR: KA_R }), null],
-    [63, null, D(KB, { pel: [0, 0, 14], spine: -3, head: -10, hyaw: -16 })],
+    // both settle once into BROKEN and hold it
+    [51, A_SIDE, KB, { easeB: 'inout' }],
+    [57, KA, null, { ease: 'inout' }],
     [70, KA, KB, { ease: 'out' }],
   ],
   defense: [
@@ -129,15 +121,12 @@ export default move({
     [34, null, B_OUT],
     // A is on the mat; B comes up behind him, over the hips
     [38, ...at(T0, A_MAT, B_COVER)],
-    // A pushes up and turns in to square up; B follows him round
-    [43, ...at(-104, A_PUSH, stepR(D(B_COVER, { pel: [0, 0, 46], pitch: 66 })))],
-    [48, ...at(-78, A_PUSH2, stepL(D(B_COVER, { pel: [0, 0, 45], pitch: 68 })))],
-    [53, ...at(-52, A_PUSH, stepR(D(B_COVER, { pel: [0, 0, 44], pitch: 70 })))],
-    // the hips are driven forward and the arm is chopped: flat
-    [58, ...at(-28, A_SAG, stepL(D(B_COVER, { pel: [0, 0, 41], pitch: 72 })))],
-    [63, ...at(-8, A_FLAT, D(FB, { pel: [0, 0, 37], pitch: 76, hL: ARM_L, hR: ARM_R })), { easeA: 'out' }],
-    [68, D(FA, { pel: [0, 0, 16], spine: -8, head: -20, hyaw: -8 }), D(FB, { pel: [0, 0, 35], pitch: 79, hL: ARM_L, hR: ARM_R })],
+    // A stays down and turns on the mat to square up; B follows him round, one step with each foot
+    [46, ...at(-80, A_MAT, stepR(D(B_COVER, { pel: [0, 0, 46], pitch: 66 })))],
+    [54, ...at(-36, A_MAT, stepL(D(B_COVER, { pel: [0, 0, 44], pitch: 70 })))],
+    // A is driven flat: both settle once into BROKEN (A underneath) and hold it
+    [62, FA, FB, { ease: 'inout' }],
     [74, FA, FB, { ease: 'out' }],
   ],
-  marks: { success: [[26, 'Rocked'], [40, 'Back down'], [46, 'Legs out'], [62, 'Control']], defense: [[25, 'Too far across'], [33, 'Slides off'], [38, 'Reversal'], [63, 'Control']] },
+  marks: { success: [[26, 'Rocked'], [40, 'Back down'], [46, 'Legs out'], [57, 'Control']], defense: [[25, 'Too far across'], [33, 'Slides off'], [38, 'Reversal'], [62, 'Control']] },
 });

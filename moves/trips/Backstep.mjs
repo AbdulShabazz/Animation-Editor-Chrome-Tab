@@ -1,9 +1,11 @@
 // Back-step headlock throw (right): from the collar tie B postures up and squares; A goes with it, steps the right
 // foot across in front of B's feet, swings the left foot behind and turns the hips in under B with the right arm
-// around the head, then throws B over the right hip and follows to the near fall.
+// around the head, then throws B over the right hip and follows to the near fall: B lands with the near shoulder still
+// turned up and A's weight flattens him.
 // Defense: B drops the hips, stiff-arms A's hip with the free hand and steps behind it; A has to turn back out to the tie.
+// Calmed 2026-12-03 (no bridge after the landing: B lands and stays down, the shoulder rolls flat under A's weight).
 import { move, D, O } from '../../tools/dsl.mjs';
-import { TA, TB, PA, PB, BRIDGE_A, BRIDGE_B } from '../../tools/poses_base.mjs';
+import { TA, TB, PA, PB } from '../../tools/poses_base.mjs';
 import { W } from './poses.mjs';
 
 const WRIST = O('hand_r', [0, 0, 2], { name: 'Left hand pulls the wrist' });
@@ -50,9 +52,8 @@ export default move({
       { fL: [54, 66, 14], fR: [14, 68, 14], fwL: 280, fwR: 280, eR: [0.3, -0.8, 0.6] }),
       W({ base: [4, 10], yaw: 322, pel: [0, 0, 44], pitch: 106, twist: 150, spine: 10, head: 14 },
         { fL: [-40, 30, 62], fR: [-30, 52, 50], hL: [48, -44, 14], hR: [30, 20, 30] }), { easeB: 'in' }],
-    [33, D(PA, { base: [34, 54], pel: [0, 0, 36], pitch: 74 }), D(PB, { pel: [0, 0, 17], fL: [-50, -18, 30], fR: [-48, 24, 22] }), { ease: 'out' }],
-    // B bridges once; A rides it out chest to chest
-    [38, BRIDGE_A, BRIDGE_B],
+    // B lands with the near shoulder still turned up; A's weight rolls it flat, chest to chest
+    [33, D(PA, { base: [34, 54], pel: [0, 0, 36], pitch: 74 }), D(PB, { pel: [0, 0, 17], twist: 154, roll: -6, fL: [-50, -18, 30], fR: [-48, 24, 22] }), { ease: 'out' }],
     [44, PA, PB, { ease: 'out', reseat: true }],
   ],
   defense: [

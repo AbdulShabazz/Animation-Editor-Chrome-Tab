@@ -44,7 +44,8 @@ export const TREE = [
         e('A bottom, top from the right', TD, 'StartTopDown_ABottom_TopFromRightSet', C, '', { extra: true }),
         e('B bottom, top from the right', TD, 'StartTopDown_BBottom_TopFromRightSet', C, '', { extra: true }),
       ] }),
-      e('Neutral (idle movement)', '', 'NeutralIdleMovement', C),
+      // the neutral loop is the left-lead stance cue since 2026-12-03 (TODO.md 2.6; NeutralIdleMovement is outside the branch)
+      e('Neutral (idle movement)', '', 'StanceLeftLeadUpright', C),
       e('Idle / Closing', NEU, 'IdleClosing', C),
       e('Out of Bounds', 'To_The_Starting_Line', 'OutOfBounds', C),
       e('Clock Expires', 'To_The_Starting_Line_Done / To_The_Starting_Line', 'ClockExpires', C),
@@ -62,6 +63,18 @@ export const TREE = [
       e('Winner Success', '', 'WinnerSuccess', C),
       e('Winner Tournament Success', '', 'WinnerTournamentSuccess', C),
     ],
+    // Neutral cues (TODO.md 2.6, approved 2026-12-03): one wrestler each, in place like the game's L_ clips; the game
+    // plays them from each wrestler's movement input, and the entries from neutral are chosen from what they show.
+    children: [{
+      series: 'Neutral cues', note: 'What a wrestler shows in the neutral stance: the cues from which the entries from neutral are chosen (TODO.md 2.6). One wrestler each, played in place with the root static, like the L_ clips of the game.',
+      entries: [
+        ...['LeftLeadUpright', 'LeftLeadLow', 'RightLeadUpright', 'RightLeadLow', 'SquareUpright', 'SquareLow'].map(k => e(`Stance ${k.replace(/([A-Z])/g, ' $1').trim()}`, '', `Stance${k}`, C, '', { extra: true })),
+        ...[['Left', 'Right'], ['Right', 'Left'], ['Square', 'Left'], ['Square', 'Right'], ['Left', 'Square'], ['Right', 'Square']].map(([a, b]) =>
+          e(`Change ${a} to ${b}`, '', a === 'Left' && b === 'Right' ? 'SwitchLeftToRight' : a === 'Right' && b === 'Left' ? 'SwitchRightToLeft' : `${a}To${b}`, C, '', { extra: true })),
+        ...['GuardHigh', 'GuardLow', 'ReachLowL', 'ReachLowR', 'ReachHighL', 'ReachHighR'].map(k => e(`Hands ${k.replace(/([A-Z])/g, ' $1').trim()}`, '', `Hands${k}`, C, '', { extra: true })),
+        ...['RightLead', 'Square'].flatMap(st => ['F', 'B', 'L', 'R'].map(d => e(`Step ${st.replace(/([A-Z])/g, ' $1').trim()} ${d}`, '', `Step${st}${d}`, C, '', { extra: true }))),
+      ],
+    }],
   },
   {
     series: 'Mat Return Series',

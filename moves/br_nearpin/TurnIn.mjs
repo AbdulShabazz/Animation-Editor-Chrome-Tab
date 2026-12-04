@@ -6,6 +6,8 @@
 // (TOP, A underneath).
 // Defense: B crossfaces (left forearm across the jaw), turns the head away, drives the chest back across and walks A
 // flat again; the elbow is squeezed out (NEARFALL, A on the back).
+// Calmed 2026-12-03 (B's small reactions and head turns in the setup, the re-placed near-arm grip of the ride, A's hand
+// shuffle on the base and the two-key settles; B's pause keys in the Fail).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NF_A, NF_B, DOWN_A, RIDE_B, M, step, ride, B_FL0, B_FR0, B_FL1, B_FR1, B_FL2, B_FR2, NECK, HIP, WAIST, NEAR_ARM } from './poses.mjs';
 
@@ -13,6 +15,7 @@ const FAR_SH = O('upperarm_r', [-2, -2, -5], { name: 'Right forearm inside, hand
 const E_IN = [-0.8, 0.55, -0.15];                                           // the elbow kept low beside the ribs
 const OVER_SH = O('upperarm_l', [2, 2, 9], { name: 'Left hand over the near shoulder' });
 const E_UP = [0, -0.6, 0.8];
+const ARM_R = NEAR_ARM([-3, -2, -6]);                                       // B's grip on the near arm, held through the ride
 const CROSSFACE = O('head', [-2, 6, 5], { name: 'Crossface: left forearm across the jaw' });
 const ON_WRIST = O('lowerarm_l', [0, 2, 3], { name: 'Left hand on the crossface arm' });
 const NEAR_HIP = HIP([2, -8, 8], 'Right hand on the near hip');
@@ -41,14 +44,11 @@ export default move({
     [0, NF_A, NF_B],
     // a short bump turning into B makes room (the far shoulder comes off the mat) and the right hand slides inside
     [4, D(NF_A, { pel: [0, 0, 18], twist: 172, spine: -8, head: 0, hR: [40, 30, 22], eR: E_IN, hL: [54, -40, 24] }), null, { ease: 'out' }],
-    [6, null, D(NF_B, { pel: [0, 0, 31], pitch: 79, head: -24 })],
     [8, M(NF_A, { twist: 172, hR: FAR_SH, eR: E_IN, hL: [54, -38, 22] }, { fL: step(A_FL0, A_FL), fR: A_FR }), null],
-    // B sinks the hips to take the room back
-    [10, null, D(NF_B, { pel: [1, 0, 28], pitch: 76, head: -26, hyaw: -10 })],
     // the far foot is planted and the hips walk away from B
     [12, M(NF_A, { base: [0, 4], yaw: 184, twist: 172, hR: FAR_SH, eR: E_IN, hL: [56, -36, 22] }, { fL: A_FL, fR: A_FR }), null],
     // B lets the thigh go and takes the near hip to stop it
-    [15, null, D(NF_B, { base: [-36, -63], pel: [0, 0, 30], pitch: 77, head: -24, hyaw: -6, hR: NEAR_HIP })],
+    [15, null, D(NF_B, { base: [-36, -63], pel: [0, 0, 30], pitch: 77, head: -24, hR: NEAR_HIP })],
     [16, M(NF_A, { base: [0, 8], yaw: 187, pel: [0, 0, 17], twist: 162, spine: 0, head: 8, hR: FAR_SH, eR: E_IN, hL: [58, -26, 30], kR: [-0.2, 0.6, 0.8] }, { fL: A_FL, fR: A_FR }), null],
     // boundary: on the right hip, the forearm pries B's chest up
     [20, A_HIP, B_PRIED, { easeA: 'in' }],
@@ -69,33 +69,28 @@ export default move({
     [37, null, ride(0.12, { base: [-36, -64], yaw: 96, pel: [0, 0, 53], pitch: 64, head: -30, hL: NEAR_ARM([-4, 0, -8]), hR: ON_BACK([2, 10, 17]), eR: [-0.4, -0.4, 1] }, { fL: SPRAWL.fL, fR: step(SPRAWL.fR, B_FR1) })],
     // up on hands and knees facing into B; B covers and starts round behind
     [40, M(DOWN_A, { base: [-23, 1.5], yaw: 206, pel: [0, 0, 43], pitch: 80, spine: 4, head: -28, ...KNEEL }, { fL: K_FL, fR: K_FR, hL: [-66, -46, 8], hR: [-84, -12, 8] }), null],
-    [43, null, ride(0.34, { pel: [0, 0, 51], pitch: 64, hL: NEAR_ARM([-3, -2, -6]), hR: WAIST([-2, 12, 8]), eR: [-0.4, -0.4, 1] }, { fL: step(SPRAWL.fL, B_FL1), fR: B_FR1 })],
-    [47, M(DOWN_A, { base: [-23, 1], yaw: 200, pel: [0, 0, 42], pitch: 84, head: -22, ...KNEEL }, { fL: [15, -3, 11], fR: [6, 26, 11], hL: [-74, -40, 8], hR: [-84, -12, 8] }), null],
-    [49, null, ride(0.56, { pel: [0, 0, 51], pitch: 65, hL: NEAR_ARM([-3, -3, -4]), hR: WAIST([-4, 13, 4]) }, { fL: B_FL1, fR: B_FR1 })],
-    [54, M(DOWN_A, { base: [-22, 1], yaw: 193, pel: [0, 0, 43], pitch: 84, head: -26, ...KNEEL }, { fL: [15, -8, 11], fR: [9, 22, 11], hL: [-74, -40, 8], hR: [-85, 4, 8] }), null],
-    [55, null, ride(0.78, { pel: [0, 0, 52], pitch: 64, fpR: -65, kR: [0.6, -0.4, -0.7], hL: NEAR_ARM([-3, -2, -6]), hR: WAIST([-6, 13, -2]) }, { fL: step(B_FL1, B_FL2), fR: B_FR1 })],
-    [61, M(DOWN_A, { base: [-22, 0.5], yaw: 186, pel: [0, 0, 44], pitch: 84, head: -28, ...KNEEL }, { fL: [14.5, -12, 11], fR: [12, 19, 11], hL: [-81, -30, 8], hR: [-85, 4, 8] }),
-         ride(0.92, { pel: [0, 0, 52], pitch: 64, fpR: -60, hL: NEAR_ARM([-3, -2, -9]), hR: WAIST([-7, 13, -5]) }, { fL: B_FL2, fR: step(B_FR1, B_FR2, 7) })],
-    [67, M(DOWN_A, { yaw: 182, pel: [-1, 0, 45], pitch: 83, head: -24 }, { fL: [14, -15, 11], fR: [13.5, 17, 11], hL: [-84, -23, 8], hR: [-84, 16, 8] }),
-         D(RIDE_B, { pel: [-2, 0, 53], pitch: 61, head: -34, hL: NEAR_ARM([-4, -2, -12]), hR: WAIST([-8, 13, -7]) })],
-    [76, DOWN_A, RIDE_B, { ease: 'out' }],
+    [43, null, ride(0.34, { pel: [0, 0, 51], pitch: 64, hL: ARM_R, hR: WAIST([-2, 12, 8]), eR: [-0.4, -0.4, 1] }, { fL: step(SPRAWL.fL, B_FL1), fR: B_FR1 })],
+    [49, null, ride(0.56, { pel: [0, 0, 51], pitch: 65, hL: ARM_R, hR: WAIST([-4, 13, 4]) }, { fL: B_FL1, fR: B_FR1 })],
+    [55, null, ride(0.78, { pel: [0, 0, 52], pitch: 64, fpR: -65, kR: [0.6, -0.4, -0.7], hL: ARM_R, hR: WAIST([-6, 13, -2]) }, { fL: step(B_FL1, B_FL2), fR: B_FR1 })],
+    [61, null, ride(0.92, { pel: [0, 0, 52], pitch: 64, fpR: -60, hL: ARM_R, hR: WAIST([-7, 13, -5]) }, { fL: B_FL2, fR: step(B_FR1, B_FR2, 7) })],
+    // A turns square under B in one slow pivot as B comes behind; B settles into the ride and holds
+    [67, null, RIDE_B, { ease: 'inout' }],
+    [76, DOWN_A, RIDE_B, { ease: 'out', reseat: true }],
   ],
   defense: [
     // the crossface: B's left forearm goes across the jaw and turns the head away, the chest drives back across
     [23, null, D(NF_B, { base: [-36, -63], pel: [3, 0, 34], pitch: 76, head: -26, hL: CROSSFACE, hR: NEAR_HIP }), { ease: 'out' }],
     [25, D(A_HIP, { twist: 152, head: -6, hyaw: 34, hL: [58, -20, 34], eL: null }), null],
-    [29, null, D(NF_B, { base: [-36, -62], pel: [5, 0, 34], pitch: 76, head: -28, hL: CROSSFACE, hR: NEAR_HIP })],
     // the elbow is squeezed out and the hips are walked flat
     [31, M(A_HIP, { base: [0, 7], yaw: 187, pel: [0, 0, 17], twist: 164, spine: 0, head: -8, hyaw: 40, hR: [46, 34, 22], eR: [-0.4, 1, -0.3], hL: [56, -30, 30], eL: null }, { fL: A_FL, fR: A_FR }), null],
     [36, null, D(NF_B, { pel: [4, 0, 32], pitch: 76, head: -26, hL: CROSSFACE, hR: NEAR_HIP })],
     [38, M(NF_A, { base: [0, 3], yaw: 183, twist: 176, spine: -4, head: -4, hyaw: 36, hR: [50, 36, 24], hL: ON_WRIST }, { fL: A_FL, fR: A_FR }), null],
     [44, M(NF_A, { base: [0, 1], yaw: 181, pel: [0, 0, 15], twist: 170, spine: -2, head: 0, hyaw: 28, hL: ON_WRIST }, { fL: A_FL, fR: A_FR }),
-         D(NF_B, { pel: [2, 0, 29], pitch: 76, head: -26, hL: CROSSFACE, hR: THIGH([12, 9, 6]) })],
+         D(NF_B, { pel: [2, 0, 29], pitch: 76, head: -26, hL: CROSSFACE, hR: THIGH([12, 10, 5]) })],
     // B slides the arm back round the head; A keeps turning in against it, his far foot walks back out, and he is flat only at the end
     [50, M(NF_A, { pel: [0, 0, 17], twist: 167, spine: -8, head: -4, hyaw: 16, hL: [54, -40, 26] }, { fL: step(A_FL, A_FL0, 6), fR: A_FR }), null],
     [52, null, D(NF_B, { pel: [1, 0, 29], pitch: 77, head: -26, hL: NECK([-6, 6, 2]), hR: THIGH([12, 10, 5]) })],
     [56, D(NF_A, { pel: [0, 0, 16], twist: 171, spine: -6, head: 2, hyaw: 6 }), null],
-    [60, null, D(NF_B, { pel: [1, 0, 30], pitch: 78, head: -28, hL: NECK([-6, 7, 0]), hR: THIGH([12, 10, 5]) })],
     [62, D(NF_A, { pel: [0, 0, 15], spine: -2, head: 8 }), null],
     [68, NF_A, NF_B, { ease: 'out' }],
   ],

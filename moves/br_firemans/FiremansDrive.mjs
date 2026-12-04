@@ -1,10 +1,11 @@
-// Fireman's drive (right), from the loaded carry: A sits back on the heels, tucks the toes and dips under the weight,
+// Fireman's drive (right), from the loaded carry: A sits back on the heels and tucks the toes,
 // then comes up on the toes pulling the arm down and lifting the leg.
 // Success ("Drive Opponent Success", Near-Pin): A drives off the toes around the corner to the left with B on the shoulders,
-// bows and dumps him off the front onto the back, keeps the arm and turns in chest to chest; B bridges and is settled (NEARFALL).
+// bows and dumps him off the front onto the back, keeps the arm and turns in chest to chest; B lands and stays down (NEARFALL).
 // Defense ("Drive Opponent Fail", Stalemate): B kicks the free leg down and posts the left hand and the left foot on the mat;
 // the base holds, A buckles under the weight, loses the leg and the arm and turns in to the legs on hands and knees while
 // B sprawls back and settles on top of him with the front headlock (FRONTHEAD with the roles exchanged).
+// Calmed 2026-12-03 (no second dip before the drive; no bridge and no rebound after the landing, one settle into NEARFALL).
 import { move, D } from '../../tools/dsl.mjs';
 
 // The grips of NEARFALL on the key before the last are a hair off the hold's own offsets, so that the last key starts them
@@ -12,7 +13,6 @@ import { move, D } from '../../tools/dsl.mjs';
 const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.off) === '6,-8,-2' ? { hL: { ...p.hL, off: [6, -8, -1] } } : {}),
   ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { state, PA, PB } from '../../tools/poses_base.mjs';
-import { ARCH_B, COVER_A } from '../throws/poses.mjs';
 import { mat, grip, kn, knees, carry, dumpKeys, fmA, FM_A, FM_B } from './poses.mjs';
 import { UNDER_REACH, nearGrip } from '../legs/poses.mjs';
 
@@ -25,9 +25,6 @@ const FMK = knees(fmA.base, fmA.yaw);                   // the knees stay where 
 const a5o = { ...fmA, base: [22, -15], pel: [0, 0, 46], pitch: 34, head: -16, ...toes };
 const b5 = carry(a5o, { pitch: 86, roll: 4, head: -10, hyaw: 30 }, { fL: [16, 16, -68], fR: [24, -13, -58] },
   { hL: grip(a5o, 0, 'spine_03', [-13, 6, 0], { name: 'Left hand pushes on the back' }) });
-// A dips under the weight; B hangs heavier and reaches down
-const a11o = { ...fmA, base: [23, -17], pel: [0, 0, 43], pitch: 40, spine: 15, head: -12, ...toes };
-const b11 = carry(a11o, { pitch: 90, spine: 20, head: 6 }, { fL: [30, 14, -58], fR: [24, -13, -58] }, { hLd: [-13, 4, -42] });
 // boundary: up on the toes, hips rising, the corner started; the arm pulled down, the leg lifted, B's head going down
 const a18o = { ...fmA, base: [24, -10], yaw: 102, pel: [0, 0, 57], pitch: 22, spine: 10, stw: 6, head: -22, ...toes };
 const b18 = carry(a18o, { yaw: 198, pitch: 95, spine: 18, head: 6 }, { fL: [26, 14, -60], fR: [18, -13, -62] }, { hLd: [-12, 4, -43] });
@@ -35,8 +32,6 @@ const b18 = carry(a18o, { yaw: 198, pitch: 95, spine: 18, head: 6 }, { fL: [26, 
 // ---- success: around the corner and off the front
 const a26o = { ...fmA, base: [46, 18], yaw: 185, pel: [0, 0, 52], pitch: 28, head: -18, ...toes };
 const b26 = carry(a26o, { yaw: 281, pitch: 92, head: 4 }, { fL: [34, 14, -52], fR: [26, -13, -56] });   // pitch 92 (was 88): the arm grip holds after the shared key (2026-12-01)
-// B bridges and turns in, A rides it with the hips high; the bridge is pressed flat again
-const a64 = D(PA, { pel: [-2, 0, 34], pitch: 76, head: -24 }), b64 = D(PB, { pel: [0, 0, 19], spine: -10, head: -4, hL: [52, -48, 18], fL: [-40, -24, 14] });
 
 // ---- defense: the post
 // B kicks the free leg down and throws the left hand at the mat; A's drive stalls
@@ -64,15 +59,14 @@ export default move({
   id: 'FiremansDrive', name: "Fireman's drive", side: 'R', from: 'FIREMANS', to: 'NEARFALL', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
   setup: [
     [0, FM_A, FM_B],
-    [5, kn(a5o, FMK), b5],
-    [11, kn(a11o, FMK), b11, { ease: 'out' }],
+    [5, kn(a5o, FMK), b5, { ease: 'out' }],
     [18, kn(a18o), b18, { ease: 'in' }],
   ],
   success: [
     [26, kn(a26o), b26],
     ...dumpKeys(34),
-    [56, COVER_A, ARCH_B],
-    [64, ENDRUN(a64), b64],
+    // A settles across the chest; B's turn ends flat under him: the near fall, held
+    [60, ENDRUN(PA), PB, { ease: 'out' }],
     [72, PA, PB, { ease: 'out' }],
   ],
   defense: [
@@ -84,5 +78,5 @@ export default move({
     [56, a56, b56],
     [64, FB2, FA2, { ease: 'out' }],
   ],
-  marks: { success: [[26, 'Drive'], [37, 'Exposure'], [41, 'Impact'], [56, 'Bridge']], defense: [[22, 'Post'], [33, 'Break'], [56, 'Stalemate']] },
+  marks: { success: [[26, 'Drive'], [37, 'Exposure'], [41, 'Impact']], defense: [[22, 'Post'], [33, 'Break'], [56, 'Stalemate']] },
 });

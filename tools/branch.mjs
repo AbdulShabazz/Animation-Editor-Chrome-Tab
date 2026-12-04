@@ -74,7 +74,7 @@ function allEntries(specs) {
   }
   // A technique without a side also has a mirror image (the older set exported it as <clip>_Mirror).
   for (const [id, { spec }] of specs) {
-    if (spec.side) continue;
+    if (spec.side || spec.solo) continue;      // the solo neutral cues have their mirror images among themselves (left / right lead)
     const title = spec.name || id, tags = spec.kind === 'single' ? [['C', '']] : [['S', ' Success'], ['F', ' Fail']];
     for (const [tag, word] of tags) {
       const label = `${title} (mirror image)${word}`;
@@ -321,15 +321,18 @@ async function exportAll() {
             const prep = await page.eval(`${PAGE_PREPARE}({ ...${JSON.stringify(arg)}, pascal: ${pascal.toString()}, swapLR: ${swapLR.toString()} })`);
             const ex = await page.eval('window.__editor.api.exportClip({ step: 1 })');
             const dir = path.join(OUT, ...en.path, sex);
-            removeOwn(path.join(OUT, ...en.path), sex, [`${r.clip}_A.fbx`, `${r.clip}_B.fbx`, `${r.clip}.notifies.json`, `${r.clip}.motion.json`]);
+            removeOwn(path.join(OUT, ...en.path), sex, [`${r.clip}.fbx`, `${r.clip}_A.fbx`, `${r.clip}_B.fbx`, `${r.clip}.notifies.json`, `${r.clip}.motion.json`]);
             fs.mkdirSync(dir, { recursive: true });
             const files = {};
-            for (const id of ['A', 'B']) { files[id] = `${r.clip}_${id}.fbx`; fs.writeFileSync(path.join(dir, files[id]), ex.files[id + '.fbx']); }
+            // spec.solo (the neutral cues, 2026-12-03): one wrestler, written as <clip>.fbx like the game's L_ clips (A only)
+            if (r.spec.solo) { files.A = `${r.clip}.fbx`; fs.writeFileSync(path.join(dir, files.A), ex.files['A.fbx']); }
+            else for (const id of ['A', 'B']) { files[id] = `${r.clip}_${id}.fbx`; fs.writeFileSync(path.join(dir, files[id]), ex.files[id + '.fbx']); }
             const sidecar = Object.keys(ex.files).find(k => k.endsWith('.notifies.json'));
             if (sidecar) {
               // the sidecar names the FBX files as they are written here
               const doc = JSON.parse(ex.files[sidecar]);
               doc.file = `${r.clip}.notifies.json`;
+              doc.characters = (doc.characters || []).filter(c => files[c.id]);
               for (const c of doc.characters || []) if (files[c.id]) c.fbx = files[c.id];
               files.notifies = doc.file;
               fs.writeFileSync(path.join(dir, files.notifies), JSON.stringify(doc, null, 1));
@@ -354,7 +357,7 @@ async function exportAll() {
                 const pr = await page.eval('window.__editor.api.probe(' + f + ')');
                 exp[f] = Object.fromEntries(pr.chars.map(c => [c.id, Object.fromEntries(Object.entries(c.joints).map(([n, p]) => { const o = c.id === 'A' ? [p[0], p[1], p[2] + 70] : [-p[0], p[1], -(p[2] - 70)]; return [n, [o[0], o[2], o[1]]]; }))]));
               }
-              verify.push({ clip: r.clip, sex, files: { A: rel + '/' + files.A, B: rel + '/' + files.B }, expected: exp });
+              verify.push({ clip: r.clip, sex, files: { A: rel + '/' + files.A, ...(files.B ? { B: rel + '/' + files.B } : {}) }, expected: exp });
             }
             const rec = results.get(key) || { en, r, sexes: {} };
             rec.sexes[sex] = {
@@ -375,6 +378,7 @@ async function exportAll() {
       series: en.series, entry: en.label, png: en.png || en.label, inPng: !en.extra, next: en.next || null, path: en.path.join('/'),
       clip: r.clip, technique: r.spec.id, title: r.spec.name || r.spec.id, source: r.file, family: r.family, kind: r.tag === 'S' ? 'success' : r.tag === 'F' ? 'defense' : 'single',
       side: en.side || r.spec.side || null, mirrored: r.mirrored, actor: r.spec.actor || 'A', from: r.from, endsOn: r.endsOn, result: resultOf(en), winner: winnerOf(en, r), onTop: onTopOf(r),
+      ...(r.spec.solo ? { solo: true } : {}),
       origin: r.isNew ? 'new' : 'existing set',
       gameClip: GAME_CLIP[r.spec.id] || null, fps: first.fps, frames: first.frames, duration: first.duration, retimed: first.retimed, sourceSeconds: first.sourceSeconds,
       notifies: first.notifies.map(n => ({ name: n.name, type: n.type, time: n.time, duration: n.duration, track: n.track })), sexes,
@@ -448,7 +452,8 @@ async function index(specsIn) {
       seenClip.add(rec.clip + '|' + sex);
       clips.push({ clip: rec.clip, technique: rec.technique, title: rec.title, family: rec.family, sex, side: rec.side, mirrored: rec.mirrored, kind: rec.kind, actor: rec.actor,
         from: rec.from, to: rec.endsOn, series: rec.series, entry: rec.entry, next: rec.next, path: rec.path, origin: rec.origin, files: v.files, fps: v.fps, frames: v.frames, duration: v.duration,
-        boundaryFrame: v.boundaryFrame, boundaryTime: v.boundaryTime, phases: v.phases, markers: v.markers, contacts: v.contacts, notifies: v.notifies, start: v.start, validation: v.validation });
+        boundaryFrame: v.boundaryFrame, boundaryTime: v.boundaryTime, phases: v.phases, markers: v.markers, contacts: v.contacts, notifies: v.notifies, start: v.start, validation: v.validation,
+        ...(rec.solo ? { solo: true } : {}) });
       csv.push(csvRow(rec, sex, v));
     }
   }
@@ -482,7 +487,7 @@ async function index(specsIn) {
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, 'INDEX.md'), md.join('\n') + '\n');
   fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify({ generator: 'Motion Editor 1.2 / tools/branch.mjs export', fps: FPS, rootMotion: false,
-    convention: 'Actor roots are static: A at X=-70 facing +X, B at X=+70 facing -X (Unreal axes, cm). A performs the technique. Files are relative to this folder. "clips" names every clip once; "entries" names every folder of the branch, and the same clip can serve several entries. "gameOriginals" are the clips that were in the game, "solo" those of them with one wrestler.',
+    convention: 'Actor roots are static: A at X=-70 facing +X, B at X=+70 facing -X (Unreal axes, cm). A performs the technique. Files are relative to this folder. "clips" names every clip once; "entries" names every folder of the branch, and the same clip can serve several entries. "gameOriginals" are the clips that were in the game, "solo" those of them with one wrestler. A clip of "clips" with solo: true (the neutral cues) has one wrestler too: files.A is <clip>.fbx and there is no B.',
     counts, clips, entries: entriesOut, gameOriginals, solo }, null, 1));
   fs.writeFileSync(path.join(OUT, 'clips.csv'), csv.map(row => row.map(v => (/[",]/.test(String(v)) ? JSON.stringify(String(v)) : v)).join(',')).join('\n') + '\n');
   console.log(`index: ${JSON.stringify(counts)}`);

@@ -2,6 +2,7 @@
 // back to open the side, sags the hips and hangs on the lock, pulling B straight back and down to the right.
 // B sits to the right hip and posts, then turns to the knees; A covers the hips in the top position.
 // Defense: B leans forward over a widened base and peels the hands; A is pulled back onto the hips in the rear stance.
+// Calmed 2026-12-03 (no rocking of A's hips on the cover).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { RA, RB, OA, OB } from '../../tools/poses_base.mjs';
 import { W } from './poses.mjs';
@@ -49,7 +50,7 @@ export default move({
       { fL: [-4, 38, 14], fR: [-60, -8, 12], fwL: 0, fwR: -12, kR: [0.9, -0.1, -0.6] }),
       W({ base: [-2, -18], yaw: 6, pel: [0, 0, 32], pitch: 58, roll: 18, spine: 14, head: -18, fpL: -70, fpR: -70 },
         { fL: [-32, 0, 12], fR: [-34, -36, 12], hL: [38, 2, 14], hR: [38, -38, 9], kL: [0.9, 0.3, -0.5], kR: [0.9, -0.2, -0.5] })],
-    [35, D(OA, { base: [-14, 16], pel: [0, 0, 50], pitch: 66, hL: O('spine_02', [0, 10, 8]), hR: O('spine_01', [6, -12, -4]) }),
+    [35, D(OA, { base: [-14, 16], pel: [0, 0, 52], pitch: 61, hL: O('spine_02', [0, 10, 8]), hR: O('spine_01', [6, -12, -4]) }),
       D(OB, { base: [14, -6], yaw: 4, pel: [0, 0, 40], pitch: 86, hL: [56, 26, 8], hR: [58, -24, 8] })],
     [41, OA, OB, { ease: 'out' }],
   ],

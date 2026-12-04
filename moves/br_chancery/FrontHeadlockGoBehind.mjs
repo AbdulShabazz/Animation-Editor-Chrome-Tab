@@ -5,9 +5,11 @@
 // near leg to B's left side and wraps the waist while B bases up underneath (TOP).
 // Defense: B keeps the elbow in, posts both hands and backs the head out under the arm; A's arm closes on nothing,
 // he posts on B's shoulders, B squares up on the knees and both rise and step apart (NEUTRAL).
+// Calmed 2026-12-03 (no dip before the ride, one key for B's push, no attempt by B to rise in TOP and no last reach for
+// a tie in the stance: one settle, then the hold; see CALM of tools/dsl.mjs).
 import { move, O } from '../../tools/dsl.mjs';
 import { FA, FB, FB0, NA, NB } from '../../tools/poses_base.mjs';
-import { toQ, V, up, FEET, flat, legs, behind } from './poses.mjs';
+import { toQ, V, up, FEET, flat, legs, behindCalm } from './poses.mjs';
 
 const fa = toQ(FA), fb = toQ(FB), na = toQ(NA), nb = toQ(NB);
 const DRAG = O('upperarm_r', [-2, 8, -3], { name: 'Left hand drags the right arm' });
@@ -25,8 +27,6 @@ export default move({
     [0, FA, FB0],                                        // the game's FRONTHEAD (FB0: B reaching for the knees; 2026-12-01)
     // B lets go of the legs, posts on the mat and pushes the head up; A rides it
     [4, null, V(bh, 31, 0, 180, 42, 78, { head: -14 }), { ease: 'inout' }],        // (from the idle's place: 21 cm forward)
-    [5, V(fa, -64, 0, 0, 56, 67, { spine: 24 }), null],
-    [8, null, V(bh, 33, 0, 180, 42, 76, { head: -18, hL: [-22, -24, 8], hR: [-22, 24, 8] })],
     [10, V(fa, -65, 0, 0, 61, 61), null],
     // the snap: A throws the hips back and down and hangs on the head; B's hands slide out
     [13, V(fa, -68, 0, 0, 52, 72, { spine: 26 }), null, { ease: 'in' }],
@@ -38,8 +38,8 @@ export default move({
     [22, V(fa, -50, 22, -22, 56, 66, { hL: DRAG, fL: La, fR: up(R0, Ra) }), null, { ease: 'out' }],
     [23, null, flat(30, 0, 188, 37, { roll: 10, head: 6, hyaw: 20, hL: [44, 26, 8], hR: [30, 4, 12], fL: [-56, 15, 11], fR: [-56, -15, 11] })],
     [26, V(fa, -30, 38, -45, 57, 66, { hL: O('spine_03', [4, 8, 10], { name: 'Left hand on the back' }), ...legs(-30, 38, -45, [-44, 22], [-40, -26, 20]) }), null],
-    // round the arm with the chest on B's back (GO_A), behind the hips, over the leg and down on the left hip (TOP)
-    ...behind(30),
+    // round the arm with the chest on B's back (GO_A), behind the hips, over the leg, and one settle on the left hip (TOP)
+    ...behindCalm(30),
   ],
   defense: [
     // B clamps the elbow, posts both hands under the shoulders and starts to back out
@@ -53,15 +53,12 @@ export default move({
     // B squares up on the knees, hands inside; A brings the feet under him
     [34, null, V(bh, 62, 0, 180, 44, 32, { head: -30, hL: [28, -17, 72], hR: [28, 17, 70] })],
     [36, V(fa, -72, 4, -3, 62, 46, { head: -36, hR: [-30, -18, 80], hL: [-28, 22, 82], fL: up(La, na.fL, 22), fR: R0 }), null],
-    // both come up: B steps the left foot up, A the right foot in; the hands drop off
+    // both come up: B steps the left foot up, A the right foot in; the hands drop off. Then both settle into the stance
     [40, null, V(bh, 64, 0, 180, 52, 32, { head: -32, hL: [26, -17, 86], hR: [26, 17, 84], ...FEET, fpR: -60, kR: [1, -0.2, -0.6], fL: up(fb.fL, nb.fL, 22) })],
     [42, V(na, -73, 2, 0, 67, 38, { hL: [-32, 18, 86], hR: [-36, -16, 82], fpR: -30, fR: up(R0, na.fR, 22) }), null],
     [46, null, V(nb, 68, 0, 180, 64, 34, { hL: [28, -16, 92], hR: [30, 16, 88], fpR: -35, fR: [86, 15, 13] })],
     [48, V(na, -73, 1, 0, 70, 32, { hL: [-30, 17, 96], hR: [-36, -15, 90] }), null],
-    // a last reach for a tie, then both settle back into the stance
-    [53, null, V(nb, 70, 0, 180, 70, 32, { hL: [26, -17, 96], hR: [34, 15, 90] })],
-    [55, V(na, -71, 0, 0, 71, 31, { hL: [-28, 16, 90], hR: [-26, -17, 96] }), null],
-    [60, null, V(nb, 70, 0, 180, 72, 30, { hL: [29, -16, 90], hR: [27, 16, 94] })],
+    [53, null, V(nb, 70, 0, 180, 71, 31), { ease: 'out' }],
     [66, NA, NB, { ease: 'out' }],
   ],
   marks: { setup: [[13, 'Snap', 'event']], success: [[22, 'Arm drag'], [37, 'Behind'], [58, 'Control']], defense: [[21, 'Post'], [29, 'Escape'], [46, 'Stand']] },

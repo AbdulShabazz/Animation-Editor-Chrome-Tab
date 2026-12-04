@@ -1,17 +1,21 @@
 // Pummel hold (loop): the hold clip of the Pummeling Series. From OVER_UNDER, chest to chest, the wrestlers pummel:
 // A swims the overhook (left) arm inside for the underhook, B's underhook is pried off and comes over the top, B answers
-// with the same swim; the posture bobs up, the heads go back and across, the feet switch the stance. The over-under has
-// changed sides (OVER_UNDER_LEFT). After a few frames of leaning and driving B swims the right arm back inside and A
-// answers, and both are in OVER_UNDER again. The second exchange is the mirror image of the first with the roles
-// exchanged, so the clip ends exactly on its first pose and loops.
-import { single, D } from '../../tools/dsl.mjs';
-import { X, OU_A, OU_B } from '../ties/poses.mjs';
+// with the same swim; the chests come apart for the swim, the heads go back and across, and each wrestler steps the
+// left foot back level with the right one. The over-under has changed sides (OVER_UNDER_LEFT, here with the feet
+// square). Then B swims the right arm back inside and A answers, each steps the left foot back up, and both are in
+// OVER_UNDER again. The second exchange is the mirror image of the first with the roles exchanged, so the clip ends
+// exactly on its first pose and loops.
+// Calmed 2026-12-03 (no driving in and giving back before and after each swim: only the two swims and their steps).
+// Two steps per wrestler (2026-12-03, at most three): the right foot stays on its mark for the whole loop.
+import { single } from '../../tools/dsl.mjs';
+import { X, DX, OU_A, OU_B } from '../ties/poses.mjs';
 import { pair } from '../starts/poses.mjs';
 import { OUL_A, mirrorN, asB, PUMMEL_GRIPS as G } from './poses.mjs';
 
 const HALF = 36;
 // mat marks of the feet (written for the A place): the stance of OVER_UNDER and the switched stance of OVER_UNDER_LEFT
 const FL0 = [-29, 12], FL1 = [-50, 28], FR1 = [-29, -12];      // the right foot starts on [-50, -28] (OU_A's own key)
+const FR0 = [-50, -28];                                         // ... and stays there (see plantR)
 const STEP_R = [-40, -21, 21], STEP_L = [-39, 21, 21];          // the stepping foot on its middle key
 const UNDER = [0.2, -0.6, -0.8], OVER = [0, -0.9, 0.2], LIFT = [0, -0.9, 0.3], KNIFE = [0.1, 0.5, -0.9];   // elbows (right-arm form)
 const L = e => [e[0], -e[1], e[2]];
@@ -22,11 +26,9 @@ const L = e => [e[0], -e[1], e[2]];
 // slides down to the lat as the chests come apart
 const FIRST = [
   [0, OU_A],
-  [5, D(OU_A, { pel: [3, 0, 73.5], pitch: 27, stw: 10, head: -15, shR: 10 })],                       // drives in under the underhook
-  [9, D(OU_A, { pel: [-1.5, 0.5, 76], pitch: 21, stw: 4, head: -21 })],                              // is driven back
   [12, X({ base: [-32, -10], pel: [0, 0, 76], pitch: 19, spine: 13, stw: 3, head: -16, hyaw: 10, hR: G.shallowR, eR: UNDER, eL: KNIFE },
     { fL: FL0, fR: STEP_R, hL: [-11, 13, 101] })],
-  // up and back: the hand is under the arm, the right foot has stepped up
+  // up and back: the hand is under the arm (the right foot written here is the mirrored step of the second half)
   [15, X({ base: [-35, -11], pel: [0, 0, 76.5], pitch: 15, spine: 9, stw: -2, head: -18, hyaw: 14, htilt: 8, hR: G.shallowR, eR: UNDER, eL: KNIFE },
     { fL: FL0, fR: FR1, hL: [4, 24, 103] })],
   // the head crosses, cheek past cheek; the opponent's swim lifts the right arm off the back and over the top
@@ -37,14 +39,11 @@ const FIRST = [
   // back in on the other side: left underhook deep, right hand on the elbow, left foot back
   [25, X({ base: [-32, 10.5], pel: [0, 0, 76], pitch: 21, spine: 15, stw: -8, head: -15, hyaw: -8, htilt: -8, hL: G.underL1, hR: G.overR1, eL: L(UNDER), eR: OVER },
     { fL: FL1, fR: FR1 })],
-  [30, D(OUL_A, { pel: [2.5, 0, 73.5], pitch: 27, stw: -10, head: -15, shL: 10, hL: G.underL1, hR: G.overR1 })],   // drives in
   [HALF, OUL_A],
 ];
 // ---- ANSWER: the underhook is pried off and goes over the top, then the left arm swims in turn
 const ANSWER = [
   [0, OU_A],
-  [6, D(OU_A, { pel: [-3, 0, 76], pitch: 21, stw: 6, head: -21 })],                                  // gives, hips back
-  [11, D(OU_A, { pel: [1.5, -0.5, 74], pitch: 26, stw: 9, head: -15 })],                             // drives back, hanging on the overhook
   [13, X({ base: [-32, -10], pel: [0, 0, 76], pitch: 20, spine: 14, stw: 6, head: -16, hyaw: 10, hR: G.shallowR, hL: G.overL, eR: UNDER, eL: L(OVER) },
     { fL: FL0, fR: STEP_R })],
   // the right arm is lifted off the back; the left hand starts its own swim
@@ -56,14 +55,17 @@ const ANSWER = [
     { fL: STEP_L, fR: FR1 })],
   [26, X({ base: [-32, 10.5], pel: [0, 0, 76], pitch: 21, spine: 15, stw: -8, head: -15, hyaw: -8, htilt: -8, hL: G.underL1, hR: G.overR1, eL: L(UNDER), eR: OVER },
     { fL: FL1, fR: FR1 })],
-  [31, D(OUL_A, { pel: [-2.5, 0, 76], pitch: 21, stw: -6, head: -21, hL: G.underL1, hR: G.overR1 })],   // gives, hips back
   [HALF, OUL_A],
 ];
 
 // first half: A starts, B answers. Second half: the mirror image with the roles exchanged (B starts, A answers).
 const second = list => list.slice(1).map(([f, p]) => [f + HALF, mirrorN(p)]);
-const A = [...FIRST, ...second(ANSWER)];
-const B = [...ANSWER, ...second(FIRST)].map(([f, p]) => [f, asB(p)]);
+// The right foot stays on FR0 all through the loop (2026-12-03: at most three steps). Of the feet written above only
+// the left foot's step back (first half) and, mirrored, the right foot's step up as the left foot's step back up
+// (second half) remain: two steps per wrestler.
+const plantR = list => list.map(([f, p], i) => [f, i ? DX(p, {}, { fR: FR0 }) : p]);
+const A = plantR([...FIRST, ...second(ANSWER)]);
+const B = plantR([...ANSWER, ...second(FIRST)]).map(([f, p]) => [f, asB(p)]);
 B[0][1] = OU_B; A[A.length - 1][1] = OU_A; B[B.length - 1][1] = OU_B;      // the last pose is the first pose
 
 export default single({

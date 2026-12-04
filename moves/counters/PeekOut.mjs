@@ -1,7 +1,10 @@
 // Peek out (right): A is underneath in B's front headlock. A posts both hands on B's hips to take the weight off the
 // neck, shifts the hips right and pops the head out under B's left arm, then circles behind on the knees and covers
 // the hips in the top position while B, who has fallen onto the hands, turns away and bases up.
-// Defense: B feels the head slipping, sprawls the hips back and down, re-centres over the head and keeps the headlock.
+// Defense: B feels the head slipping, sprawls the hips back and down, hops the feet back in once, re-centres over the
+// head and keeps the headlock.
+// Calmed 2026-12-03 (no squeeze by B before the push, no separate arch and head bob of A; the sprawled feet come back in
+// one hop instead of three shuffles; see CALM of tools/dsl.mjs).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { FHX_A, FHX_B, KNEES, G, beside, Oy, sched } from './poses.mjs';
@@ -24,12 +27,10 @@ export default move({
   id: 'PeekOut', name: 'Peek out', side: 'R', from: 'FRONTHEAD (A bottom)', to: 'TOP', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
   setup: [
     [0, FHX_A, FHX_B],
-    // A gets the knees under and posts on the hips; B answers by dropping the weight on the neck and squeezing
+    // A gets the knees under and posts on the hips
     // (A starts on the game's FRONTHEAD, 19 cm further back, reaching for B's knees: he crawls in to post; 2026-12-01)
     [4, G(FHX_A, { base: [-33, -1], pel: [0, 0, 41], pitch: 80, spine: 10, head: -20, hL: HIP_L, hR: HIP_R }, { fL: AFL, fR: AFR }), null, { ease: 'inout' }],
-    [6, null, D(FHX_B, { pel: [1, 0, 56], pitch: 68, spine: 24, head: -34 })],
-    // A straightens the arms into the hips and arches; B is pushed up and back
-    [8, G(FHX_A, { base: [-34, -4], pel: [0, 0, 43], pitch: 76, spine: 4, head: -30, hyaw: -15, hL: HIP_L, hR: HIP_R }, { fL: AFL, fR: AFR }), null],
+    // the arms straighten into the hips; B is pushed up and back
     [10, null, G(FHX_B, { base: [69, 0], pel: [0, 0, 60], pitch: 64, spine: 22, head: -38 }, { fL: BFL, fR: BFR })],
     // boundary: hips shifted right, head turned out at B's left armpit
     [12, G(FHX_A, { base: [-30, -14], yaw: -8, pel: [0, 0, 43], pitch: 78, spine: 8, head: -8, hyaw: -40, hL: HIP_L, hR: HIP_R }, { fL: AFL, fR: [-84, -30, 11] }),
@@ -57,12 +58,12 @@ export default move({
     // B kicks the legs back and drops the hips to the mat, chest heavy on the shoulders; the posts are stretched out
     [15, null, G(FHX_B, { base: [74, -9], yaw: 176, pel: [0, 0, 36], pitch: 58, spine: 10, head: -30, fpL: -80, fpR: -80, kL: [0.1, 0.4, -1], kR: [0.1, -0.4, -1] }, { fL: [122, -38, 12], fR: [126, 16, 12] }), { ease: 'out' }],
     [16, G(FHX_A, { base: [-30, -12], yaw: -6, pel: [0, 0, 38], pitch: 86, spine: 12, head: 6, hyaw: -20, hL: HIP_L, hR: HIP_R }, { fL: AFL, fR: [-84, -30, 11] }), null],
-    // A is flattened under the chest; B walks the hips back over the head
+    // A is flattened under the chest; B brings the hips back over the head and hops the feet in, the chest heavy on A
     [22, G(FHX_A, { base: [-38, -8], yaw: -3, pel: [0, 0, 30], pitch: 88, spine: 8, head: 4 }, { fL: AFL, fR: [-86, -22, 11], hL: [24, 20, 8], hR: [22, -28, 8] }), null],
-    [24, null, G(FHX_B, { base: [70, -3], yaw: 179, pel: [0, 0, 44], pitch: 64, spine: 16, head: -32 }, { fL: [112, -30, 13], fR: [116, 24, 13] })],
+    [24, null, G(FHX_B, { base: [70, -3], yaw: 179, pel: [0, 0, 44], pitch: 64, spine: 16, head: -32 }, { fL: [110, -32, 20], fR: [115, 21, 20] })],
     // (A's hands are free until the last key, which seats FB0's grips: the clip ends exactly on the game's FRONTHEAD with the
     // roles exchanged; see UNDER_REACH in ../legs/poses.mjs; 2026-12-01)
-    [30, G(FHX_A, { base: [-46, -3], pel: [0, 0, 42], pitch: 82, ...UNDER_REACH }, { fL: AFL, fR: AFR }), G(FHX_B, { base: [66, -1], pel: [0, 0, 54], pitch: 66 }, { fL: [102, -26, 13], fR: [106, 26, 13] })],
+    [30, G(FHX_A, { base: [-46, -3], pel: [0, 0, 42], pitch: 82, ...UNDER_REACH }, { fL: AFL, fR: AFR }), G(FHX_B, { base: [66, -1], pel: [0, 0, 54], pitch: 66 }, { fL: BFL, fR: BFR })],
     [36, FHX_A, FHX_B, { ease: 'out' }],
   ],
   marks: { success: [[16, 'Head out'], [33, 'Behind']], defense: [[15, 'Sprawl']] },

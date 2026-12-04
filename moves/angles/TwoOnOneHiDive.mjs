@@ -2,6 +2,7 @@
 // it by, drops under the shoulder and dives on the near (left) leg, right knee to the mat, head inside the hip.
 // Follow-through: B hops the free leg back and loads A's back but the knee is already hugged in; SINGLE.
 // Defense: B kicks the near leg back, drops the hips and whizzers the right shoulder; A is flattened and both reset; NEUTRAL.
+// Calmed 2026-12-03 (one settle key into SINGLE instead of two; the rest was already only the technique).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NA, NB, SA, SB, SPRAWL_B, SPRAWLED_A } from '../../tools/poses_base.mjs';
 import { T2A, T2B } from '../../tools/poses_extra.mjs';
@@ -36,7 +37,6 @@ export default move({
     // B drops the weight on A's back and pushes the head; A sits the hips under and hugs the knee to the chest
     [22, D(SA, { pel: [-1, 0, 51], pitch: 40, head: -34, hL: KNEE_L, hR: KNEE_R }),
          D(SB, { pel: [-9, 0, 78], pitch: 44, spine: 26, head: -22, hL: BACK_L, hR: BACK_R })],
-    [28, D(SA, { pel: [-2, 0, 50], pitch: 37, hL: KNEE_L, hR: KNEE_R }), D(SB, { pel: [-5, 0, 79], pitch: 41, hL: BACK_L, hR: BACK_R })],
     [34, SA, SB, { ease: 'out' }],
   ],
   defense: [

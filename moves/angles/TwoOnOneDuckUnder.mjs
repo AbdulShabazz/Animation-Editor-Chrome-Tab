@@ -2,6 +2,8 @@
 // the wrist overhead with the left arm under the triceps, then drops and steps under the lifted arm.
 // Follow-through: A's head comes out behind the shoulder, B hops and is turned, A locks the waist from behind (REAR).
 // Defense: B turns in square, stamps the elbow down between them and steps the near leg away; both tie up (TIE).
+// Calmed 2026-12-03 (A's rear heel stays down at the boundary and in the first defense key: no extra half step, at most
+// three steps per wrestler).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, RA, RB } from '../../tools/poses_base.mjs';
 import { T2A, T2B } from '../../tools/poses_extra.mjs';
@@ -24,7 +26,7 @@ export default move({
     [8, G({ base: [-27, -31], yaw: 22, pel: [0, 0, 70], pitch: 34, spine: 22, head: -32, hR: WRIST, hL: O('upperarm_l', [-4, -4, -12], { name: 'Left arm lifts under the triceps' }), FL: A0.L, FR: A0.R }, T2A), null],
     [9, null, G({ base: [38, 3], pel: [-3, 0, 74], pitch: 36, spine: 22, head: -28, hyaw: 22, hL: [36, 26, 104], eL: [0.4, 0.8, 0.3], HR: [10, 2, 106], FL: B0.L, FR: B0.R }, T2B)],
     // boundary: arm overhead, A's hips have dropped under it and the head is at the armpit; B is tall and leaning away
-    [12, G({ base: [-29, -30], yaw: 12, pel: [0, 0, 62], pitch: 44, spine: 22, head: -34, hyaw: 8, hR: WRIST, hL: O('upperarm_l', [-2, -4, -10]), FL: A0.L, FR: A0.R, fpR: -25 }, T2A),
+    [12, G({ base: [-29, -30], yaw: 12, pel: [0, 0, 62], pitch: 44, spine: 22, head: -34, hyaw: 8, hR: WRIST, hL: O('upperarm_l', [-2, -4, -10]), FL: A0.L, FR: A0.R }, T2A),
          G({ base: [38, 3], pel: [-4, 0, 76], pitch: 32, spine: 20, stw: -6, head: -30, hyaw: 24, hL: [26, 28, 128], eL: [0.3, 0.8, 0.5], HR: [8, -2, 100], FL: B0.L, FR: B0.R }, T2B)],
   ],
   success: [
@@ -45,7 +47,7 @@ export default move({
   ],
   defense: [
     // B turns in to face, stamps the elbow down between the bodies and pulls the near leg back; A's head meets the forearm
-    [15, G({ base: [-34, -30], yaw: 16, pel: [0, 0, 62], pitch: 44, spine: 22, head: -28, hyaw: 6, hR: WRIST, HL: [6, -30, 90], FL: A0.L, FR: A0.R, fpR: -25 }, T2A),
+    [15, G({ base: [-34, -30], yaw: 16, pel: [0, 0, 62], pitch: 44, spine: 22, head: -28, hyaw: 6, hR: WRIST, HL: [6, -30, 90], FL: A0.L, FR: A0.R }, T2A),
          G({ base: [42, 2], yaw: 182, pel: [-3, 0, 72], pitch: 40, spine: 22, stw: 0, roll: 0, head: -30, hyaw: 6, HL: [0, -14, 80], eL: [-0.3, 0.4, -0.9], HR: [-4, 4, 106], FL: [20, -18, 20], FR: B0.R }, T2B), { easeB: 'out' }],
     // hips square, the elbow is home on the ribs; B posts and pushes A upright, A lets the wrist go and reaches for the collar
     [20, G({ base: [-36, -24], yaw: 10, pel: [0, 0, 70], pitch: 38, spine: 22, head: -30, HL: [8, 10, 106], hR: COLLAR_A, FL: A0.L, FR: [-50, -44, 20] }, TA),

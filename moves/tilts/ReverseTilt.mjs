@@ -1,10 +1,12 @@
 // Reverse tilt (right): riding the broken-down B, A fakes a tilt toward himself by hauling the far shoulder up; B slams
 // that shoulder back to the mat and reaches wide. A goes with the reaction: lifts the near hip, steps over the legs and
 // rolls under on the far side. Follow-through: B is turned over the far shoulder across A's lap, tilt hold on the
-// reverse side. Defense: B stays flat with the arms and legs out wide; nothing lifts and A settles back to the ride.
+// reverse side, held. Defense: B stays flat with the arms and legs out wide; nothing lifts and A settles back to the ride.
+// Calmed 2026-12-03 (no lean back and squeeze and no kick back toward the stomach after the exposure; one settle key into
+// BROKEN in the Defense; see CALM of tools/dsl.mjs). The fake stays: it is the reaction the technique uses (setup mark 'Fake').
 import { move, D, O, mirror } from '../../tools/dsl.mjs';
 import { KA, KB } from '../../tools/poses_base.mjs';
-import { TH_A_REV, TH_B_REV, GRIP_WRIST_REV, GRIP_THIGH_REV, DW, SIT_A, LAP_A, LEAN_A, SQZ_A, ROLL_B2, ROLL_B3, ROLL_B4 } from './poses.mjs';
+import { TH_A_REV, TH_B_REV, GRIP_WRIST_REV, GRIP_THIGH_REV, DW, SIT_A, LAP_A, ROLL_B2 } from './poses.mjs';
 
 const FAR_ARM = O('upperarm_r', [-4, -6, 8]);                                   // the ride's right hand, over the far shoulder
 const HIP_LIFT = O('thigh_l', [0, 6, -6], { name: 'Left hand under the near hip' });
@@ -36,11 +38,8 @@ export default move({
     // A's lap is under B; the right hand slides down the far arm to the wrist, the left arm hooks the top thigh
     [23, D(mirror(LAP_A), REV), null],
     [24, null, mirror(ROLL_B2)],
-    [29, D(mirror(LEAN_A), REV), null],
-    [30, null, mirror(ROLL_B3), { ease: 'out' }],
-    // B kicks and tries to turn back to the stomach; A squeezes
-    [36, null, mirror(ROLL_B4)],
-    [37, D(mirror(SQZ_A), REV), null],
+    // the back is exposed in the reverse tilt hold, which is held
+    [30, TH_A_REV, TH_B_REV, { ease: 'out' }],
     [44, TH_A_REV, TH_B_REV, { ease: 'out' }],
   ],
   defense: [
@@ -49,8 +48,8 @@ export default move({
     // the lift moves nothing; A strains, then gives it up
     [18, D(OVER_A, { pel: [-2, 0, 41], pitch: 72, spine: 18, head: -30 }), null],
     [22, DW(D(KA, { base: [2, 9], yaw: -2, pel: [0, 0, 39], pitch: 76, hL: [44, 18, 16], hR: FAR_ARM }), { wfL: [-46, 52, 12], wfR: [-56, 2, 26] }), null],
-    [24, null, D(KB, { pel: [0, 0, 14], head: -10, hL: [56, 36, 9], hR: [56, -36, 9], fL: [-72, 26, 12], fR: [-72, -26, 12] })],
-    [27, D(KA, { pel: [0, 0, 38], hL: O('lowerarm_l', [2, 0, 6], { blendIn: 2 }) }), null],
+    // both settle into the ride and hold it
+    [27, KA, KB, { ease: 'inout' }],
     [33, KA, KB, { ease: 'out' }],
   ],
   marks: { setup: [[3, 'Fake'], [9, 'Reverse']], success: [[17, 'Roll under'], [30, 'Back exposed']], defense: [[16, 'Flat and wide']] },

@@ -5,6 +5,8 @@
 // and builds the base; B has to turn over and follow, and covers with the arm around the waist (TOP, A underneath).
 // Defense: B clamps the wrist back to the waist, sinks his weight through the bridge and lifts the thigh again; A is
 // flattened, tries once more and is held (PETERSON_HOLD, A held).
+// Calmed 2026-12-03 (Success: one settle onto the base and the ride, no shuffle; Fail: the extra settle key is gone. The
+// setup, the exposure and the second bridge of the Fail stay: they set the count, see count; see CALM of tools/dsl.mjs).
 import { move } from '../../tools/dsl.mjs';
 import { W, O, onAt, bodyPt, A0, B0, BOT_A, RIDE_B, PETERSON_HELD, PHELD_A, PHELD_B } from './poses.mjs';
 
@@ -31,7 +33,6 @@ const B_COVER = W(B_TURN, { at: [20, -24, 42], yaw: 174, pitch: 68, twist: 336, 
   fpL: -10, wfyL: 195, legL: [[-8, -46, 38], [16, -54, 14]], fpR: -75, wfyR: 160, legR: [[34, -18, 8], [68, -26, 11]] });
 const A_KNEES = W(A_PRONE, { at: [-18, 3, 36], yaw: 204, pitch: 86, twist: 0, spine: 0, head: -24, whL: [-62, -46, 8], whR: [-80, -6, 8], fpL: -75, fpR: -75, wfyL: 215, wfyR: 190, legL: [[-6, -28, 7], [28, -18, 11]], legR: [[-14, 36, 7], [22, 34, 11]] });
 const B_SETTLE = W(B_COVER, { at: [12, -22, 48], yaw: 170, pitch: 64, twist: 0, spine: 20, head: -36, hR: WAIST2, hL: ELBOW2, fpL: 0, wfyL: 191, legL: [[-26, -33, 38], [-5, -49, 14]], fpR: -75, wfyR: 154, legR: [[10, -15, 9], [45, -25, 11]] });
-const A_BASE = W(A0, { at: [-21, 1, 44], yaw: 186, pitch: 86, head: -24 });
 
 // ---- defense: the wrist is clamped again and the bridge is ridden out
 const B_CLAMP = W(B_HANG, { at: [43, -31, 22], pitch: -63, twist: 26, spine: 18, head: -26 });
@@ -65,8 +66,9 @@ export default move({
     [36, null, B_COVER],
     [40, A_KNEES, null],
     [44, null, B_SETTLE],
-    [48, A_BASE, null],
-    [56, W(A0, { at: [-22, 0, 45], head: -26 }), W(B0, { at: [8, -20, 52], head: -36, hR: WAIST2, hL: ELBOW2 })],
+    // one settle onto the base and the ride, then both hold
+    [48, BOT_A, null, { ease: 'inout' }],
+    [52, null, RIDE_B, { ease: 'inout' }],
     [66, BOT_A, RIDE_B, { ease: 'out' }],
   ],
   defense: [
@@ -76,7 +78,6 @@ export default move({
     [38, A_AGAIN, null, { easeA: 'out' }],
     [40, null, B_RIDE2],
     [47, A_SPENT, B_LIFT],
-    [54, W(PHELD_A, { at: [2, 15, 17], head: 8 }), W(PHELD_B, { at: [40, -30, 22], pitch: -58, head: -18 })],
     [62, HELD_A, HELD_B, { ease: 'out' }],
   ],
   marks: { setup: [[12, 'Bridge', 'event']], success: [[24, 'Break'], [33, 'Escape'], [48, 'Base']], defense: [[24, 'Grip'], [31, 'Mat'], [47, 'Control']] },

@@ -1,9 +1,12 @@
 // Standing Peterson (right), a counter from rear standing by the wrestler who is held: A traps B's right wrist at the waist
 // with the right hand, drops the level and reaches the left arm back inside B's left thigh. Follow-through: A drops to the
-// right knee and hip and rolls through under B, lifting the thigh; B is taken over onto the back and A turns in on top.
+// right knee and hip and rolls through under B, lifting the thigh; B is taken over onto the back and A turns in on top
+// and settles chest to chest (NEARFALL).
 // Defense: B strips the wrist free, sprawls the hips back out of reach and stays behind with the lock (rear standing).
+// Calmed 2026-12-03 (no bridge and kick after B lands, A no longer rises above the near-fall height to come back down:
+// B lands and stays down, one settle key into the near fall, then a hold).
 import { move, D, O } from '../../tools/dsl.mjs';
-import { state, PA, PB, BRIDGE_A, BRIDGE_B } from '../../tools/poses_base.mjs';
+import { state, PA, PB } from '../../tools/poses_base.mjs';
 import { PW, DW, onAt, jointOf, plus } from './poses.mjs';
 
 const [A0, B0] = state('REAR', true);
@@ -54,12 +57,10 @@ export default move({
     // B lands on the back
     [25, null, B25, { easeB: 'in' }],
     // A turns in belly down across the chest
-    [27, DW(PA, { base: [30, 60], yaw: -98, pel: [0, 0, 40], pitch: 68, twist: 40, head: -30, kR: [0.3, -0.6, -0.3] }, { hL: [56, -2, 42], fL: [54, 112, 12], fR: [8, 106, 12] }), null],
-    // B bridges and kicks to turn out; A rides it chest to chest
-    [32, D(BRIDGE_A, { pel: [-6, 0, 42], pitch: 66, head: -36 }), BRIDGE_B],
+    [27, DW(PA, { base: [30, 60], yaw: -98, pel: [0, 0, 32], pitch: 68, twist: 40, head: -30, kR: [0.3, -0.6, -0.3] }, { hL: [56, -2, 42], fL: [54, 112, 12], fR: [8, 106, 12] }), null],
     // (A's grips a hair off the hold's own offsets, so the last key starts the hold's grips afresh and the clip ends exactly
     // on NEARFALL: a grip keeps the offset of the first key of its run; 2026-12-01)
-    [38, D(PA, { pel: [-2, 0, 33], pitch: 77, head: -24, hL: O('neck_01', [6, -8, -1]), hR: O('thigh_r', [-12, -10, 7]) }), D(PB, { pel: [0, 0, 15], spine: -2, hL: [52, -56, 14], hR: [50, 50, 16] }), { easeB: 'out' }],
+    [38, D(PA, { pel: [-2, 0, 31], pitch: 79, head: -27, hL: O('neck_01', [6, -8, -1]), hR: O('thigh_r', [-12, -10, 7]) }), D(PB, { pel: [0, 0, 15], spine: -2, hL: [52, -56, 14], hR: [50, 50, 16] }), { ease: 'inout' }],
     [44, PA, PB, { ease: 'out' }],
   ],
   defense: [

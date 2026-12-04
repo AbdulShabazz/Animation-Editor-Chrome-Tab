@@ -4,13 +4,15 @@
 // Success: A drives chest to chest over the hooked leg; B cannot step back, hops once and goes down backward onto his
 // seat and back, turns at once to his left side and on to his knees to save his back, and A rides the turn and covers (TOP).
 // Defense: B whizzers the right arm, lifts the leg up and back over the hook, plants it wide and shoots the hips back;
-// the lock is stretched and breaks, A pulls the arm out and both work back to the collar tie (TIE).
+// the lock is stretched and breaks, A pulls the arm out and steps back, and both take the collar tie again (TIE).
+// Calmed 2026-12-03 (Success: no base key and no push-up before TOP, A's knees land where TOP has them; Defense: no
+// second whizzer drive, no reaching and circling back, A's hooked leg and B's posted leg each go straight to the tie).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB } from '../../tools/poses_base.mjs';
 import { X, DX } from '../ties/poses.mjs';
 import { lay, grip, mat, coverToTop, BASE_A, BASE_B } from './poses.mjs';
 
-const AL = [-29, 12], BL = [29, -12], BR = [71, 26];                               // tie feet (pair space)
+const AL = [-29, 12], AR = [-71, -26], BL = [29, -12], BR = [71, 26];                               // tie feet (pair space)
 const AL1 = [0, 12], AR1 = [-48, -28], AR2 = [-36, -26];                           // A's feet as he walks in
 const HOOK = [40, -9, 22];                                                         // A's right ankle behind B's left calf
 const LAT_R = O('spine_03', [3, -17, -8], { name: 'Right hand under the arm, on the ribs' });
@@ -31,15 +33,16 @@ const B22 = mat({ base: [33, 5], yaw: 180, pel: [-3, 0, 84], pitch: 3, spine: 12
   { fL: [...BL, 14], fR: [58, 23, 14] });
 
 // success: B on the seat and back, then turning to the left side and to the knees
+const OA_FL = [7.1, 47.6, 14, 11], OA_FR = [-41.9, 24.8, 11, -26];         // A's ankles in TOP (pair space)
 const b34 = { base: [57, 6], yaw: 180, pel: [0, 0, 21], pitch: -45, spine: 24, head: 0 };
 const a34 = { base: [30, -9], yaw: -2, pel: [0, 0, 40], pitch: 40, spine: 12, head: -12, hyaw: -30, fpR: -70 };
 const b38 = { base: [50, -2], yaw: 0, pel: [0, 0, 20], pitch: 80, twist: -115, spine: 14, head: 4 };
 const a38 = { base: [18, 10], yaw: -8, pel: [0, 0, 46], pitch: 64, spine: 16, head: -30, fpR: -70 };
 const b43 = { base: [38, -2], yaw: 0, pel: [0, 0, 30], pitch: 88, twist: -30, spine: 0, head: -14, fpL: -75, fpR: -75 };
-const a43 = { base: [6, 16], yaw: -10, pel: [0, 0, 47], pitch: 68, spine: 14, head: -34, fpL: -40, fpR: -70 };
+const a43 = { base: [6, 16], yaw: -10, pel: [0, 0, 47], pitch: 68, spine: 14, head: -34, fpL: 0, fpR: -75 };   // feet as TOP has them
 const B34 = lay({ ...b34, hL: WHIZ }, {}, { fL: [28, -34, 24], fR: [46, 42, 13, 150], hR: [92, 36, 26], kL: [-0.5, -0.7, 0.5], kR: [-0.3, 0.9, 0.3] });
 const B38 = lay(b38, { fL: [10, 2, -66], fR: [24, -8, -52] }, { hL: [108, -34, 9], hR: [84, -32, 10], kL: [0.3, -1, 0.1], eL: [0.3, -0.2, 1], eR: [0.2, -0.5, 0.8] });
-const B43 = lay(b43, {}, { fL: [-12, 16, 11, 0], fR: [-16, -16, 11, 0], hL: [90, 26, 9], hR: [94, -26, 9], kL: [0.9, 0.3, 0], kR: [0.9, -0.3, -0.15], eL: [-0.4, 1, 0.1], eR: [-0.4, -1, 0.1] });
+const B43 = lay(b43, {}, { fL: [-14, 16, 11, 0], fR: [-14, -16, 11, 0], hL: [90, 26, 9], hR: [94, -26, 9], kL: [0.9, 0.3, 0], kR: [0.9, -0.3, -0.15], eL: [-0.4, 1, 0.1], eR: [-0.4, -1, 0.1] });
 
 export default move({
   id: 'BodyLockInsideTrip', name: 'Body lock inside trip', side: 'R', from: 'TIE', to: 'TOP', failTo: 'TIE', actor: 'A',
@@ -84,8 +87,7 @@ export default move({
            { fL: [-8, 40, 14, 10], fR: [-22, 4, 12, -10] }), B38],
     // B is belly down and pulls the knees under him; A slides down to the hips on the left side
     [43, mat({ ...a43, hR: grip(B43, 1, 'spine_01', [-4, -13, 0], { name: 'Right arm over the far hip' }), hL: grip(B43, 1, 'spine_03', [-13, 6, -4], { name: 'Left hand on the back' }), kR: [0.9, -0.1, -0.4], kL: [0.8, 0.4, -0.2] },
-           { fL: [-10, 50, 13, 0], fR: [-40, 22, 12, -10] }), B43],
-    [48, D(BASE_A, { base: [-8, 16] }), D(BASE_B, { base: [26, 0] }), { ease: 'out' }],
+           { fL: OA_FL, fR: OA_FR }), B43],
     ...coverToTop(52),
   ],
   defense: [
@@ -96,26 +98,18 @@ export default move({
            { fL: [42, -22, 36], fR: [58, 23, 14] }), { easeB: 'out' }],
     // the foot comes down wide behind him and the hips shoot back; A's leg swings through nothing and the lock is torn open
     [29, mat({ base: [-8, -6], yaw: -2, pel: [0, 0, 67], pitch: 22, spine: 22, stw: 12, head: -24, hyaw: -10, hR: SLIP_R, eL: [0, 0.9, -0.4] },
-           { fL: [...AL1, 14, 6], fR: [14, -18, 14, -10], hL: [36, 34, 84] }),
+           { fL: [...AL1, 14, 6], fR: [-34, -24, 24, -10], hL: [36, 34, 84] }),
          mat({ base: [68, 9], yaw: 176, pel: [0, 0, 70], pitch: 28, spine: 14, head: -22, hyaw: -12, hL: WHIZ, hR: POST_R, eL: [0, 0.8, 0.4] },
            { fL: [76, -24, 14], fR: [66, 24, 14] })],
-    // B has the collar again and the whizzer drives A's shoulder down
-    [33, mat({ base: [-12, -6], yaw: 0, pel: [0, 0, 66], pitch: 28, spine: 22, stw: 14, head: -20, hyaw: -10, hR: SLIP_R, eL: [0, 0.9, -0.4] },
-           { fL: [...AL1, 14, 6], fR: [14, -18, 14, -10], hL: [30, 36, 88] }),
-         mat({ base: [72, 9], yaw: 178, pel: [0, 0, 69], pitch: 32, spine: 14, head: -24, hyaw: -12, hL: WHIZ, hR: TB.hR, eL: [0, 0.8, 0.4] },
-           { fL: [76, -24, 14], fR: [88, 26, 14] })],
-    // A pulls the right arm out and stands up out of it, stepping back; B follows him up
-    [38, mat({ base: [-38, -9], yaw: 2, pel: [0, 0, 72], pitch: 36, spine: 22, head: -28 },
-           { fL: [-20, 12, 14, 8], fR: [-56, -26, 20, -10], hR: [6, -22, 96], hL: [0, 16, 96] }),
-         mat({ base: [60, 9], yaw: 180, pel: [0, 0, 70], pitch: 40, spine: 20, head: -30, hR: TB.hR },
-           { fL: [48, -16, 20], fR: [84, 26, 14], hL: [12, -22, 98] })],
-    // both reach for the collar again and circle back out
-    [44, DX(TA, { base: [-46, -8], pel: [0, 0, 73], pitch: 40, hR: [40, -10, 100], hL: [42, 28, 94] }, { fL: [-24, 12, 20], fR: [-62, -26] }),
-         DX(TB, { base: [54, 8], pel: [0, 0, 74], pitch: 39, hL: [42, 28, 94] }, { fL: [34, -12], fR: [76, 26, 18] })],
-    [50, DX(TA, { hR: [60, 14, 114], hL: [44, 17, 110] }, { fL: AL, fR: [-68, -26, 18] }), D(TB, { hL: [44, 17, 110] })],
-    [57, D(TA, { pel: [-2, 0, 75], pitch: 37, spine: 23, head: -28, hR: O('neck_01', [8, 2, 6]), hL: O('lowerarm_r', [0, 1, 1]) }),
-         D(TB, { pel: [1, 0, 77], pitch: 36, head: -32, hR: O('neck_01', [-8, -2, 6]), hL: O('lowerarm_r', [0, -1, 1]) })],
+    // A pulls the right arm out and steps back onto his tie stance; B steps up after him
+    [38, mat({ base: [-40, -9], yaw: 2, pel: [0, 0, 73], pitch: 36, spine: 22, head: -28 },
+           { fL: [...AL, 14, 12], fR: [...AR, 14, -12], hR: [6, -22, 96], hL: [0, 16, 96] }),
+         mat({ base: [60, 9], yaw: 180, pel: [0, 0, 71], pitch: 38, spine: 20, head: -30 },
+           { fL: [46, -16, 22], fR: [...BR, 14], hL: [12, -22, 98], hR: [16, 20, 104] })],
+    // both settle into the tie
+    [56, D(TA, { pel: [-2, 0, 75], pitch: 37, spine: 23, head: -28, hR: O('neck_01', [8, 2, 6]), hL: O('lowerarm_r', [0, 1, 1]) }),
+         D(TB, { pel: [1, 0, 77], pitch: 36, head: -32, hR: O('neck_01', [-8, -2, 6]), hL: O('lowerarm_r', [0, -1, 1]) }), { ease: 'inout' }],
     [64, TA, TB, { ease: 'out' }],
   ],
-  marks: { setup: [[18, 'Grip', 'event']], success: [[26, 'Trip'], [34, 'Mat'], [48, 'Control']], defense: [[25, 'Step over'], [29, 'Break']] },
+  marks: { setup: [[18, 'Grip', 'event']], success: [[26, 'Trip'], [34, 'Mat'], [52, 'Control']], defense: [[25, 'Step over'], [29, 'Break']] },
 });

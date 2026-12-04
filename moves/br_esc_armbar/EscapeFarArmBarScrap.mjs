@@ -5,6 +5,7 @@
 // waist and kneels up behind (TOP, A on top).
 // Scrap fail: A turns in over the posted right hand to come up to his knees, but B pops his head out, sprawls on the
 // shoulders and spins behind; A is on the base underneath (TOP, A bottom).
+// Calmed 2026-12-03: both settle once at the end, without the head bobbing (see CALM of tools/dsl.mjs).
 import { move } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import Base, { A4, B0 } from './EscapeFarArmBar.mjs';
@@ -35,10 +36,6 @@ const T5 = X(DOWN_B, { at: [14, -10, 42], yaw: 14, pitch: 88, head: -20, whL: [7
 const S5 = X(TOP_A, { at: [-8, 19, 46], yaw: -10, pitch: 44, spine: 22, head: -30, hL: O('upperarm_l', [2, 6, -8], { name: 'Left hand on the near arm' }), hR: O('spine_01', [8, -13, -5], { name: 'Right arm round the waist' }) });
 const T6 = X(DOWN_B, { at: [19, -3, 45], yaw: 5, pitch: 85, head: -28, whL: [79, 20, 8], whR: [78, -24, 8], wfL: [-18, 12, 11], wfR: [-17, -20, 11] });
 const S6 = X(TOP_A, { at: [-7, 20, 51], yaw: -13, pitch: 56, hL: O('upperarm_l', [3, 2, -12], { name: 'Left hand on the near arm' }), hR: O('spine_01', [8, -13, -7], { name: 'Right arm round the waist' }) });
-const S7 = X(TOP_A, { at: [-8, 21, 53], pitch: 65, head: -32, hL: O('upperarm_l', [4, 2, -13], { name: 'Left hand on the near arm' }), hR: O('spine_01', [8, -13, -9], { name: 'Right arm round the waist' }) });
-const T7 = X(DOWN_B, { at: [20, 1, 44], pitch: 86, spine: -4, head: -24 });
-const S8 = X(TOP_A, { at: [-5, 20, 55], pitch: 60, head: -40, hL: O('upperarm_l', [4, 2, -13.5], { name: 'Left hand on the near arm' }), hR: O('spine_01', [8, -13, -8.5], { name: 'Right arm round the waist' }) });
-const T8 = X(DOWN_B, { at: [23, 0, 47], pitch: 82, spine: 2, head: -34, whL: [85, 22, 8], whR: [85, -22, 8] });
 
 // ---------------------------------------------------------------- scrap fail: A turns in to his knees, B sprawls on the shoulders and spins behind
 const U1 = X(B0, { ...SPR, at: [-27, -60, 36], yaw: 83, pitch: 72, head: -34, hyaw: 0, hL: O('upperarm_l', [0, 0, 10], { name: 'Left arm over the far shoulder' }), hR: O('thigh_r', [4, -8, 8], { name: 'Right hand on the near hip' }) });
@@ -55,11 +52,8 @@ const F4 = X(BASE_A, { at: [-12, 6, 34], yaw: 245, pitch: 74, spine: 12, head: -
 const U4 = mix(B0, RIDE_B, 0.4, { ...SPR, at: [-6, -56, 50], yaw: 106, pitch: 66, head: -32, hL: O('spine_03', [-4, -6, 13], { name: 'Left hand on the back' }), hR: O('spine_01', [-2, 12, 8], { name: 'Right arm around the waist' }), wfL: [-40, -112, 12], wfR: step(HOLD_FR, [30, -88, 12]) });
 const F5 = X(BASE_A, { at: [-19, 2, 42], yaw: 198, pitch: 80, spine: 6, head: -22, whL: [-74, -26, 8], whR: [-76, 16, 8], wfL: [12, -18, 11], wfR: [14, 18, 11] });
 const U5 = mix(B0, RIDE_B, 0.66, { ...SPR, at: [1, -40, 51], yaw: 132, pitch: 64, head: -36, hL: O('upperarm_l', [-2, -8, 2], { name: 'Left hand on the near arm' }), hR: O('spine_01', [-6, 14, 0], { name: 'Right arm around the waist' }), wfR: [30, -88, 12], wfL: step([-40, -112, 12], [-18, -84, 12]) });
-const F6 = X(BASE_A, { at: [-24, 0, 46], pitch: 87, spine: -4, head: -34 });
 const U6 = mix(B0, RIDE_B, 0.86, { kL: [0.3, 0.6, -0.7], kR: [1, 0, -0.8], at: [4, -27, 53], yaw: 152, pitch: 62, head: -38, hL: O('upperarm_l', [-3, -5, -8], { name: 'Left hand on the near arm' }), hR: O('spine_01', [-7, 13, -4], { name: 'Right arm around the waist' }), wfL: [-18, -84, 12], wfR: step([30, -88, 12], RIDE_FR, 12) });
-const F7 = X(BASE_A, { at: [-21, -1, 45], pitch: 85, spine: 0, head: -26 });
 const U7 = X(RIDE_B, { at: [7, -21, 55], yaw: 164, pitch: 60, hL: O('upperarm_l', [-4, -3, -12], { name: 'Left hand on the near arm' }), hR: O('spine_01', [-8, 13, -7], { name: 'Right arm around the waist' }), wfL: step([-18, -84, 12], RIDE_FL, 12) });
-const U8 = X(RIDE_B, { at: [5, -20, 53], pitch: 63, hL: O('upperarm_l', [-4, -2, -13], { name: 'Left hand on the near arm' }), hR: O('spine_01', [-8, 13, -9], { name: 'Right arm around the waist' }) });
 
 export default move({
   id: 'EscapeFarArmBarScrap', name: 'Escape far arm bar, scramble', from: 'ARMBAR_FAR (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
@@ -76,9 +70,9 @@ export default move({
     [49, S5, T5],
     [56, S6, null],
     [57, null, T6],
-    [64, S7, T7],
-    [71, S8, T8],
-    [80, OA, OB, { ease: 'out' }],
+    // A settles on top, B on the base (no more head movement)
+    [70, OA, OB, { ease: 'inout' }],
+    [80, OA, OB, { ease: 'inout' }],
   ],
   defense: [
     [25, S1, null, { ease: 'out' }],
@@ -90,11 +84,11 @@ export default move({
     [43, F4, U4],
     [49, F5, null],
     [50, null, U5],
-    [56, F6, null, { ease: 'out' }],
+    // A settles on the base and holds; B steps onto the ride and settles
+    [56, BASE_A, null, { ease: 'inout' }],
     [57, null, U6],
-    [64, F7, U7],
-    [71, BASE_A, U8],
-    [78, BASE_A, RIDE_B, { ease: 'out' }],
+    [64, null, U7],
+    [78, BASE_A, RIDE_B, { ease: 'inout' }],
   ],
   marks: {
     success: [[25, 'Break'], [42, 'Snap down'], [56, 'Control']],

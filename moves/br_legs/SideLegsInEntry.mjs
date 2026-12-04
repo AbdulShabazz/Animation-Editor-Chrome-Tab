@@ -6,6 +6,8 @@
 // under the right shin and locks the figure-four, then lies across the back to the far arm: SIDE_LEGS_RIDE.
 // Defense ("Right Legs-In Fail", Reversal Series): B kicks the right leg straight out from under the thrown leg, pulls
 // the knees under and builds the base; A is carried on the hips, steps back to the near side and takes the waist: TOP.
+// Calmed 2026-12-03 (no hip fight after the figure-four is locked; one settle key each into the end position and a
+// hold, without the head turns on the base; see CALM of tools/dsl.mjs).
 import { move, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { W, V, SR_A, SR_B, SL_A, SL_B } from './poses.mjs';
@@ -15,7 +17,6 @@ const onWristR = SR_B.hR;
 const relock = O('spine_02', [8, -12, -5], { name: 'Right hand re-locks under the ribs' });
 const farHip = O('pelvis', [-2, 15, 7], { name: 'Left hand on the far hip' });
 const onBack = O('spine_03', [-2, -6, 13], { name: 'Right hand on the back' });
-const farArm = O('upperarm_l', [-4, 9, 2], { name: 'Right hand reaches the far arm' });
 const armL = O('upperarm_l', [0, 4, 6], { name: 'Left hand on the left arm' }), hipR = O('pelvis', [-4, -14, 6], { name: 'Right hand on the hip' });
 const waist = O('spine_01', [8, -12, -6], { name: 'Right arm around the waist' }), elbow = O('upperarm_l', [4, 3, -13], { name: 'Left hand on the near arm' });
 // the figure-four of SIDE_LEGS_RIDE (pair space)
@@ -49,9 +50,6 @@ const B_BELLY = W({ at: [24, -1, 17], yaw: 0, pitch: 82, twist: -18, spine: 2, h
 const B_FLAT = V(SL_B, { at: [22, 0, 15], twist: -6, head: -22, hyaw: 0, whL: [76, 26, 9], whR: [76, -28, 9], wfL: [-50, 24, 12], wfR: [-46, -30, 12], fpR: -80, wnL: [-14, 26, 7], wnR: [-14, -30, 7] });
 // the lace lifts the right shin
 const B_LIFTED = V(SL_B, { head: -24, hyaw: 10, whL: [74, 28, 9], whR: [72, -30, 9], wfR: [-33, -23, 36], fpR: -40, wnR: [-15, -28, 10] });
-const B_LOCKED = V(SL_B, { head: -20, hyaw: 26, whL: [72, 30, 9], whR: [74, -30, 9] });
-// he posts the far hand and tries to turn the hips up
-const B_FIGHT = V(SL_B, { at: [22, 0, 17], twist: -16, spine: -10, head: -6, hyaw: -10, whL: [70, 34, 9], whR: [82, -30, 9] });
 
 const A_UP = V(SR_A, { at: [0, 8, 46], yaw: 2, pitch: 56, spine: 14, head: -36, hR: relock, wfL: [-30, 32, 13], fpL: -50, wkL: [1, 0.3, -0.5], wfR: [-4, -42, 34], fpR: -20, wfyR: -20, wnR: [12, -22, 46] });
 const A_OVER = V(A_UP, { at: [5, 2, 48], yaw: 10, pitch: 70, spine: 10, head: -32, hyaw: -10, whL: [46, 34, 36], wfL: [-36, 10, 13], wfR: [-24, -46, 40], wnR: [2, -36, 36] });
@@ -63,8 +61,6 @@ const A_CLAMP = W({ at: [8, -10, 40], yaw: 32, pitch: 80, spine: 8, head: -30, h
 // the left shin sweeps under the right shin
 const A_LACE = V(A_CLAMP, { at: [8, -11, 39], yaw: 36, wfL: [-38, -20, 12], fpL: -40, wfyL: -40, wnL: [-24, 2, 7], wfR: [-50, -34, 22] });
 const A_LOCK = V(SL_A, { at: [8, -12, 38], yaw: 42, pitch: 80, head: -32, hyaw: -10, hL: farHip, whR: [56, 18, 38], weR: [0.4, -0.5, 0.8] });
-const A_ACROSS = V(SL_A, { at: [8, -12, 37], yaw: 50, pitch: 82, head: -26, hyaw: -30, hL: farHip, hR: farArm, weR: [0.5, -0.5, 0.7] });
-const A_PULL = V(SL_A, { at: [9, -11, 38], yaw: 52, pitch: 80, spine: 12, head: -34, hyaw: -10, hL: farHip, hR: farArm });
 
 // ---- defense
 const B_MID_D = W({ at: [28, -3, 22], yaw: 0, pitch: 68, twist: -34, spine: 10, head: -20, whL: [80, 22, 8], whR: [74, -26, 8], eL: [-0.6, 0.9, 0.1], eR: [-0.5, -0.9, 0.3],
@@ -74,18 +70,16 @@ const B_KICK = W({ at: [26, -2, 32], yaw: 0, pitch: 80, twist: -14, spine: 4, he
   wfL: [6, 12, 11], wfR: [-46, -32, 16], fpL: -75, fpR: -60, wfyL: -8, wfyR: -20, wnL: [40, 26, 17], wnR: [-10, -22, 16] });
 const B_KNEES = V(OB, { at: [24, -1, 41], pitch: 84, twist: -6, spine: 2, head: -30, whL: [85, 23, 8], whR: [84, -22, 8], wfL: [-6, 15, 11], wfR: [-26, -22, 11], wnL: [30, 22, 10], wnR: [10, -18, 7] });
 const B_BASE = V(OB, { at: [23, 0, 45], pitch: 82, spine: 0, head: -34, wfL: [-14, 16, 11], wfR: [-15, -18, 11] });
-const B_BACK = V(OB, { at: [21, 0, 46], pitch: 83, spine: 2, head: -36, hyaw: -14, whL: [83, 22, 8], whR: [83, -22, 8] });
-const B_WIDE = V(OB, { at: [22, 0, 45], pitch: 85, spine: -4, head: -26, hyaw: 12, whL: [85, 24, 8], whR: [84, -23, 8] });
 
 // the right leg lands on a thigh that is already moving
 const A_DROP_D = V(A_UP, { at: [6, -2, 50], yaw: 12, pitch: 72, spine: 10, head: -30, hL: armL, hR: hipR, wfL: [-38, 22, 13], wfR: [-34, -46, 30], fpR: -40, wfyR: -10, wnR: [-2, -42, 26] });
 const A_SLIP = V(A_UP, { at: [2, 0, 55], yaw: 4, pitch: 68, spine: 12, head: -32, hL: armL, hR: hipR, wfL: [-36, 26, 13], wfR: [-46, -40, 16], fpR: -50, wfyR: -10, wkR: [0.8, -0.3, -0.5] });
 const A_BACK = V(A_UP, { at: [-3, 12, 56], yaw: -8, pitch: 62, spine: 16, head: -34, hL: armL, hR: hipR, wfL: [-30, 44, 13], wfR: [-44, -10, 22], fpR: -50, wkR: [0.8, -0.3, -0.5] });
 const A_SIDE = V(OA, { at: [-4, 18, 52], yaw: -12, pitch: 64, spine: 18, head: -36, hL: elbow, hR: waist, wfL: [-8, 50, 22], wfyL: 6, wfR: [-40, 36, 11], wnR: [-8, 30, 9] });
-const A_RIDE = V(OA, { at: [-7, 21, 53], pitch: 60, spine: 22, head: -34, hL: elbow, hR: waist, wfR: [-41, 32, 11], wnR: [-8, 26, 9] });
 
 export default move({
   id: 'SideLegsInEntry', name: 'Side legs-in entry', side: 'R', from: 'SITOUT_REAR', to: 'SIDE_LEGS_RIDE', failTo: 'TOP', actor: 'A',
+  calm: { keep: [50] },                // the lace lifting the right shin (Success): the figure-four needs it
   setup: [
     [0, SR_A, SR_B],
     [4, null, B_LIFT, { ease: 'out' }],
@@ -104,9 +98,10 @@ export default move({
     [38, A_DROP, B_BELLY, { easeB: 'out' }],
     [44, A_CLAMP, B_FLAT],
     [50, A_LACE, B_LIFTED],
-    [56, A_LOCK, B_LOCKED],
-    [63, A_ACROSS, null, { ease: 'out' }],
-    [70, A_PULL, B_FIGHT],
+    [56, A_LOCK, null],
+    // both settle once into the ride (A across the back to the far arm) and hold it
+    [58, null, SL_B, { ease: 'inout' }],
+    [63, SL_A, null, { ease: 'inout' }],
     [78, SL_A, SL_B, { ease: 'out' }],
   ],
   defense: [
@@ -120,8 +115,9 @@ export default move({
     [41, A_SLIP, null],
     [42, null, B_KNEES],
     [47, A_BACK, B_BASE, { easeB: 'out' }],
-    [54, A_SIDE, B_BACK],
-    [60, A_RIDE, B_WIDE],
+    // both settle once into TOP and hold it
+    [54, A_SIDE, OB, { easeB: 'inout' }],
+    [60, OA, null, { ease: 'inout' }],
     [68, OA, OB, { ease: 'out' }],
   ],
   marks: { success: [[38, 'Mat'], [44, 'Right leg in'], [56, 'Figure-four'], [63, 'Control']], defense: [[28, 'Turn in'], [37, 'Leg cleared'], [47, 'Base'], [60, 'Control']] },

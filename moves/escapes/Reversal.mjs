@@ -1,7 +1,11 @@
 // Switch (right): A pivots on the inside foot and sits out to the right hip with the back on B's right shoulder,
 // then reaches the right arm back over B's arm to the inside of B's right thigh; B hangs on to the waist.
 // Follow-through: A kicks the hips away so the lever drives B's shoulder to the mat, and swings behind for the reversal.
-// Defense: B sprawls the thigh out of reach, steps around behind and follows the hips; A is covered and goes back to the base.
+// Defense: B sprawls the thigh out of reach, brings the knee back under and follows the hips; A is covered and goes back
+// to the base.
+// Calmed 2026-12-03 (defense only: B's left foot no longer steps out and back, and his hips overshoot the ride less and
+// do not rise above the ride and drop again).
+// Setup and follow-through are unchanged: moves/tilts/TiltLate.mjs plays them with the roles exchanged.
 import { move, D, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { W, A0, B0, BOT_A, RIDE_B, spinPair } from './poses.mjs';
@@ -46,12 +50,12 @@ const A_BEHIND = D(aBehind, { hR: TOP_R, hL: TOP_L }), A_RIDE = D(aRide, { hR: T
 // B sprawls the right leg back out of the hook and sinks his chest on A's shoulder; the hand finds nothing
 const A_MISS = W(A_SWITCH, { base: [-38, 30], yaw: 66, pel: [0, 0, 21], pitch: -12, roll: 6, spine: 24, head: -6, hyaw: -30, whR: [-8, 0, 36], hL: [22, 28, 30] });
 const B_STEP = W(B0, { base: [14, -24], yaw: 158, pel: [0, 0, 44], pitch: 78, spine: 14, head: -32, hR: WAIST2, whL: [-48, -38, 9], wfR: [62, -16, 12], fpR: -60, kR: [0.5, -0.2, -0.9] });
-// B walks the hips around behind and drives; A is pushed off the hip and has to put the hands down
+// B brings the sprawled knee back under and follows the hips; A is pushed off the hip and has to put the hands down
 const A_TURNBACK = W(A_SWITCH, { base: [-36, 20], yaw: 124, pel: [0, 0, 31], pitch: 62, roll: 0, spine: 10, head: -20, hyaw: 0, hL: [46, 22, 10], hR: [46, -18, 10], wfL: [-22, -2, 13], fpL: -40, wfyL: 150, kL: [1, 0.4, -0.2],
   wfR: [-10, 36, 13], fpR: -60, wfyR: 120, kR: [1, -0.3, -0.6] });
-const B_BEHIND = W(B0, { base: [-2, -12], yaw: 148, pel: [0, 0, 56], pitch: 56, spine: 18, head: -36, hR: O('spine_01', [-2, 12, -2], { name: 'Right arm around the waist' }), hL: [46, 22, 40], wfR: [38, -10, 11], wfL: [-20, -46, 14] });
+const B_BEHIND = W(B0, { base: [0, -14], yaw: 152, pel: [0, 0, 55], pitch: 56, spine: 18, head: -36, hR: O('spine_01', [-2, 12, -2], { name: 'Right arm around the waist' }), hL: [46, 22, 40], wfR: [38, -10, 11] });
 const A_REBASE = W(A0, { base: [-26, 4], yaw: 174, pel: [0, 0, 42], pitch: 82, spine: 2, head: -22 });
-const B_COVER = W(B0, { base: [4, -18], yaw: 164, pel: [0, 0, 57], pitch: 60, hL: ELBOW, hR: WAIST });
+const B_COVER = W(B0, { base: [4, -18], yaw: 164, pel: [0, 0, 56], pitch: 60, hL: ELBOW, hR: WAIST });
 
 export default move({
   id: 'Reversal', name: 'Switch', side: 'R', from: 'TOP (A bottom)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',

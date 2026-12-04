@@ -2,8 +2,11 @@
 // lock at the hands breaks, but B keeps the hook behind the knee and is dragged across both of A's legs; A sits up.
 // Scrap success: B lies across the knees with both arms around them; A pushes the shoulder away, snatches both knees
 // back to the chest, comes up on the knee over B's hips and spins behind him: B on hands and knees, A on top (TOP).
-// Scrap fail: B lets the legs go, rises and climbs around the hip to the back as A turns over the hip to all fours; B
-// drives him flat onto the stomach, and A has to build the base again underneath (TOP, A underneath).
+// Scrap fail: B lets the legs go, rises and climbs around the hip to the back as A turns over the hip to all fours, and
+// both settle on the base, A underneath (TOP, A underneath).
+// Calmed 2026-12-03 (Success: the ride settles in one key and holds. Fail: no drive flat onto the stomach and rebuild
+// after B is on the back, one settle key into the base, then a hold. The mark 'Mat' went with its beat, 'Base' moved
+// to the settle key.)
 import { move } from '../../tools/dsl.mjs';
 import Base from './EscapeNearCradle.mjs';
 import { X, plant, O, NEAR_HELD, BOT_A, RIDE_B, TOP_A, DOWN_B } from './poses.mjs';
@@ -96,9 +99,9 @@ export default move({
     [47, null, B_LOST],
     [52, A_SPIN, null],
     [53, null, B_TURTLE1],
-    [59, A_COVER, B_TURTLE2],
-    [66, A_HEAVY, B_BUILD],
-    [73, A_RIDE, B_BASE],
+    [59, A_COVER, null],
+    // both settle into the ride (the position's own grips) and hold it
+    [67, TOP_A, DOWN_B, { ease: 'inout' }],
     [80, TOP_A, DOWN_B, { ease: 'out' }],
   ],
   defense: [
@@ -113,15 +116,9 @@ export default move({
     [41, null, B_BACK],
     [45, A_FOURS, null],
     [46, null, B_ON],
-    [51, A_DRIVEN, null, { ease: 'in' }],
-    [52, null, B_DRIVE],
-    [58, A_FLAT, null],
-    [59, null, B_FLATTEN],
-    [65, A_REBUILD1, null],
-    [66, null, B_RIDE1],
-    [72, A_REBUILD2, B_RIDE2],
-    [78, A_SET, B_SET],
+    // both settle into the position (its own grips) and hold it
+    [56, BOT_A, RIDE_B, { ease: 'inout' }],
     [84, BOT_A, RIDE_B, { ease: 'out' }],
   ],
-  marks: { success: [[26, 'Break'], [40, 'Legs free'], [52, 'Behind'], [59, 'Control']], defense: [[26, 'Break'], [40, 'Hips turned'], [58, 'Mat'], [72, 'Base']] },
+  marks: { success: [[26, 'Break'], [40, 'Legs free'], [52, 'Behind'], [59, 'Control']], defense: [[26, 'Break'], [40, 'Hips turned'], [56, 'Base']] },
 });

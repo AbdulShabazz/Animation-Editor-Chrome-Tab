@@ -1,7 +1,10 @@
 // Spladle (right), a counter to the single leg: B is on a knee with A's left leg and shuffles the trail knee up to finish.
 // A sprawls the hips onto B's shoulders, laces the captured leg around that near knee and reaches over the back for the
-// far leg. Follow-through: A scoops the far thigh with both arms and sits back; B is rolled over his head with the legs split.
+// far leg. Follow-through: A scoops the far thigh with both arms and sits back; B is rolled over his head with the legs split
+// and both settle into the hold.
 // Defense: B pulls the laced knee back in under him, turns the far hip away and keeps the leg; the single leg is on again.
+// Calmed 2026-12-03 (no kick against the split and no lean back once B is on the shoulders: one settle key into the hold,
+// then a hold).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { state } from '../../tools/poses_base.mjs';
 import { PW, DW, legHug, SPLADLE_HOLD_A, SPLADLE_HOLD_B } from './poses.mjs';
@@ -25,8 +28,6 @@ const B21 = PW({ base: [8, 3], yaw: 180, pel: [0, 0, 68], pitch: 146, spine: 36,
   { hL: [-30, -30, 9], hR: [-30, 34, 9], fL: [-50, -34, 96], fR: [0, 60, 18] });
 const B26 = PW({ base: [-12, 2], yaw: 180, pel: [0, 0, 58], pitch: 190, spine: 50, head: 30, kL: [0.2, 0.6, 0.6], kR: [0, -1, 0.2], fpL: -30, fpR: -30 },
   { hL: [10, -36, 9], hR: [8, 38, 9], fL: [-72, -40, 84], fR: [-36, 62, 16] });
-// kick against the split before the hold settles
-const B32 = DW(SPLADLE_HOLD_B, { base: [-24, 2], pel: [0, 0, 52], pitch: 198, spine: 44, head: 22 }, { hL: [26, -30, 9], hR: [24, 38, 9], fL: [-82, -40, 80], fR: [-50, 66, 24] });
 
 const sit = { kL: [0.3, 0.4, 1], kR: [0.6, -0.5, 1], fpL: -20 };
 
@@ -51,8 +52,8 @@ export default move({
     [21, PW({ base: [-48, 0], pel: [0, 0, 30], pitch: 8, spine: 30, head: -10, ...legHug(B21), ...sit }, { fL: [-6, 52, 26], fR: [-28, -34, 14] }), B21],
     // B is on the shoulders, the legs are pulled apart
     [26, PW({ base: [-58, 0], pel: [0, 0, 22], pitch: -8, spine: 30, head: -6, ...legHug(B26), ...sit }, { fL: [-22, 52, 28], fR: A_SIT }), B26, { easeB: 'in' }],
-    // he kicks against the split and bridges the hips; A leans back and holds
-    [32, PW({ base: [-60, 0], pel: [0, 0, 22], pitch: -20, spine: 28, head: -2, ...legHug(B32), ...sit }, { fL: [-32, 52, 30], fR: A_SIT }), B32],
+    // both settle into the hold and hold it
+    [32, SPLADLE_HOLD_A, SPLADLE_HOLD_B, { ease: 'inout' }],
     [40, SPLADLE_HOLD_A, SPLADLE_HOLD_B, { ease: 'out' }],
   ],
   defense: [

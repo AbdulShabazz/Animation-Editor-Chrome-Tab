@@ -5,6 +5,8 @@
 // breaks him back down to the base (TOP, A on top).
 // Scrap fail: A turns in toward B and gets up to the knees, but B turns over faster, sprawls across his shoulders with
 // the cross-face, and spins behind as A circles; A is left on hands and knees with B at his side (TOP, A underneath).
+// Calmed 2026-12-03 (no drive and hand fight once A has the waist; one settle into TOP in both outcomes; see CALM of
+// tools/dsl.mjs).
 import { move } from '../../tools/dsl.mjs';
 import Base, { A_PEEL, B_HANG } from './EscapePeterson.mjs';
 import { W, O, A0, B0, BOT_A, RIDE_B, TOP_A, TOP_B, state } from './poses.mjs';
@@ -23,8 +25,6 @@ const B_RUN = W(B_SQUAT, { at: [36, -10, 48], yaw: 0, pitch: 84, spine: 12, head
 const A_KNEEL = W(A_SIT2, { at: [0, 18, 44], yaw: 24, pitch: 32, spine: 24, head: -24, whR: [44, -6, 56], whL: [36, 26, 50], wfyR: -10, legR: [[-12, 6, 7], [-44, 16, 11]], wfyL: 20, legL: [[28, 34, 40], [8, 48, 14]] });
 const B_DRAGGED = W(B_RUN, { at: [27, -3, 46], yaw: 0, pitch: 82, spine: 4, head: -26, whR: [86, -22, 8], whL: [86, 22, 8], fpL: -75, fpR: -75, wfyL: 12, wfyR: -12, legL: [[24, 18, 7], [-12, 16, 11]], legR: [[24, -18, 7], [-12, -16, 11]] });
 const A_COVER = W(TOP_A, { at: [-2, 19, 50], yaw: -8, pitch: 54, head: -30, hR: A_WAIST, whL: [62, 24, 46], legR: [[-8, 8, 8], [-42, 20, 11]] });
-const B_FIGHT = W(TOP_B, { at: [23, 0, 45], pitch: 86, head: -20, whR: [70, -26, 8] });
-const A_DRIVE = W(TOP_A, { at: [-5, 20, 52], pitch: 64, head: -40, hR: A_WAIST, hL: A_ELBOW });
 
 // ---- scrap fail: A turns in and comes up, B sprawls across the shoulders and spins behind
 const FACE = O('head', [-2, -8, 2], { name: 'Right forearm across the face' }), OVER = O('spine_03', [0, -6, 12], { name: 'Right arm over the back' });
@@ -38,8 +38,6 @@ const B_SPIN = W(B_SPRAWL, { at: [26, -26, 44], yaw: 176, pitch: 68, twist: 0, s
   fpL: -20, wfyL: 190, legL: [[4, -54, 36], [28, -58, 14]], fpR: -75, wfyR: 165, legR: [[38, -20, 8], [72, -28, 11]] });
 const A_SQUARE = W(A_CIRCLE, { at: [-15, 4, 44], yaw: 208, pitch: 86, head: -24, whL: [-60, -42, 8], whR: [-80, 4, 8], wfyL: 215, wfyR: 195, legL: [[-6, -14, 7], [26, 4, 11]], legR: [[-20, 22, 7], [10, 40, 11]] });
 const B_AROUND = W(B_SPIN, { at: [14, -24, 49], yaw: 170, pitch: 64, spine: 20, head: -36, hR: WAIST2, hL: ELBOW2, fpL: 0, wfyL: 191, legL: [[-24, -34, 38], [-3, -50, 14]], fpR: -75, wfyR: 154, legR: [[24, -20, 8], [58, -28, 11]] });
-const A_BASE = W(A0, { at: [-21, 1, 45], yaw: 188, pitch: 86, head: -24 });
-const B_RIDE = W(B0, { at: [8, -20, 53], yaw: 166, pitch: 63, head: -36, hR: WAIST2, hL: ELBOW2 });
 
 export default move({
   id: 'EscapePetersonScrap', name: 'Scramble out of the Peterson hold', side: 'R', from: 'PETERSON_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
@@ -56,8 +54,9 @@ export default move({
     [37, A_KNEEL, null],
     [39, null, B_DRAGGED, { easeB: 'out' }],
     [42, A_COVER, null],
-    [47, A_DRIVE, B_FIGHT],
-    [54, W(TOP_A, { at: [-6, 20, 53], head: -34, hR: A_WAIST, hL: A_ELBOW }), W(TOP_B, { at: [22, 0, 45], head: -26 })],
+    // one settle into TOP, then both hold
+    [48, null, OB, { ease: 'inout' }],
+    [50, OA, null, { ease: 'inout' }],
     [62, OA, OB, { ease: 'out' }],
   ],
   defense: [
@@ -69,9 +68,9 @@ export default move({
     [37, null, B_SPIN],
     [41, A_SQUARE, null],
     [44, null, B_AROUND],
-    [48, A_BASE, null],
-    [50, null, B_RIDE],
-    [57, W(A0, { at: [-22, 0, 45], head: -26 }), W(B0, { at: [7, -20, 53], head: -36, hR: WAIST2, hL: ELBOW2 })],
+    // one settle onto the base and the ride, then both hold
+    [48, BOT_A, null, { ease: 'inout' }],
+    [52, null, RIDE_B, { ease: 'inout' }],
     [64, BOT_A, RIDE_B, { ease: 'out' }],
   ],
   marks: { setup: [[12, 'Bridge', 'event']], success: [[23, 'Break'], [34, 'Scramble'], [42, 'Control']], defense: [[24, 'Break'], [30, 'Sprawl'], [44, 'Control']] },

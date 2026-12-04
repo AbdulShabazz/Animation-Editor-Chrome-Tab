@@ -1,7 +1,9 @@
 // Standing cradle (right): from the collar tie A snaps B's head down, lays the left arm over the neck and steps in to
 // scoop behind B's near (left) knee with the right. Follow-through: A locks the hands, lifts the knee to the face,
-// turns the corner and sits B down on the hips and back into the cradle; B hops, posts behind, kicks and bridges.
+// turns the corner and sits B down on the hips and back into the cradle; B hops and posts behind, and both settle in the hold.
 // Defense: B kicks the scooped leg back, gets the hips in and postures out of the head wrap; both come back to the tie.
+// Calmed 2026-12-03 (no bridge against the lock after B is on the back, A's hips no longer rise again with the lift:
+// one settle key into the hold, then a hold).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB } from '../../tools/poses_base.mjs';
 import { PW, DW, cradleLock, CRADLE_HOLD_A, CRADLE_HOLD_B } from './poses.mjs';
@@ -25,7 +27,6 @@ const B16 = PW({ base: [44, 6], yaw: 180, pel: [0, 0, 68], pitch: 58, spine: 48,
 const B21 = PW({ base: [32, 4], yaw: 182, pel: [0, 0, 44], pitch: 10, spine: 60, head: 22, kL: [1, 0, 0.5], kR: [1, -0.3, 0.2], fpL: -30, fpR: -20 }, { hL: [22, -28, 56], hR: [24, 32, 54], fL: [2, -8, 36], fR: [44, 24, 14] });
 const B26 = PW({ base: [26, 0], yaw: 184, pel: [0, 0, 24], pitch: -48, spine: 56, head: 24, kL: [0.5, 0, 1], fpL: -20, kR: [1, -0.2, 1] }, { hL: [44, -26, 32], hR: [44, 28, 30], fL: [-20, -8, 28], fR: [0, 16, 14] });
 const B31 = D(CRADLE_HOLD_B, { base: [18, -2], yaw: 8, pel: [0, 0, 26], pitch: 104, twist: 164, spine: 58, head: 26, hL: [58, -36, 12], hR: [62, 44, 10], fR: [-58, 30, 34], kR: [0, 0.4, 1] });
-const B37 = D(CRADLE_HOLD_B, { yaw: 6, pel: [0, 0, 34], pitch: 112, twist: 158, spine: 46, head: 8, hR: [66, 42, 10], fR: [-30, 22, 14] });
 
 export default move({
   id: 'StandingCradle', name: 'Standing cradle', side: 'R', from: 'TIE', to: 'CRADLE', failTo: 'TIE', actor: 'A',
@@ -44,15 +45,15 @@ export default move({
   ],
   success: [
     // hands locked, the knee is lifted to the face: B is on one foot
-    [16, PW({ base: [-38, -8], yaw: -4, pel: [0, 0, 66], pitch: 34, spine: 18, head: -24, ...cradleLock(B16), ...stand, kL: [1, 0.6, 0] }, { fL: [-22, 30, 22], fR: A_RIN }), B16, { ease: 'out' }],
+    [16, PW({ base: [-42, -8], yaw: -4, pel: [0, 0, 62], pitch: 34, spine: 18, head: -24, ...cradleLock(B16), ...stand, kL: [1, 0.6, 0] }, { fL: [-22, 30, 22], fR: A_RIN }), B16, { ease: 'out' }],
     // A turns the corner and takes B off the foot
-    [21, PW({ base: [-28, 34], yaw: -40, pel: [0, 0, 66], pitch: 28, spine: 16, head: -20, ...cradleLock(B21, 'calf_l', [0, 6, 4]), ...stand }, { fL: [-6, 66, 14], fR: [-20, 14, 22] }), B21],
+    [21, PW({ base: [-28, 34], yaw: -40, pel: [0, 0, 62], pitch: 28, spine: 16, head: -20, ...cradleLock(B21, 'calf_l', [0, 6, 4]), ...stand }, { fL: [-6, 66, 14], fR: [-20, 14, 22] }), B21],
     // B is sat down on the hips and posts a hand behind
     [26, PW({ base: [-12, 50], yaw: -46, pel: [0, 0, 58], pitch: 40, spine: 22, head: -36, ...cradleLock(B26, 'calf_l', [0, 8, 0]), ...stand, fpL: -30 }, { fL: [2, 90, 20], fR: [-30, 40, 13] }), B26, { easeB: 'in' }],
     // rocked onto the shoulders: B kicks the free leg
     [31, PW({ base: [16, 58], yaw: -53, pel: [0, 0, 46], pitch: 62, spine: 20, head: -34, ...cradleLock(B31, 'calf_l', [0, -4, -2]), ...down }, { fL: [10, 108, 12], fR: [-17, 60, 16] }), B31],
-    // bridge against the lock, A sinks the chest
-    [37, PW({ base: [20, 60], yaw: -55, pel: [0, 0, 44], pitch: 64, spine: 20, head: -30, ...cradleLock(B37, 'calf_l', [0, -4, -2]), ...down }, { fL: SQ_L, fR: SQ_R }), B37, { easeB: 'out' }],
+    // both settle into the hold and hold it
+    [37, CRADLE_HOLD_A, CRADLE_HOLD_B, { ease: 'inout' }],
     [45, CRADLE_HOLD_A, CRADLE_HOLD_B, { ease: 'out' }],
   ],
   defense: [

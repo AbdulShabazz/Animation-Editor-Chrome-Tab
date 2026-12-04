@@ -193,7 +193,9 @@ function arms(s, other) {
       // character set ({ Female: 0.995 }), used on the keys of the start and the end of a clip only (s.atEnd: in between,
       // nearly straight arms on two keys would be out of reach on the frames between them). OB of tools/poses_base.mjs sets it so that a
       // clip that starts or ends on TOP is the game's idle on the female rig too (2026-12-01).
-      const rf = p.reach == null || !s.atEnd ? .985 : typeof p.reach === 'number' ? p.reach : (p.reach[rig.sex] ?? .985);
+      // Between the start and the end a free hand stops at 0.97 of the arm (2026-12-03): the curves between two nearly
+      // straight arms otherwise pass a centimetre beyond reach on the frames between the keys (the export validates every frame).
+      const rf = !s.atEnd ? .97 : p.reach == null ? .985 : typeof p.reach === 'number' ? p.reach : (p.reach[rig.sex] ?? .985);
       const reach = (rig.arm[0] + rig.arm[1]) * rf, dist = len(sub(T, sh));
       if (dist > reach) { s.clamped = (s.clamped || []).concat(`${sd === "l" ? "left" : "right"} hand ${(dist - reach).toFixed(0)} cm`); T = add(sh, mul(sub(T, sh), reach / dist)); }
     }
@@ -233,10 +235,12 @@ function jointsAt(keys, f) {
 // planted foot `foot`. That removes the head bobs, the rocking of the hips and the trunk, the elbows and free hands
 // that wave, and the half steps that come back. A foot that travels between the two remaining keys (more than
 // `travel`) may leave the straight line by `step`; it then takes one step (see calmSteps), so a shuffle of several
-// small steps becomes one. Never dropped: the first and the last key and the held keys next to them, the boundary
+// small steps becomes one. Never dropped: the first and the last two keys and the held keys next to them, the boundary
 // (and the frames of spec.calm.keep), a key that starts or ends a grip or a knee pin, a { reseat } key and the keys
-// around a 'hold'. spec.calm: false keeps every key as written; { trunk, head, arm, ... } tunes it for one spec.
-export const CALM = { trunk: 5, head: 8, arm: 8, knee: 7, foot: 2.5, step: 10, travel: 3, plant: 1.5 };
+// around a 'hold', and a key whose removal would bring a hand that holds the opponent beyond `reach` of its arm's
+// length on the straight motion (2026-12-03: the export validates every frame). spec.calm: false keeps every key as written; { trunk, head, arm, ... } tunes it for one spec.
+// CALM_DEBUG=1 in the environment prints every wrestler's keys: * never dropped, x dropped, then the worst joint.
+export const CALM = { trunk: 7, head: 12, arm: 12, knee: 10, foot: 3.5, step: 15, travel: 3, plant: 1.5, reach: 0.93 };
 const gripOf = (k, sd) => { const g = k.s.hand[sd].grip; return g ? g.ref : null; };
 const pinOf = (k, sd) => (k.s.foot[sd].kneePin ? 1 : 0);
 const partOf = id => (/^(lowerarm|hand)_/.test(id) ? 'arm' : id === 'head' || id === 'neck_01' ? 'head' : /^calf_/.test(id) ? 'knee' : /^foot_/.test(id) ? 'foot' : 'trunk');
@@ -244,7 +248,9 @@ function calmTrack(tr, keep, o) {
   const n = tr.length;
   if (n < 3) return tr;
   const edge = (i, f) => ['l', 'r'].some(sd => (i > 0 && f(tr[i], sd) !== f(tr[i - 1], sd)) || (i < n - 1 && f(tr[i], sd) !== f(tr[i + 1], sd)));
-  const fixed = tr.map((k, i) => i === 0 || i === n - 1 || k.s.atEnd || keep.has(k.f) || k.reseat || k.ease === 'hold' || (i < n - 1 && tr[i + 1].ease === 'hold')
+  // the key before the last too: the grips of the last key seat on its offsets (a grip keeps those of the first key of
+  // its run), so the run that ends there must be the one written (2026-12-03, the ends checked on all joints)
+  const fixed = tr.map((k, i) => i === 0 || i >= n - 2 || k.s.atEnd || keep.has(k.f) || k.reseat || k.ease === 'hold' || (i < n - 1 && tr[i + 1].ease === 'hold')
     || edge(i, gripOf) || edge(i, pinOf));
   const alive = tr.map(() => true);
   // the worst joint of every key between L and R against the straight motion from L to R, as a share of its tolerance
@@ -254,6 +260,15 @@ function calmTrack(tr, keep, o) {
     let worst = 0;
     for (let j = L + 1; j < R; j++) {
       const t = (tr[j].f - tr[L].f) / (tr[R].f - tr[L].f), m = tr[j].s.j;
+      // a hand (one that holds the opponent, or a free one) must stay within reach of the shoulder on the straight motion as well
+      // (the export validates every frame at 60 fps), with a margin for the curves between the remaining keys
+      for (const sd of ['l', 'r']) {
+        const h = tr[j].s.hand[sd];
+        if (!h || !a.j['upperarm_' + sd] || !b.j['upperarm_' + sd]) continue;
+        const arm = tr[j].s.rig.arm[0] + tr[j].s.rig.arm[1], sh = lerp3(a.j['upperarm_' + sd], b.j['upperarm_' + sd], t);
+        const d0 = len(sub(h.T, m['upperarm_' + sd])), lim = Math.min(Math.max(o.reach * arm, d0 + 0.5), 0.985 * arm);
+        if (len(sub(h.T, sh)) > lim) { err.who = 'reach ' + sd; return Infinity; }
+      }
       for (const id in m) {
         if (!b.j[id] || !a.j[id]) continue;
         const part = partOf(id), sd = id.slice(-1), tol = part === 'foot' && travel[sd] ? o.step : part === 'knee' && travel[sd] ? o.step : o[part];
@@ -350,7 +365,7 @@ export function buildClip({ name, keys, marks = [], sex = 'Male', length, calm, 
   const full = [null, null];
   let calmOpt = null;
   if (calm !== false) {
-    const o = { ...CALM, ...(calm || {}) }; if (process.env.CALM_SCALE) for (const k of ['trunk', 'head', 'arm', 'knee', 'foot', 'step']) o[k] *= +process.env.CALM_SCALE; const _o = o, keep = new Set([...protect, ...marks.filter(m => m[2] === 'branch').map(m => m[0])]);
+    const o = { ...CALM, ...(calm || {}) }, keep = new Set([...protect, ...marks.filter(m => m[2] === 'branch').map(m => m[0])]);
     for (const ci of [0, 1]) { full[ci] = track[ci].slice(); track[ci] = calmTrack(track[ci], keep, o); }
     calmOpt = o;
     for (let pass = 0; pass < 2; pass++) for (const ci of [0, 1]) for (const key of track[ci]) arms(key.s, pass ? jointsAt(track[1 - ci], key.f) : null);
@@ -624,4 +639,4 @@ function shareWithBase(C, base, sex) {
   return { frame, boundary: b, base: base.id };
 }
 
-export const util = { E, add, sub, mul, qY, qrot, body, EASE };
+export const util = { E, add, sub, mul, qY, qrot, body, EASE, chanAt };

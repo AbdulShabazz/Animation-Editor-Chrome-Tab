@@ -3,6 +3,8 @@
 // Follow-through: A kicks the trapped leg straight, the lock at the hands breaks, he turns the hips down away from B
 // and builds the base with B riding on top (TOP, A underneath: the reversal series).
 // Defense: B hangs on through the kick, drives knee and head back together, steps up and rocks A onto the shoulders (the hold).
+// Calmed 2026-12-03 (Success: one settle key into the base, then a hold; no head and hip bobbing on the base.
+// The setup and the Fail stay as written: br_holdfall's Escape*Pin wrappers reuse them, and their near-fall timing rests on the bridges.)
 import { move } from '../../tools/dsl.mjs';
 import { X, plant, O, FAR_HELD, BOT_A, RIDE_B } from './poses.mjs';
 
@@ -97,8 +99,8 @@ export default move({
     [50, A_KNEES, null],
     [51, null, B_RIDE1],
     [57, A_UP, B_RIDE2],
-    [64, A_BACK, B_RIDE3],
-    [70, A_SET, B_SET],
+    // both settle into the position (its own grips) and hold it
+    [64, BOT_A, RIDE_B, { ease: 'inout' }],
     [76, BOT_A, RIDE_B, { ease: 'out' }],
   ],
   defense: [

@@ -96,5 +96,8 @@ export const SLAM_B = D(PB, { pel: [0, 0, 15], spine: 2, head: 14, hL: [44, -52,
 export const ARCH_B = D(PB, { pel: [0, 0, 32], pitch: 74, twist: 158, roll: -6, spine: -28, head: -22, hL: [50, -30, 36], hR: [46, 36, 40], fL: [-36, -22, 14], fR: [-36, 22, 14] });
 // A covering across the chest with the hips high and the legs sprawled wide while B bridges.
 export const COVER_A = D(PA, { pel: [-4, 0, 42], pitch: 68, head: -20 });
+// B landed on the back, the throw's turn not quite finished (one shoulder still up toward A): he lands and stays down,
+// and the same turn carries on until A has him flat (PB) on the settle key. No arch and no rebound (calm, 2026-12-03).
+export const LAND_B = D(SLAM_B, { twist: 160 });
 
 export { TA, TB, PA, PB };

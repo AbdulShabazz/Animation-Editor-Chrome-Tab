@@ -2,6 +2,8 @@
 // hand comes across to the upper arm; B bends the arm and pulls it home. Follow-through: A steps the right foot deep outside,
 // turns the corner and wraps the left arm over the upper arm, shoulder into shoulder: the shared TWO_ON_ONE position.
 // Defense: B squares the hips to A, drives the trapped elbow down and through and pulls the arm out; both re-tie.
+// Calmed 2026-12-03 (no dip and rise of the shoulder drive or B's sway after the position is on; one settle key each;
+// the hands reach for the tie once instead of hovering on two keys).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB } from '../../tools/poses_base.mjs';
 import { T2A, T2B } from '../../tools/poses_extra.mjs';
@@ -43,9 +45,8 @@ export default move({
     // B is pulled onto the lead foot, bent and turned; the free hand comes over to post on A's shoulder
     [24, null, X({ base: [38, 6], yaw: 171, pel: [0, 0, 70], pitch: 45, roll: -7, spine: 26, stw: -10, head: -22, hyaw: 12 },
       { fL: B2L, fR: BR, hL: [-14, -14, 72], hR: [10, 14, 114] })],
-    // the left arm goes over the top of the upper arm and the shoulder drives in
-    [28, D(T2A, { pel: [0, 0, 71], pitch: 37 }), null],
-    [30, null, DX(T2B, { base: [35, -3], pel: [0, 0, 69], pitch: 47, hR: POST }, { fL: B2L, fR: [65, 20, 20] })],
+    // the left arm goes over the top of the upper arm and the shoulder comes in; B's trail foot steps up; both hold
+    [28, T2A, DX(T2B, { hR: POST }, { fL: B2L, fR: [65, 20, 20] })],
     [37, T2A, T2B, { ease: 'out' }],
   ],
   defense: [
@@ -57,9 +58,9 @@ export default move({
     [21, null, X({ base: [52, 8], yaw: 180, pel: [-2, 0, 73], pitch: 38, spine: 22, stw: 2, head: -28, hR: TB.hR, eL: [-0.5, 0.5, -0.7] },
       { fL: BL, fR: BR, hL: [26, -22, 94] })],
     [23, DX(TA, { base: [-46, -9], yaw: 2, pel: [0, 0, 73], pitch: 41, eR: [0.1, -0.6, -0.8] }, { fL: AL, fR: AR, hR: [0, -20, 92], hL: [-4, 14, 98] }), null],
+    // both come up and reach for the tie again
     [29, DX(TA, { pel: [0, 0, 75], pitch: 39, hR: [56, 10, 110], hL: [42, 26, 98] }, { fL: AL, fR: AR }),
          DX(TB, { base: [50, 8], pel: [0, 0, 75], pitch: 39, hL: [42, 26, 98] }, { fL: BL, fR: BR })],
-    [33, D(TA, { hR: [60, 14, 114], hL: [44, 17, 110] }), D(TB, { hL: [44, 17, 110] })],
     [38, TA, TB, { ease: 'out' }],
   ],
   marks: { setup: [[8, 'Wrist and upper arm']], success: [[16, 'Step outside'], [28, 'Two-on-one']], defense: [[15, 'Square, elbow through'], [21, 'Arm out']] },

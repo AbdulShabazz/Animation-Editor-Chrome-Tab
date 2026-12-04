@@ -1,7 +1,10 @@
-// Ankle lace (right): from the lace hold A cinches the crossed ankles to the chest, steps the hips out and drops the
-// right shoulder to the mat. Follow-through: A rolls across the shoulders with the ankles hugged tight, B is turned
-// over by the legs, back through the mat, and both finish in the lace hold. Defense: B scissors the legs apart,
-// turns the hips back down and gets to the knees; A has to come up the body and cover in the top position.
+// Ankle lace (right): from the lace hold A cinches the crossed ankles to the chest (the knees stay planted), steps the
+// hips out and drops the right shoulder to the mat. Follow-through: A rolls across the shoulders with the ankles hugged
+// tight, B is turned over by the legs, back through the mat, and both roll on into the lace hold. Defense: B scissors
+// the legs apart, turns the hips back down and gets to the knees; A has to come up the body and cover in the top position.
+// Calmed 2026-12-03 (no knee shuffle in the cinch, no push-up of B in the setup; A comes back onto the knees with the
+// hips no higher than in the hold (they rose 9 cm above it and dropped again: a bounce) and B rolls flat into the hold in
+// one motion; one settle of B onto the knees in the defense, his feet planted once; see CALM of tools/dsl.mjs).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { LACE_A, LACE_B, LACE_L, LACE_R, place, rollDir } from './poses.mjs';
@@ -23,9 +26,8 @@ const A = (deg, M, { dz = 0, ...o } = {}) => place({ yaw: 0, pitch: 86, twist: d
 // ---- setup
 const M0 = [-17, 0.5, 15.5];
 // A cinches: ankles pulled in and up to the chest, hips already drifting to the right
-const A_CINCH = A(8, [-18, 0, 20], { pitch: 76, spine: 20, head: -30, fLP: [-24, 36, 12], fRP: [-30, -36, 12], kLW: [1, 1, -0.8], kRW: [0.8, -1, -0.8], fpL: -70, fpR: -70 });
-// B pushes up on the hands and tries to drag the knees under him
-const B_PUSH = B(4, 8, [-18, 0, 20], { pel: [0, 0, 17], spine: -28, head: -24, hyaw: 24, hL: [46, 28, 8], hR: [48, -24, 8], kL: [0.3, 1, -0.4], kR: [0.3, -1, -0.4] });
+// (the knees stay where LACE_A has them)
+const A_CINCH = A(8, [-18, 0, 20], { pitch: 76, spine: 20, head: -30, fLW: [-72, 34, 12], fRW: [-72, -34, 12], kLW: [1, 1, -0.8], kRW: [0.8, -1, -0.8], fpL: -70, fpR: -70 });
 // boundary: A's right shoulder is going to the mat, hips stepped out to the right; B's hips are starting to turn, left hand posted
 const MS = [-18, -1, 22];
 const A_DROP = A(42, MS, { pitch: 84, spine: 20, head: -24, hyaw: -10, fRP: [-58, -18, 12], kRW: [0.4, 0.4, -0.7], fpR: -50, fyRW: 30, fLP: [-30, 30, 14], kLW: [0.6, 0.6, 0.6], fpL: -10, fyLW: 40 });
@@ -37,27 +39,27 @@ const M1 = [-18, -3, 24];
 const A_SIDE = A(95, M1, { dz: 5, head: -16, fRP: [-62, -4, 12], kRW: [0.3, 0.8, -0.3], fyRW: 80, fpR: -40, fLP: [-56, 14, 16], kLW: [0.3, 0.8, 0.5], fyLW: 100, fpL: -30 });
 const B_SIDE = B(64, 95, M1, { base: [50, -3], pel: [0, 0, 21], pitch: 86, spine: -14, stw: -28, head: -14, hyaw: 20,
   hL: [44, 34, 14], eL: [-0.5, 0.6, 0.6], hR: [70, -16, 8], eR: [-0.3, -1, 0.1], fpL: -30, fpR: -30, fyL: 90, fyR: 90 });
-// A on the back with the ankles on the chest; B is on the back, legs lifted: exposure
+// A on the back with the ankles on the chest; B is on the back, legs lifted: exposure (A a centimetre lower, clear of the feet)
 const M2 = [-18, -4, 42];
-const A_BACK = A(182, M2, { pitch: 88, spine: 12, head: -34, hyaw: 0, fLP: [-42, -26, 14], fRP: [-44, 26, 14], fpL: 0, fpR: 0, fyLW: 180, fyRW: 180, kLW: [-0.3, -0.3, 1], kRW: [-0.3, 0.3, 1] });
+const A_BACK = A(182, M2, { dz: -1, pitch: 88, spine: 12, head: -34, hyaw: 0, fLP: [-42, -26, 14], fRP: [-44, 26, 14], fpL: 0, fpR: 0, fyLW: 180, fyRW: 180, kLW: [-0.3, -0.3, 1], kRW: [-0.3, 0.3, 1] });
 const B_BACK = B(168, 182, M2, { base: [50, -5], pel: [0, 0, 16], pitch: 89, spine: 2, stw: -8, head: 10, hyaw: 20,
   hL: [46, -42, 22], eL: [-0.3, -0.8, 0.5], hR: [40, 40, 20], eR: [-0.3, 0.8, 0.5], fpL: -30, fpR: -30, fyL: 180, fyR: 180 });
 // A through to the left side; B's hips whipped over onto the left side, shoulders coming round to the belly
 const M3 = [-18, -3, 23];
 const A_LEFT = A(270, M3, { dz: 5, head: -16, fLP: [-70, 6, 12], kLW: [0.5, 0.5, -0.5], fyLW: -80, fpL: -40, fRP: [-56, -14, 16], kRW: [0.3, -0.8, 0.5], fyRW: -100, fpR: -30 });
+// A comes back onto the knees over the calves, the hips no higher than in the hold (pitch and spine of LACE_A)
+const M4 = [-17, -1, 18];
+const A_OVER = A(338, M4, { pitch: 74, spine: 18, head: -26, fLP: [-34, 28, 12], kLW: [1, 0.6, -0.6], fpL: -60, fRP: [-30, -30, 14], kRW: [0.8, -0.8, 0.2], fpR: -40 });
 const B_LEFT = B(258, 270, M3, { base: [50, -3], pel: [0, 0, 24], pitch: 86, spine: -6, stw: 14, head: -10, hyaw: -20,
   hL: [54, -22, 8], eL: [-0.6, 0.3, 0.5], hR: [50, -36, 18], eR: [-0.5, 0.3, 0.8], fpL: -30, fpR: -30, fyL: -90, fyR: -90 });
-// A coming back onto the knees over the calves; B nearly flat again
-const M4 = [-17, -1, 18];
-const A_OVER = A(338, M4, { pitch: 80, head: -26, fLP: [-34, 28, 12], kLW: [1, 0.6, -0.6], fpL: -60, fRP: [-30, -30, 14], kRW: [0.8, -0.8, 0.2], fpR: -40 });
-const B_OVER = B(332, 338, M4, { base: [50, -1], pel: [0, 0, 18], spine: -14, stw: 6, head: -20, hL: [50, 24, 8], eL: [-0.2, 1, 0.6], hR: [52, -30, 10] });
 
 // ---- defense
-// B rips the legs apart (left leg kicked out, right knee driven under) and turns the hips back down
+// B rips the legs apart (left leg kicked out, right knee driven under him to its place on the knees) and turns the hips back down
 const B_SCISSOR = D(B_TWIST, { base: [48, 0], pel: [0, 0, 20], twist: -6, pitch: 80, spine: -20, stw: 0, head: -26, hyaw: 0,
-  hL: [46, 26, 8], hR: [48, -24, 8], fL: [-66, 28, 12], fR: [-62, -28, 12], fpL: -75, fpR: -75, fyL: 10, fyR: -30, kL: [0.2, 1, -0.4], kR: [0.3, -1, -0.3] });
+  hL: [46, 26, 8], hR: [48, -24, 8], fL: [-66, 28, 12], fR: [-62, -16, 12], fpL: -75, fpR: -75, fyL: 10, fyR: -30, kL: [0.2, 1, -0.4], kR: [0.3, -1, -0.3] });
 // B on the knees, hips back over the heels
-const B_KNEES = D(OB, { base: [32, 0], pel: [0, 0, 44], pitch: 78, spine: 4, head: -28, hL: [60, 22, 8], hR: [58, -22, 8], fL: [-38, 20, 11], fR: [-36, -16, 11] });
+// (the feet already where OB has them, so that they stay planted while he sits back)
+const B_KNEES = D(OB, { base: [32, 0], pel: [0, 0, 44], pitch: 78, spine: 4, head: -28, hL: [60, 22, 8], hR: [58, -22, 8], fL: [-46, 16, 11], fR: [-46, -16, 11] });
 // A is left with one ankle, lets it go and comes up the body to the hips
 const A_LOST = place({ yaw: 4, pitch: 80, twist: 14, spine: 20, head: -30, hL: O('foot_l', [2, -4, 4], { name: 'Left hand still on one ankle' }), hRW: [-4, -22, 16], eL: [0, 0.6, -1], eR: [0.2, -0.8, -0.6],
   fLP: [-28, 32, 12], kLW: [1, 0.8, -0.8], fRP: [-48, -24, 12], kRW: [0.6, -0.3, -0.8], fpL: -70, fpR: -70 }, [2, 2, 36]);
@@ -71,7 +73,6 @@ export default move({
   setup: [
     [0, LACE_A, LACE_B],
     [5, A_CINCH, null, { ease: 'out' }],
-    [8, null, B_PUSH],
     [12, A_DROP, B_TWIST, { easeA: 'in' }],
   ],
   success: [
@@ -82,7 +83,7 @@ export default move({
     [27, A_LEFT, null],
     [28, null, B_LEFT],
     [33, A_OVER, null],
-    [34, null, B_OVER],
+    // A settles into the hold and B rolls flat into it in one motion
     [41, LACE_A, LACE_B, { ease: 'out' }],
   ],
   defense: [
@@ -90,7 +91,8 @@ export default move({
     [17, A_LOST, null, { ease: 'out' }],
     [22, null, B_KNEES],
     [24, A_CHASE, null],
-    [30, A_COVER, D(OB, { pel: [0, 0, 44], hL: [60, 24, 8], hR: [60, -24, 8] })],
+    // A covers; B settles on the knees and holds
+    [30, A_COVER, OB],
     [36, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { setup: [[5, 'Ankles cinched']], success: [[16, 'Shoulder down'], [22, 'Exposure']], defense: [[15, 'Scissor'], [22, 'Knees']] },

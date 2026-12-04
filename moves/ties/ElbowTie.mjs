@@ -1,7 +1,9 @@
 // Elbow tie (right): from the collar tie A drops the collar hand outside B's left arm and cups it behind the elbow while the
 // left hand takes the collar; B feels the grip and pulls the elbow back. Follow-through: A sits back and snaps the elbow
 // across and down to the right hip; B's left shoulder is dragged forward and B has to step to stay on the feet.
-// Defense: B rips the elbow back to the ribs, posts on the shoulder and circles away; both reset to neutral.
+// Defense: B rips the elbow back to the ribs and posts on the shoulder; the collar grip comes off and both step back to
+// neutral.
+// Calmed 2026-12-03 (defense: no circling away, B's trail foot steps once instead of twice).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, NA, NB } from '../../tools/poses_base.mjs';
 import { X, DX, ET_A, ET_B } from './poses.mjs';
@@ -41,13 +43,13 @@ export default move({
   defense: [
     // B rips the elbow back to the ribs and straightens the post arm; A's cup slips down the forearm
     [15, null, X({ base: [54, 9], yaw: 184, pel: [-3, 0, 76], pitch: 36, spine: 20, stw: 8, head: -30, hR: ET_B.hR, eL: [-0.7, 0.4, -0.6], eR: [0.2, -0.5, -0.8] },
-      { fL: BL, fR: [80, 28, 20], hL: [34, -22, 98] }), { ease: 'out' }],
+      { fL: BL, fR: [80, 24, 20], hL: [34, -22, 98] }), { ease: 'out' }],
     [17, DX(A12, { base: [-47, -10], yaw: 3, pel: [0, 0, 73], pitch: 40, eR: [0.2, -0.6, -0.8] }, { fL: AL, fR: AR, hR: [6, -22, 94] }), null],
-    // B circles away from the hand; the collar grip comes off
+    // the collar grip comes off and both step straight back to neutral, one step per foot
     [22, X({ base: [-52, -6], yaw: 2, pel: [0, 0, 72], pitch: 36, spine: 24, head: -30 }, { fL: AL, fR: AR, hR: [-8, -20, 92], hL: [-6, 14, 96] }),
-         X({ base: [60, 12], yaw: 186, pel: [0, 0, 74], pitch: 33, spine: 22, head: -32, hL: [40, 16, 92], hR: [42, -14, 94] }, { fL: [42, -8, 21], fR: [84, 26] })],
-    [28, DX(NA, { base: [-60, -3], pel: [0, 0, 72], pitch: 33 }, { fL: [-42, 14, 21], fR: AR }), DX(NB, { base: [66, 8], yaw: 184, pel: [0, 0, 72], pitch: 31 }, { fL: [54, -17], fR: [84, 23, 20] })],
-    [33, DX(NA, { base: [-66, -1] }, { fL: [-54, 17], fR: [-78, -21, 21] }), DX(NB, { base: [69, 2], yaw: 181 }, { fL: [54, -17], fR: [84, 17] })],
+         X({ base: [60, 6], yaw: 182, pel: [0, 0, 74], pitch: 33, spine: 22, head: -32, hL: [40, 16, 92], hR: [42, -14, 94] }, { fL: [42, -10, 21], fR: [84, 17] })],
+    [28, DX(NA, { base: [-60, -3], pel: [0, 0, 72], pitch: 33 }, { fL: [-42, 14, 21], fR: AR }), DX(NB, { base: [66, 3], yaw: 181, pel: [0, 0, 72], pitch: 31 }, { fL: [54, -17], fR: [84, 17] })],
+    [33, DX(NA, { base: [-66, -1] }, { fL: [-54, 17], fR: [-78, -21, 21] }), DX(NB, { base: [69, 1], yaw: 180 }, { fL: [54, -17], fR: [84, 17] })],
     [38, NA, NB, { ease: 'out' }],
   ],
   marks: { setup: [[8, 'Elbow cupped']], success: [[16, 'Snap across'], [24, 'Off balance']], defense: [[15, 'Elbow back'], [22, 'Circle away']] },

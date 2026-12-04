@@ -1,7 +1,9 @@
 // Knee tap (right): from the collar tie, A snaps the head, steps the lead foot outside with his head under B's
 // right arm and blocks behind B's far (left) knee with the collar hand while driving across with the underhook side;
 // B is run off the blocked leg onto the hip and turns to his base, A covers (TOP).
-// Defense: B feels the level change, kicks the tapped leg back and drops his chest on A's shoulder; A's hand finds no knee.
+// Defense: B feels the level change, kicks the tapped leg back and drops his chest on A's shoulder; A's hand finds no
+// knee, and both step back to neutral.
+// Calmed 2026-12-03 (the defense steps back once per foot and holds the stance; see CALM of tools/dsl.mjs).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, FALL_B2, CLIMB_A, OA, OB, NA, NB } from '../../tools/poses_base.mjs';
 import { W, toW } from './poses.mjs';
@@ -33,9 +35,9 @@ export default move({
     [18, W({ at: [-10, 24, 58], yaw: -12, pitch: 48, spine: 12, stw: -10, head: -30, wfL: AL, wfR: [-48, -8, 21], hL: under, hR: tap }),
          W({ at: [56, -2, 66], yaw: 190, pitch: -14, roll: -16, spine: 30, head: 0, wfL: BL0, wfR: [80, 8, 26], hL: [26, 34, 90], hR: onShoulder })],
     // run through: B reaches for the mat as the hips drop
-    [26, W({ at: [4, 22, 50], yaw: -14, pitch: 56, spine: 10, head: -36, wfL: [16, 40, 14], wfR: [-34, 6, 13], fpR: -35, hL: O('spine_01', [0, 12, 6]), hR: tap }),
+    [26, W({ at: [4, 22, 50], yaw: -14, pitch: 56, spine: 10, head: -36, wfL: [8, 46, 14], wfR: [-42, 25, 13], fpR: -40, hL: O('spine_01', [0, 12, 6]), hR: tap }),
          W({ at: [62, -8, 40], yaw: 192, pitch: -46, spine: 34, head: 20, wfL: [28, -14, 20], fpL: 20, wfR: [26, 2, 22], fpR: 20, kR: [1, 0, 0.3], hL: O('head', [3, -5, 5], { name: 'Left hand pushing the head' }), whR: [82, 28, 34] }), { easeB: 'in' }],
-    [34, CLIMB_A, FALL_B2, { ease: 'out' }],
+    [34, W({ ...toW(CLIMB_A), wfL: [7.08, 47.66, 14], fpL: 0, fyL: 19, wfR: [-41.9, 24.83, 11], fpR: -75, kR: [1, 0, -0.8] }), FALL_B2, { ease: 'out' }],
     // B turns to the base; A covers the hips in the top position
     [41, D(OA, { pel: [0, 0, 50], pitch: 66 }), D(OB, { pel: [0, 0, 36], pitch: 88, hL: [56, 26, 8], hR: [58, -24, 8] })],
     [48, OA, OB, { ease: 'out', reseat: true }],
@@ -48,10 +50,12 @@ export default move({
     // B's weight on A's neck and shoulder; A is extended and has to pull back
     [22, W({ at: [-30, 28, 53], yaw: -6, pitch: 62, spine: 16, head: -14, wfL: AL, wfR: [-64, -20], fpR: -20, whR: [18, -10, 38], hL: [44, 18, 70] }),
          W({ ...tb, at: [58, -2, 64], yaw: 170, pitch: 50, spine: 18, head: -32, wfL: [54, -20], hL: pushR, hR: over })],
+    // both step back to neutral, one step per foot
     [27, W({ at: [-52, 14, 64], yaw: -2, pitch: 44, spine: 22, head: -28, wfL: [-28, 28, 20], wfR: [-64, -20] }),
          W({ at: [62, 2, 68], yaw: 177, pitch: 40, spine: 22, head: -32, wfL: [54, -20], wfR: BR0, hL: [44, 14, 80], hR: [46, -14, 80] })],
-    [31, W({ at: [-60, 4, 68], pitch: 36, wfL: [-54, 17], wfR: [-78, -22, 19] }),
-         W({ at: [66, 2, 70], yaw: 180, pitch: 34, wfL: [54, -17], wfR: [78, 22, 19], hL: [44, 14, 88], hR: [46, -14, 84] })],
+    [31, W({ at: [-62, 4, 69], pitch: 34, wfL: [-54, 17], wfR: [-78, -22, 20] }),
+         W({ at: [66, 2, 70], yaw: 180, pitch: 32, wfL: [54, -17], wfR: [78, 22, 20], hL: [44, 15, 90], hR: [44, -15, 90] })],
+    [35, NA, NB, { ease: 'out' }],
     [38, NA, NB, { ease: 'out' }],
   ],
   marks: { success: [[14, 'Knee blocked'], [34, 'Mat']], defense: [[15, 'Sprawl']] },

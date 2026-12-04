@@ -5,6 +5,8 @@
 // waist and breaks him down (TOP, A on top).
 // Scrap fail: A turns in toward B to come up on the knees, but B keeps his chest on the shoulders, cross-faces and
 // swings his hips around behind; A ends on hands and knees with B riding at his side (TOP, A underneath).
+// Calmed 2026-12-03 (no drive and hand fight once A has the waist; one settle into TOP in both outcomes; see CALM of
+// tools/dsl.mjs).
 import { move } from '../../tools/dsl.mjs';
 import Base, { A_TOP, B_UP } from './EscapeHipOver.mjs';
 import { W, O, A0, B0, BOT_A, RIDE_B, TOP_A, TOP_B, state } from './poses.mjs';
@@ -23,8 +25,6 @@ const B_TURN = W(B_THROUGH, { at: [12, -10, 46], yaw: 16, pitch: 84, spine: 2, h
 const A_KNEEL = W(A_SITUP, { at: [-2, 20, 46], yaw: -6, pitch: 34, spine: 24, head: -26, whR: [34, -4, 54], whL: [34, 32, 56], legR: [[-14, 6, 7], [-46, 16, 11]], wfyL: 12, legL: [[30, 32, 38], [8, 48, 14]] });
 const B_SQUARE = W(B_TURN, { at: [21, -2, 45], yaw: 4, pitch: 84, spine: 0, head: -28, whL: [82, 22, 8], whR: [84, -20, 8], wfyL: 12, wfyR: -12, legL: [[21, 17, 7], [-15, 15, 11]], legR: [[21, -19, 7], [-15, -17, 11]] });
 const A_COVER = W(TOP_A, { at: [-3, 19, 50], yaw: -8, pitch: 54, head: -30, hR: A_WAIST, whL: [62, 24, 46], legR: [[-8, 8, 8], [-42, 20, 11]] });
-const B_FIGHT = W(TOP_B, { at: [23, 0, 45], pitch: 86, head: -20, whR: [70, -26, 8] });
-const A_DRIVE = W(TOP_A, { at: [-5, 20, 52], pitch: 64, head: -40, hR: A_WAIST, hL: A_ELBOW });
 
 // ---- scrap fail: A turns in and comes up under B, who cross-faces and swings behind
 const FACE = O('head', [4, -6, 4], { name: 'Left forearm across the face' }), OVER = O('spine_03', [4, 6, 12], { name: 'Left arm over the back' });
@@ -38,8 +38,6 @@ const B_SWING = W(B_SPRAWL, { at: [2, -31, 46], yaw: 140, pitch: 66, spine: 18, 
   fpL: -20, wfyL: 170, legL: [[-24, -50, 36], [-14, -66, 14]], fpR: -75, wfyR: 135, legR: [[20, -38, 8], [44, -62, 11]] });
 const A_SQUARE = W(A_CRAWL, { at: [-13, 2, 44], yaw: 180, pitch: 86, head: -24, whL: [-74, -20, 8], whR: [-74, 24, 8], wfyL: 192, wfyR: 168, legL: [[-12, -18, 7], [24, -16, 11]], legR: [[-12, 20, 7], [24, 18, 11]] });
 const B_AROUND = W(B_SWING, { at: [7, -25, 49], yaw: 158, pitch: 64, spine: 20, head: -34, hR: WAIST2, hL: ELBOW2, fpL: 0, wfyL: 191, legL: [[-26, -35, 38], [-6, -50, 14]], fpR: -75, wfyR: 154, legR: [[22, -22, 8], [54, -32, 11]] });
-const A_BASE = W(A0, { at: [-20, 1, 45], pitch: 86, head: -24 });
-const B_RIDE = W(B0, { at: [8, -20, 53], yaw: 166, pitch: 63, head: -36, hR: WAIST2, hL: ELBOW2 });
 
 export default move({
   id: 'EscapeHipOverScrap', name: 'Scramble out of the hip over hold', side: 'R', from: 'HIPOVER_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
@@ -56,8 +54,9 @@ export default move({
     [37, A_KNEEL, null],
     [39, null, B_SQUARE, { easeB: 'out' }],
     [42, A_COVER, null],
-    [48, A_DRIVE, B_FIGHT],
-    [55, W(TOP_A, { at: [-6, 20, 53], head: -34, hR: A_WAIST, hL: A_ELBOW }), W(TOP_B, { at: [22, 0, 45], head: -26 })],
+    // one settle into TOP, then both hold
+    [48, null, OB, { ease: 'inout' }],
+    [50, OA, null, { ease: 'inout' }],
     [62, OA, OB, { ease: 'out' }],
   ],
   defense: [
@@ -69,9 +68,9 @@ export default move({
     [37, null, B_SWING],
     [41, A_SQUARE, null],
     [44, null, B_AROUND],
-    [48, A_BASE, null],
-    [50, null, B_RIDE],
-    [57, W(A0, { at: [-22, 0, 45], head: -26 }), W(B0, { at: [7, -20, 53], head: -36, hR: WAIST2, hL: ELBOW2 })],
+    // one settle onto the base and the ride, then both hold
+    [48, BOT_A, null, { ease: 'inout' }],
+    [52, null, RIDE_B, { ease: 'inout' }],
     [64, BOT_A, RIDE_B, { ease: 'out' }],
   ],
   marks: { setup: [[12, 'Bridge', 'event']], success: [[23, 'Break'], [35, 'Scramble'], [42, 'Control']], defense: [[24, 'Break'], [30, 'Sprawl'], [44, 'Control']] },

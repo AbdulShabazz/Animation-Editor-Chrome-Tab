@@ -2,6 +2,9 @@
 // front; B follows with the chest on the back and the arms around the body. Follow-through: A strips the hands,
 // drops the right shoulder to the mat, turns in toward B, heists the hips back and comes up facing him.
 // Defense: B chops the posting right arm, stays behind the hips and drags A back onto them; A has to rebuild the base.
+// Calmed 2026-12-03 (B's right foot steps once into the stance, and in the setup his knee shifts with his left foot in
+// one step instead of two; A's legs whip back to the knees in one motion and he rises to the feet in one, without
+// dragging the right foot along the mat).
 import { move, O } from '../../tools/dsl.mjs';
 import { NA, NB } from '../../tools/poses_base.mjs';
 import { W, A0, B0, BOT_A, RIDE_B } from './poses.mjs';
@@ -14,7 +17,7 @@ const B_DRIVE = W(B0, { base: [4, -21], pel: [0, 0, 58], pitch: 60, spine: 18, h
 const A_KICK = W(A0, { base: [-30, 8], pel: [0, 0, 32], pitch: 58, roll: -8, spine: 14, head: -14, whR: [-74, 30, 8], hL: O('hand_r', [-3, -2, 2], { name: 'Left hand on the wrist at the waist' }),
   wfR: [-74, 22, 17], fpR: 15, wfyR: 185, kR: [1, -0.2, 0.6], wfL: [-24, -22, 16], fpL: -20, kL: [0.6, 0.6, 0.6] });
 const B_FOLLOW = W(B0, { base: [6, -16], yaw: 172, pel: [0, 0, 55], pitch: 54, spine: 18, head: -34, hR: O('spine_01', [-14, 8, 2], { name: 'Right arm around the waist' }),
-  hL: O('spine_02', [-13, -8, 0], { name: 'Left arm around the chest' }), wfL: [-12, -40, 14] });
+  hL: O('spine_02', [-13, -8, 0], { name: 'Left arm around the chest' }), wfL: [-12, -40, 14], wfR: [46, -14, 11] });
 // boundary: seated, feet in front, back on B's chest, both hands on B's wrists
 const A_SIT = W(A0, { base: [-42, 12], pel: [0, 0, 19], pitch: -6, spine: 30, head: -8, hR: O('hand_r', [-3, 3, 2], { name: 'Right hand on the wrist' }), hL: O('hand_l', [-3, -3, 2], { name: 'Left hand on the wrist' }),
   wfL: [-92, -8, 14], wfR: [-96, 30, 14], fpL: 10, fpR: 10, wfyL: 185, wfyR: 175, kL: [0.4, 0.3, 1], kR: [0.4, -0.3, 1] });
@@ -26,13 +29,13 @@ const A_FIGHT = W(A_SIT, { base: [-48, 14], pel: [0, 0, 19], pitch: 6, spine: 30
 const B_STRIPPED = W(B_SIT, { base: [6, -10], pel: [0, 0, 52], pitch: 52, spine: 20, head: -28, whR: [-36, 26, 42], whL: [-44, -14, 50] });
 // turn in: right elbow and shoulder to the mat, chest turns under B's arm, the legs start to whip back
 const A_TURN = W(A_SIT, { base: [-60, 16], yaw: 30, pel: [0, 0, 21], pitch: 66, twist: 100, spine: 16, head: -16, whR: [-30, 40, 8], eR: [-0.2, -1, -0.4], hL: [40, 4, 40],
-  wfR: [-98, 38, 12], fpR: -30, wfyR: 150, kR: [0.2, -1, 0.1], wfL: [-102, 2, 16], fpL: -30, wfyL: 120, kL: [0.3, 0.6, 0.8] });
+  wfR: [-98, 38, 18], fpR: -30, wfyR: 150, kR: [0.2, -1, 0.1], wfL: [-102, 2, 16], fpL: -30, wfyL: 120, kL: [0.3, 0.6, 0.8] });
 const B_FALL = W(B_SIT, { base: [6, -12], yaw: 172, pel: [0, 0, 45], pitch: 76, spine: 14, head: -30, whL: [-40, -30, 9], hR: O('neck_01', [-2, -4, 8], { name: 'Right hand on the neck' }) });
 // on the knees, facing B
 const A_KNEES = W(A_TURN, { base: [-84, 6], yaw: 6, pel: [0, 0, 45], pitch: 48, twist: 0, spine: 18, head: -34, hL: [42, 17, 54], hR: [40, -15, 48], eR: null,
   wfL: [-120, 22, 11], wfR: [-120, -10, 11], fpL: -75, fpR: -75, wfyL: 10, wfyR: -6, kL: [1, 0.2, -0.8], kR: [1, -0.2, -0.8] });
-const B_RISE = W(B_SIT, { base: [38, -8], yaw: 180, pel: [0, 0, 62], pitch: 38, spine: 20, head: -30, hL: [44, 14, 70], hR: [44, -14, 64], wfR: [78, 14, 14], fpR: 0, wfyR: 168, kR: null });
-const A_UP = W(A_KNEES, { base: [-78, 2], yaw: 0, pel: [0, 0, 64], pitch: 36, spine: 20, head: -32, hL: [44, 16, 72], hR: [44, -16, 70], wfL: [-54, 17, 14], fpL: 0, wfyL: 12, kL: null, wfR: [-108, -15, 13], fpR: -40, kR: null });
+const B_RISE = W(B_SIT, { base: [38, -8], yaw: 180, pel: [0, 0, 62], pitch: 38, spine: 20, head: -30, hL: [44, 14, 70], hR: [44, -14, 64], wfR: [84, 17, 14], fpR: 0, wfyR: 168, kR: null });
+const A_UP = W(A_KNEES, { base: [-78, 2], yaw: 0, pel: [0, 0, 64], pitch: 36, spine: 20, head: -32, hL: [44, 16, 72], hR: [44, -16, 70], wfL: [-54, 17, 14], fpL: 0, wfyL: 12, kL: null, wfR: [-102, -14, 16], fpR: -40, kR: null });
 const B_BACK = W(B_RISE, { base: [60, -3], pel: [0, 0, 68], pitch: 36, spine: 22, head: -32, hL: [42, 16, 86], hR: [42, -16, 84], wfL: [40, -19, 14], wfyL: 192 });
 
 // ---- defense

@@ -11,7 +11,8 @@ Environment variables (all optional):
     WRESTLING_FILTER  only clips whose name contains this text   default: all
     WRESTLING_LIMIT   stop after this many clips                 default: no limit
 
-For every clip of manifest.json the script imports the A and B FBX as Animation Sequences on the
+For every clip of manifest.json the script imports the A and B FBX (a clip with "solo": true, the neutral cues, has
+only A, imported under the clip's own name like the game's L_ clips) as Animation Sequences on the
 skeleton of that sex (bones are matched by name), leaves root motion off (the roots are static), and adds
     - sync markers on a "Markers" track: Branch_<name> at the setup / follow-through boundary, and one per event,
     - a float curve Phase_<name> per phase (1 while the phase plays),
@@ -360,9 +361,10 @@ def main():
         sex = clip["sex"]
         skeleton = unreal.load_asset(SKELETON[sex])
         dest = DEST.format(sex=sex)
-        for char_id in ("A", "B"):
+        # a solo clip (the neutral cues) has one wrestler: <clip>.fbx, imported as <clip> like the game's L_ clips
+        for char_id in (("A",) if clip.get("solo") else ("A", "B")):
             path = SRC + "/" + clip["files"][char_id]
-            name = clip["clip"] + "_" + char_id
+            name = clip["clip"] if clip.get("solo") else clip["clip"] + "_" + char_id
             fps = clip.get("fps") or manifest.get("fps")
             try:
                 seq = import_fbx(path, dest, name, skeleton, fps)

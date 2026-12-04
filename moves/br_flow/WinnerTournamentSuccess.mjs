@@ -1,8 +1,10 @@
 // "Winner Tournament Success": A has won the tournament. From CENTER the referee (not modelled, on A's left) raises
 // A's left arm; A punches the right fist up beside it, tears the arm free, sinks and jumps with both arms up, turning
-// in the air toward the crowd on the right. He lands, pulls the fists down, throws them up again, then drops to the
-// knees with the fists raised and the head back, pumps them once and holds. B watches, applauds, then steps toward him
-// and holds out the hand. Ends with A on the knees, fists raised, and B a step away with the hand out.
+// in the air toward the crowd on the right. He lands with the fists still up and drops to the knees with the fists
+// raised and the head back, and holds. B watches, then steps toward him and holds out the hand. Ends with A on the
+// knees, fists raised, and B a step away with the hand out.
+// Calmed 2026-12-03 (no fists pulled down and thrown up again after the landing, no pump on the knees, no settle keys;
+// no applause by B, whose head only follows the jump).
 import { single } from '../../tools/dsl.mjs';
 import { stand, walk, pair, heelUp } from '../starts/poses.mjs';
 import { ctrA, ctrB, CENTER_A, CENTER_B, hw, feet, kneelOf, kneelAt, FREE, REACH_R } from './_b.mjs';
@@ -30,41 +32,22 @@ const A = [
   // in the air: both arms up, turning to the crowd
   [36, stand({ at: [-48, -3], yaw: -35, h: 114, pitch: -4, spine: -8, head: -24, L: air(ca.L, land.L, 44, -35), R: air(ca.R, land.R, 42, -35), ...fists(0, 26, 203) }), 'out'],
   [41, stand({ ...land, h: 94, pitch: 2, spine: -2, head: -16, L: heelUp(land.L, 45), R: heelUp(land.R, 45), ...fists(4, 28, 184) }), 'in'],        // comes down on the balls of the feet
-  [45, stand({ ...land, h: 76, pitch: 16, spine: 10, head: -12, hL: [20, 18, 112], hR: [20, -18, 112], ...FREE }), 'out'],                          // gives in the knees, fists pulled down
-  [51, stand({ ...land, h: 89, pitch: 0, spine: -4, head: -26, ...fists(2, 28, 181) })],                                                            // and thrown up again
+  [45, stand({ ...land, h: 78, pitch: 12, spine: 6, head: -14, ...fists(6, 27, 172) }), 'out'],                                                   // gives in the knees, the fists stay up
   // drops to the knees
   [56, stand({ ...land, at: [land.at[0] + 5.5, land.at[1] - 15], h: 73, pitch: -2, spine: -2, head: -22, L: heelUp(land.L, 40), R: heelUp(land.R, 40),
     kL: [1, 0.15, -0.3], kR: [1, -0.15, -0.3], ...fists(0, 29, 164) })],
-  [61, stand({ ...kn, h: 48, pitch: -3, spine: -3, head: -18, hL: [8, 26, 120], hR: [8, -26, 120], eL: [0.2, 1, -0.3], eR: [0.2, -1, -0.3] }), 'in'],
+  [61, stand({ ...kn, h: 48, pitch: -3, spine: -3, head: -18, ...fists(-1, 28, 150) }), 'in'],
   [66, stand({ ...kn, h: 50, pitch: -8, spine: -8, head: -32, ...fists(-2, 28, 141) }), 'out'],                                                    // fists up, head back
-  [72, stand({ ...kn, h: 48.5, pitch: 8, spine: 8, head: -8, hL: [18, 16, 96], hR: [18, -16, 96], ...FREE })],                                      // pumps them down
-  [78, stand({ ...kn, h: 50, pitch: -8, spine: -8, head: -32, ...fists(-2, 30, 141) }), 'out'],
-  [84, stand({ ...kn, h: 49.5, pitch: -6, spine: -6, head: -28, ...fists(0, 27, 140) })],
   [90, stand({ ...kn, h: 50, pitch: -7, spine: -7, head: -30, ...fists(-1, 29, 141) })],
 ];
 
 // ---------------------------------------------------------------- B (runner-up)
-const CLAP = { eL: [0, 0.5, -1], eR: [0, -0.5, -1] };          // elbows down, so the hands meet palm to palm
-const TOG = { hL: [28, 5, 120], hR: [28, -5, 120], ...CLAP }, APART = { hL: [25, 14, 118], hR: [25, -14, 118], ...CLAP };
 const b = { ...cb, f: 62 }, bL = [32, -19, 14, 222], bEnd = { at: [37.5, -7], yaw: 208, h: 86.5, L: bL, R: heelUp(cb.R, 22) };
 const B = [
   [0, CENTER_B],
-  [8, stand({ ...cb, at: [45, -1], head: -6, hyaw: 4 })],                                      // watches the arm go up
-  [14, stand({ ...cb, at: [45, -0.5], head: -8, hL: [24, 13, 112], hR: [24, -13, 112], ...CLAP })],
-  // applauds
-  [18, stand({ ...cb, head: -8, ...TOG })],
-  [22, stand({ ...cb, head: -8, ...APART })],
-  [26, stand({ ...cb, at: [45, 0.5], head: -9, ...TOG })],
-  [30, stand({ ...cb, at: [45, 0.5], head: -10, ...APART })],
-  [34, stand({ ...cb, at: [45.5, 0.5], head: -14, hyaw: 4, ...TOG })],                         // looks up at the jump
-  [38, stand({ ...cb, at: [45.5, 0], head: -14, hyaw: 8, ...APART })],
-  [42, stand({ ...cb, at: [45.5, 0], head: -8, hyaw: 12, stw: 4, ...TOG })],
-  [46, stand({ ...cb, at: [45, -0.5], head: -6, hyaw: 14, stw: 5, ...APART })],
-  [50, stand({ ...cb, at: [45, -1], head: -6, hyaw: 16, stw: 6, ...TOG })],
-  [54, stand({ ...cb, at: [45, -1], head: -5, hyaw: 18, stw: 6, ...APART })],
-  [58, stand({ ...cb, at: [45, -1], head: -2, hyaw: 20, stw: 6, ...TOG })],
-  [60, stand({ ...cb, at: [45, -1], head: 0, hyaw: 22, stw: 6, hL: [22, 14, 112], hR: [22, -13, 112], ...CLAP })],
-  [62, stand({ ...cb, at: [45, -1], head: 2, hyaw: 22, stw: 6, hL: [12, 22, 104], hR: [16, -18, 106], ...FREE })],
+  // watches: looks up at the jump, then follows him down to the knees
+  [36, stand({ ...cb, at: [45, 0], head: -14, hyaw: 6 })],
+  [58, stand({ ...cb, at: [45, -1], head: -2, hyaw: 20, stw: 6 })],
   // one step toward the kneeling champion, and the hand goes out to him
   ...walk(b, [
     { foot: 'L', to: bL, footYaw: 222, yaw: 208, n: 13, at: bEnd.at, heel: 22, midPose: { head: 3, hyaw: 12, hL: [6, 24, 96], hR: [16, -19, 102], ...REACH_R },

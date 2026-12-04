@@ -1,0 +1,71 @@
+// Neutral cue clips (TODO.md 2.6, approved by Mr Shabazz on 2026-12-03): what a wrestler shows in the neutral stance,
+// so that the entry clips are chosen by context and never at random. One wrestler each (spec `solo: true`: the export
+// writes <clip>.fbx of A only), like the game's own L_ locomotion clips, and exactly their convention: the left
+// player's slot, the root static at X = -70 facing +X, played in place with no root motion. The travel comes from the
+// character's movement; a planted foot slides back under the hips at the speed of travel, as in L_StepF.
+//   stance loops    the lead foot (left, right, square) at two levels (upright, low), one breath per loop
+//   stance changes  a single hop from one stance to another (both feet together: one step)
+//   hands           guard high, guard low, a reach low or high with each hand; layered from the spine in the game
+//   steps           the four steps of L_StepF/B/L/R for the right-lead and the square stance (the game's own clips serve the left lead)
+// B stands still on his mark and is not exported. No unnecessary movement (README conventions): calm: false keeps the
+// breath, which the key thinning would otherwise remove as too small.
+import { single, D, mirror, R } from '../../tools/dsl.mjs';
+import { NA, NB } from '../../tools/poses_base.mjs';
+
+// ---------------------------------------------------------------- stances (body frame of A: forward, left, up; cm)
+// LEFT_UP is NEUTRAL (the game's L_Idle and S_NEUTRAL_A); SQ_UP has the feet of the game's L_Square.
+const LEFT_UP = NA;
+const LEFT_LOW = D(NA, { pel: [0, 0, 58], pitch: 42, spine: 27, head: -47, fL: [18, 20, 14], fR: [-16, -20, 14], hL: [42, 16, 76], hR: [42, -16, 76] });
+const SQ_UP = D(NA, { fL: [2, 24, 14], fR: [2, -24, 14] });
+const SQ_LOW = D(LEFT_LOW, { fL: [3, 27, 14], fR: [3, -27, 14] });
+const RIGHT_UP = mirror(LEFT_UP), RIGHT_LOW = mirror(LEFT_LOW);
+const STANCE = { LeftLeadUpright: LEFT_UP, LeftLeadLow: LEFT_LOW, RightLeadUpright: RIGHT_UP, RightLeadLow: RIGHT_LOW, SquareUpright: SQ_UP, SquareLow: SQ_LOW };
+
+// one breath: the hips sink a centimetre and the chest rounds a degree, then back
+const breath = p => D(p, { pel: [p.pel[0], p.pel[1], p.pel[2] - 1], spine: p.spine + 1 });
+// from / to name the stance a cue starts and ends on: NEUTRAL (the game's idle, the left lead upright) or a cue stance
+const cue = (id, name, keys, o = {}) => single({ id, prefix: 'N', name, solo: true, calm: false, from: 'NEUTRAL', to: 'NEUTRAL', actor: 'A', keys, ...o });
+const POS = { LeftLeadUpright: 'NEUTRAL' }, posOf = k => POS[k] || `CUE_${k.replace(/([a-z])([A-Z])/g, '$1_$2').toUpperCase()}`;
+const loop = (id, name, p, at, n = 30) => cue(id, name, [[0, p, NB], [n / 2, breath(p), null, { ease: 'inout' }], [n, p, NB, { ease: 'inout' }]], { from: at, to: at });
+
+// ---------------------------------------------------------------- stance changes: one hop, both feet together
+const mid = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
+const hop = (from, to) => D(from, { pel: [0, 0, (from.pel[2] + to.pel[2]) / 2 + 2], fL: [...mid(from.fL.slice(0, 2), to.fL.slice(0, 2), 0.5), 18], fR: [...mid(from.fR.slice(0, 2), to.fR.slice(0, 2), 0.5), 18] });
+const change = (id, name, from, to, a, b) => cue(id, name, [[0, from, NB], [5, hop(from, to), null, { ease: 'out' }], [12, to, NB, { ease: 'in' }]], { from: posOf(a), to: posOf(b) });
+
+// ---------------------------------------------------------------- hands, on the left-lead stance (the game layers them from spine_01)
+const GUARD_HIGH = D(NA, { hL: [44, 13, 124], hR: [44, -13, 124] }), GUARD_LOW = D(NA, { hL: [40, 15, 84], hR: [40, -15, 84] });
+const reach = (id, name, side, to) => cue(id, name, [[0, NA, NB], [7, D(NA, { ['h' + side]: to }), null, { ease: 'out' }], [15, NA, NB, { ease: 'inout' }]]);
+
+// ---------------------------------------------------------------- steps in place (L_StepF/B/L/R, 25 spec frames = 50 at 60 fps)
+// The first foot (the lead foot; the left in the square stance) lifts 4.4 cm and travels d, is planted and slides back;
+// the other slides by -d while planted, then lifts and returns. The hips bob as in the game's clips.
+const LIFT = 4.4, BOB = { 0: 0, 4: 0.7, 8: 0.4, 12: -1, 16: 0.4, 20: 0.7, 24: 0, 25: 0 };
+const FIRST = { 0: [0, 0], 4: [0.37, LIFT], 8: [0.63, LIFT], 12: [1, 0], 16: [0.26, 0], 20: [0, 0], 24: [0, 0], 25: [0, 0] };
+const SECOND = { 0: [0, 0], 4: [-0.37, 0], 8: [-0.63, 0], 12: [-1, 0], 16: [-0.26, LIFT], 20: [0, LIFT], 24: [0, 0], 25: [0, 0] };
+const DIR = { F: [13, 0], B: [-13, 0], L: [0, 11], R: [0, -11] };
+const moved = (f, t, d) => [f[0] + d[0] * t[0], f[1] + d[1] * t[0], (f[2] ?? 14) + t[1]];
+function steps(p, first, dir) {
+  const d = DIR[dir], second = first === 'L' ? 'R' : 'L';
+  return Object.keys(BOB).map(Number).map(f => [f, D(p, { pel: [0, 0, p.pel[2] + BOB[f]], ['f' + first]: moved(p['f' + first], FIRST[f], d), ['f' + second]: moved(p['f' + second], SECOND[f], d) }),
+    f === 0 || f === 25 ? NB : null]);
+}
+const DIRNAME = { F: 'forward', B: 'back', L: 'to the left', R: 'to the right' };
+
+export default [
+  ...Object.entries(STANCE).map(([k, p]) => loop(`Stance${k}`, `Neutral cue: stance, ${k.replace(/([A-Z])/g, ' $1').trim().toLowerCase()} (loop)`, p, posOf(k))),
+  change('SwitchLeftToRight', 'Neutral cue: switch from the left lead to the right lead (one hop)', LEFT_UP, RIGHT_UP, 'LeftLeadUpright', 'RightLeadUpright'),
+  change('SwitchRightToLeft', 'Neutral cue: switch from the right lead to the left lead (one hop)', RIGHT_UP, LEFT_UP, 'RightLeadUpright', 'LeftLeadUpright'),
+  change('SquareToLeft', 'Neutral cue: from square to the left lead (one hop)', SQ_UP, LEFT_UP, 'SquareUpright', 'LeftLeadUpright'),
+  change('SquareToRight', 'Neutral cue: from square to the right lead (one hop)', SQ_UP, RIGHT_UP, 'SquareUpright', 'RightLeadUpright'),
+  change('LeftToSquare', 'Neutral cue: from the left lead to square (one hop)', LEFT_UP, SQ_UP, 'LeftLeadUpright', 'SquareUpright'),
+  change('RightToSquare', 'Neutral cue: from the right lead to square (one hop)', RIGHT_UP, SQ_UP, 'RightLeadUpright', 'SquareUpright'),
+  loop('HandsGuardHigh', 'Neutral cue: hands guarding high, at the head (loop, layered from the spine)', GUARD_HIGH, 'CUE_HANDS_GUARD_HIGH'),
+  loop('HandsGuardLow', 'Neutral cue: hands guarding low, at the chest (loop, layered from the spine)', GUARD_LOW, 'CUE_HANDS_GUARD_LOW'),
+  reach('HandsReachLowL', 'Neutral cue: the left hand reaches low, at chest height, and comes back', 'L', [74, 8, 104]),
+  reach('HandsReachLowR', 'Neutral cue: the right hand reaches low, at chest height, and comes back', 'R', [74, -8, 104]),
+  reach('HandsReachHighL', 'Neutral cue: the left hand reaches high, toward the head, and comes back', 'L', [68, 6, 132]),
+  reach('HandsReachHighR', 'Neutral cue: the right hand reaches high, toward the head, and comes back', 'R', [68, -6, 132]),
+  ...['F', 'B', 'L', 'R'].map(d => cue(`StepRightLead${d}`, `Neutral cue: a step ${DIRNAME[d]} in the right-lead stance (in place, like L_Step${d})`, steps(RIGHT_UP, 'R', d), { from: posOf('RightLeadUpright'), to: posOf('RightLeadUpright') })),
+  ...['F', 'B', 'L', 'R'].map(d => cue(`StepSquare${d}`, `Neutral cue: a step ${DIRNAME[d]} in the square stance (in place, like L_Step${d})`, steps(SQ_UP, 'L', d), { from: posOf('SquareUpright'), to: posOf('SquareUpright') })),
+];

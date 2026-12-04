@@ -1,9 +1,12 @@
 // Straight lift, mat return (right): from the rear body lock B sinks and fights the hands; A steps the right foot up,
 // drives the hips under B and stands him straight up off the mat, B kicking and reaching. A turns to the right, tips
 // B onto his side and returns him to the mat, then drives him flat and rides (broken down).
-// Defense: B hooks A's right leg with the foot from the inside and drops the weight; A cannot stand him up.
+// Defense: B hooks A's right leg with the foot from the inside and drops the weight; A cannot stand him up and steps
+// back to the rear stance.
+// Calmed 2026-12-03 (no rebound of B's hips after the landing: one settle key into BROKEN, then hold; in the Fail A
+// heaves once and no longer sinks and rises again).
 import { move, D, O } from '../../tools/dsl.mjs';
-import { RA, RB, KA, KB, BREAK_A, BREAK_B } from '../../tools/poses_base.mjs';
+import { RA, RB, KA, KB } from '../../tools/poses_base.mjs';
 import { W } from './poses.mjs';
 
 const LOCK = { hL: RA.hL, hR: RA.hR };                 // the body lock, held until B is back on the mat
@@ -50,7 +53,8 @@ export default move({
       { fL: [2, 30, 14], fR: [-44, -30, 12], fwL: -10, fwR: -24, kR: [0.9, -0.1, -0.5] }),
       W({ base: [14, -14], yaw: -26, pel: [0, 0, 28], pitch: 76, twist: 46, spine: 12, head: -6 },
         { fL: [-30, 12, 30], fR: [-36, -8, 14], hL: [56, -10, 14], hR: [50, -44, 10] }), { easeB: 'in' }],
-    [34, D(BREAK_A, { base: [-14, 14], yaw: -14 }), D(BREAK_B, { base: [20, -4], yaw: -8, pel: [0, 0, 27], roll: 8 })],
+    // flat: one settle key into the ride, then hold
+    [34, KA, KB, { ease: 'out' }],
     [40, KA, KB, { ease: 'out' }],
   ],
   defense: [
@@ -64,10 +68,6 @@ export default move({
       { fL: AL, fR: AIN, fwL: 6, fwR: -8 }),
       W({ base: [13, 0], pel: [0, 0, 70], pitch: 44, spine: 24, head: -22, ...PEEL, fpL: -20 },
         { fL: [30, 20, 16], fR: [-15, -9, 27], fwR: -30, kR: [1, -0.2, -0.3] })],
-    [26, W({ base: [-10, 4], yaw: -4, pel: [0, 0, 62], pitch: 24, spine: 16, head: -22, hyaw: -25, ...LOCK },
-      { fL: AL, fR: AIN, fwL: 6, fwR: -8 }),
-      W({ base: [13, 0], pel: [0, 0, 68], pitch: 38, spine: 22, head: -24, ...PEEL },
-        { fL: BL, fR: [-12, -12, 24], fwR: -20, kR: [1, -0.2, -0.3] })],
     // A steps back out to the rear stance; B gets the foot back under him
     [32, W({ base: [-16, 7], yaw: -6, pel: [0, 0, 69], pitch: 33, spine: 18, head: -24, hyaw: -25, ...LOCK },
       { fL: AL, fR: [-30, -10, 21], fwL: 6, fwR: -10 }),

@@ -1,12 +1,15 @@
 // Low single (right): A gives ground into a low squat so that B steps in after him, then dives to both knees and
 // the left elbow with the head outside B's left shin; the right hand cups the heel and the shoulder drives through
 // the shin until B sits to the hip. A climbs the legs and covers the hips as B turns to his base (TOP).
-// Defense: B kicks the foot back, sprawls on A's back and spins; A squares up under a front headlock (FRONTHEAD, roles exchanged).
+// Defense: B kicks the foot back and sprawls on A's back; A comes up to his knees under a front headlock
+// (FRONTHEAD, roles exchanged).
+// Calmed 2026-12-03 (B no longer spins out to the side and back; the defense settles in one key into the front
+// headlock and holds; see CALM of tools/dsl.mjs).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NA, NB, OA, OB, CLIMB_A, FALL_B2, state } from '../../tools/poses_base.mjs';
-import { W, toW, UNDER_POST, UNDER_REACH, nearGrip } from './poses.mjs';
+import { W, UNDER_POST, UNDER_REACH, nearGrip } from './poses.mjs';
 
-const [FHA, FHB] = state('FRONTHEAD', true), fha = toW(FHA), fhb = toW(FHB);
+const [FHA, FHB] = state('FRONTHEAD', true);
 const AR0 = [-84, -17], BR0 = [84, 17];
 const kneesA = { wfL: [-80, 4, 13], wfR: [-86, -22, 13], fpL: -72, fpR: -72, kL: [1, 0.1, -0.8], kR: [1, -0.1, -0.8] };   // both knees on the mat, toes where the feet stood
 const heel = O('foot_l', [3, -5, -2], { name: 'Right hand cupping the heel' });
@@ -52,12 +55,10 @@ export default move({
     // sprawl: both legs go back and the hips land on A's shoulders
     [19, null, W({ at: [62, -6, 54], yaw: 184, pitch: 64, spine: 14, head: -36, wfL: [98, -24, 13], fpL: -40, kL: [0.4, 0.3, -0.6], wfR: [96, 22, 22], fpR: -40, hL: backL, hR: backR })],
     [22, W({ at: [-36, -20, 38], yaw: -4, pitch: 84, spine: 8, head: -6, ...kneesA, ...UNDER_POST }), null],
-    // B spins for the side; A gets his knees under him and squares up, reaching for B's knees
+    // A gets his knees under him and squares up, reaching for B's knees; B settles into the front headlock
     // (A's hands are free until the last key and B's grips a hair off FA's, so the clip ends exactly on the game's
     // FRONTHEAD with the roles exchanged: see UNDER_REACH in poses.mjs; 2026-12-01)
-    [23, null, nearGrip(W({ at: [58, 20, 56], yaw: 202, pitch: 64, spine: 18, head: -38, wfL: [98, -26, 13], wfR: [104, 26, 13], fpL: -40, fpR: -40, kL: [0.4, 0.5, -0.6], kR: [0.4, -0.5, -0.6], hL: FHB.hL, hR: O('spine_03', [-6, 12, 8]) }))],
-    [28, W({ ...fha, at: [-46, -8, 43], yaw: 4, pitch: 80, spine: 12, head: -8, wfL: [-84, 10, 11], wfR: [-88, -18, 11], ...UNDER_REACH }),
-         nearGrip(W({ ...fhb, at: [63, 6, 57], yaw: 187, pitch: 66, spine: 20, head: -40 }))],
+    [29, D(FHA, UNDER_REACH), nearGrip(FHB), { ease: 'inout' }],
     [34, FHA, FHB, { ease: 'out' }],
   ],
   marks: { setup: [[10, 'Dive']], success: [[16, 'Heel cupped'], [24, 'Mat']], defense: [[15, 'Foot kicked back'], [19, 'Sprawl']] },

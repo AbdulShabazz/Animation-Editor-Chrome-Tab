@@ -6,6 +6,8 @@
 // and takes the waist: TOP with A underneath, on the base.
 // Defense ("Escape Legs Fail"): the rider follows the kick with the insteps on the ankles, sinks the hooks again as
 // the first knee starts to come and boots the legs out; A is stretched flat on the stomach again: LEGS_RIDE (A bottom).
+// Calmed 2026-12-03 (one settle key each into the end position and a hold, without the head turns on the base, the
+// test buck and the squeeze after the boot; see CALM of tools/dsl.mjs).
 //
 // The poses are written in the frame of LEGS_RIDE (rider R at (10, 0), wrestler underneath U at (22, 0), heads toward
 // +x) and turned half a circle for the clip, where U is A and R is B.
@@ -17,7 +19,6 @@ const keys = list => list.map(([f, u, r, opt]) => [f, u ? rot180(u) : null, r ? 
 
 // ---- grips of the rider
 const waist = O('spine_01', [8, -12, -6], { name: 'Right arm around the waist' }), elbow = O('upperarm_l', [4, 3, -13], { name: 'Left hand on the near arm' });
-const wristL = O('hand_l', [-3, 0, 4], { name: 'Left hand back on the wrist' }), wristR = O('hand_r', [-3, 0, 4], { name: 'Right hand back on the wrist' });
 const armL = O('upperarm_l', [0, 4, 6], { name: 'Left hand on the left arm' }), armR = O('upperarm_r', [0, -4, 6], { name: 'Right hand on the right arm' });
 const IN = { eL: [-0.8, 0.6, 0.5], eR: [-0.8, -0.6, 0.5] };          // elbows pulled in under the shoulders
 
@@ -43,9 +44,6 @@ const U_KNEE_R = V(OB, { at: [22, 0, 36], pitch: 86, spine: -2, head: -30, whL: 
 const R_COVER = V(OA, { at: [-1, 16, 50], yaw: -10, pitch: 66, spine: 16, head: -36, hL: elbow, hR: waist, wfL: [0, 46, 20], wfyL: 6, wfR: [-42, 10, 11], wnR: [-6, 4, 9] });
 const U_UP = V(OB, { at: [22, 0, 43], pitch: 84, spine: 0, head: -30, wfL: [-12, 17, 11], wfR: [-18, -17, 11] });
 const R_SIDE = V(OA, { at: [-4, 18, 52], yaw: -12, pitch: 64, spine: 18, head: -36, hL: elbow, hR: waist, wfR: [-42, 12, 11], wnR: [-6, 5, 9] });
-const U_BASE = V(OB, { at: [21, 0, 46], pitch: 83, spine: 2, head: -36, hyaw: 12, whL: [83, 22, 8], whR: [83, -22, 8] });
-const R_RIDE = V(OA, { at: [-7, 21, 53], pitch: 60, spine: 22, head: -34, hL: elbow, hR: waist, wfR: [-42, 14, 11], wnR: [-6, 6, 10] });
-const U_WORK = V(OB, { at: [23, 0, 45], pitch: 85, spine: -4, head: -26, hyaw: -12, whL: [85, 24, 8], whR: [84, -23, 8] });
 
 // ---- defense
 // the rider's insteps slide down to the ankles and hang on
@@ -57,14 +55,14 @@ const R_SINK = V(LR_A, { at: [10, 0, 44], pitch: 79, roll: 6, head: -36, hyaw: -
 // booted out: the hips drive down, the hooks spread the legs wide
 const R_BOOT = V(LR_A, { at: [11, 0, 36], pitch: 86, spine: 4, head: -24, hyaw: -30, wfL: [-46, 38, 20], wfR: [-46, -38, 20] });
 const U_STRETCHED = V(LR_B, { at: [22, 0, 14], spine: -10, head: -4, hyaw: 26, whL: [82, 30, 9], whR: [82, -30, 9], wfL: [-47, 33, 13], wfR: [-47, -33, 13] });
-const R_SETTLE = V(LR_A, { at: [10, 0, 36], pitch: 85, head: -26, hyaw: -20, hL: wristL, hR: wristR });
-const U_FLAT = V(LR_B, { head: -6, hyaw: 24, whL: [78, 29, 9], whR: [77, -28, 9] });
-const U_TEST = V(LR_B, { at: [22, 0, 16], spine: -10, head: -20, hyaw: 6, whL: [72, 26, 9], whR: [74, -27, 9], wfL: [-49, 29, 12], wfR: [-48, -30, 12] });
-const R_SQUEEZE = V(LR_A, { at: [10, 0, 38], pitch: 83, head: -32, hyaw: -16, hL: wristL, hR: wristR });
+
+// the end positions turned for the clip, one object each so that the settle key and the last key are the same pose (a hold)
+const TOP_U = rot180(OB), TOP_R = rot180(OA), RIDE_U = rot180(LR_B), RIDE_R = rot180(LR_A);
 
 export default move({
   id: 'EscapeLegs', name: 'Escape legs', from: 'LEGS_RIDE (A bottom)', to: 'TOP (A bottom)', failTo: 'LEGS_RIDE (A bottom)', actor: 'A',
   share: { frame: 19, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
+  calm: { keep: [36] },                // keeps the boot of the Fail: A stretched flat under the rider's head
   setup: keys([
     [0, LR_B, LR_A],
     [4, U_ELBOWS, null, { ease: 'out' }],
@@ -73,30 +71,33 @@ export default move({
     [12, null, R_HANG],
     [18, U_DRIVE, R_STRAIN, { easeA: 'in' }],
   ]),
-  success: keys([
-    [22, U_POP, null, { ease: 'out' }],
-    [23, null, R_POPPED, { ease: 'out' }],
-    [28, U_KNEE_L, null],
-    [30, null, R_KNEES],
-    [34, U_KNEE_R, null],
-    [37, null, R_COVER],
-    [41, U_UP, null, { ease: 'out' }],
-    [44, null, R_SIDE],
-    [50, U_BASE, null],
-    [52, null, R_RIDE],
-    [59, U_WORK, null],
-    [68, OB, OA, { ease: 'out' }],
-  ]),
-  defense: keys([
-    [22, U_POP, null, { ease: 'out' }],
-    [23, null, R_FOLLOW],
-    [28, U_TRY, null],
-    [30, null, R_SINK],
-    [36, U_STRETCHED, R_BOOT, { easeB: 'in' }],
-    [43, U_FLAT, R_SETTLE],
-    [51, U_TEST, null],
-    [53, null, R_SQUEEZE],
-    [62, LR_B, LR_A, { ease: 'out' }],
-  ]),
+  success: [
+    ...keys([
+      [22, U_POP, null, { ease: 'out' }],
+      [23, null, R_POPPED, { ease: 'out' }],
+      [28, U_KNEE_L, null],
+      [30, null, R_KNEES],
+      [34, U_KNEE_R, null],
+      [37, null, R_COVER],
+      [41, U_UP, null, { ease: 'out' }],
+      [44, null, R_SIDE],
+    ]),
+    // both settle once into TOP and hold it
+    [48, TOP_U, null, { ease: 'inout' }],
+    [52, null, TOP_R, { ease: 'inout' }],
+    [68, TOP_U, TOP_R, { ease: 'out' }],
+  ],
+  defense: [
+    ...keys([
+      [22, U_POP, null, { ease: 'out' }],
+      [23, null, R_FOLLOW],
+      [28, U_TRY, null],
+      [30, null, R_SINK],
+      [36, U_STRETCHED, R_BOOT, { easeB: 'in' }],
+    ]),
+    // both settle once into the ride and hold it
+    [44, RIDE_U, RIDE_R, { ease: 'inout' }],
+    [62, RIDE_U, RIDE_R, { ease: 'out' }],
+  ],
   marks: { success: [[22, 'Break'], [34, 'Knees under'], [41, 'Base']], defense: [[23, 'Hooks follow'], [30, 'Hooks sunk'], [36, 'Flattened']] },
 });

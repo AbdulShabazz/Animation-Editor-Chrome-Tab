@@ -22,22 +22,15 @@ export function lay(o, own = {}, world = {}) {
   return p;
 }
 
-// ---------------------------------------------------------------- the end of every scrap: B builds his base, A covers
-// The keys that carry a flattened or half-risen pair into TOP. `t` is the frame of the first key; the pair is
-// on TOP at t + 20. B gets the knees under him and pushes up once against A's weight before the position settles;
-// A answers each move of B two frames later.
-// The grips of the key before the last differ slightly from TOP's, so the last key takes TOP's own grips afresh.
+// ---------------------------------------------------------------- the end of every scrap: B on his base, A covers
+// The keys that carry a pair that is already on the mat into TOP: one settle key on frame `t` (B on TOP's base, A on
+// TOP's cover with the grips a hair off TOP's own), then held to t + 20, where the last key takes TOP's own grips afresh.
+// Calmed 2026-12-03: B no longer pushes up against A's weight before the position settles (no rebound, no second
+// settle); `a0` / `b0` adjust the settle key.
 export const WAIST = O('spine_01', [7, -13, -7], { name: 'Right arm around the waist' });
 export const NEAR_ARM = O('upperarm_l', [5, 2, -12], { name: 'Left hand on the near arm' });
 export const coverToTop = (t, a0 = {}, b0 = {}) => [
-  [t, D(OA, { pel: [0, 0, 50], pitch: 66, hL: O('spine_02', [0, 10, 8], { name: 'Left hand on the back' }), hR: O('spine_01', [6, -12, -4], { name: 'Right arm around the waist' }), ...a0 }),
-      D(OB, { pel: [0, 0, 39], pitch: 88, head: -20, hL: [56, 26, 8], hR: [58, -24, 8], ...b0 })],
-  // B pushes up and tries to clear the hips; A drops the chest on his back and keeps the waist
-  [t + 6, null, D(OB, { pel: [2, 0, 50], pitch: 79, spine: 2, head: -24 })],
-  [t + 8, D(OA, { pel: [-2, 0, 57], pitch: 58, spine: 22, head: -34, hL: NEAR_ARM, hR: WAIST }), null],
-  [t + 12, null, D(OB, { pel: [-1, 0, 44], pitch: 86, head: -34 })],
-  [t + 14, D(OA, { pel: [1, 0, 52], pitch: 65, head: -36, hL: NEAR_ARM, hR: WAIST }), null],
+  [t, D(OA, { hL: NEAR_ARM, hR: WAIST, ...a0 }), D(OB, b0), { ease: 'out' }],
   [t + 20, OA, OB, { ease: 'out' }],
 ];
-
 export { air, mat, grip, OA, OB, KA, KB, BREAK_A, BREAK_B, BASE_A, BASE_B };

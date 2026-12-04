@@ -2,6 +2,7 @@
 // left elbow across with the left hand and the head past with the collar, and slides outside B's left arm.
 // Follow-through: B is carried past, A steps behind the left hip and locks the waist (REAR).
 // Defense: B drops the elbow to the ribs, steps the lead leg back to square the hips and pivots to face; TIE.
+// Calmed 2026-12-03 (A's rear heel stays down at the boundary: no extra half step, at most three steps per wrestler).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, RA, RB } from '../../tools/poses_base.mjs';
 import { G, TIE_A, TIE_B, REAR_A, REAR_B, NECK_A, BICEPS_A, BICEPS_B, LOCK_L, LOCK_R, GRAB_L, GRAB_R } from './poses.mjs';
@@ -23,7 +24,7 @@ export default move({
     [8, D(TA, { pel: [-3, 0, 75], pitch: 40, spine: 24, head: -30, hL: BICEPS_A }), null],
     [9, null, D(TB, { pel: [3, 0, 74], pitch: 42, spine: 26, head: -30, fpR: -18, hL: BICEPS_B }), { ease: 'out' }],
     // boundary: A stops resisting and gives the angle; the left hand has crossed to B's left elbow, B is falling in
-    [12, G({ base: [-55, -17], yaw: 3, pel: [0, 0, 71], pitch: 44, spine: 24, stw: -8, head: -28, hyaw: -6, hL: ELBOW, hR: NECK, FL: AL, FR: AR, fpR: -25 }, TA),
+    [12, G({ base: [-55, -17], yaw: 3, pel: [0, 0, 71], pitch: 44, spine: 24, stw: -8, head: -28, hyaw: -6, hL: ELBOW, hR: NECK, FL: AL, FR: AR }, TA),
          D(TB, { pel: [3, 0, 74], pitch: 43, spine: 26, head: -30, fpR: -25, hL: O('upperarm_r', [5, 2, -8]), eL: [0.3, 0.2, -1] })],
   ],
   success: [

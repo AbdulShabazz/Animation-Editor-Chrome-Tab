@@ -2,12 +2,14 @@
 // B's right heel, A starting to sit back). B hops the heel up and over the block as it is set, but A is already
 // sagging and B's hips are dragged behind his feet: both go down, A on the seat and B on the hip between A's feet,
 // and the lock is torn off in the fall. B turns to his knees and crawls out, gets one foot up to stand; A rolls up to
-// his knees behind him, catches the waist and the near arm, chops him back down to his base and covers the hips (TOP).
-import { single, D, O } from '../../tools/dsl.mjs';
+// his knees behind him, catches the waist and the near arm, chops him back down to his base, and both settle in the
+// position (TOP).
+// Calmed 2026-12-03 (no push-back and ride after the chop, no bounce of B's hips when he is chopped down: one settle
+// into TOP, then a hold; see CALM of tools/dsl.mjs).
+import { single, O } from '../../tools/dsl.mjs';
 import { RA, OA, OB } from '../../tools/poses_base.mjs';
 import { W } from '../trips/poses.mjs';
 import Base from '../trips/BackHeelTrip.mjs';
-import { COVER_A, COVER_B, RISE_A, RISE_B } from './poses.mjs';
 import { nearGrip } from '../legs/poses.mjs';
 
 const BOUNDARY = Base.setup[Base.setup.length - 1][0];               // frame 12, shared with the technique
@@ -41,15 +43,13 @@ export default single({
     [38, null, W({ base: [11, -5], yaw: -5, pel: [0, 0, 46], pitch: 72, roll: 4, spine: 12, head: -22, fpL: -30, fpR: -65 }, { fL: [0, 16, 20], fR: [-24, -23, 12], hL: [58, 14, 10], hR: [53, -27, 10], kL: [0.9, 0.4, 0.2], kR: [0.9, -0.2, -0.5] })],
     // B gets the left foot up to stand; A's chest lands on the hips and the left hand goes to the near arm
     [40, W({ base: [-22, 10], yaw: -10, pel: [0, 0, 48], pitch: 58, spine: 18, head: -34, hL: hip, hR: waist, fpR: -65 }, { fL: AL, fR: [-56, -10, 12], fwL: 0, fwR: -10, kL: [0.7, 0.5, 0.5], kR: [0.9, -0.1, -0.6] }),
-         W({ base: [14, -4], yaw: -4, pel: [0, 0, 48], pitch: 68, spine: 14, head: -24, fpR: -60 }, { fL: [18, 16, 14], fR: [-22, -24, 12], hL: [60, 16, 14], hR: [54, -26, 14], kL: [0.9, 0.15, 0.3], kR: [0.9, -0.2, -0.5] })],
+         W({ base: [14, -4], yaw: -4, pel: [0, 0, 47], pitch: 68, spine: 14, head: -24, fpR: -60 }, { fL: [18, 16, 14], fR: [-22, -24, 12], hL: [60, 16, 14], hR: [54, -26, 14], kL: [0.9, 0.15, 0.3], kR: [0.9, -0.2, -0.5] })],
     // the arm is chopped and the hips are pulled back under him: the knee goes back to the mat
     [46, W({ base: [-12, 16], yaw: -12, pel: [0, 0, 48], pitch: 68, spine: 14, head: -36, hL: chop, hR: waist, fpR: -75 }, { fL: [2, 42, 19], fR: [-48, 12, 11], fwL: 6, fwR: -14, kL: [0.7, 0.5, 0.5], kR: [0.9, -0.1, -0.7] }),
-         W({ base: [20, -1], pel: [0, 0, 44], pitch: 85, roll: 6, spine: 0, head: -24, fpL: -75, fpR: -75 }, { fL: [-14, 16, 11], fR: [-14, -17, 11], hL: [74, 26, 8], hR: [80, -24, 8], kL: [0.9, 0.3, -0.7], kR: [0.9, -0.3, -0.7] }), { ease: 'out' }],
+         W({ base: [20, -1], pel: [0, 0, 45], pitch: 85, roll: 6, spine: 0, head: -24, fpL: -75, fpR: -75 }, { fL: [-14, 16, 11], fR: [-14, -17, 11], hL: [74, 26, 8], hR: [80, -24, 8], kL: [0.9, 0.3, -0.7], kR: [0.9, -0.3, -0.7] }), { ease: 'out' }],
+    // both settle in the position and hold it
     // (A's grips are a hair off TOP's own until the last key, which seats them afresh: the clip ends exactly on TOP; 2026-12-01)
-    [53, nearGrip(D(OA, COVER_A)), D(OB, COVER_B)],
-    // B bases up and pushes back into him; A rides it and settles
-    [59, nearGrip(D(OA, RISE_A)), D(OB, RISE_B)],
-    [65, nearGrip(D(OA, { pel: [0, 0, 53], pitch: 63 })), D(OB, { pel: [0, 0, 45], pitch: 85 })],
+    [54, nearGrip(OA), OB, { ease: 'inout' }],
     [70, OA, OB, { ease: 'out' }],
   ],
   marks: [[BOUNDARY, 'Scrap', 'branch'], [15, 'Heel free', 'event'], [25, 'Mat', 'event'], [46, 'Control', 'event']],

@@ -8,8 +8,12 @@
 // on the right: he is walked over the right shoulder onto the back, bridges twice, and A settles chest to chest
 // (NEARFALL).
 // Defense = Fail (Pin Series): B posts the far hand wide with the arm straight, so it cannot be pulled through, and
-// kicks the laced leg straight; the figure-four pops open, A comes off the hip to the ordinary ride, rides out one
-// push-up and flattens him (BROKEN).
+// kicks the laced leg straight; the figure-four pops open and A comes off the hip to the ordinary ride (BROKEN).
+// Calmed 2026-12-03 (Fail: no push-up and flattening after the ride is taken, one settle key each into BROKEN and a
+// hold; Success: A's chest settles once on the hold, B's keys and the exposure are unchanged; see CALM of
+// tools/dsl.mjs).
+// Three steps (2026-12-03): in the Success A's left leg is thrown over and swings wide to its first plant on the way
+// round, and the two feet then walk round the head together.
 import { move, D, O } from '../../tools/dsl.mjs';
 
 // The grips of NEARFALL on the key before the last are a hair off the hold's own offsets, so that the last key starts them
@@ -55,10 +59,7 @@ const B_POST = V(B0, { twist: 2, at: [22, 0, 16], head: -30, hyaw: 16, whL: [86,
 const A_LOST = V(A_SLIP, { at: [6, -2, 42], yaw: 34, wfL: [-42, -12, 14], fpL: -50, wfyL: -20, wkL: [0.3, 0.3, -0.9], wfR: [-56, -22, 17] });
 const B_HEAVY = V(B_POST, { twist: 0, at: [22, 0, 14], spine: -8, head: -22, hyaw: 4, wfL: [-53, 27, 12], wfR: [-53, -27, 12], fpR: -85, wkR: [0.1, -0.3, -1] });
 const A_COME = V(A_LOST, { at: [3, 7, 43], yaw: 14, pitch: 76, hL: KA_L, hR: KA_R, wfL: [-45, 28, 28], wfyL: 10, wkL: [0.4, 0.6, -0.7], wfR: [-61, -2, 14], ...OUT_R });
-const B_PUSHUP = V(B_HEAVY, { at: [22, 0, 19], spine: -14, head: -32, whL: [80, 34, 9], eL: [-0.5, 1, 0.3], whR: [76, -30, 8], eR: [-0.5, -1, 0.3] });
 const A_SIDE = M(KA, { base: [0, 16], yaw: -8, pel: [0, 0, 42], pitch: 73, hL: KA_L, hR: KA_R }, { fL: KA_FL, fR: [-61, 11, 21] });
-const B_UP2 = D(KB, { pel: [0, 0, 21], pitch: 86, spine: -14, head: -30, hL: [56, 26, 9], hR: [58, -30, 9], eL: [-0.5, 1, 0.3], eR: [-0.5, -1, 0.3] });
-const B_DOWN = D(KB, { pel: [0, 0, 14], spine: -2, head: -6, hyaw: -24, hL: [64, 36, 9], hR: [62, -36, 9] });
 
 export default move({
   id: 'SideLegsTurnSame', name: 'Side legs ride: turn toward the legs', side: 'R', from: 'SIDE_LEGS_RIDE', to: 'NEARFALL', failTo: 'BROKEN', actor: 'A',
@@ -81,25 +82,25 @@ export default move({
     // both legs are thrown over to the left side; the left arm takes the bar
     [29, A_THROW, null],
     [30, null, B_T14],
-    [33, M(S0, {}, { fL: KA_FL, fR: FR1 }), null],
-    [37, M(mix(S0, S1, 0.35), {}, { fL: step(KA_FL, W_FL), fR: FR1 }),
+    [33, M(S0, {}, { fL: [-40, 64, 22], fR: FR1 }), null],
+    [37, M(mix(S0, S1, 0.35), {}, { fL: [-28, 78, 24], fR: FR1 }),
          T25({ head: -20, hyaw: 24, hL: [22, 12, 31], eL: ELBOW_OUT, hR: [30, -22, 8], eR: [-0.6, -1, 0.3] })],
-    [40, M(mix(S0, S1, 0.6), {}, { fL: W_FL, fR: FR1 }), null],
+    [40, M(mix(S0, S1, 0.6), {}, { fL: step(KA_FL, W_FL), fR: step(FR1, W_FR) }), null],
     // the near shoulder comes over; B reaches back with the top leg for the mat
-    [43, M(mix(S0, S1, 0.82), {}, { fL: W_FL, fR: step(FR1, W_FR) }),
+    [43, M(mix(S0, S1, 0.82), {}, { fL: W_FL, fR: W_FR }),
          D(B_T60, { head: -14, hyaw: 20, hL: [22, -10, 33], eL: [-0.3, -0.2, 1], hR: [34, -8, 7], eR: [-1, 0, 0.4] })],
     [46, M(S1, {}, { fL: W_FL, fR: W_FR }), null],
-    [49, M(mix(S1, S2, 0.33), { hL: BAR }, { fL: step(W_FL, PA_FL), fR: W_FR }),
+    [49, M(mix(S1, S2, 0.33), { hL: BAR }, { fL: step(W_FL, PA_FL), fR: step(W_FR, PA_FR) }),
          D(B_T90, { head: -10, hyaw: -10, hL: [22, -16, 24], eL: [-0.3, -0.4, 1], hR: [36, 8, 8], eR: [-1, 0.5, 0.5] })],
     // past the top: his own weight traps the arm, the left arm goes around the head
-    [52, M(mix(S1, S2, 0.66), { hL: PA.hL }, { fL: PA_FL, fR: W_FR }), null],
-    [55, M(mix(S1, S2, 0.85), { hL: PA.hL }, { fL: PA_FL, fR: step(W_FR, PA_FR) }),
+    [52, M(mix(S1, S2, 0.66), { hL: PA.hL }, { fL: PA_FL, fR: PA_FR }), null],
+    [55, M(mix(S1, S2, 0.85), { hL: PA.hL }, { fL: PA_FL, fR: PA_FR }),
          D(B_T135, { head: -6, hyaw: -20, hL: [22, -22, 12], eL: [-0.3, -1, 0], hR: [40, 26, 16], eR: [-1, 0.4, 0] })],
     // on the back: B bridges at once, A sprawls the hips back and rides it
     [59, D(S2, { hR: PA.hR }), D(BRIDGE_B, { hL: [30, -34, 14], hR: [44, 32, 24] }), { easeB: 'out' }],
     // the bridge collapses under the chest; he lifts and turns the hips toward A once more and is ridden out
-    [66, D(PA, { pel: [-2, 0, 34], pitch: 76 }), D(PB, { pel: [0, 0, 20], spine: -12, head: -8, hL: [50, -40, 24] })],
-    [73, ENDRUN(D(PA, { pel: [-2, 0, 35], pitch: 75 })), D(PB, { pel: [0, 0, 22], twist: 170, spine: -14, head: -8, hL: [50, -40, 22], hR: [48, 38, 28] })],
+    [66, ENDRUN(D(PA, { pel: [-2, 0, 34], pitch: 76 })), D(PB, { pel: [0, 0, 20], spine: -12, head: -8, hL: [50, -40, 24] })],
+    [73, null, D(PB, { pel: [0, 0, 22], twist: 170, spine: -14, head: -8, hL: [50, -40, 22], hR: [48, 38, 28] })],
     [80, PA, PB, { ease: 'out' }],
   ],
   defense: [
@@ -109,17 +110,12 @@ export default move({
     // the figure-four pops open
     [30, A_LOST, null],
     [31, null, B_HEAVY],
-    // A comes off the hip across the back to the left side; B pushes up under him
+    // A comes off the hip across the back to the left side; both settle once into BROKEN and hold it
     [35, A_COME, null],
-    [37, null, B_PUSHUP],
+    [40, null, KB, { ease: 'inout' }],
     [41, A_SIDE, null],
-    [43, null, B_UP2],
-    [47, M(KA, { pel: [0, 0, 42], pitch: 72, hL: KA_L, hR: KA_R }, { fL: KA_FL, fR: KA_FR }), null],
-    // A drops the weight on the hips and the arms are knocked out wide
-    [50, null, B_DOWN, { ease: 'out' }],
-    [52, D(KA, { base: [0, 18], pel: [0, 0, 36], pitch: 79, hL: KA_L, hR: KA_R }), null],
-    [57, D(KA, { pel: [0, 0, 37], hL: KA_L, hR: KA_R }), D(KB, { pel: [0, 0, 16], spine: -8, head: -20, hyaw: 10, hL: [58, 30, 9] })],
+    [48, KA, null, { ease: 'inout' }],
     [64, KA, KB, { ease: 'out' }],
   ],
-  marks: { success: [[26, 'Arm through'], [33, 'Legs out'], [49, 'Exposure'], [59, 'Mat']], defense: [[26, 'Post'], [30, 'Break'], [41, 'Control'], [50, 'Mat']] },
+  marks: { success: [[26, 'Arm through'], [33, 'Legs out'], [49, 'Exposure'], [59, 'Mat']], defense: [[26, 'Post'], [30, 'Break'], [41, 'Control']] },
 });

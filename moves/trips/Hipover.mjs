@@ -1,9 +1,11 @@
 // Whizzer hip-over (right), the standing wrestler's counter to a single leg: B is on a knee with A's left leg. A
 // overhooks B's left arm with the right arm, hops the free foot in, drives the right hip under B's chest, kicks the
-// captured leg back through B's legs and throws B over the hip to the back, then covers in the near fall.
+// captured leg back through B's legs and throws B over the hip to the back, then covers in the near fall: B lands with
+// the near shoulder still turned up and A's weight flattens him.
 // Defense: B keeps the head up and the hips under him, hugs the leg tight and rides the hop; A has to square back up.
+// Calmed 2026-12-03 (no bridge after the landing: B lands and stays down, the shoulder rolls flat under A's weight).
 import { move, D, O } from '../../tools/dsl.mjs';
-import { state, PA, PB, BRIDGE_A, BRIDGE_B } from '../../tools/poses_base.mjs';
+import { state, PA, PB } from '../../tools/poses_base.mjs';
 import { W } from './poses.mjs';
 
 const [A0, B0] = state('SINGLE', true);                                            // A stands, B holds A's left leg
@@ -50,11 +52,11 @@ export default move({
       { fL: [52, 66, 14], fR: [12, 66, 14], fwL: 280, fwR: 280, hR: [12, -10, 34], hL: [54, -16, 30] }),
       W({ base: [2, 8], yaw: 322, pel: [0, 0, 44], pitch: 106, twist: 150, spine: 10, head: 14 },
         { fL: [-42, 28, 62], fR: [-32, 50, 50], hL: [46, -46, 14], hR: [28, 18, 30] }), { easeB: 'in' }],
-    [34, D(PA, { base: [34, 54], pel: [0, 0, 36], pitch: 74 }), D(PB, { pel: [0, 0, 17], fL: [-50, -18, 30], fR: [-48, 24, 22] }), { ease: 'out' }],
-    // B bridges once; A rides it out chest to chest
+    // B lands with the near shoulder still turned up; A's weight rolls it flat, chest to chest
     // (A's grips a hair off the hold's own offsets, so the last key seats them afresh and the clip ends exactly on NEARFALL;
     // 2026-12-01)
-    [39, D(BRIDGE_A, { hL: O('neck_01', [6, -8, -1]), hR: O('thigh_r', [-12, -10, 7]) }), BRIDGE_B],
+    [34, D(PA, { base: [34, 54], pel: [0, 0, 36], pitch: 74, hL: O('neck_01', [6, -8, -1]), hR: O('thigh_r', [-12, -10, 7]) }),
+      D(PB, { pel: [0, 0, 17], twist: 154, roll: -6, fL: [-50, -18, 30], fR: [-48, 24, 22] }), { ease: 'out' }],
     [45, PA, PB, { ease: 'out' }],
   ],
   defense: [

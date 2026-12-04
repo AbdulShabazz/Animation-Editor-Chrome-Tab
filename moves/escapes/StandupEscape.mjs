@@ -2,6 +2,10 @@
 // the back into B to get to the feet; B rides tight with the hands locked at the waist. Follow-through: A stands,
 // takes the hands, thrusts the hips to break the lock, cuts away to the right and turns to face.
 // Defense: B stays tight to the hips, steps up under A, lifts him off the mat and returns him to the base.
+// Calmed 2026-12-03 (defense only: A no longer sinks below the base and comes back up on landing). Setup and
+// follow-through are unchanged: moves/pins/ArmBarLate.mjs plays them with the roles exchanged.
+// Calmed again 2026-12-03 (the cut lands the left foot on its place of neutral, so there is no last adjusting step: the
+// right foot up, the left foot up and across, the right foot back; ArmBarLate plays the same follow-through).
 import { move, O } from '../../tools/dsl.mjs';
 import { NA, NB } from '../../tools/poses_base.mjs';
 import { W, A0, B0, BOT_A, RIDE_B, LOCK_L, LOCK_R } from './poses.mjs';
@@ -26,8 +30,8 @@ const B_STAND = W(B0, { base: [19, -15], yaw: 176, pel: [0, 0, 72], pitch: 26, s
 // the lock is broken: hips thrust forward, B's hands are pushed down and apart; A keeps the right wrist
 const A_BREAK = W(A_STAND, { base: [-25, 1], pel: [0, 0, 82], pitch: 10, spine: 10, head: -14, hL: [10, 26, 78], eL: [-0.8, 0.5, 0.1] });
 const B_BROKE = W(B_STAND, { base: [28, -16], pel: [0, 0, 66], pitch: 36, spine: 18, head: -24, whR: [-26, 18, 84], hL: O('thigh_l', [2, -6, 2], { name: 'Left hand slipping off the hip' }) });
-// cut away: the left foot steps across, A turns to the right around the held wrist
-const A_CUT = W(A_BREAK, { base: [-41, 12], yaw: 110, pel: [0, 0, 78], pitch: 26, spine: 18, stw: -14, head: -22, hyaw: -30, wfL: [-56, 2, 14], wfyL: 130, wfyR: 100, hL: [34, 16, 92], eL: null });
+// cut away: the left foot steps across onto its place of neutral, A turns to the right around the held wrist
+const A_CUT = W(A_BREAK, { base: [-41, 12], yaw: 110, pel: [0, 0, 78], pitch: 26, spine: 18, stw: -14, head: -22, hyaw: -30, wfL: [-54, 17, 14], wfyL: 130, wfyR: 100, hL: [34, 16, 92], eL: null });
 const B_REACH = W(B_STAND, { base: [26, -8], yaw: 176, pel: [0, 0, 68], pitch: 40, spine: 20, head: -26, whR: [-22, 14, 88], hL: [46, 12, 84] });
 const A_FACE = W(A_CUT, { base: [-65, 5], yaw: 28, pel: [0, 0, 73], pitch: 30, spine: 22, stw: 0, head: -30, hyaw: 0, wfR: [-82, -14, 14], wfyR: 6, hL: [40, 16, 92], hR: [42, -14, 90] });
 const B_BACK = W(B_STAND, { base: [48, -4], yaw: 180, pel: [0, 0, 72], pitch: 32, spine: 24, head: -32, hR: [42, -16, 90], hL: [42, 16, 92], wfR: [84, 17, 14], wfyR: 168, wfL: [20, -26, 20], fpL: -20 });
@@ -42,7 +46,6 @@ const B_LIFT = W(B_UNDER, { base: [18, -14], pel: [0, 0, 82], pitch: 2, spine: 4
 // returned: hands and knees reach for the mat, B's weight follows him down
 const A_DOWN = W(A0, { base: [-22, 1], pel: [0, 0, 51], pitch: 86, spine: 4, head: -14, hL: [52, 20, 9], hR: [52, -20, 9], fpL: -40, fpR: -40, wfL: [12, -16, 13], wfR: [12, 16, 13] });
 const B_DOWN = W(B_UNDER, { base: [12, -20], yaw: 170, pel: [0, 0, 62], pitch: 54, spine: 20, head: -34 });
-const A_LAND = W(A0, { pel: [0, 0, 43], pitch: 86, spine: 0, head: -22 });
 const B_LAND = W(B0, { pel: [0, 0, 55], pitch: 62, hL: LOCK_L, hR: LOCK_R });
 
 export default move({
@@ -67,7 +70,7 @@ export default move({
     [18, A_HALFUP, B_UNDER],
     [24, A_LIFTED, B_LIFT, { ease: 'out' }],
     [31, A_DOWN, B_DOWN, { easeA: 'in' }],
-    [36, A_LAND, B_LAND],
+    [36, null, B_LAND],
     [42, BOT_A, RIDE_B, { ease: 'out' }],
   ],
   marks: { success: [[21, 'On the feet'], [27, 'Grip broken'], [34, 'Cut away']], defense: [[24, 'Lift'], [31, 'Return to the mat']] },

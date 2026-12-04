@@ -1,7 +1,10 @@
 // High crotch (right): from the collar tie A drops the collar hand to B's left elbow and pops it up, ducks under it
 // with the head outside B's left hip, the right arm hooked behind the thigh deep in the crotch and the left hand
 // across to the far hip; he lifts the hip, back-steps to turn the corner and B is spun down to his hands (TOP).
-// Defense: B drops a whizzer on the right arm, sprawls the leg back and squares his hips; A has to back out.
+// Defense: B drops a whizzer on the right arm, sprawls the leg back and squares his hips; A has to back out, and both
+// step back to neutral.
+// Calmed 2026-12-03 (one settle key into TOP and a hold, no dip of the hips; one step per foot back to neutral; see
+// CALM of tools/dsl.mjs).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, NA, NB, OA, OB } from '../../tools/poses_base.mjs';
 import { W, toW } from './poses.mjs';
@@ -43,11 +46,11 @@ export default move({
          W({ at: [36, 8, 78], yaw: 140, pitch: 60, roll: 8, spine: 20, head: -24, wfL: [-10, 14, 34], fpL: -40, kL: [1, 0, 0.3], wfR: [44, 14], hL: [36, 20, 56], hR: [40, -16, 52] })],
     [31, W({ at: [-12, -6, 60], yaw: -6, pitch: 56, spine: 12, stw: 6, head: -32, wfL: AL, wfR: [-40, -22], fyR: -20, hR: OA.hR, hL: hipL }),
          W({ at: [28, 6, 60], yaw: 95, pitch: 96, spine: 10, head: -30, wfL: [-12, 6, 30], fpL: -50, kL: [1, 0, -0.2], wfR: [38, -14], whL: [16, 54, 9], whR: [42, 60, 9] })],
-    // B's knees come down as he turns away; A steps around the leg and covers the hips
+    // B's knees come down as he turns away; A steps around the leg and covers the hips, and both hold the position
     [34, W({ at: [-14, 2, 60], yaw: -10, pitch: 58, spine: 14, head: -34, wfL: AL, wfR: [-40, -22], fyR: -20, hR: OA.hR, hL: hipL }), null],
     [37, W({ ...oa, at: [-12, 10, 58], yaw: -16, pitch: 60, wfL: [4, 18, 22], wfR: [-42, 2, 14] }),
          W({ ...ob, at: [26, 2, 48], yaw: 40, pitch: 88, spine: 4, head: -26, wfL: [-10, 10, 12], wfR: [2, -18, 12], whL: [70, 56, 8], whR: [84, 20, 8] })],
-    [43, D(OA, { pel: [0, 0, 50], pitch: 66 }), D(OB, { pel: [0, 0, 40], pitch: 86, hL: [58, 24, 8], hR: [60, -24, 8] })],
+    [43, OA, OB, { ease: 'inout' }],
     [48, OA, OB, { ease: 'out', reseat: true }],
   ],
   defense: [
@@ -57,13 +60,12 @@ export default move({
     // sprawled and square: B's hips face A, the whizzer drives the shoulder down
     [16, null, W({ ...tb, at: [58, 2, 64], yaw: 190, pitch: 52, spine: 18, head: -30, wfL: [66, -26], fpL: -20, hL: whiz, hR: nearSh })],
     [17, W({ at: [-14, -30, 47], yaw: 5, pitch: 64, roll: 6, spine: 10, stw: 6, head: -20, wfL: AL, wfR: [-56, -32], fpR: -40, whR: [30, -26, 44], whL: [28, 4, 40] }), null],
-    // A pulls the arm out and backs off; B follows with his hands
-    [22, W({ at: [-30, -24, 60], yaw: 3, pitch: 48, spine: 20, head: -30, wfL: [-18, 2, 20], wfR: [-56, -32], hR: [40, -16, 70], hL: [40, 14, 72] }),
+    // A pulls the arm out and backs off, one step per foot; B lets the whizzer go and comes up square to his stance
+    [22, W({ at: [-30, -24, 60], yaw: 3, pitch: 48, spine: 20, head: -30, wfL: [-22, 4, 22], wfR: [-56, -32], hR: [40, -16, 70], hL: [40, 14, 72] }),
          W({ ...tb, at: [62, 2, 67], yaw: 186, pitch: 44, spine: 20, head: -32, wfL: [66, -26], wfR: BR0, hL: [40, 26, 92], hR: [46, -12, 80] })],
-    [27, W({ at: [-46, -14, 66], pitch: 40, spine: 22, head: -32, wfL: [-30, 8], wfR: [-70, -26, 20], hR: [40, -16, 82], hL: [40, 16, 84] }),
+    [27, W({ at: [-52, -6, 68], yaw: 1, pitch: 37, spine: 23, head: -33, wfL: [-54, 17], wfR: [-72, -24, 20], hR: [40, -16, 84], hL: [40, 16, 86] }),
          W({ at: [66, 2, 69], yaw: 183, pitch: 36, spine: 22, head: -34, wfL: [66, -26], wfR: [78, 22, 20], hL: [42, 16, 86], hR: [42, -16, 88] })],
-    [32, W({ at: [-60, -4, 70], pitch: 33, wfL: [-42, 13, 19], wfR: [-84, -17] }),
-         W({ at: [69, 0, 71], yaw: 180, pitch: 32, wfL: [60, -22, 19], wfR: [84, 17] })],
+    [31, NA, W({ at: [69, 0, 71], yaw: 180, pitch: 32, wfL: [60, -22, 20], wfR: [84, 17] })],
     [37, NA, NB, { ease: 'out' }],
   ],
   marks: { setup: [[3, 'Elbow pop']], success: [[13, 'Locked'], [21, 'Lift'], [31, 'Hands on the mat']], defense: [[12, 'Whizzer'], [16, 'Sprawl']] },

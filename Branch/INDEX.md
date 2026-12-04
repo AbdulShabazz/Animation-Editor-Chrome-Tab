@@ -7,7 +7,7 @@ Each sex folder holds `<clip>_A.fbx` (the wrestler who performs the technique), 
 Status: **existing** = the clip was in the set and was re-exported; **new** = written for the branch; **MISSING** = no clip yet.
 "Ends on" is the position of the last frame. It is bold where it differs from the position that the parenthesis of the PNG asks for.
 
-Entries: 726 (341 of the PNG, 385 further clips of the set). Existing: 338. New: 388. Missing: 0. Exported: 726. End position differs from the PNG: 51. Winner not on top: 0.
+Entries: 753 (341 of the PNG, 412 further clips of the set). Existing: 338. New: 415. Missing: 0. Exported: 753. End position differs from the PNG: 51. Winner not on top: 0.
 "Winner" is who wins the hold: A performs the named technique, so Success is A and Fail is B. Where Fail and Success of a move lead to the same place, the winner must end on top; **not on top** marks the clips that break this.
 
 
@@ -25,7 +25,7 @@ Leads to: Single Leg Series, Double Leg Series, Elbow Tie Series, Inside Tie Ser
 | ↳ A bottom, top from the left *(not in the PNG)* | Top / Down | `T_StartTopDown_ABottom_TopFromLeftSet` | existing | 6.33 | TOP (A bottom) |  |
 | ↳ A bottom, top from the right *(not in the PNG)* | Top / Down | `T_StartTopDown_ABottom_TopFromRightSet` | existing | 6.33 | TOP_RIGHT_SIDE (A bottom) |  |
 | ↳ B bottom, top from the right *(not in the PNG)* | Top / Down | `T_StartTopDown_BBottom_TopFromRightSet` | existing | 6.33 | TOP_RIGHT_SIDE |  |
-| Neutral (idle movement) |  | `T_NeutralIdleMovement` | new (the game had L_Idle) | 3.00 | NEUTRAL |  |
+| Neutral (idle movement) |  | `N_StanceLeftLeadUpright` | new | 1.00 | NEUTRAL |  |
 | Idle / Closing | Neutral | `T_IdleClosing` | new | 2.60 | NEUTRAL |  |
 | Out of Bounds | To_The_Starting_Line | `T_OutOfBounds` | new | 2.93 | STAND_OUT |  |
 | Clock Expires | To_The_Starting_Line_Done / To_The_Starting_Line | `T_ClockExpires` | new | 3.00 | STAND_OUT |  |
@@ -39,6 +39,39 @@ Leads to: Single Leg Series, Double Leg Series, Elbow Tie Series, Inside Tie Ser
 | Winner Fail |  | `T_WinnerFail` | new (the game had L_Dejected) | 3.00 | upright, turned away | B |
 | Winner Success |  | `T_WinnerSuccess` | new (the game had L_Celebrate) | 3.00 | upright, turned away | A |
 | Winner Tournament Success |  | `T_WinnerTournamentSuccess` | new | 3.00 | A on the knees with the fists raised, B offering the hand | A |
+
+### Match Flow / Neutral cues
+
+What a wrestler shows in the neutral stance: the cues from which the entries from neutral are chosen (TODO.md 2.6). One wrestler each, played in place with the root static, like the L_ clips of the game.
+
+| Entry | Next | Clip | Status | Seconds | Ends on | Winner |
+| --- | --- | --- | --- | --- | --- | --- |
+| Stance Left Lead Upright *(not in the PNG)* |  | `N_StanceLeftLeadUpright` | new | 1.00 | NEUTRAL |  |
+| Stance Left Lead Low *(not in the PNG)* |  | `N_StanceLeftLeadLow` | new | 1.00 | CUE_LEFT_LEAD_LOW |  |
+| Stance Right Lead Upright *(not in the PNG)* |  | `N_StanceRightLeadUpright` | new | 1.00 | CUE_RIGHT_LEAD_UPRIGHT |  |
+| Stance Right Lead Low *(not in the PNG)* |  | `N_StanceRightLeadLow` | new | 1.00 | CUE_RIGHT_LEAD_LOW |  |
+| Stance Square Upright *(not in the PNG)* |  | `N_StanceSquareUpright` | new | 1.00 | CUE_SQUARE_UPRIGHT |  |
+| Stance Square Low *(not in the PNG)* |  | `N_StanceSquareLow` | new | 1.00 | CUE_SQUARE_LOW |  |
+| Change Left to Right *(not in the PNG)* |  | `N_SwitchLeftToRight` | new | 0.40 | CUE_RIGHT_LEAD_UPRIGHT |  |
+| Change Right to Left *(not in the PNG)* |  | `N_SwitchRightToLeft` | new | 0.40 | NEUTRAL |  |
+| Change Square to Left *(not in the PNG)* |  | `N_SquareToLeft` | new | 0.40 | NEUTRAL |  |
+| Change Square to Right *(not in the PNG)* |  | `N_SquareToRight` | new | 0.40 | CUE_RIGHT_LEAD_UPRIGHT |  |
+| Change Left to Square *(not in the PNG)* |  | `N_LeftToSquare` | new | 0.40 | CUE_SQUARE_UPRIGHT |  |
+| Change Right to Square *(not in the PNG)* |  | `N_RightToSquare` | new | 0.40 | CUE_SQUARE_UPRIGHT |  |
+| Hands Guard High *(not in the PNG)* |  | `N_HandsGuardHigh` | new | 1.00 | CUE_HANDS_GUARD_HIGH |  |
+| Hands Guard Low *(not in the PNG)* |  | `N_HandsGuardLow` | new | 1.00 | CUE_HANDS_GUARD_LOW |  |
+| Hands Reach Low L *(not in the PNG)* |  | `N_HandsReachLowL` | new | 0.50 | NEUTRAL |  |
+| Hands Reach Low R *(not in the PNG)* |  | `N_HandsReachLowR` | new | 0.50 | NEUTRAL |  |
+| Hands Reach High L *(not in the PNG)* |  | `N_HandsReachHighL` | new | 0.50 | NEUTRAL |  |
+| Hands Reach High R *(not in the PNG)* |  | `N_HandsReachHighR` | new | 0.50 | NEUTRAL |  |
+| Step Right Lead F *(not in the PNG)* |  | `N_StepRightLeadF` | new | 0.83 | CUE_RIGHT_LEAD_UPRIGHT |  |
+| Step Right Lead B *(not in the PNG)* |  | `N_StepRightLeadB` | new | 0.83 | CUE_RIGHT_LEAD_UPRIGHT |  |
+| Step Right Lead L *(not in the PNG)* |  | `N_StepRightLeadL` | new | 0.83 | CUE_RIGHT_LEAD_UPRIGHT |  |
+| Step Right Lead R *(not in the PNG)* |  | `N_StepRightLeadR` | new | 0.83 | CUE_RIGHT_LEAD_UPRIGHT |  |
+| Step Square F *(not in the PNG)* |  | `N_StepSquareF` | new | 0.83 | CUE_SQUARE_UPRIGHT |  |
+| Step Square B *(not in the PNG)* |  | `N_StepSquareB` | new | 0.83 | CUE_SQUARE_UPRIGHT |  |
+| Step Square L *(not in the PNG)* |  | `N_StepSquareL` | new | 0.83 | CUE_SQUARE_UPRIGHT |  |
+| Step Square R *(not in the PNG)* |  | `N_StepSquareR` | new | 0.83 | CUE_SQUARE_UPRIGHT |  |
 
 ## Mat Return Series
 
@@ -435,9 +468,9 @@ Leads to: Par Terre Series.
 | Left Tilt Success | Left Tilt Near Fall 2 Points | `T_TiltLate_L_S` | existing | 1.47 | TILT_HOLD | A |
 | Right Tilt Fail | Top / Down | `T_TiltLate_R_F` | existing | 2.07 | TOP (A bottom) | B |
 | Right Tilt Success | Right Tilt Near Fall 2 Points | `T_TiltLate_R_S` | existing | 1.47 | TILT_HOLD | A |
-| Left Lift Fail | Right Tilt Series | `T_LiftHold_L_F` | new | 2.80 | PARTERRE | B |
+| Left Lift Fail | Right Tilt Series | `T_LiftHold_L_F` | new | 2.57 | PARTERRE | B |
 | Left Lift Success *(PNG: "Left Lift Succes")* | Left Lift Series | `T_LiftHold_L_S` | new | 2.33 | LIFT_HOLD | A |
-| Right Lift Fail |  | `T_LiftHold_R_F` | new | 2.80 | PARTERRE | B |
+| Right Lift Fail |  | `T_LiftHold_R_F` | new | 2.57 | PARTERRE | B |
 | Right Lift Success *(PNG: "Right Lift Succes")* | Right Lift Series | `T_LiftHold_R_S` | new | 2.33 | LIFT_HOLD | A |
 
 ## Left Lift Series
@@ -446,8 +479,8 @@ The Reverse Lift on this side. The PNG names the series without moves.
 
 | Entry | Next | Clip | Status | Seconds | Ends on | Winner |
 | --- | --- | --- | --- | --- | --- | --- |
-| Reverse Lift Left Fail *(not in the PNG)* |  | `T_ReverseLift_L_F` | existing | 2.27 | PARTERRE | B |
-| Reverse Lift Left Success *(not in the PNG)* | Near-Pin | `T_ReverseLift_L_S` | existing | 2.93 | NEARFALL | A |
+| Reverse Lift Left Fail *(not in the PNG)* |  | `T_ReverseLift_L_F` | existing | 2.07 | PARTERRE | B |
+| Reverse Lift Left Success *(not in the PNG)* | Near-Pin | `T_ReverseLift_L_S` | existing | 2.63 | NEARFALL | A |
 
 ## Right Lift Series
 
@@ -455,8 +488,8 @@ The Reverse Lift on this side. The PNG names the series without moves.
 
 | Entry | Next | Clip | Status | Seconds | Ends on | Winner |
 | --- | --- | --- | --- | --- | --- | --- |
-| Reverse Lift Right Fail *(not in the PNG)* |  | `T_ReverseLift_R_F` | existing | 2.27 | PARTERRE | B |
-| Reverse Lift Right Success *(not in the PNG)* | Near-Pin | `T_ReverseLift_R_S` | existing | 2.93 | NEARFALL | A |
+| Reverse Lift Right Fail *(not in the PNG)* |  | `T_ReverseLift_R_F` | existing | 2.07 | PARTERRE | B |
+| Reverse Lift Right Success *(not in the PNG)* | Near-Pin | `T_ReverseLift_R_S` | existing | 2.63 | NEARFALL | A |
 
 ## Snatch Series
 
@@ -758,6 +791,7 @@ Leads to: Front Headlock Series, Head Chancery Series.
 | ↳ Escape from the tilt Left Fail *(not in the PNG)* |  | `T_EscapeTilt_L_F` | new | 2.27 | TILT_HOLD (A held) | B |
 | ↳ Escape from the tilt Right Success *(not in the PNG)* |  | `T_EscapeTilt_R_S` | new | 2.53 | TOP (A bottom) | A |
 | ↳ Escape from the tilt Right Fail *(not in the PNG)* |  | `T_EscapeTilt_R_F` | new | 2.27 | TILT_HOLD (A held) | B |
+| Neutral, idle movement (loop): circling, a hand feint, a level fake *(not in the PNG)* |  | `T_NeutralIdleMovement` | new (the game had L_Idle) | 3.00 | NEUTRAL |  |
 | ↳ Body lock inside trip Left Success *(not in the PNG)* |  | `T_BodyLockInsideTrip_L_S` | new (the game had T_BodyLock) | 2.40 | TOP | A |
 | ↳ Body lock inside trip Left Fail *(not in the PNG)* |  | `T_BodyLockInsideTrip_L_F` | new (the game had T_BodyLock) | 2.13 | TIE | B |
 | ↳ Lateral drop scrap Left *(not in the PNG)* |  | `T_LateralDropScrap_L` | new | 2.67 | TOP |  |

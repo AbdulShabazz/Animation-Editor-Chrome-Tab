@@ -1,8 +1,10 @@
 // Hip Over Near Fall 3 Points (right): the second rung of the hip over hold's near-fall ladder, 1.0 s from HIPOVER_HOLD
 // back to HIPOVER_HOLD. It adds one second of criteria. B gets both elbows under him, the whizzered one driving down
 // against A's arm, and lifts his shoulders up under A's chest to sit into him; A is lifted, then cranks the whizzer and
-// drives his chest back down, and the elbows slide out. The last 0.5 s ('Settle') B lies flat on both shoulders,
-// breathing, and the pair is back on the hold.
+// drives his chest back down, and the elbows slide out. The last 0.5 s ('Settle') B lies flat on both shoulders and the
+// pair is back on the hold.
+// Calmed 2026-12-03 (the wobble at the top of the sit-up, B's breathing key and A's extra re-grip of the whizzer in the
+// settle are taken out).
 import { single } from '../../tools/dsl.mjs';
 import { W, O, HH_A, HH_B } from './poses.mjs';
 
@@ -22,17 +24,13 @@ export default single({
     // up on the elbows, the shoulders lift under A's chest
     [5, null, W(HH_B, { at: [-22, -14, 17], pitch: 80, twist: 178, spine: 12, head: 4, hyaw: -4, whL: [4, -46, 15], whR: [42, 14, 22], ...ELBOWS })],
     [6, W(HH_A, { at: [14, 30, 29], pitch: 59, head: -26, hyaw: 26 }), null],
-    [8, null, W(HH_B, { at: [-22, -14, 17], pitch: 79, twist: 176, spine: 13, head: 6, hyaw: 0, whL: [4, -47, 15], whR: [42, 14, 22], ...ELBOWS })],
     // A cranks the whizzer and drives the chest back down; the elbows slide out
     [9, W(HH_A, { at: [14, 30, 29], pitch: 61, head: -30, hyaw: 18, hL: CRANK }), null, { ease: 'in' }],
     [11, null, W(HH_B, { at: [-22, -14, 16], pitch: 83, twist: 174, spine: 8, head: 4, hyaw: -8, whL: [10, -52, 15], whR: [44, 16, 22], ...ELBOWS })],
     [12, W(HH_A, { at: [14, 30, 25], pitch: 65, head: -31, hyaw: 16, hL: CRANK }), null],
     [13, null, W(HH_B, { at: [-22, -14, 16], pitch: 85, twist: 172, spine: 4, head: 4, hyaw: -12, whL: [14, -54, 16], whR: [36, 6, 34], ...ELBOWS })],
-    [14, W(HH_A, { at: [14, 30, 24], pitch: 67, head: -31, hyaw: 16, hL: CRANK }), null],
-    // the settle: flat on both shoulders, breathing
+    // the settle: flat on both shoulders; then both hold
     [15, null, W(HH_B, { at: [-22, -14, 15], twist: 180, spine: -2, head: 4, hyaw: -16, hL: REST, whR: [26, -4, 48] }), { ease: 'in' }],
-    [18, W(HH_A, { at: [14, 30, 24], pitch: 65, head: -30, hyaw: 20, hL: O('upperarm_r', [4.5, 8.5, -3.5], { name: 'Left arm whizzers the right arm' }) }), null],
-    [21, null, W(HH_B, { at: [-22, -14, 15], twist: 180, spine: 0, head: 6, hyaw: -18, hL: REST, whR: [26, -4, 49] })],
     [24, W(HH_A, { at: [14, 30, 25], pitch: 64, head: -30, hyaw: 20, hL: O('upperarm_r', [4, 8, -4.2]), hR: O('pelvis', [0, -14, 4.2]) }), null],
     [30, HH_A, HH_B, { ease: 'out' }],
   ],

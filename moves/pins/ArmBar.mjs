@@ -1,9 +1,11 @@
 // Arm bar (right-hand ride): A threads the left arm under B's near elbow and over the back while the right hand
 // ties up the far wrist; B pulls the elbows in and spreads the legs. A lifts the bar and walks the feet toward the
-// head: B rolls across the far shoulder with the arm trapped behind him, bridges, and is held chest to chest.
+// head: B rolls across the far shoulder with the arm trapped behind him onto the back and is held chest to chest.
 // Defense: B clamps the elbow to the ribs, rips the far wrist out, steps the far knee up as a kickstand and turns back down.
+// Calmed 2026-12-03: no bridge on the back and no second settle key in the Success, no creep forward and back of A and one
+// settle key into the ride in the Fail, no head bob of B in the setup (see CALM of tools/dsl.mjs).
 import { move, D, O } from '../../tools/dsl.mjs';
-import { KA, KB, PA, PB, BRIDGE_A, BRIDGE_B } from '../../tools/poses_base.mjs';
+import { KA, KB, PA, PB, BRIDGE_A } from '../../tools/poses_base.mjs';
 import { M, mix, step, KA_FL, KA_FR, PA_FL, PA_FR, W_FL, W_FR, LEGS, B_T25, B_T60, B_T90, B_T135 } from './poses.mjs';
 
 const BAR = O('lowerarm_l', [0, -2, 3], { name: 'Left arm barring the near elbow' });
@@ -31,8 +33,7 @@ export default move({
     // B pulls both elbows in tight and lifts the head
     [6, null, D(KB, { head: -26, hL: [40, 22, 9], eL: [-1, 0.3, 0.2], hR: [40, -22, 9], eR: [-1, -0.3, 0.2], fL: [-74, 26, 12], fR: [-74, -26, 12] })],
     // the right hand comes off the shoulder and reaches down the far side for the wrist
-    [9, M(KA, { base: [5, 18], pel: [0, 0, 38], pitch: 74, hL: BAR, hR: WRIST, eR: [0.3, -1, -0.1] }, { fL: KA_FL, fR: KA_FR }),
-        D(KB, { head: -28, hyaw: 12, hL: [42, 25, 10], eL: [-1, 0.5, 0.3], hR: [40, -23, 8], eR: [-1, -0.5, 0.2], fL: [-73, 28, 12], fR: [-73, -28, 12] })],
+    [9, M(KA, { base: [5, 18], pel: [0, 0, 38], pitch: 74, hL: BAR, hR: WRIST, eR: [0.3, -1, -0.1] }, { fL: KA_FL, fR: KA_FR }), null],
     // boundary: the elbow is pried off the mat, the wrist is tied up at the ribs, A is up on the toes
     [13, A0, B0, { easeA: 'in' }],
   ],
@@ -52,10 +53,10 @@ export default move({
     [31, M(mix(A1, A2, 0.66), { hL: HL_RUN }, { fL: PA_FL, fR: W_FR }), null],
     [32, null, D(B_T135, { head: -6, hyaw: -20, hL: [22, -22, 12], eL: [-0.3, -1, 0], hR: [40, 26, 16], eR: [-1, 0.4, 0] })],
     [34, M(mix(A1, A2, 0.85), { hL: HL_RUN }, { fL: PA_FL, fR: step(W_FR, PA_FR) }), null],
-    // on the back: B bridges at once, A sprawls the hips back and rides it
-    [37, D(A2, { hL: HL_RUN, hR: HR_RUN }), D(BRIDGE_B, { hL: [30, -34, 14], hR: [44, 32, 24] }), { easeB: 'out' }],
-    [43, D(PA, { pel: [-2, 0, 34], pitch: 76, hL: HL_RUN, hR: HR_RUN }), D(PB, { pel: [0, 0, 20], spine: -12, head: -8, hL: [50, -40, 24] })],
-    [50, PA, PB, { ease: 'out' }],
+    // the last step: A settles chest to chest while B comes down flat on the back; then the hold
+    [37, D(PA, { pel: [-2, 0, 34], pitch: 76, hL: HL_RUN, hR: HR_RUN }), null],
+    [46, null, PB, { easeB: 'inout' }],
+    [50, PA, PB, { ease: 'inout' }],
   ],
   defense: [
     // A starts to walk, but B's elbow is clamped to the ribs: the bar has no lever
@@ -63,18 +64,20 @@ export default move({
     [17, null, D(B0, { twist: 22, pel: [0, 0, 17], head: -18, hyaw: 10, hL: [52, 17, 12], eL: [-1, 0.4, 0], hR: [42, -24, 8], fR: [-62, -36, 12], kR: [0.5, -1, -0.5], fpR: -75 })],
     [19, M(mix(A0, A1, 0.35), { hR: WRIST, eR: [0.3, -1, -0.1] }, { fL: WD_FL, fR: KA_FR }), null],
     // B rips the far wrist out, posts the hand and steps the far knee up and out as a kickstand
-    [22, M(mix(A0, A1, 0.45), { pel: [0, 0, 46], pitch: 68, hR: KA.hR, eR: null }, { fL: WD_FL, fR: KA_FR }),
+    [22, null,
          D(B0, { twist: 34, pel: [0, 0, 21], pitch: 86, head: -30, hyaw: -10, hL: [54, 16, 12], eL: [-1, 0.4, 0], hR: [58, -34, 9], eR: [-0.4, -1, 0.1],
                  fR: [-38, -46, 12], kR: [0.8, -1, -0.2], fpR: -60, fyR: -50 })],
-    // off the knee and the hand B turns the hips back down; the bar slides off the elbow
-    [27, M(mix(A0, A1, 0.3), { pel: [0, 0, 43], pitch: 70, hL: KA.hL, hR: KA.hR, eR: null }, { fL: WD_FL, fR: KA_FR }),
+    // the wrist is gone and the bar slides off the elbow: A's hands go back to the ride
+    [24, M(mix(A0, A1, 0.3), { pel: [0, 0, 44], pitch: 69, hL: KA.hL, hR: KA.hR, eR: null }, { fL: WD_FL, fR: KA_FR }), null],
+    // off the knee and the hand B turns the hips back down
+    [27, null,
          D(B0, { twist: 10, pel: [0, 0, 25], pitch: 84, head: -34, hyaw: 0, hL: [56, 20, 9], eL: [-0.9, 0.6, 0], hR: [60, -32, 9], eR: [-0.4, -1, 0.1],
                  fR: [-40, -44, 12], kR: [0.9, -0.8, -0.3], fpR: -65, fyR: -40 })],
-    // A drops the weight back on the hips and B is flattened again, still broken down
-    [32, M(mix(A0, KA, 0.5), { hL: KA.hL, hR: KA.hR, eR: null }, { fL: step(WD_FL, KA_FL), fR: KA_FR }),
-         D(KB, { twist: 3, pel: [0, 0, 20], head: -24, hL: [58, 24, 9], eL: [-0.7, 0.8, 0], fL: [-73, 26, 12], fR: [-60, -34, 12], kR: [0.4, -0.8, -0.8] })],
-    [37, M(KA, { pel: [0, 0, 37] }, { fL: KA_FL, fR: KA_FR }), D(KB, { pel: [0, 0, 16], head: -18, fR: [-72, -24, 12] })],
-    [42, KA, KB, { ease: 'out', reseat: true }],
+    // A steps back onto the hips and B is flattened again, still broken down; then the hold
+    [30, M(mix(A0, KA, 0.6), { hL: KA.hL, hR: KA.hR, eR: null }, { fL: step(WD_FL, KA_FL), fR: KA_FR }), null],
+    [33, null, D(KB, { twist: 2, pel: [0, 0, 17], head: -20, hL: [59, 27, 9], fR: [-70, -26, 12] }), { easeB: 'inout' }],
+    [34, M(KA, { pel: [0, 0, 37] }, { fL: KA_FL, fR: KA_FR }), null],
+    [42, KA, KB, { ease: 'inout', reseat: true }],
   ],
   marks: { success: [[17, 'Bar lifted'], [37, 'Back']], defense: [[17, 'Elbow clamped'], [22, 'Knee up']] },
 });

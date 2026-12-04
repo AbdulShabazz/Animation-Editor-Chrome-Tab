@@ -1,10 +1,12 @@
 // Fireman's carry (right): A slides the left hand up to B's right triceps, pops the arm up and drops to the knees
 // under his centre with the head outside the right hip and the right arm through the crotch; he loads B across the
 // shoulders, turns the corner on the knees and dumps him off the front onto the back, following into the near fall.
+// B lands on the back and stays down.
 // Defense: B sprawls the hips back, drops his chest on A's shoulders and overhooks the head; A is left on hands and knees in the front headlock.
+// Calmed 2026-12-03 (no bridge and no rebound after the landing; one settle into NEARFALL).
 import { move, D } from '../../tools/dsl.mjs';
 import { state } from '../../tools/poses_base.mjs';
-import { TA, TB, PA, PB, air, mat, grip, SLAM_B, ARCH_B, COVER_A } from './poses.mjs';
+import { TA, TB, PA, PB, air, mat, grip, LAND_B } from './poses.mjs';
 import { UNDER_REACH, nearGrip } from '../legs/poses.mjs';
 
 const tri = b => grip(b, 1, 'upperarm_r', [6, 0, -10], { name: 'Left hand on the triceps' });
@@ -20,9 +22,9 @@ const b11 = { base: [54, 10], yaw: 182, pel: [0, 0, 74], pitch: 42, spine: 18, h
 // the carry: A is across under B, facing his right side; then he turns the corner to the left with B on the shoulders
 const a15 = { base: [36, -14], yaw: 85, pel: [0, 0, 46], pitch: 50, spine: 14, head: -30, ...kneel };
 const b15 = { base: [56, 24], yaw: 188, pel: [0, 0, 96], pitch: 70, spine: 16, head: -8 };
-const a19 = { base: [36, -6], yaw: 95, pel: [0, 0, 50], pitch: 28, spine: 12, head: -20, ...kneel };
+const a19 = { base: [36, -6], yaw: 95, pel: [0, 0, 48.5], pitch: 28, spine: 12, head: -20, ...kneel };
 const b19 = { base: [56, 24], yaw: 188, pel: [0, 0, 112], pitch: 86, spine: 12, head: 0 };
-const a25 = { base: [52, 22], yaw: 185, pel: [0, 0, 50], pitch: 28, spine: 12, head: -20, ...kneel };
+const a25 = { base: [52, 22], yaw: 185, pel: [0, 0, 48.5], pitch: 28, spine: 12, head: -20, ...kneel };
 const b25 = { base: [20, 41], yaw: 278, pel: [0, 0, 112], pitch: 86, spine: 12, head: 0 };
 const a31 = { base: [37, 46], yaw: 265, pel: [0, 0, 46], pitch: 60, spine: 20, stw: 16, head: -6, ...kneel };
 const b31 = { base: [13, -2], yaw: 355, pel: [0, 0, 88], pitch: 86, twist: 20, spine: 14, head: 8 };
@@ -66,12 +68,11 @@ export default move({
          air(b31, { fL: [14, 14, -66], fR: [-4, -12, -64], hL: [30, 30, 54], hR: [36, -20, 44] })],
     [33, mat({ ...a33, hL: tri(b33) }, { fL: [52, 82, 11, 268], fR: [20, 84, 11, 268], hR: [6, 16, 50] }),
          air(b33, { fL: [18, 14, -60], fR: [2, -12, -64], hL: [28, 32, 58], hR: [34, -24, 44] })],
-    [36, null, D(SLAM_B, { hR: [58, 34, 30] }), { ease: 'in' }],
+    [36, null, D(LAND_B, { hR: [58, 34, 30] }), { ease: 'in' }],
     // A keeps the arm and drops across the chest from the knees
-    [37, mat({ ...PA, base: [36, 56], pel: [0, 0, 42], pitch: 66, spine: 12, head: -16, hL: tri(SLAM_B), fpL: -75, fpR: -75 }, { fL: [52, 90, 12], fR: [18, 94, 12] }), null],
-    [41, D(PA, { pel: [0, 0, 37], pitch: 73, head: -20 }), D(PB, { hR: [56, 32, 32] }), { ease: 'out' }],
-    // B bridges and turns in; A rides it with the hips high, then settles the near fall
-    [46, COVER_A, ARCH_B],
+    [37, mat({ ...PA, base: [36, 56], pel: [0, 0, 42], pitch: 66, spine: 12, head: -16, hL: tri(LAND_B), fpL: -75, fpR: -75 }, { fL: [52, 90, 12], fR: [18, 94, 12] }), null],
+    // he settles across the chest; B's turn ends flat under him: the near fall, held
+    [46, PA, PB, { ease: 'out' }],
     [54, PA, PB, { ease: 'out', reseat: true }],
   ],
   defense: [

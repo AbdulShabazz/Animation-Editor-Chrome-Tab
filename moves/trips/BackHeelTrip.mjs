@@ -1,9 +1,11 @@
 // Back heel trip, mat return (right): from the rear body lock B sinks and fights the hands; A steps the right foot
-// behind B's right heel, sags and pulls B backward and down over it. B sits to the right hip, posts and tries to
-// turn out, and A drives him forward flat onto the mat and rides (broken down).
+// behind B's right heel, sags and pulls B backward and down over it. B lands on the right hip and rolls on toward the
+// belly without coming back up; A comes onto him and drives him flat onto the mat and rides (broken down).
 // Defense: B lifts the foot and steps back over the block, drops the hips and peels the hands; A is back to the rear stance.
+// Calmed 2026-12-03 (no turn-out to the knees after the landing: B and A no longer rise and drop again; one settle
+// key into BROKEN, then hold). The setup and the first branch keys are unchanged: br_shots/BackHeelTripScrap uses them.
 import { move, D, O } from '../../tools/dsl.mjs';
-import { RA, RB, KA, KB, BREAK_A, BREAK_B } from '../../tools/poses_base.mjs';
+import { RA, RB, KA, KB } from '../../tools/poses_base.mjs';
 import { W } from './poses.mjs';
 
 const LOCK = { hL: RA.hL, hR: RA.hR };                 // the body lock, held until B is on the mat
@@ -41,17 +43,19 @@ export default move({
       W({ base: [-5, -14], yaw: -4, pel: [0, 0, 40], pitch: -24, roll: 12, spine: 30, head: -4, fpL: 20, fpR: 30 },
         { fL: [36, 10, 48], fR: [26, -24, 34], hL: [14, 24, 84], hR: [-12, -50, 44] })],
     // B lands on the right hip and the posted hand
-    [24, W({ base: [-50, -6], yaw: -8, pel: [0, 0, 38], pitch: 34, spine: 20, head: -26, hyaw: -20, hL: O('upperarm_l', [4, 4, -6]), hR: O('upperarm_r', [4, -4, -6]) },
+    [24, W({ base: [-50, -6], yaw: -8, pel: [0, 0, 43], pitch: 34, spine: 20, head: -26, hyaw: -20, hL: O('upperarm_l', [4, 4, -6]), hR: O('upperarm_r', [4, -4, -6]) },
       { fL: AL, fR: [-9, -26, 14], fwL: 6, fwR: 55 }),
       W({ base: [-8, -16], yaw: -4, pel: [0, 0, 22], pitch: -8, roll: 18, spine: 34, head: 0 },
         { fL: [38, 6, 14], fR: [34, -30, 14], hL: [20, 2, 52], hR: [-2, -56, 9], kL: [0.4, 0.2, 0.9], kR: [0.5, -0.3, 0.8] }), { easeB: 'in' }],
-    // B posts and tries to turn out to the knees; A comes up off the heels, chest on the back, and drives him forward
-    [30, W({ base: [-30, 6], yaw: -10, pel: [0, 0, 48], pitch: 58, spine: 18, head: -34, hL: O('lowerarm_l', [2, 0, 6]), hR: O('spine_01', [6, -12, -4]), fpR: -65 },
+    // B rolls on from the hip toward the belly, staying down, the legs swinging round; A comes onto him, chest on the back,
+    // and drives him forward
+    [30, W({ base: [-30, 6], yaw: -10, pel: [0, 0, 44], pitch: 60, spine: 18, head: -34, hL: O('lowerarm_l', [2, 0, 6]), hR: O('spine_01', [6, -12, -4]), fpR: -65 },
       { fL: [-6, 36, 14], fR: [-56, -14, 12], fwL: 0, fwR: -10, kR: [0.9, -0.1, -0.6] }),
-      W({ base: [4, -10], yaw: 4, pel: [0, 0, 30], pitch: 58, roll: 20, spine: 14, head: -18, fpL: -70, fpR: -70 },
-        { fL: [-26, 8, 12], fR: [-28, -28, 12], hL: [44, 8, 15], hR: [44, -30, 9], kL: [0.9, 0.3, -0.5], kR: [0.9, -0.2, -0.5] })],
-    [37, BREAK_A, BREAK_B],
-    [44, KA, KB, { ease: 'out' }],
+      W({ base: [4, -10], yaw: 4, pel: [0, 0, 23], pitch: 60, roll: 20, spine: 14, head: -18, fpL: -70, fpR: -70 },
+        { fL: [-26, 8, 18], fR: [-28, -24, 18], hL: [44, 8, 15], hR: [44, -30, 9], kL: [0.9, 0.3, -0.5], kR: [0.9, -0.2, -0.5] })],
+    // flat: one settle key into the ride, then hold
+    [37, KA, KB, { ease: 'out' }],
+    [44, KA, KB, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B picks the foot up over the block, drops the hips and gets both hands on the lock

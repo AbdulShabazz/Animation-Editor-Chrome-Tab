@@ -1,10 +1,12 @@
 // Stuff head to cheap tilt (right): from the top A stuffs B's head to the mat with the left hand so the hips come up
 // light, drops the left hand to the near wrist and the right hand into the crotch (the cheap tilt grip).
-// Follow-through: A sits to the hip and pulls B back onto it, turning the back past 45 degrees into the tilt hold.
+// Follow-through: A sits to the hip and pulls B back onto it, turning the back past 45 degrees into the tilt hold, and holds.
 // Defense: B gets the head up, pulls the elbow in to the ribs and squares the hips to the mat; A returns to the ride.
+// Calmed 2026-12-03 (no lean back and squeeze and no scissor kick back toward the stomach after the exposure; one settle
+// key into TOP in the Defense; see CALM of tools/dsl.mjs).
 import { move, P, D, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
-import { TH_A, TH_B, GRIP_WRIST, GRIP_THIGH, DW, SIT_A, LAP_A, LEAN_A, SQZ_A, ROLL_B1, ROLL_B2, ROLL_B3, ROLL_B4 } from './poses.mjs';
+import { TH_A, TH_B, GRIP_WRIST, GRIP_THIGH, DW, SIT_A, LAP_A, ROLL_B1, ROLL_B2 } from './poses.mjs';
 
 const GRIP_HEAD = O('neck_01', [4, 3, 7], { name: 'Left hand on the back of the head' });
 const GRIP_CROTCH = O('thigh_r', [-4, 4, -10], { name: 'Right hand in the crotch' });
@@ -35,11 +37,8 @@ export default move({
     [23, LAP_A, null],
     // B lands on the side across the lap; the right arm goes deep around the far thigh
     [24, null, ROLL_B2],
-    [29, LEAN_A, null],
-    [30, null, ROLL_B3, { ease: 'out' }],
-    // B scissors the legs and tries to turn back; A squeezes
-    [36, null, D(ROLL_B4, { fL: [-62, -22, 14], fR: [-52, 0, 44] })],
-    [37, SQZ_A, null],
+    // the back is exposed in the tilt hold, which is held
+    [30, TH_A, TH_B, { ease: 'out' }],
     [44, TH_A, TH_B, { ease: 'out' }],
   ],
   defense: [
@@ -47,9 +46,8 @@ export default move({
     [16, null, D(OB, { pel: [2, 0, 41], pitch: 82, spine: -4, head: -46, hL: [50, 15, 9], hR: [62, -26, 8], eL: [-1, 0.1, 0.2], fL: [-38, 15, 11], fR: [-40, -23, 11] }), { ease: 'out' }],
     // the wrist is gone and the crotch grip has nothing to lift; A goes back to the waist
     [18, DW(D(OA, { base: [-3, 22], pel: [0, 0, 50], pitch: 68, hR: WAIST }), { whL: [62, 24, 26], ...FEET }), null],
-    [22, null, D(OB, { pel: [0, 0, 44], head: -40, hL: [58, 20, 8], fL: [-37, 15, 11], fR: [-38, -20, 11] })],
-    [25, D(OA, { pel: [0, 0, 52], pitch: 64 }), null],
-    [28, null, D(OB, { pel: [0, 0, 45], head: -34 })],
+    // both settle into the ride and hold it
+    [26, OA, OB, { ease: 'inout' }],
     [33, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { setup: [[9, 'Head stuffed']], success: [[17, 'Pull back'], [30, 'Back exposed']], defense: [[16, 'Head up, elbow in']] },

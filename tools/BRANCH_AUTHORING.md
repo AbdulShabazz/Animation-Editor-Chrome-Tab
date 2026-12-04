@@ -110,6 +110,33 @@ branch start 3 frames after it (Success and Fail stay identical up to the bounda
 frames of a clip unpinned when another clip must join it exactly. Used by `moves/parterre/ReverseLift.mjs` and
 `moves/br_parterre/LiftHold.mjs`.
 
+## No unnecessary movement
+
+Mr Shabazz (2026-12-03): "Make the movements fluid, with no unnecessary movement, to properly demonstrate the technique
+being performed."
+- Key only the beats the technique needs: the entry, the grips, the level change, the lift, the turn, the throw, the
+  exposure.
+- No feints, test bridges, probing or slapping hands, hand fights that are not the technique, second attempts, or
+  exchanges after the technique has worked.
+- The defender reacts only as much as the technique needs.
+- At most three distinct steps per wrestler in a clip ("no wrestler's footwork should employ more than three distinct
+  steps"). Both feet moving together (a hop, a sprawl, the heels walked in) are one step. Planted feet stay planted.
+- No bounces after a landing ("dramatically reduce the defensive player bounces from throws"). A thrown or
+  tripped wrestler absorbs the impact in one motion and stays down, settling by at most about 3 cm.
+- End with one settle key into the position, then hold. No head bobs and no rocking of `pitch`, `spine`, `head` or `at`
+  from key to key.
+- Keep a grip on the same bone over a run rather than changing its offset key by key.
+- The builder thins the keys as well (`CALM` in `tools/dsl.mjs`, described in the README conventions). It cannot
+  remove a whole beat: that is the author's job. `calm: false` keeps a spec as written, `calm: { ... }` tunes the
+  tolerances, and `calm: { keep: [frames] }` keeps keys on those frames. `CALM_DEBUG=1` prints which keys stay.
+
+## One-wrestler clips
+
+`solo: true` on a single clip writes only A, as `<clip>.fbx`, in the convention of the game's `L_` clips: the left
+player's slot, the root static, in place. Use it only for clips that one wrestler plays on his own input (the neutral
+cues of `moves/br_neutral/`; TODO.md 2.6). Every other clip is a pair. Key B still on his mark; he is not exported.
+A solo spec gets no automatic mirror image.
+
 ## Files
 
 - Write your specs to `moves/<your family>/<Id>.mjs`; the file name equals the `id`. Use exactly the ids of your task.
@@ -129,6 +156,8 @@ frames of a clip unpinned when another clip must join it exactly. Used by `moves
 - The bar is that of `AUTHORING.md`: zero `reach` and `contact` problems; no `intersect` deeper than 12 cm for more than
   3 frames apart from what the positions contain; nobody floats or sinks; the opponent is always wrestling.
 - Run `--sex Female` once on every finished spec and fix reach problems that appear only there.
+- `node tools/steps.mjs moves/<family>/<A>.mjs` (and `--sex Female`) counts each wrestler's steps and the bounces after a
+  landing in every clip: `OVER` marks more than three steps. `--all --bounces` covers the library.
 - Plan for three or four rounds per spec. Finish every spec of your task before polishing any one of them.
 
 ## Report

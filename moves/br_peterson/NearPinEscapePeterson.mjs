@@ -6,6 +6,8 @@
 // seat onto elbows and knees; B has to build his base underneath (TOP, A on top). A clean reversal: A never lets go.
 // Fail (Top / Down, B on top): the keys of the escape's own follow-through. A gets off the back, turns to the stomach
 // and builds the base, but B turns over with him and covers (TOP, A underneath).
+// Calmed 2026-12-03 (Success: no drive and hand fight once A has the waist, one settle into TOP; Fail follows the
+// calmed EscapePeterson; see CALM of tools/dsl.mjs).
 import { move } from '../../tools/dsl.mjs';
 import Base, { A_PEEL, B_HANG } from './EscapePeterson.mjs';
 import { W, O, onAt, bodyPt, TOP_A, TOP_B, state } from './poses.mjs';
@@ -30,8 +32,6 @@ const A_BEHIND = W(A_RISE, { at: [0, 17, 46], yaw: -4, pitch: 46, roll: 6, spine
 const B_BROKEN = W(B_TUCK, { at: [28, -6, 45], pitch: 94, spine: 6, head: -24, whL: [72, 16, 8], whR: [72, -20, 8], fpL: -75, fpR: -75, wfyL: 12, wfyR: -12, legL: [[22, 14, 7], [-14, 14, 11]], legR: [[22, -22, 7], [-14, -20, 11]] });
 const A_COVER = W(TOP_A, { at: [-2, 19, 50], yaw: -8, pitch: 54, head: -30, hR: A_WAIST, whL: [62, 24, 46], legR: [[-8, 8, 8], [-42, 20, 11]] });
 const B_BASE = W(TOP_B, { at: [25, -2, 45], pitch: 90, head: -20 });
-const A_DRIVE = W(TOP_A, { at: [-5, 20, 52], pitch: 66, head: -40, hR: A_WAIST, hL: A_ELBOW });
-const B_FIGHT = W(TOP_B, { at: [23, 0, 45], pitch: 86, head: -20, whR: [70, -26, 8] });
 
 export default move({
   id: 'NearPinEscapePeterson', name: 'Near-pin escape from the Peterson hold', side: 'R', from: 'PETERSON_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
@@ -47,8 +47,9 @@ export default move({
     [35, null, B_BROKEN, { easeB: 'out' }],
     [38, A_COVER, null],
     [41, null, B_BASE],
-    [46, A_DRIVE, B_FIGHT],
-    [54, W(TOP_A, { at: [-6, 20, 53], head: -34, hR: A_WAIST, hL: A_ELBOW }), W(TOP_B, { at: [22, 0, 45], head: -26 })],
+    // one settle into TOP, then both hold
+    [46, null, OB, { ease: 'inout' }],
+    [48, OA, null, { ease: 'inout' }],
     [62, OA, OB, { ease: 'out' }],
   ],
   defense: Base.success,

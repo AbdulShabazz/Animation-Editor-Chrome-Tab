@@ -1,7 +1,10 @@
-// Neutral, idle movement (loop): both stay in the stance and work without committing. They circle a good step to
-// their own left, A feints at the head with the lead hand and B pulls back, parries and paws back, B fakes a level
-// change and A drops the hips and the hands to block, then both circle back. The last pose is the first (NEUTRAL),
-// so the clip loops.
+// Neutral, idle movement (loop): both stay in the stance and work without committing. Each circles to his own left
+// with a step of the lead foot, pivoting on the rear foot to keep the other in front; A feints at the head with the lead
+// hand and B pulls back and parries, B fakes a level change and A drops the hips and the hands to block, then the lead
+// foot steps back onto its mark. The last pose is the first (NEUTRAL), so the clip loops.
+// Calmed 2026-12-03 (no fidgets before and after the circles, no wind-up before the feint, no paw back at the hand,
+// one recovery key after the level fake, the hands stay on the guard through the steps; two steps per wrestler instead
+// of four: the rear foot pivots on its mark instead of stepping).
 import { single } from '../../tools/dsl.mjs';
 import { NA, NB } from '../../tools/poses_base.mjs';
 import { walk, pair, heelUp } from '../starts/poses.mjs';
@@ -10,61 +13,52 @@ import { stance, FEET } from './_a.mjs';
 // a step taken in the stance: the level stays down, the hands stay up
 const low = (o = {}) => ({ pitch: 30, spine: 25, head: -35, hL: [42, 16, 92], hR: [42, -16, 92], eL: null, eR: null, stw: 0, ...o });
 const step = (foot, to, footYaw, yaw, n, o = {}, m = {}) => ({ foot, to, footYaw, yaw, n, h: 72, lift: 6, pose: low(o), midPose: low({ h: 72.5, ...m }) });
+/** walk() in which the planted foot turns with the body: a pivot on the spot (the ankle stays where it is, so it is no
+ *  step) that keeps the angle to the body it had when the step began. */
+const pivotWalk = (st, list) => list.flatMap(s => {
+  const pl = s.foot === 'L' ? 'R' : 'L', P = st[pl], rel = P[3] - st.yaw, y1 = s.yaw ?? st.yaw, yM = (st.yaw + y1) / 2;
+  st[pl] = [P[0], P[1], 14, y1 + rel];
+  return walk(st, [{ ...s, midPose: { ...(s.midPose || {}), [pl]: [P[0], P[1], 14, yM + rel] } }]);
+});
 
 // ---------------------------------------------------------------- A
 const a = { at: [-70, 0], yaw: 0, ...FEET.NA, f: 7 };
+const AL1 = [-55, 36, 14, 0], AR1 = [-84, -17, 14, -20];                        // the lead foot out to the left, the rear foot pivoted
+const GUARD_A = stance({ at: [-69.5, 9.5], yaw: -8, L: AL1, R: AR1, h: 72, hL: [42, 16, 92], hR: [42, -16, 92] });
 const A = [
   [0, NA],
-  [4, stance({ ...a, at: [-69.5, 1.5], h: 71.3, hL: [44, 15, 95], hR: [40, -17, 90] })],
-  [7, stance({ ...a, at: [-69.5, 2], h: 72.2, hL: [43, 16, 93], hR: [41, -16, 91] })],
-  // circles a good step to the left: lead foot, then the rear foot, turning in to keep B in front
-  ...walk(a, [
-    step('L', [-50, 35], -2, -8, 10, { hL: [44, 14, 95], hR: [40, -18, 89] }, { hL: [45, 13, 96] }),
-    step('R', [-79, 2], -26, -14, 9, { hL: [41, 17, 92], hR: [43, -15, 93] }),
-  ]),                                                                                            // 26, body over [-64.5, 18.5]
-  [29, stance({ at: [-65.5, 18.5], yaw: -14, L: a.L, R: a.R, h: 72.5, pitch: 28, hL: [36, 15, 99], hR: [41, -17, 90] })],
+  [7, NA],
+  // circles to the left: the lead foot steps out, the body turns on the rear foot to keep B in front
+  ...pivotWalk(a, [step('L', AL1, AL1[3], -8, 19)]),                                            // 26, body over [-69.5, 9.5]
   // feint: the lead hand shoots at the head, the shoulder follows, the rear heel comes up
-  [32, stance({ at: [-61.5, 17.5], yaw: -14, L: a.L, R: heelUp(a.R, 16), h: 70, pitch: 33, stw: -12, head: -38, hL: [68, 3, 112], hR: [34, -19, 86] }), 'out'],
-  [36, stance({ at: [-64.5, 18.5], yaw: -14, L: a.L, R: a.R, h: 72, hL: [44, 15, 97], hR: [42, -16, 91] })],
-  // B paws back at the hand: A takes it away and resets
-  [41, stance({ at: [-65.5, 19], yaw: -14, L: a.L, R: a.R, h: 73, pitch: 28, hL: [36, 20, 88], hR: [43, -13, 96] })],
+  [32, stance({ at: [-66.5, 8.5], yaw: -8, L: AL1, R: heelUp(AR1, 16), h: 70, pitch: 33, stw: -12, head: -38, hL: [68, 3, 112], hR: [34, -19, 86] }), 'out'],
+  [38, GUARD_A],
   // B's level fake: the hips go back and down, both hands drop to block
-  [48, stance({ at: [-71, 20], yaw: -14, L: a.L, R: a.R, h: 62, pitch: 41, spine: 20, head: -44, hL: [42, 14, 66], hR: [41, -14, 64] }), 'out'],
-  [54, stance({ at: [-66, 19], yaw: -14, L: a.L, R: a.R, h: 70.5, pitch: 32, hL: [42, 16, 86], hR: [42, -16, 84] })],
-  [57, stance({ at: [-64.5, 18.5], yaw: -14, L: a.L, R: a.R, h: 72, hL: [42, 16, 92], hR: [43, -15, 91] })],
-  // circles back: rear foot, then the lead foot onto the line
-  ...walk({ ...a, at: [-64.5, 18.5], f: 57 }, [
-    step('R', [-84, -17], -12, -7, 10, { hL: [43, 15, 93], hR: [41, -17, 91] }),
-    step('L', [-54, 17], 12, 0, 10, { hL: [41, 17, 92], hR: [43, -15, 92] }, { hL: [40, 17, 93] }),
-  ]),                                                                                            // 77
-  [84, stance({ at: [-70.5, -0.5], yaw: 0, ...FEET.NA, h: 72.6, hL: [41, 17, 93], hR: [43, -15, 91] })],
+  [48, stance({ at: [-76, 11], yaw: -8, L: AL1, R: AR1, h: 62, pitch: 41, spine: 20, head: -44, hL: [42, 14, 66], hR: [41, -14, 64] }), 'out'],
+  [57, GUARD_A],
+  // circles back: the lead foot steps back onto its mark
+  ...pivotWalk({ ...a, at: [-69.5, 9.5], f: 57 }, [step('L', FEET.NA.L, 12, 0, 20, {}, {})].map(s => ({ ...s, at: [-70, 0] }))),   // 77
+  [84, NA],
   [90, NA],
 ];
 
 // ---------------------------------------------------------------- B
 const b = { at: [70, 0], yaw: 180, ...FEET.NB, f: 9 };
+const BL1 = [55, -36, 14, 180], BR1 = [84, 17, 14, 160];
+const GUARD_B = stance({ at: [69.5, -9.5], yaw: 172, L: BL1, R: BR1, h: 72, hL: [42, 16, 92], hR: [42, -16, 92] });
 const B = [
   [0, NB],
-  [5, stance({ ...b, at: [70.5, -1], h: 72.6, hL: [41, 17, 93], hR: [43, -15, 90] })],
-  [9, stance({ ...b, at: [70, -2], h: 71.8, hL: [42, 16, 92], hR: [42, -16, 92] })],
-  ...walk(b, [
-    step('L', [50, -35], 178, 172, 11, { hL: [41, 17, 93], hR: [43, -15, 91] }),
-    step('R', [79, -2], 154, 166, 10, { hL: [43, 15, 92], hR: [41, -17, 93] }, { hR: [43, -15, 94] }),
-  ]),                                                                                            // 30, body over [64.5, -18.5]
+  [9, NB],
+  ...pivotWalk(b, [step('L', BL1, BL1[3], 172, 21)]),                                           // 30, body over [69.5, -9.5]
   // A's feint: the head and the hips pull back, the right hand comes up inside to parry
-  [36, stance({ at: [68, -19.5], yaw: 166, L: b.L, R: b.R, h: 75, pitch: 22, spine: 20, head: -28, hL: [36, 20, 94], hR: [40, -3, 112] }), 'out'],
-  // and paws at A's lead hand on the way back in
-  [40, stance({ at: [63.5, -18.5], yaw: 166, L: b.L, R: b.R, h: 71.5, pitch: 32, hL: [56, 8, 100], hR: [40, -16, 92] })],
+  [36, stance({ at: [73, -10.5], yaw: 172, L: BL1, R: BR1, h: 75, pitch: 22, spine: 20, head: -28, hL: [36, 20, 94], hR: [40, -3, 112] }), 'out'],
+  [40, GUARD_B],
   // level fake: the hips drop and drive in, the rear heel peels, the hands go for the legs, and back up
-  [45, stance({ at: [57.5, -17.5], yaw: 166, L: b.L, R: heelUp(b.R, 32), h: 55, pitch: 42, spine: 17, head: -48, hL: [46, 12, 57], hR: [45, -12, 55], kR: [1, -0.1, -0.5] }), 'in'],
-  [50, stance({ at: [63.5, -18.5], yaw: 166, L: b.L, R: b.R, h: 70, pitch: 32, hL: [42, 16, 84], hR: [42, -16, 83] }), 'out'],
-  [55, stance({ at: [65, -18.5], yaw: 166, L: b.L, R: b.R, h: 72.6, pitch: 29, hL: [41, 17, 93], hR: [43, -15, 91] })],
-  [59, stance({ at: [64.5, -18.5], yaw: 166, L: b.L, R: b.R, h: 72, hL: [42, 16, 92], hR: [42, -16, 92] })],
-  ...walk({ ...b, at: [64.5, -18.5], f: 59 }, [
-    step('R', [84, 17], 168, 173, 10, { hL: [41, 17, 93], hR: [43, -15, 91] }),
-    step('L', [54, -17], 192, 180, 10, { hL: [43, 15, 92], hR: [41, -17, 93] }),
-  ]),                                                                                            // 79
-  [85, stance({ at: [70.5, 0.5], yaw: 180, ...FEET.NB, h: 72.4, hL: [43, 15, 91], hR: [41, -17, 93] })],
+  [45, stance({ at: [62.5, -8.5], yaw: 172, L: BL1, R: heelUp(BR1, 32), h: 55, pitch: 42, spine: 17, head: -48, hL: [46, 12, 57], hR: [45, -12, 55], kR: [1, -0.1, -0.5] }), 'in'],
+  [53, GUARD_B, 'out'],
+  [59, GUARD_B],
+  ...pivotWalk({ ...b, at: [69.5, -9.5], f: 59 }, [step('L', FEET.NB.L, 192, 180, 20)].map(s => ({ ...s, at: [70, 0] }))),          // 79
+  [85, NB],
   [90, NB],
 ];
 

@@ -3,8 +3,10 @@
 // up into it, gets the knees under him inside the open lock and turns in to his right, under A's left arm, to face him:
 // the shoulder goes into A's belly, the arms close around the waist, and B drives through. A, who was hanging over B's
 // back with nothing under him, is bowled over backward onto his back with B on top of him (exposure). A bridges, turns
-// away to his left onto the belly and pushes up to the base; B stays on him, slides down to the hip and locks the waist:
+// away to his left onto the belly and pushes up to the base; B stays on him, steps round to the hip and locks the waist:
 // A is ridden on hands and knees (TOP with the roles exchanged).
+// Calmed 2026-12-03 (B's feet plant once while he rides the turn and step once onto the ride; no last push-up of A
+// against B's weight after the control).
 import { single, D } from '../../tools/dsl.mjs';
 import { gutTurn } from '../parterre/poses.mjs';
 import Base from '../parterre/MidGut.mjs';
@@ -50,19 +52,16 @@ const a37 = mat({ base: [-37, -42], yaw: 205, pel: [0, 0, 15], pitch: 88, twist:
 const a42 = mat({ base: [-36, -32], yaw: 200, pel: [0, 0, 25], pitch: 84, twist: 248, spine: -8, head: -6, hyaw: -20, kL: [0.2, -1, 0.1], kR: [0.1, -0.8, 0.6], fpL: -30, fpR: -30 },
   { fL: [4, 4, 13], fR: [0, -30, 22], hL: [-78, -8, 9], hR: [-86, -20, 18] });
 const b42 = mat({ base: [-13, -43], yaw: 194, pel: [0, 0, 49], pitch: 68, spine: 16, head: -26, kL: [0.6, 0.4, -0.6], kR: [0.8, -0.2, -0.6], fpL: -50, fpR: -65 },
-  { fL: [28, -68, 12], fR: [44, -34, 12], hL: [-56, -58, 42], hR: [-48, -24, 48] });
+  { fL: [38, -46, 12], fR: [44, -34, 12], hL: [-56, -58, 42], hR: [-48, -24, 48] });
 const a47 = mat({ base: [-33, -13], yaw: 190, pel: [0, 0, 24], pitch: 86, twist: 332, spine: -8, head: -22, kL: [0.1, 1, -0.6], kR: [0.2, -1, -0.3], fpL: -70, fpR: -50, eL: [-0.5, 0.7, 0.3], eR: [-0.5, -0.7, 0.5] },
   { fL: [16, -6, 12], fR: [10, 8, 18], hL: [-80, -30, 8], hR: [-84, 6, 9] });
-const b47 = mat({ ...XT_B, base: [-1, -35], yaw: 182, pel: [0, 0, 46], pitch: 70, head: -32, fpL: -50 }, { fL: [22, -60, 12], fR: [46, -36, 11] });
+const b47 = mat({ ...XT_B, base: [-1, -35], yaw: 182, pel: [0, 0, 46], pitch: 70, head: -32, fpL: -50 }, { fL: [38, -46, 12], fR: [44, -34, 11] });
 // up to the base with B on the hip
 const a52 = xtA({ base: [-25, -3], yaw: 181, pel: [0, 0, 41], pitch: 86, head: -26 }, { fL: [15, -11, 11], hL: [-80, -24, 8], hR: [-80, 20, 8] });
-const b53 = xtB({ base: [7, -25], yaw: 170, pel: [0, 0, 52], pitch: 64, fpL: -20 }, { fL: [0, -52, 13], fR: [44, -29, 11] });
-// A tries to push back into him and stand; B drops his weight and holds him down
-const a60 = xtA({ base: [-20, 0], pel: [0, 0, 47], pitch: 80, spine: 2, head: -14 }, { hL: [-74, -22, 8], hR: [-74, 22, 8] });
-const b60 = xtB({ base: [7, -20], pel: [0, 0, 56], pitch: 60, head: -34 });
+const b53 = xtB({ base: [7, -25], yaw: 170, pel: [0, 0, 52], pitch: 64, fpL: -20 });
 
 export default single({
-  id: 'MidGutFail', name: 'Mid gut wrench, fail', side: 'R', from: 'GUT', to: 'TOP (A bottom)',
+  id: 'MidGutFail', name: 'Mid gut wrench, fail', side: 'R', from: 'GUT', to: 'TOP (A bottom)',
   branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
     ...Base.setup,
@@ -83,7 +82,6 @@ export default single({
     [47, a47, b47],
     [52, a52, null],
     [53, null, b53],
-    [60, a60, b60],
     [68, XT_A, XT_B, { ease: 'out', reseat: true }],
   ],
   marks: [[boundary, 'Defense', 'branch'], [19, 'Lock slips', 'event'], [23, 'Break', 'event'], [36, 'Exposure', 'event'], [53, 'Control', 'event']],

@@ -1,9 +1,11 @@
 // Cross throat to pinfall (right), a legal pressing hold, not a choke: A crawls up, slides the right forearm under B's
 // jaw line toward the far shoulder and takes the near hip with the left hand; B tucks the chin and fights the wrist.
-// A levers head and far shoulder back, lifts the hip, runs the feet round as B goes over, rides the bridge and holds the fall.
+// A levers head and far shoulder back, lifts the hip, runs the feet round as B goes over and holds the fall.
 // Defense: B keeps the chin tucked so there is no lever, bridges up off the far hand and turns the hips back down.
+// Calmed 2026-12-03: no bridge on the back and no extra settle key before the fall in the Success, no head bob of B in
+// the setup (see CALM of tools/dsl.mjs).
 import { move, D, O } from '../../tools/dsl.mjs';
-import { KA, KB, PA, PB, PIN_A, PIN_B, BRIDGE_A, BRIDGE_B } from '../../tools/poses_base.mjs';
+import { KA, KB, PA, PB, PIN_A, PIN_B, BRIDGE_A } from '../../tools/poses_base.mjs';
 import { M, mix, step, KA_FL, KA_FR, PA_FL, PA_FR, LEGS } from './poses.mjs';
 
 // the wrist rides round the jaw line as the chest turns (pair-space offsets from the neck)
@@ -34,7 +36,6 @@ export default move({
     // B tucks the chin and pulls both elbows in
     [6, null, D(KB, { head: 14, ...TIGHT, fL: [-74, 24, 12], fR: [-74, -24, 12] })],
     [9, M(KA, { base: [10, 19], pel: [0, 0, 37], pitch: 78, hR: THROAT([6, -6, -7]), eR: [0.6, 0.6, -0.5], kR: [0.3, 1, 0.1] }, { fL: step(KA_FL, C_FL, 7), fR: C_FR }), null],
-    [11, null, D(KB, { head: 18, hyaw: -6, hL: [41, 23, 9], eL: [-1, 0.3, 0.2], hR: [58, -14, 10], eR: [-0.5, -1, 0.8], ...WIDE })],
     // boundary: forearm under the jaw line, left hand on the near hip, the chin is just starting to come up
     [13, A0, B0, { easeA: 'in' }],
   ],
@@ -56,12 +57,12 @@ export default move({
     [35, M(mix(A3, AB, 0.7), { hL: NEAR_NECK, hR: TOP_HIP, eR: null }, { fL: R_FL, fR: step(R_FR, PA_FR) }), null],
     [37, null, D(KB, { base: [4, 0], pel: [0, 0, 17], pitch: 85, twist: 150, spine: -4, head: -8, hyaw: 0, hL: [44, -38, 16], eL: [-0.4, -1, 0], hR: [44, 30, 18], eR: [-1, 0.6, 0.2], ...LEGS.over })],
     [38, M(mix(A3, AB, 0.9), { hL: NEAR_NECK, hR: TOP_HIP, eR: null }, { fL: step(R_FL, PA_FL), fR: PA_FR }), null],
-    // B bridges the moment the back touches; A sprawls and rides it down
-    [41, D(AB, { hL: NEAR_NECK, hR: NEAR_LEG }), D(BRIDGE_B, { hL: [44, -40, 20], hR: [46, 32, 26] }), { easeB: 'out' }],
-    [45, D(PA, { pel: [2, 0, 32], pitch: 80, head: -24, hL: NEAR_NECK, hR: NEAR_LEG }), D(PB, { pel: [0, 0, 23], twist: 170, spine: -14, head: -10, hL: [50, -52, 16], hR: [50, 44, 20] })],
+    // the back comes down; A plants the left foot and settles chest to chest
+    [43, D(PA, { pel: [2, 0, 32], pitch: 80, head: -24, hL: NEAR_NECK, hR: NEAR_LEG }), null],
     // the fall: chest on chest, both shoulders down; then A eases off into the near-fall ride, where Near-Pin goes on (the
     // last key is the game's NEARFALL since 2026-12-01; it was PIN_A / PIN_B, 9 cm and 3 cm off at the pelvis)
-    [48, D(PIN_A, { hL: NEAR_NECK, hR: NEAR_LEG }), PIN_B, { ease: 'out' }],
+    [48, D(PIN_A, { hL: NEAR_NECK, hR: NEAR_LEG }), null, { ease: 'out' }],
+    [49, null, PIN_B, { easeB: 'in' }],
     [62, PA, PB, { ease: 'inout' }],
   ],
   defense: [

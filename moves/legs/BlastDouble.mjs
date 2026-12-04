@@ -2,11 +2,13 @@
 // them and blasts through both legs with no knee down, head outside the hip, arms locked under the buttocks. B is
 // lifted off his feet, tipped over the shoulder to his back and A lands on top, sliding up across the chest (NEARFALL).
 // Defense: B throws both legs back, drops his hips on the shoulders and crossfaces; A is flattened under a front headlock.
+// Calmed 2026-12-03 (the defense settles in one key into the front headlock and holds; see CALM of tools/dsl.mjs).
+// The setup is shared with moves/br_scraps/BlastDoubleScrap.mjs and BlastDoubleScrapStalemate.mjs: change them together.
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NA, NB, PA, PB, state } from '../../tools/poses_base.mjs';
-import { W, toW, UNDER_POST, UNDER_REACH1, UNDER_REACH, nearGrip } from './poses.mjs';
+import { W, toW, UNDER_POST, UNDER_REACH, nearGrip } from './poses.mjs';
 
-const [FHA, FHB] = state('FRONTHEAD', true), fha = toW(FHA), fhb = toW(FHB), pa = toW(PA), pb = toW(PB);
+const [FHA, FHB] = state('FRONTHEAD', true), pa = toW(PA), pb = toW(PB);
 const AL0 = [-54, 17], AR0 = [-84, -17], BR0 = [84, 17];
 const AL = [-12, 36];                                                // A's lead foot after the penetration step
 const BL = [18, -27], BR = [54, 7];                                   // B's feet after he has stepped in
@@ -58,8 +60,7 @@ export default move({
     // (A's hands are free until the last key and B's grips a hair off FA's, so the clip ends exactly on the game's
     // FRONTHEAD with the roles exchanged: see UNDER_REACH in poses.mjs; 2026-12-01)
     [20, W({ at: [-34, 16, 41], yaw: -3, pitch: 80, spine: 8, head: -10, hyaw: 20, wfL: [-70, 26, 12], wfR: [-80, -4, 12], fpL: -70, fpR: -70, kL: [1, 0.2, -0.8], kR: [1, -0.2, -0.8], ...UNDER_POST }), null],
-    [24, W({ ...fha, at: [-44, 8, 44], wfL: [-80, 22, 11], wfR: [-84, -8, 11], ...UNDER_REACH1 }), nearGrip(W({ ...fhb, at: [60, -2, 56], wfL: [96, -26, 13], wfR: [100, 26, 13] }))],
-    [29, W({ ...fha, at: [-50, 2, 46], ...UNDER_REACH }), nearGrip(W({ ...fhb, at: [63, 0, 57] }))],
+    [28, D(FHA, UNDER_REACH), nearGrip(FHB), { ease: 'inout' }],
     [34, FHA, FHB, { ease: 'out' }],
   ],
   marks: { setup: [[8, 'Post'], [11, 'Level change']], success: [[16, 'Hit'], [20, 'Lift'], [28, 'Mat']], defense: [[15, 'Sprawl'], [19, 'Hips down']] },

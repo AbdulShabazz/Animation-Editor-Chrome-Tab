@@ -42,9 +42,9 @@
    "track": "Windows"
   },
   {
-   "name": "StepOver",
+   "name": "Spin",
    "type": "notify",
-   "time": 0.333333,
+   "time": 0.266667,
    "duration": 0,
    "track": "Events"
   },
@@ -54,6 +54,13 @@
    "time": 0.4,
    "duration": 0.6,
    "track": "Windows"
+  },
+  {
+   "name": "Up",
+   "type": "notify",
+   "time": 0.666667,
+   "duration": 0,
+   "track": "Events"
   },
   {
    "name": "Phase_FollowThrough",
@@ -143,11 +150,18 @@
    ],
    "markers": [
     {
-     "name": "Step over",
+     "name": "Spin",
      "kind": "marker",
-     "frame": 20,
-     "sourceFrame": 20,
-     "time": 0.3333
+     "frame": 16,
+     "sourceFrame": 16,
+     "time": 0.2667
+    },
+    {
+     "name": "Up",
+     "kind": "marker",
+     "frame": 40,
+     "sourceFrame": 40,
+     "time": 0.6667
     },
     {
      "name": "Follow-through",
@@ -322,22 +336,6 @@
      "holdsOrientation": false
     },
     {
-     "name": "Foot lock: Left foot",
-     "curveName": "foot_l_Foot_lock_Left_foot",
-     "type": "pin",
-     "character": "A",
-     "effector": "foot_l",
-     "targetCharacter": null,
-     "targetBone": null,
-     "startFrame": 10,
-     "endFrame": 20,
-     "startTime": 0.1667,
-     "endTime": 0.3333,
-     "easeInFrames": 4,
-     "easeOutFrames": 4,
-     "holdsOrientation": true
-    },
-    {
      "name": "Foot lock: Right foot",
      "curveName": "foot_r_Foot_lock_Right_foot",
      "type": "pin",
@@ -345,41 +343,9 @@
      "effector": "foot_r",
      "targetCharacter": null,
      "targetBone": null,
-     "startFrame": 22,
-     "endFrame": 32,
-     "startTime": 0.3667,
-     "endTime": 0.5333,
-     "easeInFrames": 4,
-     "easeOutFrames": 4,
-     "holdsOrientation": true
-    },
-    {
-     "name": "Foot lock: Left foot",
-     "curveName": "foot_l_Foot_lock_Left_foot",
-     "type": "pin",
-     "character": "A",
-     "effector": "foot_l",
-     "targetCharacter": null,
-     "targetBone": null,
-     "startFrame": 34,
-     "endFrame": 46,
-     "startTime": 0.5667,
-     "endTime": 0.7667,
-     "easeInFrames": 4,
-     "easeOutFrames": 4,
-     "holdsOrientation": true
-    },
-    {
-     "name": "Foot lock: Right foot",
-     "curveName": "foot_r_Foot_lock_Right_foot",
-     "type": "pin",
-     "character": "A",
-     "effector": "foot_r",
-     "targetCharacter": null,
-     "targetBone": null,
-     "startFrame": 48,
+     "startFrame": 44,
      "endFrame": 60,
-     "startTime": 0.8,
+     "startTime": 0.7333,
      "endTime": 1,
      "easeInFrames": 4,
      "easeOutFrames": 4,
@@ -393,9 +359,25 @@
      "effector": "foot_l",
      "targetCharacter": null,
      "targetBone": null,
-     "startFrame": 66,
+     "startFrame": 52,
+     "endFrame": 60,
+     "startTime": 0.8667,
+     "endTime": 1,
+     "easeInFrames": 4,
+     "easeOutFrames": 4,
+     "holdsOrientation": true
+    },
+    {
+     "name": "Foot lock: Left foot",
+     "curveName": "foot_l_Foot_lock_Left_foot",
+     "type": "pin",
+     "character": "A",
+     "effector": "foot_l",
+     "targetCharacter": null,
+     "targetBone": null,
+     "startFrame": 70,
      "endFrame": 132,
-     "startTime": 1.1,
+     "startTime": 1.1667,
      "endTime": 2.2,
      "easeInFrames": 4,
      "easeOutFrames": 4,
@@ -420,7 +402,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7snw8it",
+     "id": "ntfmx7xveos1af",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -438,7 +420,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7snw8ww",
+     "id": "ntfmx7xveoy1ai",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -460,25 +442,25 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7snw94y",
-     "name": "StepOver",
+     "id": "ntfmx7xvep51ak",
+     "name": "Spin",
      "type": "notify",
-     "time": 0.333333,
+     "time": 0.266667,
      "duration": 0,
-     "frame": 20,
+     "frame": 16,
      "durationFrames": 0,
-     "sourceFrame": 20,
+     "sourceFrame": 16,
      "sourceDurationFrames": 0,
      "track": "Events",
      "class": "",
      "payload": {
-      "label": "Step over"
+      "label": "Spin"
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7snw91x",
+     "id": "ntfmx7xvep01aj",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.4,
@@ -500,7 +482,25 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7snw8mu",
+     "id": "ntfmx7xvep81al",
+     "name": "Up",
+     "type": "notify",
+     "time": 0.666667,
+     "duration": 0,
+     "frame": 40,
+     "durationFrames": 0,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Up"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx7xveou1ag",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 1,
@@ -518,7 +518,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7snw8pv",
+     "id": "ntfmx7xveow1ah",
      "name": "Branch",
      "type": "notify",
      "time": 1,
@@ -537,7 +537,7 @@
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7snw97z",
+     "id": "ntfmx7xvepb1am",
      "name": "ArmsRound",
      "type": "notify",
      "time": 1,
@@ -555,7 +555,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7snw9b10",
+     "id": "ntfmx7xvepe1an",
      "name": "Lock",
      "type": "notify",
      "time": 1.2,
@@ -573,7 +573,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7snw9e11",
+     "id": "ntfmx7xveph1ao",
      "name": "HeadBuried",
      "type": "notify",
      "time": 1.466667,
@@ -591,7 +591,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7snw9h12",
+     "id": "ntfmx7xvepk1ap",
      "name": "Lift",
      "type": "notify",
      "time": 1.733333,
@@ -609,7 +609,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7snw9l13",
+     "id": "ntfmx7xvepn1aq",
      "name": "Heavy",
      "type": "notify",
      "time": 2,
@@ -627,7 +627,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7snw9p14",
+     "id": "ntfmx7xvepr1ar",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.233333,
@@ -671,7 +671,8 @@
     }
    },
    "validation": {
-    "mat": 12,
+    "mat": 11,
+    "intersect": 4,
     "limit": 1
    },
    "retimed": false,
@@ -707,11 +708,18 @@
    ],
    "markers": [
     {
-     "name": "Step over",
+     "name": "Spin",
      "kind": "marker",
-     "frame": 20,
-     "sourceFrame": 20,
-     "time": 0.3333
+     "frame": 16,
+     "sourceFrame": 16,
+     "time": 0.2667
+    },
+    {
+     "name": "Up",
+     "kind": "marker",
+     "frame": 40,
+     "sourceFrame": 40,
+     "time": 0.6667
     },
     {
      "name": "Follow-through",
@@ -886,22 +894,6 @@
      "holdsOrientation": false
     },
     {
-     "name": "Foot lock: Left foot",
-     "curveName": "foot_l_Foot_lock_Left_foot",
-     "type": "pin",
-     "character": "A",
-     "effector": "foot_l",
-     "targetCharacter": null,
-     "targetBone": null,
-     "startFrame": 10,
-     "endFrame": 20,
-     "startTime": 0.1667,
-     "endTime": 0.3333,
-     "easeInFrames": 4,
-     "easeOutFrames": 4,
-     "holdsOrientation": true
-    },
-    {
      "name": "Foot lock: Right foot",
      "curveName": "foot_r_Foot_lock_Right_foot",
      "type": "pin",
@@ -909,41 +901,9 @@
      "effector": "foot_r",
      "targetCharacter": null,
      "targetBone": null,
-     "startFrame": 22,
-     "endFrame": 32,
-     "startTime": 0.3667,
-     "endTime": 0.5333,
-     "easeInFrames": 4,
-     "easeOutFrames": 4,
-     "holdsOrientation": true
-    },
-    {
-     "name": "Foot lock: Left foot",
-     "curveName": "foot_l_Foot_lock_Left_foot",
-     "type": "pin",
-     "character": "A",
-     "effector": "foot_l",
-     "targetCharacter": null,
-     "targetBone": null,
-     "startFrame": 34,
-     "endFrame": 46,
-     "startTime": 0.5667,
-     "endTime": 0.7667,
-     "easeInFrames": 4,
-     "easeOutFrames": 4,
-     "holdsOrientation": true
-    },
-    {
-     "name": "Foot lock: Right foot",
-     "curveName": "foot_r_Foot_lock_Right_foot",
-     "type": "pin",
-     "character": "A",
-     "effector": "foot_r",
-     "targetCharacter": null,
-     "targetBone": null,
-     "startFrame": 48,
+     "startFrame": 44,
      "endFrame": 60,
-     "startTime": 0.8,
+     "startTime": 0.7333,
      "endTime": 1,
      "easeInFrames": 4,
      "easeOutFrames": 4,
@@ -957,9 +917,25 @@
      "effector": "foot_l",
      "targetCharacter": null,
      "targetBone": null,
-     "startFrame": 66,
+     "startFrame": 52,
+     "endFrame": 60,
+     "startTime": 0.8667,
+     "endTime": 1,
+     "easeInFrames": 4,
+     "easeOutFrames": 4,
+     "holdsOrientation": true
+    },
+    {
+     "name": "Foot lock: Left foot",
+     "curveName": "foot_l_Foot_lock_Left_foot",
+     "type": "pin",
+     "character": "A",
+     "effector": "foot_l",
+     "targetCharacter": null,
+     "targetBone": null,
+     "startFrame": 70,
      "endFrame": 132,
-     "startTime": 1.1,
+     "startTime": 1.1667,
      "endTime": 2.2,
      "easeInFrames": 4,
      "easeOutFrames": 4,
@@ -984,7 +960,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7snwbjt",
+     "id": "ntfmx7xvkxf176",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -1002,7 +978,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7snwbvw",
+     "id": "ntfmx7xvkxn179",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -1024,25 +1000,25 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7snwc2y",
-     "name": "StepOver",
+     "id": "ntfmx7xvkxs17b",
+     "name": "Spin",
      "type": "notify",
-     "time": 0.333333,
+     "time": 0.266667,
      "duration": 0,
-     "frame": 20,
+     "frame": 16,
      "durationFrames": 0,
-     "sourceFrame": 20,
+     "sourceFrame": 16,
      "sourceDurationFrames": 0,
      "track": "Events",
      "class": "",
      "payload": {
-      "label": "Step over"
+      "label": "Spin"
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7snwbzx",
+     "id": "ntfmx7xvkxp17a",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.4,
@@ -1064,7 +1040,25 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7snwbmu",
+     "id": "ntfmx7xvkxu17c",
+     "name": "Up",
+     "type": "notify",
+     "time": 0.666667,
+     "duration": 0,
+     "frame": 40,
+     "durationFrames": 0,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Up"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx7xvkxi177",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 1,
@@ -1082,7 +1076,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7snwbov",
+     "id": "ntfmx7xvkxk178",
      "name": "Branch",
      "type": "notify",
      "time": 1,
@@ -1101,7 +1095,7 @@
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7snwc5z",
+     "id": "ntfmx7xvkxx17d",
      "name": "ArmsRound",
      "type": "notify",
      "time": 1,
@@ -1119,7 +1113,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7snwc810",
+     "id": "ntfmx7xvkxz17e",
      "name": "Lock",
      "type": "notify",
      "time": 1.2,
@@ -1137,7 +1131,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7snwcb11",
+     "id": "ntfmx7xvky117f",
      "name": "HeadBuried",
      "type": "notify",
      "time": 1.466667,
@@ -1155,7 +1149,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7snwce12",
+     "id": "ntfmx7xvky317g",
      "name": "Lift",
      "type": "notify",
      "time": 1.733333,
@@ -1173,7 +1167,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7snwch13",
+     "id": "ntfmx7xvky817h",
      "name": "Heavy",
      "type": "notify",
      "time": 2,
@@ -1191,7 +1185,7 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7snwck14",
+     "id": "ntfmx7xvkya17i",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.233333,
@@ -1235,8 +1229,8 @@
     }
    },
    "validation": {
-    "mat": 10,
-    "intersect": 2,
+    "mat": 9,
+    "intersect": 6,
     "limit": 1
    },
    "retimed": false,

@@ -2,9 +2,11 @@
 // rising) B pushes on the belly and comes up, A sags on the head and snaps him back down, lets go of the elbow and
 // swims the left arm for B's right armpit while the right arm slides down the far side of the neck.
 // Follow-through: the hands meet under the chest and the lock shuts with B's arm outside; A throws the legs back and
-// drops the chest on the shoulders, B's left knee goes back to the mat and he fights the locking wrist (CHANCERY_LOCK).
+// drops the chest on the shoulders, B's left knee goes back to the mat and he holds the locking wrist (CHANCERY_LOCK).
 // Defense: B pummels the right arm up through the gap and out, takes the hips and pulls his knees under; A's left arm
 // is shut out and posts on the shoulder, he is stood up with nothing but the head (CHANCERY_NOLOCK).
+// Calmed 2026-12-03 (no pushing up and squeezing back down in the lock, no second
+// try for the lock in the defense: one settle, then the hold; see CALM of tools/dsl.mjs).
 import { move, O } from '../../tools/dsl.mjs';
 import { V, up, CS_A, CS_B, csa, csb, CL_A, CL_B, cla, clb, CN_A, CN_B, cna, cnb } from './poses.mjs';
 
@@ -33,24 +35,18 @@ export default move({
     [10, null, V(csb, 46, 2, 176, 46, 61, { head: 0 })],
     // the left hand lets go of the elbow and goes round the outside of the arm
     [13, V(csa, -30, 35, -22, 59, 51, { hL: [10, 46, 60] }), null],
-    [14, null, V(csb, 46, 2, 176, 48, 57, { head: -6 })],
+    [14, null, V(csb, 46, 2, 176, 48, 57, { head: -3 })],          // the right hand stays on the belly until it pummels
     [18, A18, B18, { easeA: 'in' }],
   ],
   success: [
     // the hands meet under the chest: the lock is shut with B's right arm outside
     [21, V(csa, -30, 33, -18, 59, 52, { hR: LOCK_R, hL: LOCK_L, eR: null, eRw: [-0.6, -0.8, 0], eL: [0, 1, -0.2] }), null, { ease: 'out' }],
     [23, null, V(csb, 46, 2, 177, 47, 60, { head: -2, hR: B_HIP })],
-    // A throws the legs back, right then left, and drops the chest on the shoulders
+    // A throws the legs back, right then left, and drops the chest on the shoulders; B's knee goes back to the mat
     [27, V(cla, -30, 32, -16, 57, 54, { hR: LOCK_R, hL: LOCK_L, fL: csa.fL, fR: up(csa.fR, cla.fR, 22) }), V(csb, 46, 2, 177, 46, 64, { head: 0, hR: B_HIP, hL: B_ARM, fL: up(csb.fL, clb.fL, 20), fpL: -40 })],
     [31, V(cla, -30, 31, -15, 55, 56, { hR: LOCK_R, hL: LOCK_L, fL: up(csa.fL, cla.fL, 22) }), V(clb, 46, 2, 178, 44, 70, { head: 2, hR: B_HIP, hL: B_ARM }), { ease: 'out' }],
-    [36, V(cla, -30, 30, -14, 56, 55, { hR: LOCK_R, hL: LOCK_L }), null],
-    // B pushes up against the weight and pulls at the arm; A squeezes him back down
-    [39, null, V(clb, 46, 2, 178, 46, 67, { head: -8, hR: B_HIP, hL: B_ARM })],
-    [43, V(cla, -30, 30, -14, 57, 54, { hR: LOCK_R, hL: LOCK_L }), null],
-    [47, null, V(clb, 46, 2, 178, 44, 72, { head: 2, hR: B_HIP, hL: B_ARM })],
-    [50, V(cla, -30, 30, -14, 53, 57, { hR: LOCK_R, hL: LOCK_L }), null],
-    [56, null, V(clb, 46, 2, 178, 46, 68, { head: -4, hR: B_HIP, hL: B_ARM })],
-    [59, V(cla, -30, 30, -14, 55, 55, { hR: LOCK_R, hL: LOCK_L }), null],
+    // the left foot lands and the lock is settled; then the hold
+    [36, V(cla, -30, 30, -14, 54, 56, { hR: LOCK_R, hL: LOCK_L }), null],
     [68, CL_A, CL_B, { ease: 'out' }],
   ],
   defense: [
@@ -65,14 +61,9 @@ export default move({
     [31, V(cna, -33, 26, -15, 63, 36, { hR: HEAD, hL: POST, fL: csa.fL, fR: up(csa.fR, cna.fR, 22) }), null],
     [35, null, V(cnb, 46, 2, 178, 46, 55, { hR: HIP_R, hL: HIP_L })],
     [36, V(cna, -34, 23, -12, 62, 36, { hR: HEAD, hL: POST, fL: up(csa.fL, cna.fL, 22) }), null],
-    // A sags the hips back to get the lock again, B's grip pulls them in: nothing for either
-    [41, V(cna, -35, 22, -12, 59, 41, { hR: HEAD, hL: POST }), null],
-    [43, null, V(cnb, 46, 2, 178, 46, 56, { head: -2, hR: HIP_R, hL: HIP_L })],
-    [49, V(cna, -33, 22, -12, 63, 32, { hR: HEAD, hL: POST }), null],
-    [51, null, V(cnb, 45, 2, 178, 48, 50, { head: -10, hR: HIP_R, hL: HIP_L })],
-    [57, V(cna, -34, 22, -12, 61, 36, { hR: HEAD, hL: POST }), null],
-    [59, null, V(cnb, 46, 2, 178, 46, 54, { hR: HIP_R, hL: HIP_L })],
+    // the left foot lands: nothing for either; then the hold
+    [40, V(cna, -34, 22, -12, 62, 34, { hR: HEAD, hL: POST }), null],
     [66, CN_A, CN_B, { ease: 'out' }],
   ],
-  marks: { setup: [[9, 'Snap', 'event']], success: [[21, 'Grip'], [31, 'Mat'], [50, 'Control']], defense: [[21, 'Break'], [25, 'Grip'], [36, 'Stand']] },
+  marks: { setup: [[9, 'Snap', 'event']], success: [[21, 'Grip'], [31, 'Mat'], [36, 'Control']], defense: [[21, 'Break'], [25, 'Grip'], [36, 'Stand']] },
 });

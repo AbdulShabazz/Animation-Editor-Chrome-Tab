@@ -4,6 +4,7 @@
 // straight through across his back before A can settle on the chest. Scramble: A, on his knees and pulled forward by
 // the arm, loses it and lunges after him; B comes out of the roll on his left side, back to A, and turns to his knees;
 // A dives onto the hips from the left side, locks the waist and covers as B builds his base (TOP).
+// Calmed 2026-12-03 (one settle into TOP: no second base key, no push-up against A's weight before the end).
 import { single, D, O } from '../../tools/dsl.mjs';
 import Base from '../throws/ArmSpin.mjs';
 import { lay, grip, mat, coverToTop, BASE_A, BASE_B } from './poses.mjs';
@@ -64,7 +65,6 @@ export default single({
          B33],
     // B is on his base and tries to crawl out; A locks the waist from the left side
     [38, D(BASE_A, { base: [-10, 20], yaw: -14 }), D(BASE_B, { base: [20, 0] }), { ease: 'out' }],
-    [42, BASE_A, BASE_B],
     ...coverToTop(46),
   ],
   marks: [[BOUNDARY, 'Scrap', 'branch'], [16, 'Lift', 'event'], [23, 'Mat', 'event'], [26, 'Exposure', 'event'], [38, 'Control', 'event']],

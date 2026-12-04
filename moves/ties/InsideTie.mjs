@@ -2,6 +2,7 @@
 // elbows as the foreheads meet, B's hands land outside on the shoulders. Follow-through: A steps in behind the forehead and
 // spreads the elbows, B's arms are opened and B gives ground. Defense: B circles one hand, then the other, down and back
 // inside to the biceps; A's hands are knocked outside onto the shoulders and A is the one pushed back.
+// Calmed 2026-12-03 (no rocking of the trunks as ground is given: the step back goes straight into the end position, then holds).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NA, NB } from '../../tools/poses_base.mjs';
 import { X, DX, IT_A, IT_B, OUTSIDE_TIE } from './poses.mjs';
@@ -29,12 +30,11 @@ export default move({
   success: [
     // A steps in behind the forehead and drives the elbows apart
     [16, DX(IT_A, { base: [-61, 0], pel: [0, 0, 72], pitch: 40, hR: IN_R, hL: IN_L }, { fL: [-50, 17, 21], fR: AR }), null, { ease: 'out' }],
-    [18, null, DX(IT_B, { base: [62, 0], pel: [0, 0, 74], pitch: 35, head: -24, eL: [0.1, 0.9, -0.3], eR: [0.1, -0.9, -0.3] }, { fL: BL, fR: BR })],
-    [22, DX(IT_A, { base: [-58, 0], pel: [0, 0, 73], pitch: 40, hR: IN_R, hL: IN_L }), null],
-    // B's arms are open and B has to give ground
-    [24, null, DX(IT_B, { base: [64, 0], pel: [0, 0, 76], pitch: 30, spine: 22, head: -24 }, { fL: BL, fR: [88, 17, 21] })],
-    [30, DX(IT_A, { base: [-59, 0], pel: [0, 0, 74], pitch: 37, hR: IN_R, hL: IN_L }), null],
-    [31, null, DX(IT_B, { base: [63, 0], pel: [0, 0, 75], pitch: 33, eL: [0.1, 0.9, -0.2], eR: [0.1, -0.9, -0.2] })],
+    [18, null, DX(IT_B, { base: [62, 0], pel: [0, 0, 74], pitch: 37, head: -26, eL: [0.1, 0.9, -0.3], eR: [0.1, -0.9, -0.3] }, { fL: BL, fR: BR })],
+    // A settles into the tie; B's arms are open and B gives ground with one step of the trail foot, then both hold
+    [22, D(IT_A, { hR: IN_R, hL: IN_L }), null, { ease: 'inout' }],
+    [24, null, DX(IT_B, {}, { fL: BL, fR: [88, 17, 21] })],
+    [30, null, IT_B, { ease: 'inout' }],
     [38, D(IT_A, { hR: IN_R, hL: IN_L }), IT_B, { ease: 'out' }],
   ],
   defense: [
@@ -47,8 +47,8 @@ export default move({
     [23, null, DX(B12, { base: [61, 0], pel: [0, 0, 72], pitch: 40, hL: OT_B.hL, hR: OT_B.hR, eL: [0.2, 0.3, -1], eR: [0.2, -0.3, -1] }, { fL: BL, fR: BR }), { ease: 'out' }],
     [24, DX(A12, { base: [-62, 0], pel: [0, 0, 74], pitch: 35, hR: OT_A.hR, hL: OT_A.hL, eR: [0.1, -1, 0.1], eL: [0.1, 1, 0.1] }, { fL: AL, fR: AR }), null],
     // B steps in and spreads; A gives ground
-    [28, null, DX(OT_B, { base: [59, 0], pel: [0, 0, 72], pitch: 40 }, { fL: [50, -17, 21], fR: BR })],
-    [30, DX(OT_A, { base: [-64, 0], pel: [0, 0, 76], pitch: 30, spine: 22, head: -24 }, { fL: AL, fR: [-88, -17, 21] }), null],
+    [28, null, DX(OT_B, { pel: [0, 0, 72], pitch: 40 }, { fL: [50, -17, 21], fR: BR })],
+    [30, DX(OT_A, {}, { fL: AL, fR: [-88, -17, 21] }), null],
     [36, OT_A, OT_B, { ease: 'out' }],
   ],
   marks: { setup: [[8, 'Inside']], success: [[22, 'Arms opened']], defense: [[19, 'B left hand inside'], [23, 'B both inside']] },

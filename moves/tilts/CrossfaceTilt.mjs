@@ -2,8 +2,10 @@
 // drives the left forearm across the face to the far shoulder and takes the near leg above the knee with the right hand.
 // Follow-through: A backs the hips out and pulls; B is tilted toward A onto the back and A covers chest to chest (near fall).
 // Defense: B turns the head into the crossface, peels the hand with the far hand and comes back to a base; A returns to the ride.
+// Calmed 2026-12-03 (no bridge and turn of B after the exposure, one settle key into NEARFALL; one settle key each into TOP
+// in the Defense; see CALM of tools/dsl.mjs).
 import { move, P, D, O } from '../../tools/dsl.mjs';
-import { OA, OB, PA, PB, BRIDGE_A } from '../../tools/poses_base.mjs';
+import { OA, OB, PA, PB } from '../../tools/poses_base.mjs';
 import { DW } from './poses.mjs';
 
 const GRIP_HEAD = O('neck_01', [4, 3, 7], { name: 'Left hand on the back of the head' });
@@ -45,9 +47,8 @@ export default move({
       fpL: -30, fpR: -30, fyL: -90, fyR: -90, kL: [0.5, -0.8, 0.3], kR: [0.3, -0.5, 0.8] }), { whL: [46, 26, 12], whR: [50, -20, 44], wfL: [-26, -6, 13], wfR: [-40, -14, 30] })],
     [31, D(PA, { pel: [-4, 0, 36], pitch: 72 }), null],
     [32, null, D(PB, { base: [2, 0], pel: [0, 0, 20], twist: -152, spine: -8, head: 0, hL: [52, -30, 34], hR: [50, 40, 22], fL: [-40, -10, 22], fR: [-44, 24, 14] }), { ease: 'out' }],
-    // B bridges and turns; A settles the weight chest to chest
-    [37, null, D(PB, { pel: [0, 0, 26], twist: 168, spine: -22, head: -16, hL: [54, -38, 30], hR: [50, 32, 34] })],
-    [38, BRIDGE_A, null],
+    // A settles the weight chest to chest and holds the near fall
+    [39, PA, PB, { ease: 'inout' }],
     [44, PA, PB, { ease: 'out', reseat: true }],
   ],
   defense: [
@@ -57,10 +58,10 @@ export default move({
     // the hand is peeled off and thrown forward; B's knees come back under
     [23, null, D(OB, { pel: [-2, 0, 45], head: -38, hyaw: 10, hL: [60, 22, 8], hR: [60, -16, 26] })],
     [24, DW(D(XF_A, { base: [34, 60], yaw: -70, pel: [0, 0, 50], pitch: 58, eL: null, hR: [40, -12, 44] }), { whL: [86, 14, 34] }), null],
-    [28, null, D(OB, { pel: [0, 0, 46], head: -36, hR: [62, -24, 8] })],
-    // A scrambles back behind the hips to the ride
+    [28, null, OB, { ease: 'inout' }],
+    // A scrambles back behind the hips and settles into the ride
     [29, DW(D(OA, { base: [12, 38], yaw: -40, pel: [0, 0, 54], pitch: 60, hL: [40, 14, 60], hR: WAIST, fpL: -20 }), { wfL: [26, 70, 20], wfR: [-22, 48, 11] }), null],
-    [34, D(OA, { base: [-2, 24], yaw: -20, pel: [0, 0, 54], hL: O('upperarm_l', [4, 2, -14], { blendIn: 2 }) }), null],
+    [34, OA, null, { ease: 'inout' }],
     [39, OA, OB, { ease: 'out' }],
   ],
   marks: { setup: [[9, 'Head stuffed'], [13, 'Crossface']], success: [[19, 'Pull'], [32, 'Back exposed']], defense: [[18, 'Head turned in'], [23, 'Hand peeled']] },

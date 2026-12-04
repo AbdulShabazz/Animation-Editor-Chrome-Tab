@@ -1,38 +1,35 @@
 // "Stalemate" on the mat. From FRONTHEAD: A holds the front headlock, B is on hands and knees with the hands on A's
-// legs; A sinks the weight, B circles under it, nothing moves. The whistle: both stop, A lets go of the head and of the
-// arm, hinges up off B and backs away two steps. B lets go of the legs, pushes off the mat to a kneel, steps the left
-// foot up, stands and backs away. Ends on STAND_OUT (frame 0 of StartNeutral).
+// legs; nothing moves. The whistle: both stop, A lets go of the head and of the arm, hinges up off B and backs away two
+// steps. B lets go of the legs, pushes off the mat to a kneel, steps the left foot up, stands and backs away. Ends on
+// STAND_OUT (frame 0 of StartNeutral).
+// Calmed 2026-12-03 (no sinking of the weight and no circling under it before the whistle, no waiting with the hands
+// on the hips and breathing; one settle onto the mark).
 import { single, D } from '../../tools/dsl.mjs';
 import { FA, FB, FB0 } from '../../tools/poses_base.mjs';
 import { stand, walk, pair, footOf, flatOf, heelUp } from '../starts/poses.mjs';
 import { STAND_OUT_A, STAND_OUT_B } from './_stand.mjs';
-import { outA, outB, back, hips, hw, FREE } from './_b.mjs';
+import { back, hw, FREE } from './_b.mjs';
 
 // ---------------------------------------------------------------- A (top)
-// sprawled feet of FA (heels up 40 degrees) and the flat ankles they come down to (the balls stay where they are)
-const AL = footOf(FA, 'L'), AR = footOf(FA, 'R');
+// flat ankles the sprawled feet of FA come down to (the balls stay where they are)
 const AL0 = [-106.45, 24.2, 14, 12], AR0 = [-112.45, -24.2, 14, -12];
 const a = { at: [-109, 0], yaw: 0, L: AL0, R: AR0, f: 45 };
 const A = [
   [0, FA],
-  [5, D(FA, { pel: [1, 0, 56.5], pitch: 68, spine: 24, head: -36 })],                           // sinks the weight
-  [10, D(FA, { pel: [-1, 1.5, 58.5], pitch: 65, stw: -4 })],
-  [13, D(FA, { head: -34 })],                                                                   // whistle (12)
-  [17, D(FA, { pel: [-2, 0, 59.5], pitch: 63, spine: 18, head: -26 })],                         // stops, head up
+  [17, D(FA, { pel: [-2, 0, 59.5], pitch: 63, spine: 18, head: -26 }), 'inout'],               // the whistle (12): stops, head up
   // lets go of the head and the arm: the hands come out beside B's head
   [22, D(FA, { pel: [-8, 0, 62], pitch: 56, spine: 16, head: -22, hL: [24, 27, 56], hR: [22, -27, 52], ...FREE })],
   // hinges back off B: hips back over the feet, heels coming down
   [29, stand({ at: [-92, 0], h: 72, pitch: 46, spine: 14, head: -16, L: heelUp(AL0, 18), R: heelUp(AR0, 18), kL: [1, 0.5, 0], kR: [1, -0.5, 0],
     hL: [20, 25, 66], hR: [18, -25, 62], ...FREE })],
   [37, stand({ at: [-104, 0], h: 83, pitch: 22, spine: 10, head: -10, L: AL0, R: AR0, hL: [14, 26, 84], hR: [12, -26, 82], ...FREE })],
-  [45, stand({ ...a, h: 88, pitch: 5, spine: 6, head: 2, hL: [6, 27, 92], hR: [5, -27, 91] })],  // up, looks down at B
+  [45, stand({ ...a, h: 88, pitch: 5, spine: 6, head: -2, hL: [6, 27, 92], hR: [5, -27, 91] })],  // up, looks down at B
   ...walk(a, back([
-    { foot: 'R', to: [-128, -11], footYaw: -8, n: 12, pose: { head: 2 } },
-    { foot: 'L', to: [-128, 11], footYaw: 8, n: 12, at: [-128, 0], pose: { head: 0, ...hips(88) }, midPose: { hL: [2, 23, 95], hR: [2, -23, 95] } },
+    { foot: 'R', to: [-128, -11], footYaw: -8, n: 12, pose: { head: -2 } },
+    { foot: 'L', to: [-128, 11], footYaw: 8, n: 12, at: [-128, 0], pose: { head: -3 } },
   ])),                                                                                          // a.f = 69
-  // waits with the hands on the hips, breathing, while B gets up
-  [76, stand({ ...outA(), at: [-128, 1], spine: 7, head: 0, ...hips() })],
-  [83, stand({ ...outA(), at: [-128, 0.5], spine: 3, head: -5, hL: [1, 23, 97], hR: [1, -23, 97] })],
+  // settles on the mark and waits there while B gets up
+  [76, STAND_OUT_A],
   [88, STAND_OUT_A],
 ];
 
@@ -45,10 +42,7 @@ const BLup = [60, -19, 14, 195];                                                
 const b = { at: [83, -3], yaw: 180, L: BLup, R: BR0, f: 57 };
 const B = [
   [0, FB0],
-  [5, D(FB0, { pel: [0, 3, 46], roll: 4, head: -4 })],                                          // circles under the weight
-  [10, D(FB0, { pel: [0, -2, 48], roll: -3, spine: 17 })],
-  [14, D(FB0, { head: -10 })],
-  [18, D(FB0, { spine: 10, head: -18 })],                                                       // stops
+  [18, D(FB0, { spine: 10, head: -18 }), 'inout'],                                              // stops
   // lets go of the legs: hands to the mat under the shoulders
   [23, D(FB, { pel: [0, 0, 45], pitch: 84, spine: 4, head: -16, hL: hw(fb, [10, -18, 8]), hR: hw(fb, [10, 18, 8]), ...FREE })],
   // pushes off the mat and back over the knees
@@ -64,7 +58,7 @@ const B = [
     hL: [26, 20, 62], hR: [12, -24, 66], ...FREE })],
   [57, stand({ ...b, h: 84, pitch: 8, spine: 6, head: -6, hL: [8, 26, 90], hR: [6, -26, 88] })],
   ...walk(b, back([
-    { foot: 'L', to: [128, -11], footYaw: 188, n: 13, pose: { head: -8 } },
+    { foot: 'L', to: [128, -11], footYaw: 188, n: 13, pose: { head: -6 } },
     { foot: 'R', to: [128, 11], footYaw: 172, n: 11, at: [128, 0] },
   ])),                                                                                          // b.f = 81
   [88, STAND_OUT_B],

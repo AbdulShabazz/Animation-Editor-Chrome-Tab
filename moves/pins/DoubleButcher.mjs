@@ -1,9 +1,12 @@
 // Double butcher (right-hand ride): A bars the near arm and peels the far wrist off the mat; B pulls the elbows in.
 // A drags the wrist across B's back, lifts both arms toward the head and runs the feet round: B's hips pile up over
-// the shoulders (the stack), he tips across the far shoulder to the back, bridges and is held in the near fall.
+// the shoulders (the stack), he tips across the far shoulder to the back and is held in the near fall.
 // Defense: B tears the wrist free, gets the hand to the mat, pulls the knees under and bases up to the referee's position.
+// Calmed 2026-12-03: no bridge on the back in the Success (B's feet come down and he turns flat; the 'Bridge' mark went
+// with it) and one settle key of A into the hold, no head bob of B in the setup, one key less for B's base-up in the Fail;
+// A's toes stay planted while he crawls up and while B tears free (see CALM of tools/dsl.mjs; at most three steps per clip).
 import { move, D, O } from '../../tools/dsl.mjs';
-import { KA, KB, PA, PB, OA, OB, BRIDGE_A, BRIDGE_B, BASE_A, BASE_B } from '../../tools/poses_base.mjs';
+import { KA, KB, PA, PB, OA, OB, BRIDGE_A, BASE_A, BASE_B } from '../../tools/poses_base.mjs';
 import { M, mix, step, KA_FL, KA_FR, PA_FL, PA_FR, LEGS } from './poses.mjs';
 
 const BAR = O('lowerarm_l', [0, -2, 3], { name: 'Left arm barring the near elbow' });
@@ -14,13 +17,14 @@ const TIGHT = { hL: [40, 22, 9], eL: [-1, 0.3, 0.2], hR: [40, -22, 9], eR: [-1, 
 const WIDE = { ...LEGS.prone, fL: [-72, 30, 12], fR: [-72, -30, 12] };
 const OUT_L = [-0.3, 1, 0.3], OUT_R = [-0.3, -1, 0.3];
 // A's toes after crawling up, the plants of the run round, and the feet of the referee's position
-const C_FL = [-36, 58, 12], C_FR = [-50, 22, 12];
+// (calm, 2026-12-03: the toes stay on the ride's plants while A crawls up; at most three steps per clip)
+const C_FL = KA_FL, C_FR = KA_FR;
 const R1_FR = [-36, 46, 12], R1_FL = [-12, 86, 12], R2_FR = [-8, 82, 12], R2_FL = [26, 106, 12];
 const OA_FL = [7, 48, 14], OA_FR = [-42, 25, 11];
 
 const A0 = M(KA, { base: [10, 14], yaw: -10, pel: [0, 0, 40], pitch: 72, spine: 12, head: -36, hL: BAR, hR: WRIST, eR: [0.3, -1, 0.2] }, { fL: C_FL, fR: C_FR });
 // A on the way round: high on the toes over the stacked hips, then sprawled across the chest
-const AD = D(A0, { base: [15, 15], pel: [0, 0, 44], pitch: 70, head: -32, kR: [0.4, 0.9, -0.2] });
+const AD = M(D(A0, { base: [11, 15], pel: [0, 0, 44], pitch: 70, head: -32, kR: [0.4, 0.9, -0.2] }), {}, { fL: C_FL, fR: C_FR });
 const A1 = D(A0, { base: [24, 42], yaw: -52, pel: [0, 0, 48], pitch: 68, spine: 10, head: -30, hL: PA.hL, hR: TOP_HIP, eR: null });
 const A2 = D(BRIDGE_A, { hL: PA.hL, hR: TOP_HIP });
 // B at the boundary: near hand on the back, far wrist peeled off the mat but the elbow still fighting
@@ -34,11 +38,11 @@ export default move({
   setup: [
     [0, KA, KB],
     // A crawls up; the left hand slips under the near elbow
-    [4, M(KA, { base: [3, 18], pel: [0, 0, 37], hL: O('lowerarm_l', [3, 4, 1]) }, { fL: KA_FL, fR: step(KA_FR, C_FR, 7) }), null, { ease: 'out' }],
+    [4, M(KA, { base: [3, 18], pel: [0, 0, 37], hL: O('lowerarm_l', [3, 4, 1]) }, { fL: KA_FL, fR: KA_FR }), null, { ease: 'out' }],
     [6, null, D(KB, { head: -26, ...TIGHT, fL: [-74, 26, 12], fR: [-74, -26, 12] })],
     // the bar goes in and the right hand finds the far wrist
-    [9, M(KA, { base: [8, 16], yaw: -11, pel: [0, 0, 38], pitch: 74, hL: BAR, hR: WRIST, eR: [0.3, -1, 0.2] }, { fL: step(KA_FL, C_FL, 7), fR: C_FR }), null],
-    [11, null, D(KB, { head: -30, hyaw: 15, hL: [36, 26, 18], eL: [-0.6, 0.8, 0.5], hR: [42, -24, 9], eR: [-1, -0.5, 0.2], ...WIDE })],
+    [9, M(KA, { base: [8, 16], yaw: -11, pel: [0, 0, 38], pitch: 74, hL: BAR, hR: WRIST, eR: [0.3, -1, 0.2] }, { fL: KA_FL, fR: KA_FR }), null],
+    [11, null, D(KB, { head: -25, hyaw: 15, hL: [36, 26, 18], eL: [-0.6, 0.8, 0.5], hR: [42, -24, 9], eR: [-1, -0.5, 0.2], ...WIDE })],
     // boundary: near arm barred, far wrist off the mat and starting across the back
     [14, A0, B0, { easeA: 'in' }],
   ],
@@ -65,25 +69,27 @@ export default move({
     [37, null, stack([9, 0], 28, 98, 150, { hL: [11, -11, 17], eL: [-0.4, -1, -0.2], hR: [10, -3, 12], eR: [-0.5, 1, -0.2], hyaw: -10, head: 16,
                      fL: [-30, -22, 36], fR: [-32, 16, 30], kL: [0.6, -0.2, 0.8], kR: [0.6, 0.2, 0.8], fyL: 170, fyR: 160, fpL: -20, fpR: -20 })],
     [38, M(mix(A1, A2, 0.9), {}, { fL: PA_FL, fR: PA_FR }), null],
-    // the feet come down and B bridges to drag the arms out; A sprawls and rides it
-    [42, D(A2, { hR: PA.hR }), D(BRIDGE_B, { hL: [18, -16, 22], eL: [-0.4, -1, -0.2], hR: [20, 10, 18], eR: [-0.4, 1, -0.2] }), { easeB: 'out' }],
-    [48, D(PA, { pel: [-2, 0, 34], pitch: 76 }), D(PB, { pel: [0, 0, 21], spine: -12, head: -8, hL: [38, -38, 14], hR: [38, 34, 16] })],
-    [54, PA, PB, { ease: 'out', reseat: true }],
+    // the feet come down and the arms come out from under him; A settles chest to chest and B is flat; then the hold
+    [43, null, D(PB, { pel: [0, 0, 18], twist: 160, head: 4, hL: [34, -30, 16], eL: [-0.4, -1, 0], hR: [30, 18, 14], eR: [-0.5, 1, 0] })],
+    [44, D(PA, { pel: [-2, 0, 34], pitch: 76 }), null],
+    [50, null, PB, { easeB: 'inout' }],
+    [54, PA, PB, { ease: 'inout', reseat: true }],
   ],
   defense: [
     // B tears the far wrist out of the grip and slaps the hand back on the mat
-    [18, D(A0, { base: [13, 15], pel: [0, 0, 42], pitch: 70, head: -32, hR: WAIST, eR: null }),
+    [18, M(D(A0, { base: [11, 15], pel: [0, 0, 42], pitch: 70, head: -32, hR: WAIST, eR: null }), {}, { fL: C_FL, fR: C_FR }),
          D(B0, { head: -32, hyaw: 0, hR: [56, -30, 9], eR: [-0.5, -1, 0.3] }), { easeB: 'out' }],
     // he pushes off it and pulls the knees under; the bar slides down to the elbow
-    [23, D(A0, { base: [2, 17], pel: [0, 0, 46], pitch: 68, head: -32, hL: O('lowerarm_l', [2, 0, 4]), hR: WAIST, eR: null }),
+    [23, M(D(A0, { base: [2, 17], pel: [0, 0, 46], pitch: 68, head: -32, hL: O('lowerarm_l', [2, 0, 4]), hR: WAIST, eR: null }), {}, { fL: C_FL, fR: C_FR }),
          D(BASE_B, { pel: [0, 0, 27], pitch: 88, roll: 6, head: -30, hL: [34, 24, 14], eL: [-0.8, 0.8, 0.3], hR: [58, -28, 8], fL: [-70, 23, 11], fR: [-70, -23, 11] })],
     [26, M(D(A0, { base: [-2, 18], pel: [0, 0, 48], pitch: 68, hL: O('lowerarm_l', [2, 0, 4]), hR: WAIST, eR: null }), {}, { fL: step(C_FL, OA_FL, 9), fR: C_FR }), null],
     // near hand back to the mat, hips up: B is on hands and knees
-    [29, M(BASE_A, { base: [-6, 19], yaw: -12, pel: [0, 0, 51], pitch: 66, hL: OA.hL, hR: OA.hR, fpL: 0, fyL: 25 }, { fL: OA_FL, fR: C_FR }),
-         D(BASE_B, { pel: [0, 0, 37], pitch: 87, roll: 0, head: -32, hL: [52, 22, 9], hR: [60, -24, 8], fL: [-60, 19, 11], fR: [-60, -19, 11] })],
+    [29, M(BASE_A, { base: [-6, 19], yaw: -12, pel: [0, 0, 51], pitch: 66, hL: OA.hL, hR: OA.hR, fpL: 0, fyL: 25 }, { fL: OA_FL, fR: C_FR }), null],
+    [32, null, D(OB, { pel: [-3, 0, 44], pitch: 82, head: -36, hL: [60, 23, 8], hR: [61, -23, 8], fL: [-46, 17, 11], fR: [-46, -17, 11] }), { easeB: 'inout' }],
     [33, M(OA, { base: [-7, 20], pel: [0, 0, 53], pitch: 64 }, { fL: OA_FL, fR: step(C_FR, OA_FR, 7) }), null],
-    [36, M(OA, { pel: [0, 0, 55], pitch: 60 }, { fL: OA_FL, fR: OA_FR }), D(OB, { pel: [-3, 0, 44], pitch: 82, head: -36, hL: [60, 23, 8], hR: [61, -23, 8], fL: [-46, 17, 11], fR: [-46, -17, 11] })],
-    [42, OA, OB, { ease: 'out', reseat: true }],
+    // both settle into the referee's position; then the hold
+    [36, M(OA, { pel: [0, 0, 55], pitch: 60 }, { fL: OA_FL, fR: OA_FR }), null],
+    [42, OA, OB, { ease: 'inout', reseat: true }],
   ],
-  marks: { success: [[18, 'Wrist across'], [27, 'Stack'], [37, 'Back'], [42, 'Bridge']], defense: [[18, 'Wrist free'], [29, 'Base']] },
+  marks: { success: [[18, 'Wrist across'], [27, 'Stack'], [37, 'Back']], defense: [[18, 'Wrist free'], [29, 'Base']] },
 });

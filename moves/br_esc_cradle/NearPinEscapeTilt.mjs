@@ -4,9 +4,10 @@
 // back alone; he sits up in a hurry and reaches across for the wrist. A is already sitting up, turned in on him: he
 // catches the reaching arm at wrist and elbow and drags it across his chest. B is pulled forward across A's shins onto
 // his hands and has to let the thigh go to post; A hooks the armpit, comes up on the knee behind him and covers the
-// hips (TOP, A on top). A clean arm-drag reversal, no leg chase.
+// hips (TOP, A on top), and both settle into the ride. A clean arm-drag reversal, no leg chase.
 // Fail (B wins): the follow-through of EscapeTilt, reused: A gets off the back and turns the hips down, but B comes
 // up to the knees and stays on top (TOP, A underneath).
+// Calmed 2026-12-03 (Success: the ride settles in one key and holds; no head and hip bobbing of both on the base).
 import { move } from '../../tools/dsl.mjs';
 import Base from './EscapeTilt.mjs';
 import { X, plant, O, TILT_HELD, TOP_A, DOWN_B } from './poses.mjs';
@@ -48,16 +49,12 @@ const B_HANDS = X(B_DOWN, { at: [19, -12, 38], yaw: 30, pitch: 82, spine: 10, he
 const A_SPIN = X(A_TOP, { at: [-9, 28, 48], yaw: -18, pitch: 54, spine: 22, head: -34, wfR: [-38, 36, 12], wfL: [12, 56, 14], hR: T_WAIST, hL: [40, 22, 40] });
 const B_TURTLE1 = X(B_DOWN, { at: [20, -5, 42], yaw: 12, pitch: 85, spine: 2, head: -26, whL: [78, 26, 8], whR: [84, -16, 8], wfL: [-16, 16, 11], wfR: [-14, -16, 11] });
 const A_COVER = X(A_TOP, { at: [-8, 27, 51], pitch: 65, hR: T_WAIST, hL: T_ARM, wfR: [-42, 33, 11], wfL: [8, 54, 14] });
-const B_TURTLE2 = X(B_DOWN, { at: [21, -2, 43], yaw: 4, pitch: 86, head: -36 });
-const A_HEAVY = X(A_TOP, { at: [-5, 20, 54], pitch: 61, head: -34, hR: T_WAIST, hL: T_ARM });
-const B_BUILD = X(B_DOWN, { at: [23, 0, 44], pitch: 86, head: -40 });
-const A_RIDE = X(A_TOP, { at: [-7, 20, 53], pitch: 63, hR: T_WAIST, hL: T_ARM });
-const B_BASE = X(B_DOWN, { at: [21, 0, 45], pitch: 85, head: -24 });
 
 export default move({
   id: 'NearPinEscapeTilt', name: 'Tilt escape (near-pin series)', side: 'R', from: 'TILT_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
   // A is the held wrestler: the near-fall criteria and the flat shoulders are measured on the export (2026-12-01)
   count: { bottom: 'A', down: 'auto', criteria: 'auto' },
+  calm: { keep: [50] },   // the Fail is EscapeTilt's Success: the same key kept as there (2026-12-03)
   setup: Base.setup,
   success: [
     [24, A_FREE, B_SLOPPY, { ease: 'out' }],
@@ -70,9 +67,9 @@ export default move({
     [43, null, B_HANDS],
     [48, A_SPIN, null],
     [49, null, B_TURTLE1],
-    [55, A_COVER, B_TURTLE2],
-    [62, A_HEAVY, B_BUILD],
-    [69, A_RIDE, B_BASE],
+    [55, A_COVER, null],
+    // both settle into the ride (the position's own grips) and hold it
+    [63, TOP_A, DOWN_B, { ease: 'inout' }],
     [76, TOP_A, DOWN_B, { ease: 'out' }],
   ],
   defense: Base.success,

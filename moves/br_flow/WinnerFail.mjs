@@ -1,8 +1,9 @@
 // "Winner Fail": A has lost. From CENTER the referee (not modelled; he stands beside the two, on B's right) raises B's
-// right arm. A puts the hands on the hips, lets the head drop, looks up at the roof, drops the head again and shakes
-// it. B brings the arm down and comes to A with the hand; A gives a short handshake without really looking up, lets go
-// first, turns away to the left (his back to the crowd) and walks off with the head down and a hand on the back of the
-// head. B watches him go, then turns to the crowd. Ends upright, walking off.
+// right arm. A puts the hands on the hips and lets the head drop. B brings the arm down and comes to A with the hand;
+// A gives a short handshake without really looking up, lets go first, turns away to the left (his back to the crowd)
+// and walks off with the head down and a hand on the back of the head. B turns to the crowd. Ends upright, walking off.
+// Calmed 2026-12-03 (no look up at the roof and no head shake, no glance up in the handshake and no pumping, the raised
+// arm is held instead of swaying, no look after A).
 import { single, O } from '../../tools/dsl.mjs';
 import { stand, walk, pair } from '../starts/poses.mjs';
 import { ctrA, ctrB, CENTER_A, CENTER_B, hw, hips, hipL, REACH_R } from './_b.mjs';
@@ -15,20 +16,15 @@ const NECK = { hR: [-6, -11, 150], eR: [0.7, -0.7, -0.1] };      // right hand o
 
 // ---------------------------------------------------------------- A (loser)
 const a = { ...ca, f: 58 };
+const DOWN = stand({ ...ca, at: [-45, -1.5], h: 89.5, pitch: 5, spine: 12, head: 26, ...hips(89.5) });
 const A = [
   [0, CENTER_A],
-  [6, stand({ ...ca, at: [-45, -1], pitch: 4, spine: 8, head: 6, ...hips() })],                // hands to the hips
-  [12, stand({ ...ca, at: [-45, -1.5], h: 89.5, pitch: 5, spine: 12, head: 28, ...hips(89.5) })],   // head drops, breathes out
-  [20, stand({ ...ca, at: [-45, 1], pitch: 1, spine: 1, head: -22, hyaw: 10, ...hips() })],    // looks up at the roof
-  [27, stand({ ...ca, at: [-45, 1.5], pitch: 4, spine: 10, head: 24, hyaw: 12, ...hips() })],  // head down again, shakes it
-  [32, stand({ ...ca, at: [-45, 1], pitch: 4, spine: 11, head: 26, hyaw: -10, ...hips() })],
-  [37, stand({ ...ca, at: [-45, 0.5], pitch: 4, spine: 10, head: 22, hyaw: 5, ...hips() })],
+  [12, DOWN, 'inout'],                                                                          // hands to the hips, head drops
+  [37, DOWN],
   // B comes with the hand: the right hand leaves the hip, the head hardly lifts
   [41, stand({ ...ca, pitch: 5, spine: 9, head: 14, ...hipL(), hR: [16, -20, 101], ...REACH_R })],
-  [45, stand({ ...ca, pitch: 5, spine: 8, stw: 8, head: 8, ...hipL(), hR: hw(ca, HA(104)), ...REACH_R })],
-  [48, stand({ ...ca, pitch: 5, spine: 8, stw: 8, head: 3, ...hipL(), hR: hw(ca, HA(100)), ...REACH_R })],   // a glance up
-  [51, stand({ ...ca, pitch: 5, spine: 8, stw: 8, head: 6, ...hipL(), hR: hw(ca, HA(105.5)), ...REACH_R })],
-  [54, stand({ ...ca, pitch: 5, spine: 8, stw: 7, head: 10, ...hipL(), hR: hw(ca, HA(101)), ...REACH_R })],
+  [45, stand({ ...ca, pitch: 5, spine: 8, stw: 8, head: 10, ...hipL(), hR: hw(ca, HA(103)), ...REACH_R })],
+  [54, stand({ ...ca, pitch: 5, spine: 8, stw: 7, head: 10, ...hipL(), hR: hw(ca, HA(102)), ...REACH_R })],
   [58, stand({ ...ca, pitch: 4, spine: 9, stw: 2, head: 16, hL: [2, 24, 94], hR: [8, -24, 94] })],          // lets go first
   // turns away to the left and walks off
   ...walk(a, [
@@ -41,21 +37,19 @@ const A = [
 
 // ---------------------------------------------------------------- B (winner)
 const b = { ...cb, f: 64 };
+const RAISED = stand({ ...cb, at: [45, 2], pitch: 0, spine: -1, head: -12, hyaw: 28, stw: 10, hR: [3, -30, 181], ...UP });
 const B = [
   [0, CENTER_B],
-  [4, stand({ ...cb, at: [45, 1], head: -4, hyaw: -8, hR: [10, -30, 100], eR: [-0.3, -1, -0.3] })],          // the wrist is taken
-  [9, stand({ ...cb, at: [45, 1.5], pitch: 1, head: -8, hR: [10, -35, 142], shR: 10, eR: [-0.2, -1, -0.4] })],
-  [14, stand({ ...cb, at: [45, 2], pitch: 0, spine: 0, head: -12, hyaw: 20, stw: 6, hR: [3, -30, 181], ...UP })],
-  [21, stand({ ...cb, at: [45, 2], pitch: 0, spine: -2, head: -14, hyaw: 38, stw: 14, hR: [2, -30, 182], ...UP, shR: 32, hL: [12, 24, 100], eL: null })],
-  [28, stand({ ...cb, at: [45, 1.5], pitch: 0, spine: 0, head: -12, hyaw: 20, stw: 6, hR: [3, -31, 180], ...UP, shR: 28 })],
+  [4, stand({ ...cb, at: [45, 1], head: -4, hR: [10, -30, 100], eR: [-0.3, -1, -0.3] })],          // the wrist is taken
+  [9, stand({ ...cb, at: [45, 1.5], pitch: 1, head: -8, hyaw: 10, hR: [10, -35, 142], shR: 10, eR: [-0.2, -1, -0.4] })],
+  [14, RAISED],
+  [28, RAISED],
   [34, stand({ ...cb, at: [45, 1], pitch: 2, head: -6, hyaw: 0, hR: [10, -35, 146], shR: 12, eR: [-0.2, -1, -0.4] })],
   // comes to A with the hand
   [40, stand({ ...cb, at: [43, 0], pitch: 7, spine: 7, stw: 8, head: -2, hR: hw({ ...cb, at: [43, 0] }, [14, 5, 102]), ...REACH_R })],
   [45, stand({ ...cbIn, pitch: 12, spine: 8, stw: 12, head: 0, hR: GRIP, ...REACH_R })],
-  [50, stand({ ...cbIn, pitch: 12, spine: 8, stw: 12, head: 2, hR: GRIP, ...REACH_R })],
   [55, stand({ ...cbIn, pitch: 11, spine: 8, stw: 11, head: 0, hR: GRIP, ...REACH_R })],
   [59, stand({ ...cb, at: [43, 0], pitch: 6, spine: 6, stw: 4, head: -2, hR: [18, -20, 98], ...REACH_R })],
-  [64, stand({ ...cb, head: -4, hyaw: -8 })],                                                  // watches A go
   // turns to the crowd
   ...walk(b, [
     { foot: 'L', to: [58, -21], footYaw: 248, yaw: 240, n: 13, lift: 6, pose: { head: -8 } },

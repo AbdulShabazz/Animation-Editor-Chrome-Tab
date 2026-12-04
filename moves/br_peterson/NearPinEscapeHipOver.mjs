@@ -6,6 +6,8 @@
 // behind him, then takes the waist and the elbow (TOP, A on top). A clean reversal: the underhook never leaves B's back.
 // Fail (Top / Down, B on top): the keys of the escape's own follow-through. A gets off the back, turns to the stomach
 // and crawls to the base, but B swings his hips in behind and covers (TOP, A underneath).
+// Calmed 2026-12-03 (Success: no drive and hand fight once A has the waist, one settle into TOP; Fail follows the
+// calmed EscapeHipOver; see CALM of tools/dsl.mjs).
 import { move } from '../../tools/dsl.mjs';
 import Base, { A_TOP, B_UP } from './EscapeHipOver.mjs';
 import { W, O, onAt, joints, TOP_A, TOP_B, state } from './poses.mjs';
@@ -33,8 +35,6 @@ const A_UP = W(A_HEIST, { at: [4, 21, 42], yaw: -16, pitch: 26, twist: 0, spine:
 const B_TURNED = W(B_PLANT, { at: [14, -10, 45], yaw: 14, pitch: 88, spine: 2, head: -30, whL: [62, 20, 8], whR: [68, -22, 8], wfyL: 20, wfyR: 10, legL: [[12, 6, 7], [-22, -2, 11]], legR: [[16, -26, 7], [-16, -34, 11]] });
 const A_COVER = W(TOP_A, { at: [-3, 19, 50], yaw: -8, pitch: 54, head: -30, hR: A_WAIST, whL: [62, 24, 46], legR: [[-8, 8, 8], [-42, 20, 11]] });
 const B_SQUARE = W(B_TURNED, { at: [21, -2, 45], yaw: 4, pitch: 86, spine: 0, head: -28, whL: [82, 22, 8], whR: [84, -20, 8], wfyL: 12, wfyR: -12, legL: [[21, 17, 7], [-15, 15, 11]], legR: [[21, -19, 7], [-15, -17, 11]] });
-const A_DRIVE = W(TOP_A, { at: [-5, 20, 52], pitch: 66, head: -40, hR: A_WAIST, hL: A_ELBOW });
-const B_FIGHT = W(TOP_B, { at: [23, 0, 45], pitch: 86, head: -20, whR: [70, -26, 8] });
 
 export default move({
   id: 'NearPinEscapeHipOver', name: 'Near-pin escape from the hip over hold', side: 'R', from: 'HIPOVER_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
@@ -49,8 +49,8 @@ export default move({
     [34, null, B_TURNED],
     [37, A_COVER, null],
     [38, null, B_SQUARE],
-    [46, A_DRIVE, B_FIGHT],
-    [54, W(TOP_A, { at: [-6, 20, 53], head: -34, hR: A_WAIST, hL: A_ELBOW }), W(TOP_B, { at: [22, 0, 45], head: -26 })],
+    // one settle into TOP, then both hold
+    [46, OA, OB, { ease: 'inout' }],
     [62, OA, OB, { ease: 'out' }],
   ],
   defense: Base.success,

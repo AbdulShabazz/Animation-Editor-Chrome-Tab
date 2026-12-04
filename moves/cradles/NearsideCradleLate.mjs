@@ -4,12 +4,15 @@
 // Fail (late lock): A drives the head to the knee but steps in for the lock too late. B traps the arm that is over his neck
 // at his right shoulder with both hands, swings the hips out onto his right hip (the near leg leaves the hook) and rolls onto
 // his right side, staying low. A is dragged down across his back and over him and lands on his back (a sit-roll); B comes
-// out from under, up on the elbow, and swings across chest to chest (exposure). A bridges, turns
+// out from under on the knees and swings across chest to chest (exposure). A bridges, turns
 // away onto the belly and pushes up to the base; B follows round to his left side and rides: TOP with the roles exchanged.
+// Calmed 2026-12-03 (B no longer rises high on the elbow and drops onto A again; each foot moves once between plants:
+// calmTail() of ./poses.mjs).
 import { move, D, O } from '../../tools/dsl.mjs';
 import Base from './NearsideCradle.mjs';
 import { mat } from '../throws/poses.mjs';
 import { sitRollB, tailKeys, tailMarks } from './_late.mjs';
+import { calmTail } from './poses.mjs';
 
 const [S16, A16, B16] = Base.success[0];                   // the first key of the follow-through, shared by the Fail
 const NECK = O('neck_01', [-2, 2, 6], { name: 'Left arm over the neck' });           // the grip of NearsideCradle (same run)
@@ -43,7 +46,7 @@ export default move({
     [23, A23, null],
     [25, null, B_.SIDE],
     [27, A26, null, { easeA: 'in' }],
-    ...tailKeys(T0),
+    ...calmTail(tailKeys(T0)),
   ],
   marks: { success: Base.marks.success, defense: [[16, 'Head to knee'], [20, 'Lock late'], [22, 'Sit-out'], [24, 'Roll'], ...tailMarks(T0)] },
 });

@@ -44,6 +44,26 @@ export const LH_B = bAt({ yaw: -14, pitch: 112, twist: 0, spine: 14, stw: -10, s
 export const LIFT_HOLD = [LH_A, LH_B];
 export { PT_A, PT_B };
 
+// A on his knees round B's right side, chest over B's back, the toes dragging behind him (the spin between the hips and
+// the shoulder; Mr Shabazz, 2026-12-03: at most three steps per wrestler and clip, so A spins on his knees instead of
+// walking round). From the hips (KN1) to the shoulder (KN4); the pelvis keeps clear of B's right leg and side.
+export const kneelAt = (yaw, at, o = {}) => aAtP({ yaw, pitch: 70, spine: 18, head: -24, hyaw: 10, hL: [42, 14, 30], hR: [42, -14, 30],
+  fL: [-34, 17, 15], fR: [-34, -17, 15], fpL: -70, fpR: -70, kL: [1, 0.35, -0.9], kR: [1, -0.35, -0.9], ...o }, at);
+// The toes ride a little off the mat while the knees carry him, a little higher the further they still have to go, so that
+// each foot makes one movement from its last plant to its next (tools/steps.mjs: at most three steps per wrestler).
+// Into the spin (the setup, from PARTERRE): the left leg first lifted over B's legs (KN1L), then the toes come down
+// toward the stance; the right toes rise toward the step round B's head.
+const toes = (l, r) => ({ fL: [-34, 17, l], fR: [-34, -17, r] });
+export const KN1L = kneelAt(30, [-14, -28, 42], { fL: [-6, 26, 36], fpL: -20, kL: [0.6, 0.4, 0.7], fR: [-34, -17, 13] });
+export const KN2 = kneelAt(70, [2, -52, 42], toes(28, 14)), KN3 = kneelAt(110, [30, -60, 44], toes(23, 15)), KN4 = kneelAt(140, [58, -58, 46], toes(20, 16));
+// Back out of the spin (the Fail, to PARTERRE): the right toes come down from the step back over B's head, the left
+// toes rise toward the lift over B's legs (KR1L)
+export const KR4 = kneelAt(140, [58, -58, 46], toes(18, 20)), KR3 = kneelAt(110, [30, -60, 44], toes(20, 17)), KR2 = kneelAt(70, [2, -52, 42], toes(22, 15));
+export const KR1L = kneelAt(30, [-14, -28, 42], { fL: [-6, 26, 36], fpL: -20, kL: [0.6, 0.4, 0.7], fR: [-34, -17, 14] });
+// A gives the lock up and drops toward his knees, the right foot lifted back over B's head
+export const A_DROP = aAt({ pitch: 72, spine: 22, head: -20, hyaw: 0, hLW: [32, -14, 28], hRW: [38, 4, 28], eLW: lat(150, 1, 0.3), eRW: lat(150, -1, 0.3),
+  fRW: [96, -34, 36], kRW: [0.3, -0.2, 1], fyRW: 140, fLW: LH_FL, kLW: [-0.5, -0.8, 0.2], fyLW: 170 }, [42, -16, 56]);
+
 // ---------------------------------------------------------------- TECH_END_LACE
 // After the whistle of the leg lace tech fall. A has let go of the ankles and kneels upright behind B's feet, hands
 // on the thighs. B has rolled to the right hip and sits up, propped on the right hand, legs folded, looking back at A.

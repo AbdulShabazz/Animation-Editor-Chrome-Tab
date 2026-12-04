@@ -2,8 +2,13 @@
 // right hand, steps the outside foot up, sits through onto the right hip under B's chest and reaches the left arm back
 // inside B's posted left thigh. Follow-through: A lifts the thigh and pulls the trapped arm across; B is rolled over A's
 // hips onto his right side and his back, and A sits up and lies back across his chest with the wrist and the thigh
-// (PETERSON_HOLD). Defense: B rips the wrist out, kicks the leg back out of the hook and sprawls the hips back and
-// down on A's shoulders; A has to turn back to his base and B covers (TOP, A underneath).
+// (PETERSON_HOLD); A leans back into the hold, B lifts the hips once and his free hand comes up to A's shoulder, and
+// both settle. Defense: B rips the wrist out, kicks the leg back out of the hook and sprawls the hips back and down on
+// A's shoulders; A has to turn back to his base and B covers (TOP, A underneath).
+// Calmed 2026-12-03 (no drive by B in the setup; once the hold is set no bridge and no kick by B, one slow lift of the
+// hips instead of bridge, kick and bridge; one settle onto the base and the ride in the defense; see CALM of
+// tools/dsl.mjs). The keys on frame 66 stay as they were (A's by calm.keep): B's left hand takes A's shoulder there, so
+// the last frame stays the one br_holdfall2 starts from (PETERSON_ENTRY).
 import { move } from '../../tools/dsl.mjs';
 import { W, O, onAt, bodyPt, thighPt, A0, B0, BOT_A, RIDE_B, PH_A, PH_B, TRAP } from './poses.mjs';
 
@@ -42,13 +47,10 @@ const HIPGRIP = B_SIDE.hR;
 const B_BACK = W(PH_B, { at: [-2, -15, 18], yaw: 96, twist: 166, spine: 6, head: 6, hR: HIPGRIP, whL: [38, 26, 20], wfL: [2, -26, 40], wnL: [-2, 4, 52], wfR: [-10, -58, 24], fpR: -20, wnR: [-12, -36, 50] });
 const A_SIT = W(A_RISE, { at: [-36, 22, 20], yaw: 198, pitch: 8, twist: 18, spine: 28, head: -8, hyaw: 20, hL: hook(B_BACK),
   wfL: [-74, 6, 14], fpL: 0, wfyL: 185, wnL: [-58, 4, 46], wfR: [-74, 42, 14], fpR: 0, wfyR: 175, wnR: [-60, 40, 48] });
-// on the back: B bridges and kicks the free leg; A rides it with the wrist and the thigh
+// on the back: A lies back across the chest with the wrist and the thigh; B lifts the hips once, his free hand on A's shoulder
 const B_FLAT = W(PH_B, { hR: HIPGRIP, head: 4, whL: [36, 30, 14] });
 const A_LAND = W(PH_A, { at: [-40, 28, 22], pitch: -44, twist: 24, spine: 26, head: -14 });
-const B_BRIDGE = W(PH_B, { at: [-2, -14, 26], spine: -8, head: -6, hR: HIPGRIP, wfR: [-14, -56, 14] });
 const A_RIDE = W(PH_A, { at: [-41, 31, 22], pitch: -52, twist: 22, spine: 24, head: -16 });
-const B_KICK = W(PH_B, { at: [-1, -16, 17], spine: 12, head: 14, hR: HIPGRIP, whL: [30, 22, 34], wfR: [-22, -56, 30], fpR: -20 });
-const A_SINK = W(PH_A, { at: [-39, 29, 22], pitch: -64, twist: 32, spine: 20, head: -22 });
 const B_BRIDGE2 = W(PH_B, { at: [-3, -15, 23], spine: -4, head: 0, hR: HIPGRIP });
 
 // ---- defense
@@ -60,16 +62,14 @@ const A_PRESSED = W(A_MISS, { at: [-17, 4, 24], yaw: 188, pitch: 80, twist: 30, 
   fpR: -70, wfyR: 150, legR: [[-44, 22, 8], [-10, 36, 11]], fpL: -70, wfyL: 195, legL: [[-46, -14, 9], [-12, -24, 12]] });
 const A_BELLY = W(A_PRESSED, { at: [-19, 1, 36], yaw: 182, pitch: 86, twist: 8, spine: 2, head: -22, whL: [-76, -22, 8], whR: [-74, 24, 8], fpR: -75, wfyR: 168, legR: [[-34, 30, 8], [2, 22, 11]], fpL: -75, wfyL: 192, legL: [[-34, -29, 8], [2, -22, 11]] });
 const B_COVER = W(B_SPRAWL, { at: [14, -21, 46], yaw: 170, pitch: 70, spine: 18, head: -34, hR: WAIST2, hL: ELBOW2, fpL: -20, wfyL: 191, legL: [[-12, -48, 34], [20, -52, 14]], fpR: -75, wfyR: 154, legR: [[18, -16, 7], [54, -23, 11]] });
-const A_BASE = W(A_BELLY, { at: [-22, 0, 44], yaw: 180, pitch: 86, twist: 0, head: -24, whL: [-84, -22, 8], whR: [-84, 22, 8], wfyR: 168, legR: [[-23, 19, 7], [13, 16, 11]], wfyL: 192, legL: [[-23, -19, 7], [13, -16, 11]] });
-const B_RIDE = W(B0, { at: [9, -20, 51], yaw: 167, pitch: 64, head: -36, hR: WAIST2, hL: ELBOW2, wfL: [-4, -48, 20] });
 
 export default move({
   id: 'Peterson', name: 'Peterson roll', side: 'R', from: 'TOP (A bottom)', to: 'PETERSON_HOLD', failTo: 'TOP (A bottom)', actor: 'A',
   share: { frame: 23, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
+  calm: { keep: [66] },   // A's key on frame 66 stays: B's left hand takes A's shoulder there (the last frame is PETERSON_ENTRY of br_holdfall2)
   setup: [
     [0, BOT_A, RIDE_B],
     [5, A_TRAP, null, { ease: 'out' }],
-    [7, null, B_DRIVE],
     [11, A_POST, null],
     [13, null, B_FOLLOW],
     [17, A_DROP, null],
@@ -82,8 +82,7 @@ export default move({
     [34, A_RISE2, B_SIDE],
     [38, A_SIT, B_BACK],
     [43, A_LAND, B_FLAT, { ease: 'out' }],
-    [50, A_RIDE, B_BRIDGE],
-    [58, A_SINK, B_KICK],
+    // one slow settle: A leans back into the hold, B lifts the hips once and the left hand comes up to the shoulder
     [66, A_RIDE, B_BRIDGE2],
     [76, PH_A, PH_B, { ease: 'out' }],
   ],
@@ -93,9 +92,9 @@ export default move({
     [31, null, B_SPRAWL],
     [33, A_PRESSED, null],
     [40, A_BELLY, B_COVER],
-    [48, A_BASE, null],
-    [50, null, B_RIDE],
-    [58, W(A0, { at: [-22, 0, 45], head: -26 }), W(B0, { at: [7, -20, 53], head: -36, hR: WAIST2, hL: ELBOW2 })],
+    // one settle onto the base and the ride, then both hold
+    [48, BOT_A, null, { ease: 'inout' }],
+    [50, null, RIDE_B, { ease: 'inout' }],
     [66, BOT_A, RIDE_B, { ease: 'out' }],
   ],
   marks: { setup: [[5, 'Grip', 'event']], success: [[26, 'Lift'], [34, 'Exposure'], [43, 'Control']], defense: [[25, 'Break'], [31, 'Sprawl'], [48, 'Base']] },

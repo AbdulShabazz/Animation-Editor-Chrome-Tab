@@ -22,6 +22,17 @@ export const world = (p, [f, l, u]) => {
 /** D() with limbs given in pair space: { fL, fR, hL, hR } as [x, y, u] mat points (a planted foot keeps its place). */
 export const W = (p, o = {}, w = {}) => CW(p, o, w);
 export { D, O, step, loc, jointOf };
+/** Calmed 2026-12-03: a key list written by a helper (_cradle.mjs) with beats taken out and poses changed, for the specs
+ *  that show less of the struggle than the helper writes. `A` / `B`: { drop: [frames], set: { frame: fields | (pose => pose) } };
+ *  `add`: extra keys. A key whose two poses are both gone is left out. */
+export const thin = (keys, { A = {}, B = {}, add = [] } = {}) => {
+  const one = (p, w, f) => {
+    if (!p || (w.drop || []).includes(f)) return null;
+    const s = w.set && w.set[f];
+    return !s ? p : typeof s === 'function' ? s(p) : D(p, s);
+  };
+  return [...keys.map(([f, a, b, ...o]) => [f, one(a, A, f), one(b, B, f), ...o]).filter(k => k[1] || k[2]), ...add].sort((x, y) => x[0] - y[0]);
+};
 
 // ---------------------------------------------------------------- the cradles
 // CRADLE_HOLD (near) and CRADLE_HOLD_FAR, as the turns end: see moves/cradles/poses.mjs. B lies on the back with the head

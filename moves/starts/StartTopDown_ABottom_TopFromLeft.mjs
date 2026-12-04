@@ -1,7 +1,8 @@
 // Referee's position start (folkstyle), A on the bottom, top wrestler set from the LEFT: the left-corner wrestler (A)
 // walks to the centre, turns, kneels and settles on hands and knees. The right-corner wrestler (B) walks in to A's
-// left side and kneels: chest on the back first (A sags and braces), then the right arm around the waist with the palm
-// on the navel, finally the left hand on A's left elbow. The same sequence as the B-bottom start with the roles exchanged.
+// left side and kneels: chest on the back first (A holds the base still), then the right arm around the waist with the
+// palm on the navel, finally the left hand on A's left elbow. The same sequence as the B-bottom start with the roles exchanged.
+// Calmed 2026-12-03 through the keys of StartTopDown_BBottom_TopFromLeft (see there).
 import { single } from '../../tools/dsl.mjs';
 import { state } from '../../tools/poses_base.mjs';
 import { pair, swapRoles } from './poses.mjs';

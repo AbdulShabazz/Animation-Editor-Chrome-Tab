@@ -2,6 +2,8 @@
 // it. A stops fighting the pressure, turns the palm up and swims the arm back and out of the overhook in a circle; B
 // falls through, A lets the leg go and comes up behind the hips as B tries to walk away: standing rear body lock.
 // Defense: B feels the arm slipping, re-pummels the whizzer deeper above the elbow and sprawls the leg free; neutral.
+// Calmed 2026-12-03 (A holds the leg instead of driving into it before the limp arm; B sits back on the whizzer without
+// hopping the back foot; A's knee does not slide back before he stands; see CALM of tools/dsl.mjs).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { SA, SB, RA, RB, NA, NB } from '../../tools/poses_base.mjs';
 import { G, Oy, sched, beside } from './poses.mjs';
@@ -22,16 +24,16 @@ export default move({
   id: 'RubberArm', name: 'Rubber arm (limp arm)', side: 'R', from: 'SINGLE', to: 'REAR', failTo: 'NEUTRAL', actor: 'A',
   setup: [
     [0, SA, SB],
-    // B's overhook goes in over the outside arm; A answers by driving up into the leg
+    // B's overhook goes in over the outside arm; A holds the leg
     [4, null, G(SB, { pel: [-9, 0, 78], pitch: 42, spine: 23, stw: 8, head: -20, hL: WHIZ, eL: EW }, { fL: BFL, fR: BFR }), { ease: 'out' }],
-    [6, G(SA, { base: [-38, -7], pel: [0, 0, 51], pitch: 38, spine: 19, head: -34 }, { fL: AFL, fR: AFR }), null],
-    // B hops the back foot away, sits the hips back on the whizzer and posts on the far shoulder
-    [9, null, G(SB, { base: [38, 4], pel: [-10, 0, 72], pitch: 50, spine: 22, stw: 12, head: -16, hL: WHIZ, eL: EW, hR: POST }, { fL: BFL, fR: [78, 28, 14] })],
+    [6, SA, null],
+    // B sits the hips back on the whizzer and posts on the far shoulder
+    [9, null, G(SB, { base: [38, 4], pel: [-10, 0, 72], pitch: 50, spine: 22, stw: 12, head: -16, hL: WHIZ, eL: EW, hR: POST }, { fL: BFL, fR: BFR })],
     // A lets the right hand come off the knee, palm turning up
     [11, G(SA, { base: [-37, -4], pel: [0, 0, 50], pitch: 44, spine: 24, roll: 5, head: -20, wR: [0, 0, -70] }, { fL: AFL, fR: AFR, hR: [8, -30, 46] }), null],
     // boundary: B fully committed to the whizzer; A's arm is limp, elbow dropping back
     [13, G(SA, { base: [-37, -4], pel: [0, 0, 48], pitch: 50, spine: 26, roll: 8, head: -10, wR: [0, 0, -90] }, { fL: AFL, fR: AFR, hR: [-4, -36, 40] }),
-         G(SB, { ...Bat(13), pel: [-10, 0, 66], pitch: 56, spine: 20, stw: 14, head: -12, hL: WHIZ, eL: EW, hR: POST, fpL: -25 }, { fL: BFL, fR: [82, 28, 14] }), { easeB: 'in' }],
+         G(SB, { ...Bat(13), pel: [-10, 0, 66], pitch: 56, spine: 20, stw: 14, head: -12, hL: WHIZ, eL: EW, hR: POST, fpL: -25 }, { fL: BFL, fR: BFR }), { easeB: 'in' }],
   ],
   success: [
     // the arm swims back and out; the overhook closes on nothing and B pitches forward over A's shoulder
@@ -63,7 +65,7 @@ export default move({
     [23, G(SA, { base: [-38, -4], pel: [0, 0, 38], pitch: 78, spine: 16, roll: 12, head: 8, fpL: -75, kL: [1, 0.1, -0.8] }, { fL: [-60, 14, 11], fR: AFR, hL: [14, 14, 9], hR: [2, -26, 36] }), null],
     // B lets go and squares up; A backs out and stands
     [29, null, G(NB, { base: [62, 2], pel: [4, 0, 62], pitch: 48, spine: 20, head: -26, hL: [40, 18, 70], hR: [44, -10, 64] }, { fL: [76, -18, 22], fR: [102, 28, 13] })],
-    [30, G(SA, { base: [-50, -2], pel: [0, 0, 50], pitch: 52, spine: 22, head: -20, fpL: -75, kL: [1, 0.1, -0.8] }, { fL: [-64, 15, 11], fR: [-80, -19, 12], hL: [-6, 20, 30], hR: [-8, -22, 40] }), null],
+    [30, G(SA, { base: [-50, -2], pel: [0, 0, 50], pitch: 52, spine: 22, head: -20, fpL: -75, kL: [1, 0.1, -0.8] }, { fL: [-60, 14, 11], fR: [-80, -19, 12], hL: [-6, 20, 30], hR: [-8, -22, 40] }), null],
     [36, G(NA, { base: [-64, -2], pel: [0, 0, 62], pitch: 42, hL: [40, 16, 80], hR: [40, -16, 76] }, { fL: [-54, 17, 14], fR: [-84, -17, 14] }),
          G(NB, { base: [68, 0], pel: [0, 0, 70], pitch: 34 }, { fL: [54, -17, 14], fR: [92, 22, 20] })],
     [43, NA, NB, { ease: 'out' }],

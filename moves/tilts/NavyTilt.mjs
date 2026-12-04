@@ -1,7 +1,9 @@
 // Navy tilt (right): from the top A chops the near arm, drops behind the hips to a navy ride (right arm through
 // the crotch hooking the far thigh, left hand on the near wrist), then sits back to the hip and pulls B across the lap.
 // Follow-through: B is tilted past 45 degrees onto the near shoulder and held. Defense: B posts the free hand wide,
-// kicks the hooked leg straight back out of the hook, frees the wrist and builds the base again.
+// kicks the hooked leg straight back out of the hook, frees the wrist and builds the base again; both settle into the ride.
+// Calmed 2026-12-03 (no lean back and squeeze and no kick back toward the stomach after the exposure; one settle key into
+// TOP in the Defense; see CALM of tools/dsl.mjs).
 import { move, P, D, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { TH_A, TH_B, GRIP_WRIST, GRIP_THIGH, DW } from './poses.mjs';
@@ -34,12 +36,8 @@ export default move({
     // B is on the side across the lap, the posting hand has left the mat
     [24, null, D(TH_B, { base: [4, 5], pel: [0, 0, 38], pitch: 83, twist: -92, spine: 10, head: 0, hyaw: 10, hL: [24, -16, 38], hR: [46, -24, 46],
       fL: [-58, -8, 14], fR: [-50, -12, 44] })],
-    // A leans back with the pull: the back is fully exposed
-    [29, D(TH_A, { pel: [-4, 0, 18], pitch: 2, spine: 24 }), null],
-    [30, null, D(TH_B, { pel: [0, 0, 37], twist: -142, head: 0, hR: [44, -30, 40], fR: [-50, -14, 50] }), { ease: 'out' }],
-    // B kicks and tries to turn back to the stomach; A squeezes the wrist and the thigh
-    [36, null, D(TH_B, { twist: -116, spine: 8, head: 16, hR: [34, -14, 46] })],
-    [37, D(TH_A, { pitch: 17, spine: 32 }), null],
+    // A sits back with the pull: the back is exposed in the tilt hold, which is held
+    [30, TH_A, TH_B, { ease: 'out' }],
     [44, TH_A, TH_B, { ease: 'out' }],
   ],
   defense: [
@@ -51,8 +49,8 @@ export default move({
     [21, null, D(OB, { pel: [4, -2, 47], spine: -4, head: -44, hL: [50, 22, 9], hR: [62, -34, 8], fR: [-60, -22, 12], kR: [0.3, -0.1, -1] })],
     // A comes back up to cover the hips
     [24, D(OA, { base: [-10, 20], pel: [0, 0, 50], pitch: 66, fL: [6, 30, 22], hL: O('upperarm_l', [4, 2, -14], { blendIn: 2 }) }), null],
-    [27, null, D(OB, { pel: [2, 0, 46], hR: [62, -26, 8], fR: [-44, -18, 11], head: -36 })],
-    [30, D(OA, { pel: [0, 0, 52] }), null],
+    // both settle into the ride and hold it
+    [30, OA, OB, { ease: 'inout' }],
     [36, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[17, 'Sit back'], [30, 'Back exposed']], defense: [[16, 'Leg kicked out'], [21, 'Wrist free']] },

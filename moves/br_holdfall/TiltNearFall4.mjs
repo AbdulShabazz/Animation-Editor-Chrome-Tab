@@ -2,6 +2,7 @@
 // back over his own shoulder: he swings the free leg up and over his head and lifts the hips off A's thighs; A sinks the
 // chest, lifts the hooked thigh and drives him back down, and the legs come down. The last 0.5 s B settles with both
 // shoulders on the mat, spent. The left tilt is the mirror image.
+// Calmed 2026-12-03 (the second re-grip of the thigh in the settle and B's breathing key are taken out).
 import { single } from '../../tools/dsl.mjs';
 import { TP_A, TP_B, bT, aT, TA_FL_POST, THIGH, WRIST_SET, THIGH_SET } from './_tilt.mjs';
 
@@ -22,10 +23,8 @@ export default single({
     [10, null, bT(TP_B, { pel: [0, 0, 35], pitch: 110, twist: -194, spine: 4, head: 8, fL: [-56, -22, 24], kL: [-0.2, -0.6, 0.8], hR: [54, 34, 11] }), { ease: 'in' }],
     [11, aT(TP_A, { pitch: 33, head: -23, hR: THIGH([2, 6, 6]) }, POST), null],
     [14, null, bT(TP_B, { pel: [0, 0, 36], pitch: 108, twist: -202, spine: 4, head: 7, fL: [-62, -20, 14], hR: [56, 34, 10] })],
-    // the settle, spent
+    // the settle, spent; then both hold
     [15, null, bT(TP_B, { twist: -177, spine: 3, head: 5, hR: [57, 33, 10] })],
-    [18, aT(TP_A, { pitch: 31.5, head: -22, hR: THIGH([2, 6, 3]) }, POST), null],
-    [21, null, bT(TP_B, { pel: [0, 0, 31.5], spine: 6, head: 8, hR: [58, 35, 10] })],
     [24, aT(TP_A, { pitch: 30.5, hL: WRIST_SET, hR: THIGH_SET }, POST), null],
     [30, TP_A, TP_B, { ease: 'out' }],
   ],

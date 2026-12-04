@@ -1,7 +1,9 @@
 // Head and arm (right): A snaps the collar tie, pulls B's right arm tight across his chest with the left hand,
 // slides the right arm around the head, pivots the hips through and throws B over the hip by head and arm,
-// landing in the headlock with the chest on B's chest, then settles across him into the near fall.
+// landing in the headlock with the chest on B's chest, then settles across him into the near fall. B lands on the back
+// and stays down.
 // Defense: B lowers the level, ducks the head out the back of the arm and comes behind; ends in rear standing with B in control.
+// Calmed 2026-12-03 (no bridge and no rebound after the landing; one settle from the headlock into NEARFALL).
 import { move, D, O } from '../../tools/dsl.mjs';
 
 // The grips of NEARFALL on the key before the last are a hair off the hold's own offsets, so that the last key starts them
@@ -9,7 +11,7 @@ import { move, D, O } from '../../tools/dsl.mjs';
 const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.off) === '6,-8,-2' ? { hL: { ...p.hL, off: [6, -8, -1] } } : {}),
   ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { state } from '../../tools/poses_base.mjs';
-import { TA, TB, PA, PB, air, mat, grip, SLAM_B, ARCH_B, COVER_A } from './poses.mjs';
+import { TA, TB, PA, PB, air, mat, grip, LAND_B } from './poses.mjs';
 
 const ELBOW = TA.hL, COLLAR = TB.hR;
 const WRIST = O('hand_r', [0, 0, 2], { name: 'Left hand pulls the right arm across the chest' });
@@ -35,7 +37,7 @@ const b24 = { base: [0, 14], yaw: 338, pel: [0, 0, 66], pitch: 88, twist: 110, s
 // A in the headlock position: on the right hip beside B's chest, armpit over the neck, legs spread
 const aHead = { base: [46, 40], yaw: -40, pel: [0, 0, 28], pitch: 62, roll: 14, spine: 14, head: -24, fpL: -40, fpR: -30, kL: [-0.5, 0.5, 0.5], kR: [0.6, -0.3, 0.6], eR: [0.8, 0.6, 0.2] };
 const headFeet = { fL: [20, 74, 12], fR: [86, 44, 12] };
-const bHeld = D(PB, { hR: [58, 52, 12], head: 12 });
+const bHeld = D(LAND_B, { hR: [58, 52, 12], head: 12 });       // on the back, the far shoulder still a little up
 // defense
 const aF17 = { ...a13, yaw: 176, pel: [0, 0, 64], pitch: 40, spine: 20, stw: 20 };
 const bF17 = { base: [62, 34], yaw: 200, pel: [0, 0, 56], pitch: 54, spine: 22, head: 10 };
@@ -68,13 +70,12 @@ export default move({
          air(b22, { fL: [6, 14, -62], fR: [-8, -12, -60], hL: [30, 30, 56], hR: [34, -22, 50] })],
     [24, mat({ ...a24, hR: lock(b24) }, { ...aFeetTop, hL: [44, 16, 62] }),
          air(b24, { fL: [16, 14, -60], fR: [0, -12, -64], hL: [28, 32, 58], hR: [36, -24, 44] })],
-    [27, null, D(SLAM_B, { hR: [54, 50, 14] }), { ease: 'in' }],
+    [27, null, D(LAND_B, { hR: [54, 50, 14] }), { ease: 'in' }],
     // A drops with him into the headlock: on the right hip, armpit over the neck, chest on the chest
-    [28, mat({ ...aHead, pel: [0, 0, 40], pitch: 52, hR: lock(SLAM_B) }, { ...headFeet, hL: [90, 30, 20] }), null],
+    [28, mat({ ...aHead, pel: [0, 0, 40], pitch: 52, hR: lock(LAND_B) }, { ...headFeet, hL: [90, 30, 20] }), null],
     [31, mat({ ...aHead, hR: lock(bHeld) }, { ...headFeet, hL: [94, 30, 8] }), bHeld, { ease: 'out' }],
-    // B bridges into him to turn the headlock; A rides it, lets go of the head and turns across the chest
-    [37, mat({ ...aHead, pel: [0, 0, 40], pitch: 54, hR: lock(ARCH_B) }, { ...headFeet, hL: [88, 28, 22] }), D(ARCH_B, { hR: [56, 50, 16] })],
-    [42, ENDRUN(D(COVER_A, { base: [37, 54], yaw: -70 })), D(PB, { pel: [0, 0, 22], spine: -10 })],
+    // A lets go of the head and turns across the chest; B is flat under him: the near fall, held
+    [41, ENDRUN(PA), PB, { ease: 'inout' }],
     [48, PA, PB, { ease: 'out' }],
   ],
   defense: [

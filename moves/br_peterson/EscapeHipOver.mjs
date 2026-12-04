@@ -3,7 +3,10 @@
 // works the trapped elbow down to his ribs. Follow-through: the arm slides out of the whizzer, A turns away from B onto
 // the left side and the stomach and pulls himself forward to hands and knees; B stays on top, swings his hips in
 // behind and takes the waist (TOP, A underneath). Defense: B sprawls through the bridge, cranks the whizzer back in
-// and settles chest on chest again (HIPOVER_HOLD, A held).
+// and settles chest on chest again; A's stalled bridge is ridden down flat (HIPOVER_HOLD, A held).
+// Calmed 2026-12-03 (Success: one settle onto the base and the ride, no shuffle. Fail: no drop to the mat and second
+// bridge, which bounced the hips: A holds the stalled bridge, it sinks, and he is ridden down once; his shoulders are flat
+// from frame 55 (53 before), never for 1 s. The setup and the count stay; see CALM of tools/dsl.mjs).
 import { move } from '../../tools/dsl.mjs';
 import { W, O, A0, B0, BOT_A, RIDE_B, HIPOVER_HELD, HHELD_A, HHELD_B } from './poses.mjs';
 
@@ -29,22 +32,19 @@ const B_COVER = W(B_HIPS, { at: [4, -27, 42], yaw: 140, pitch: 68, spine: 18, he
   fpL: -10, wfyL: 170, legL: [[-22, -46, 38], [-10, -62, 14]], fpR: -75, wfyR: 130, legR: [[22, -34, 8], [46, -58, 11]] });
 const A_KNEES = W(A_PRONE, { at: [-12, 4, 36], pitch: 86, twist: 0, spine: 0, head: -24, whL: [-72, -20, 8], whR: [-72, 26, 8], fpL: -75, fpR: -75, wfyL: 192, wfyR: 168, legL: [[-6, -22, 7], [28, -15, 11]], legR: [[-6, 30, 7], [28, 22, 11]] });
 const B_SETTLE = W(B_COVER, { at: [6, -22, 48], yaw: 160, pitch: 64, spine: 20, head: -36, hR: WAIST2, hL: ELBOW2, fpL: 0, wfyL: 191, legL: [[-28, -34, 38], [-7, -49, 14]], fpR: -75, wfyR: 154, legR: [[22, -20, 8], [54, -30, 11]] });
-const A_BASE = W(A0, { at: [-20, 1, 44], pitch: 86, head: -24 });
 
 // ---- defense: the whizzer is cranked back in and the bridge is ridden out
 const B_CRANK = W(B_UP, { at: [-14, -31, 29], pitch: 60, spine: 8, head: -22, hyaw: 0 });
 const A_STALL = W(A_TOP, { at: [22, 14, 22], twist: 184, spine: -2, head: 8, whR: [-25, 4, 48] });
-const A_FLAT = W(HHELD_A, { at: [22, 14, 16], spine: 0, head: 12, legL: [[46, 36, 44], [64, 34, 14]], legR: [[44, -8, 44], [70, -8, 22]] });
+const A_SINK = W(A_STALL, { at: [22, 14, 20], spine: 0, head: 10 });   // the stalled bridge sinks under B's weight
 const B_HEAVY = W(HHELD_B, { at: [-14, -32, 26], pitch: 64, head: -26 });
-const A_AGAIN = W(HHELD_A, { at: [24, 13, 25], twist: 166, spine: -10, head: -4, legL: [[46, 38, 46], [58, 40, 14]], legR: [[44, -8, 46], [66, -12, 26]] });
-const B_RIDE2 = W(HHELD_B, { at: [-15, -30, 30], pitch: 58, head: -16 });
 const A_SPENT = W(HHELD_A, { at: [22, 14, 16], spine: 4, head: 14, legR: [[46, -8, 44], [66, -6, 20]] });
-const B_LOW = W(HHELD_B, { at: [-14, -32, 26], pitch: 64, head: -24 });
 
 export default move({
   id: 'EscapeHipOver', name: 'Escape from the hip over hold', side: 'R', from: 'HIPOVER_HOLD (A held)', to: 'TOP (A bottom)', failTo: 'HIPOVER_HOLD (A held)', actor: 'A',
   share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   // A is the held wrestler on his back: criteria until he turns out of them (Success) or to the end (Fail); shoulders down measured
+  calm: { keep: [44] },   // A's key on frame 44 stays: the stall sinks slowly, so the shoulders are flat only from frame 55 (53 before)
   count: { bottom: 'A', down: 'auto', S: { criteria: [[0, 22.5]] }, F: { criteria: [[0, 62]] } },
   setup: [
     [0, HELD_A, HELD_B],
@@ -63,19 +63,19 @@ export default move({
     [36, null, B_COVER],
     [40, A_KNEES, null],
     [44, null, B_SETTLE],
-    [48, A_BASE, null],
-    [56, W(A0, { at: [-22, 0, 45], head: -26 }), W(B0, { at: [7, -20, 53], head: -36, hR: WAIST2, hL: ELBOW2 })],
+    // one settle onto the base and the ride, then both hold
+    [48, BOT_A, null, { ease: 'inout' }],
+    [52, null, RIDE_B, { ease: 'inout' }],
     [64, BOT_A, RIDE_B, { ease: 'out' }],
   ],
   defense: [
     [24, null, B_CRANK, { easeB: 'out' }],
     [25, A_STALL, null],
-    [31, A_FLAT, B_HEAVY],
-    [38, A_AGAIN, null, { easeA: 'out' }],
-    [40, null, B_RIDE2],
-    [47, A_SPENT, B_LOW],
-    [54, W(HHELD_A, { at: [22, 14, 17], head: 4 }), W(HHELD_B, { at: [-14, -30, 26], pitch: 62, head: -26 })],
+    // B sinks his weight through the stalled bridge and rides A down to the mat once
+    [31, null, B_HEAVY],
+    [44, A_SINK, null],
+    [55, A_SPENT, null, { easeA: 'inout' }],
     [62, HELD_A, HELD_B, { ease: 'out' }],
   ],
-  marks: { setup: [[12, 'Bridge', 'event']], success: [[24, 'Break'], [33, 'Escape'], [48, 'Base']], defense: [[24, 'Grip'], [31, 'Mat'], [47, 'Control']] },
+  marks: { setup: [[12, 'Bridge', 'event']], success: [[24, 'Break'], [33, 'Escape'], [48, 'Base']], defense: [[24, 'Grip'], [31, 'Control'], [55, 'Mat']] },
 });

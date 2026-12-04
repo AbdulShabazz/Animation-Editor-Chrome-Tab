@@ -2,8 +2,10 @@
 // thigh, so A cannot turn the hips down: he sits out off the lap on the freed hand instead.
 // Scrap success: B turns onto his knees after the leg with both arms; A rips the knee back, comes up on the knee over
 // B's hips and spins behind him: B is left on hands and knees, A on top (TOP).
-// Scrap fail: B follows the hips up to his knees as A turns over the hip to all fours, drives him forward and chops the
-// near arm: A is broken down to the elbow and builds the base again underneath (TOP, A underneath).
+// Scrap fail: B follows the hips up to his knees as A turns over the hip to all fours and covers him, and both settle on
+// the base, A underneath (TOP, A underneath).
+// Calmed 2026-12-03 (Success: the ride settles in one key and holds. Fail: no arm chop, breakdown and rebuild after B has
+// covered, one settle key into the base, then a hold. The mark 'Arm chop' went with its beat, 'Base' moved to the settle key.)
 import { move } from '../../tools/dsl.mjs';
 import Base from './EscapeTilt.mjs';
 import { X, plant, O, TILT_HELD, BOT_A, RIDE_B, TOP_A, DOWN_B } from './poses.mjs';
@@ -95,9 +97,9 @@ export default move({
     [45, null, B_LOST],
     [50, A_SPIN, null],
     [51, null, B_TURTLE1],
-    [57, A_COVER, B_TURTLE2],
-    [64, A_HEAVY, B_BUILD],
-    [71, A_RIDE, B_BASE],
+    [57, A_COVER, null],
+    // both settle into the ride (the position's own grips) and hold it
+    [65, TOP_A, DOWN_B, { ease: 'inout' }],
     [78, TOP_A, DOWN_B, { ease: 'out' }],
   ],
   defense: [
@@ -109,14 +111,9 @@ export default move({
     [35, null, B_BEHIND],
     [39, A_FOURS, null],
     [40, null, B_DRIVE],
-    [45, A_BROKEN, null, { ease: 'in' }],
-    [46, null, B_CHOPS],
-    [52, A_FLAT, null],
-    [53, null, B_HEAVY],
-    [59, A_REBUILD, B_RIDE1],
-    [65, A_UP, B_RIDE2],
-    [70, A_SET, B_SET],
+    // both settle into the position (its own grips) and hold it
+    [50, BOT_A, RIDE_B, { ease: 'inout' }],
     [76, BOT_A, RIDE_B, { ease: 'out' }],
   ],
-  marks: { success: [[24, 'Break'], [38, 'Leg free'], [50, 'Behind'], [57, 'Control']], defense: [[24, 'Break'], [39, 'Covered'], [45, 'Arm chop'], [65, 'Base']] },
+  marks: { success: [[24, 'Break'], [38, 'Leg free'], [50, 'Behind'], [57, 'Control']], defense: [[24, 'Break'], [39, 'Covered'], [50, 'Base']] },
 });

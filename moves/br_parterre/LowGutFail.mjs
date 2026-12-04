@@ -5,6 +5,8 @@
 // forward, and A, still pulling, goes over backward onto his seat. B gets the knees under him, springs to his feet,
 // turns on A and drops on the hips while A turns over his left hand to get to his knees; B's knee comes down beside
 // him, the arm goes around the waist and A is ridden on hands and knees (TOP with the roles exchanged).
+// Calmed 2026-12-03 (no last attempt of A to sit back and stand after the control, and no second sink of B's weight:
+// one settle into the ride).
 import { single, D } from '../../tools/dsl.mjs';
 import { GUT_B, LOW_L, LOW_R, gutTurn } from '../parterre/poses.mjs';
 import Base from '../parterre/LowGutWrench.mjs';
@@ -48,11 +50,6 @@ const a42 = xtA({ base: [-25, -5], yaw: 182, pel: [0, 0, 44], pitch: 84, head: -
 const b41 = mat({ base: [16, -26], yaw: -168, pel: [0, 0, 58], pitch: 56, spine: 22, head: -32 }, { fL: [0, -56, 14, 190], fR: [44, -30, 14, 180], hL: [-26, -24, 56], hR: [-20, 2, 58] });
 const a47 = xtA({ base: [-23, -1], yaw: 180, pel: [0, 0, 45], pitch: 84, head: -22 }, { hL: [-80, -22, 8], hR: [-80, 22, 8] });
 const b47 = xtB({ base: [9, -21], yaw: 168, pel: [0, 0, 55], pitch: 60, fpR: -60 }, { fR: [44, -27, 13] });
-// A sits back and reaches for the hand on his waist to get up; B sinks his weight on the hips and breaks him back down
-const a54 = xtA({ base: [-20, 0], pel: [0, 0, 47], pitch: 80, spine: 2, head: -14 }, { hL: [-74, -22, 8], hR: [-26, 16, 42] });
-const b54 = xtB({ pel: [0, 0, 57], pitch: 58, head: -34 });
-const a62 = xtA({ pel: [0, 0, 44], pitch: 87, spine: -6, head: -34 });
-const b62 = xtB({ base: [5, -20], pel: [0, 0, 52], pitch: 65, spine: 22, head: -40 });
 
 export default single({
   id: 'LowGutFail', name: 'Low gut wrench, fail', side: 'R', from: 'GUT', to: 'TOP (A bottom)',
@@ -74,8 +71,6 @@ export default single({
     [41, null, b41],
     [42, a42, null],
     [47, a47, b47, { ease: 'out' }],
-    [54, a54, b54],
-    [62, a62, b62],
     [70, XT_A, XT_B, { ease: 'out', reseat: true }],
   ],
   marks: [[boundary, 'Defense', 'branch'], [21, 'Lock slips', 'event'], [25, 'Break', 'event'], [29, 'Mat', 'event'], [47, 'Control', 'event']],

@@ -1,7 +1,8 @@
 // Referee's position start (folkstyle), B on the bottom, top wrestler set from the RIGHT: B walks to the centre, turns,
-// kneels and settles on hands and knees exactly as in the left-side start. A walks in to B's right side and kneels on
-// the left knee: chest on the back first (B sags and braces), then the LEFT arm around the waist with the palm on the
-// navel, finally the RIGHT hand on B's right elbow (the mirror image of the left-side set). Ends on TOP_RIGHT_SIDE.
+// kneels and sets on hands and knees exactly as in the left-side start, then holds the base still. A walks in to B's
+// right side and kneels on the left knee: chest on the back first, then the LEFT arm around the waist with the palm on
+// the navel, finally the RIGHT hand on B's right elbow (the mirror image of the left-side set). Ends on TOP_RIGHT_SIDE.
+// Calmed 2026-12-03 through the keys of StartTopDown_BBottom_TopFromLeft (see there).
 import { single, mirror } from '../../tools/dsl.mjs';
 import { OB } from '../../tools/poses_base.mjs';
 import { pair, TOP_RIGHT_SIDE } from './poses.mjs';
@@ -13,7 +14,7 @@ const endOn = (list, pose) => list.map(k => (k[0] >= FRAMES.set ? [k[0], pose, k
 
 /** A: the left-side top wrestler's keys mirrored to B's right side. */
 export const topKeysRight = endOn(mirrored(topKeys), TOP_RIGHT_SIDE[0]);
-/** B: the same approach; the reactions under the top wrestler are mirrored (the weight now comes from the right). */
+/** B: the same approach and the same still hold under the top wrestler (mirrored, then the position itself). */
 export const bottomKeysRight = [...bottomApproach, ...endOn(mirrored(bottomReact), OB)];
 export { marks };
 

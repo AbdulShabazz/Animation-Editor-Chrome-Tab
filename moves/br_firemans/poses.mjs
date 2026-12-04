@@ -3,7 +3,7 @@
 // Same conventions as tools/poses_base.mjs (pair space x forward, y = A's left, z up, cm at 178 cm).
 import { P, D, O, util, loadRig } from '../../tools/dsl.mjs';
 import { PA, PB } from '../../tools/poses_base.mjs';
-import { air, mat, grip, SLAM_B } from '../throws/poses.mjs';
+import { air, mat, grip, LAND_B } from '../throws/poses.mjs';
 
 export { air, mat, grip };
 const RAD = Math.PI / 180, r1 = v => Math.round(v * 10) / 10;
@@ -68,8 +68,10 @@ export function carry(a, o = {}, legs = FM_HANG, h = {}, off) {
 
 /**
  * The end of the carry as key rows, from the frame `f` on which A, turned the corner to face -y, bows: B comes off the
- * front of the shoulders (f, f + 3) and lands flat on the back (f + 7); A, who keeps the arm (`arm`: his left-hand grip
- * until the landing), drops across the chest from the knees (f + 8) and closes the hold (f + 14).
+ * front of the shoulders (f, f + 3) and lands on the back (f + 7) and stays down; A, who keeps the arm (`arm`: his
+ * left-hand grip until the landing), drops across the chest from the knees (f + 8) and onto it (f + 14). The caller
+ * settles both into NEARFALL with one key. Calmed 2026-12-03: B lands still a little turned (LAND_B of moves/throws/poses.mjs) so that
+ * the turn, not a rebound, flattens him; he is no longer pressed flat on f + 14.
  */
 export function dumpKeys(f, arm = FM_ARM) {
   const a0 = { base: [37, 46], yaw: 265, pel: [0, 0, 46], pitch: 60, spine: 20, stw: 16, head: -6, hL: arm, ...kneel };
@@ -79,9 +81,9 @@ export function dumpKeys(f, arm = FM_ARM) {
         air(b0, { fL: [14, 14, -66], fR: [-4, -12, -64], hL: [30, 30, 54], hR: [36, -20, 44] })],
     [f + 3, mat({ ...a0, base: [37, 50], yaw: 272, pel: [0, 0, 48], pitch: 44, spine: 16, stw: 0, head: -8 }, { fL: [52, 82, 11, 268], fR: [20, 84, 11, 268], hR: [6, 16, 50] }),
         air({ base: [6, -2], yaw: 358, pel: [0, 0, 58], pitch: 88, twist: 104, spine: 14, head: 14 }, { fL: [18, 14, -60], fR: [2, -12, -64], hL: [28, 32, 58], hR: [34, -24, 44] })],
-    [f + 7, null, D(SLAM_B, { hR: [58, 34, 30] }), { ease: 'in' }],
-    [f + 8, mat({ ...PA, base: [36, 56], pel: [0, 0, 42], pitch: 66, spine: 12, head: -16, hL: tri(SLAM_B), fpL: -75, fpR: -75 }, { fL: [52, 90, 12], fR: [18, 94, 12] }), null],
-    [f + 14, D(PA, { pel: [0, 0, 37], pitch: 73, head: -20 }), D(PB, { hR: [56, 32, 32] }), { ease: 'out' }],
+    [f + 7, null, D(LAND_B, { hR: [58, 34, 30] }), { ease: 'in' }],
+    [f + 8, mat({ ...PA, base: [36, 56], pel: [0, 0, 42], pitch: 66, spine: 12, head: -16, hL: tri(LAND_B), fpL: -75, fpR: -75 }, { fL: [52, 90, 12], fR: [18, 94, 12] }), null],
+    [f + 14, D(PA, { pel: [0, 0, 37], pitch: 73, head: -20 }), null, { ease: 'out' }],
   ];
 }
 

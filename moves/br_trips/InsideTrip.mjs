@@ -1,10 +1,13 @@
 // Inside trip (right), Greco series: from the over-under clinch A gives ground and pulls, so B has to lunge onto his
-// lead (left) leg; A steps the right leg between B's legs, hooks the loaded calf from the inside and drives chest to
-// chest. B goes over backward, A lands on him between the legs, walks the hips out to the side and rides the bridge (NEARFALL).
+// lead (left) leg, the trailing foot following at once; A steps the right leg between B's legs, hooks the loaded calf
+// from the inside and drives chest to chest. B goes over backward, A lands on him between the legs and walks the hips
+// out to the side; B turns the near shoulder in once without leaving the mat and A's weight flattens him (NEARFALL).
 // Defense: B kicks the hooked leg back out of the hook and turns the hips in behind his overhook; the whizzer whips A
-// around his own right shoulder, A falls short onto hands and knees with his back to B, and B spins behind (TOP, B on top).
+// around his own right shoulder, A falls short onto hands and knees with his back to B, and B steps around behind with
+// both feet at once (TOP, B on top).
+// Calmed 2026-12-03 (B no longer sits back before the pull and shuffles in with one step; no bridge after the landing;
+// B's feet go straight to their places on the mat; A's hips no longer rise on the cover; at most three steps each).
 import { move, D, O } from '../../tools/dsl.mjs';
-import { ARCH_B, COVER_A } from '../throws/poses.mjs';
 import { S, clA as a, clB as b, OU_A, OU_B, OU_FEET, LOCK_A, PA, PB, TOPX_A, TOPX_B } from './poses.mjs';
 
 const { AR: AR0, BL: BL0, BR: BR0 } = OU_FEET;
@@ -30,17 +33,17 @@ export default move({
   share: { frame: 25, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, OU_A, OU_B],
-    // A lifts the underhook and starts to give ground; B sits back against the pull
+    // A lifts the underhook and starts to give ground; B holds his ground
     [3, a([-34, -8, 75], { pitch: 20, spine: 16, stw: 10, head: -16, shR: 14, fL: [-48, 13, 21], fR: AR0 }), null],
-    [4, null, b([32, 8, 73], { pitch: 29, spine: 20, head: -20, fL: BL0, fR: BR0 })],
-    // the left foot lands behind and A hauls on both arms; B is broken forward and has to step
+    [4, null, b([30, 8, 74], { pitch: 25, spine: 19, head: -19, fL: BL0, fR: BR0 })],
+    // the left foot lands behind and A hauls on both arms; B is broken forward and shuffles in after him
     [7, a([-50, -8, 73], { pitch: 14, spine: 12, stw: 12, head: -14, fL: AL1, fR: AR0 }), null, { ease: 'out' }],
-    [8, null, b([18, 10, 73], { pitch: 32, spine: 20, head: -14, hyaw: 14, fL: [4, -12, 22], fR: BR0, fpR: -20 })],
-    // B lunges onto the lead leg: the weight is on it
-    [11, null, b([0, 10, 69], { pitch: 30, spine: 20, head: -16, hyaw: 14, fL: BL1, fR: BR0, fpR: -30 }), { ease: 'out' }],
+    [8, null, b([18, 10, 73], { pitch: 32, spine: 20, head: -14, hyaw: 14, fL: [4, -12, 22], fR: [44, 28, 19] })],
+    // B lands on the lead leg, the weight on it; the trailing foot is already coming up
+    [11, null, b([0, 10, 69], { pitch: 30, spine: 20, head: -16, hyaw: 14, fL: BL1, fR: [26, 28, 22] }), { ease: 'out' }],
     [12, a([-60, -7, 72], { pitch: 14, spine: 12, stw: 12, head: -16, fL: AL1, fR: [-52, -26, 18] }), null],
-    // B brings the trailing foot up and tries to stand tall again; A's right leg goes in between the legs
-    [15, null, b([-8, 9, 71], { pitch: 20, spine: 16, head: -16, fL: BL1, fR: [28, 28, 21] })],
+    // the trailing foot lands and B tries to stand tall again; A's right leg goes in between the legs
+    [15, null, b([-8, 9, 71], { pitch: 20, spine: 16, head: -16, fL: BL1, fR: BR1 })],
     [16, a([-61, -6, 70], { pitch: 14, spine: 14, stw: 14, head: -18, fL: AL1, fR: [-40, -10, 24] }), null],
     [19, null, b([-13, 9, 72], { pitch: 12, spine: 12, head: -16, fL: BL1, fR: BR1 })],
     [20, a([-61, -5, 68], { pitch: 14, spine: 14, stw: 16, head: -18, fL: AL1, fR: [-20, -4, 22, -20] }), null],
@@ -61,12 +64,13 @@ export default move({
          S({ at: [8, -2, 19], pitch: 84, twist: 180, spine: 6, head: 14, hL: [52, -54, 14], hR: [48, 50, 14], fL: [-30, -26, 36, 180], fR: [-34, 16, 22, 180], kL: [-0.2, -0.3, 1], kR: [-0.3, 0.5, 0.8] })],
     // A walks the hips out to B's right, the arm goes around the neck; B gets the feet down and pushes on the shoulder
     [39, S({ at: [2, 18, 40], yaw: -28, pitch: 76, spine: 10, head: -24, hL: NECK, hR: [20, 30, 50], fL: [-34, 66, 12], fR: [-46, 30, 12], kL: [0.5, 0.4, -0.7], kR: [0.5, -0.4, -0.7], fpL: -60, fpR: -60 }), null],
-    [40, null, S({ at: [7, -2, 17], pitch: 86, twist: 180, spine: -2, head: 8, hL: [50, -40, 20], hR: PUSH, fL: [-44, -20, 14, 180], fR: [-60, 16, 12, 180], kL: [-0.2, -0.3, 1], kR: [-0.2, 0.8, 0.5] })],
+    [40, null, S({ at: [7, -2, 17], pitch: 86, twist: 180, spine: -2, head: 8, hL: [50, -40, 20], hR: PUSH, fL: [-44, -20, 14, 180], fR: [-44, 22, 14, 180], kL: [-0.2, -0.3, 1], kR: [-0.2, 0.3, 1] })],
     [44, S({ at: [18, 42, 38], yaw: -58, pitch: 76, spine: 10, head: -26, hL: NECK, hR: THIGH, fL: [18, 102, 12], fR: [-18, 82, 12], kL: [0.4, 0.5, -0.7], kR: [0.4, -0.5, -0.7], fpL: -60, fpR: -60 }), null],
-    [45, null, S({ at: [6, -1, 17], pitch: 86, twist: 172, spine: 0, head: 4, hL: [50, -30, 30], hR: PUSH, fL: [-44, -20, 14, 180], fR: [-44, 22, 14, 180], kL: [-0.2, -0.3, 1], kR: [-0.2, 0.3, 1] })],
-    // B bridges and turns in; A rides it with the hips high
-    [50, D(COVER_A, { hL: NECK, hR: THIGH }), D(ARCH_B, { base: [4, 0], fL: [-48, -20, 14], fR: [-48, 22, 14] })],
-    [56, D(PA, { pel: [0, 0, 35], pitch: 75, head: -22, hL: NECK, hR: THIGH }), D(PB, { base: [2, 0], pel: [0, 0, 18], hL: [54, -44, 20], hR: [50, 40, 26], fL: [-46, -20, 14], fR: [-46, 22, 14] })],
+    // B turns in toward A and gets the near shoulder off the mat, the hips staying down
+    [48, null, S({ at: [6, -1, 18], pitch: 86, twist: 158, roll: -6, spine: 0, head: 4, hL: [46, -26, 32], hR: PUSH, fL: [-44, -20, 14, 180], fR: [-44, 22, 14, 180], kL: [-0.2, -0.3, 1], kR: [-0.2, 0.3, 1] })],
+    // A's weight flattens him: one settle into the hold, then hold it
+    [54, D(PA, { hL: NECK, hR: THIGH }), null, { ease: 'inout' }],
+    [56, null, PB, { ease: 'inout' }],
     [64, PA, PB, { ease: 'out' }],
   ],
   defense: [
@@ -83,18 +87,16 @@ export default move({
     [41, null, b([18, 0, 65], { yaw: 190, pitch: 42, spine: 20, stw: 0, head: -30, hL: BACK, hR: WAIST, fL: [24, -40, 14, 200], fR: BR1 })],
     // A falls short onto the hands, then the knees; B drops the chest on his back and steps around behind
     [44, S({ at: [-18, -4, 48], yaw: 178, pitch: 82, spine: 2, head: -24, hL: [-80, -24, 8], hR: [-80, 20, 8], eL: [-0.6, 0.6, 0.1], eR: [-0.6, -0.6, 0.1], fL: [8, -22, 13, 180], fR: [2, 10, 21, 180], kL: [1, 0.2, -0.6], kR: [1, -0.2, -0.6], fpL: -50, fpR: -50 }), null],
-    [46, null, b([18, -6, 60], { yaw: 184, pitch: 54, spine: 20, head: -34, hL: BACK, hR: WAIST, fL: [24, -40, 14, 200], fR: [30, 4, 21, 180] })],
-    [48, D(TOPX_A, { pel: [0, 0, 44], pitch: 86, head: -22 }), null],
-    [50, null, S({ at: [13, -13, 57], yaw: 174, pitch: 58, spine: 20, head: -36, hL: BACK, hR: WAIST, fL: [24, -40, 14, 200], fR: [42, -25, 11, 154], kR: [1, 0, -0.8], fpR: -75 })],
-    [53, null, S({ at: [10, -17, 57], yaw: 170, pitch: 58, spine: 20, head: -36, hL: BACK, hR: WAIST, fL: [10, -46, 21, 195], fR: [42, -25, 11, 154], kR: [1, 0, -0.8], fpR: -75 })],
-    // A builds his base under the weight; B settles on the left side with the waist locked
-    [55, D(TOPX_A, { pel: [0, 0, 47], pitch: 82, head: -34 }), null],
+    [46, null, b([18, -6, 60], { yaw: 184, pitch: 54, spine: 20, head: -34, hL: BACK, hR: WAIST, fL: [10, -46, 22, 195], fR: [30, 4, 21, 180] })],
+    [48, D(TOPX_A, { head: -28 }), null],
+    // B steps around behind A with both feet at once and settles on the left side with the waist locked; A holds his base
+    [51, null, S({ at: [10, -17, 57], yaw: 170, pitch: 58, spine: 20, head: -36, hL: BACK, hR: WAIST, fL: [-7.1, -47.7, 14, 191], fR: [41.9, -24.8, 11, 154], kR: [1, 0, -0.8], fpR: -75 })],
     [57, null, D(TOPX_B, { pel: [0, 0, 57], pitch: 58, head: -34, hL: ARM, hR: WAIST })],
     [64, TOPX_A, TOPX_B, { ease: 'out' }],
   ],
   marks: {
     setup: [[7, 'Pull', 'event']],
     success: [[31, 'Fall'], [35, 'Impact'], [44, 'Control']],
-    defense: [[27, 'Break'], [44, 'Mat'], [50, 'Control']],
+    defense: [[27, 'Break'], [44, 'Mat'], [51, 'Control']],
   },
 });

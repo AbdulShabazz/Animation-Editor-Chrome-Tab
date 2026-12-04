@@ -4,6 +4,8 @@
 // Follow-through: the wrist rips free, A posts it on the mat, kicks the leg out of the hook and turns the hips down away
 // from B; B comes up to the knees and covers, A builds the base underneath (TOP, A underneath: the reversal series).
 // Defense: B keeps the wrist, lifts the thigh and leans back: A is rocked onto the shoulder again (the hold).
+// Calmed 2026-12-03 (Success: one settle key into the base, then a hold; no head and hip bobbing on the base.
+// The setup and the Fail stay as written: br_holdfall's Escape*Pin wrappers reuse them, and their near-fall timing rests on the bridges.)
 import { move } from '../../tools/dsl.mjs';
 import { X, plant, O, TILT_HELD, BOT_A, RIDE_B } from './poses.mjs';
 
@@ -68,6 +70,7 @@ const A_SPENT = X(A_PEEL, { at: [2, -6, 35], twist: -142, spine: 14, head: 12, h
 
 export default move({
   id: 'EscapeTilt', name: 'Escape from the tilt', side: 'R', from: 'TILT_HOLD (A held)', to: 'TOP (A bottom)', failTo: 'TILT_HOLD (A held)', actor: 'A',
+  calm: { keep: [50] },   // A_UP stays a key, so the turn to the base follows the path it had before the settle was calmed (2026-12-03)
   setup: [
     [0, TILT_HELD[0], TILT_HELD[1]],
     [5, A_PEEL, null, { ease: 'out' }],
@@ -87,9 +90,8 @@ export default move({
     [44, null, B_ON],
     [50, A_UP, null],
     [51, null, B_RIDE1],
-    [57, A_BACK, B_RIDE2],
-    [64, A_SET, B_SET],
-    [70, A_READY, B_READY],
+    // both settle into the position (its own grips) and hold it
+    [57, BOT_A, RIDE_B, { ease: 'inout' }],
     [76, BOT_A, RIDE_B, { ease: 'out' }],
   ],
   defense: [
