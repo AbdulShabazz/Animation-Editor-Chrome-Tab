@@ -1928,8 +1928,9 @@ files of the set (with 726 `entry.json`, 726 sheets, 1,452 sidecars and 1,452 pr
   earlier choices by A. `INDEX.md` would mark a clip that breaks the rule with **not on top**; there is none.
 - **The Pin Series is the entry to Near-Pin, Near-Pin scores.** Since 2026-12-01 a successful turn of the Pin Series goes
   straight on to the near-fall ladder, with no response window between them, and breaking the opponent's base is no
-  longer required. Arm Bar and Turk Success lead to the near-fall ladder; Far / Near Cradle and Tilt Success lead to the
-  ladder of their hold; in the Pin and the Par Terre Series. The turns are the late versions (`*Late` specs): setup and
+  longer required. Turk Success leads to the near-fall ladder; Arm Bar, Far / Near Cradle and Tilt Success lead to the
+  ladder of their hold; in the Pin and the Par Terre Series (Double Arm Bar, in the Pin Series only, as well: see "The
+  arm-bar holds and their ladders"). The turns are the late versions (`*Late` specs): setup and
   Success are those of the turn, the Fail is a late turn that the opponent punishes. A clip that leads to the Pin Series
   shows no back exposure; a clip that leads to Near-Pin shows the exposure.
 - **60 fps, durations unchanged.** The sources are written with 30 key frames per second; the export doubles every
@@ -1994,6 +1995,11 @@ Mr Shabazz). `Branch/Match Flow/Neutral cues/` holds what a wrestler can show (s
 - the in-place steps of the right-lead and the square stance (the game's `L_StepF/B/L/R` serve the left lead).
 `Neutral (idle movement)` now plays `N_StanceLeftLeadUpright`, which is the NEUTRAL idle with one breath, and
 `NeutralIdleMovement` is under `Not in the branch`.
+
+Each cue clip carries what it shows as notify states named like gameplay tags, one track for each kind of cue:
+`Cue.Stance.*` (`Cues_Stance`), `Cue.Level.*`, `Cue.Hands.*` and `Cue.Motion.*`. A stance change switches its stance state
+at the hop. The game reads the cues of `TODO.md` 2.6 from the clips that play (2026-12-04). The spec field is
+`states: [[first, last, name, payload?, wrestler?]]`, and a mirror image exchanges Left and Right in the names.
 
 They are the one exception to "one paired clip per entry": one wrestler each (`solo: true` in the spec). They follow
 the convention of the game's `L_` clips exactly:
@@ -2089,8 +2095,9 @@ within 18 cm of the mat (17 cm female; 15.9 cm in NEARFALL). Inside the rungs th
 shoulders within 0.05 s of the start. The last frame of every rung equals the first frame of NearFall2, NearFall3,
 NearFall4, Pinfall and TechFall, and, with A and B exchanged, of Neck Bridge, Turn in and Turn out (both branches), to
 the 0.1 cm of the editor's probe (all 23 joints of both wrestlers, male and female, measured on the exported 60 fps
-projects); so do the last frame of the Fail clips of Neck Bridge, Turn in and Turn out and the last frame of Arm Bar
-Success (Pin Series and Par Terre Series) against the first rung.
+projects); so does the last frame of the Fail clips of Neck Bridge, Turn in and Turn out against the first rung. (Arm Bar
+Success ended on NEARFALL until 2026-12-04; it now ends on the arm bar's own hold and ladder, see "The arm-bar holds and
+their ladders".)
 
 **No sequence other than a fall shows the shoulders flat for 1 s** (decided 2026-12-01). The game adds up contiguous
 `Shoulders_Down` time across clips. Measured on the exported 60 fps clips for every allowed sequence (each rung to each
@@ -2133,6 +2140,12 @@ escape series of these holds (`Far Cradle Series`, `Near Cradle Series`, `Left /
 on the base, Fail back on the pin (the following rung). The earlier escapes from the holds (`EscapeFarCradle`,
 `EscapeNearCradle`, `EscapeTilt`) are under `Not in the branch`.
 
+**The ladders of the arm-bar holds** (`moves/br_holdfall3/`, 2026-12-04). `Left / Right Arm Bar` and `Left / Right
+Double Arm Bar` each have `… Near Fall 2 Points` (2.5 s), `… 3 Points`, `… 4 Points` (1.0 s each) and `… Fall` in
+Near-Pin, on the holds `ARMBAR_NEAR` and `ARMBAR_DOUBLE`, entered from Arm Bar Success (Pin and Par Terre Series) and
+Double Arm Bar Success (Pin Series); their escapes are the Near Arm Bar and the Double Arm Bar Series. See "The arm-bar
+holds and their ladders".
+
 **Clips that lead into a ladder.** Every clip whose `next` is Near-Pin or a hold's `Near Fall 2 Points` and that has
 no count of its own (the turns and throws into NEARFALL, the cradle and tilt turns, Peterson, Hip Over and Standing
 Peterson Success, the escapes back into a hold) gets measured count states on export: `Shoulders_Down` and
@@ -2151,10 +2164,80 @@ plays after the whistle. `Tie Loop Top-Down` and `Tie Loop Neutral` are looping 
 frame is the first, so the clip plays again until the first valid input; the 'LoopStart' event marks each pass, and
 both continuation windows open on it and close 0.1 s before the end, so the game reopens them on every pass.
 
-**Late turns** (`moves/cradles/*Late.mjs`, `moves/tilts/TiltLate.mjs`, `moves/pins/TurkLate.mjs`, `ArmBarLate.mjs`). The
-Far / Near Cradle, Tilt, Turk and Arm Bar entries of the Pin and the Par Terre Series play the late versions: setup and
-Success are the base turn's (the same frames), the Fail is a late turn the opponent punishes. The cradle, tilt and Turk
-Fails end in Top / Down with B on top; the arm bar Fail ends in Neutral (B stands up and escapes).
+**Late turns** (`moves/cradles/*Late.mjs`, `moves/tilts/TiltLate.mjs`, `moves/pins/TurkLate.mjs`, `ArmBarLate.mjs`,
+`DoubleArmBarLate.mjs`). The Far / Near Cradle, Tilt, Turk and Arm Bar entries of the Pin and the Par Terre Series, and
+Double Arm Bar of the Pin Series (since 2026-12-04), play the late versions: setup and Success are the base turn's (the
+same frames), the Fail is a late turn the opponent punishes. The cradle, tilt and Turk Fails end in Top / Down with B on
+top; the arm bar Fails end in Neutral (B stands up and escapes).
+
+### The arm-bar holds and their ladders (2026-12-04)
+
+Mr Shabazz (2026-12-04): "the clips end in Player B (Loser) rolling to their back out of the arm bar, but as a result of
+the arm bar, which is not technically correct." Arm Bar and Double Arm Bar Success turned B onto his back, but the barred
+arm (both arms) came out from under him as he landed, in NEARFALL, and no clip ended in the arm-bar holds, so the escapes
+of the Near and the Double Arm Bar Series were never reached. Now the holds, the near fall and the escapes follow from
+the arm bar:
+
+- **The turns end in the hold.** `moves/pins/ArmBar.mjs` (played by `ArmBarLate` in the Pin and the Par Terre Series)
+  ends exactly on `ARMBAR_NEAR`: B lands on his back on the near arm, which stays folded behind him under his own
+  weight, and A is chest to chest as in NEARFALL. `DoubleArmBar.mjs` ends exactly on `ARMBAR_DOUBLE`: both arms stay
+  behind his back; the far arm, which he rolls over, lies straight under him through the roll and folds back up behind
+  the back with the elbow along the mat (a B key at 1.50 s, kept from the thinning). Setups, boundaries, Fails and the
+  other keys are unchanged: the Fail clips are identical to their earlier export on every frame, and the Success clips
+  differ from 0.92 s (Arm Bar) and 0.62 s (Double Arm Bar) on.
+- **Double Arm Bar in the Pin Series.** `moves/pins/DoubleArmBarLate.mjs` follows `ArmBarLate`: the setup and the
+  Success of `DoubleArmBar` (B's legs stay where they lie in the setup), and a late turn for the Fail: before the second
+  bar closes B clamps both elbows, rips the arms out, comes up on the base, then stands up and escapes to NEUTRAL (the
+  stand-up of `StandupEscape` with the roles exchanged). The Pin Series has `Double Arm Bar Fail` (Neutral) and `Double
+  Arm Bar Success` (its ladder); neither is in the PNG. `DoubleArmBar` itself stays under `Not in the branch`.
+- **The ladders** (`moves/br_holdfall3/`: `ArmBarNearFall2` to `4`, `ArmBarFall`, `DoubleArmBarNearFall2` to `4`,
+  `DoubleArmBarFall`; the keys are in `_armbar.mjs`). They are modelled on the Peterson ladder: the same rung lengths,
+  `count` (criteria; shoulders down measured), windows and settles, written right-handed with the Left entries as mirror
+  images. A rides as in the NEARFALL rungs (hips sunk, chest across, up on the toes for a bridge, toes planted). B makes
+  one effort per rung and never gets the barred arm out: the barred hand stays under the small of the back and moves
+  with it (in the near arm bar his right hand is free and frames or pushes on A's hip; in the double arm bar he has no
+  hand). Rung 2: he turns in, walks the heels in, bridges into A to unweight the arm and turns in on the near shoulder;
+  A rides it and flattens him. Rung 3: he shrimps the hips away to make room under the back; A follows and hooks the
+  thigh deeper. Rung 4: he bridges over the barred shoulder, away from A, to roll toward the trapped arm; A walks the
+  left toe out and squeezes the head. The fall: a last bridge collapses on 'Fall', the count, the release, and B rolls
+  the arm (arms) out from under his back and lies flat; A kneels up (`FALL_END`, as Pinfall ends).
+
+| Entry (Left / Right) | Clip | Seconds | `BranchWindow_A`, `_B` | `NearFall_Criteria` | `Shoulders_Down` (male; female) | Next | Events |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| … Arm Bar Near Fall 2 Points | `T_ArmBarNearFall2_R` (`_L`) | 2.50 | 0 to 2.00 s | 0 to 2.50 s | the first frame; 1.97 s (2.00 s) to the end | … 3 Points | Turn, Bridge, TurnIn, Flattened, Settle |
+| … Arm Bar Near Fall 3 Points | `T_ArmBarNearFall3_R` | 1.00 | 0 to 0.50 s | 0 to 1.00 s | the first frame; 0.48 s (0.50 s) to the end | … 4 Points | Frame, Shrimp, Regrip, Settle |
+| … Arm Bar Near Fall 4 Points | `T_ArmBarNearFall4_R` | 1.00 | 0 to 0.50 s | 0 to 1.00 s | 0 to 0.08 s (0.02 s); 0.48 s (0.50 s) to the end | … Fall | Heels, Bridge, Flattened, Settle |
+| … Arm Bar Fall | `T_ArmBarFall_R` | 2.60 | none | 0 to 1.60 s (the release) | the first frame; 0.50 s ('Fall') to the end | To_The_Starting_Line_Done | Turn, Bridge, Fall, Whistle (1.50 s), Release |
+| … Double Arm Bar … | `T_DoubleArmBarNearFall2_R` to `T_DoubleArmBarFall_R` | the same | the same | the same | the same | the same | the same |
+
+- **The escapes** (Near Arm Bar Series: `EscapeNearArmBar` and its scramble; Double Arm Bar Series: `EscapeDoubleArmBar`
+  and its scramble) start on the hold with the roles exchanged and are wired like the Peterson escapes: Escape Fail
+  leads back to the ladder (Near-Pin, the following rung), Escape Success to Top / Down (the escaper on the base, the
+  holder on top), the scrambles to Top / Down as before. Changes for the ladder: count states measured on the export
+  (`bottom: 'A'`); the Fail of both escapes keeps A turned on his side until B flattens him at the end (0.22 s and 0.20 s
+  flat at the end, before 0.82 s and 0.93 s); in the double arm bar escape A turns a little away as the heels walk in,
+  so a shoulder is off the mat by 0.20 s (before 0.45 s); and the female hand on the knee in the double scramble's
+  Success moved 3 cm closer (it was 1.0 cm out of reach at 1.27 s).
+- **The Far Arm Bar Series stays unreached**: no technique ends in `ARMBAR_FAR`.
+
+Measured on the exported 60 fps projects, male and female (50 entries re-exported, among them 20 new ones; the index
+has 777 entries):
+- Every first and last frame matches its position on all joints of both wrestlers: the game's idles (or mirror idles)
+  for BROKEN, TOP and NEUTRAL, and the holds and `FALL_END` built from their poses (mirrored with the editor's mirror for
+  the Left clips): 200 comparisons, largest 0.41 cm (BROKEN, mirrored; the holds and `FALL_END` 0.000 cm).
+- Seams: turn to rung 2, rung to rung, rung 4 to the fall, every rung to the four escapes (roles exchanged) and the
+  Fail of each escape back to rungs 3, 4 and the fall, Right and Left: 160 seams, all 0.000 cm.
+- Success and Fail of the 16 moves (authored and mirrored) are identical up to the boundary (0.000 cm).
+- Longest contiguous `Shoulders_Down` across any of these seams: 0.78 s male, 0.58 s female (the settle of a rung and
+  the first 0.27 s, female 0.10 s, of the near arm bar escape); turn to rung 2 0.23 s; rung to rung 0.58 s; escape Fail
+  to a rung 0.28 s. In both falls the flat shoulders start on 'Fall' (0.50 s), so the 1 s count completes on 'Whistle'
+  (1.50 s).
+- In the rungs the bottom wrestler stays inside the near-fall criteria on every frame (chest at 31.1 degrees or less)
+  and the barred hands stay behind the back.
+- Steps: at most two per wrestler in the rungs and the falls, at most three in the turns and `DoubleArmBarLate`; no
+  bounces. The double scramble's Fail keeps its flagged rise (A's stand-up attempt, listed above).
+- No reach or contact findings at 60 fps in any of these clips. The rungs show the overlaps of the NEARFALL rungs (A's
+  chest and head over B's torso as he drives across; female up to 16 cm, as in `NearFall2` to `4`).
 
 ### Start and end positions: the game's idles (2026-12-01)
 
@@ -2286,7 +2369,7 @@ ladder that is about 0.3 s and 0.1 s flat across the seam, well under the 1 s of
 | --- | --- |
 | To_The_Starting_Line (whistle); … (Top / Down) | `StartNeutral`; the four `StartTopDown_*Set` clips (since 2026-12-01: the start, the 1 s set and the whistle; the starts without the set are under `Not in the branch`) |
 | Cross-Throat; Breakdown; Hip Heist; Switch; Sit Out; Standup, Escape (under Reversal Fail) | `CrossThroatPinfall`; `ArmChopBreakdown`; `LowLegOutHighLegBack`; `Reversal`; `SitOutTurn`; `StandupEscape` |
-| Far Cradle, Near Cradle; Left / Right Tilt; Turk; Arm Bar (Pin and Par Terre Series) | `FarsideCradleLate`, `NearsideCradleLate`, `TiltLate`, `TurkLate`, `ArmBarLate` (since 2026-12-01): the setup and the Success of `FarsideCradle`, `NearsideCradle`, `Tilt`, `Turk`, `ArmBar`, which are now under `Not in the branch`, and a late-turn Fail (B ends on top; after the arm bar B stands up and escapes) |
+| Far Cradle, Near Cradle; Left / Right Tilt; Turk; Arm Bar (Pin and Par Terre Series) | `FarsideCradleLate`, `NearsideCradleLate`, `TiltLate`, `TurkLate`, `ArmBarLate` (since 2026-12-01): the setup and the Success of `FarsideCradle`, `NearsideCradle`, `Tilt`, `Turk`, `ArmBar`, which are now under `Not in the branch`, and a late-turn Fail (B ends on top; after the arm bar B stands up and escapes). Double Arm Bar (Pin Series, not in the PNG, since 2026-12-04): `DoubleArmBarLate`, the same for `DoubleArmBar` |
 | Gut; High / Mid / Low Gut; Leg Lace Hold | `GutWrench`; `HighGut`, `MidGut`, `LowGutWrench`; `AnkleLace` |
 | Left / Right Headlock; Left / Right HipToss; Hip Toss Left / Right; Arm Throw | `HeadAndArm`; `Hiplock`; `HipToss`; `ArmSpin` |
 | Single-leg, Double-leg (Mat Return Series) | `SingleLegShot`, `DoubleLegShot`, new; the Fail is the sprawl with the downblock |
@@ -2295,7 +2378,7 @@ ladder that is about 0.3 s and 0.1 s flat across the seam, well under the 1 s of
 | Pummeling Series, Wrist Tie Series; Pummel (Greco) | One hold clip each, `PummelHold` and `WristTieHold`, new, followed by the tie-ups of the first set |
 | "Arm Bar Series"; "Left / Right Legs Series"; "Escape Legs Series" | The Near Arm Bar Series; the Left / Right Legs In Series; the escape rows of the Legs Series |
 | High / Mid / Low Gut Fail (Top / Down) | `HighGutFail`, `MidGutFail`, `LowGutFail`, new: the wrench is sloppy, the lock slips and the opponent ends on top. The defenses of the first set, in which the attacker stays on top, are under `Not in the branch` |
-| Legs-In Turn Left; Legs-In Turn Right (all three legs series) | Two different pairs, not mirror images. Turn Left: Success ends in the near fall, Fail in the ride (`LegsTurn`, `SideLegsTurnSame`, `SideLegsTurnAway`). Turn Right: Success ends in the ride with the rider in control and no exposure, Fail with the opponent riding (`LegsTurnPin`, `SideLegsTurnSamePin`, `SideLegsTurnAwayPin`) |
+| Legs-In Turn Left; Legs-In Turn Right (all three legs series) | Since 2026-12-04 both turns lead to the near-fall ladder (Near-Pin), like the other turns; Success ends in the near fall, Fail in the ride. Legs Series: `LegsTurn` and its mirror image. Side rides: `SideLegsTurnSame` (toward the legs) and `SideLegsTurnAway` (away from them), so the Left series turns right with `SideLegsTurnAway` and the Right series with `SideLegsTurnSame`. The PNG sends Turn Right to the Pin Series without exposure; those clips (`LegsTurnPin`, `SideLegsTurnSamePin`, `SideLegsTurnAwayPin`) are under `Not in the branch` |
 | The escape rows of the Near-Pin series | Scrap Fail and Scrap Success are the clips of the Peterson, Tilt and Hip Over series. Peterson and Hip Over (since 2026-12-01): `EscapePeterson`, `EscapeHipOver`, the escaper builds to the base and the holder stays on top; Success leads to Top / Down, Fail back to the ladder of the hold. The unsided Hip Over row of the PNG is split into Right (the PNG's) and Left. Tilt: `NearPinEscapeTilt`, both lead to Top / Down, in the Success the escaper reverses and ends on top, in the Fail he is off the back but underneath. `NearPinEscapePeterson` and `NearPinEscapeHipOver` are now under `Not in the branch` |
 | (Stalemate) | Standing, the clip ends stalled in the over-under clinch (`OVER_UNDER`); on the mat, in the front headlock (`FRONTHEAD`). `Stalemate` and `StalemateMat` of the Match Flow start there |
 | (Reversal Series) | The clip ends in Top / Down with the wrestler who just escaped underneath, on the base |

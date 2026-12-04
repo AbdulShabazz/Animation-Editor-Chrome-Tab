@@ -9,12 +9,12 @@ PASS hover: ends of a bar resize, the body moves, an empty spot does neither  {"
 PASS the points of the checks hit the timeline canvas
 PASS a click selects the window (shared with the notify selection) and moves the playhead to its start
 PASS the notify card of tab 7 shows the same selection
-PASS drag of a bar moves the window: B 8-20 becomes 13-25, one undo step "windows"  [{"id":"ntfmx50x6cxai","kind":"window","char":"A","ci":0,"name":"BranchWindow_A","f":0,"dur":20,"end":20,"track":"Windows"},{"id":"ntfmx50x6d0aj","kind":"window","char":"B","ci":1,"name":"BranchWindow_B","f":13,"dur":12,"end":25,"track":"Windows"}]
+PASS drag of a bar moves the window: B 8-20 becomes 13-25, one undo step "windows"  [{"id":"ntfmx7xv7zrmf","kind":"window","char":"A","ci":0,"name":"BranchWindow_A","f":0,"dur":20,"end":20,"track":"Windows"},{"id":"ntfmx7xv7ztmg","kind":"window","char":"B","ci":1,"name":"BranchWindow_B","f":13,"dur":12,"end":25,"track":"Windows"}]
 PASS drag of the end of a bar changes its length: A 0-20 becomes 0-30, one undo step
 PASS drag of the start of a bar: A 0-30 becomes 4-30 (the end stays), one undo step
 PASS a window cannot leave the clip: dragged far left it starts on frame 0 and keeps its length
-PASS double-click on an empty part of B adds BranchWindow_B for 0.35 s (21 frames) at that frame with a sweet spot in its middle  [{"id":"ntfmx50x6cxai","kind":"window","char":"A","ci":0,"name":"BranchWindow_A","f":0,"dur":26,"end":26,"track":"Windows"},{"id":"ntfmx50x6d0aj","kind":"window","char":"B","ci":1,"name":"BranchWindow_B","f":13,"dur":12,"end":25,"track":"Windows"},{"id":"ntfmx52tuv28","kind":"window","char":"B","ci":1,"name":"BranchWindow_B","f":60,"dur":21,"end":81,"track":"Windows"},{"id":"ntfmx52tuv29","kind":"spot","char":"B","ci":1,"name":"SweetSpot_B","f":70,"dur":0,"end":70,"track":"Windows","window":"ntfmx52tuv28","inside":true}]
-PASS they are ordinary notifies on the track Windows of wrestler B, and the add is one undo step  [{"id":"ntfmx52tuv28","f":60,"dur":21,"name":"BranchWindow_B","track":"Windows","class":"","payload":{"window":"branch","wrestler":"B"},"color":"#e06c9f","char":"B"},{"id":"ntfmx52tuv29","f":70,"dur":0,"name":"SweetSpot_B","track":"Windows","class":"","payload":{"sweetSpot":true,"wrestler":"B"},"color":"#e06c9f","char":"B"}]
+PASS double-click on an empty part of B adds BranchWindow_B for 0.35 s (21 frames) at that frame with a sweet spot in its middle  [{"id":"ntfmx7xv7zrmf","kind":"window","char":"A","ci":0,"name":"BranchWindow_A","f":0,"dur":26,"end":26,"track":"Windows"},{"id":"ntfmx7xv7ztmg","kind":"window","char":"B","ci":1,"name":"BranchWindow_B","f":13,"dur":12,"end":25,"track":"Windows"},{"id":"ntfmx8x1mw08","kind":"window","char":"B","ci":1,"name":"BranchWindow_B","f":60,"dur":21,"end":81,"track":"Windows"},{"id":"ntfmx8x1mw09","kind":"spot","char":"B","ci":1,"name":"SweetSpot_B","f":70,"dur":0,"end":70,"track":"Windows","window":"ntfmx8x1mw08","inside":true}]
+PASS they are ordinary notifies on the track Windows of wrestler B, and the add is one undo step  [{"id":"ntfmx8x1mw08","f":60,"dur":21,"name":"BranchWindow_B","track":"Windows","class":"","payload":{"window":"branch","wrestler":"B"},"color":"#e06c9f","char":"B"},{"id":"ntfmx8x1mw09","f":70,"dur":0,"name":"SweetSpot_B","track":"Windows","class":"","payload":{"sweetSpot":true,"wrestler":"B"},"color":"#e06c9f","char":"B"}]
 PASS pixels: the new bar is red on frame 75 of row B
 PASS a sweet spot dragged past the end of its window stops on its last open frame (80)
 PASS dragged before the start it stops on the first frame (60)
@@ -22,9 +22,9 @@ PASS the sweet spot moves with its window: 60-81 becomes 40-61, the spot 60 beco
 PASS a shorter window takes the sweet spot along: start 40 to 45, the spot 40 becomes 45, one undo step
 PASS double-click on a bar adds its sweet spot on that frame (A, frame 12), one undo step
 PASS a second double-click moves that sweet spot (12 to 22) instead of adding one
-PASS api.notifies() and the lane list the same items  [["ntfmx50x6cxai","A",0,26],["ntfmx50x6d0aj","B",13,12],["ntfmx52tuv28","B",45,16],["ntfmx52tuv29","B",45,0],["ntfmx52tveka","A",22,0]]
-PASS the notify cards show the frames and durations of the lane  [{"id":"ntfmx50x6coaf","sel":false,"f":0,"dur":20},{"id":"ntfmx50x6cxai","sel":false,"f":0,"dur":26},{"id":"ntfmx50x6d0aj","sel":false,"f":13,"dur":12},{"id":"ntfmx50x6crag","sel":false,"f":20,"dur":76},{"id":"ntfmx50x6ctah","sel":false,"f":20,"dur":0},{"id":"ntfmx52tveka","sel":true,"f":22,"dur":0},{"id":"ntfmx50x6d4ak","sel":false,"f":28,"dur":0},{"id":"ntfmx52tuv28","sel":false,"f":45,"dur":16},{"id":"ntfmx52tuv29","sel":false,"f":45,"dur":0},{"id":"ntfmx50x6d6al","sel":false,"f":68,"dur":0},{"id":"ntfmx50x6d9am","sel":false,"f":90,"dur":0}]
-PASS the sidecar holds the edited windows and sweet spots  [["ntfmx50x6cxai","A",0,26,"state",0],["ntfmx50x6d0aj","B",13,12,"state",0.216667],["ntfmx52tuv28","B",45,16,"state",0.75],["ntfmx52tuv29","B",45,0,"notify",0.75],["ntfmx52tveka","A",22,0,"notify",0.366667]]
+PASS api.notifies() and the lane list the same items  [["ntfmx7xv7zrmf","A",0,26],["ntfmx7xv7ztmg","B",13,12],["ntfmx8x1mw08","B",45,16],["ntfmx8x1mw09","B",45,0],["ntfmx8x1nfma","A",22,0]]
+PASS the notify cards show the frames and durations of the lane  [{"id":"ntfmx7xv7zlmc","sel":false,"f":0,"dur":20},{"id":"ntfmx7xv7zrmf","sel":false,"f":0,"dur":26},{"id":"ntfmx7xv7ztmg","sel":false,"f":13,"dur":12},{"id":"ntfmx7xv7znmd","sel":false,"f":20,"dur":76},{"id":"ntfmx7xv7zpme","sel":false,"f":20,"dur":0},{"id":"ntfmx8x1nfma","sel":true,"f":22,"dur":0},{"id":"ntfmx7xv7zvmh","sel":false,"f":28,"dur":0},{"id":"ntfmx8x1mw08","sel":false,"f":45,"dur":16},{"id":"ntfmx8x1mw09","sel":false,"f":45,"dur":0},{"id":"ntfmx7xv7zxmi","sel":false,"f":68,"dur":0},{"id":"ntfmx7xv7zzmj","sel":false,"f":90,"dur":0}]
+PASS the sidecar holds the edited windows and sweet spots  [["ntfmx7xv7zrmf","A",0,26,"state",0],["ntfmx7xv7ztmg","B",13,12,"state",0.216667],["ntfmx8x1mw08","B",45,16,"state",0.75],["ntfmx8x1mw09","B",45,0,"notify",0.75],["ntfmx8x1nfma","A",22,0,"notify",0.366667]]
 PASS the export (metadata and sidecar file) writes them unchanged
 PASS the export did not change the project
 PASS the card commits a new frame
@@ -34,14 +34,14 @@ PASS Ctrl+Z during a drag ends it: the undone state stays as it is and Redo retu
 PASS a click on a sweet spot selects it
 PASS Delete removes the selected sweet spot and leaves its window, one undo step
 PASS Delete removes a selected window, one undo step
-PASS Delete of a window takes its sweet spot along (one undo step)  [{"id":"ntfmx50x6d0aj","kind":"window","char":"B","ci":1,"name":"BranchWindow_B","f":10,"dur":12,"end":22,"track":"Windows"}]
+PASS Delete of a window takes its sweet spot along (one undo step)  [{"id":"ntfmx7xv7ztmg","kind":"window","char":"B","ci":1,"name":"BranchWindow_B","f":10,"dur":12,"end":22,"track":"Windows"}]
 PASS Delete on the lane leaves the keys of the wrestlers alone
 PASS a second Delete with nothing selected removes nothing
 PASS 15 undo steps return the clip exactly as loaded
 PASS 15 redo steps restore every state exactly
 PASS a notify of the track Windows without a wrestler brings the plain row back; without it the row is replaced again  notifies:Events, notifies:Flow, notifies:Phases, notifies:Windows, windows:Wrestler A, windows:Wrestler B, char:WRESTLER A / notifies:Events, notifies:Flow, notifies:Phases, windows:Wrestler A, windows:Wrestler B, char:WRESTLER A, group:Pelvis
-PASS api.windows.add(ci, frame, frames) keeps the window inside the clip (90 + 30 > 96: 66-96, spot 81), one undo step  {"window":{"id":"ntfmx52tx54c","kind":"window","char":"A","ci":0,"name":"BranchWindow_A","f":66,"dur":30,"end":96,"track":"Windows"},"spot":{"id":"ntfmx52tx54d","kind":"spot","char":"A","ci":0,"name":"SweetSpot_A","f":81,"dur":0,"end":81,"track":"Windows","window":"ntfmx52tx54c","inside":true}}
-PASS api.windows.update keeps the sweet spot inside its window and moves it with the window  [{"id":"ntfmx52tx54c","kind":"window","char":"A","ci":0,"name":"BranchWindow_A","f":10,"dur":30,"end":40,"track":"Windows"},{"id":"ntfmx52tx54d","kind":"spot","char":"A","ci":0,"name":"SweetSpot_A","f":10,"dur":0,"end":10,"track":"Windows","window":"ntfmx52tx54c","inside":true}]
+PASS api.windows.add(ci, frame, frames) keeps the window inside the clip (90 + 30 > 96: 66-96, spot 81), one undo step  {"window":{"id":"ntfmx8x1p8cc","kind":"window","char":"A","ci":0,"name":"BranchWindow_A","f":66,"dur":30,"end":96,"track":"Windows"},"spot":{"id":"ntfmx8x1p8cd","kind":"spot","char":"A","ci":0,"name":"SweetSpot_A","f":81,"dur":0,"end":81,"track":"Windows","window":"ntfmx8x1p8cc","inside":true}}
+PASS api.windows.update keeps the sweet spot inside its window and moves it with the window  [{"id":"ntfmx8x1p8cc","kind":"window","char":"A","ci":0,"name":"BranchWindow_A","f":10,"dur":30,"end":40,"track":"Windows"},{"id":"ntfmx8x1p8cd","kind":"spot","char":"A","ci":0,"name":"SweetSpot_A","f":10,"dur":0,"end":10,"track":"Windows","window":"ntfmx8x1p8cc","inside":true}]
 PASS the Fail clip shows its two windows on the rows of A and B  [["A",0,20],["B",8,12]] {"a":[31,56,103],"b":[99,40,43],"before":[36,29,34]}
 PASS no errors in the console
 all checks passed

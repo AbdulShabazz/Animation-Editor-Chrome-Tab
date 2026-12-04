@@ -15,7 +15,7 @@
  "mirrored": false,
  "actor": "A",
  "from": "REAR",
- "endsOn": "BROKEN",
+ "endsOn": "BROKEN_TURNED",
  "result": "Success",
  "winner": "A",
  "onTop": "A",
@@ -70,7 +70,14 @@
    "track": "Events"
   },
   {
-   "name": "HipOnTheMat",
+   "name": "Spin",
+   "type": "notify",
+   "time": 0.666667,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "HandsOnTheMat",
    "type": "notify",
    "time": 0.8,
    "duration": 0,
@@ -130,7 +137,14 @@
      "time": 0.5333
     },
     {
-     "name": "Hip on the mat",
+     "name": "Spin",
+     "kind": "event",
+     "frame": 40,
+     "sourceFrame": 40,
+     "time": 0.6667
+    },
+    {
+     "name": "Hands on the mat",
      "kind": "event",
      "frame": 48,
      "sourceFrame": 48,
@@ -147,9 +161,9 @@
      "targetCharacter": "B",
      "targetBone": "pelvis",
      "startFrame": 0,
-     "endFrame": 40,
+     "endFrame": 32,
      "startTime": 0,
-     "endTime": 0.6667,
+     "endTime": 0.5333,
      "easeInFrames": 0,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -163,9 +177,9 @@
      "targetCharacter": "B",
      "targetBone": "pelvis",
      "startFrame": 0,
-     "endFrame": 40,
+     "endFrame": 32,
      "startTime": 0,
-     "endTime": 0.6667,
+     "endTime": 0.5333,
      "easeInFrames": 0,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -211,9 +225,9 @@
      "targetCharacter": "A",
      "targetBone": "hand_l",
      "startFrame": 16,
-     "endFrame": 24,
+     "endFrame": 32,
      "startTime": 0.2667,
-     "endTime": 0.4,
+     "endTime": 0.5333,
      "easeInFrames": 8,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -227,10 +241,42 @@
      "targetCharacter": "A",
      "targetBone": "hand_r",
      "startFrame": 16,
-     "endFrame": 24,
+     "endFrame": 32,
      "startTime": 0.2667,
-     "endTime": 0.4,
+     "endTime": 0.5333,
      "easeInFrames": 8,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on spine 01",
+     "curveName": "hand_l_Left_hand_on_spine_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "pelvis",
+     "startFrame": 40,
+     "endFrame": 42,
+     "startTime": 0.6667,
+     "endTime": 0.7,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on pelvis",
+     "curveName": "hand_r_Right_hand_on_pelvis",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "pelvis",
+     "startFrame": 40,
+     "endFrame": 42,
+     "startTime": 0.6667,
+     "endTime": 0.7,
+     "easeInFrames": 6,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -251,13 +297,13 @@
      "holdsOrientation": false
     },
     {
-     "name": "Right hand on upperarm r",
-     "curveName": "hand_r_Right_hand_on_upperarm_r",
+     "name": "Right hand on spine 02",
+     "curveName": "hand_r_Right_hand_on_spine_02",
      "type": "grip",
      "character": "A",
      "effector": "hand_r",
      "targetCharacter": "B",
-     "targetBone": "upperarm_r",
+     "targetBone": "chest",
      "startFrame": 48,
      "endFrame": 50,
      "startTime": 0.8,
@@ -274,26 +320,10 @@
      "effector": "hand_l",
      "targetCharacter": "B",
      "targetBone": "lowerarm_l",
-     "startFrame": 60,
-     "endFrame": 74,
-     "startTime": 1,
-     "endTime": 1.2333,
-     "easeInFrames": 10,
-     "easeOutFrames": 8,
-     "holdsOrientation": false
-    },
-    {
-     "name": "Right hand on spine 01",
-     "curveName": "hand_r_Right_hand_on_spine_01",
-     "type": "grip",
-     "character": "A",
-     "effector": "hand_r",
-     "targetCharacter": "B",
-     "targetBone": "pelvis",
-     "startFrame": 60,
-     "endFrame": 62,
-     "startTime": 1,
-     "endTime": 1.0333,
+     "startFrame": 64,
+     "endFrame": 66,
+     "startTime": 1.0667,
+     "endTime": 1.1,
      "easeInFrames": 10,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -306,18 +336,34 @@
      "effector": "hand_r",
      "targetCharacter": "B",
      "targetBone": "upperarm_r",
-     "startFrame": 74,
-     "endFrame": 76,
-     "startTime": 1.2333,
-     "endTime": 1.2667,
+     "startFrame": 64,
+     "endFrame": 66,
+     "startTime": 1.0667,
+     "endTime": 1.1,
      "easeInFrames": 10,
      "easeOutFrames": 8,
      "holdsOrientation": false
+    },
+    {
+     "name": "Foot lock: Left foot",
+     "curveName": "foot_l_Foot_lock_Left_foot",
+     "type": "pin",
+     "character": "A",
+     "effector": "foot_l",
+     "targetCharacter": null,
+     "targetBone": null,
+     "startFrame": 40,
+     "endFrame": 48,
+     "startTime": 0.6667,
+     "endTime": 0.8,
+     "easeInFrames": 4,
+     "easeOutFrames": 4,
+     "holdsOrientation": true
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx7xuylo42",
+     "id": "ntfmx8up1171j",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -335,7 +381,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xuylw45",
+     "id": "ntfmx8up11g1m",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -357,7 +403,7 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xuylz46",
+     "id": "ntfmx8up11k1n",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -379,7 +425,7 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xuylr43",
+     "id": "ntfmx8up11a1k",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.4,
@@ -397,7 +443,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xuylu44",
+     "id": "ntfmx8up11d1l",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -416,7 +462,7 @@
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xuym247",
+     "id": "ntfmx8up11m1o",
      "name": "HeelBlocked",
      "type": "notify",
      "time": 0.533333,
@@ -434,8 +480,26 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuym448",
-     "name": "HipOnTheMat",
+     "id": "ntfmx8up11p1p",
+     "name": "Spin",
+     "type": "notify",
+     "time": 0.666667,
+     "duration": 0,
+     "frame": 40,
+     "durationFrames": 0,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Spin"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx8up11s1q",
+     "name": "HandsOnTheMat",
      "type": "notify",
      "time": 0.8,
      "duration": 0,
@@ -446,13 +510,13 @@
      "track": "Events",
      "class": "",
      "payload": {
-      "label": "Hip on the mat"
+      "label": "Hands on the mat"
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuym649",
+     "id": "ntfmx8up11w1r",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.366667,
@@ -470,7 +534,7 @@
       "winner": "A",
       "winnerRole": "performer",
       "next": "Top / Down",
-      "endsOn": "BROKEN",
+      "endsOn": "BROKEN_TURNED",
       "technique": "BackHeelTrip"
      },
      "char": null,
@@ -496,7 +560,8 @@
     }
    },
    "validation": {
-    "intersect": 9,
+    "intersect": 7,
+    "limit": 2,
     "mat": 7
    },
    "retimed": false,
@@ -547,7 +612,14 @@
      "time": 0.5333
     },
     {
-     "name": "Hip on the mat",
+     "name": "Spin",
+     "kind": "event",
+     "frame": 40,
+     "sourceFrame": 40,
+     "time": 0.6667
+    },
+    {
+     "name": "Hands on the mat",
      "kind": "event",
      "frame": 48,
      "sourceFrame": 48,
@@ -564,9 +636,9 @@
      "targetCharacter": "B",
      "targetBone": "pelvis",
      "startFrame": 0,
-     "endFrame": 40,
+     "endFrame": 32,
      "startTime": 0,
-     "endTime": 0.6667,
+     "endTime": 0.5333,
      "easeInFrames": 0,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -580,9 +652,9 @@
      "targetCharacter": "B",
      "targetBone": "pelvis",
      "startFrame": 0,
-     "endFrame": 40,
+     "endFrame": 32,
      "startTime": 0,
-     "endTime": 0.6667,
+     "endTime": 0.5333,
      "easeInFrames": 0,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -628,9 +700,9 @@
      "targetCharacter": "A",
      "targetBone": "hand_l",
      "startFrame": 16,
-     "endFrame": 24,
+     "endFrame": 32,
      "startTime": 0.2667,
-     "endTime": 0.4,
+     "endTime": 0.5333,
      "easeInFrames": 8,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -644,10 +716,42 @@
      "targetCharacter": "A",
      "targetBone": "hand_r",
      "startFrame": 16,
-     "endFrame": 24,
+     "endFrame": 32,
      "startTime": 0.2667,
-     "endTime": 0.4,
+     "endTime": 0.5333,
      "easeInFrames": 8,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on spine 01",
+     "curveName": "hand_l_Left_hand_on_spine_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "pelvis",
+     "startFrame": 40,
+     "endFrame": 42,
+     "startTime": 0.6667,
+     "endTime": 0.7,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on pelvis",
+     "curveName": "hand_r_Right_hand_on_pelvis",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "pelvis",
+     "startFrame": 40,
+     "endFrame": 42,
+     "startTime": 0.6667,
+     "endTime": 0.7,
+     "easeInFrames": 6,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -668,13 +772,13 @@
      "holdsOrientation": false
     },
     {
-     "name": "Right hand on upperarm r",
-     "curveName": "hand_r_Right_hand_on_upperarm_r",
+     "name": "Right hand on spine 02",
+     "curveName": "hand_r_Right_hand_on_spine_02",
      "type": "grip",
      "character": "A",
      "effector": "hand_r",
      "targetCharacter": "B",
-     "targetBone": "upperarm_r",
+     "targetBone": "chest",
      "startFrame": 48,
      "endFrame": 50,
      "startTime": 0.8,
@@ -691,26 +795,10 @@
      "effector": "hand_l",
      "targetCharacter": "B",
      "targetBone": "lowerarm_l",
-     "startFrame": 60,
-     "endFrame": 74,
-     "startTime": 1,
-     "endTime": 1.2333,
-     "easeInFrames": 10,
-     "easeOutFrames": 8,
-     "holdsOrientation": false
-    },
-    {
-     "name": "Right hand on spine 01",
-     "curveName": "hand_r_Right_hand_on_spine_01",
-     "type": "grip",
-     "character": "A",
-     "effector": "hand_r",
-     "targetCharacter": "B",
-     "targetBone": "pelvis",
-     "startFrame": 60,
-     "endFrame": 62,
-     "startTime": 1,
-     "endTime": 1.0333,
+     "startFrame": 64,
+     "endFrame": 66,
+     "startTime": 1.0667,
+     "endTime": 1.1,
      "easeInFrames": 10,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -723,18 +811,34 @@
      "effector": "hand_r",
      "targetCharacter": "B",
      "targetBone": "upperarm_r",
-     "startFrame": 74,
-     "endFrame": 76,
-     "startTime": 1.2333,
-     "endTime": 1.2667,
+     "startFrame": 64,
+     "endFrame": 66,
+     "startTime": 1.0667,
+     "endTime": 1.1,
      "easeInFrames": 10,
      "easeOutFrames": 8,
      "holdsOrientation": false
+    },
+    {
+     "name": "Foot lock: Left foot",
+     "curveName": "foot_l_Foot_lock_Left_foot",
+     "type": "pin",
+     "character": "A",
+     "effector": "foot_l",
+     "targetCharacter": null,
+     "targetBone": null,
+     "startFrame": 40,
+     "endFrame": 48,
+     "startTime": 0.6667,
+     "endTime": 0.8,
+     "easeInFrames": 4,
+     "easeOutFrames": 4,
+     "holdsOrientation": true
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx7xuzkt51",
+     "id": "ntfmx8up17l18",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -752,7 +856,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xuzl054",
+     "id": "ntfmx8up17s1b",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -774,7 +878,7 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xuzl355",
+     "id": "ntfmx8up17u1c",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -796,7 +900,7 @@
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xuzkw52",
+     "id": "ntfmx8up17n19",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.4,
@@ -814,7 +918,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xuzky53",
+     "id": "ntfmx8up17q1a",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -833,7 +937,7 @@
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xuzl556",
+     "id": "ntfmx8up17x1d",
      "name": "HeelBlocked",
      "type": "notify",
      "time": 0.533333,
@@ -851,8 +955,26 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuzl757",
-     "name": "HipOnTheMat",
+     "id": "ntfmx8up17z1e",
+     "name": "Spin",
+     "type": "notify",
+     "time": 0.666667,
+     "duration": 0,
+     "frame": 40,
+     "durationFrames": 0,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "",
+     "payload": {
+      "label": "Spin"
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx8up1811f",
+     "name": "HandsOnTheMat",
      "type": "notify",
      "time": 0.8,
      "duration": 0,
@@ -863,13 +985,13 @@
      "track": "Events",
      "class": "",
      "payload": {
-      "label": "Hip on the mat"
+      "label": "Hands on the mat"
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuzl958",
+     "id": "ntfmx8up1831g",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.366667,
@@ -887,7 +1009,7 @@
       "winner": "A",
       "winnerRole": "performer",
       "next": "Top / Down",
-      "endsOn": "BROKEN",
+      "endsOn": "BROKEN_TURNED",
       "technique": "BackHeelTrip"
      },
      "char": null,
@@ -914,6 +1036,7 @@
    },
    "validation": {
     "intersect": 8,
+    "limit": 2,
     "mat": 7
    },
    "retimed": false,

@@ -26,7 +26,7 @@ const S2 = X(S1, { at: [-3, 8, 20], pitch: -56, twist: 4, spine: 22, head: 4, wh
 
 // ---------------------------------------------------------------- scrap success: B shoots back in, A locks over the back and kneels up behind
 const V2 = X(B0, { ...SPR, at: [-22, -62, 36], yaw: 76, pitch: 72, head: -20, whL: [0, -12, 40], hR: O('calf_r', [6, 8, -10], { name: 'Right arm hooking the near knee' }), wfL: [-60, -104, 12] });
-const V3 = X(B0, { ...SPR, at: [-2, -50, 35], yaw: 58, pitch: 84, head: -14, hL: O('calf_r', [-4, 8, 4], { name: 'Left hand behind the near knee', blendOut: 1 }), hR: O('calf_r', [0, -4, -4], { name: 'Right arm hooking the near knee' }), wfL: [-57, -76, 12], wfR: step(HOLD_FR, [-19, -104, 12]) });
+const V3 = X(B0, { ...SPR, at: [-2, -50, 35], yaw: 58, pitch: 84, head: -14, hL: O('calf_r', [-4, 8, 4], { name: 'Left hand behind the near knee', blendOut: 1, bySex: { Female: [-4, 5, 4] } }), hR: O('calf_r', [0, -4, -4], { name: 'Right arm hooking the near knee' }), wfL: [-57, -76, 12], wfR: step(HOLD_FR, [-19, -104, 12]) });
 const S3 = X(S2, { at: [-6, 12, 21], pitch: -8, twist: 4, spine: 36, head: -6, hL: O('upperarm_l', [-3, 5, 6], { name: 'Left arm over the near shoulder' }), hR: O('spine_01', [2, -2, 13], { name: 'Right arm over the hips' }), wfR: [60, -14, 12], wkR: [0.3, -1, 0.3] });
 // B's hands lose the leg and reach for the mat; he is on the knees crawling through
 const V4 = X(DOWN_B, { at: [8, -22, 40], yaw: 28, pitch: 86, head: -20, whL: [56, 22, 8], whR: [50, -24, 8], wfL: [-43, -31, 11], wfR: [-28, -60, 11] });
@@ -57,6 +57,7 @@ const W7 = X(RIDE_B, { at: [6, -20, 54], pitch: 62, hL: O('upperarm_l', [-4, -3,
 
 export default move({
   id: 'EscapeDoubleArmBarScrap', name: 'Escape double arm bar, scramble', from: 'ARMBAR_DOUBLE (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
+  count: { bottom: 'A', down: 'auto', criteria: 'auto' },   // A held on his back at the start (the double arm bar's ladder, 2026-12-04)
   setup: Base.setup,
   success: [
     [27, S1, V1, { ease: 'out' }],

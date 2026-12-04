@@ -23,6 +23,15 @@ const esc4 = (name, spec, side = '') => [
   e(`Escape ${name} Scrap Fail`, TD, spec + 'Scrap', F, side),
   e(`Escape ${name} Scrap Success`, TD, spec + 'Scrap', S, side),
 ];
+// The escapes of a hold that has a ladder of its own, wired like the Peterson escapes (2026-12-04, the arm-bar holds): Fail
+// back to the ladder (Near-Pin: the following rung of the hold), Success to Top / Down (the escaper has built to the base,
+// the holder stays on top), the scrambles as in esc4.
+const escHold = (name, spec, side = '') => [
+  e(`Escape ${name} Fail`, NP, spec, F, side),
+  e(`Escape ${name} Success`, TD, spec, S, side),
+  e(`Escape ${name} Scrap Fail`, TD, spec + 'Scrap', F, side),
+  e(`Escape ${name} Scrap Success`, TD, spec + 'Scrap', S, side),
+];
 // Existing clips that belong to a series although the PNG does not list them (tie-ups and the like).
 const extra = (name, spec, sided) => (sided
   ? lr((W, s) => [e(`${name} ${W} Success`, '', spec, S, s, { extra: true }), e(`${name} ${W} Fail`, '', spec, F, s, { extra: true })])
@@ -109,7 +118,7 @@ export const TREE = [
     // both response windows open from its first frame to its settle; a response by the bottom wrestler leads to an
     // escape (Neck Bridge, Turn in, Turn out, the escapes below), otherwise the clip goes on to its `next`.
     series: 'Near-Pin',
-    note: 'The near-fall ladder: Near Fall 2 Points, Near Fall 3 Points, Near Fall 4 Points, then F (Pinfall). Each rung starts and ends on NEARFALL; both response windows are open until the settle (the last 0.5 s, both shoulders down). A failed escape returns to the ladder. The Peterson and the hip over hold have ladders of their own (Left / Right ... Near Fall 2 Points to ... Fall), entered from Peterson and Hip Over Success of the Top / Down series.',
+    note: 'The near-fall ladder: Near Fall 2 Points, Near Fall 3 Points, Near Fall 4 Points, then F (Pinfall). Each rung starts and ends on NEARFALL; both response windows are open until the settle (the last 0.5 s, both shoulders down). A failed escape returns to the ladder. The Peterson and the hip over hold have ladders of their own (Left / Right ... Near Fall 2 Points to ... Fall), entered from Peterson and Hip Over Success of the Top / Down series; so do the arm bar and the double arm bar holds (2026-12-04), entered from Arm Bar and Double Arm Bar Success of the Pin Series.',
     entries: [
       e('Near Fall 2 Points', 'Near Fall 3 Points', 'NearFall2', C, '', { extra: true }),
       e('Near Fall 3 Points', 'Near Fall 4 Points', 'NearFall3', C, '', { extra: true }),
@@ -133,6 +142,20 @@ export const TREE = [
         e(`${W} Hip Over Near Fall 3 Points`, `${W} Hip Over Near Fall 4 Points`, 'HipOverNearFall3', C, s, { extra: true }),
         e(`${W} Hip Over Near Fall 4 Points`, `${W} Hip Over Fall`, 'HipOverNearFall4', C, s, { extra: true }),
         e(`${W} Hip Over Fall`, 'To_The_Starting_Line_Done', 'HipOverFall', C, s, { extra: true }),
+      ]),
+      // The ladders of the arm-bar holds (moves/br_holdfall3, 2026-12-04), modelled on the Peterson ladder: the same rungs
+      // from ARMBAR_NEAR (the near arm folded behind B's back) and ARMBAR_DOUBLE (both arms), entered from Arm Bar and
+      // Double Arm Bar Success of the Pin Series (Arm Bar also of the Par Terre Series). Their escapes are the Near Arm Bar
+      // and the Double Arm Bar Series.
+      ...lr((W, s) => [
+        e(`${W} Arm Bar Near Fall 2 Points`, `${W} Arm Bar Near Fall 3 Points`, 'ArmBarNearFall2', C, s, { extra: true }),
+        e(`${W} Arm Bar Near Fall 3 Points`, `${W} Arm Bar Near Fall 4 Points`, 'ArmBarNearFall3', C, s, { extra: true }),
+        e(`${W} Arm Bar Near Fall 4 Points`, `${W} Arm Bar Fall`, 'ArmBarNearFall4', C, s, { extra: true }),
+        e(`${W} Arm Bar Fall`, 'To_The_Starting_Line_Done', 'ArmBarFall', C, s, { extra: true }),
+        e(`${W} Double Arm Bar Near Fall 2 Points`, `${W} Double Arm Bar Near Fall 3 Points`, 'DoubleArmBarNearFall2', C, s, { extra: true }),
+        e(`${W} Double Arm Bar Near Fall 3 Points`, `${W} Double Arm Bar Near Fall 4 Points`, 'DoubleArmBarNearFall3', C, s, { extra: true }),
+        e(`${W} Double Arm Bar Near Fall 4 Points`, `${W} Double Arm Bar Fall`, 'DoubleArmBarNearFall4', C, s, { extra: true }),
+        e(`${W} Double Arm Bar Fall`, 'To_The_Starting_Line_Done', 'DoubleArmBarFall', C, s, { extra: true }),
       ]),
       // The ladders of the cradles and the tilt (moves/br_holdfall, 2026-12-01). Each hold has its own pin pose
       // (CRADLE_PIN, CRADLE_PIN_FAR, TILT_PIN; the holds themselves never have both shoulders down): rung 2 goes from the
@@ -197,16 +220,20 @@ export const TREE = [
   {
     // The Pin Series is now the entry to Near-Pin, with no response window between them (merge decided 2026-12-01,
     // TODO.md 2.3): a successful turn goes straight on to the near-fall ladder, and breaking the opponent's base is no
-    // longer required. Arm Bar and Turk Success (their clips end in NEARFALL) lead to the near-fall ladder, Far / Near
-    // Cradle and Tilt Success to the ladder of their hold; here and in the Par Terre Series.
+    // longer required. Turk Success (its clip ends in NEARFALL) leads to the near-fall ladder, Far / Near Cradle and Tilt
+    // Success to the ladder of their hold; here and in the Par Terre Series. Arm Bar and Double Arm Bar Success end in
+    // their hold with the barred arm (arms) still behind B's back and lead to its ladder (2026-12-04; before, Arm Bar
+    // ended in NEARFALL with the arm out from under B).
     series: 'Pin Series',
     note: 'The entry to Near-Pin (merged 2026-12-01): a successful turn goes straight on to the near-fall ladder, with no response window between them.',
     entries: [
       // The turns are the late versions (2026-12-01): setup and Success are those of the base spec, the Fail is a late turn
-      // that the opponent punishes (cradles, tilt, Turk: B ends on top; arm bar: B stands up and escapes). Each Success
-      // leads to the ladder of its hold.
+      // that the opponent punishes (cradles, tilt, Turk: B ends on top; arm bars: B stands up and escapes). Each Success
+      // leads to the ladder of its hold. The double arm bar (not in the PNG) joined the series on 2026-12-04.
       e('Arm Bar Fail', NEU, 'ArmBarLate', F),
-      e('Arm Bar Success', NP, 'ArmBarLate', S),
+      e('Arm Bar Success', 'Right Arm Bar Near Fall 2 Points', 'ArmBarLate', S),
+      e('Double Arm Bar Fail', NEU, 'DoubleArmBarLate', F, '', { extra: true }),
+      e('Double Arm Bar Success', 'Right Double Arm Bar Near Fall 2 Points', 'DoubleArmBarLate', S, '', { extra: true }),
       e('Far Cradle Fail', TD, 'FarsideCradleLate', F),
       e('Far Cradle Success', 'Far Cradle Near Fall 2 Points', 'FarsideCradleLate', S),
       e('Near Cradle Fail', TD, 'NearsideCradleLate', F),
@@ -256,9 +283,12 @@ export const TREE = [
   // in a rung leads here; Success ends on the base, Fail back on the pin (the following rung).
   { series: 'Far Cradle Series', entries: esc4('Far Cradle', 'EscapeFarCradlePin') },
   { series: 'Near Cradle Series', entries: esc4('Near Cradle', 'EscapeNearCradlePin') },
-  { series: 'Near Arm Bar Series', note: 'The PNG reaches this series as "Arm Bar Series".', entries: esc4('Near Arm Bar', 'EscapeNearArmBar') },
-  { series: 'Far Arm Bar Series', entries: esc4('Far Arm Bar', 'EscapeFarArmBar') },
-  { series: 'Double Arm Bar Series', entries: esc4('Double Arm Bar', 'EscapeDoubleArmBar') },
+  // The escapes of the arm-bar holds start on the hold of their ladder (2026-12-04): a response in a rung of the arm bar's or
+  // the double arm bar's ladder leads here; Success ends on the base (Top / Down), Fail back in the hold (the following
+  // rung). No technique ends in ARMBAR_FAR, so the Far Arm Bar Series is not reached.
+  { series: 'Near Arm Bar Series', note: 'The PNG reaches this series as "Arm Bar Series". The escapes of the arm bar\'s ladder (Left / Right Arm Bar Near Fall ... in Near-Pin).', entries: escHold('Near Arm Bar', 'EscapeNearArmBar') },
+  { series: 'Far Arm Bar Series', note: 'Not reached: no technique ends in the far arm bar hold (ARMBAR_FAR).', entries: esc4('Far Arm Bar', 'EscapeFarArmBar') },
+  { series: 'Double Arm Bar Series', note: 'The escapes of the double arm bar\'s ladder (Left / Right Double Arm Bar Near Fall ... in Near-Pin).', entries: escHold('Double Arm Bar', 'EscapeDoubleArmBar') },
   { series: 'Left Peterson Series', entries: esc4('Left Peterson', 'EscapePeterson', 'L') },
   { series: 'Right Peterson Series', entries: esc4('Right Peterson', 'EscapePeterson', 'R') },
   { series: 'Left Hip Over Series', entries: esc4('Left Hip Over', 'EscapeHipOver', 'L') },
@@ -266,8 +296,10 @@ export const TREE = [
   { series: 'Left Tilt Series', entries: esc4('Left Tilt', 'EscapeTiltPin', 'L') },
   { series: 'Right Tilt Series', entries: esc4('Right Tilt', 'EscapeTiltPin', 'R') },
   {
-    // Turn Left leads to Near-Pin (scoring), Turn Right to the Pin Series (a precursor without exposure): the two
-    // directions are different clips, not mirror images. In a Turn Right Fail the opponent ends on top.
+    // Both turns of each legs ride lead to the near-fall ladder (Near-Pin), like the other turns (agreed 2026-12-04).
+    // In the side rides they are SideLegsTurnSame (toward the legs) and SideLegsTurnAway (away from them); in the Legs
+    // Series, LegsTurn and its mirror image. The *Pin versions (no exposure; the PNG sends Turn Right to the Pin Series)
+    // are in Not in the branch.
     series: 'Left Legs In Series', note: 'The PNG also calls it "Left Legs Series".',
     entries: [
       e('Left Legs-In Turn Left Fail', PIN, 'SideLegsTurnSame', F, 'L'),
@@ -275,8 +307,8 @@ export const TREE = [
       e('Escape Left Legs Fail', '', 'EscapeSideLegs', F, 'L'),
       e('Escape a Leg Success', TD, 'EscapeALegSide', C, 'L'),
       e('Escape Left Legs Success', REV, 'EscapeSideLegs', S, 'L'),
-      e('Left Legs-In Turn Right Fail', PIN, 'SideLegsTurnAwayPin', F, 'L'),
-      e('Left Legs-In Turn Right Success', PIN, 'SideLegsTurnAwayPin', S, 'L'),
+      e('Left Legs-In Turn Right Fail', PIN, 'SideLegsTurnAway', F, 'L'),
+      e('Left Legs-In Turn Right Success', NP, 'SideLegsTurnAway', S, 'L'),
     ],
   },
   {
@@ -284,8 +316,8 @@ export const TREE = [
     entries: [
       e('Legs-In Turn Left Fail', PIN, 'LegsTurn', F, 'L'),
       e('Legs-In Turn Left Success', NP, 'LegsTurn', S, 'L'),
-      e('Legs-In Turn Right Fail', PIN, 'LegsTurnPin', F, 'R'),
-      e('Legs-In Turn Right Success', PIN, 'LegsTurnPin', S, 'R'),
+      e('Legs-In Turn Right Fail', PIN, 'LegsTurn', F, 'R'),
+      e('Legs-In Turn Right Success', NP, 'LegsTurn', S, 'R'),
       e('Escape Legs Fail', '', 'EscapeLegs', F),
       e('Escape a Leg Success', TD, 'EscapeALeg', C),
       e('Escape Legs Success', REV, 'EscapeLegs', S),
@@ -299,8 +331,8 @@ export const TREE = [
       e('Escape Right Legs Fail', '', 'EscapeSideLegs', F, 'R'),
       e('Escape a Leg Success', TD, 'EscapeALegSide', C, 'R'),
       e('Escape Right Legs Success', REV, 'EscapeSideLegs', S, 'R'),
-      e('Right Legs-In Turn Right Fail', PIN, 'SideLegsTurnSamePin', F, 'R'),
-      e('Right Legs-In Turn Right Success', PIN, 'SideLegsTurnSamePin', S, 'R'),
+      e('Right Legs-In Turn Right Fail', PIN, 'SideLegsTurnSame', F, 'R'),
+      e('Right Legs-In Turn Right Success', NP, 'SideLegsTurnSame', S, 'R'),
     ],
   },
   {
@@ -345,9 +377,9 @@ export const TREE = [
       e('Leg Lace Success', 'Leg Lace Success', 'LegLace', S),
       e('Standup Fail', '', 'StandupEscape', F),
       e('Standup Success', 'Mat Return Series', 'StandupEscape', S),
-      // the late turns and the ladders, as in the Pin Series (2026-12-01)
+      // the late turns and the ladders, as in the Pin Series (2026-12-01; the arm bar's own ladder since 2026-12-04)
       e('Arm Bar Fail', NEU, 'ArmBarLate', F),
-      e('Arm Bar Success', NP, 'ArmBarLate', S),
+      e('Arm Bar Success', 'Right Arm Bar Near Fall 2 Points', 'ArmBarLate', S),
       e('Far Cradle Fail', TD, 'FarsideCradleLate', F),
       e('Far Cradle Success', 'Far Cradle Near Fall 2 Points', 'FarsideCradleLate', S),
       e('Near Cradle Fail', TD, 'NearsideCradleLate', F),

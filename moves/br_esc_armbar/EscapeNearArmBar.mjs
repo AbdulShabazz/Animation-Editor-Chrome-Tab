@@ -3,8 +3,9 @@
 // to make room, slides the barred hand down to the hip (the arm straight along the side), pulls the elbow to the ribs
 // and turns toward that arm, away from B, to the stomach; he draws the knees up and builds the base while B follows
 // across the hips onto the back.
-// Defense: B drives the chest across the far shoulder, catches the elbow and jams it back under; A is flat on the
-// back again in the hold.
+// Defense: B drives the chest across the far shoulder, catches the elbow and jams it back under; A stays turned toward the
+// arm against the pressure until B's weight flattens him at the end, flat on the back again in the hold (2026-12-04: the
+// Fail leads back to the arm bar's ladder, so it ends with at most 0.35 s flat, see README.md, "The arm-bar holds and their ladders").
 // Calmed 2026-12-03: no settle of B before the bridge, no foot walk, second bridge or second frame on the hip in the
 // defense, one settle into the base, the ride and the hold, without the head bobbing (see CALM of tools/dsl.mjs).
 // Footwork: the top foot plants once over the side and the straight bottom leg stays put until both knees come
@@ -61,12 +62,16 @@ const LEG = { wkR: [0.2, -0.7, 0.8] };
 const D1b = X(B0, { at: [-32, -53, 33], yaw: 86, pitch: 79, head: -24, hL: ELBOW, eL: [0, 0.2, 1] });
 const D1a = X(A4, { ...LEG, at: [2, 6, 18], twist: 206, head: -12, whL: [-8, 22, 9], weL: [0.2, 1, -0.2] });
 const D2b = X(B0, { at: [-36, -54, 32], yaw: 84, pitch: 79, head: -24, hL: ELBOW, eL: [0, 0.2, 1] });
-const D2a = X(A4, { ...LEG, at: [1, 3, 17], twist: 190, spine: -4, head: 2, whL: [-18, 12, 7], weL: [0.3, 1, -0.2] });
+const D2a = X(A4, { ...LEG, at: [1, 3, 17], twist: 196, spine: -4, head: 2, whL: [-18, 12, 7], weL: [0.3, 1, -0.2] });
+// still turned toward the arm under B's chest, the arm jammed back under; B's weight flattens him on the next key
+const D3a = X(A4, { ...LEG, at: [1, 2, 17], twist: 191, spine: -4, head: 4, whL: [-19, 10, 7], weL: [0.3, 1, -0.2] });
 // B's arm goes back round the head, a hair off the hold's own grip (the last key seats it afresh)
 const D4c = X(B0, { at: [-37, -62, 31], yaw: 88, pitch: 79, head: -26, hL: O('neck_01', [-6, 8, -1], { name: 'Left arm back around the head' }) });
 
 export default move({
   id: 'EscapeNearArmBar', name: 'Escape near arm bar', from: 'ARMBAR_NEAR (A held)', to: 'TOP (A bottom)', failTo: 'ARMBAR_NEAR (A held)', actor: 'A',
+  // A is the held wrestler on his back (the arm bar's ladder, 2026-12-04): criteria and shoulders down measured on the export
+  count: { bottom: 'A', down: 'auto', criteria: 'auto' },
   setup: [
     [0, a0, b0],
     // the free hand finds the hip (the feet stay where the hold has them)
@@ -105,7 +110,8 @@ export default move({
     // A is flat on the back; both settle once into the hold
     [31, D2a, null],
     [42, null, D4c, { ease: 'inout' }],
-    [46, a0, null, { ease: 'inout' }],
+    [50, D3a, null, { ease: 'inout' }],
+    [57, a0, null, { ease: 'in' }],
     [62, a0, b0, { ease: 'inout' }],
   ],
   marks: {

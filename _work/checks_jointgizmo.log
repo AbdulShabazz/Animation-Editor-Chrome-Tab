@@ -1,0 +1,99 @@
+# joints are listed
+PASS wrestler A: every joint is selectable (16 joints of the trunk and the limbs, and the 8 stock controls)  root pelvis torso head hand_l hand_r foot_l foot_r spine_01 spine_02 spine_03 neck_01 clavicle_l upperarm_l lowerarm_l thigh_l calf_l ball_l clavicle_r upperarm_r lowerarm_r thigh_r calf_r ball_r
+PASS wrestler B: every joint is selectable (16 joints of the trunk and the limbs, and the 8 stock controls)  root pelvis torso head hand_l hand_r foot_l foot_r spine_01 spine_02 spine_03 neck_01 clavicle_l upperarm_l lowerarm_l thigh_l calf_l ball_l clavicle_r upperarm_r lowerarm_r thigh_r calf_r ball_r
+PASS the SCENE tree lists them for both wrestlers: spine bones before the Chest, the neck before the Head, arm and leg joints in the Arms and Legs groups  32 joint leaves
+# select with the mouse
+PASS wrestler A: a click on each joint handle selects that joint (spine 1 to 3, neck, clavicles, shoulders, elbows, hips, knees, toes), also while the other wrestler is selected
+PASS wrestler B: a click on each joint handle selects that joint (spine 1 to 3, neck, clavicles, shoulders, elbows, hips, knees, toes), also while the other wrestler is selected
+PASS the joints of the selected wrestler are shown; those of the other wrestler only while the pointer is over it  over B: 16 of B; away: 0 of B, 16 of A
+PASS the Controls switch hides the joint handles and shows them again  0 then 16
+PASS a click on a joint of the SCENE tree selects it; the inspector title names the joint and FK BONES follows its bone; only that leaf is marked  {"ci":1,"joint":"calf_r","control":"foot_r","label":"Right Knee"} "Right Knee · Wrestler B" fk=calf_r marked=["Right Kneecalf_r"]
+PASS the handle of the control that owns the joint (Right Foot) is not drawn as selected
+PASS a click on a stock handle (Left Hand) selects that control as before and drops the joint  {"ci":1,"joint":null,"control":"hand_l","label":null}
+# rotate the shoulder in IK
+PASS A left shoulder: a real drag of a ring turns the whole limb (kind orbit; target and swivel written)   kind orbit, turn 46.02°, writes hand_l.pos, hand_l.swivel
+PASS A left shoulder: the hand_l orbits the upperarm_l: it is the start position turned about the joint (within 0.05 cm), the lowerarm_l too, the upperarm_l does not move  hand_l 0 cm, lowerarm_l 0 cm, moved 20.28 cm
+PASS A left shoulder: the bone lengths stay exact and the hand_l is on its target  28.5 / 28.5, 26 / 26
+PASS A left shoulder: one undo step "Joint"  {"index":1,"length":2,"reason":"joint","label":"Joint"}
+PASS B right shoulder: a real drag of a ring turns the whole limb (kind orbit; target and swivel written)   kind orbit, turn 47.38°, writes hand_r.pos, hand_r.swivel
+PASS B right shoulder: the hand_r orbits the upperarm_r: it is the start position turned about the joint (within 0.05 cm), the lowerarm_r too, the upperarm_r does not move  hand_r 0 cm, lowerarm_r 0 cm, moved 20.89 cm
+PASS B right shoulder: the bone lengths stay exact and the hand_r is on its target  28.5 / 28.5, 26 / 26
+PASS B right shoulder: one undo step "Joint"  {"index":1,"length":2,"reason":"joint","label":"Joint"}
+# rotate the hip in IK
+PASS A right hip: a real drag of a ring turns the whole limb (kind orbit; target and swivel written)   kind orbit, turn 48.17°, writes foot_r.pos, foot_r.swivel, foot_r.yaw
+PASS A right hip: the foot_r orbits the thigh_r: it is the start position turned about the joint (within 0.05 cm), the calf_r too, the thigh_r does not move  foot_r 0 cm, calf_r 0 cm, moved 52.16 cm
+PASS A right hip: the bone lengths stay exact and the foot_r is on its target  43 / 43, 42.03 / 42.03
+PASS A right hip: one undo step "Joint"  {"index":1,"length":2,"reason":"joint","label":"Joint"}
+PASS A right hip: the foot target, the knee swivel and the foot yaw are written (the foot turns with the leg)  foot_r.pos, foot_r.swivel, foot_r.yaw
+PASS B left hip: a real drag of a ring turns the whole limb (kind orbit; target and swivel written)   kind orbit, turn 48.21°, writes foot_l.pos, foot_l.swivel, foot_l.yaw
+PASS B left hip: the foot_l orbits the thigh_l: it is the start position turned about the joint (within 0.05 cm), the calf_l too, the thigh_l does not move  foot_l 0 cm, calf_l 0 cm, moved 56.58 cm
+PASS B left hip: the bone lengths stay exact and the foot_l is on its target  43 / 43, 42.03 / 42.03
+PASS B left hip: one undo step "Joint"  {"index":1,"length":2,"reason":"joint","label":"Joint"}
+# bend the elbow and the knee
+PASS A right elbow: a ring drag bends the joint: the hand_r turns about the lowerarm_r, which stays (as do the upperarm_r and the upper bone)  turn 40.23°, hand_r off by 0 cm, lowerarm_r moved 0 cm, hand_r moved 0 cm
+PASS B right knee: a ring drag bends the joint: the foot_r turns about the calf_r, which stays (as do the thigh_r and the upper bone)  turn 39.5°, foot_r off by 0 cm, calf_r moved 0 cm, foot_r moved 28.4 cm
+# move the elbow with a pinned hand
+PASS the rule says: the elbow swivels about the shoulder–wrist line, only the swivel is written  {"kind":"swivel","writes":["hand_l.swivel"],"note":"Left Hand is held by “Left hand pin”: the left elbow swivels about the shoulder–wrist line","refused":null}
+PASS a real drag of an arrow moves the elbow (more than 1 cm); the pinned hand stays within 0.5 cm; only hand_l.swivel changed  elbow moved 4.57 cm, hand 0 cm
+PASS the shoulder stays and the lengths are exact
+PASS a turn of the elbow while the hand is held is refused with a message; nothing changes and no undo step is added  Left Hand is held by “Left hand pin” on this frame, so the left elbow cannot bend without letting go. Rotate the shoulder instead (it swivels the left elbow) or release the contact. | Left Hand is held by “Left hand pin” on this frame, so the left elbow cannot bend without letting go. Rotate the shoulder instead (it swivels the left elbow) or release the contact.
+PASS a ring drag of the shoulder while the hand is held only swivels the elbow: the hand stays within 0.5 cm  kind twist, hand 0 cm, elbow 11.34 cm
+# move the elbow, shoulder and hip
+PASS elbow (free hand): it goes toward the point at the upper-arm length; the shoulder stays, the forearm turns with it (target and swivel)  elbow off 0 cm, hand moved 11.22 cm
+PASS shoulder: the clavicle turns (fk.clavicle_l.rot); the shoulder rises at the clavicle length, the hand stays on its target  shoulder up 5.47 cm, hand to target 0 cm
+PASS hip: the pelvis moves by the drag (both hips); the feet stay where they are  hip moved 3,-4,2, feet 0 / 0 cm
+PASS knee (B): a real drag of an arrow moves the knee at the thigh length; the hip stays, the shin keeps its length  knee moved 8.49 cm
+# FK writes fk.<bone>.rot
+PASS FK shoulder: a ring drag writes fk.upperarm_l.rot (keyed on the frame); the bone turns by the drag  turn 38.26°, off by 0.02°, key [[0,[38.26,0,0]]]
+PASS FK elbow: a ring drag writes fk.lowerarm_l.rot (keyed on the frame); the bone turns by the drag  turn 37.81°, off by 0.01°, key [[0,[37.81,0,0]]]
+PASS FK hip: a ring drag writes fk.thigh_r.rot (keyed on the frame); the bone turns by the drag  turn 40.17°, off by 0.01°, key [[0,[40.17,0,0]]]
+PASS FK knee: a ring drag writes fk.calf_r.rot (keyed on the frame); the bone turns by the drag  turn 39.26°, off by 0°, key [[0,[39.26,0,0]]]
+PASS the FK BONES section shows the bone of the selected joint  calf_r
+PASS the Left Hand of an arm in FK: a rotation writes fk.hand_l.rot (the wrist channel does not act in FK)  {"fk.hand_l.rot":[-1.2869114508820867,-8.021110691538546,-18.201242551490036]}
+# trunk joints
+PASS spine_01: translate-only shows the rotate gizmo (it can only turn); a ring drag writes fk.spine_01.rot; the bone turns by the drag, its parent pelvis not at all  turn 34.88°, off 0.03°, parent 0.02° (the pose buffer is float32: 0.05° is its resolution)
+PASS spine_01: trunk bone, applied before the limbs are solved: hands and feet stay on their targets  hands moved 0 / 0 cm
+PASS spine_02: translate-only shows the rotate gizmo (it can only turn); a ring drag writes fk.spine_02.rot; the bone turns by the drag, its parent spine_01 not at all  turn 34.75°, off 0.02°, parent 0.03° (the pose buffer is float32: 0.05° is its resolution)
+PASS spine_02: trunk bone, applied before the limbs are solved: hands and feet stay on their targets  hands moved 0 / 0 cm
+PASS spine_03: translate-only shows the rotate gizmo (it can only turn); a ring drag writes fk.spine_03.rot; the bone turns by the drag, its parent spine_02 not at all  turn 34.65°, off 0.02°, parent 0° (the pose buffer is float32: 0.05° is its resolution)
+PASS spine_03: trunk bone, applied before the limbs are solved: hands and feet stay on their targets  hands moved 0 / 0 cm
+PASS neck_01: translate-only shows the rotate gizmo (it can only turn); a ring drag writes fk.neck_01.rot; the bone turns by the drag, its parent spine_03 not at all  turn 34.22°, off 0°, parent 0.03° (the pose buffer is float32: 0.05° is its resolution)
+PASS neck_01: trunk bone, applied before the limbs are solved: hands and feet stay on their targets  hands moved 0 / 0 cm
+PASS clavicle_l: translate-only shows the rotate gizmo (it can only turn); a ring drag writes fk.clavicle_l.rot; the bone turns by the drag, its parent spine_03 not at all  turn 34.4°, off 0.03°, parent 0.03° (the pose buffer is float32: 0.05° is its resolution)
+PASS clavicle_l: trunk bone, applied before the limbs are solved: hands and feet stay on their targets  hands moved 0 / 0 cm
+PASS clavicle_r: translate-only shows the rotate gizmo (it can only turn); a ring drag writes fk.clavicle_r.rot; the bone turns by the drag, its parent spine_03 not at all  turn 34.48°, off 0.01°, parent 0.03° (the pose buffer is float32: 0.05° is its resolution)
+PASS clavicle_r: trunk bone, applied before the limbs are solved: hands and feet stay on their targets  hands moved 0 / 0 cm
+PASS pelvis: the stock control turns (pelvis.rot keyed); no FK channel is written  [[0,[26,0,0]]]
+PASS torso: the stock control turns (torso.rot keyed); no FK channel is written  [[0,[12,0,0]]]
+PASS head: the stock control turns (head.rot keyed); no FK channel is written  [[0,[-18,0,0]]]
+PASS K with a spine joint selected keys the control that owns it (the Chest: torso.rot) and fk.spine_02.rot, in one step "Key"  {"index":2,"length":3,"reason":"key","label":"Key"} fk.spine_02.rot, torso.rot
+# toggles and the combined gizmo
+PASS two icon toggles in the lower-left corner of the viewport (Translate on, Rotate off at first)  {"left":10,"bottom":10}
+PASS Rotate on as well: both on, the combined gizmo shows arrows and rings around the same centre  {"mode":"translate","twin":"rotate"}
+PASS the pointer over a ring takes the rotate gizmo, over an arrow the translate gizmo (an arrow wins where both are)  rotate X / translate Y
+PASS with both on, a real drag of a ring rotates (bend) and a drag of an arrow translates (swing)  bend / swing
+PASS the combined gizmo for a stock control (Right Hand) too
+PASS Translate off: rotate only
+PASS turning off the only mode that is on switches to the other one: never both off  {"translate":true,"rotate":false}
+PASS the same from the other side: Translate off when it is the only one gives Rotate  {"translate":false,"rotate":true}
+PASS the choice is kept in localStorage (motion-editor.gizmo.v1)  {"translate":false,"rotate":true}
+PASS after a reload both are still on, and the panel says so  {"translate":true,"rotate":true}
+# W, E, Shift+W, Shift+E
+PASS W translate only, E rotate only, Shift+W / Shift+E add or remove a mode, and removing the last one switches to the other  W:T E:R Shift+W:TR Shift+E:T Shift+W:R Shift+E:T
+PASS the gizmo follows each key (combined when both are on) and the move / rotate buttons of the viewport bar show the modes
+PASS W on the Chest still shows the rotate gizmo (the Chest cannot move), as before
+# undo and redo
+PASS upperarm_r: one drag is one undo step; undo restores the project and the pose exactly, redo the result
+PASS calf_l: one drag is one undo step; undo restores the project and the pose exactly, redo the result
+PASS spine_02: one drag is one undo step; undo restores the project and the pose exactly, redo the result
+# stock controls as before
+PASS Left Hand: a real drag of the Y arrow moves the hand target up by the drag (hand_l.pos keyed, only Y changed), one step "Value"  [0,6.03,0] [0,6.03,0] value hand_l.pos
+PASS Pelvis: a drag of the Z arrow moves pelvis.pos along that axis by the move of the pelvis, as before  [0,0,7.85] [0,0,7.85]
+PASS Head: a ring drag keys head.rot as before (the editor's own drag, no FK channel)  [[0,[-0.44,0,0]]]
+PASS Right Foot (IK): a ring drag keys the foot yaw and roll as before  foot_r.roll, foot_r.yaw, hand_l.pos, head.rot, pelvis.pos
+PASS Root with both modes on: arrows on every axis and the ring about Y only  {"combined":true,"x":false,"y":true,"z":false}
+# Auto Key rules
+PASS Auto Key off and a channel of the drag animated without a key on the frame: the drag is refused with a message and nothing changes  Elbow Swivel is animated but has no key on this frame. Turn on Auto Key or key the control (K) first.
+PASS Auto Key off and no keys: the rest value of fk.spine_01.rot changes (no key)  {"keys":null,"base":[10.000000000000004,0,0]}
+PASS no errors in the console
+all checks passed

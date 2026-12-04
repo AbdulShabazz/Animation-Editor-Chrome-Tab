@@ -137,6 +137,12 @@ player's slot, the root static, in place. Use it only for clips that one wrestle
 cues of `moves/br_neutral/`; TODO.md 2.6). Every other clip is a pair. Key B still on his mark; he is not exported.
 A solo spec gets no automatic mirror image.
 
+## States for the game
+
+`states: [[first, last, name, payload?, wrestler?], ...]` (spec frames) adds notify states named like gameplay tags,
+for example `Cue.Stance.Lead.Left`, on a track for each kind (`Cues_Stance` for `Cue.Stance.*`). Use them for what the game
+must read from a clip rather than measure (the neutral cues; TODO.md 2.6). A mirror image exchanges Left and Right.
+
 ## Files
 
 - Write your specs to `moves/<your family>/<Id>.mjs`; the file name equals the `id`. Use exactly the ids of your task.

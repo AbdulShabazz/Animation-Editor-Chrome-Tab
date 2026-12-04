@@ -1,21 +1,27 @@
 // Back heel trip, mat return (right): from the rear body lock B sinks and fights the hands; A steps the right foot
-// behind B's right heel, sags and pulls B backward and down over it. B lands on the right hip and rolls on toward the
-// belly without coming back up; A comes onto him and drives him flat onto the mat and rides (broken down).
+// behind B's right heel. Success (Mr Shabazz, 2026-12-04: "A blocks the right heel and pulls B's weight onto it. B spins
+// falls over the heel onto his hands. A follows him down and they settle together into the ride"; B ends "facing the
+// opposite direction"): A sits back with the lock and pulls B's weight onto the blocked heel; B goes back over it, spinning
+// to his left as he falls, and lands on his hands facing A's corner; A pivots on the blocking foot, swings round to B's left
+// side and drops his knees beside him, and they settle into the ride turned 180 degrees about the mat centre. B turns to
+// his left because the turned ride has A on B's left side: turning to the right would bring A round on B's right side.
 // Defense: B lifts the foot and steps back over the block, drops the hips and peels the hands; A is back to the rear stance.
-// Calmed 2026-12-03 (no turn-out to the knees after the landing: B and A no longer rise and drop again; one settle
-// key into BROKEN, then hold). The setup and the first branch keys are unchanged: br_shots/BackHeelTripScrap uses them.
-import { move, D, O } from '../../tools/dsl.mjs';
+// Calmed 2026-12-03 (one settle key into the end, then hold). The setup is unchanged: br_shots/BackHeelTripScrap uses it.
+import { move, D, O, rot180 } from '../../tools/dsl.mjs';
 import { RA, RB, KA, KB } from '../../tools/poses_base.mjs';
 import { W } from './poses.mjs';
 
-const LOCK = { hL: RA.hL, hR: RA.hR };                 // the body lock, held until B is on the mat
+const LOCK = { hL: RA.hL, hR: RA.hR };                 // the body lock (Success: held through the pull onto the heel)
 const FIGHT = { hL: RB.hL, hR: RB.hR };                // B's hands on the locking arms
 const PEEL = { hL: O('hand_l', [1, 2, 3], { name: 'Left hand peels the lock' }), hR: O('hand_r', [1, -2, 3], { name: 'Right hand peels the lock' }) };
 const AL = [-1.6, 30.4, 14], AR = [-41.5, -5.6, 14];   // A's feet in the rear stance (pair space)
 const BL = [30, 20, 14], BR = [4, -20, 14];            // B's feet
+const HEEL = BR;                                       // B's right heel, blocked by A's right foot
+const KAT = rot180(KA), KBT = rot180(KB);              // BROKEN turned 180 degrees about the mat centre: B's head toward A's corner
 
 export default move({
-  id: 'BackHeelTrip', name: 'Back heel trip, mat return', side: 'R', from: 'REAR', to: 'BROKEN', failTo: 'REAR', actor: 'A',
+  id: 'BackHeelTrip', name: 'Back heel trip, mat return', side: 'R', from: 'REAR', to: 'BROKEN_TURNED', failTo: 'REAR', actor: 'A',
+  // to: the ride turned 180 degrees about the mat centre ([rot180(KA), rot180(KB)]); the game turns the pair at the seam into the next clip
   share: { frame: 13, mode: 'avg', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, RA, RB],
@@ -32,30 +38,30 @@ export default move({
       W({ base: [10, -2], pel: [0, 0, 72], pitch: 28, spine: 20, head: -22, ...PEEL }, { fL: BL, fR: BR }), { easeA: 'in' }],
   ],
   success: [
-    // B is pulled back over the blocked heel: the toes come up and the arms go out for balance
-    [16, W({ base: [-31, 6], yaw: -16, pel: [0, 0, 56], pitch: 22, spine: 16, head: -22, hyaw: -25, ...LOCK },
-      { fL: AL, fR: [-9, -26, 14], fwL: 6, fwR: 55 }),
-      W({ base: [4, -8], pel: [0, 0, 69], pitch: -4, roll: 8, spine: 10, head: -30, fpR: 24 },
-        { fL: [28, 18, 22], fR: BR, hL: [28, 32, 100], hR: [20, -42, 94] }), { ease: 'out' }],
-    // A sits back with him: B drops between A's feet
-    [20, W({ base: [-44, -2], yaw: -12, pel: [0, 0, 43], pitch: 32, spine: 18, head: -22, hyaw: -25, ...LOCK },
-      { fL: AL, fR: [-9, -26, 14], fwL: 6, fwR: 55 }),
-      W({ base: [-5, -14], yaw: -4, pel: [0, 0, 40], pitch: -24, roll: 12, spine: 30, head: -4, fpL: 20, fpR: 30 },
-        { fL: [36, 10, 48], fR: [26, -24, 34], hL: [14, 24, 84], hR: [-12, -50, 44] })],
-    // B lands on the right hip and the posted hand
-    [24, W({ base: [-50, -6], yaw: -8, pel: [0, 0, 43], pitch: 34, spine: 20, head: -26, hyaw: -20, hL: O('upperarm_l', [4, 4, -6]), hR: O('upperarm_r', [4, -4, -6]) },
-      { fL: AL, fR: [-9, -26, 14], fwL: 6, fwR: 55 }),
-      W({ base: [-8, -16], yaw: -4, pel: [0, 0, 22], pitch: -8, roll: 18, spine: 34, head: 0 },
-        { fL: [38, 6, 14], fR: [34, -30, 14], hL: [20, 2, 52], hR: [-2, -56, 9], kL: [0.4, 0.2, 0.9], kR: [0.5, -0.3, 0.8] }), { easeB: 'in' }],
-    // B rolls on from the hip toward the belly, staying down, the legs swinging round; A comes onto him, chest on the back,
-    // and drives him forward
-    [30, W({ base: [-30, 6], yaw: -10, pel: [0, 0, 44], pitch: 60, spine: 18, head: -34, hL: O('lowerarm_l', [2, 0, 6]), hR: O('spine_01', [6, -12, -4]), fpR: -65 },
-      { fL: [-6, 36, 14], fR: [-56, -14, 12], fwL: 0, fwR: -10, kR: [0.9, -0.1, -0.6] }),
-      W({ base: [4, -10], yaw: 4, pel: [0, 0, 23], pitch: 60, roll: 20, spine: 14, head: -18, fpL: -70, fpR: -70 },
-        { fL: [-26, 8, 18], fR: [-28, -24, 18], hL: [44, 8, 15], hR: [44, -30, 9], kL: [0.9, 0.3, -0.5], kR: [0.9, -0.2, -0.5] })],
-    // flat: one settle key into the ride, then hold
-    [37, KA, KB, { ease: 'out' }],
-    [44, KA, KB, { ease: 'out', reseat: true }],
+    // A sits back and pulls B's weight onto the blocked right heel: B's toes come up and the left foot goes light; A pivots
+    // on the blocking foot and swings the left foot back round behind it, out of B's way
+    [16, W({ base: [-25, -16], yaw: 14, pel: [0, 0, 58], pitch: 16, spine: 12, head: -30, hyaw: -40, ...LOCK },
+      { fL: [-32, -4, 28], fR: [-9, -26, 14], fwR: 70 }),
+      W({ base: [6, -4], yaw: 10, pel: [0, 0, 68], pitch: 10, spine: 10, head: -20, fpR: 25, ...PEEL },
+        { fL: [26, 16, 26], fR: HEEL, fwL: 12, fwR: -12 }), { ease: 'out' }],
+    // B goes back over the heel and spins to his left as he falls, the left hand reaching for the mat; A lets go and turns
+    // with him at his back
+    [20, W({ base: [-22, -36], yaw: 80, pel: [0, 0, 56], pitch: 20, spine: 14, head: -22, hL: O('spine_01', [-2, -8, 4]), hR: O('pelvis', [6, -8, 0]) },
+      { fL: [-34, -40, 14], fR: [-9, -26, 14], fwL: 70, fwR: 100, kR: [1, 0.2, -0.2] }),
+      W({ base: [-8, 2], yaw: 0, pel: [0, 0, 46], pitch: -40, twist: 80, spine: 16, head: -15 },
+        { fL: [20, 4, 26], fR: [4, -20, 15], fwR: -12, hL: [-62, -6, 28], hR: [-34, 26, 60] })],
+    // B rolls over onto his front, the hands going to the mat and the legs coming down behind him
+    [22, null, W({ base: [-8, 2], yaw: 0, pel: [0, 0, 40], pitch: -62, twist: 135, spine: 10, head: -16, fpL: -45, fpR: -45 },
+        { fL: [46, -6, 18], fR: [44, 12, 26], fwL: -78, fwR: -102, hL: [-72, -22, 18], hR: [-60, 20, 34] })],
+    // B lands on the hands facing A's corner, the knees down behind him; A comes over his left side
+    [24, W({ base: [-10, -34], yaw: 120, pel: [0, 0, 54], pitch: 45, spine: 16, head: -30,
+      hL: O('upperarm_l', [4, -4, 6]), hR: O('spine_02', [0, 14, 6]) },
+      { fL: [-34, -40, 14], fR: [-9, -26, 14], fwL: 70, fwR: 130, kL: [-0.3, -1, 0.2], kR: [-0.3, -1, 0.2] }),
+      W({ base: [-8, 0], yaw: 180, pel: [0, 0, 34], pitch: 80, spine: 6, head: -16, fpL: -85, fpR: -85, kL: KB.kL, kR: KB.kR, eL: KB.eL, eR: KB.eR },
+        { fL: [52, -20, 12], fR: [52, 20, 12], hL: [-82, -30, 9], hR: [-82, 30, 9] }), { ease: 'in' }],
+    // A drops his knees beside him and his weight takes B flat: they settle together into the ride, turned (one settle key), then hold
+    [32, KAT, KBT, { ease: 'inout' }],
+    [44, KAT, KBT, { ease: 'hold', reseat: true }],
   ],
   defense: [
     // B picks the foot up over the block, drops the hips and gets both hands on the lock
@@ -77,5 +83,6 @@ export default move({
       W({ base: [12, -1], pel: [0, 0, 76], pitch: 28, spine: 20, head: -22, ...PEEL }, { fL: BL, fR: [2, -36, 24] })],
     [38, RA, RB, { ease: 'out' }],
   ],
-  marks: { success: [[16, 'Heel blocked'], [24, 'Hip on the mat']], defense: [[15, 'Step over']] },
+  footLock: { S: [['A', 'foot_l', 20, 24]] },   // A's left foot, planted behind him while B goes down (tools/branch.mjs export pins it)
+  marks: { success: [[16, 'Heel blocked'], [20, 'Spin'], [24, 'Hands on the mat']], defense: [[15, 'Step over']] },
 });

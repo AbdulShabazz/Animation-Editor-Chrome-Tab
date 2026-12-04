@@ -1,14 +1,16 @@
 // Double arm bar: A crawls up over the shoulders, bars the near arm behind B's back and pries the far elbow up as
 // well; B pulls the elbows in, lifts the head and spreads the legs. A drives the chest over the shoulders and walks
-// toward the head: B rolls across the far shoulder onto his own arms, comes down flat on the back and is held; the
-// arms come out from under him as he lands.
+// toward the head: B rolls across the far shoulder onto his own arms, comes down flat on the back and is held with
+// both arms still folded behind his back, under his own weight (ARMBAR_DOUBLE, where the double arm bar's ladder and the
+// Double Arm Bar Series start; 2026-12-04, before the arms came out from under him as he landed, in NEARFALL).
 // Defense: B rips the far arm out before the second bar closes, posts the hand wide and flattens back out.
 // Calmed 2026-12-03: no bridge on the back and no second settle key in the Success, no head bob of B in the setup, one
 // key less for A's stopped walk and one settle key into the ride in the Fail; A's toes stay planted while he crawls up
 // and his last two steps are one sprawl of both feet (see CALM of tools/dsl.mjs; at most three steps per clip).
 import { move, D, O } from '../../tools/dsl.mjs';
-import { KA, KB, PA, PB, BRIDGE_A } from '../../tools/poses_base.mjs';
+import { KA, KB, PA, BRIDGE_A } from '../../tools/poses_base.mjs';
 import { M, mix, step, KA_FL, KA_FR, PA_FL, PA_FR, W_FL, W_FR, LEGS, B_T25, B_T60, B_T90, B_T135 } from './poses.mjs';
+import { ARMBAR_DOUBLE } from '../br_esc_armbar/poses.mjs';
 
 const BAR_L = O('lowerarm_l', [0, -2, 3], { name: 'Left arm barring the near elbow' });
 const BAR_R = O('lowerarm_r', [0, 2, 3], { name: 'Right arm barring the far elbow' });
@@ -19,6 +21,7 @@ const OUT_L = [-0.3, 1, 0.3], OUT_R = [-0.3, -1, 0.3];
 // A's toes after crawling up over the shoulders, and where the left foot lands when the walk is stopped
 // (calm, 2026-12-03: the toes stay on the ride's plants while A crawls up; at most three steps per clip)
 const C_FL = KA_FL, C_FR = KA_FR, WD_FL = [-16, 78, 12];
+const [ABD_A, ABD_B] = ARMBAR_DOUBLE;   // NEARFALL with both of B's arms folded behind the back, the hands under the small of the back
 
 // A: chest on the shoulder blades, both elbows hooked; then the body on the way round
 const A0 = M(KA, { base: [10, 14], yaw: -10, pel: [0, 0, 40], pitch: 72, spine: 12, head: -36, hL: BAR_L, hR: BAR_R }, { fL: C_FL, fR: C_FR });
@@ -29,8 +32,8 @@ const A2 = D(BRIDGE_A, { hL: PA.hL, hR: TOP_HIP });
 const B0 = D(KB, { head: -22, hyaw: 14, hL: [22, 12, 31], eL: OUT_L, hR: [36, -25, 14], eR: [-0.6, -0.8, 0.6], ...WIDE });
 
 export default move({
-  id: 'DoubleArmBar', name: 'Double arm bar', from: 'BROKEN', to: 'NEARFALL', failTo: 'BROKEN', actor: 'A',
-  calm: { keep: [29] },   // A's right foot is planted beside the head before the sprawl (one step each, 2026-12-03)
+  id: 'DoubleArmBar', name: 'Double arm bar', from: 'BROKEN', to: 'ARMBAR_DOUBLE', failTo: 'BROKEN', actor: 'A',
+  calm: { keep: [29, 45] },   // A's right foot is planted beside the head before the sprawl (one step each, 2026-12-03); B's far arm out to the side (45)
   setup: [
     [0, KA, KB],
     // A crawls up; the left hand slips under the near elbow
@@ -49,21 +52,24 @@ export default move({
     [18, null, D(KB, { pel: [0, 0, 17], spine: 2, head: 2, hyaw: 20, hL: [22, 10, 31], eL: OUT_L, hR: [22, -10, 31], eR: OUT_R, ...WIDE })],
     [20, M(mix(AD, A1, 0.3), { hR: BAR_R }, { fL: step(C_FL, W_FL), fR: C_FR }), null],
     [22, null, D(B_T25, { head: -6, hyaw: 24, hL: [22, 10, 32], eL: OUT_L, hR: [22, -8, 26], eR: OUT_R })],
-    // B rolls onto the far arm, which is trapped under him; A's right hand goes over the top hip
+    // B rolls onto the far arm, which is trapped under him and dragged straight down his back; A's right hand goes over the top hip
     [23, M(mix(AD, A1, 0.5), { pel: [0, 0, 42], hR: TOP_HIP }, { fL: W_FL, fR: C_FR }), null],
     [26, M(mix(AD, A1, 0.8), { hR: TOP_HIP }, { fL: W_FL, fR: step(C_FR, W_FR) }),
-         D(B_T60, { head: -10, hyaw: 20, hL: [22, -10, 33], eL: [-0.3, -0.2, 1], hR: [22, -17, 20], eR: [-0.4, -1, -0.1] })],
+         D(B_T60, { head: -10, hyaw: 20, hL: [22, -10, 33], eL: [-0.3, -0.2, 1], hR: [10, -12, 16], eR: [-0.4, -1, -0.1] })],
     [29, M(A1, {}, { fL: W_FL, fR: W_FR }), null],
-    [31, null, D(B_T90, { head: -10, hyaw: -10, hL: [22, -16, 24], eL: [-0.3, -0.4, 1], hR: [22, -16, 14], eR: [-0.5, -1, 0] })],
+    [31, null, D(B_T90, { head: -10, hyaw: -10, hL: [22, -16, 24], eL: [-0.3, -0.4, 1], hR: [-2, -6, 12], eR: [-0.4, -0.6, -0.6] })],
     // both feet swing round together into the sprawl beside the head
     [32, M(mix(A1, A2, 0.4), { hL: BAR_L }, { fL: step(W_FL, PA_FL), fR: step(W_FR, PA_FR) }), null],
     // past the top both arms are under B's own back; A's left arm goes around the head
     [35, M(mix(A1, A2, 0.7), { hL: PA.hL }, { fL: PA_FL, fR: PA_FR }), null],
-    [36, null, D(B_T135, { head: -6, hyaw: -20, hL: [22, -22, 12], eL: [-0.3, -1, 0], hR: [24, -6, 8], eR: [-0.6, -1, 0.2] })],
-    // the last step: A settles chest to chest while B comes down flat on the back and the arms come out; then the hold
+    [36, null, D(B_T135, { head: -6, hyaw: -20, hL: [22, -22, 12], eL: [-0.3, -1, 0], hR: [2, 2, 8], eR: [-0.2, 1, 0] })],
+    // the last step: A settles chest to chest while B comes down flat on the back onto both arms, which stay folded
+    // behind him under his own weight; then the hold (ARMBAR_DOUBLE)
     [41, D(PA, { pel: [-2, 0, 34], pitch: 76 }), null],
-    [50, null, PB, { easeB: 'inout' }],
-    [54, PA, PB, { ease: 'inout', reseat: true }],
+    // the far arm, straight under him through the roll, folds back up behind the back with the elbow out along the mat
+    [45, null, mix(ABD_B, B_T135, 0.3, { head: 0, hyaw: -8, hL: [21, -13, 8], eL: [-0.3, -1, -0.1], hR: [16, 5, 8], eR: [-0.2, 1, 0] }), { easeB: 'in' }],
+    [50, null, ABD_B, { easeB: 'out' }],
+    [54, ABD_A, ABD_B, { ease: 'inout', reseat: true }],
   ],
   defense: [
     // B rips the far arm out before the bar closes and reaches for the mat

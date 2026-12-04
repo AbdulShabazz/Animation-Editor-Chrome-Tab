@@ -1,4 +1,4 @@
-PASS the history extension started  1.1 markers, mirror, clone, shared clipboard, automation API: ok; 1.2 foundation: ok; 1.2 clip list: ok; anchor: ok; 1.2 chain: ok; 1.2 foot lock: ok; 1.2 tracks: ok; 1.2 mat check and Push apart: ok; 1.2 windows: ok; 1.2 script: ok; 1.2 history: ok; drivers: ok; 1.2 notifies: ok; 1.2 FBX round trip: ok; 1.2 timing: ok
+PASS the history extension started  1.1 markers, mirror, clone, shared clipboard, automation API: ok; 1.2 foundation: ok; 1.2 clip list: ok; anchor: ok; 1.2 chain: ok; 1.2 foot lock: ok; 1.2 tracks: ok; 1.2 mat check and Push apart: ok; 1.2 windows: ok; 1.2 script: ok; joints: ok; 1.2 drop: ok; 1.2 history: ok; drivers: ok; 1.2 notifies: ok; 1.2 FBX round trip: ok; 1.2 timing: ok
 PASS IndexedDB works on a page opened from the file system  file: storage indexeddb, database "motion-editor.history", stores history + autosave, gzip true
 PASS automation API: history, undo, redo, autosaves, restoreAutosave  window.__editor.api and EXT12.checkpoint / EXT12.history
 PASS a new session has one step and the default settings  steps 1, cap 200, snapshots every 2 min, keep 30
@@ -34,7 +34,7 @@ PASS a click on a step returns to it  position 2, rows redo,redo,redo,cur,past; 
 PASS Esc closes the panel; the Saved indicator and the status bar button toggle it  Esc true, Saved indicator opens true, status bar closes true
 PASS with a draft, the first Esc cancels the draft and the second closes the panel  drafts:panel open 1:true → 0:true → 0:false
 PASS the history is stored in IndexedDB as one full step and differences  6 steps: 20161 characters stored (first step 19814, differences 40, 57, 247, 2, 1) instead of 120049
-PASS after a reload the active track of a wrestler is active again  trkmx52pjjrc -> trkmx52pjjrc
+PASS after a reload the active track of a wrestler is active again  trkmx8wx102c -> trkmx8wx102c
 PASS after a reload the steps, their reasons, times and the position are back  6 steps, position 4, reasons set,value,markers,tracks,value,value
 PASS the restored steps hold the same project texts  6 of 6 identical
 PASS Ctrl+Z and Ctrl+Y work on the restored history  tracks after undo 0, after redo 1; redo steps 51, 52
@@ -44,11 +44,11 @@ PASS a history write lost while the page unloads is taken from the sessionStorag
 PASS a large timeline: the journal holds the history of an edit made right before the reload  2.2 MB per step; journal 256 characters; values 8,1,99 at step 3 (before the reload 8,1,99 at step 3)
 PASS without the journal and the last database write, the autosave head places the reloaded state  values 99,1,99 at step 3 (before 99,1,99 at step 3), reasons set,value,value, journal 0; the discarded redo steps 2 and 3 did not come back
 PASS an edit right after a restore: the journal names the steps of the record it was restored from  journal 319 characters; values 99,1,99,77 at step 4
-PASS "Clone to new tab" opens a tab with its own id and a history of its own  original t5saqm, clone vvjdly (copied from t5saqm); clone starts with 1 step on “T_KneeTap_R_S copy”
+PASS "Clone to new tab" opens a tab with its own id and a history of its own  original tjl8mh, clone v19ykn (copied from tjl8mh); clone starts with 1 step on “T_KneeTap_R_S copy”
 PASS the original keeps its history when both tabs edit and it is reloaded  5 steps (13.8,61,62,63,65) at step 5, the same as before the reload; no step of the clone
-PASS the clone keeps its new id and its own history after a reload  tab vvjdly: 3 steps (63,99,98)
-PASS after a crash (no pagehide) the tab keeps its id and history  tab vvjdly, 3 steps, restored true
-PASS a duplicated tab takes a new id and leaves the history of the original alone  duplicate 5wz7ux on “T_KneeTap_R_S”, 1 step
+PASS the clone keeps its new id and its own history after a reload  tab v19ykn: 3 steps (63,99,98)
+PASS after a crash (no pagehide) the tab keeps its id and history  tab v19ykn, 3 steps, restored true
+PASS a duplicated tab takes a new id and leaves the history of the original alone  duplicate h043l1 on “T_KneeTap_R_S”, 1 step
 PASS the autosave is written at once when the page is hidden or left  before 98; after visibilitychange 81; after pagehide 82
 PASS a reload without edits does not overwrite the seed of the other tabs  seed “Tab Two”, this tab “T_KneeTap_R_S”
 PASS the first edit after the reload writes the seed again  seed value 83
@@ -65,20 +65,20 @@ PASS the timer stores a snapshot when the interval has passed and the timeline c
 PASS New and Open keep the timeline they replace  "Before New" exact true; "Before Open" exact true
 PASS a snapshot is restored as one undo step  “T_KneeTap_R_S” restored, reason "recover"; undo returns to the timeline before: true
 PASS a snapshot that no longer exists is refused with a message  this snapshot no longer exists
-PASS a snapshot can be downloaded as a project file  T_KneeTap_R_S_take_snapshot_20261201-141225.motion.json
+PASS a snapshot can be downloaded as a project file  T_KneeTap_R_S_take_snapshot_20261204-064123.motion.json
 PASS only the newest snapshots of a tab are kept (setting: 3)  9 → 3: Kept 2,Kept 1,Kept 0
 PASS automatic snapshots can be switched off; "Snapshot now" still works  checkpoint null, timer null, manual string
 PASS settings and snapshots are shared by all tabs  tab two: interval 5 min, sees 3 snapshots of tab one
-PASS the Recover list shows time, clip name and size with Restore and Download  3 cards; "14:12:27Kept 1this tab“T_KneeTap_R_S” · 19 KB · 48 frames at 30 fps · 0 s agoRestoreDownload"
-PASS Restore, Download, Delete and Snapshot now work from the list  info: Restored the snapshot of “T_KneeTap_R_S” from 14:12:27. Undo (Ctrl+Z) returns to the timeline you had.
-PASS the Settings tab edits steps, interval, count and the switch  Undo steps,Automatic snapshots,Snapshot every,Snapshots kept; browser database “motion-editor.history” | … | t5saqm
-PASS the Bake & Export tab has a RECOVERY section that opens the Recover list  RECOVERYRecover…History…3 snapshots of this tab, 0 of other tabs. Newest: 14:12:28, “T_KneeTap_R_S” (Manual snapshot).
+PASS the Recover list shows time, clip name and size with Restore and Download  3 cards; "06:41:25Kept 1this tab“T_KneeTap_R_S” · 19 KB · 48 frames at 30 fps · 0 s agoRestoreDownload"
+PASS Restore, Download, Delete and Snapshot now work from the list  info: Restored the snapshot of “T_KneeTap_R_S” from 06:41:25. Undo (Ctrl+Z) returns to the timeline you had.
+PASS the Settings tab edits steps, interval, count and the switch  Undo steps,Automatic snapshots,Snapshot every,Snapshots kept; browser database “motion-editor.history” | … | tjl8mh
+PASS the Bake & Export tab has a RECOVERY section that opens the Recover list  RECOVERYRecover…History…3 snapshots of this tab, 0 of other tabs. Newest: 06:41:26, “T_KneeTap_R_S” (Manual snapshot).
 PASS snapshots are still there after a reload  3 snapshots
 PASS merge, overlay bake, range delete and cut, and a deleted driver group store the state before them  merge: “Before a merge”; bake: “Before an overlay bake”; delete: “Before a range was cut or deleted”; cut: “Before a range was cut or deleted”; group: “Before a driver group was deleted”
 PASS deleting the newest snapshot lets the same state be stored again  same state before the delete: null; after it: string; the button says “info: Recovery snapshot stored.”
 PASS New stores "Before New" after the newest snapshot was deleted, as its dialog says  “Before New”, exact true
 PASS with automatic snapshots off the New dialog promises no snapshot  Start a new project? The current timeline is replaced. Undo (Ctrl+Z) brings it back. Automatic recovery snapshots are switched off (History, Settings), so no snapshot of it is kept.
-PASS a snapshot deleted by another tab no longer blocks this tab  snap:t5saqm:mx52qgrp:9 deleted in the other tab; new snapshot snap:t5saqm:mx52qh8u:a
+PASS a snapshot deleted by another tab no longer blocks this tab  snap:tjl8mh:mx8wxzzd:9 deleted in the other tab; new snapshot snap:tjl8mh:mx8wy0gd:a
 PASS the panel fits the window at 1280, 1440 and 1680 px and the top bar keeps its width  panel inside the window, the current step in view, Export FBX not cut off
 PASS a character import is an undo step; FK keys of both wrestlers undo and redo on SK_Female  fk.spine_01.rot on A and B; pose of wrestler B after undo and redo differs by 0.000 cm
 PASS undo and redo switch between SK_Male and SK_Female  SK_Male.fbx,SK_Male.fbx ↔ SK_Female.fbx,SK_Female.fbx

@@ -1,12 +1,15 @@
 // Arm bar (right-hand ride): A threads the left arm under B's near elbow and over the back while the right hand
 // ties up the far wrist; B pulls the elbows in and spreads the legs. A lifts the bar and walks the feet toward the
-// head: B rolls across the far shoulder with the arm trapped behind him onto the back and is held chest to chest.
+// head: B rolls across the far shoulder with the arm trapped behind him onto the back and is held chest to chest. The
+// barred arm stays folded behind his back, under his own weight, as he lands (ARMBAR_NEAR, where the arm bar's ladder
+// and the Near Arm Bar Series start; 2026-12-04, before he landed with the arm out from under him in NEARFALL).
 // Defense: B clamps the elbow to the ribs, rips the far wrist out, steps the far knee up as a kickstand and turns back down.
 // Calmed 2026-12-03: no bridge on the back and no second settle key in the Success, no creep forward and back of A and one
 // settle key into the ride in the Fail, no head bob of B in the setup (see CALM of tools/dsl.mjs).
 import { move, D, O } from '../../tools/dsl.mjs';
-import { KA, KB, PA, PB, BRIDGE_A } from '../../tools/poses_base.mjs';
+import { KA, KB, PA, BRIDGE_A } from '../../tools/poses_base.mjs';
 import { M, mix, step, KA_FL, KA_FR, PA_FL, PA_FR, W_FL, W_FR, LEGS, B_T25, B_T60, B_T90, B_T135 } from './poses.mjs';
+import { ARMBAR_NEAR } from '../br_esc_armbar/poses.mjs';
 
 const BAR = O('lowerarm_l', [0, -2, 3], { name: 'Left arm barring the near elbow' });
 const WRIST = O('hand_r', [0, -2, 3], { name: 'Right hand on the far wrist' });
@@ -14,8 +17,9 @@ const HIP = O('pelvis', [4, -4, 14], { name: 'Right hand over the top hip' });
 const ELBOW_OUT = [-0.3, 1, 0.3];
 const WD_FL = [-22, 80, 12];                 // where A's left foot lands when the walk is stopped
 // The grips of NEARFALL while B is still turning: a hair off the hold's own offsets, so that the last key starts the hold's
-// grips afresh and the clip ends exactly on NEARFALL (a grip keeps the offset of the first key of its run).
+// grips afresh and the clip ends exactly on the hold (a grip keeps the offset of the first key of its run).
 const HL_RUN = O('neck_01', [6, -8, -1]), HR_RUN = O('thigh_r', [-12, -10, 7]);
+const [ABN_A, ABN_B] = ARMBAR_NEAR;   // NEARFALL with B's left (barred) arm folded behind the back, the hand under the small of the back
 
 // A: the bar is in, hips up on the toes, ready to walk; and the body on the way round
 const A0 = M(KA, { base: [6, 18], pel: [0, 0, 40], pitch: 72, spine: 12, head: -36, hL: BAR, hR: WRIST, eR: [0.3, -1, -0.1] }, { fL: KA_FL, fR: KA_FR });
@@ -25,7 +29,7 @@ const A2 = D(BRIDGE_A, { hL: PA.hL, hR: HIP });
 const B0 = D(KB, { twist: 8, pel: [0, 0, 15], head: -24, hyaw: 20, hL: [40, 27, 15], eL: [-0.6, 0.8, 0.5], hR: [38, -24, 8], eR: [-0.6, -1, 0.1], ...LEGS.prone, fL: [-72, 30, 12], fR: [-72, -30, 12] });
 
 export default move({
-  id: 'ArmBar', name: 'Arm bar', side: 'R', from: 'BROKEN', to: 'NEARFALL', failTo: 'BROKEN', actor: 'A',
+  id: 'ArmBar', name: 'Arm bar', side: 'R', from: 'BROKEN', to: 'ARMBAR_NEAR', failTo: 'BROKEN', actor: 'A',
   setup: [
     [0, KA, KB],
     // A's left hand slips outside and under the near elbow; the weight moves up over the shoulders
@@ -53,10 +57,11 @@ export default move({
     [31, M(mix(A1, A2, 0.66), { hL: HL_RUN }, { fL: PA_FL, fR: W_FR }), null],
     [32, null, D(B_T135, { head: -6, hyaw: -20, hL: [22, -22, 12], eL: [-0.3, -1, 0], hR: [40, 26, 16], eR: [-1, 0.4, 0] })],
     [34, M(mix(A1, A2, 0.85), { hL: HL_RUN }, { fL: PA_FL, fR: step(W_FR, PA_FR) }), null],
-    // the last step: A settles chest to chest while B comes down flat on the back; then the hold
+    // the last step: A settles chest to chest while B comes down flat on the back onto the barred arm, which stays
+    // folded behind him under his own weight; then the hold (ARMBAR_NEAR)
     [37, D(PA, { pel: [-2, 0, 34], pitch: 76, hL: HL_RUN, hR: HR_RUN }), null],
-    [46, null, PB, { easeB: 'inout' }],
-    [50, PA, PB, { ease: 'inout' }],
+    [46, null, ABN_B, { easeB: 'inout' }],
+    [50, ABN_A, ABN_B, { ease: 'inout' }],
   ],
   defense: [
     // A starts to walk, but B's elbow is clamped to the ribs: the bar has no lever

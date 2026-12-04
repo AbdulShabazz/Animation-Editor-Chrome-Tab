@@ -231,6 +231,12 @@ const PAGE_PREPARE = `(job => {
       if (f1 > f0) add({ name, f: f0, dur: f1 - f0, track: "Count", color: kind === "down" ? "#e05252" : "#f0a030", payload });
     }
   }
+  // spec.states: gameplay-tag style notify states (tracks Cues_<kind>); Left / Right are exchanged in a mirror image
+  for (const st of job.states || []) {
+    const f0 = Math.max(0, Math.min(st.f0, L - 1)), f1 = Math.max(f0 + 1, Math.min(st.f1, L)), name = job.mirrored ? job.swapLR(st.name) : st.name;
+    // one track for each kind of cue (Cue.Stance... on Cues_Stance), so that states of different kinds may overlap
+    add({ name, f: f0, dur: f1 - f0, track: "Cues_" + (name.split(".")[1] || "Other"), color: "#9b7fe0", ...(st.char ? { char: st.char } : {}), payload: { tag: name, ...st.payload } });
+  }
   const used = new Set();
   for (const m of marks) {
     if (m.kind === "branch") continue;
@@ -317,7 +323,10 @@ async function exportAll() {
               series: en.series, entry: en.png || en.label, next: en.next || '', endsOn: r.endsOn || '', outcomeLead: 6, winner: winnerOf(en, r),
               window: r.spec.window ? { A: r.spec.window.A ? r.spec.window.A.map(at60) : null, B: r.spec.window.B ? r.spec.window.B.map(at60) : null } : null,
               count: cnt ? { criteria: cnt.criteria === 'auto' ? 'auto' : (cnt.criteria || []).map(v => v.map(at60)), down: cnt.down === 'auto' ? 'auto' : (cnt.down || []).map(v => v.map(at60)), bottom: cnt.bottom || 'B', scored: cnt.scored !== false } : null,
-              downHeight: +(DOWN_HEIGHT * SEX[sex].k).toFixed(2) };
+              downHeight: +(DOWN_HEIGHT * SEX[sex].k).toFixed(2),
+              // spec.states (2026-12-04): notify states named like gameplay tags that tell the game what a clip shows
+              // (the neutral cues of TODO.md 2.6): [[first, last, name, payload?, wrestler?], ...] in spec frames
+              states: (r.spec.states || []).map(([a, b, name, payload, char]) => ({ f0: at60(a), f1: at60(b), name, payload: payload || {}, char: char || null })) };
             const prep = await page.eval(`${PAGE_PREPARE}({ ...${JSON.stringify(arg)}, pascal: ${pascal.toString()}, swapLR: ${swapLR.toString()} })`);
             const ex = await page.eval('window.__editor.api.exportClip({ step: 1 })');
             const dir = path.join(OUT, ...en.path, sex);

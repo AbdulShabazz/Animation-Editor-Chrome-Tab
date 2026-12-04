@@ -2,8 +2,10 @@
 // no hand to post or to push with. He walks the heels in tight and explodes into a high bridge on the head and the feet; under the arched back the arms loosen. The hips turn first: the right leg kicks
 // over and the hips go belly down away from B while the shoulders follow, the arms are dragged out to the ribs, the
 // knees come under with the hips high and the chest still on the mat, then the hands post and the base is built.
-// Defense: B sprawls the hips back and drives the chest down through the bridge and cinches the near elbow; A is flat
-// on both arms again in the hold.
+// Defense: B sprawls the hips back and drives the chest down through the bridge and cinches the near elbow; A comes down
+// still turned away on his side and is flattened only at the end, flat on both arms again in the hold.
+// 2026-12-04 (the escapes of the double arm bar's ladder): A turns a little away as the heels walk in, so a shoulder is
+// off the mat within 0.3 s, and the Fail ends with at most 0.35 s flat (see README.md, "The arm-bar holds and their ladders").
 // Calmed 2026-12-03: no test bridge, no second bridge, no head bobbing on the base (see CALM of tools/dsl.mjs).
 import { move } from '../../tools/dsl.mjs';
 import { ARMBAR_DOUBLE, held, X, plant, mix, step, BASE_A, RIDE_B, O, HOLD_FL, HOLD_FR, WALK_L, WALK_R, RIDE_FL, RIDE_FR } from './poses.mjs';
@@ -14,8 +16,8 @@ const SPR = { kL: [0.3, 0.6, -0.7], kR: [0.3, -0.6, -0.7] };
 const FAR_SH = O('upperarm_l', [0, -6, 8], { name: 'Left hand on the far shoulder' });
 
 // ---------------------------------------------------------------- setup: heels in, test bridge, drop, high bridge, the hips start to turn
-const A1 = X(A0, { spine: -3, head: 16, wfL: [32, 22, 14], wfR: [32, -22, 14] });
-const A4 = X(A1, { at: [-6, 0, 42], pitch: 104, spine: -20, head: -30, whL: [-26, 18, 22], weL: [0.2, 1, 0], whR: [-26, -18, 22], weR: [0.2, -1, 0] });
+const A1 = X(A0, { twist: 188, spine: -3, head: 16, wfL: [32, 22, 14], wfR: [32, -22, 14] });
+const A4 = X(A1, { at: [-6, 0, 42], pitch: 104, twist: 192, spine: -20, head: -30, whL: [-26, 18, 22], weL: [0.2, 1, 0], whR: [-26, -18, 22], weR: [0.2, -1, 0] });
 export const A5 = X(A4, { at: [-6, 4, 41], pitch: 103, twist: 206, stw: -12, spine: -18, head: -28, wfR: [30, -10, 24], wkR: [0.2, 0.2, 1], whL: [-26, 22, 16], whR: [-30, -12, 28] });
 const B3 = X(B0, { at: [-36, -62, 31], pitch: 79, head: -30 });
 const B4 = X(B0, { at: [-36, -66, 40.5], pitch: 72, head: -36, hL: FAR_SH });
@@ -51,12 +53,15 @@ const NECK = z => O('neck_01', [-6, 8, z], { name: 'Left arm back around the hea
 const D1b = X(B0, { at: [-36, -69, 36], pitch: 76, head: -24, hL: O('upperarm_l', [2, -8, 8], { name: 'Left hand on the far shoulder' }) });
 const D1a = X(A5, { at: [-4, 2, 30], pitch: 98, twist: 190, stw: 0, spine: -12, head: -16, wfR: [32, -22, 14], wkR: [0.2, -0.3, 1], whL: [-24, 14, 14], whR: [-24, -14, 14] });
 const D2b = X(B0, { at: [-36, -64, 32], pitch: 79, head: -26, hL: NECK(0), hR: CINCH });
-const D2a = X(A0, { at: [0, 1, 17], twist: 184, spine: -4, head: 6, wfL: [34, 22, 14], wfR: [34, -22, 14] });
-const D5a = X(A0, { at: [0, 0, 18], pitch: 87, spine: -8, head: -4, wfL: [43, 20, 14], wfR: [43, -22, 14] });
+const D2a = X(A0, { at: [0, 1, 17], twist: 196, spine: -4, head: 6, wfL: [34, 22, 14], wfR: [34, -22, 14] });
+const D5a = X(A0, { at: [0, 0, 18], pitch: 87, twist: 194, spine: -8, head: -4, wfL: [43, 20, 14], wfR: [43, -22, 14] });
 const D4c = X(B0, { at: [-36, -62, 31], pitch: 79, head: -26, hL: NECK(-1), hR: CROTCH(5) });
 
 export default move({
   id: 'EscapeDoubleArmBar', name: 'Escape double arm bar', from: 'ARMBAR_DOUBLE (A held)', to: 'TOP (A bottom)', failTo: 'ARMBAR_DOUBLE (A held)', actor: 'A',
+  // A is the held wrestler on his back (the double arm bar's ladder, 2026-12-04): criteria and shoulders down measured on the export
+  count: { bottom: 'A', down: 'auto', criteria: 'auto' },
+  calm: { keep: [54] },   // the Fail's key on the side before the settle (A is flattened only at the end)
   share: { frame: 26, mode: 'avg' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, a0, b0],
@@ -92,7 +97,8 @@ export default move({
     [35, D2a, null, { ease: 'in' }],
     // both settle back into the hold
     [46, null, D4c, { ease: 'inout' }],
-    [52, D5a, null, { ease: 'inout' }],
+    [54, D5a, null, { ease: 'inout' }],
+    [61, a0, null, { ease: 'in' }],
     [66, a0, b0, { ease: 'inout' }],
   ],
   marks: {

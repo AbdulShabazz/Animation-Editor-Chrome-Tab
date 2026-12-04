@@ -1,16 +1,29 @@
 // Back-step headlock throw (right): from the collar tie B postures up and squares; A goes with it, steps the right
 // foot across in front of B's feet, swings the left foot behind and turns the hips in under B with the right arm
-// around the head, then throws B over the right hip and follows to the near fall: B lands with the near shoulder still
-// turned up and A's weight flattens him.
+// around the head, then throws B over the back and the right shoulder: A bows and turns hard to his left, B's hips go up
+// over A's back and he comes over the right shoulder head down, A lets the head go and steps out to his right, and B
+// lands on the back in front of him, still turned a little to his side. Only then does A turn to the mat and come down
+// across the chest: the near fall, and A's weight flattens him.
 // Defense: B drops the hips, stiff-arms A's hip with the free hand and steps behind it; A has to turn back out to the tie.
 // Calmed 2026-12-03 (no bridge after the landing: B lands and stays down, the shoulder rolls flat under A's weight).
+// Success re-authored 2026-12-04 (Mr Shabazz): B falls over A, close to A's right shoulder, instead of being swung
+// around him, and he has landed before A faces the mat.
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, PA, PB } from '../../tools/poses_base.mjs';
-import { W } from './poses.mjs';
+import { W, toBody } from './poses.mjs';
+import { air } from '../throws/poses.mjs';
 
 const WRIST = O('hand_r', [0, 0, 2], { name: 'Left hand pulls the wrist' });
 const POST = O('upperarm_r', [10, -2, 0], { name: 'Left hand posts on the biceps', blendIn: 1 });
 const BLOCK = O('pelvis', [12, 10, 2], { name: 'Left hand blocks the hip' });
+const NECK = O('neck_01', [19, 6, 0]);        // the right arm around the head at the hips-in
+const HEAD = O('neck_01', [-4, 6, -4], { name: 'Right arm keeps the head', blendOut: 1 });   // ... and as B goes up over the shoulder
+
+// hips in: A's hips all the way in and under, B on the toes and bent over A's back
+const A16 = W({ base: [24, 2], yaw: 186, pel: [0, 0, 58], pitch: 36, spine: 22, head: -20, hR: NECK, hL: WRIST },
+  { fL: [28, -12, 14], fR: [22, 22, 14], fwL: 175, fwR: 195, eR: [1, -0.2, 0.1] });
+const B16 = W({ base: [54, 18], yaw: 170, pel: [0, 0, 86], pitch: 66, spine: 26, head: 4, hR: O('spine_02', [-21, 12, 7]), hL: O('pelvis', [-2, -10, 14], { blendOut: 1 }), fpL: -40, fpR: -40 },
+  { fL: [46, -18, 21], fR: [58, 30, 17] });
 
 export default move({
   id: 'Backstep', name: 'Back-step throw', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'TIE', actor: 'A',
@@ -34,27 +47,32 @@ export default move({
   ],
   success: [
     // hips all the way in and under; B is on the toes, bent over A's back
-    [16, W({ base: [24, 2], yaw: 186, pel: [0, 0, 58], pitch: 36, spine: 22, head: -20, hR: O('neck_01', [19, 6, 0]), hL: WRIST },
-      { fL: [28, -12, 14], fR: [22, 22, 14], fwL: 175, fwR: 195, eR: [1, -0.2, 0.1] }),
-      W({ base: [54, 18], yaw: 170, pel: [0, 0, 86], pitch: 66, spine: 26, head: 4, hR: O('spine_02', [-21, 12, 7]), hL: O('pelvis', [-2, -10, 14]), fpL: -40, fpR: -40 },
-        { fL: [46, -18, 21], fR: [58, 30, 17] }), { ease: 'out' }],
-    // A straightens the legs and bows: B leaves the mat over the right hip
-    [20, W({ base: [26, 8], yaw: 212, pel: [0, 0, 74], pitch: 70, spine: 24, head: -10, hR: O('neck_01', [-1, 7, 6]), hL: WRIST },
-      { fL: [28, -12, 14], fR: [22, 22, 14], fwL: 190, fwR: 215, eR: [-1, 0.2, 0.2] }),
-      W({ base: [16, 21], yaw: 190, pel: [0, 0, 102], pitch: 88, twist: 15, spine: 16, head: 10, hR: O('spine_02', [-16, 8, -12]), hL: O('spine_02', [4, -12, 12]), fpL: -30, fpR: -30 },
-        { fL: [80, 26, 96], fR: [78, 44, 90] })],
-    [24, W({ base: [28, 16], yaw: 255, pel: [0, 0, 66], pitch: 84, spine: 18, head: -6, hR: O('neck_01', [-6, -2, 8]), hL: WRIST },
-      { fL: [36, -4, 14], fR: [18, 28, 14], fwL: 230, fwR: 250, eR: [-0.8, -0.6, 0.2] }),
-      W({ base: [5, 17], yaw: 240, pel: [0, 0, 96], pitch: 102, twist: 70, spine: 12, head: 14, hR: O('spine_02', [-3, -3, -13]), fpL: -30, fpR: -30 },
-        { fL: [22, 80, 84], fR: [36, 76, 96], hL: [-10, -36, 60] })],
-    // B comes down on the shoulders, the legs still going over; A drops with the head
-    [28, W({ base: [30, 38], yaw: 285, pel: [0, 0, 54], pitch: 76, spine: 16, head: -16, hR: O('neck_01', [-2, -8, 4]), hL: WRIST, fpL: -40, fpR: -40 },
-      { fL: [54, 66, 14], fR: [14, 68, 14], fwL: 280, fwR: 280, eR: [0.3, -0.8, 0.6] }),
-      W({ base: [4, 10], yaw: 322, pel: [0, 0, 44], pitch: 106, twist: 150, spine: 10, head: 14 },
-        { fL: [-40, 30, 62], fR: [-30, 52, 50], hL: [48, -44, 14], hR: [30, 20, 30] }), { easeB: 'in' }],
-    // B lands with the near shoulder still turned up; A's weight rolls it flat, chest to chest
-    [33, D(PA, { base: [34, 54], pel: [0, 0, 36], pitch: 74 }), D(PB, { pel: [0, 0, 17], twist: 154, roll: -6, fL: [-50, -18, 30], fR: [-48, 24, 22] }), { ease: 'out' }],
-    [44, PA, PB, { ease: 'out', reseat: true }],
+    [16, A16, B16, { ease: 'out' }],
+    // B's hips come up on A's back, the legs kicked up behind; the head stays under A's right arm
+    [18, null, { ...air({ base: [36, 26], yaw: 174, pel: [0, 0, 120], pitch: 112, spine: 18, head: 10, eL: [0, 0.6, 0.8], kL: [-0.9, 0.3, -0.3], kR: [-0.9, -0.3, -0.3] },
+      { fL: [10, 14, -70], fR: [16, -8, -66], hR: [34, -30, 40] }), hL: toBody([36, 26], 174, [4, -16, 104]) }],
+    // A straightens the legs, bows and turns hard to his left on the feet
+    [19, W({ base: [26, 12], yaw: 236, pel: [0, 0, 72], pitch: 56, spine: 20, head: -4, hR: HEAD },
+      { fL: [28, -12, 14], fR: [22, 22, 14], fwL: 215, fwR: 240, hL: [22, -12, 76], eR: [-0.2, 0.3, -1] }), null],
+    // the top: B upside down against A's right shoulder, the legs over it
+    [20, null, air({ base: [-26, 14], yaw: 180, pel: [0, 0, 124], pitch: 176, spine: 12, head: 12 },
+      { fL: [12, 10, -54], fR: [16, -8, -50], hL: [26, 30, 48], hR: [30, -30, 44] })],
+    // A lets the head go and steps out to his right, still bent; B comes over his shoulder, the back turning to the mat
+    [22, W({ base: [31, 38], yaw: 250, pel: [0, 0, 75], pitch: 38, spine: 14, head: -12 },
+      { fL: [46, 52, 26], fR: [14, 60, 26], fwL: 240, fwR: 258, hR: [24, 30, 86], hL: [34, 18, 76] }),
+      air({ base: [-16, 8], yaw: 180, pel: [0, 0, 102], pitch: 206, twist: -6, spine: 10, head: 12 },
+        { fL: [22, 12, -50], fR: [28, -10, -46], hL: [30, 34, 48], hR: [24, -18, 32] })],
+    [24, null, air({ base: [-4, -2], yaw: 180, pel: [0, 0, 66], pitch: 240, twist: -14, spine: 8, head: 12 },
+      { fL: [22, 12, -46], fR: [26, -10, -42], hL: [30, 36, 48], hR: [20, -16, 30] })],
+    // B lands on the back, the near shoulder still turned up; A is still on his feet, bent over him
+    [26, W({ base: [36, 50], yaw: 256, pel: [0, 0, 73], pitch: 38, spine: 18, head: -24 },
+      { fL: [57, 66, 16], fR: [18, 72, 16], fwL: 252, fwR: 266, hR: [8, 32, 60], hL: [46, 20, 60] }),
+      D(PB, { pel: [0, 0, 22], twist: 154, roll: -6, fL: [-44, -20, 26], fR: [-44, 22, 24], hR: [30, 46, 32] }), { easeB: 'in' }],
+    // he takes the fall in one motion and stays down
+    [29, null, D(PB, { pel: [0, 0, 16.5], twist: 156, roll: -5, fL: [-44, -20, 15], fR: [-44, 22, 14.5], hR: [32, 46, 30] })],
+    // only now A turns to the mat and comes down across the chest; B's shoulder goes flat under him
+    [35, D(PA, { base: [34, 56], pel: [0, 0, 36], pitch: 74 }), null, { ease: 'out' }],
+    [44, PA, PB, { easeA: 'out', easeB: 'inout', reseat: true }],
   ],
   defense: [
     // B sits the hips back, stiff-arms A's hip and pulls the head out
@@ -73,5 +91,5 @@ export default move({
         { fL: [40, -16, 20], fR: [71, 26, 14], hL: [10, -14, 100] })],
     [36, TA, TB, { ease: 'out' }],
   ],
-  marks: { success: [[16, 'Hips in'], [28, 'Mat']], defense: [[15, 'Hip block']] },
+  marks: { success: [[16, 'Hips in'], [20, 'Over'], [26, 'Landed'], [35, 'Cover']], defense: [[15, 'Hip block']] },
 });

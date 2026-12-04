@@ -3,29 +3,29 @@
  "entry": "Left Legs-In Turn Right Success",
  "png": "Left Legs-In Turn Right Success",
  "inPng": true,
- "next": "Pin Series",
+ "next": "Near-Pin",
  "path": "Left Legs In Series/Left Legs-In Turn Right Success",
- "clip": "T_SideLegsTurnAwayPin_L_S",
- "technique": "SideLegsTurnAwayPin",
- "title": "Side legs ride: turn away from the legs (Pin Series)",
- "source": "moves/br_legs2/SideLegsTurnAwayPin.mjs",
+ "clip": "T_SideLegsTurnAway_L_S",
+ "technique": "SideLegsTurnAway",
+ "title": "Side legs ride: turn away from the legs",
+ "source": "moves/br_legs2/SideLegsTurnAway.mjs",
  "family": "br_legs2",
  "kind": "success",
  "side": "L",
  "mirrored": true,
  "actor": "A",
  "from": "SIDE_LEGS_RIDE",
- "endsOn": "BROKEN",
+ "endsOn": "NEARFALL",
  "result": "Success",
  "winner": "A",
  "onTop": "A",
  "origin": "new",
  "gameClip": null,
  "fps": 60,
- "frames": 137,
- "duration": 2.2667,
+ "frames": 153,
+ "duration": 2.5333,
  "retimed": false,
- "sourceSeconds": 2.2667,
+ "sourceSeconds": 2.5333,
  "notifies": [
   {
    "name": "Phase_Setup",
@@ -52,7 +52,7 @@
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.666667,
-   "duration": 1.6,
+   "duration": 1.866667,
    "track": "Phases"
   },
   {
@@ -63,52 +63,80 @@
    "track": "Flow"
   },
   {
-   "name": "Rocked",
+   "name": "Lift",
    "type": "notify",
-   "time": 0.833333,
+   "time": 0.8,
    "duration": 0,
    "track": "Events"
   },
   {
-   "name": "BackDown",
+   "name": "Exposure",
    "type": "notify",
-   "time": 1.3,
+   "time": 1.066667,
    "duration": 0,
    "track": "Events"
+  },
+  {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.466667,
+   "duration": 0.066667,
+   "track": "Count"
   },
   {
    "name": "LegsOut",
    "type": "notify",
-   "time": 1.5,
+   "time": 1.466667,
    "duration": 0,
    "track": "Events"
   },
   {
-   "name": "Control",
+   "name": "Mat",
    "type": "notify",
-   "time": 1.866667,
+   "time": 1.833333,
    "duration": 0,
    "track": "Events"
+  },
+  {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 2,
+   "duration": 0.533333,
+   "track": "Count"
+  },
+  {
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 2.066667,
+   "duration": 0.033333,
+   "track": "Count"
   },
   {
    "name": "Outcome_Success",
    "type": "notify",
-   "time": 2.166667,
+   "time": 2.433333,
    "duration": 0,
    "track": "Flow"
+  },
+  {
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 2.483333,
+   "duration": 0.05,
+   "track": "Count"
   }
  ],
  "sexes": {
   "Female": {
    "files": {
-    "A": "Left Legs In Series/Left Legs-In Turn Right Success/Female/T_SideLegsTurnAwayPin_L_S_A.fbx",
-    "B": "Left Legs In Series/Left Legs-In Turn Right Success/Female/T_SideLegsTurnAwayPin_L_S_B.fbx",
-    "notifies": "Left Legs In Series/Left Legs-In Turn Right Success/Female/T_SideLegsTurnAwayPin_L_S.notifies.json",
-    "project": "Left Legs In Series/Left Legs-In Turn Right Success/Female/T_SideLegsTurnAwayPin_L_S.motion.json"
+    "A": "Left Legs In Series/Left Legs-In Turn Right Success/Female/T_SideLegsTurnAway_L_S_A.fbx",
+    "B": "Left Legs In Series/Left Legs-In Turn Right Success/Female/T_SideLegsTurnAway_L_S_B.fbx",
+    "notifies": "Left Legs In Series/Left Legs-In Turn Right Success/Female/T_SideLegsTurnAway_L_S.notifies.json",
+    "project": "Left Legs In Series/Left Legs-In Turn Right Success/Female/T_SideLegsTurnAway_L_S.motion.json"
    },
    "fps": 60,
-   "frames": 137,
-   "duration": 2.2667,
+   "frames": 153,
+   "duration": 2.5333,
    "boundaryFrame": 40,
    "boundaryTime": 0.6667,
    "phases": [
@@ -122,10 +150,9 @@
     {
      "name": "Follow-through",
      "startFrame": 40,
-     "endFrame": 136,
+     "endFrame": 152,
      "startTime": 0.6667,
-     "endTime": 2.2667,
-     "clamped": true
+     "endTime": 2.5333
     }
    ],
    "markers": [
@@ -137,32 +164,32 @@
      "time": 0.6667
     },
     {
-     "name": "Rocked",
+     "name": "Lift",
      "kind": "event",
-     "frame": 50,
-     "sourceFrame": 50,
-     "time": 0.8333
+     "frame": 48,
+     "sourceFrame": 48,
+     "time": 0.8
     },
     {
-     "name": "Back down",
+     "name": "Exposure",
      "kind": "event",
-     "frame": 78,
-     "sourceFrame": 78,
-     "time": 1.3
+     "frame": 64,
+     "sourceFrame": 64,
+     "time": 1.0667
     },
     {
      "name": "Legs out",
      "kind": "event",
-     "frame": 90,
-     "sourceFrame": 90,
-     "time": 1.5
+     "frame": 88,
+     "sourceFrame": 88,
+     "time": 1.4667
     },
     {
-     "name": "Control",
+     "name": "Mat",
      "kind": "event",
-     "frame": 112,
-     "sourceFrame": 112,
-     "time": 1.8667
+     "frame": 110,
+     "sourceFrame": 110,
+     "time": 1.8333
     }
    ],
    "contacts": [
@@ -175,9 +202,9 @@
      "targetCharacter": "B",
      "targetBone": "pelvis",
      "startFrame": 0,
-     "endFrame": 80,
+     "endFrame": 40,
      "startTime": 0,
-     "endTime": 1.3333,
+     "endTime": 0.6667,
      "easeInFrames": 0,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -207,99 +234,145 @@
      "targetCharacter": "B",
      "targetBone": "lowerarm_r",
      "startFrame": 8,
-     "endFrame": 66,
+     "endFrame": 48,
      "startTime": 0.1333,
-     "endTime": 1.1,
+     "endTime": 0.8,
      "easeInFrames": 6,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
     {
-     "name": "Left hand slips back to the armpit",
-     "curveName": "hand_l_Left_hand_slips_back_to_the_armpit",
-     "type": "grip",
-     "character": "A",
-     "effector": "hand_l",
-     "targetCharacter": "B",
-     "targetBone": "upperarm_r",
-     "startFrame": 80,
-     "endFrame": 82,
-     "startTime": 1.3333,
-     "endTime": 1.3667,
-     "easeInFrames": 10,
-     "easeOutFrames": 8,
-     "holdsOrientation": false
-    },
-    {
-     "name": "Right hand on the near forearm",
-     "curveName": "hand_r_Right_hand_on_the_near_forearm",
+     "name": "Right hand driving the back",
+     "curveName": "hand_r_Right_hand_driving_the_back",
      "type": "grip",
      "character": "A",
      "effector": "hand_r",
      "targetCharacter": "B",
-     "targetBone": "lowerarm_r",
-     "startFrame": 90,
-     "endFrame": 100,
-     "startTime": 1.5,
-     "endTime": 1.6667,
-     "easeInFrames": 8,
+     "targetBone": "chest",
+     "startFrame": 48,
+     "endFrame": 64,
+     "startTime": 0.8,
+     "endTime": 1.0667,
+     "easeInFrames": 6,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
     {
-     "name": "Left hand on the far shoulder",
-     "curveName": "hand_l_Left_hand_on_the_far_shoulder",
+     "name": "Left hand hooks the top arm at the elbow",
+     "curveName": "hand_l_Left_hand_hooks_the_top_arm_at_the_elbow",
      "type": "grip",
      "character": "A",
      "effector": "hand_l",
      "targetCharacter": "B",
-     "targetBone": "upperarm_l",
-     "startFrame": 90,
-     "endFrame": 100,
-     "startTime": 1.5,
-     "endTime": 1.6667,
-     "easeInFrames": 8,
+     "targetBone": "lowerarm_l",
+     "startFrame": 56,
+     "endFrame": 88,
+     "startTime": 0.9333,
+     "endTime": 1.4667,
+     "easeInFrames": 6,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
     {
-     "name": "Right hand on lowerarm l",
-     "curveName": "hand_r_Right_hand_on_lowerarm_l",
+     "name": "Right hand on neck 01",
+     "curveName": "hand_r_Right_hand_on_neck_01",
      "type": "grip",
      "character": "A",
      "effector": "hand_r",
      "targetCharacter": "B",
-     "targetBone": "lowerarm_r",
-     "startFrame": 112,
-     "endFrame": 136,
-     "startTime": 1.8667,
-     "endTime": 2.2667,
-     "easeInFrames": 10,
+     "targetBone": "neck",
+     "startFrame": 72,
+     "endFrame": 110,
+     "startTime": 1.2,
+     "endTime": 1.8333,
+     "easeInFrames": 6,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
     },
     {
-     "name": "Left hand on upperarm r",
-     "curveName": "hand_l_Left_hand_on_upperarm_r",
+     "name": "Left hand on thigh r",
+     "curveName": "hand_l_Left_hand_on_thigh_r",
      "type": "grip",
      "character": "A",
      "effector": "hand_l",
      "targetCharacter": "B",
-     "targetBone": "upperarm_l",
-     "startFrame": 112,
-     "endFrame": 136,
-     "startTime": 1.8667,
-     "endTime": 2.2667,
+     "targetBone": "thigh_l",
+     "startFrame": 96,
+     "endFrame": 110,
+     "startTime": 1.6,
+     "endTime": 1.8333,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on neck 01",
+     "curveName": "hand_r_Right_hand_on_neck_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "neck",
+     "startFrame": 124,
+     "endFrame": 126,
+     "startTime": 2.0667,
+     "endTime": 2.1,
      "easeInFrames": 10,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on thigh r",
+     "curveName": "hand_l_Left_hand_on_thigh_r",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "thigh_l",
+     "startFrame": 124,
+     "endFrame": 126,
+     "startTime": 2.0667,
+     "endTime": 2.1,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on neck 01",
+     "curveName": "hand_r_Right_hand_on_neck_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "neck",
+     "startFrame": 152,
+     "endFrame": 152,
+     "startTime": 2.5333,
+     "endTime": 2.5333,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on thigh r",
+     "curveName": "hand_l_Left_hand_on_thigh_r",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "thigh_l",
+     "startFrame": 152,
+     "endFrame": 152,
+     "startTime": 2.5333,
+     "endTime": 2.5333,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx7xv9pzy3",
+     "id": "ntfmx8x475f19",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -317,7 +390,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv9q9y6",
+     "id": "ntfmx8x475q1c",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -333,13 +406,13 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "SideLegsTurnAwayPin"
+      "technique": "SideLegsTurnAway"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv9qcy7",
+     "id": "ntfmx8x475u1d",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -355,21 +428,21 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "SideLegsTurnAwayPin"
+      "technique": "SideLegsTurnAway"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv9q3y4",
+     "id": "ntfmx8x475j1a",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.666667,
-     "duration": 1.6,
+     "duration": 1.866667,
      "frame": 40,
-     "durationFrames": 96,
+     "durationFrames": 112,
      "sourceFrame": 40,
-     "sourceDurationFrames": 96,
+     "sourceDurationFrames": 112,
      "track": "Phases",
      "class": "",
      "payload": {
@@ -379,7 +452,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv9q6y5",
+     "id": "ntfmx8x475m1b",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -391,57 +464,77 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "SideLegsTurnAwayPin",
+      "technique": "SideLegsTurnAway",
       "label": "Follow-through"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xv9qgy8",
-     "name": "Rocked",
+     "id": "ntfmx8x47741i",
+     "name": "Lift",
      "type": "notify",
-     "time": 0.833333,
+     "time": 0.8,
      "duration": 0,
-     "frame": 50,
+     "frame": 48,
      "durationFrames": 0,
-     "sourceFrame": 50,
+     "sourceFrame": 48,
      "sourceDurationFrames": 0,
      "track": "Events",
      "class": "",
      "payload": {
-      "label": "Rocked"
+      "label": "Lift"
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv9qky9",
-     "name": "BackDown",
+     "id": "ntfmx8x47771j",
+     "name": "Exposure",
      "type": "notify",
-     "time": 1.3,
+     "time": 1.066667,
      "duration": 0,
-     "frame": 78,
+     "frame": 64,
      "durationFrames": 0,
-     "sourceFrame": 78,
+     "sourceFrame": 64,
      "sourceDurationFrames": 0,
      "track": "Events",
      "class": "",
      "payload": {
-      "label": "Back down"
+      "label": "Exposure"
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv9qoya",
+     "id": "ntfmx8x476r1e",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.466667,
+     "duration": 0.066667,
+     "frame": 88,
+     "durationFrames": 4,
+     "sourceFrame": 88,
+     "sourceDurationFrames": 4,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx8x477a1k",
      "name": "LegsOut",
      "type": "notify",
-     "time": 1.5,
+     "time": 1.466667,
      "duration": 0,
-     "frame": 90,
+     "frame": 88,
      "durationFrames": 0,
-     "sourceFrame": 90,
+     "sourceFrame": 88,
      "sourceDurationFrames": 0,
      "track": "Events",
      "class": "",
@@ -452,32 +545,71 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv9qsyb",
-     "name": "Control",
+     "id": "ntfmx8x477d1l",
+     "name": "Mat",
      "type": "notify",
-     "time": 1.866667,
+     "time": 1.833333,
      "duration": 0,
-     "frame": 112,
+     "frame": 110,
      "durationFrames": 0,
-     "sourceFrame": 112,
+     "sourceFrame": 110,
      "sourceDurationFrames": 0,
      "track": "Events",
      "class": "",
      "payload": {
-      "label": "Control"
+      "label": "Mat"
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv9qwyc",
+     "id": "ntfmx8x476v1f",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 2,
+     "duration": 0.533333,
+     "frame": 120,
+     "durationFrames": 32,
+     "sourceFrame": 120,
+     "sourceDurationFrames": 32,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx8x476z1g",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 2.066667,
+     "duration": 0.033333,
+     "frame": 124,
+     "durationFrames": 2,
+     "sourceFrame": 124,
+     "sourceDurationFrames": 2,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "B"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx8x477g1m",
      "name": "Outcome_Success",
      "type": "notify",
-     "time": 2.166667,
+     "time": 2.433333,
      "duration": 0,
-     "frame": 130,
+     "frame": 146,
      "durationFrames": 0,
-     "sourceFrame": 130,
+     "sourceFrame": 146,
      "sourceDurationFrames": 0,
      "track": "Flow",
      "class": "",
@@ -487,12 +619,31 @@
       "result": "Success",
       "winner": "A",
       "winnerRole": "performer",
-      "next": "Pin Series",
-      "endsOn": "BROKEN",
-      "technique": "SideLegsTurnAwayPin"
+      "next": "Near-Pin",
+      "endsOn": "NEARFALL",
+      "technique": "SideLegsTurnAway"
      },
      "char": null,
      "color": "#f59e0b"
+    },
+    {
+     "id": "ntfmx8x47711h",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 2.483333,
+     "duration": 0.05,
+     "frame": 149,
+     "durationFrames": 3,
+     "sourceFrame": 149,
+     "sourceDurationFrames": 3,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "B"
+     },
+     "char": null,
+     "color": "#e05252"
     }
    ],
    "start": {
@@ -514,22 +665,23 @@
     }
    },
    "validation": {
-    "mat": 20,
-    "intersect": 10
+    "mat": 10,
+    "intersect": 14,
+    "limit": 2
    },
    "retimed": false,
-   "sourceSeconds": 2.2667
+   "sourceSeconds": 2.5333
   },
   "Male": {
    "files": {
-    "A": "Left Legs In Series/Left Legs-In Turn Right Success/Male/T_SideLegsTurnAwayPin_L_S_A.fbx",
-    "B": "Left Legs In Series/Left Legs-In Turn Right Success/Male/T_SideLegsTurnAwayPin_L_S_B.fbx",
-    "notifies": "Left Legs In Series/Left Legs-In Turn Right Success/Male/T_SideLegsTurnAwayPin_L_S.notifies.json",
-    "project": "Left Legs In Series/Left Legs-In Turn Right Success/Male/T_SideLegsTurnAwayPin_L_S.motion.json"
+    "A": "Left Legs In Series/Left Legs-In Turn Right Success/Male/T_SideLegsTurnAway_L_S_A.fbx",
+    "B": "Left Legs In Series/Left Legs-In Turn Right Success/Male/T_SideLegsTurnAway_L_S_B.fbx",
+    "notifies": "Left Legs In Series/Left Legs-In Turn Right Success/Male/T_SideLegsTurnAway_L_S.notifies.json",
+    "project": "Left Legs In Series/Left Legs-In Turn Right Success/Male/T_SideLegsTurnAway_L_S.motion.json"
    },
    "fps": 60,
-   "frames": 137,
-   "duration": 2.2667,
+   "frames": 153,
+   "duration": 2.5333,
    "boundaryFrame": 40,
    "boundaryTime": 0.6667,
    "phases": [
@@ -543,10 +695,9 @@
     {
      "name": "Follow-through",
      "startFrame": 40,
-     "endFrame": 136,
+     "endFrame": 152,
      "startTime": 0.6667,
-     "endTime": 2.2667,
-     "clamped": true
+     "endTime": 2.5333
     }
    ],
    "markers": [
@@ -558,32 +709,32 @@
      "time": 0.6667
     },
     {
-     "name": "Rocked",
+     "name": "Lift",
      "kind": "event",
-     "frame": 50,
-     "sourceFrame": 50,
-     "time": 0.8333
+     "frame": 48,
+     "sourceFrame": 48,
+     "time": 0.8
     },
     {
-     "name": "Back down",
+     "name": "Exposure",
      "kind": "event",
-     "frame": 78,
-     "sourceFrame": 78,
-     "time": 1.3
+     "frame": 64,
+     "sourceFrame": 64,
+     "time": 1.0667
     },
     {
      "name": "Legs out",
      "kind": "event",
-     "frame": 90,
-     "sourceFrame": 90,
-     "time": 1.5
+     "frame": 88,
+     "sourceFrame": 88,
+     "time": 1.4667
     },
     {
-     "name": "Control",
+     "name": "Mat",
      "kind": "event",
-     "frame": 112,
-     "sourceFrame": 112,
-     "time": 1.8667
+     "frame": 110,
+     "sourceFrame": 110,
+     "time": 1.8333
     }
    ],
    "contacts": [
@@ -596,9 +747,9 @@
      "targetCharacter": "B",
      "targetBone": "pelvis",
      "startFrame": 0,
-     "endFrame": 80,
+     "endFrame": 40,
      "startTime": 0,
-     "endTime": 1.3333,
+     "endTime": 0.6667,
      "easeInFrames": 0,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -628,99 +779,145 @@
      "targetCharacter": "B",
      "targetBone": "lowerarm_r",
      "startFrame": 8,
-     "endFrame": 66,
+     "endFrame": 48,
      "startTime": 0.1333,
-     "endTime": 1.1,
+     "endTime": 0.8,
      "easeInFrames": 6,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
     {
-     "name": "Left hand slips back to the armpit",
-     "curveName": "hand_l_Left_hand_slips_back_to_the_armpit",
-     "type": "grip",
-     "character": "A",
-     "effector": "hand_l",
-     "targetCharacter": "B",
-     "targetBone": "upperarm_r",
-     "startFrame": 80,
-     "endFrame": 82,
-     "startTime": 1.3333,
-     "endTime": 1.3667,
-     "easeInFrames": 10,
-     "easeOutFrames": 8,
-     "holdsOrientation": false
-    },
-    {
-     "name": "Right hand on the near forearm",
-     "curveName": "hand_r_Right_hand_on_the_near_forearm",
+     "name": "Right hand driving the back",
+     "curveName": "hand_r_Right_hand_driving_the_back",
      "type": "grip",
      "character": "A",
      "effector": "hand_r",
      "targetCharacter": "B",
-     "targetBone": "lowerarm_r",
-     "startFrame": 90,
-     "endFrame": 100,
-     "startTime": 1.5,
-     "endTime": 1.6667,
-     "easeInFrames": 8,
+     "targetBone": "chest",
+     "startFrame": 48,
+     "endFrame": 64,
+     "startTime": 0.8,
+     "endTime": 1.0667,
+     "easeInFrames": 6,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
     {
-     "name": "Left hand on the far shoulder",
-     "curveName": "hand_l_Left_hand_on_the_far_shoulder",
+     "name": "Left hand hooks the top arm at the elbow",
+     "curveName": "hand_l_Left_hand_hooks_the_top_arm_at_the_elbow",
      "type": "grip",
      "character": "A",
      "effector": "hand_l",
      "targetCharacter": "B",
-     "targetBone": "upperarm_l",
-     "startFrame": 90,
-     "endFrame": 100,
-     "startTime": 1.5,
-     "endTime": 1.6667,
-     "easeInFrames": 8,
+     "targetBone": "lowerarm_l",
+     "startFrame": 56,
+     "endFrame": 88,
+     "startTime": 0.9333,
+     "endTime": 1.4667,
+     "easeInFrames": 6,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
     {
-     "name": "Right hand on lowerarm l",
-     "curveName": "hand_r_Right_hand_on_lowerarm_l",
+     "name": "Right hand on neck 01",
+     "curveName": "hand_r_Right_hand_on_neck_01",
      "type": "grip",
      "character": "A",
      "effector": "hand_r",
      "targetCharacter": "B",
-     "targetBone": "lowerarm_r",
-     "startFrame": 112,
-     "endFrame": 136,
-     "startTime": 1.8667,
-     "endTime": 2.2667,
-     "easeInFrames": 10,
+     "targetBone": "neck",
+     "startFrame": 72,
+     "endFrame": 110,
+     "startTime": 1.2,
+     "endTime": 1.8333,
+     "easeInFrames": 6,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
     },
     {
-     "name": "Left hand on upperarm r",
-     "curveName": "hand_l_Left_hand_on_upperarm_r",
+     "name": "Left hand on thigh r",
+     "curveName": "hand_l_Left_hand_on_thigh_r",
      "type": "grip",
      "character": "A",
      "effector": "hand_l",
      "targetCharacter": "B",
-     "targetBone": "upperarm_l",
-     "startFrame": 112,
-     "endFrame": 136,
-     "startTime": 1.8667,
-     "endTime": 2.2667,
+     "targetBone": "thigh_l",
+     "startFrame": 96,
+     "endFrame": 110,
+     "startTime": 1.6,
+     "endTime": 1.8333,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on neck 01",
+     "curveName": "hand_r_Right_hand_on_neck_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "neck",
+     "startFrame": 124,
+     "endFrame": 126,
+     "startTime": 2.0667,
+     "endTime": 2.1,
      "easeInFrames": 10,
      "easeOutFrames": 8,
-     "holdsOrientation": false,
-     "clamped": true
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on thigh r",
+     "curveName": "hand_l_Left_hand_on_thigh_r",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "thigh_l",
+     "startFrame": 124,
+     "endFrame": 126,
+     "startTime": 2.0667,
+     "endTime": 2.1,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on neck 01",
+     "curveName": "hand_r_Right_hand_on_neck_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "neck",
+     "startFrame": 152,
+     "endFrame": 152,
+     "startTime": 2.5333,
+     "endTime": 2.5333,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on thigh r",
+     "curveName": "hand_l_Left_hand_on_thigh_r",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "thigh_l",
+     "startFrame": 152,
+     "endFrame": 152,
+     "startTime": 2.5333,
+     "endTime": 2.5333,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvezyyw",
+     "id": "ntfmx8x473io",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -738,7 +935,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvf04yz",
+     "id": "ntfmx8x473yr",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -754,13 +951,13 @@
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "SideLegsTurnAwayPin"
+      "technique": "SideLegsTurnAway"
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvf06z0",
+     "id": "ntfmx8x4744s",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -776,21 +973,21 @@
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "SideLegsTurnAwayPin"
+      "technique": "SideLegsTurnAway"
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvf00yx",
+     "id": "ntfmx8x473np",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.666667,
-     "duration": 1.6,
+     "duration": 1.866667,
      "frame": 40,
-     "durationFrames": 96,
+     "durationFrames": 112,
      "sourceFrame": 40,
-     "sourceDurationFrames": 96,
+     "sourceDurationFrames": 112,
      "track": "Phases",
      "class": "",
      "payload": {
@@ -800,7 +997,7 @@
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvf02yy",
+     "id": "ntfmx8x473qq",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -812,57 +1009,77 @@
      "track": "Flow",
      "class": "",
      "payload": {
-      "technique": "SideLegsTurnAwayPin",
+      "technique": "SideLegsTurnAway",
       "label": "Follow-through"
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvf08z1",
-     "name": "Rocked",
+     "id": "ntfmx8x475qx",
+     "name": "Lift",
      "type": "notify",
-     "time": 0.833333,
+     "time": 0.8,
      "duration": 0,
-     "frame": 50,
+     "frame": 48,
      "durationFrames": 0,
-     "sourceFrame": 50,
+     "sourceFrame": 48,
      "sourceDurationFrames": 0,
      "track": "Events",
      "class": "",
      "payload": {
-      "label": "Rocked"
+      "label": "Lift"
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvf09z2",
-     "name": "BackDown",
+     "id": "ntfmx8x475uy",
+     "name": "Exposure",
      "type": "notify",
-     "time": 1.3,
+     "time": 1.066667,
      "duration": 0,
-     "frame": 78,
+     "frame": 64,
      "durationFrames": 0,
-     "sourceFrame": 78,
+     "sourceFrame": 64,
      "sourceDurationFrames": 0,
      "track": "Events",
      "class": "",
      "payload": {
-      "label": "Back down"
+      "label": "Exposure"
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvf0bz3",
+     "id": "ntfmx8x475ct",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.466667,
+     "duration": 0.083333,
+     "frame": 88,
+     "durationFrames": 5,
+     "sourceFrame": 88,
+     "sourceDurationFrames": 5,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx8x475xz",
      "name": "LegsOut",
      "type": "notify",
-     "time": 1.5,
+     "time": 1.466667,
      "duration": 0,
-     "frame": 90,
+     "frame": 88,
      "durationFrames": 0,
-     "sourceFrame": 90,
+     "sourceFrame": 88,
      "sourceDurationFrames": 0,
      "track": "Events",
      "class": "",
@@ -873,32 +1090,71 @@
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvf0dz4",
-     "name": "Control",
+     "id": "ntfmx8x476110",
+     "name": "Mat",
      "type": "notify",
-     "time": 1.866667,
+     "time": 1.833333,
      "duration": 0,
-     "frame": 112,
+     "frame": 110,
      "durationFrames": 0,
-     "sourceFrame": 112,
+     "sourceFrame": 110,
      "sourceDurationFrames": 0,
      "track": "Events",
      "class": "",
      "payload": {
-      "label": "Control"
+      "label": "Mat"
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvf0fz5",
+     "id": "ntfmx8x475gu",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.966667,
+     "duration": 0.566667,
+     "frame": 118,
+     "durationFrames": 34,
+     "sourceFrame": 118,
+     "sourceDurationFrames": 34,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx8x475kv",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 2.066667,
+     "duration": 0.066667,
+     "frame": 124,
+     "durationFrames": 4,
+     "sourceFrame": 124,
+     "sourceDurationFrames": 4,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "B"
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx8x476511",
      "name": "Outcome_Success",
      "type": "notify",
-     "time": 2.166667,
+     "time": 2.433333,
      "duration": 0,
-     "frame": 130,
+     "frame": 146,
      "durationFrames": 0,
-     "sourceFrame": 130,
+     "sourceFrame": 146,
      "sourceDurationFrames": 0,
      "track": "Flow",
      "class": "",
@@ -908,12 +1164,31 @@
       "result": "Success",
       "winner": "A",
       "winnerRole": "performer",
-      "next": "Pin Series",
-      "endsOn": "BROKEN",
-      "technique": "SideLegsTurnAwayPin"
+      "next": "Near-Pin",
+      "endsOn": "NEARFALL",
+      "technique": "SideLegsTurnAway"
      },
      "char": null,
      "color": "#f59e0b"
+    },
+    {
+     "id": "ntfmx8x475nw",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 2.45,
+     "duration": 0.083333,
+     "frame": 147,
+     "durationFrames": 5,
+     "sourceFrame": 147,
+     "sourceDurationFrames": 5,
+     "track": "Count",
+     "class": "",
+     "payload": {
+      "count": "down",
+      "bottom": "B"
+     },
+     "char": null,
+     "color": "#e05252"
     }
    ],
    "start": {
@@ -935,11 +1210,12 @@
     }
    },
    "validation": {
-    "mat": 15,
-    "intersect": 12
+    "mat": 9,
+    "intersect": 6,
+    "limit": 2
    },
    "retimed": false,
-   "sourceSeconds": 2.2667
+   "sourceSeconds": 2.5333
   }
  }
 }
