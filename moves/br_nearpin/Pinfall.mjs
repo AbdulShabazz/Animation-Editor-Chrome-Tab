@@ -8,9 +8,10 @@ import { single, D, O } from '../../tools/dsl.mjs';
 import { PA, PB, M, PA_FL, PA_FR, B_HEELS, PRESS_A, FLAT_B, FALL_END } from './poses.mjs';
 
 const [FE_A, FE_B] = FALL_END;
-const PUSH_HEAD = O('head', [2, -6, -4], { name: 'Left hand pushing the head' });
+const PUSH_HEAD = O('head', [2, -6, -4], { name: 'Left hand pushing the head', blendOut: 2 });   // let go by frame 26 (L10 2026-12-04: the hand is free on 27)
 const HIP_PUSH = O('pelvis', [4, -12, -5], { name: 'Right hand pushing the hip' });
 const TOES = { fL: PA_FL, fR: PA_FR };                                          // A's toes stay where the hold has them
+const REST = [0.42, 0, 0.75, 0.75];                                            // from rest, arriving at speed: the motion runs on through the key
 // B's last bridge: on the neck and the heels, turned a little toward A
 const B_LAST = D(PB, { pel: [0, 0, 30], pitch: 87, twist: 170, spine: -22, head: -28, ...B_HEELS, hL: PUSH_HEAD, hR: HIP_PUSH });
 // B pinned: the hand has let the hip go, the heels stay where the arch gave out
@@ -21,14 +22,17 @@ export default single({
   // near-fall criteria from the start to the release. Shoulders flat (measured on the export): the first frame, a few frames
   // while the heels come in, and from 'Fall' to the end, so the 1 s count first completes on 'Whistle'
   count: { criteria: [[0, 63]], down: 'auto' },
+  // 2026-12-04: B's hands reach A on key 6, not 3 (see below). Keys 6 and 9 carry the trunk as it passed those frames before
+  // (CALM used to drop them) and 13 stays, so the body and the measured count states are what they were
+  calm: { keep: [9, 13] },
   keys: [
     [0, PA, PB],
-    // A sinks the weight: hips down beside B, chest across; B turns into him at once (a shoulder off the mat), gets a hand on
-    // the head and walks the heels in
-    [3, null, D(PB, { twist: 170, head: 2, hL: PUSH_HEAD, hR: HIP_PUSH }), { ease: 'out' }],
+    // A sinks the weight: hips down beside B, chest across; B turns into him at once (a shoulder off the mat) and the hands
+    // start for A, the far one lifted over his own shoulder; they are on the head and the hip on 6 while the heels walk in
+    [3, null, D(PB, { twist: 170, head: 2, hL: [50, -28, 42], hR: [46, 42, 28] }), { ease: REST }],
     [5, D(PA, { pel: [4, 0, 27], pitch: 76, head: -26 }), null, { ease: 'out' }],
-    [6, null, D(PB, { twist: 168, head: 0, hL: PUSH_HEAD, hR: HIP_PUSH, fL: [-39, -21, 20] })],
-    [9, null, D(PB, { pel: [0, 0, 15], twist: 170, spine: -2, head: 8, hL: PUSH_HEAD, hR: HIP_PUSH, fL: B_HEELS.fL, fR: [-41, 22, 20] })],
+    [6, null, D(PB, { pel: [0, 0, 16.1], pitch: 86.2, twist: 170.5, spine: -5.4, head: -3.9, hL: PUSH_HEAD, hR: HIP_PUSH, fL: [-39, -21, 20] })],
+    [9, null, D(PB, { pel: [0, 0, 16.7], pitch: 86.8, twist: 171.3, spine: -8.4, head: -11.1, hL: PUSH_HEAD, hR: HIP_PUSH, fL: B_HEELS.fL, fR: [-41, 22, 20] })],
     [13, null, D(PB, { pel: [0, 0, 19], pitch: 87, twist: 172, spine: -14, head: -20, hL: PUSH_HEAD, hR: HIP_PUSH, ...B_HEELS })],
     // the last bridge; A goes up with it on the toes
     [17, D(PA, { pel: [-2, 0, 37], pitch: 72, head: -28 }), B_LAST, { ease: 'out' }],

@@ -12,6 +12,7 @@ const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.of
   ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { state } from '../../tools/poses_base.mjs';
 import { TA, TB, PA, PB, air, mat, grip, LAND_B } from './poses.mjs';
+import { tieStartB } from '../_start.mjs';   // the start: B's hand on A's elbow lets go from rest (2026-12-04)
 
 const ELBOW = TA.hL, COLLAR = TB.hR;
 const WRIST = O('hand_r', [0, 0, 2], { name: 'Left hand pulls the right arm across the chest' });
@@ -49,7 +50,7 @@ const aFeet13 = { fL: [10, -18, 14, 180], fR: [14, 10, 14, 160] }, aFeetTop = { 
 export default move({
   id: 'HeadAndArm', name: 'Head and arm', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'REAR (A held)', actor: 'A',
   share: { frame: 14, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
-  setup: [
+  setup: tieStartB([
     [0, TA, TB],
     // A snaps the collar and pulls the far arm; B answers by standing up out of it
     [4, D(TA, { ...a4, fL: [13, 22, 14], fR: [-29, -16, 14] }), null, { ease: 'out' }],
@@ -60,7 +61,7 @@ export default move({
     // boundary: hips through, head clamped under the right arm, B's arm pulled across; his feet are still under him
     [13, mat({ ...a13, hR: lock(b13), hL: WRIST }, aFeet13),
          mat({ ...b13, hL: grip(a13, 0, 'pelvis', [-4, -12, 4], { name: 'Left hand posts on the hip' }), hR: grip(a13, 0, 'spine_03', [12, 0, -4], { name: 'Right arm trapped across the chest' }) }, { fL: [34, 12, 14], fR: [60, 54, 14] }), { easeA: 'in' }],
-  ],
+  ]),
   success: [
     // load: A turns under with the head and arm; B is bent over the hip and his feet leave the mat
     [18, mat({ ...a18, hR: lock(b18), hL: WRIST }, { fL: [42, 12, 14, 250], fR: [16, 18, 14, 225] }),
@@ -87,7 +88,11 @@ export default move({
          mat({ ...bF22, ...LOCK2 }, { fL: [20, -18, 14], fR: [58, 28, 14] })],
     [28, D(RA2, { base: [-10, 0], pel: [0, 0, 74], pitch: 32, hL: [30, 14, 70], hR: [30, -14, 70] }),
          mat({ ...RB2, base: [24, 0], pel: [0, 0, 66], pitch: 38, hyaw: -40, ...LOCK2 }, { fL: [2, -30, 14], fR: [44, 8, 14] })],
-    [35, RA2x, RB2, { ease: 'out' }],
+    // A is on REAR 3 frames early with the hands free on the place of B's forearms; the last key closes the grips there
+    // while A holds still (2026-12-04, as moves/_tietail.mjs: dsl.mjs keys these grips 9 to 18 cm off, and the grips that
+    // blended in on the last key pulled the hands that way)
+    [32, D(RA2x, { hL: [12.4, 21.7, 80], hR: [9.4, -20.4, 79.6] }), null, { easeA: 'out' }],
+    [35, D(RA2x, { hL: { ...RA2x.hL, blendIn: 8 }, hR: { ...RA2x.hR, blendIn: 8 } }), RB2, { ease: 'out', easeA: 'hold' }],
   ],
   marks: { success: [[18, 'Loaded'], [27, 'Impact'], [31, 'Headlock']], defense: [[17, 'Level change'], [22, 'Behind']] },
 });

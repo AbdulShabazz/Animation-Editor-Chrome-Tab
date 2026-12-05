@@ -10,6 +10,7 @@
 import { move } from '../../tools/dsl.mjs';
 import Base, { A_PEEL, B_HANG } from './EscapePeterson.mjs';
 import { W, O, A0, B0, BOT_A, RIDE_B, TOP_A, TOP_B, state } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [OA, OB] = state('TOP');
 const WAIST2 = O('spine_01', [-8, 13, -9], { name: 'Right arm around the waist' }), ELBOW2 = O('upperarm_l', [-4, -2, -13], { name: 'Left hand on the elbow' });
@@ -39,7 +40,7 @@ const B_SPIN = W(B_SPRAWL, { at: [26, -26, 44], yaw: 176, pitch: 68, twist: 0, s
 const A_SQUARE = W(A_CIRCLE, { at: [-15, 4, 44], yaw: 208, pitch: 86, head: -24, whL: [-60, -42, 8], whR: [-80, 4, 8], wfyL: 215, wfyR: 195, legL: [[-6, -14, 7], [26, 4, 11]], legR: [[-20, 22, 7], [10, 40, 11]] });
 const B_AROUND = W(B_SPIN, { at: [14, -24, 49], yaw: 170, pitch: 64, spine: 20, head: -36, hR: WAIST2, hL: ELBOW2, fpL: 0, wfyL: 191, legL: [[-24, -34, 38], [-3, -50, 14]], fpR: -75, wfyR: 154, legR: [[24, -20, 8], [58, -28, 11]] });
 
-export default move({
+export default liftToes(move({
   id: 'EscapePetersonScrap', name: 'Scramble out of the Peterson hold', side: 'R', from: 'PETERSON_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
   share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   // A is the held wrestler: the near-fall criteria and the flat shoulders are measured on the export (2026-12-01)
@@ -74,4 +75,4 @@ export default move({
     [64, BOT_A, RIDE_B, { ease: 'out' }],
   ],
   marks: { setup: [[12, 'Bridge', 'event']], success: [[23, 'Break'], [34, 'Scramble'], [42, 'Control']], defense: [[24, 'Break'], [30, 'Sprawl'], [44, 'Control']] },
-});
+}), { keep: [Base] });

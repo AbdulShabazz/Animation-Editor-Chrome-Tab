@@ -6,6 +6,7 @@
 // it, also after the landing of the Success).
 import { move, D } from '../../tools/dsl.mjs';
 import { GUT_A, GUT_B, LOW_L, LOW_R, gutTurn, LEGS_BACK, LEGS_DRIVE } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const T = gutTurn({ L: LOW_L, R: LOW_R, up: -9 });
 // setup: B feels the lock drop and crawls the hands forward, hips pressed down
@@ -14,7 +15,7 @@ const B_CRAWL = D(GUT_B, { pel: [0, 0, 14.5], spine: -14, head: -30, hyaw: 10, h
 const B_FLAT = D(GUT_B, { base: [22, 2], pel: [0, 0, 16], twist: 6, spine: -3, head: -8, hyaw: -36,
   hL: [50, 52, 8], eL: [-0.3, 0.6, 0.7], hR: [60, -38, 8], fL: [-56, 58, 12], fR: [-72, -18, 12], kL: [0.2, 1, -0.5] });
 
-export default move({
+export default liftToes(move({
   id: 'LowGutWrench', name: 'Low gut wrench', side: 'R', from: 'GUT', to: 'GUT', failTo: 'GUT', actor: 'A',
   share: { frame: 14, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -45,4 +46,4 @@ export default move({
     [38, GUT_A, GUT_B, { ease: 'out' }],
   ],
   marks: { setup: [[6, 'Lock at the hips']], success: [[17, 'Load'], [26, 'Exposure'], [38, 'Mat']], defense: [[16, 'Flat, far arm posted'], [18, 'No load']] },
-});
+}));

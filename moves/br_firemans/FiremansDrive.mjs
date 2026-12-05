@@ -15,6 +15,7 @@ const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.of
 import { state, PA, PB } from '../../tools/poses_base.mjs';
 import { mat, grip, kn, knees, carry, dumpKeys, fmA, FM_A, FM_B } from './poses.mjs';
 import { UNDER_REACH, nearGrip } from '../legs/poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [FB2, FA2] = state('FRONTHEAD', true);            // A on hands and knees, B over him with the front headlock
 const toes = { fpL: -45, fpR: -45 };
@@ -55,11 +56,13 @@ const b48d = nearGrip(mat({ ...FA2, base: [60, 4], yaw: 182, pel: [0, 0, 61], pi
 const a56 = mat({ ...FB2, base: [-42, -1], yaw: 3, ...UNDER_REACH }, { fL: [-85, 16, 11], fR: [-85, -14, 11] });
 const b56 = nearGrip(mat({ ...FA2, base: [66, 0], pel: [0, 0, 60], pitch: 64 }, bFeet));
 
-export default move({
+export default liftToes(move({
   id: 'FiremansDrive', name: "Fireman's drive", side: 'R', from: 'FIREMANS', to: 'NEARFALL', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
   setup: [
     [0, FM_A, FM_B],
-    [5, kn(a5o, FMK), b5, { ease: 'out' }],
+    // (start, 2026-12-04: both start slower from rest and make it up by this key; written 'out', B's pushing hand left
+    // frame 0 at up to 7 cm a frame)
+    [5, kn(a5o, FMK), b5, { ease: [0.55, 0, 0.65, 1] }],
     [18, kn(a18o), b18, { ease: 'in' }],
   ],
   success: [
@@ -79,4 +82,4 @@ export default move({
     [64, FB2, FA2, { ease: 'out' }],
   ],
   marks: { success: [[26, 'Drive'], [37, 'Exposure'], [41, 'Impact']], defense: [[22, 'Post'], [33, 'Break'], [56, 'Stalemate']] },
-});
+}));

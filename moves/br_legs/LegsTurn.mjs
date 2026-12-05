@@ -14,6 +14,7 @@ import { move, D, O } from '../../tools/dsl.mjs';
 import { KA, KB, PA, PB, BRIDGE_A, BRIDGE_B } from '../../tools/poses_base.mjs';
 import { M, mix, step, KA_FL, KA_FR, PA_FL, PA_FR, W_FL, W_FR, B_T25, B_T60, B_T90, B_T135 } from '../pins/poses.mjs';
 import { V, LR_A, LR_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // ---- grips
 const HALF = O('neck_01', [0, 6, 9], { name: 'Left arm under the near arm, hand on the neck (power half)' });
@@ -63,7 +64,7 @@ const A_STALL = V(LR_A, { at: [8, 13, 41], yaw: -10, pitch: 76, spine: 10, head:
 const A_KICKED = V(LR_A, { at: [5, 15, 41], yaw: -11, pitch: 74, spine: 12, head: -36, hL: NEAR, hR: HOOK, wfL: [-50, 48, 20], fpL: -60, wfyL: 10, wkL: [0.4, 0.8, -0.5], wfR: [-54, -4, 22], fpR: -60, wfyR: -10, wnR: [-20, 2, 16] });
 const A_OFF = M(KA, { base: [2, 17], pel: [0, 0, 40], pitch: 73, spine: 12, head: -38, hL: NEAR, hR: FAR }, { fL: step([-50, 48, 12], KA_FL, 6), fR: step([-54, -4, 12], KA_FR, 8) });
 
-export default move({
+export default liftToes(move({
   id: 'LegsTurn', name: 'Legs-in turn', side: 'R', from: 'LEGS_RIDE', to: 'NEARFALL', failTo: 'BROKEN', actor: 'A',
   share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   calm: { keep: [24] },                // keeps the lift of the near hip (Success): the left hook stays clear of the near calf
@@ -110,4 +111,4 @@ export default move({
     [66, KA, KB, { ease: 'out' }],
   ],
   marks: { success: [[25, 'Half driven'], [39, 'Exposure'], [54, 'Back'], [61, 'Control']], defense: [[25, 'Elbow clamped'], [31, 'Break'], [46, 'Control']] },
-});
+}));

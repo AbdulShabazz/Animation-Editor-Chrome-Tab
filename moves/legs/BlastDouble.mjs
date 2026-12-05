@@ -7,6 +7,8 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NA, NB, PA, PB, state } from '../../tools/poses_base.mjs';
 import { W, toW, UNDER_POST, UNDER_REACH, nearGrip } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { between } from '../_settle.mjs';   // settle keys at the ends of clips (2026-12-04)
 
 const [FHA, FHB] = state('FRONTHEAD', true), pa = toW(PA), pb = toW(PB);
 const AL0 = [-54, 17], AR0 = [-84, -17], BR0 = [84, 17];
@@ -17,7 +19,7 @@ const inR = O('thigh_r', [-10, 10, 4], { name: 'Right hand on the right hip' });
 const postL = O('upperarm_r', [0, 4, 4], { name: 'Left hand posted on the shoulder', blendOut: 1 }), postR = O('upperarm_l', [0, -4, 4], { name: 'Right hand posted on the shoulder', blendOut: 1 });
 const xface = O('upperarm_l', [4, 4, 0], { name: 'Crossface to the far arm' }), backL = O('spine_02', [-4, -10, 12], { name: 'Left hand on the back' });
 
-export default move({
+export default liftToes(move({
   id: 'BlastDouble', name: 'Blast double', from: 'NEUTRAL', to: 'NEARFALL', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
   share: { frame: 14, mode: 'hold', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -47,7 +49,9 @@ export default move({
     // B lands flat on his back and slaps the mat; A lands chest on the hips and starts to slide up and out to the side
     [28, W({ at: [-18, 34, 40], yaw: -18, pitch: 80, spine: 8, head: -30, wfL: [-44, 54, 13], wfR: [-60, 22, 13], fpL: -50, fpR: -50, whL: [6, 48, 10], whR: [10, 24, 10] }),
          W({ ...pb, at: [4, -4, 20], pitch: 82, spine: 4, head: 14, wfL: [-32, -22, 34], wfR: [-30, -6, 38], kR: [-0.2, -0.2, 1], whL: [52, -50, 13], whR: [58, 38, 14] }), { easeB: 'out' }],
-    [33, W({ ...pa, at: [12, 48, 40], yaw: -62, pitch: 74, wfL: [34, 106, 12], wfR: [-14, 92, 12] }),
+    // (2026-12-04: A's key is 40 % of the way into NEARFALL, so that the cover ends gently; his feet still slid 1.5 cm per
+    // frame on the last frames)
+    [33, between(W({ ...pa, at: [12, 48, 40], yaw: -62, pitch: 74, wfL: [34, 106, 12], wfR: [-14, 92, 12] }), PA, 0.4),
          W({ ...pb, at: [1, -1, 18], pitch: 84, spine: -4, head: 10, wfL: [-44, -20, 14], wfR: [-40, 10, 20] })],
     [39, PA, PB, { ease: 'out', reseat: true }],
   ],
@@ -64,4 +68,4 @@ export default move({
     [34, FHA, FHB, { ease: 'out' }],
   ],
   marks: { setup: [[8, 'Post'], [11, 'Level change']], success: [[16, 'Hit'], [20, 'Lift'], [28, 'Mat']], defense: [[15, 'Sprawl'], [19, 'Hips down']] },
-});
+}));

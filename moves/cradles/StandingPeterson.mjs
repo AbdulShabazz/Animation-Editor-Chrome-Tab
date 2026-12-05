@@ -8,6 +8,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { state, PA, PB } from '../../tools/poses_base.mjs';
 import { PW, DW, onAt, jointOf, plus } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [A0, B0] = state('REAR', true);
 // REAR with the roles exchanged, exactly as the game's REAR idle (2026-12-01): A0's hands hold B's forearms, whose place the
@@ -17,7 +18,10 @@ const A0x = D(A0, { eL: 30.2, eR: 29.9 });
 // B's right hand lets go of the lock quickly when the setup ends (blendOut 1): in the Fail B steps away at once, and the
 // slower release left one frame at 60 fps that could not be held (2026-12-01)
 const B0r = D(B0, { hR: { ...B0.hR, blendOut: 1 } });
-const A_GRIP = { hL: O('lowerarm_l', [-2, -4, 2.5]), hR: O('lowerarm_r', [-2, 4, 2.5]) }, B_LOCK = { hR: O('spine_01', [-16.5, 4, -4]) };
+// blendOut 60 (2026-12-04): A's grips on B's forearms fade out slowly after the key before the last, so that REAR's own
+// grips of the last key take over while they still hold (dsl.mjs keys these grips 9 to 18 cm off; while neither held
+// fully the hands went there: 2.6 cm per frame in the last frames)
+const A_GRIP = { hL: O('lowerarm_l', [-2, -4, 2.5], { blendOut: 60 }), hR: O('lowerarm_r', [-2, 4, 2.5], { blendOut: 60 }) }, B_LOCK = { hR: O('spine_01', [-16.5, 4, -4]) };
 // feet in pair space
 const A_L = [-30, -20, 14], A_R = [-4, 20, 14], B_L = [2, -30, 14], B_R = [42, 6, 14];
 const P_L = [62, 120, 12], P_R = [10, 120, 12];             // A's feet in the near fall
@@ -33,7 +37,7 @@ const B16 = PW({ base: [18, -4], yaw: 176, pel: [0, 0, 66], pitch: 40, roll: 18,
 const B20 = PW({ base: [10, -2], yaw: 178, pel: [0, 0, 38], pitch: -48, roll: 16, spine: 32, head: 10, kL: [1, 0.2, 0.6], kR: [1, -0.2, 0.8], fpL: -30, fpR: -20 }, { hL: [30, -28, 44], hR: [26, 30, 44], fL: [-18, -22, 70], fR: [30, 14, 24] });
 const B25 = D(PB, { base: [3, -3], pel: [0, 0, 18], pitch: 82, spine: 8, head: 16, hL: [44, -44, 12], hR: [44, 40, 12], fL: [-30, -20, 60], kL: [-0.4, -0.2, 1], fR: [-40, 22, 14] });
 
-export default move({
+export default liftToes(move({
   id: 'StandingPeterson', name: 'Standing Peterson', side: 'R', from: 'REAR (A held)', to: 'NEARFALL', failTo: 'REAR (A held)', actor: 'A',
   share: { frame: 13, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -74,4 +78,4 @@ export default move({
     [34, A0x, B0, { ease: 'out' }],
   ],
   marks: { success: [[16, 'Hip down'], [25, 'Back']], defense: [[15, 'Wrist free, hips back']] },
-});
+}));

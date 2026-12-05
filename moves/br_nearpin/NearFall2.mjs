@@ -14,6 +14,7 @@ const PUSH_HEAD = O('head', [3, -3, -5], { name: 'Left hand pushing the head' })
 const HIP_PUSH = O('pelvis', [4, -12, -5], { name: 'Right hand pushing the hip' });
 const PRY = O('lowerarm_l', [2, -3, 3], { name: 'Left hand prying at the head arm' });
 const A = (o, mat = {}) => M(PA, o, { fL: PA_FL, fR: PA_FR, ...mat });
+const REST = [0.42, 0, 0.75, 0.75];                                            // from rest, arriving at speed: the motion runs on through the key
 
 export default single({
   id: 'NearFall2', name: 'Near Fall 2 Points', from: 'NEARFALL', to: 'NEARFALL',
@@ -21,11 +22,12 @@ export default single({
   count: { criteria: [[0, 75]], down: 'auto' },    // down, measured on the export: the first frame (NEARFALL) and the settle, 60 to 75
   keys: [
     [0, PA, PB],
-    // B turns into A at once, the near hand on A's hip; A sinks the hips to meet it
-    [3, null, D(PB, { twist: 166, spine: -2, head: -2, hL: PUSH_HEAD, hR: HIP_PUSH }), { ease: 'out' }],
+    // B turns into A at once and both hands start for A: the far hand lifts over his own shoulder, the near one toward the hip
+    // (2026-12-04: both were on A by frame 3, the far hand 40 cm through the shoulder with the elbow flipping; they arrive on 7)
+    [3, null, D(PB, { twist: 166, spine: -2, head: -2, hL: [50, -27, 42], hR: [46, 42, 28] }), { ease: REST }],
     [4, A({ pel: [3, 0, 28], pitch: 75, head: -25 }), null, { ease: 'out' }],
-    // the far hand finds the head, the heels walk in
-    [7, null, D(PB, { twist: 164, spine: -4, head: -4, hL: PUSH_HEAD, hR: HIP_PUSH, fL: [-39, -21, 20] })],
+    // the far hand finds the head, the near one the hip, the heels walk in (the trunk as it passed this frame before)
+    [7, null, D(PB, { pel: [0, 0, 16.2], pitch: 86.6, twist: 166.5, spine: -4, head: -8.7, hL: PUSH_HEAD, hR: HIP_PUSH, fL: [-39, -21, 20] })],
     [11, null, D(PB, { pel: [0, 0, 17], twist: 166, spine: -6, head: -6, hL: PUSH_HEAD, hR: HIP_PUSH, fL: B_HEELS.fL, fR: [-41, 22, 20] })],
     [14, null, D(PB, { pel: [0, 0, 20], pitch: 87, twist: 168, spine: -14, head: -18, hL: PUSH_HEAD, hR: HIP_PUSH, ...B_HEELS })],
     // the bridge, the far hand pries at the head arm: A goes up with it on the toes

@@ -52,7 +52,7 @@
    "name": "Shoulders_Down",
    "type": "state",
    "time": 0,
-   "duration": 0.016667,
+   "duration": 0.05,
    "track": "Count"
   },
   {
@@ -310,7 +310,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xuyv05k",
+     "id": "ntfmx9nwdf55k",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -320,15 +320,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xuyvd5n",
+     "id": "ntfmx9nwdfg5n",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -338,19 +341,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "NeckBridge"
+      "technique": "NeckBridge",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "NeckBridge"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xuywd5p",
+     "id": "ntfmx9nwdgm5p",
      "name": "NearFall_Criteria",
      "type": "state",
      "time": 0,
@@ -360,35 +370,45 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 144,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "criteria",
-      "bottom": "A"
+      "bottom": "A",
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "A",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#f0a030"
     },
     {
-     "id": "ntfmx7xuywh5q",
+     "id": "ntfmx9nwdgp5q",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0,
-     "duration": 0.016667,
+     "duration": 0.05,
      "frame": 0,
-     "durationFrames": 1,
+     "durationFrames": 3,
      "sourceFrame": 0,
-     "sourceDurationFrames": 1,
+     "sourceDurationFrames": 3,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "A"
+      "bottom": "A",
+      "properties": {
+       "Count": "down",
+       "Bottom": "A",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xuyvh5o",
+     "id": "ntfmx9nwdfj5o",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -398,19 +418,26 @@
      "sourceFrame": 16,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "NeckBridge"
+      "technique": "NeckBridge",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "NeckBridge"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xuywk5r",
+     "id": "ntfmx9nwdgs5r",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0.366667,
@@ -420,16 +447,21 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 18,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "A"
+      "bottom": "A",
+      "properties": {
+       "Count": "down",
+       "Bottom": "A",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xuyv45l",
+     "id": "ntfmx9nwdf95l",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.666667,
@@ -439,15 +471,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 104,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xuyv85m",
+     "id": "ntfmx9nwdfc5m",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -457,16 +492,19 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "NeckBridge",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xuywr5t",
+     "id": "ntfmx9nwdgx5t",
      "name": "Bridge",
      "type": "notify",
      "time": 0.8,
@@ -476,15 +514,18 @@
      "sourceFrame": 48,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Bridge"
+      "label": "Bridge",
+      "properties": {
+       "Label": "Bridge"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuywu5u",
+     "id": "ntfmx9nwdh05u",
      "name": "Ride",
      "type": "notify",
      "time": 1,
@@ -494,15 +535,18 @@
      "sourceFrame": 60,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Ride"
+      "label": "Ride",
+      "properties": {
+       "Label": "Ride"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuywx5v",
+     "id": "ntfmx9nwdh35v",
      "name": "Exposure",
      "type": "notify",
      "time": 1.7,
@@ -512,15 +556,18 @@
      "sourceFrame": 102,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Exposure"
+      "label": "Exposure",
+      "properties": {
+       "Label": "Exposure"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuywo5s",
+     "id": "ntfmx9nwdgv5s",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 2.15,
@@ -530,16 +577,21 @@
      "sourceFrame": 129,
      "sourceDurationFrames": 15,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "A"
+      "bottom": "A",
+      "properties": {
+       "Count": "down",
+       "Bottom": "A",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xuyx15w",
+     "id": "ntfmx9nwdh75w",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2.3,
@@ -549,7 +601,7 @@
      "sourceFrame": 138,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Near-Pin",
       "entry": "Neck Bridge Fail",
@@ -558,7 +610,18 @@
       "winnerRole": "opponent",
       "next": "Near-Pin",
       "endsOn": "NEARFALL (A bottom)",
-      "technique": "NeckBridge"
+      "technique": "NeckBridge",
+      "properties": {
+       "Series": "Near-Pin",
+       "Entry": "Neck Bridge Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Near-Pin",
+       "EndsOn": "NEARFALL (A bottom)",
+       "Technique": "NeckBridge",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -587,7 +650,89 @@
     "mat": 5
    },
    "retimed": false,
-   "sourceSeconds": 2.4
+   "sourceSeconds": 2.4,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   },
+   "response": {
+    "class": "bridge",
+    "also": [
+     "turnin"
+    ],
+    "route": "frame, high bridge on the head and the feet, turn through toward the opponent to the base",
+    "posture": "BackExposed",
+    "supports": [
+     "FootL",
+     "FootR",
+     "Head"
+    ],
+    "free": [
+     "ArmL",
+     "ArmR",
+     "HipL",
+     "HipR",
+     "Neck"
+    ],
+    "side": "In",
+    "opponentSide": "R",
+    "hold": {
+     "compatible": [
+      "Chest"
+     ],
+     "requires": [],
+     "clears": [
+      "Chest"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "NEARFALL (A bottom)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "neck",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "thigh_r",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "NEARFALL (A bottom)",
+     "posture": "BackExposed",
+     "onTop": "B",
+     "holdCleared": false,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "neck",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "thigh_r",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   },
   "Male": {
    "files": {
@@ -779,7 +924,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xuzzu5l",
+     "id": "ntfmx9nwes14p",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -789,15 +934,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv0025o",
+     "id": "ntfmx9nwesa4s",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -807,19 +955,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "NeckBridge"
+      "technique": "NeckBridge",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "NeckBridge"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv0105q",
+     "id": "ntfmx9nwet64u",
      "name": "NearFall_Criteria",
      "type": "state",
      "time": 0,
@@ -829,35 +984,45 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 144,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "criteria",
-      "bottom": "A"
+      "bottom": "A",
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "A",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#f0a030"
     },
     {
-     "id": "ntfmx7xv0145r",
+     "id": "ntfmx9nweta4v",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0,
-     "duration": 0.05,
+     "duration": 0.083333,
      "frame": 0,
-     "durationFrames": 3,
+     "durationFrames": 5,
      "sourceFrame": 0,
-     "sourceDurationFrames": 3,
+     "sourceDurationFrames": 5,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "A"
+      "bottom": "A",
+      "properties": {
+       "Count": "down",
+       "Bottom": "A",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xv0065p",
+     "id": "ntfmx9nwesd4t",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -867,19 +1032,26 @@
      "sourceFrame": 16,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "NeckBridge"
+      "technique": "NeckBridge",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "NeckBridge"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv0175s",
+     "id": "ntfmx9nwetd4w",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0.266667,
@@ -889,16 +1061,21 @@
      "sourceFrame": 16,
      "sourceDurationFrames": 25,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "A"
+      "bottom": "A",
+      "properties": {
+       "Count": "down",
+       "Bottom": "A",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xuzzx5m",
+     "id": "ntfmx9nwes44q",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.666667,
@@ -908,15 +1085,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 104,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xuzzz5n",
+     "id": "ntfmx9nwes74r",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -926,16 +1106,19 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "NeckBridge",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xv01b5u",
+     "id": "ntfmx9nweth4y",
      "name": "Bridge",
      "type": "notify",
      "time": 0.8,
@@ -945,15 +1128,18 @@
      "sourceFrame": 48,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Bridge"
+      "label": "Bridge",
+      "properties": {
+       "Label": "Bridge"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv01e5v",
+     "id": "ntfmx9nwetk4z",
      "name": "Ride",
      "type": "notify",
      "time": 1,
@@ -963,15 +1149,18 @@
      "sourceFrame": 60,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Ride"
+      "label": "Ride",
+      "properties": {
+       "Label": "Ride"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv01g5w",
+     "id": "ntfmx9nwetn50",
      "name": "Exposure",
      "type": "notify",
      "time": 1.7,
@@ -981,15 +1170,18 @@
      "sourceFrame": 102,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Exposure"
+      "label": "Exposure",
+      "properties": {
+       "Label": "Exposure"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv0195t",
+     "id": "ntfmx9nwetf4x",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 2.116667,
@@ -999,16 +1191,21 @@
      "sourceFrame": 127,
      "sourceDurationFrames": 17,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "A"
+      "bottom": "A",
+      "properties": {
+       "Count": "down",
+       "Bottom": "A",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xv01i5x",
+     "id": "ntfmx9nwetq51",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2.3,
@@ -1018,7 +1215,7 @@
      "sourceFrame": 138,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Near-Pin",
       "entry": "Neck Bridge Fail",
@@ -1027,7 +1224,18 @@
       "winnerRole": "opponent",
       "next": "Near-Pin",
       "endsOn": "NEARFALL (A bottom)",
-      "technique": "NeckBridge"
+      "technique": "NeckBridge",
+      "properties": {
+       "Series": "Near-Pin",
+       "Entry": "Neck Bridge Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Near-Pin",
+       "EndsOn": "NEARFALL (A bottom)",
+       "Technique": "NeckBridge",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1056,7 +1264,89 @@
     "mat": 6
    },
    "retimed": false,
-   "sourceSeconds": 2.4
+   "sourceSeconds": 2.4,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   },
+   "response": {
+    "class": "bridge",
+    "also": [
+     "turnin"
+    ],
+    "route": "frame, high bridge on the head and the feet, turn through toward the opponent to the base",
+    "posture": "BackExposed",
+    "supports": [
+     "FootL",
+     "FootR",
+     "Head"
+    ],
+    "free": [
+     "ArmL",
+     "ArmR",
+     "HipL",
+     "HipR",
+     "Neck"
+    ],
+    "side": "In",
+    "opponentSide": "R",
+    "hold": {
+     "compatible": [
+      "Chest"
+     ],
+     "requires": [],
+     "clears": [
+      "Chest"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "NEARFALL (A bottom)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "neck",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "thigh_r",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "NEARFALL (A bottom)",
+     "posture": "BackExposed",
+     "onTop": "B",
+     "holdCleared": false,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "neck",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "thigh_r",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   }
  }
 }

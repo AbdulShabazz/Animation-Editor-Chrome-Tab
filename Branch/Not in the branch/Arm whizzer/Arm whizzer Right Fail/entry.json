@@ -287,7 +287,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvt9u21k",
+     "id": "ntfmx9nx6ak2ml",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -297,15 +297,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvta121n",
+     "id": "ntfmx9nx6as2mo",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -315,19 +318,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "ArmWhizzer"
+      "technique": "ArmWhizzer",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmWhizzer"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvta421o",
+     "id": "ntfmx9nx6av2mp",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -337,19 +347,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 16,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "ArmWhizzer"
+      "technique": "ArmWhizzer",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmWhizzer"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvt9x21l",
+     "id": "ntfmx9nx6an2mm",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.433333,
@@ -359,15 +376,18 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvt9z21m",
+     "id": "ntfmx9nx6ap2mn",
      "name": "Branch",
      "type": "notify",
      "time": 0.433333,
@@ -377,16 +397,19 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "ArmWhizzer",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvta621p",
+     "id": "ntfmx9nx6ax2mq",
      "name": "LimpArm",
      "type": "notify",
      "time": 0.533333,
@@ -396,15 +419,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Limp arm"
+      "label": "Limp arm",
+      "properties": {
+       "Label": "Limp arm"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvta821q",
+     "id": "ntfmx9nx6az2mr",
      "name": "WhizzerLost",
      "type": "notify",
      "time": 0.6,
@@ -414,15 +440,18 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Whizzer lost"
+      "label": "Whizzer lost",
+      "properties": {
+       "Label": "Whizzer lost"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvta921r",
+     "id": "ntfmx9nx6b12ms",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.066667,
@@ -432,7 +461,7 @@
      "sourceFrame": 64,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Arm whizzer Right Fail",
@@ -441,7 +470,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "SINGLE (A held)",
-      "technique": "ArmWhizzer"
+      "technique": "ArmWhizzer",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Arm whizzer Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "SINGLE (A held)",
+       "Technique": "ArmWhizzer",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -467,10 +507,115 @@
    },
    "validation": {
     "mat": 2,
-    "intersect": 2
+    "intersect": 3
    },
    "retimed": false,
-   "sourceSeconds": 1.1667
+   "sourceSeconds": 1.1667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   },
+   "response": {
+    "class": "escape",
+    "also": [],
+    "route": "whizzer: overhook the arm on the leg, sit the hips back, kick the leg free",
+    "posture": "Standing",
+    "supports": [
+     "FootL"
+    ],
+    "free": [
+     "ArmR",
+     "LegR",
+     "HipL",
+     "HipR"
+    ],
+    "side": "None",
+    "opponentSide": "Front",
+    "hold": {
+     "compatible": [
+      "SingleLeg"
+     ],
+     "requires": [],
+     "clears": [
+      "SingleLeg"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "SINGLE (A held)",
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_r",
+       "on": "B",
+       "bone": "chest",
+       "type": "grip"
+      },
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "chest",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "calf_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "calf_r",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "SINGLE (A held)",
+     "posture": "Standing",
+     "onTop": null,
+     "holdCleared": false,
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_r",
+       "on": "B",
+       "bone": "chest",
+       "type": "grip"
+      },
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "chest",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "calf_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "calf_r",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   },
   "Male": {
    "files": {
@@ -674,7 +819,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw2il27n",
+     "id": "ntfmx9nxfbs2i0",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -684,15 +829,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw2ir27q",
+     "id": "ntfmx9nxfby2i3",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -702,19 +850,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "ArmWhizzer"
+      "technique": "ArmWhizzer",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmWhizzer"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw2it27r",
+     "id": "ntfmx9nxfc02i4",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -724,19 +879,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 16,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "ArmWhizzer"
+      "technique": "ArmWhizzer",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmWhizzer"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw2in27o",
+     "id": "ntfmx9nxfbu2i1",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.433333,
@@ -746,15 +908,18 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw2ip27p",
+     "id": "ntfmx9nxfbw2i2",
      "name": "Branch",
      "type": "notify",
      "time": 0.433333,
@@ -764,16 +929,19 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "ArmWhizzer",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw2iu27s",
+     "id": "ntfmx9nxfc22i5",
      "name": "LimpArm",
      "type": "notify",
      "time": 0.533333,
@@ -783,15 +951,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Limp arm"
+      "label": "Limp arm",
+      "properties": {
+       "Label": "Limp arm"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw2iw27t",
+     "id": "ntfmx9nxfc42i6",
      "name": "WhizzerLost",
      "type": "notify",
      "time": 0.6,
@@ -801,15 +972,18 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Whizzer lost"
+      "label": "Whizzer lost",
+      "properties": {
+       "Label": "Whizzer lost"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw2iy27u",
+     "id": "ntfmx9nxfc52i7",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.066667,
@@ -819,7 +993,7 @@
      "sourceFrame": 64,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Arm whizzer Right Fail",
@@ -828,7 +1002,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "SINGLE (A held)",
-      "technique": "ArmWhizzer"
+      "technique": "ArmWhizzer",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Arm whizzer Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "SINGLE (A held)",
+       "Technique": "ArmWhizzer",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -857,7 +1042,112 @@
     "intersect": 1
    },
    "retimed": false,
-   "sourceSeconds": 1.1667
+   "sourceSeconds": 1.1667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   },
+   "response": {
+    "class": "escape",
+    "also": [],
+    "route": "whizzer: overhook the arm on the leg, sit the hips back, kick the leg free",
+    "posture": "Standing",
+    "supports": [
+     "FootL"
+    ],
+    "free": [
+     "ArmR",
+     "LegR",
+     "HipL",
+     "HipR"
+    ],
+    "side": "None",
+    "opponentSide": "Front",
+    "hold": {
+     "compatible": [
+      "SingleLeg"
+     ],
+     "requires": [],
+     "clears": [
+      "SingleLeg"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "SINGLE (A held)",
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_r",
+       "on": "B",
+       "bone": "chest",
+       "type": "grip"
+      },
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "chest",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "calf_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "calf_r",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "SINGLE (A held)",
+     "posture": "Standing",
+     "onTop": null,
+     "holdCleared": false,
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_r",
+       "on": "B",
+       "bone": "chest",
+       "type": "grip"
+      },
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "chest",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "calf_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "calf_r",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   }
  }
 }

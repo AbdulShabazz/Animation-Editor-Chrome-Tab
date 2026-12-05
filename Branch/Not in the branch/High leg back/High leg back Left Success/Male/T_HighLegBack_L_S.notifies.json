@@ -33,7 +33,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx7xw2kq2b7",
+   "id": "ntfmx9nxfey2h3",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +43,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 28,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw2kv2ba",
+   "id": "ntfmx9nxff72h6",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +64,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 28,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "HighLegBack"
+    "technique": "HighLegBack",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "HighLegBack"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw2kx2bb",
+   "id": "ntfmx9nxffa2h7",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.183333,
@@ -83,19 +93,26 @@
    "sourceFrame": 11,
    "sourceDurationFrames": 17,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "HighLegBack"
+    "technique": "HighLegBack",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "HighLegBack"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw2ks2b8",
+   "id": "ntfmx9nxff12h4",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.466667,
@@ -105,15 +122,18 @@
    "sourceFrame": 28,
    "sourceDurationFrames": 58,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw2kt2b9",
+   "id": "ntfmx9nxff42h5",
    "name": "Branch",
    "type": "notify",
    "time": 0.466667,
@@ -123,16 +143,19 @@
    "sourceFrame": 28,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "HighLegBack",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xw2kz2bc",
+   "id": "ntfmx9nxffd2h8",
    "name": "Kick",
    "type": "notify",
    "time": 0.6,
@@ -142,15 +165,18 @@
    "sourceFrame": 36,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Kick"
+    "label": "Kick",
+    "properties": {
+     "Label": "Kick"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw2l02bd",
+   "id": "ntfmx9nxfff2h9",
    "name": "Turn",
    "type": "notify",
    "time": 0.9,
@@ -160,15 +186,18 @@
    "sourceFrame": 54,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Turn"
+    "label": "Turn",
+    "properties": {
+     "Label": "Turn"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw2l22be",
+   "id": "ntfmx9nxffi2ha",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 1.333333,
@@ -178,7 +207,7 @@
    "sourceFrame": 80,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Not in the branch",
     "entry": "High leg back Left Success",
@@ -187,7 +216,18 @@
     "winnerRole": "performer",
     "next": "",
     "endsOn": "NEUTRAL",
-    "technique": "HighLegBack"
+    "technique": "HighLegBack",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "High leg back Left Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "",
+     "EndsOn": "NEUTRAL",
+     "Technique": "HighLegBack",
+     "NotifyName": "Outcome_Success"
+    }
    },
    "char": null,
    "color": "#f59e0b"

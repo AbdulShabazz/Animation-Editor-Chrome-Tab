@@ -33,7 +33,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx7xw32x2et",
+   "id": "ntfmx9nxfw32i0",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +43,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 28,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw3372ew",
+   "id": "ntfmx9nxfw82i3",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +64,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 28,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "LowLegOutHighLegBack"
+    "technique": "LowLegOutHighLegBack",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "LowLegOutHighLegBack"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw33a2ex",
+   "id": "ntfmx9nxfwa2i4",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.183333,
@@ -83,19 +93,26 @@
    "sourceFrame": 11,
    "sourceDurationFrames": 17,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "LowLegOutHighLegBack"
+    "technique": "LowLegOutHighLegBack",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "LowLegOutHighLegBack"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw3312eu",
+   "id": "ntfmx9nxfw42i1",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.466667,
@@ -105,15 +122,18 @@
    "sourceFrame": 28,
    "sourceDurationFrames": 46,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw3342ev",
+   "id": "ntfmx9nxfw62i2",
    "name": "Branch",
    "type": "notify",
    "time": 0.466667,
@@ -123,16 +143,19 @@
    "sourceFrame": 28,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "LowLegOutHighLegBack",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xw33d2ey",
+   "id": "ntfmx9nxfwb2i5",
    "name": "WaistHooked",
    "type": "notify",
    "time": 0.566667,
@@ -142,15 +165,18 @@
    "sourceFrame": 34,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Waist hooked"
+    "label": "Waist hooked",
+    "properties": {
+     "Label": "Waist hooked"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw33f2ez",
+   "id": "ntfmx9nxfwd2i6",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.133333,
@@ -160,7 +186,7 @@
    "sourceFrame": 68,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Not in the branch",
     "entry": "Low leg out, high leg back (hip heist) Left Fail",
@@ -169,7 +195,18 @@
     "winnerRole": "opponent",
     "next": "",
     "endsOn": "TOP (A bottom)",
-    "technique": "LowLegOutHighLegBack"
+    "technique": "LowLegOutHighLegBack",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Low leg out, high leg back (hip heist) Left Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "TOP (A bottom)",
+     "Technique": "LowLegOutHighLegBack",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

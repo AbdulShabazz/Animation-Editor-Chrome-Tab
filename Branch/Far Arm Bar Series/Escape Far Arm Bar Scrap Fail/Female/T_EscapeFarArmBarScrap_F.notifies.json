@@ -28,12 +28,13 @@
  "tracks": [
   "Phases",
   "Windows",
+  "Count",
   "Flow",
   "Events"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xv7heui",
+   "id": "ntfmx9nwn98zn",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +44,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 44,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xv7hkul",
+   "id": "ntfmx9nwn9hzq",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +65,74 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 44,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "EscapeFarArmBarScrap"
+    "technique": "EscapeFarArmBarScrap",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "EscapeFarArmBarScrap"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xv7hnum",
+   "id": "ntfmx9nwnakzs",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0,
+   "duration": 0.866667,
+   "frame": 0,
+   "durationFrames": 52,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 52,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "A",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "A",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9nwnanzt",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 0,
+   "duration": 0.266667,
+   "frame": 0,
+   "durationFrames": 16,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 16,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "A",
+    "properties": {
+     "Count": "down",
+     "Bottom": "A",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9nwn9jzr",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.3,
@@ -83,19 +142,26 @@
    "sourceFrame": 18,
    "sourceDurationFrames": 26,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "EscapeFarArmBarScrap"
+    "technique": "EscapeFarArmBarScrap",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "EscapeFarArmBarScrap"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xv7hguj",
+   "id": "ntfmx9nwn9bzo",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.733333,
@@ -105,15 +171,18 @@
    "sourceFrame": 44,
    "sourceDurationFrames": 112,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xv7hiuk",
+   "id": "ntfmx9nwn9ezp",
    "name": "Branch",
    "type": "notify",
    "time": 0.733333,
@@ -123,16 +192,19 @@
    "sourceFrame": 44,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "EscapeFarArmBarScrap",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xv7hqun",
+   "id": "ntfmx9nwnaqzu",
    "name": "Break",
    "type": "notify",
    "time": 0.833333,
@@ -142,15 +214,18 @@
    "sourceFrame": 50,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Break"
+    "label": "Break",
+    "properties": {
+     "Label": "Break"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xv7hsuo",
+   "id": "ntfmx9nwnatzv",
    "name": "Sprawl",
    "type": "notify",
    "time": 1.033333,
@@ -160,15 +235,18 @@
    "sourceFrame": 62,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Sprawl"
+    "label": "Sprawl",
+    "properties": {
+     "Label": "Sprawl"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xv7hvup",
+   "id": "ntfmx9nwnawzw",
    "name": "Control",
    "type": "notify",
    "time": 1.866667,
@@ -178,15 +256,18 @@
    "sourceFrame": 112,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Control"
+    "label": "Control",
+    "properties": {
+     "Label": "Control"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xv7hxuq",
+   "id": "ntfmx9nwnazzx",
    "name": "Outcome_ScrapFail",
    "type": "notify",
    "time": 2.5,
@@ -196,7 +277,7 @@
    "sourceFrame": 150,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Far Arm Bar Series",
     "entry": "Escape Far Arm Bar Scrap Fail",
@@ -205,7 +286,18 @@
     "winnerRole": "opponent",
     "next": "Top / Down",
     "endsOn": "TOP (A bottom)",
-    "technique": "EscapeFarArmBarScrap"
+    "technique": "EscapeFarArmBarScrap",
+    "properties": {
+     "Series": "Far Arm Bar Series",
+     "Entry": "Escape Far Arm Bar Scrap Fail",
+     "Result": "ScrapFail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "Top / Down",
+     "EndsOn": "TOP (A bottom)",
+     "Technique": "EscapeFarArmBarScrap",
+     "NotifyName": "Outcome_ScrapFail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

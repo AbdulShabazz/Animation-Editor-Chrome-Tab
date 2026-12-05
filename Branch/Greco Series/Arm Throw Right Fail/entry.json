@@ -42,6 +42,27 @@
    "track": "Windows"
   },
   {
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0,
+   "duration": 0.65,
+   "track": "Cues_ThrowStart"
+  },
+  {
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0,
+   "duration": 0.65,
+   "track": "Cues_ThrowLift"
+  },
+  {
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0,
+   "duration": 0.65,
+   "track": "Cues_ThrowAmplitude"
+  },
+  {
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -68,6 +89,13 @@
    "time": 0.533333,
    "duration": 0,
    "track": "Events"
+  },
+  {
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 0.65,
+   "duration": 0.516667,
+   "track": "Cues_Landing"
   },
   {
    "name": "HandsAndKnees",
@@ -178,11 +206,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_r",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -428,7 +456,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvlkr1me",
+     "id": "ntfmx9nwz711gn",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -438,15 +466,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvlkw1mh",
+     "id": "ntfmx9nwz7a1gq",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -456,19 +487,89 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "ArmSpin"
+      "technique": "ArmSpin",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmSpin"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvlky1mi",
+     "id": "ntfmx9nwz7w1gs",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 0,
+     "duration": 0.65,
+     "frame": 0,
+     "durationFrames": 39,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 39,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwz7z1gt",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0,
+     "duration": 0.65,
+     "frame": 0,
+     "durationFrames": 39,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 39,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwz811gu",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0,
+     "duration": 0.65,
+     "frame": 0,
+     "durationFrames": 39,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 39,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwz7d1gr",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -478,19 +579,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "ArmSpin"
+      "technique": "ArmSpin",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmSpin"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvlkt1mf",
+     "id": "ntfmx9nwz741go",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -500,15 +608,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 50,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvlkv1mg",
+     "id": "ntfmx9nwz781gp",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -518,16 +629,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "ArmSpin",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvll01mj",
+     "id": "ntfmx9nwz851gw",
      "name": "HipsBack",
      "type": "notify",
      "time": 0.533333,
@@ -537,15 +651,39 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hips back"
+      "label": "Hips back",
+      "properties": {
+       "Label": "Hips back"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvll21mk",
+     "id": "ntfmx9nwz831gv",
+     "name": "Landing.Prone",
+     "type": "state",
+     "time": 0.65,
+     "duration": 0.516667,
+     "frame": 39,
+     "durationFrames": 31,
+     "sourceFrame": 39,
+     "sourceDurationFrames": 31,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Prone",
+      "properties": {
+       "TagName": "Landing.Prone"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwz881gx",
      "name": "HandsAndKnees",
      "type": "notify",
      "time": 0.7,
@@ -555,15 +693,18 @@
      "sourceFrame": 42,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hands and knees"
+      "label": "Hands and knees",
+      "properties": {
+       "Label": "Hands and knees"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvll41ml",
+     "id": "ntfmx9nwz8c1gy",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.133333,
@@ -573,7 +714,7 @@
      "sourceFrame": 68,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Greco Series",
       "entry": "Arm Throw Right Fail",
@@ -582,7 +723,18 @@
       "winnerRole": "opponent",
       "next": "Neutral",
       "endsOn": "TOP (A bottom)",
-      "technique": "ArmSpin"
+      "technique": "ArmSpin",
+      "properties": {
+       "Series": "Greco Series",
+       "Entry": "Arm Throw Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Neutral",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "ArmSpin",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -607,11 +759,23 @@
     }
    },
    "validation": {
-    "intersect": 14,
+    "intersect": 16,
     "mat": 3
    },
    "retimed": false,
-   "sourceSeconds": 1.2333
+   "sourceSeconds": 1.2333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "noSlam"
+    ],
+    "checks": {
+     "noSlam": true
+    },
+    "why": "a lift or throw: under control only (NCAA 5.6.1, 5.6.3)"
+   }
   },
   "Male": {
    "files": {
@@ -706,11 +870,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_r",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -956,7 +1120,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvt7w1uw",
+     "id": "ntfmx9nx7go202",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -966,15 +1130,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvt831uz",
+     "id": "ntfmx9nx7gv205",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -984,19 +1151,89 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "ArmSpin"
+      "technique": "ArmSpin",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmSpin"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvt851v0",
+     "id": "ntfmx9nx7hh207",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 0,
+     "duration": 0.65,
+     "frame": 0,
+     "durationFrames": 39,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 39,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx7hl208",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0,
+     "duration": 0.65,
+     "frame": 0,
+     "durationFrames": 39,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 39,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx7hn209",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0,
+     "duration": 0.65,
+     "frame": 0,
+     "durationFrames": 39,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 39,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx7gx206",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -1006,19 +1243,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "ArmSpin"
+      "technique": "ArmSpin",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmSpin"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvt7y1ux",
+     "id": "ntfmx9nx7gr203",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -1028,15 +1272,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 50,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvt801uy",
+     "id": "ntfmx9nx7gt204",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -1046,16 +1293,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "ArmSpin",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvt881v1",
+     "id": "ntfmx9nx7hr20b",
      "name": "HipsBack",
      "type": "notify",
      "time": 0.533333,
@@ -1065,15 +1315,39 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hips back"
+      "label": "Hips back",
+      "properties": {
+       "Label": "Hips back"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvt8a1v2",
+     "id": "ntfmx9nx7hp20a",
+     "name": "Landing.Prone",
+     "type": "state",
+     "time": 0.65,
+     "duration": 0.516667,
+     "frame": 39,
+     "durationFrames": 31,
+     "sourceFrame": 39,
+     "sourceDurationFrames": 31,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Prone",
+      "properties": {
+       "TagName": "Landing.Prone"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx7ht20c",
      "name": "HandsAndKnees",
      "type": "notify",
      "time": 0.7,
@@ -1083,15 +1357,18 @@
      "sourceFrame": 42,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hands and knees"
+      "label": "Hands and knees",
+      "properties": {
+       "Label": "Hands and knees"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvt8c1v3",
+     "id": "ntfmx9nx7hv20d",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.133333,
@@ -1101,7 +1378,7 @@
      "sourceFrame": 68,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Greco Series",
       "entry": "Arm Throw Right Fail",
@@ -1110,7 +1387,18 @@
       "winnerRole": "opponent",
       "next": "Neutral",
       "endsOn": "TOP (A bottom)",
-      "technique": "ArmSpin"
+      "technique": "ArmSpin",
+      "properties": {
+       "Series": "Greco Series",
+       "Entry": "Arm Throw Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Neutral",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "ArmSpin",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1139,7 +1427,19 @@
     "mat": 3
    },
    "retimed": false,
-   "sourceSeconds": 1.2333
+   "sourceSeconds": 1.2333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "noSlam"
+    ],
+    "checks": {
+     "noSlam": true
+    },
+    "why": "a lift or throw: under control only (NCAA 5.6.1, 5.6.3)"
+   }
   }
  }
 }

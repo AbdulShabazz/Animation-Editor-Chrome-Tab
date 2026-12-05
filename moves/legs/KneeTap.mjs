@@ -7,6 +7,8 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, FALL_B2, CLIMB_A, OA, OB, NA, NB } from '../../tools/poses_base.mjs';
 import { W, toW } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { tieStart } from '../_start.mjs';   // the start: the hands on the elbows let go where they are held, from rest (2026-12-04)
 
 const ta = toW(TA), tb = toW(TB);
 const AL0 = [-29, 12], AR0 = [-71, -26], BL0 = [29, -12], BR0 = [71, 26];       // tie feet
@@ -15,9 +17,9 @@ const under = O('upperarm_r', [4, 6, -4], { name: 'Left arm under the right arm'
 const over = O('upperarm_l', [0, 6, -6], { name: 'Right arm over the left arm' });
 const onShoulder = O('upperarm_l', [0, 4, 8], { name: 'Right hand on the shoulder' }), pushR = O('upperarm_r', [0, -2, 8], { name: 'Left hand on the right shoulder' });
 
-export default move({
+export default liftToes(move({
   id: 'KneeTap', name: 'Knee tap', side: 'R', from: 'TIE', to: 'TOP', failTo: 'NEUTRAL', actor: 'A',
-  setup: [
+  setup: tieStart([
     [0, TA, TB],
     // snap on the collar: B's head is jerked down and he answers by posting back up into the tie
     [4, W({ ...ta, at: [-50, -6, 76], pitch: 37, spine: 23, head: -28, whL: [-2, 8, 112] }), null, { ease: 'out' }],
@@ -27,7 +29,7 @@ export default move({
     // boundary: level change, lead foot stepped outside, head under the right arm, collar hand dropped to the knee line
     [10, W({ at: [-26, 28, 58], yaw: -6, pitch: 54, spine: 10, head: -40, hyaw: -8, wfL: AL, wfR: AR0, fpR: -30, hL: under, whR: [16, -20, 50] }),
          W({ ...tb, at: [50, 6, 77], pitch: 33, spine: 19, head: -22, hL: [36, 14, 76] }), { easeA: 'in' }],
-  ],
+  ]),
   success: [
     // the knee is blocked; B's weight is tipped over the trapped leg and the free foot leaves the mat
     [14, W({ at: [-18, 26, 60], yaw: -10, pitch: 46, spine: 12, stw: -10, head: -30, wfL: AL, wfR: [-66, -22, 18], fpR: -50, hL: under, hR: tap }),
@@ -59,4 +61,4 @@ export default move({
     [38, NA, NB, { ease: 'out' }],
   ],
   marks: { success: [[14, 'Knee blocked'], [34, 'Mat']], defense: [[15, 'Sprawl']] },
-});
+}));

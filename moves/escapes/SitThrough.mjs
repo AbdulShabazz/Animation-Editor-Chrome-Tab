@@ -7,6 +7,7 @@
 import { move, O } from '../../tools/dsl.mjs';
 import { NA, NB } from '../../tools/poses_base.mjs';
 import { W, A0, B0, BOT_A, RIDE_B, FLAT_A, RIDE_FLAT_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const WAIST = O('spine_01', [-8, 13, -8]), ELBOW = O('upperarm_l', [-4, -2, -14]);
 
@@ -49,11 +50,13 @@ const A_FLAT1 = W(A0, { base: [-22, 2], pel: [0, 0, 18], pitch: 86, twist: -12, 
   wfL: [40, -6, 12], wfR: [46, 22, 12], fpL: -85, fpR: -85, kL: [0.1, 0.3, -1], kR: [0.1, -0.3, -1] });
 const B_SPRAWL = W(RIDE_FLAT_B, { base: [0, -18], pel: [0, 0, 38], pitch: 78, hR: O('spine_01', [-4, 4, 12], { name: 'Right arm over the hips' }) });
 
-export default move({
+export default liftToes(move({
   id: 'SitThrough', name: 'Sit through', side: 'R', from: 'TOP (A bottom)', to: 'NEUTRAL', failTo: 'BROKEN (A bottom)', actor: 'A',
   setup: [
     [0, BOT_A, RIDE_B],
-    [4, A_TRIPOD, B_LOAD, { easeA: 'out' }],
+    // (start, 2026-12-04: A starts slower from rest and makes it up by this key; written 'out', the stepping foot and
+    // its knee left frame 0 at up to 10 cm a frame)
+    [4, A_TRIPOD, B_LOAD, { easeA: [0.55, 0, 0.65, 1] }],
     [8, A_THREAD0, B_LOAD2],
     [11, A_THREAD, B_OVER],
   ],
@@ -71,4 +74,4 @@ export default move({
     [32, FLAT_A, RIDE_FLAT_B, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[16, 'Hip heist'], [28, 'Facing']], defense: [[16, 'Weight on the hips'], [22, 'Flattened']] },
-});
+}), { except: ['A.L'] });

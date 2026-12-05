@@ -33,6 +33,7 @@ const B0 = D(KB, { head: -22, hyaw: 14, hL: [22, 12, 31], eL: OUT_L, hR: [36, -2
 
 export default move({
   id: 'DoubleArmBar', name: 'Double arm bar', from: 'BROKEN', to: 'ARMBAR_DOUBLE', failTo: 'BROKEN', actor: 'A',
+  start: { B: false },   // (start, 2026-12-04) B keeps the written start: eased, the heels' 5 cm spread on frames 1-3 counts as a step on the female rig
   calm: { keep: [29, 45] },   // A's right foot is planted beside the head before the sprawl (one step each, 2026-12-03); B's far arm out to the side (45)
   setup: [
     [0, KA, KB],

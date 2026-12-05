@@ -56,6 +56,27 @@
    "track": "Windows"
   },
   {
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0.45,
+   "duration": 1,
+   "track": "Cues_ThrowStart"
+  },
+  {
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.45,
+   "duration": 1,
+   "track": "Cues_ThrowLift"
+  },
+  {
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.45,
+   "duration": 1,
+   "track": "Cues_ThrowAmplitude"
+  },
+  {
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.8,
@@ -75,6 +96,13 @@
    "time": 0.9,
    "duration": 0,
    "track": "Events"
+  },
+  {
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 1.45,
+   "duration": 0.516667,
+   "track": "Cues_Landing"
   },
   {
    "name": "Mat",
@@ -312,7 +340,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvjvx1ra",
+     "id": "ntfmx9nwxfz205",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -322,15 +350,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 48,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvjw31rd",
+     "id": "ntfmx9nwxg6208",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -340,19 +371,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 48,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "InsideTrip"
+      "technique": "InsideTrip",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "InsideTrip"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvjw71rf",
+     "id": "ntfmx9nwxhc20e",
      "name": "Pull",
      "type": "notify",
      "time": 0.233333,
@@ -362,15 +400,18 @@
      "sourceFrame": 14,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Pull"
+      "label": "Pull",
+      "properties": {
+       "Label": "Pull"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvjw51re",
+     "id": "ntfmx9nwxg8209",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.316667,
@@ -380,19 +421,89 @@
      "sourceFrame": 19,
      "sourceDurationFrames": 29,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "InsideTrip"
+      "technique": "InsideTrip",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "InsideTrip"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvjvz1rb",
+     "id": "ntfmx9nwxh020a",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 0.45,
+     "duration": 1,
+     "frame": 27,
+     "durationFrames": 60,
+     "sourceFrame": 27,
+     "sourceDurationFrames": 60,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwxh320b",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0.45,
+     "duration": 1,
+     "frame": 27,
+     "durationFrames": 60,
+     "sourceFrame": 27,
+     "sourceDurationFrames": 60,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwxh620c",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.45,
+     "duration": 1,
+     "frame": 27,
+     "durationFrames": 60,
+     "sourceFrame": 27,
+     "sourceDurationFrames": 60,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwxg1206",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.8,
@@ -402,15 +513,18 @@
      "sourceFrame": 48,
      "sourceDurationFrames": 80,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvjw11rc",
+     "id": "ntfmx9nwxg4207",
      "name": "Branch",
      "type": "notify",
      "time": 0.8,
@@ -420,16 +534,19 @@
      "sourceFrame": 48,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "InsideTrip",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvjw91rg",
+     "id": "ntfmx9nwxhe20f",
      "name": "Break",
      "type": "notify",
      "time": 0.9,
@@ -439,15 +556,39 @@
      "sourceFrame": 54,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Break"
+      "label": "Break",
+      "properties": {
+       "Label": "Break"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvjwb1rh",
+     "id": "ntfmx9nwxh920d",
+     "name": "Landing.Prone",
+     "type": "state",
+     "time": 1.45,
+     "duration": 0.516667,
+     "frame": 87,
+     "durationFrames": 31,
+     "sourceFrame": 87,
+     "sourceDurationFrames": 31,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Prone",
+      "properties": {
+       "TagName": "Landing.Prone"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwxhg20g",
      "name": "Mat",
      "type": "notify",
      "time": 1.466667,
@@ -457,15 +598,18 @@
      "sourceFrame": 88,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Mat"
+      "label": "Mat",
+      "properties": {
+       "Label": "Mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvjwd1ri",
+     "id": "ntfmx9nwxhi20h",
      "name": "Control",
      "type": "notify",
      "time": 1.7,
@@ -475,15 +619,18 @@
      "sourceFrame": 102,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvjwe1rj",
+     "id": "ntfmx9nwxhm20i",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2.033333,
@@ -493,7 +640,7 @@
      "sourceFrame": 122,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Greco Series",
       "entry": "Left Inside Trip Fail",
@@ -502,7 +649,18 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "TOP (A bottom)",
-      "technique": "InsideTrip"
+      "technique": "InsideTrip",
+      "properties": {
+       "Series": "Greco Series",
+       "Entry": "Left Inside Trip Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Top / Down",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "InsideTrip",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -527,11 +685,24 @@
     }
    },
    "validation": {
-    "intersect": 14,
+    "intersect": 15,
     "mat": 4
    },
    "retimed": false,
-   "sourceSeconds": 2.1333
+   "sourceSeconds": 2.1333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "controlledTrip"
+    ],
+    "checks": {
+     "controlledTrip": true
+    },
+    "why": "a trip: controlled only (NCAA 5.3)",
+    "review": "UWW Greco-Roman forbids tripping and the active use of the legs; TODO.md 2.6 lists the body lock inside trip and the foot sweep as legal in all three rulesets, so the trips stay on until the designer rules"
+   }
   },
   "Male": {
    "files": {
@@ -746,7 +917,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvrhm1pf",
+     "id": "ntfmx9nx5gf1s3",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -756,15 +927,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 48,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvrhs1pi",
+     "id": "ntfmx9nx5gm1s6",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -774,19 +948,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 48,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "InsideTrip"
+      "technique": "InsideTrip",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "InsideTrip"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvrhw1pk",
+     "id": "ntfmx9nx5hn1sc",
      "name": "Pull",
      "type": "notify",
      "time": 0.233333,
@@ -796,15 +977,18 @@
      "sourceFrame": 14,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Pull"
+      "label": "Pull",
+      "properties": {
+       "Label": "Pull"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvrhu1pj",
+     "id": "ntfmx9nx5go1s7",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.316667,
@@ -814,19 +998,89 @@
      "sourceFrame": 19,
      "sourceDurationFrames": 29,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "InsideTrip"
+      "technique": "InsideTrip",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "InsideTrip"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvrho1pg",
+     "id": "ntfmx9nx5he1s8",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 0.45,
+     "duration": 1,
+     "frame": 27,
+     "durationFrames": 60,
+     "sourceFrame": 27,
+     "sourceDurationFrames": 60,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx5hh1s9",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0.45,
+     "duration": 1,
+     "frame": 27,
+     "durationFrames": 60,
+     "sourceFrame": 27,
+     "sourceDurationFrames": 60,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx5hj1sa",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.45,
+     "duration": 1,
+     "frame": 27,
+     "durationFrames": 60,
+     "sourceFrame": 27,
+     "sourceDurationFrames": 60,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx5gi1s4",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.8,
@@ -836,15 +1090,18 @@
      "sourceFrame": 48,
      "sourceDurationFrames": 80,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvrhq1ph",
+     "id": "ntfmx9nx5gk1s5",
      "name": "Branch",
      "type": "notify",
      "time": 0.8,
@@ -854,16 +1111,19 @@
      "sourceFrame": 48,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "InsideTrip",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvrhy1pl",
+     "id": "ntfmx9nx5hp1sd",
      "name": "Break",
      "type": "notify",
      "time": 0.9,
@@ -873,15 +1133,39 @@
      "sourceFrame": 54,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Break"
+      "label": "Break",
+      "properties": {
+       "Label": "Break"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvri01pm",
+     "id": "ntfmx9nx5hl1sb",
+     "name": "Landing.Prone",
+     "type": "state",
+     "time": 1.45,
+     "duration": 0.516667,
+     "frame": 87,
+     "durationFrames": 31,
+     "sourceFrame": 87,
+     "sourceDurationFrames": 31,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Prone",
+      "properties": {
+       "TagName": "Landing.Prone"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx5hs1se",
      "name": "Mat",
      "type": "notify",
      "time": 1.466667,
@@ -891,15 +1175,18 @@
      "sourceFrame": 88,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Mat"
+      "label": "Mat",
+      "properties": {
+       "Label": "Mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvri21pn",
+     "id": "ntfmx9nx5hu1sf",
      "name": "Control",
      "type": "notify",
      "time": 1.7,
@@ -909,15 +1196,18 @@
      "sourceFrame": 102,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvri41po",
+     "id": "ntfmx9nx5hw1sg",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2.033333,
@@ -927,7 +1217,7 @@
      "sourceFrame": 122,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Greco Series",
       "entry": "Left Inside Trip Fail",
@@ -936,7 +1226,18 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "TOP (A bottom)",
-      "technique": "InsideTrip"
+      "technique": "InsideTrip",
+      "properties": {
+       "Series": "Greco Series",
+       "Entry": "Left Inside Trip Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Top / Down",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "InsideTrip",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -965,7 +1266,20 @@
     "mat": 4
    },
    "retimed": false,
-   "sourceSeconds": 2.1333
+   "sourceSeconds": 2.1333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "controlledTrip"
+    ],
+    "checks": {
+     "controlledTrip": true
+    },
+    "why": "a trip: controlled only (NCAA 5.3)",
+    "review": "UWW Greco-Roman forbids tripping and the active use of the legs; TODO.md 2.6 lists the body lock inside trip and the foot sweep as legal in all three rulesets, so the trips stay on until the designer rules"
+   }
   }
  }
 }

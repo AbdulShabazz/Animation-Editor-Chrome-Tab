@@ -56,8 +56,11 @@ function athlete({ mark, yaw, feet, start, headFirst, d = 0 }) {
   add(152 + d, stance(fake), 'inout');
   // recover: the lead foot comes back onto its mark and he stands up
   add(162 + d, { ...stance(), L: pt(16, 13, 22, 4), h: 80, pitch: 16, spine: 14, head: -16 }, 'inout');
-  add(170 + d, turned, 'out');                                      // the foot is back on its mark; the pivot back follows
-  if (177 + d < LAST) { keys.push([177 + d, start, 'inout']); keys.push([LAST, start]); } else keys.push([LAST, start, 'inout']);
+  // the foot is back on its mark; the pivot back follows and ends 2 frames or more before the last frame, so that the clip
+  // ends still (2026-12-04: B, whose drills come late, pivoted back over the last 4 frames)
+  const tEnd = Math.min(177 + d, LAST - 2), tTurn = Math.min(170 + d, tEnd - 4);
+  add(tTurn, turned, 'out');
+  keys.push([tEnd, start, 'inout']); keys.push([LAST, start]);
   keys.sort((x, y) => x[0] - y[0]);
   return keys;
 }

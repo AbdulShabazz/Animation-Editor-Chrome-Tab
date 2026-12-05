@@ -1,0 +1,1554 @@
+{
+ "generator": "Motion Editor 1.2 / tools/branch.mjs export",
+ "fps": 60,
+ "rootMotion": false,
+ "convention": "Actor roots are static: A at X=-70 facing +X, B at X=+70 facing -X (Unreal axes, cm). A performs the technique. Files are relative to this folder. \"clips\" names every clip once; \"entries\" names every folder of the branch, and the same clip can serve several entries. \"gameOriginals\" are the clips that were in the game, \"solo\" those of them with one wrestler. A clip of \"clips\" with solo: true (the neutral cues) has one wrestler too: files.A is <clip>.fbx and there is no B.",
+ "counts": {
+  "total": 847,
+  "png": 341,
+  "existing": 342,
+  "new": 505,
+  "missing": 0,
+  "exported": 2,
+  "mismatch": 44,
+  "winnerNotOnTop": 0
+ },
+ "clips": [
+  {
+   "clip": "T_StalemateLoopNeutral",
+   "technique": "StalemateLoopNeutral",
+   "title": "Stalemate loop, neutral: hand fighting, a short circle, reset",
+   "family": "br_flow",
+   "sex": "Male",
+   "side": null,
+   "mirrored": false,
+   "kind": "single",
+   "actor": "A",
+   "from": "NEUTRAL",
+   "to": "NEUTRAL",
+   "series": "Match Flow",
+   "entry": "Tie Loop Neutral",
+   "next": "Neutral",
+   "path": "Match Flow/Tie Loop Neutral",
+   "origin": "new",
+   "files": {
+    "A": "Match Flow/Tie Loop Neutral/Male/T_StalemateLoopNeutral_A.fbx",
+    "B": "Match Flow/Tie Loop Neutral/Male/T_StalemateLoopNeutral_B.fbx",
+    "notifies": "Match Flow/Tie Loop Neutral/Male/T_StalemateLoopNeutral.notifies.json",
+    "project": "Match Flow/Tie Loop Neutral/Male/T_StalemateLoopNeutral.motion.json"
+   },
+   "fps": 60,
+   "frames": 151,
+   "duration": 2.5,
+   "boundaryFrame": null,
+   "boundaryTime": null,
+   "phases": [
+    {
+     "name": "Setup",
+     "startFrame": 0,
+     "endFrame": 150,
+     "startTime": 0,
+     "endTime": 2.5
+    }
+   ],
+   "markers": [
+    {
+     "name": "LoopStart",
+     "kind": "event",
+     "frame": 0,
+     "sourceFrame": 0,
+     "time": 0
+    },
+    {
+     "name": "Hand fight",
+     "kind": "event",
+     "frame": 10,
+     "sourceFrame": 10,
+     "time": 0.1667
+    },
+    {
+     "name": "Circle",
+     "kind": "event",
+     "frame": 24,
+     "sourceFrame": 24,
+     "time": 0.4
+    },
+    {
+     "name": "Hand fight",
+     "kind": "event",
+     "frame": 66,
+     "sourceFrame": 66,
+     "time": 1.1
+    },
+    {
+     "name": "Circle back",
+     "kind": "event",
+     "frame": 94,
+     "sourceFrame": 94,
+     "time": 1.5667
+    },
+    {
+     "name": "Reset",
+     "kind": "event",
+     "frame": 130,
+     "sourceFrame": 130,
+     "time": 2.1667
+    }
+   ],
+   "contacts": [
+    {
+     "name": "Left hand on the wrist",
+     "curveName": "hand_l_Left_hand_on_the_wrist",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "hand_r",
+     "startFrame": 12,
+     "endFrame": 14,
+     "startTime": 0.2,
+     "endTime": 0.2333,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on the wrist",
+     "curveName": "hand_r_Right_hand_on_the_wrist",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "hand_l",
+     "startFrame": 68,
+     "endFrame": 70,
+     "startTime": 1.1333,
+     "endTime": 1.1667,
+     "easeInFrames": 2,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    }
+   ],
+   "notifies": [
+    {
+     "id": "ntfmx9jqdd7g",
+     "name": "BranchWindow_A",
+     "type": "state",
+     "time": 0,
+     "duration": 2.4,
+     "frame": 0,
+     "durationFrames": 144,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 144,
+     "track": "Windows",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+     "payload": {
+      "window": "continuation",
+      "wrestler": "A",
+      "role": "performer",
+      "closes": "Window end",
+      "next": "Neutral",
+      "technique": "StalemateLoopNeutral",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "continuation",
+       "Closes": "Window end",
+       "Next": "Neutral",
+       "Technique": "StalemateLoopNeutral"
+      }
+     },
+     "char": "A",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx9jqddah",
+     "name": "BranchWindow_B",
+     "type": "state",
+     "time": 0,
+     "duration": 2.4,
+     "frame": 0,
+     "durationFrames": 144,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 144,
+     "track": "Windows",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+     "payload": {
+      "window": "continuation",
+      "wrestler": "B",
+      "role": "opponent",
+      "closes": "Window end",
+      "next": "Neutral",
+      "technique": "StalemateLoopNeutral",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "continuation",
+       "Closes": "Window end",
+       "Next": "Neutral",
+       "Technique": "StalemateLoopNeutral"
+      }
+     },
+     "char": "B",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx9jqdddi",
+     "name": "LoopStart",
+     "type": "notify",
+     "time": 0,
+     "duration": 0,
+     "frame": 0,
+     "durationFrames": 0,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "LoopStart",
+      "properties": {
+       "Label": "LoopStart"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqddlj",
+     "name": "HandFight",
+     "type": "notify",
+     "time": 0.166667,
+     "duration": 0,
+     "frame": 10,
+     "durationFrames": 0,
+     "sourceFrame": 10,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Hand fight",
+      "properties": {
+       "Label": "Hand fight"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqddpk",
+     "name": "Circle",
+     "type": "notify",
+     "time": 0.4,
+     "duration": 0,
+     "frame": 24,
+     "durationFrames": 0,
+     "sourceFrame": 24,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Circle",
+      "properties": {
+       "Label": "Circle"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqddsl",
+     "name": "HandFight2",
+     "type": "notify",
+     "time": 1.1,
+     "duration": 0,
+     "frame": 66,
+     "durationFrames": 0,
+     "sourceFrame": 66,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Hand fight",
+      "properties": {
+       "Label": "Hand fight"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqddwm",
+     "name": "CircleBack",
+     "type": "notify",
+     "time": 1.566667,
+     "duration": 0,
+     "frame": 94,
+     "durationFrames": 0,
+     "sourceFrame": 94,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Circle back",
+      "properties": {
+       "Label": "Circle back"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqddzn",
+     "name": "Reset",
+     "type": "notify",
+     "time": 2.166667,
+     "duration": 0,
+     "frame": 130,
+     "durationFrames": 0,
+     "sourceFrame": 130,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Reset",
+      "properties": {
+       "Label": "Reset"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqde3o",
+     "name": "Outcome_Done",
+     "type": "notify",
+     "time": 2.4,
+     "duration": 0,
+     "frame": 144,
+     "durationFrames": 0,
+     "sourceFrame": 144,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+     "payload": {
+      "series": "Match Flow",
+      "entry": "Tie Loop Neutral",
+      "result": "Done",
+      "winner": "none",
+      "winnerRole": "none",
+      "next": "Neutral",
+      "endsOn": "NEUTRAL",
+      "technique": "StalemateLoopNeutral",
+      "properties": {
+       "Series": "Match Flow",
+       "Entry": "Tie Loop Neutral",
+       "Result": "Done",
+       "Winner": "none",
+       "WinnerRole": "none",
+       "Next": "Neutral",
+       "EndsOn": "NEUTRAL",
+       "Technique": "StalemateLoopNeutral",
+       "NotifyName": "Outcome_Done"
+      }
+     },
+     "char": null,
+     "color": "#f59e0b"
+    }
+   ],
+   "start": {
+    "A": {
+     "location": [
+      -70,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "B": {
+     "location": [
+      70,
+      0,
+      0
+     ],
+     "yaw": -180
+    }
+   },
+   "validation": {},
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
+  },
+  {
+   "clip": "T_StalemateLoopNeutral",
+   "technique": "StalemateLoopNeutral",
+   "title": "Stalemate loop, neutral: hand fighting, a short circle, reset",
+   "family": "br_flow",
+   "sex": "Female",
+   "side": null,
+   "mirrored": false,
+   "kind": "single",
+   "actor": "A",
+   "from": "NEUTRAL",
+   "to": "NEUTRAL",
+   "series": "Match Flow",
+   "entry": "Tie Loop Neutral",
+   "next": "Neutral",
+   "path": "Match Flow/Tie Loop Neutral",
+   "origin": "new",
+   "files": {
+    "A": "Match Flow/Tie Loop Neutral/Female/T_StalemateLoopNeutral_A.fbx",
+    "B": "Match Flow/Tie Loop Neutral/Female/T_StalemateLoopNeutral_B.fbx",
+    "notifies": "Match Flow/Tie Loop Neutral/Female/T_StalemateLoopNeutral.notifies.json",
+    "project": "Match Flow/Tie Loop Neutral/Female/T_StalemateLoopNeutral.motion.json"
+   },
+   "fps": 60,
+   "frames": 151,
+   "duration": 2.5,
+   "boundaryFrame": null,
+   "boundaryTime": null,
+   "phases": [
+    {
+     "name": "Setup",
+     "startFrame": 0,
+     "endFrame": 150,
+     "startTime": 0,
+     "endTime": 2.5
+    }
+   ],
+   "markers": [
+    {
+     "name": "LoopStart",
+     "kind": "event",
+     "frame": 0,
+     "sourceFrame": 0,
+     "time": 0
+    },
+    {
+     "name": "Hand fight",
+     "kind": "event",
+     "frame": 10,
+     "sourceFrame": 10,
+     "time": 0.1667
+    },
+    {
+     "name": "Circle",
+     "kind": "event",
+     "frame": 24,
+     "sourceFrame": 24,
+     "time": 0.4
+    },
+    {
+     "name": "Hand fight",
+     "kind": "event",
+     "frame": 66,
+     "sourceFrame": 66,
+     "time": 1.1
+    },
+    {
+     "name": "Circle back",
+     "kind": "event",
+     "frame": 94,
+     "sourceFrame": 94,
+     "time": 1.5667
+    },
+    {
+     "name": "Reset",
+     "kind": "event",
+     "frame": 130,
+     "sourceFrame": 130,
+     "time": 2.1667
+    }
+   ],
+   "contacts": [
+    {
+     "name": "Left hand on the wrist",
+     "curveName": "hand_l_Left_hand_on_the_wrist",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "hand_r",
+     "startFrame": 12,
+     "endFrame": 14,
+     "startTime": 0.2,
+     "endTime": 0.2333,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on the wrist",
+     "curveName": "hand_r_Right_hand_on_the_wrist",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "hand_l",
+     "startFrame": 68,
+     "endFrame": 70,
+     "startTime": 1.1333,
+     "endTime": 1.1667,
+     "easeInFrames": 2,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    }
+   ],
+   "notifies": [
+    {
+     "id": "ntfmx9jqdlhg",
+     "name": "BranchWindow_A",
+     "type": "state",
+     "time": 0,
+     "duration": 2.4,
+     "frame": 0,
+     "durationFrames": 144,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 144,
+     "track": "Windows",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+     "payload": {
+      "window": "continuation",
+      "wrestler": "A",
+      "role": "performer",
+      "closes": "Window end",
+      "next": "Neutral",
+      "technique": "StalemateLoopNeutral",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "continuation",
+       "Closes": "Window end",
+       "Next": "Neutral",
+       "Technique": "StalemateLoopNeutral"
+      }
+     },
+     "char": "A",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx9jqdllh",
+     "name": "BranchWindow_B",
+     "type": "state",
+     "time": 0,
+     "duration": 2.4,
+     "frame": 0,
+     "durationFrames": 144,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 144,
+     "track": "Windows",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+     "payload": {
+      "window": "continuation",
+      "wrestler": "B",
+      "role": "opponent",
+      "closes": "Window end",
+      "next": "Neutral",
+      "technique": "StalemateLoopNeutral",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "continuation",
+       "Closes": "Window end",
+       "Next": "Neutral",
+       "Technique": "StalemateLoopNeutral"
+      }
+     },
+     "char": "B",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx9jqdlni",
+     "name": "LoopStart",
+     "type": "notify",
+     "time": 0,
+     "duration": 0,
+     "frame": 0,
+     "durationFrames": 0,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "LoopStart",
+      "properties": {
+       "Label": "LoopStart"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdlvj",
+     "name": "HandFight",
+     "type": "notify",
+     "time": 0.166667,
+     "duration": 0,
+     "frame": 10,
+     "durationFrames": 0,
+     "sourceFrame": 10,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Hand fight",
+      "properties": {
+       "Label": "Hand fight"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdlyk",
+     "name": "Circle",
+     "type": "notify",
+     "time": 0.4,
+     "duration": 0,
+     "frame": 24,
+     "durationFrames": 0,
+     "sourceFrame": 24,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Circle",
+      "properties": {
+       "Label": "Circle"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdm1l",
+     "name": "HandFight2",
+     "type": "notify",
+     "time": 1.1,
+     "duration": 0,
+     "frame": 66,
+     "durationFrames": 0,
+     "sourceFrame": 66,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Hand fight",
+      "properties": {
+       "Label": "Hand fight"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdm4m",
+     "name": "CircleBack",
+     "type": "notify",
+     "time": 1.566667,
+     "duration": 0,
+     "frame": 94,
+     "durationFrames": 0,
+     "sourceFrame": 94,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Circle back",
+      "properties": {
+       "Label": "Circle back"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdm7n",
+     "name": "Reset",
+     "type": "notify",
+     "time": 2.166667,
+     "duration": 0,
+     "frame": 130,
+     "durationFrames": 0,
+     "sourceFrame": 130,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Reset",
+      "properties": {
+       "Label": "Reset"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdmao",
+     "name": "Outcome_Done",
+     "type": "notify",
+     "time": 2.4,
+     "duration": 0,
+     "frame": 144,
+     "durationFrames": 0,
+     "sourceFrame": 144,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+     "payload": {
+      "series": "Match Flow",
+      "entry": "Tie Loop Neutral",
+      "result": "Done",
+      "winner": "none",
+      "winnerRole": "none",
+      "next": "Neutral",
+      "endsOn": "NEUTRAL",
+      "technique": "StalemateLoopNeutral",
+      "properties": {
+       "Series": "Match Flow",
+       "Entry": "Tie Loop Neutral",
+       "Result": "Done",
+       "Winner": "none",
+       "WinnerRole": "none",
+       "Next": "Neutral",
+       "EndsOn": "NEUTRAL",
+       "Technique": "StalemateLoopNeutral",
+       "NotifyName": "Outcome_Done"
+      }
+     },
+     "char": null,
+     "color": "#f59e0b"
+    }
+   ],
+   "start": {
+    "A": {
+     "location": [
+      -70,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "B": {
+     "location": [
+      70,
+      0,
+      0
+     ],
+     "yaw": -180
+    }
+   },
+   "validation": {},
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
+  },
+  {
+   "clip": "T_StalemateLoopNeutral_Mirror",
+   "technique": "StalemateLoopNeutral",
+   "title": "Stalemate loop, neutral: hand fighting, a short circle, reset",
+   "family": "br_flow",
+   "sex": "Female",
+   "side": null,
+   "mirrored": true,
+   "kind": "single",
+   "actor": "A",
+   "from": "NEUTRAL",
+   "to": "NEUTRAL",
+   "series": "Mirror images",
+   "entry": "Stalemate loop, neutral: hand fighting, a short circle, reset (mirror image)",
+   "next": null,
+   "path": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)",
+   "origin": "new",
+   "files": {
+    "A": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Female/T_StalemateLoopNeutral_Mirror_A.fbx",
+    "B": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Female/T_StalemateLoopNeutral_Mirror_B.fbx",
+    "notifies": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Female/T_StalemateLoopNeutral_Mirror.notifies.json",
+    "project": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Female/T_StalemateLoopNeutral_Mirror.motion.json"
+   },
+   "fps": 60,
+   "frames": 151,
+   "duration": 2.5,
+   "boundaryFrame": null,
+   "boundaryTime": null,
+   "phases": [
+    {
+     "name": "Setup",
+     "startFrame": 0,
+     "endFrame": 150,
+     "startTime": 0,
+     "endTime": 2.5
+    }
+   ],
+   "markers": [
+    {
+     "name": "LoopStart",
+     "kind": "event",
+     "frame": 0,
+     "sourceFrame": 0,
+     "time": 0
+    },
+    {
+     "name": "Hand fight",
+     "kind": "event",
+     "frame": 10,
+     "sourceFrame": 10,
+     "time": 0.1667
+    },
+    {
+     "name": "Circle",
+     "kind": "event",
+     "frame": 24,
+     "sourceFrame": 24,
+     "time": 0.4
+    },
+    {
+     "name": "Hand fight",
+     "kind": "event",
+     "frame": 66,
+     "sourceFrame": 66,
+     "time": 1.1
+    },
+    {
+     "name": "Circle back",
+     "kind": "event",
+     "frame": 94,
+     "sourceFrame": 94,
+     "time": 1.5667
+    },
+    {
+     "name": "Reset",
+     "kind": "event",
+     "frame": 130,
+     "sourceFrame": 130,
+     "time": 2.1667
+    }
+   ],
+   "contacts": [
+    {
+     "name": "Right hand on the wrist",
+     "curveName": "hand_r_Right_hand_on_the_wrist",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "hand_l",
+     "startFrame": 12,
+     "endFrame": 14,
+     "startTime": 0.2,
+     "endTime": 0.2333,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on the wrist",
+     "curveName": "hand_l_Left_hand_on_the_wrist",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_l",
+     "targetCharacter": "A",
+     "targetBone": "hand_r",
+     "startFrame": 68,
+     "endFrame": 70,
+     "startTime": 1.1333,
+     "endTime": 1.1667,
+     "easeInFrames": 2,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    }
+   ],
+   "notifies": [
+    {
+     "id": "ntfmx9jqdirg",
+     "name": "BranchWindow_A",
+     "type": "state",
+     "time": 0,
+     "duration": 2.4,
+     "frame": 0,
+     "durationFrames": 144,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 144,
+     "track": "Windows",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+     "payload": {
+      "window": "continuation",
+      "wrestler": "A",
+      "role": "performer",
+      "closes": "Window end",
+      "next": "",
+      "technique": "StalemateLoopNeutral",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "continuation",
+       "Closes": "Window end",
+       "Next": "",
+       "Technique": "StalemateLoopNeutral"
+      }
+     },
+     "char": "A",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx9jqdivh",
+     "name": "BranchWindow_B",
+     "type": "state",
+     "time": 0,
+     "duration": 2.4,
+     "frame": 0,
+     "durationFrames": 144,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 144,
+     "track": "Windows",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+     "payload": {
+      "window": "continuation",
+      "wrestler": "B",
+      "role": "opponent",
+      "closes": "Window end",
+      "next": "",
+      "technique": "StalemateLoopNeutral",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "continuation",
+       "Closes": "Window end",
+       "Next": "",
+       "Technique": "StalemateLoopNeutral"
+      }
+     },
+     "char": "B",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx9jqdixi",
+     "name": "LoopStart",
+     "type": "notify",
+     "time": 0,
+     "duration": 0,
+     "frame": 0,
+     "durationFrames": 0,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "LoopStart",
+      "properties": {
+       "Label": "LoopStart"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdj4j",
+     "name": "HandFight",
+     "type": "notify",
+     "time": 0.166667,
+     "duration": 0,
+     "frame": 10,
+     "durationFrames": 0,
+     "sourceFrame": 10,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Hand fight",
+      "properties": {
+       "Label": "Hand fight"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdj7k",
+     "name": "Circle",
+     "type": "notify",
+     "time": 0.4,
+     "duration": 0,
+     "frame": 24,
+     "durationFrames": 0,
+     "sourceFrame": 24,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Circle",
+      "properties": {
+       "Label": "Circle"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdj9l",
+     "name": "HandFight2",
+     "type": "notify",
+     "time": 1.1,
+     "duration": 0,
+     "frame": 66,
+     "durationFrames": 0,
+     "sourceFrame": 66,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Hand fight",
+      "properties": {
+       "Label": "Hand fight"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdjbm",
+     "name": "CircleBack",
+     "type": "notify",
+     "time": 1.566667,
+     "duration": 0,
+     "frame": 94,
+     "durationFrames": 0,
+     "sourceFrame": 94,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Circle back",
+      "properties": {
+       "Label": "Circle back"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdjen",
+     "name": "Reset",
+     "type": "notify",
+     "time": 2.166667,
+     "duration": 0,
+     "frame": 130,
+     "durationFrames": 0,
+     "sourceFrame": 130,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Reset",
+      "properties": {
+       "Label": "Reset"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdjho",
+     "name": "Outcome_Done",
+     "type": "notify",
+     "time": 2.4,
+     "duration": 0,
+     "frame": 144,
+     "durationFrames": 0,
+     "sourceFrame": 144,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+     "payload": {
+      "series": "Mirror images",
+      "entry": "Stalemate loop, neutral: hand fighting, a short circle, reset (mirror image)",
+      "result": "Done",
+      "winner": "none",
+      "winnerRole": "none",
+      "next": "",
+      "endsOn": "NEUTRAL",
+      "technique": "StalemateLoopNeutral",
+      "properties": {
+       "Series": "Mirror images",
+       "Entry": "Stalemate loop, neutral: hand fighting, a short circle, reset (mirror image)",
+       "Result": "Done",
+       "Winner": "none",
+       "WinnerRole": "none",
+       "Next": "",
+       "EndsOn": "NEUTRAL",
+       "Technique": "StalemateLoopNeutral",
+       "NotifyName": "Outcome_Done"
+      }
+     },
+     "char": null,
+     "color": "#f59e0b"
+    }
+   ],
+   "start": {
+    "A": {
+     "location": [
+      -70,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "B": {
+     "location": [
+      70,
+      0,
+      0
+     ],
+     "yaw": 180
+    }
+   },
+   "validation": {},
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
+  },
+  {
+   "clip": "T_StalemateLoopNeutral_Mirror",
+   "technique": "StalemateLoopNeutral",
+   "title": "Stalemate loop, neutral: hand fighting, a short circle, reset",
+   "family": "br_flow",
+   "sex": "Male",
+   "side": null,
+   "mirrored": true,
+   "kind": "single",
+   "actor": "A",
+   "from": "NEUTRAL",
+   "to": "NEUTRAL",
+   "series": "Mirror images",
+   "entry": "Stalemate loop, neutral: hand fighting, a short circle, reset (mirror image)",
+   "next": null,
+   "path": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)",
+   "origin": "new",
+   "files": {
+    "A": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Male/T_StalemateLoopNeutral_Mirror_A.fbx",
+    "B": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Male/T_StalemateLoopNeutral_Mirror_B.fbx",
+    "notifies": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Male/T_StalemateLoopNeutral_Mirror.notifies.json",
+    "project": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Male/T_StalemateLoopNeutral_Mirror.motion.json"
+   },
+   "fps": 60,
+   "frames": 151,
+   "duration": 2.5,
+   "boundaryFrame": null,
+   "boundaryTime": null,
+   "phases": [
+    {
+     "name": "Setup",
+     "startFrame": 0,
+     "endFrame": 150,
+     "startTime": 0,
+     "endTime": 2.5
+    }
+   ],
+   "markers": [
+    {
+     "name": "LoopStart",
+     "kind": "event",
+     "frame": 0,
+     "sourceFrame": 0,
+     "time": 0
+    },
+    {
+     "name": "Hand fight",
+     "kind": "event",
+     "frame": 10,
+     "sourceFrame": 10,
+     "time": 0.1667
+    },
+    {
+     "name": "Circle",
+     "kind": "event",
+     "frame": 24,
+     "sourceFrame": 24,
+     "time": 0.4
+    },
+    {
+     "name": "Hand fight",
+     "kind": "event",
+     "frame": 66,
+     "sourceFrame": 66,
+     "time": 1.1
+    },
+    {
+     "name": "Circle back",
+     "kind": "event",
+     "frame": 94,
+     "sourceFrame": 94,
+     "time": 1.5667
+    },
+    {
+     "name": "Reset",
+     "kind": "event",
+     "frame": 130,
+     "sourceFrame": 130,
+     "time": 2.1667
+    }
+   ],
+   "contacts": [
+    {
+     "name": "Right hand on the wrist",
+     "curveName": "hand_r_Right_hand_on_the_wrist",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "hand_l",
+     "startFrame": 12,
+     "endFrame": 14,
+     "startTime": 0.2,
+     "endTime": 0.2333,
+     "easeInFrames": 10,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on the wrist",
+     "curveName": "hand_l_Left_hand_on_the_wrist",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_l",
+     "targetCharacter": "A",
+     "targetBone": "hand_r",
+     "startFrame": 68,
+     "endFrame": 70,
+     "startTime": 1.1333,
+     "endTime": 1.1667,
+     "easeInFrames": 2,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    }
+   ],
+   "notifies": [
+    {
+     "id": "ntfmx9jqdlpg",
+     "name": "BranchWindow_A",
+     "type": "state",
+     "time": 0,
+     "duration": 2.4,
+     "frame": 0,
+     "durationFrames": 144,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 144,
+     "track": "Windows",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+     "payload": {
+      "window": "continuation",
+      "wrestler": "A",
+      "role": "performer",
+      "closes": "Window end",
+      "next": "",
+      "technique": "StalemateLoopNeutral",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "continuation",
+       "Closes": "Window end",
+       "Next": "",
+       "Technique": "StalemateLoopNeutral"
+      }
+     },
+     "char": "A",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx9jqdluh",
+     "name": "BranchWindow_B",
+     "type": "state",
+     "time": 0,
+     "duration": 2.4,
+     "frame": 0,
+     "durationFrames": 144,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 144,
+     "track": "Windows",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+     "payload": {
+      "window": "continuation",
+      "wrestler": "B",
+      "role": "opponent",
+      "closes": "Window end",
+      "next": "",
+      "technique": "StalemateLoopNeutral",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "continuation",
+       "Closes": "Window end",
+       "Next": "",
+       "Technique": "StalemateLoopNeutral"
+      }
+     },
+     "char": "B",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx9jqdlyi",
+     "name": "LoopStart",
+     "type": "notify",
+     "time": 0,
+     "duration": 0,
+     "frame": 0,
+     "durationFrames": 0,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "LoopStart",
+      "properties": {
+       "Label": "LoopStart"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdm5j",
+     "name": "HandFight",
+     "type": "notify",
+     "time": 0.166667,
+     "duration": 0,
+     "frame": 10,
+     "durationFrames": 0,
+     "sourceFrame": 10,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Hand fight",
+      "properties": {
+       "Label": "Hand fight"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdm8k",
+     "name": "Circle",
+     "type": "notify",
+     "time": 0.4,
+     "duration": 0,
+     "frame": 24,
+     "durationFrames": 0,
+     "sourceFrame": 24,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Circle",
+      "properties": {
+       "Label": "Circle"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdmal",
+     "name": "HandFight2",
+     "type": "notify",
+     "time": 1.1,
+     "duration": 0,
+     "frame": 66,
+     "durationFrames": 0,
+     "sourceFrame": 66,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Hand fight",
+      "properties": {
+       "Label": "Hand fight"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdmfm",
+     "name": "CircleBack",
+     "type": "notify",
+     "time": 1.566667,
+     "duration": 0,
+     "frame": 94,
+     "durationFrames": 0,
+     "sourceFrame": 94,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Circle back",
+      "properties": {
+       "Label": "Circle back"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdmkn",
+     "name": "Reset",
+     "type": "notify",
+     "time": 2.166667,
+     "duration": 0,
+     "frame": 130,
+     "durationFrames": 0,
+     "sourceFrame": 130,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Reset",
+      "properties": {
+       "Label": "Reset"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9jqdmno",
+     "name": "Outcome_Done",
+     "type": "notify",
+     "time": 2.4,
+     "duration": 0,
+     "frame": 144,
+     "durationFrames": 0,
+     "sourceFrame": 144,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+     "payload": {
+      "series": "Mirror images",
+      "entry": "Stalemate loop, neutral: hand fighting, a short circle, reset (mirror image)",
+      "result": "Done",
+      "winner": "none",
+      "winnerRole": "none",
+      "next": "",
+      "endsOn": "NEUTRAL",
+      "technique": "StalemateLoopNeutral",
+      "properties": {
+       "Series": "Mirror images",
+       "Entry": "Stalemate loop, neutral: hand fighting, a short circle, reset (mirror image)",
+       "Result": "Done",
+       "Winner": "none",
+       "WinnerRole": "none",
+       "Next": "",
+       "EndsOn": "NEUTRAL",
+       "Technique": "StalemateLoopNeutral",
+       "NotifyName": "Outcome_Done"
+      }
+     },
+     "char": null,
+     "color": "#f59e0b"
+    }
+   ],
+   "start": {
+    "A": {
+     "location": [
+      -70,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "B": {
+     "location": [
+      70,
+      0,
+      0
+     ],
+     "yaw": 180
+    }
+   },
+   "validation": {},
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
+  }
+ ],
+ "entries": [
+  {
+   "series": "Match Flow",
+   "entry": "Tie Loop Neutral",
+   "next": "Neutral",
+   "path": "Match Flow/Tie Loop Neutral",
+   "clip": "T_StalemateLoopNeutral",
+   "sex": "Male",
+   "inPng": false,
+   "origin": "new",
+   "files": {
+    "A": "Match Flow/Tie Loop Neutral/Male/T_StalemateLoopNeutral_A.fbx",
+    "B": "Match Flow/Tie Loop Neutral/Male/T_StalemateLoopNeutral_B.fbx",
+    "notifies": "Match Flow/Tie Loop Neutral/Male/T_StalemateLoopNeutral.notifies.json",
+    "project": "Match Flow/Tie Loop Neutral/Male/T_StalemateLoopNeutral.motion.json"
+   }
+  },
+  {
+   "series": "Match Flow",
+   "entry": "Tie Loop Neutral",
+   "next": "Neutral",
+   "path": "Match Flow/Tie Loop Neutral",
+   "clip": "T_StalemateLoopNeutral",
+   "sex": "Female",
+   "inPng": false,
+   "origin": "new",
+   "files": {
+    "A": "Match Flow/Tie Loop Neutral/Female/T_StalemateLoopNeutral_A.fbx",
+    "B": "Match Flow/Tie Loop Neutral/Female/T_StalemateLoopNeutral_B.fbx",
+    "notifies": "Match Flow/Tie Loop Neutral/Female/T_StalemateLoopNeutral.notifies.json",
+    "project": "Match Flow/Tie Loop Neutral/Female/T_StalemateLoopNeutral.motion.json"
+   }
+  },
+  {
+   "series": "Mirror images",
+   "entry": "Stalemate loop, neutral: hand fighting, a short circle, reset (mirror image)",
+   "next": null,
+   "path": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)",
+   "clip": "T_StalemateLoopNeutral_Mirror",
+   "sex": "Female",
+   "inPng": false,
+   "origin": "new",
+   "files": {
+    "A": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Female/T_StalemateLoopNeutral_Mirror_A.fbx",
+    "B": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Female/T_StalemateLoopNeutral_Mirror_B.fbx",
+    "notifies": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Female/T_StalemateLoopNeutral_Mirror.notifies.json",
+    "project": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Female/T_StalemateLoopNeutral_Mirror.motion.json"
+   }
+  },
+  {
+   "series": "Mirror images",
+   "entry": "Stalemate loop, neutral: hand fighting, a short circle, reset (mirror image)",
+   "next": null,
+   "path": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)",
+   "clip": "T_StalemateLoopNeutral_Mirror",
+   "sex": "Male",
+   "inPng": false,
+   "origin": "new",
+   "files": {
+    "A": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Male/T_StalemateLoopNeutral_Mirror_A.fbx",
+    "B": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Male/T_StalemateLoopNeutral_Mirror_B.fbx",
+    "notifies": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Male/T_StalemateLoopNeutral_Mirror.notifies.json",
+    "project": "Mirror images/Stalemate loop, neutral hand fighting, a short circle, reset/Stalemate loop, neutral hand fighting, a short circle, reset (mirror image)/Male/T_StalemateLoopNeutral_Mirror.motion.json"
+   }
+  }
+ ],
+ "gameOriginals": [],
+ "solo": []
+}

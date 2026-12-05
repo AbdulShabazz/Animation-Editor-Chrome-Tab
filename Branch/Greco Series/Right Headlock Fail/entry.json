@@ -179,11 +179,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_r",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -365,7 +365,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvj8q1nr",
+     "id": "ntfmx9nwwsq1wa",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -375,15 +375,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvj901nu",
+     "id": "ntfmx9nwwsy1wd",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -393,19 +396,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "HeadAndArm"
+      "technique": "HeadAndArm",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HeadAndArm"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvj931nv",
+     "id": "ntfmx9nwwt01we",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -415,19 +425,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 16,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "HeadAndArm"
+      "technique": "HeadAndArm",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HeadAndArm"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvj8t1ns",
+     "id": "ntfmx9nwwst1wb",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.433333,
@@ -437,15 +454,18 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvj8w1nt",
+     "id": "ntfmx9nwwsw1wc",
      "name": "Branch",
      "type": "notify",
      "time": 0.433333,
@@ -455,16 +475,19 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "HeadAndArm",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvj961nw",
+     "id": "ntfmx9nwwt31wf",
      "name": "LevelChange",
      "type": "notify",
      "time": 0.566667,
@@ -474,15 +497,18 @@
      "sourceFrame": 34,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Level change"
+      "label": "Level change",
+      "properties": {
+       "Label": "Level change"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvj9a1nx",
+     "id": "ntfmx9nwwt51wg",
      "name": "Behind",
      "type": "notify",
      "time": 0.733333,
@@ -492,15 +518,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Behind"
+      "label": "Behind",
+      "properties": {
+       "Label": "Behind"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvj9c1ny",
+     "id": "ntfmx9nwwt81wh",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.066667,
@@ -510,7 +539,7 @@
      "sourceFrame": 64,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Greco Series",
       "entry": "Right Headlock Fail",
@@ -519,7 +548,18 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "REAR (A held)",
-      "technique": "HeadAndArm"
+      "technique": "HeadAndArm",
+      "properties": {
+       "Series": "Greco Series",
+       "Entry": "Right Headlock Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Top / Down",
+       "EndsOn": "REAR (A held)",
+       "Technique": "HeadAndArm",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -544,10 +584,26 @@
     }
    },
    "validation": {
-    "intersect": 12
+    "intersect": 14
    },
    "retimed": false,
-   "sourceSeconds": 1.1667
+   "sourceSeconds": 1.1667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "noSlam",
+     "headlockWithArm",
+     "noChoke"
+    ],
+    "checks": {
+     "noSlam": true,
+     "headlockWithArm": true,
+     "noChoke": true
+    },
+    "why": "a lift or throw: under control only (NCAA 5.6.1, 5.6.3); a headlock: with the arm only (NCAA 5.6.1); no pressure on the throat (NCAA 5.6.1)"
+   }
   },
   "Male": {
    "files": {
@@ -643,11 +699,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_r",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -829,7 +885,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvqj01nc",
+     "id": "ntfmx9nx4md1px",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -839,15 +895,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvqj51nf",
+     "id": "ntfmx9nx4mi1q0",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -857,19 +916,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "HeadAndArm"
+      "technique": "HeadAndArm",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HeadAndArm"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvqj71ng",
+     "id": "ntfmx9nx4mk1q1",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -879,19 +945,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 16,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "HeadAndArm"
+      "technique": "HeadAndArm",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HeadAndArm"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvqj21nd",
+     "id": "ntfmx9nx4mf1py",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.433333,
@@ -901,15 +974,18 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvqj31ne",
+     "id": "ntfmx9nx4mg1pz",
      "name": "Branch",
      "type": "notify",
      "time": 0.433333,
@@ -919,16 +995,19 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "HeadAndArm",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvqj91nh",
+     "id": "ntfmx9nx4mm1q2",
      "name": "LevelChange",
      "type": "notify",
      "time": 0.566667,
@@ -938,15 +1017,18 @@
      "sourceFrame": 34,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Level change"
+      "label": "Level change",
+      "properties": {
+       "Label": "Level change"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvqja1ni",
+     "id": "ntfmx9nx4mo1q3",
      "name": "Behind",
      "type": "notify",
      "time": 0.733333,
@@ -956,15 +1038,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Behind"
+      "label": "Behind",
+      "properties": {
+       "Label": "Behind"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvqjc1nj",
+     "id": "ntfmx9nx4mp1q4",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.066667,
@@ -974,7 +1059,7 @@
      "sourceFrame": 64,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Greco Series",
       "entry": "Right Headlock Fail",
@@ -983,7 +1068,18 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "REAR (A held)",
-      "technique": "HeadAndArm"
+      "technique": "HeadAndArm",
+      "properties": {
+       "Series": "Greco Series",
+       "Entry": "Right Headlock Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Top / Down",
+       "EndsOn": "REAR (A held)",
+       "Technique": "HeadAndArm",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1008,10 +1104,26 @@
     }
    },
    "validation": {
-    "intersect": 9
+    "intersect": 10
    },
    "retimed": false,
-   "sourceSeconds": 1.1667
+   "sourceSeconds": 1.1667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "noSlam",
+     "headlockWithArm",
+     "noChoke"
+    ],
+    "checks": {
+     "noSlam": true,
+     "headlockWithArm": true,
+     "noChoke": true
+    },
+    "why": "a lift or throw: under control only (NCAA 5.6.1, 5.6.3); a headlock: with the arm only (NCAA 5.6.1); no pressure on the throat (NCAA 5.6.1)"
+   }
   }
  }
 }

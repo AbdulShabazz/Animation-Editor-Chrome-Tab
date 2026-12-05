@@ -1,10 +1,10 @@
 // T_KneeTap_L_S · 60 fps · 97 frames (1.600 s) · from T_KneeTap_L_S.motion.json
-// Decompiled by mscript 1.0. Vectors (forward, left, up) in cm in each wrestler's own frame;
+// Decompiled by mscript 1.1. Vectors (forward, left, up) in cm in each wrestler's own frame;
 // angles (pitch, yaw, roll) in degrees; time in ms (a block per key frame). The language: tools/MSCRIPT.md.
 clip('T_KneeTap_L_S', { fps: 60, rig: 'Male' })
 // ---- 0 ms · f0
-notify('Phase_Setup', { track: 'Phases', ms: 333, payload: { phase: 'Setup' } })
-notify('BranchWindow_A', { track: 'Windows', ms: 333, char: 'A', payload: { window: 'branch', wrestler: 'A', role: 'performer', closes: 'Branch', technique: 'KneeTap' } })
+notify('Phase_Setup', { track: 'Phases', ms: 333, payload: { phase: 'Setup', properties: { Phase: 'Setup' } }, class: '/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C' })
+notify('BranchWindow_A', { track: 'Windows', ms: 333, char: 'A', payload: { window: 'branch', wrestler: 'A', role: 'performer', closes: 'Branch', technique: 'KneeTap', properties: { Wrestler: 'A', Kind: 'branch', Closes: 'Branch', Next: '', Technique: 'KneeTap' } }, class: '/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C' })
 A.pose(TIE, { mirror: true })
 B.pose(TIE, { mirror: true })
 A.hand_r.snapTo(B.elbow_l, { name: 'Right hand on lowerarm r', ref: 'lowerarm_r', offset: [0, 0, 1], blend: [0, 133] })
@@ -16,7 +16,7 @@ A.hand_r.release()
 B.hand_r.release()
 delay(100) // ---- 133 ms · f8
 A.hand_l.release()
-notify('BranchWindow_B', { track: 'Windows', ms: 200, char: 'B', payload: { window: 'branch', wrestler: 'B', role: 'opponent', closes: 'Branch', technique: 'KneeTap' } })
+notify('BranchWindow_B', { track: 'Windows', ms: 200, char: 'B', payload: { window: 'branch', wrestler: 'B', role: 'opponent', closes: 'Branch', technique: 'KneeTap', properties: { Wrestler: 'B', Kind: 'branch', Closes: 'Branch', Next: '', Technique: 'KneeTap' } }, class: '/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C' })
 A.pelvis.to(20.485, 6, -15.648, { ease: 'out' }) + A.pelvis.rot(37, 0, 0, { ease: 'out' })
   + A.torso.rot(23, 0, 0, { ease: 'out' }) + A.head.rot(-28, 0, 0, { ease: 'out' })
   + A.hand_l.to(83.307, -9.8, 115.395, { ease: 'out' }) + A.elbow_l.swivel(157.62, { ease: 'out' })
@@ -43,8 +43,8 @@ B.pelvis.to(20.485, 7, -13.648) + B.pelvis.rot(32, 0, 0) + B.torso.rot(18, 0, 0)
 delay(66) // ---- 333 ms · f20
 B.hand_l.release()
 mark('Follow-through', { kind: 'branch' })
-notify('Phase_FollowThrough', { track: 'Phases', ms: 1267, payload: { phase: 'FollowThrough' } })
-notify('Branch', { track: 'Flow', payload: { technique: 'KneeTap', label: 'Follow-through' } })
+notify('Phase_FollowThrough', { track: 'Phases', ms: 1267, payload: { phase: 'FollowThrough', properties: { Phase: 'FollowThrough' } }, class: '/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C' })
+notify('Branch', { track: 'Flow', payload: { technique: 'KneeTap', label: 'Follow-through', properties: { Label: 'Follow-through' } }, class: '/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C' })
 A.pelvis.to(44.485, -28, -33.648, { ease: 'in' }) + A.pelvis.rot(54, 6, 0, { ease: 'in' })
   + A.torso.rot(10, 0, 0, { ease: 'in' }) + A.head.rot(-40, 8, 0, { ease: 'in' })
   + A.hand_l.to(86.002, 20.003, 50, { ease: 'in' }) + A.elbow_l.swivel(22.11, { ease: 'in' })
@@ -65,11 +65,11 @@ A.pelvis.to(47.45, -29.668, -34.141) + A.pelvis.rot(53.321, 7.105, 0) + A.torso.
   + A.foot_l.yaw(19.105) + A.foot_l.roll(37.384) + A.knee_l.swivel(-14.625)
   + A.foot_r.to(68.978, -38.815, 13.428) + A.foot_r.yaw(-4.895) + A.knee_r.swivel(26.152)
   + A.hold(shoulder_l.shrug, wrist_l.rot, shoulder_r.shrug, wrist_r.rot, foot_r.roll)
-B.pelvis.to(19.811, 5.207, -16.213) + B.pelvis.rot(28.779, -0.395, 1.839) + B.torso.rot(20.624, 0, 0)
-  + B.head.rot(-18.87, 0, 0) + B.hand_l.to(53.679, 30.851, 89.7) + B.elbow_l.swivel(69.447)
-  + B.hand_r.to(53.524, -11.181, 79.625) + B.elbow_r.swivel(25.439) + B.foot_l.to(-1.01, 25.563, 14.988)
-  + B.foot_l.yaw(11.312) + B.knee_l.swivel(5.393) + B.foot_r.to(39.294, -12.519, 15.044)
-  + B.foot_r.yaw(-12.688) + B.knee_r.swivel(9.507)
+B.pelvis.to(19.752, 5.148, -16.292) + B.pelvis.rot(28.91, -0.31, 1.839) + B.torso.rot(20.566, 0, 0)
+  + B.head.rot(-18.955, 0, 0) + B.hand_l.to(53.518, 31.234, 89.484) + B.elbow_l.swivel(70.048)
+  + B.hand_r.to(53.463, -11.036, 79.808) + B.elbow_r.swivel(25.281) + B.foot_l.to(-1.01, 25.563, 14.988)
+  + B.foot_l.yaw(11.397) + B.knee_l.swivel(5.364) + B.foot_r.to(39.294, -12.519, 15.044)
+  + B.foot_r.yaw(-12.603) + B.knee_r.swivel(9.441)
   + B.hold(shoulder_l.shrug, wrist_l.rot, shoulder_r.shrug, wrist_r.rot, foot_l.roll, foot_r.roll)
 delay(33) // ---- 400 ms · f24
 B.pelvis.rot(13.002, -3.143, 6.709)
@@ -77,7 +77,7 @@ delay(33) // ---- 433 ms · f26
 B.pelvis.rot(6.612, -4.613, 9.012)
 delay(34) // ---- 467 ms · f28
 mark('Knee blocked')
-notify('KneeBlocked', { track: 'Events', payload: { label: 'Knee blocked' } })
+notify('KneeBlocked', { track: 'Events', payload: { label: 'Knee blocked', properties: { Label: 'Knee blocked' } }, class: '/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C' })
 A.pelvis.to(52.485, -26, -31.648, { ease: 'out' }) + A.pelvis.rot(46, 10, 0, { ease: 'out' })
   + A.torso.rot(12, 10, 0, { ease: 'out' }) + A.head.rot(-30, 0, 0, { ease: 'out' })
   + A.hand_l.to(92.12, 25.342, 58.388, { ease: 'out' }) + A.elbow_l.swivel(23.36, { ease: 'out' })
@@ -129,8 +129,8 @@ delay(34) // ---- 867 ms · f52
 A.hand_l.release()
 A.pelvis.to(74.485, -22, -41.648) + A.pelvis.rot(56, 14, 0) + A.torso.rot(10, 0, 0) + A.head.rot(-36, 0, 0)
   + A.hand_l.to(97.66, 34.932, 62.097) + A.elbow_l.swivel(14.68) + A.hand_r.to(136.824, -5.025, 52.479)
-  + A.elbow_r.swivel(45.43) + A.foot_l.to(29.335, -9.248, 8.315) + A.foot_l.yaw(26) + A.foot_l.roll(35)
-  + A.knee_l.swivel(-4.78) + A.foot_r.to(86.001, -40.001, 14) + A.foot_r.yaw(2) + A.knee_r.swivel(5.67)
+  + A.elbow_r.swivel(45.43) + A.foot_l.to(20.217, -28.793, 8.044) + A.foot_l.yaw(26) + A.foot_l.roll(40)
+  + A.knee_l.swivel(2.98) + A.foot_r.to(78.004, -45.994, 14) + A.foot_r.yaw(2) + A.knee_r.swivel(-2.39)
   + A.hold(shoulder_l.shrug, wrist_l.rot, shoulder_r.shrug, wrist_r.rot, foot_r.roll)
 B.pelvis.to(8.485, -8, -51.648, { ease: 'in' }) + B.pelvis.rot(-46, -12, 0)
   + B.torso.rot(34, 0, 0, { ease: 'in' }) + B.head.rot(20, 0, 0, { ease: 'in' })
@@ -161,16 +161,15 @@ delay(33) // ---- 1100 ms · f66
 B.pelvis.rot(15.634, -185.422, 64.462)
 delay(33) // ---- 1133 ms · f68
 mark('Mat')
-notify('Mat', { track: 'Events', payload: { label: 'Mat' } })
+notify('Mat', { track: 'Events', payload: { label: 'Mat', properties: { Label: 'Mat' } }, class: '/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C' })
 A.pelvis.to(64.485, -16, -45.648, { ease: 'out' }) + A.pelvis.rot(68, 8, 0, { ease: 'out' })
   + A.torso.rot(14, 0, 0, { ease: 'out' }) + A.hand_l.to(111.161, 0.581, 31.148, { ease: 'out' })
   + A.elbow_l.swivel(30.69, { ease: 'out' }) + A.hand_r.to(111.161, -15.419, 31.148, { ease: 'out' })
-  + A.elbow_r.swivel(29.42, { ease: 'out' }) + A.foot_l.to(4.114, -19.734, 7.731, { ease: 'out' })
-  + A.foot_l.yaw(20, { ease: 'out' }) + A.foot_l.roll(70, { ease: 'out' })
-  + A.knee_l.swivel(1.91, { ease: 'out' }) + A.foot_r.to(36.649, -43.75, 7.832, { ease: 'out' })
-  + A.foot_r.yaw(-4, { ease: 'out' }) + A.foot_r.roll(50, { ease: 'out' })
-  + A.knee_r.swivel(-9.49, { ease: 'out' })
-  + A.hold(head.rot, shoulder_l.shrug, wrist_l.rot, shoulder_r.shrug, wrist_r.rot, { ease: 'out' })
+  + A.elbow_r.swivel(29.42, { ease: 'out' }) + A.foot_l.to(11.797, -30.766, 7.222, { ease: 'out' })
+  + A.foot_l.yaw(20, { ease: 'out' }) + A.foot_l.roll(75, { ease: 'out' })
+  + A.knee_l.swivel(-14.1, { ease: 'out' }) + A.foot_r.to(77.083, -47.657, 14, { ease: 'out' })
+  + A.foot_r.yaw(-11, { ease: 'out' }) + A.knee_r.swivel(-39.17, { ease: 'out' })
+  + A.hold(head.rot, shoulder_l.shrug, wrist_l.rot, shoulder_r.shrug, wrist_r.rot, foot_r.roll, { ease: 'out' })
 B.pelvis.to(30.485, 0, -67.648, { ease: 'out' }) + B.pelvis.rot(17.903, -189.065, 62.569)
   + B.torso.rot(12, 0, 0, { ease: 'out' }) + B.head.rot(0, 0, 0, { ease: 'out' })
   + B.hand_l.to(10, 50, 22, { ease: 'out' }) + B.elbow_l.swivel(22.66, { ease: 'out' })
@@ -199,21 +198,21 @@ B.pelvis.rot(77.515, -161.311, 27.476)
 delay(34) // ---- 1367 ms · f82
 A.pelvis.to(64.485, -20, -41.648) + A.pelvis.rot(66, 14, 0) + A.torso.rot(20, 0, 0) + A.head.rot(-38, 0, 0)
   + A.hand_l.to(108.086, 13, 27.047) + A.elbow_l.swivel(27.64) + A.hand_r.to(141.647, -22.025, 26.012)
-  + A.elbow_r.swivel(29.86) + A.foot_l.to(12.508, -32.434, 7.222) + A.foot_l.yaw(26) + A.foot_l.roll(75)
-  + A.knee_l.swivel(-17.28) + A.foot_r.to(77.079, -47.657, 14) + A.foot_r.yaw(-11) + A.foot_r.roll(0)
-  + A.knee_r.swivel(-26.43) + A.hold(shoulder_l.shrug, wrist_l.rot, shoulder_r.shrug, wrist_r.rot)
+  + A.elbow_r.swivel(29.86) + A.foot_l.to(12.508, -32.434, 7.222) + A.foot_l.yaw(26) + A.knee_l.swivel(-17.28)
+  + A.foot_r.to(77.079, -47.657, 14) + A.knee_r.swivel(-26.43)
+  + A.hold(shoulder_l.shrug, wrist_l.rot, shoulder_r.shrug, wrist_r.rot, foot_l.roll, foot_r.yaw, foot_r.roll)
 B.pelvis.to(48.485, 0, -55.648) + B.pelvis.rot(88, -180, 0) + B.torso.rot(-2, 0, 0) + B.head.rot(-30, 0, 0)
   + B.hand_l.to(-10, -24, 8) + B.elbow_l.swivel(22.7) + B.hand_r.to(-8, 26, 8) + B.elbow_r.swivel(21.59)
   + B.foot_l.to(100.97, -12.393, 7.222) + B.foot_l.yaw(192) + B.foot_l.roll(75) + B.knee_l.swivel(4.51)
   + B.foot_r.to(100.97, 12.393, 7.222) + B.foot_r.yaw(168) + B.foot_r.roll(75) + B.knee_r.swivel(4.51)
   + B.hold(shoulder_l.shrug, wrist_l.rot, shoulder_r.shrug, wrist_r.rot)
-A.hand_r.snapTo(B.shoulder_r, { name: 'Right hand on upperarm l', ref: 'upperarm_l', offset: [4, 2, -14], blend: [167, 133] })
-A.hand_l.snapTo(B.spine_01, { offset: [8, -13, -8], blend: [167, 133] })
+A.hand_r.snapTo(B.shoulder_r, { name: 'Right hand on upperarm l', ref: 'upperarm_l', offset: [4, 2, -14], blend: [167, 133], id: 'gripmx7xv7yzm5' })
+A.hand_l.snapTo(B.spine_01, { offset: [8, -13, -8], blend: [167, 133], id: 'gripmx7xv7yzm6' })
 delay(33) // ---- 1400 ms · f84
 A.hand_r.release()
 A.hand_l.release()
 delay(100) // ---- 1500 ms · f90
-notify('Outcome_Success', { track: 'Flow', payload: { series: 'Single Leg Series', entry: 'Knee Tap Left Success', result: 'Success', winner: 'A', winnerRole: 'performer', next: 'Top / Down', endsOn: 'TOP', technique: 'KneeTap' } })
+notify('Outcome_Success', { track: 'Flow', payload: { series: 'Single Leg Series', entry: 'Knee Tap Left Success', result: 'Success', winner: 'A', winnerRole: 'performer', next: 'Top / Down', endsOn: 'TOP', technique: 'KneeTap', properties: { Series: 'Single Leg Series', Entry: 'Knee Tap Left Success', Result: 'Success', Winner: 'A', WinnerRole: 'performer', Next: 'Top / Down', EndsOn: 'TOP', Technique: 'KneeTap', NotifyName: 'Outcome_Success' } }, class: '/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C' })
 delay(100) // ---- 1600 ms · f96
 A.pose(TOP, { mirror: true, ease: 'out' })
 B.pelvis.to(48.485, 0, -45.648, { ease: 'out' }) + B.pelvis.rot(84, -180, 0, { ease: 'out' })
@@ -221,8 +220,8 @@ B.pelvis.to(48.485, 0, -45.648, { ease: 'out' }) + B.pelvis.rot(84, -180, 0, { e
   + B.hand_r.to(-14, 22, 8, { ease: 'out' }) + B.elbow_r.swivel(26.07, { ease: 'out' })
   + B.knee_l.swivel(5.17, { ease: 'out' }) + B.knee_r.swivel(5.17, { ease: 'out' })
   + B.hold(torso.rot, head.rot, shoulder_l.shrug, wrist_l.rot, shoulder_r.shrug, wrist_r.rot, foot_l.to, foot_l.yaw, foot_l.roll, foot_r.to, foot_r.yaw, foot_r.roll, { ease: 'out' })
-A.hand_r.snapTo(B.shoulder_r, { name: 'Right hand on upperarm l', ref: 'upperarm_l', offset: [4, 2, -14], blend: [167, 133] })
-A.hand_l.snapTo(B.spine_01, { offset: [8, -13, -8], blend: [167, 133] })
+A.hand_r.snapTo(B.shoulder_r, { name: 'Right hand on upperarm l', ref: 'upperarm_l', offset: [4, 2, -14], blend: [167, 133], id: 'gripmx7xv7yzm7' })
+A.hand_l.snapTo(B.spine_01, { offset: [8, -13, -8], blend: [167, 133], id: 'gripmx7xv7yzm8' })
 A.hand_r.release()
 A.hand_l.release()
 end()
@@ -231,24 +230,24 @@ end()
 extras({
   base: { B: { 'root.yaw': -180 } },
   ids: {
-    markers: ['mmx50x6bnac', 'mmx50x6bnad', 'mmx50x6bnae'],
-    notifies: ['ntfmx50x6coaf', 'ntfmx50x6cxai', 'ntfmx50x6d0aj', 'ntfmx50x6crag', 'ntfmx50x6ctah', 'ntfmx50x6d4ak', 'ntfmx50x6d6al', 'ntfmx50x6d9am'],
+    markers: { 'Follow-through': 'mmx7xv7yzm9', 'Knee blocked': 'mmx7xv7yzma', Mat: 'mmx7xv7yzmb' },
+    notifies: { Phase_Setup: 'ntfmx7xv7zlmc', BranchWindow_A: 'ntfmx7xv7zrmf', BranchWindow_B: 'ntfmx7xv7ztmg', Phase_FollowThrough: 'ntfmx7xv7znmd', Branch: 'ntfmx7xv7zpme', KneeBlocked: 'ntfmx7xv7zvmh', Mat: 'ntfmx7xv7zxmi', Outcome_Success: 'ntfmx7xv7zzmj' },
   },
   contacts: [
-    { sig: 'A.hand_r>B.lowerarm_l|lowerarm_r|[0,1,0]', id: 'gripmx50x6bn9x', off: [0.837, 0.323, 0.442], rot: [0, 0, 0, 1] },
-    { sig: 'A.hand_l>B.neck|neck_01|[1.8,5,8.8]', id: 'gripmx50x6bn9y', off: [1.8, -3.194, -9.604], rot: [0, 0, 0, 1] },
-    { sig: 'B.hand_r>A.lowerarm_l|lowerarm_r|[0,1,0]', id: 'gripmx50x6bn9z', off: [0.837, 0.323, 0.442], rot: [0, 0, 0, 1] },
-    { sig: 'B.hand_l>A.neck|neck_01|[-1.8,5,-8.8]', id: 'gripmx50x6bna0', off: [1.8, -3.194, -9.604], rot: [0, 0, 0, 1] },
-    { sig: 'A.hand_r>B.upperarm_l|upperarm_r|[6,-4,4]', id: 'gripmx50x6bna1', off: [-5.233, 0.844, -6.317], rot: [0, 0, 0, 1] },
-    { sig: 'A.hand_l>B.calf_r|calf_l|[-4,10,0]', id: 'gripmx50x6bna2', off: [-1.013, 10.713, -0.464], rot: [0, 0, 0, 1] },
-    { sig: 'B.hand_l>A.upperarm_r|upperarm_l|[4,8,0]', id: 'gripmx50x6bna3', off: [-0.372, -3.934, -8.024], rot: [0, 0, 0, 1] },
-    { sig: 'A.hand_r>B.pelvis|spine_01|[12,6,0]', id: 'gripmx50x6bna4', off: [11.738, 14.011, 3.818], rot: [0, 0, 0, 1] },
-    { sig: 'B.hand_r>A.head|head|[-5,5,3]', id: 'gripmx50x6bna5', off: [4.126, 6.39, 1.068], rot: [0, 0, 0, 1] },
-    { sig: 'A.hand_r>B.pelvis|spine_01|[8,4,0]', id: 'gripmx50x6bna6', off: [0.083, 16.992, 1.204], rot: [0, 0, 0, 1] },
-    { sig: 'A.hand_l>B.pelvis|spine_01|[-8,4,0]', id: 'gripmx50x6bna7', off: [6.674, 2.611, -1.194], rot: [0, 0, 0, 1] },
-    { sig: 'A.hand_r>B.upperarm_r|upperarm_l|[2,-14,4]', id: 'gripmx50x6bna8', off: [-4.213, -11.202, 8.53], rot: [0, 0, 0, 1] },
-    { sig: 'A.hand_l>B.pelvis|spine_01|[-13,-8,8]', id: 'gripmx50x6bna9', off: [13, 15.764, 9.509], rot: [0, 0, 0, 1] },
-    { sig: 'A.hand_r>B.upperarm_r|upperarm_l|[2,-14,4]', id: 'gripmx50x6bnaa', off: [-6.096, -13.366, 0.451], rot: [0, 0, 0, 1] },
-    { sig: 'A.hand_l>B.pelvis|spine_01|[-13,-8,8]', id: 'gripmx50x6bnab', off: [13, 15.168, 10.027], rot: [0, 0, 0, 1] },
+    { sig: 'A.hand_r>B.lowerarm_l|lowerarm_r|[0,1,0]', id: 'gripmx7xv7yzlu', off: [0.837, 0.323, 0.442], rot: [0, 0, 0, 1] },
+    { sig: 'A.hand_l>B.neck|neck_01|[1.8,5,8.8]', id: 'gripmx7xv7yzlv', off: [1.8, -3.194, -9.604], rot: [0, 0, 0, 1] },
+    { sig: 'B.hand_r>A.lowerarm_l|lowerarm_r|[0,1,0]', id: 'gripmx7xv7yzlw', off: [0.837, 0.323, 0.442], rot: [0, 0, 0, 1] },
+    { sig: 'B.hand_l>A.neck|neck_01|[-1.8,5,-8.8]', id: 'gripmx7xv7yzlx', off: [1.8, -3.194, -9.604], rot: [0, 0, 0, 1] },
+    { sig: 'A.hand_r>B.upperarm_l|upperarm_r|[6,-4,4]', id: 'gripmx7xv7yzly', off: [-5.233, 0.844, -6.317], rot: [0, 0, 0, 1] },
+    { sig: 'A.hand_l>B.calf_r|calf_l|[-4,10,0]', id: 'gripmx7xv7yzlz', off: [-1.013, 10.713, -0.464], rot: [0, 0, 0, 1] },
+    { sig: 'B.hand_l>A.upperarm_r|upperarm_l|[4,8,0]', id: 'gripmx7xv7yzm0', off: [-0.372, -3.934, -8.024], rot: [0, 0, 0, 1] },
+    { sig: 'A.hand_r>B.pelvis|spine_01|[12,6,0]', id: 'gripmx7xv7yzm1', off: [11.738, 14.011, 3.818], rot: [0, 0, 0, 1] },
+    { sig: 'B.hand_r>A.head|head|[-5,5,3]', id: 'gripmx7xv7yzm2', off: [4.126, 6.39, 1.068], rot: [0, 0, 0, 1] },
+    { sig: 'A.hand_r>B.pelvis|spine_01|[8,4,0]', id: 'gripmx7xv7yzm3', off: [0.083, 16.992, 1.204], rot: [0, 0, 0, 1] },
+    { sig: 'A.hand_l>B.pelvis|spine_01|[-8,4,0]', id: 'gripmx7xv7yzm4', off: [6.674, 2.611, -1.194], rot: [0, 0, 0, 1] },
+    { sig: 'A.hand_r>B.upperarm_r|upperarm_l|[2,-14,4]', id: 'gripmx7xv7yzm5', off: [-4.213, -11.202, 8.53], rot: [0, 0, 0, 1] },
+    { sig: 'A.hand_l>B.pelvis|spine_01|[-13,-8,8]', id: 'gripmx7xv7yzm6', off: [13, 15.764, 9.509], rot: [0, 0, 0, 1] },
+    { sig: 'A.hand_r>B.upperarm_r|upperarm_l|[2,-14,4]', id: 'gripmx7xv7yzm7', off: [-6.096, -13.366, 0.451], rot: [0, 0, 0, 1] },
+    { sig: 'A.hand_l>B.pelvis|spine_01|[-13,-8,8]', id: 'gripmx7xv7yzm8', off: [13, 15.168, 10.027], rot: [0, 0, 0, 1] },
   ],
 })

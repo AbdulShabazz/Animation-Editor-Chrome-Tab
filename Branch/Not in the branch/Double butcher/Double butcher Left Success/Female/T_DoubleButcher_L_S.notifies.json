@@ -29,11 +29,16 @@
   "Phases",
   "Windows",
   "Flow",
-  "Events"
+  "Events",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing",
+  "Count"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvzak2o4",
+   "id": "ntfmx9o6sfi3s",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +48,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 28,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvzat2o7",
+   "id": "ntfmx9o6sfp3v",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +69,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 28,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "DoubleButcher"
+    "technique": "DoubleButcher",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "DoubleButcher"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvzaw2o8",
+   "id": "ntfmx9o6sfs3w",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.183333,
@@ -83,19 +98,26 @@
    "sourceFrame": 11,
    "sourceDurationFrames": 17,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "DoubleButcher"
+    "technique": "DoubleButcher",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "DoubleButcher"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvzan2o5",
+   "id": "ntfmx9o6sfk3t",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.466667,
@@ -105,15 +127,18 @@
    "sourceFrame": 28,
    "sourceDurationFrames": 80,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvzaq2o6",
+   "id": "ntfmx9o6sfn3u",
    "name": "Branch",
    "type": "notify",
    "time": 0.466667,
@@ -123,16 +148,19 @@
    "sourceFrame": 28,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "DoubleButcher",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvzaz2o9",
+   "id": "ntfmx9o6sgs43",
    "name": "WristAcross",
    "type": "notify",
    "time": 0.6,
@@ -142,15 +170,18 @@
    "sourceFrame": 36,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Wrist across"
+    "label": "Wrist across",
+    "properties": {
+     "Label": "Wrist across"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvzb32oa",
+   "id": "ntfmx9o6sgu44",
    "name": "Stack",
    "type": "notify",
    "time": 0.9,
@@ -160,15 +191,126 @@
    "sourceFrame": 54,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Stack"
+    "label": "Stack",
+    "properties": {
+     "Label": "Stack"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvzb52ob",
+   "id": "ntfmx9o6sgg3z",
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.95,
+   "duration": 0.1,
+   "frame": 57,
+   "durationFrames": 6,
+   "sourceFrame": 57,
+   "sourceDurationFrames": 6,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.ParTerre",
+    "properties": {
+     "TagName": "Throw.Start.ParTerre"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9o6sgj40",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.95,
+   "duration": 0.1,
+   "frame": 57,
+   "durationFrames": 6,
+   "sourceFrame": 57,
+   "sourceDurationFrames": 6,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9o6sgl41",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.95,
+   "duration": 0.1,
+   "frame": 57,
+   "durationFrames": 6,
+   "sourceFrame": 57,
+   "sourceDurationFrames": 6,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9o6sgp42",
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 1.05,
+   "duration": 0.75,
+   "frame": 63,
+   "durationFrames": 45,
+   "sourceFrame": 63,
+   "sourceDurationFrames": 45,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Danger",
+    "properties": {
+     "TagName": "Landing.Danger"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9o6sga3x",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.183333,
+   "duration": 0.616667,
+   "frame": 71,
+   "durationFrames": 37,
+   "sourceFrame": 71,
+   "sourceDurationFrames": 37,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9o6sgx45",
    "name": "Back",
    "type": "notify",
    "time": 1.233333,
@@ -178,15 +320,42 @@
    "sourceFrame": 74,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Back"
+    "label": "Back",
+    "properties": {
+     "Label": "Back"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvzb92oc",
+   "id": "ntfmx9o6sgd3y",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 1.6,
+   "duration": 0.2,
+   "frame": 96,
+   "durationFrames": 12,
+   "sourceFrame": 96,
+   "sourceDurationFrames": 12,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "B",
+    "properties": {
+     "Count": "down",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9o6sgz46",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 1.7,
@@ -196,7 +365,7 @@
    "sourceFrame": 102,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Not in the branch",
     "entry": "Double butcher Left Success",
@@ -205,7 +374,18 @@
     "winnerRole": "performer",
     "next": "",
     "endsOn": "NEARFALL",
-    "technique": "DoubleButcher"
+    "technique": "DoubleButcher",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Double butcher Left Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "",
+     "EndsOn": "NEARFALL",
+     "Technique": "DoubleButcher",
+     "NotifyName": "Outcome_Success"
+    }
    },
    "char": null,
    "color": "#f59e0b"

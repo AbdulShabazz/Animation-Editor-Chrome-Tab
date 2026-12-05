@@ -28,12 +28,16 @@
  "tracks": [
   "Phases",
   "Windows",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
   "Events",
+  "Cues_Landing",
   "Flow"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvwyg230",
+   "id": "ntfmx9nxao425v",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +47,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 52,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvwyp233",
+   "id": "ntfmx9nxaoe25y",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +68,89 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 52,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "SnapdownDoubleScrap"
+    "technique": "SnapdownDoubleScrap",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SnapdownDoubleScrap"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvwyu235",
+   "id": "ntfmx9nxapm260",
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0.1,
+   "duration": 0.633333,
+   "frame": 6,
+   "durationFrames": 38,
+   "sourceFrame": 6,
+   "sourceDurationFrames": 38,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.Standing",
+    "properties": {
+     "TagName": "Throw.Start.Standing"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxapq261",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.1,
+   "duration": 0.633333,
+   "frame": 6,
+   "durationFrames": 38,
+   "sourceFrame": 6,
+   "sourceDurationFrames": 38,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxaps262",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.1,
+   "duration": 0.633333,
+   "frame": 6,
+   "durationFrames": 38,
+   "sourceFrame": 6,
+   "sourceDurationFrames": 38,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxaq1264",
    "name": "Snap",
    "type": "notify",
    "time": 0.2,
@@ -83,15 +160,18 @@
    "sourceFrame": 12,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Snap"
+    "label": "Snap",
+    "properties": {
+     "Label": "Snap"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvwys234",
+   "id": "ntfmx9nxaoh25z",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.35,
@@ -101,19 +181,26 @@
    "sourceFrame": 21,
    "sourceDurationFrames": 31,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "SnapdownDoubleScrap"
+    "technique": "SnapdownDoubleScrap",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SnapdownDoubleScrap"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvwyx236",
+   "id": "ntfmx9nxaq4265",
    "name": "HalfSprawl",
    "type": "notify",
    "time": 0.666667,
@@ -123,15 +210,39 @@
    "sourceFrame": 40,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Half sprawl"
+    "label": "Half sprawl",
+    "properties": {
+     "Label": "Half sprawl"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvwyj231",
+   "id": "ntfmx9nxapw263",
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 0.733333,
+   "duration": 0.516667,
+   "frame": 44,
+   "durationFrames": 31,
+   "sourceFrame": 44,
+   "sourceDurationFrames": 31,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Prone",
+    "properties": {
+     "TagName": "Landing.Prone"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxao725w",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.866667,
@@ -141,15 +252,18 @@
    "sourceFrame": 52,
    "sourceDurationFrames": 102,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvwym232",
+   "id": "ntfmx9nxaob25x",
    "name": "Branch",
    "type": "notify",
    "time": 0.866667,
@@ -159,16 +273,19 @@
    "sourceFrame": 52,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "SnapdownDoubleScrap",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvwz0237",
+   "id": "ntfmx9nxaq7266",
    "name": "LimpLeg",
    "type": "notify",
    "time": 0.966667,
@@ -178,15 +295,18 @@
    "sourceFrame": 58,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Limp leg"
+    "label": "Limp leg",
+    "properties": {
+     "Label": "Limp leg"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvwz3238",
+   "id": "ntfmx9nxaqc267",
    "name": "Mat",
    "type": "notify",
    "time": 1.233333,
@@ -196,15 +316,18 @@
    "sourceFrame": 74,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Mat"
+    "label": "Mat",
+    "properties": {
+     "Label": "Mat"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvwz6239",
+   "id": "ntfmx9nxaqf268",
    "name": "Spin",
    "type": "notify",
    "time": 1.4,
@@ -214,15 +337,18 @@
    "sourceFrame": 84,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Spin"
+    "label": "Spin",
+    "properties": {
+     "Label": "Spin"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvwza23a",
+   "id": "ntfmx9nxaqi269",
    "name": "Control",
    "type": "notify",
    "time": 2.133333,
@@ -232,15 +358,18 @@
    "sourceFrame": 128,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Control"
+    "label": "Control",
+    "properties": {
+     "Label": "Control"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvwzd23b",
+   "id": "ntfmx9nxaql26a",
    "name": "Outcome_ScrapFail",
    "type": "notify",
    "time": 2.466667,
@@ -250,7 +379,7 @@
    "sourceFrame": 148,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Snap-Down Series",
     "entry": "Snapdown Double Scrap Fail",
@@ -259,7 +388,18 @@
     "winnerRole": "opponent",
     "next": "Top / Bottom",
     "endsOn": "TOP (A bottom)",
-    "technique": "SnapdownDoubleScrap"
+    "technique": "SnapdownDoubleScrap",
+    "properties": {
+     "Series": "Snap-Down Series",
+     "Entry": "Snapdown Double Scrap Fail",
+     "Result": "ScrapFail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "Top / Bottom",
+     "EndsOn": "TOP (A bottom)",
+     "Technique": "SnapdownDoubleScrap",
+     "NotifyName": "Outcome_ScrapFail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

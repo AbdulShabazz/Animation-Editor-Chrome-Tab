@@ -11,6 +11,7 @@
 import { move } from '../../tools/dsl.mjs';
 import Base from './EscapeTilt.mjs';
 import { X, plant, O, TILT_HELD, TOP_A, DOWN_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [, A_LOAD, B_HANG] = Base.setup[Base.setup.length - 1];
 const A_TOP = plant(TOP_A), B_DOWN = plant(DOWN_B);
@@ -50,7 +51,7 @@ const A_SPIN = X(A_TOP, { at: [-9, 28, 48], yaw: -18, pitch: 54, spine: 22, head
 const B_TURTLE1 = X(B_DOWN, { at: [20, -5, 42], yaw: 12, pitch: 85, spine: 2, head: -26, whL: [78, 26, 8], whR: [84, -16, 8], wfL: [-16, 16, 11], wfR: [-14, -16, 11] });
 const A_COVER = X(A_TOP, { at: [-8, 27, 51], pitch: 65, hR: T_WAIST, hL: T_ARM, wfR: [-42, 33, 11], wfL: [8, 54, 14] });
 
-export default move({
+export default liftToes(move({
   id: 'NearPinEscapeTilt', name: 'Tilt escape (near-pin series)', side: 'R', from: 'TILT_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
   // A is the held wrestler: the near-fall criteria and the flat shoulders are measured on the export (2026-12-01)
   count: { bottom: 'A', down: 'auto', criteria: 'auto' },
@@ -74,4 +75,4 @@ export default move({
   ],
   defense: Base.success,
   marks: { success: [[24, 'Grip slips'], [35, 'Arm drag'], [48, 'Behind'], [55, 'Control']], defense: Base.marks.success },
-});
+}), { keep: [Base] });

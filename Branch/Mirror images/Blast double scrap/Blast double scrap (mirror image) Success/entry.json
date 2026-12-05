@@ -42,6 +42,27 @@
    "track": "Windows"
   },
   {
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0.066667,
+   "duration": 1,
+   "track": "Cues_ThrowStart"
+  },
+  {
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.066667,
+   "duration": 1,
+   "track": "Cues_ThrowLift"
+  },
+  {
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.066667,
+   "duration": 1,
+   "track": "Cues_ThrowAmplitude"
+  },
+  {
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.333333,
@@ -75,6 +96,13 @@
    "time": 0.833333,
    "duration": 0,
    "track": "Flow"
+  },
+  {
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 1.066667,
+   "duration": 0.516667,
+   "track": "Cues_Landing"
   },
   {
    "name": "StepUp",
@@ -422,7 +450,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw8py3e6",
+     "id": "ntfmx9nxiop3ne",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -432,15 +460,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 50,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw8q73e9",
+     "id": "ntfmx9nxioz3nh",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -450,19 +481,89 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 50,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "BlastDoubleScrap"
+      "technique": "BlastDoubleScrap",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "BlastDoubleScrap"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw8qa3ea",
+     "id": "ntfmx9nxiq03nj",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 0.066667,
+     "duration": 1,
+     "frame": 4,
+     "durationFrames": 60,
+     "sourceFrame": 4,
+     "sourceDurationFrames": 60,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxiq23nk",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0.066667,
+     "duration": 1,
+     "frame": 4,
+     "durationFrames": 60,
+     "sourceFrame": 4,
+     "sourceDurationFrames": 60,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxiq53nl",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.066667,
+     "duration": 1,
+     "frame": 4,
+     "durationFrames": 60,
+     "sourceFrame": 4,
+     "sourceDurationFrames": 60,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxip23ni",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.333333,
@@ -472,19 +573,26 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "BlastDoubleScrap"
+      "technique": "BlastDoubleScrap",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "BlastDoubleScrap"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw8qd3eb",
+     "id": "ntfmx9nxiq93nn",
      "name": "HalfSprawl",
      "type": "notify",
      "time": 0.5,
@@ -494,15 +602,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Half sprawl"
+      "label": "Half sprawl",
+      "properties": {
+       "Label": "Half sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw8qg3ec",
+     "id": "ntfmx9nxiqc3no",
      "name": "Mat",
      "type": "notify",
      "time": 0.666667,
@@ -512,15 +623,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Mat"
+      "label": "Mat",
+      "properties": {
+       "Label": "Mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw8q13e7",
+     "id": "ntfmx9nxiot3nf",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.833333,
@@ -530,15 +644,18 @@
      "sourceFrame": 50,
      "sourceDurationFrames": 106,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw8q43e8",
+     "id": "ntfmx9nxiow3ng",
      "name": "Branch",
      "type": "notify",
      "time": 0.833333,
@@ -548,16 +665,40 @@
      "sourceFrame": 50,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "BlastDoubleScrap",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw8qj3ed",
+     "id": "ntfmx9nxiq73nm",
+     "name": "Landing.Prone",
+     "type": "state",
+     "time": 1.066667,
+     "duration": 0.516667,
+     "frame": 64,
+     "durationFrames": 31,
+     "sourceFrame": 64,
+     "sourceDurationFrames": 31,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Prone",
+      "properties": {
+       "TagName": "Landing.Prone"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxiqe3np",
      "name": "StepUp",
      "type": "notify",
      "time": 1.1,
@@ -567,15 +708,18 @@
      "sourceFrame": 66,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Step up"
+      "label": "Step up",
+      "properties": {
+       "Label": "Step up"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw8qn3ee",
+     "id": "ntfmx9nxiqg3nq",
      "name": "GoBehind",
      "type": "notify",
      "time": 1.466667,
@@ -585,15 +729,18 @@
      "sourceFrame": 88,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Go behind"
+      "label": "Go behind",
+      "properties": {
+       "Label": "Go behind"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw8qq3ef",
+     "id": "ntfmx9nxiqi3nr",
      "name": "Control",
      "type": "notify",
      "time": 2.166667,
@@ -603,15 +750,18 @@
      "sourceFrame": 130,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw8qu3eg",
+     "id": "ntfmx9nxiqk3ns",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.5,
@@ -621,7 +771,7 @@
      "sourceFrame": 150,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Mirror images",
       "entry": "Blast double scrap (mirror image) Success",
@@ -630,7 +780,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "TOP",
-      "technique": "BlastDoubleScrap"
+      "technique": "BlastDoubleScrap",
+      "properties": {
+       "Series": "Mirror images",
+       "Entry": "Blast double scrap (mirror image) Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "TOP",
+       "Technique": "BlastDoubleScrap",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -655,11 +816,19 @@
     }
    },
    "validation": {
-    "mat": 7,
-    "intersect": 9
+    "mat": 8,
+    "intersect": 8
    },
    "retimed": false,
-   "sourceSeconds": 2.6
+   "sourceSeconds": 2.6,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "leg attack (double leg): not in Greco-Roman"
+   }
   },
   "Male": {
    "files": {
@@ -977,7 +1146,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xwiqw35s",
+     "id": "ntfmx9nxtdw3eo",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -987,15 +1156,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 50,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xwir335v",
+     "id": "ntfmx9nxte33er",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -1005,19 +1177,89 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 50,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "BlastDoubleScrap"
+      "technique": "BlastDoubleScrap",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "BlastDoubleScrap"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xwir635w",
+     "id": "ntfmx9nxtf53et",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 0.066667,
+     "duration": 1,
+     "frame": 4,
+     "durationFrames": 60,
+     "sourceFrame": 4,
+     "sourceDurationFrames": 60,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxtf83eu",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0.066667,
+     "duration": 1,
+     "frame": 4,
+     "durationFrames": 60,
+     "sourceFrame": 4,
+     "sourceDurationFrames": 60,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxtfb3ev",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.066667,
+     "duration": 1,
+     "frame": 4,
+     "durationFrames": 60,
+     "sourceFrame": 4,
+     "sourceDurationFrames": 60,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxte63es",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.333333,
@@ -1027,19 +1269,26 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "BlastDoubleScrap"
+      "technique": "BlastDoubleScrap",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "BlastDoubleScrap"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xwir835x",
+     "id": "ntfmx9nxtfg3ex",
      "name": "HalfSprawl",
      "type": "notify",
      "time": 0.5,
@@ -1049,15 +1298,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Half sprawl"
+      "label": "Half sprawl",
+      "properties": {
+       "Label": "Half sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwira35y",
+     "id": "ntfmx9nxtfj3ey",
      "name": "Mat",
      "type": "notify",
      "time": 0.666667,
@@ -1067,15 +1319,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Mat"
+      "label": "Mat",
+      "properties": {
+       "Label": "Mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwiqz35t",
+     "id": "ntfmx9nxtdz3ep",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.833333,
@@ -1085,15 +1340,18 @@
      "sourceFrame": 50,
      "sourceDurationFrames": 106,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xwir135u",
+     "id": "ntfmx9nxte13eq",
      "name": "Branch",
      "type": "notify",
      "time": 0.833333,
@@ -1103,16 +1361,40 @@
      "sourceFrame": 50,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "BlastDoubleScrap",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xwirc35z",
+     "id": "ntfmx9nxtfd3ew",
+     "name": "Landing.Prone",
+     "type": "state",
+     "time": 1.066667,
+     "duration": 0.516667,
+     "frame": 64,
+     "durationFrames": 31,
+     "sourceFrame": 64,
+     "sourceDurationFrames": 31,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Prone",
+      "properties": {
+       "TagName": "Landing.Prone"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxtfn3ez",
      "name": "StepUp",
      "type": "notify",
      "time": 1.1,
@@ -1122,15 +1404,18 @@
      "sourceFrame": 66,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Step up"
+      "label": "Step up",
+      "properties": {
+       "Label": "Step up"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwirf360",
+     "id": "ntfmx9nxtfp3f0",
      "name": "GoBehind",
      "type": "notify",
      "time": 1.466667,
@@ -1140,15 +1425,18 @@
      "sourceFrame": 88,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Go behind"
+      "label": "Go behind",
+      "properties": {
+       "Label": "Go behind"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwirh361",
+     "id": "ntfmx9nxtfs3f1",
      "name": "Control",
      "type": "notify",
      "time": 2.166667,
@@ -1158,15 +1446,18 @@
      "sourceFrame": 130,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwirj362",
+     "id": "ntfmx9nxtfv3f2",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.5,
@@ -1176,7 +1467,7 @@
      "sourceFrame": 150,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Mirror images",
       "entry": "Blast double scrap (mirror image) Success",
@@ -1185,7 +1476,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "TOP",
-      "technique": "BlastDoubleScrap"
+      "technique": "BlastDoubleScrap",
+      "properties": {
+       "Series": "Mirror images",
+       "Entry": "Blast double scrap (mirror image) Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "TOP",
+       "Technique": "BlastDoubleScrap",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1211,10 +1513,18 @@
    },
    "validation": {
     "mat": 5,
-    "intersect": 10
+    "intersect": 9
    },
    "retimed": false,
-   "sourceSeconds": 2.6
+   "sourceSeconds": 2.6,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "leg attack (double leg): not in Greco-Roman"
+   }
   }
  }
 }

@@ -7,6 +7,8 @@
 import { move, P, D, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { TH_A, TH_B, GRIP_WRIST, GRIP_THIGH, DW, SIT_A, LAP_A, ROLL_B1, ROLL_B2 } from './poses.mjs';
+import { TILT_END } from '../br_holdfall/poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const GRIP_HEAD = O('neck_01', [4, 3, 7], { name: 'Left hand on the back of the head' });
 const GRIP_CROTCH = O('thigh_r', [-4, 4, -10], { name: 'Right hand in the crotch' });
@@ -16,7 +18,7 @@ const STUFF_B = D(OB, { pel: [2, 0, 47], pitch: 95, spine: 14, head: 16, hyaw: -
 const FEET = { wfL: [7, 48, 14], wfR: [-44, 33, 11], kR: [1, 0.35, -0.8] };   // A's feet stay where the ride had them
 const STUFF_A = DW(D(OA, { base: [4, 22], pel: [0, 0, 55], pitch: 66, spine: 22, head: -30, hL: GRIP_HEAD, hR: WAIST }), FEET);
 
-export default move({
+export default liftToes(move({
   id: 'CheapTilt', name: 'Stuff head to cheap tilt', side: 'R', from: 'TOP', to: 'TILT_HOLD', failTo: 'TOP', actor: 'A',
   setup: [
     [0, OA, OB],
@@ -39,7 +41,9 @@ export default move({
     [24, null, ROLL_B2],
     // the back is exposed in the tilt hold, which is held
     [30, TH_A, TH_B, { ease: 'out' }],
-    [44, TH_A, TH_B, { ease: 'out' }],
+    // the hold as the first rung of the tilt's ladder takes it (TILT_END: Tilt Success's hands and elbows), the grips seated
+    // afresh (G1, 2026-12-04: the end was off TiltNearFall2's first frame at A's forearms)
+    [44, TILT_END[0], TH_B, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B gets the head up and the elbow in, far knee wide, hips square to the mat
@@ -51,4 +55,4 @@ export default move({
     [33, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { setup: [[9, 'Head stuffed']], success: [[17, 'Pull back'], [30, 'Back exposed']], defense: [[16, 'Head up, elbow in']] },
-});
+}));

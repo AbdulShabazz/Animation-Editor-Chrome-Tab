@@ -33,7 +33,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvssx1n7",
+   "id": "ntfmx9nx74z1xi",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +43,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 20,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvst51na",
+   "id": "ntfmx9nx7571xl",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +64,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 20,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "DuckUnder"
+    "technique": "DuckUnder",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "DuckUnder"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvst81nb",
+   "id": "ntfmx9nx75a1xm",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.133333,
@@ -83,19 +93,26 @@
    "sourceFrame": 8,
    "sourceDurationFrames": 12,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "DuckUnder"
+    "technique": "DuckUnder",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "DuckUnder"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvst01n8",
+   "id": "ntfmx9nx7521xj",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.333333,
@@ -105,15 +122,18 @@
    "sourceFrame": 20,
    "sourceDurationFrames": 56,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvst21n9",
+   "id": "ntfmx9nx7541xk",
    "name": "Branch",
    "type": "notify",
    "time": 0.333333,
@@ -123,16 +143,19 @@
    "sourceFrame": 20,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "DuckUnder",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvsta1nc",
+   "id": "ntfmx9nx75e1xn",
    "name": "HeadUnder",
    "type": "notify",
    "time": 0.433333,
@@ -142,15 +165,18 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Head under"
+    "label": "Head under",
+    "properties": {
+     "Label": "Head under"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvstd1nd",
+   "id": "ntfmx9nx75h1xo",
    "name": "Behind",
    "type": "notify",
    "time": 0.733333,
@@ -160,15 +186,18 @@
    "sourceFrame": 44,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Behind"
+    "label": "Behind",
+    "properties": {
+     "Label": "Behind"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvstf1ne",
+   "id": "ntfmx9nx75k1xp",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 1.166667,
@@ -178,7 +207,7 @@
    "sourceFrame": 70,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Greco Series",
     "entry": "Duck Under Left Success",
@@ -187,7 +216,18 @@
     "winnerRole": "performer",
     "next": "Top / Down",
     "endsOn": "REAR",
-    "technique": "DuckUnder"
+    "technique": "DuckUnder",
+    "properties": {
+     "Series": "Greco Series",
+     "Entry": "Duck Under Left Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "Top / Down",
+     "EndsOn": "REAR",
+     "Technique": "DuckUnder",
+     "NotifyName": "Outcome_Success"
+    }
    },
    "char": null,
    "color": "#f59e0b"

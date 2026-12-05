@@ -7,6 +7,7 @@
 import { single, D, O } from '../../tools/dsl.mjs';
 import { NA, NB, FA, FB } from '../../tools/poses_base.mjs';
 import { pair } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const BLOCK = O('upperarm_l', [-5, 3, 4], { name: 'Right forearm blocks the shoulder' });
 const OVER = O('upperarm_r', [0, -4, 4], { name: 'Left hand on the far shoulder' });
@@ -50,8 +51,8 @@ const B = [
   [30, FB],
 ];
 
-export default single({
+export default liftToes(single({
   id: 'DownblockSprawl', name: 'Down-block and sprawl', side: 'R',
   keys: pair(A, B),
   marks: [[8, 'Block', 'event'], [15, 'Sprawl', 'event']],
-});
+}));

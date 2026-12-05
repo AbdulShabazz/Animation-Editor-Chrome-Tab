@@ -390,6 +390,7 @@
     listChange("track", a.tracks, b.tracks, out);
     listChange("notify", a.notifies, b.notifies, out);
     listChange("driver group", a.drivers && a.drivers.groups, b.drivers && b.drivers.groups, out);
+    listChange("chain card", a.chain && a.chain.cards, b.chain && b.chain.cards, out);          // the cards of the chain drawer (editor/ext/chain.js)
     return out.slice(0, 3).join(" · ") + (out.length > 3 ? " …" : "");
   }
   // The detail text of step i (cached).

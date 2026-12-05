@@ -11,6 +11,7 @@ import { CLIMB_A, FALL_B2 } from '../../tools/poses_base.mjs';
 import Base from '../legs/HighSingle.mjs';
 import { kneeR, kneeL, whiz, post } from '../legs/poses.mjs';
 import { W, toW, Oy, KNEES, TOES, POSTED, settleTop } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const AL = [2, 2], AR = [-36, -36];                      // A's feet under the lifted leg (HighSingle)
 const OA_L = [7.08, 47.66, 14], OA_R = [-41.9, 24.83, 11];   // A's feet in TOP (OA)
@@ -21,7 +22,7 @@ const waistL = O('spine_01', [0, 8, 4.5], { name: 'Left hand on the waist' }), w
 const onHips = Oy('spine_01', [-2, -2, 10], 120, { name: 'Right hand on the hips' });
 const onBack = Oy('spine_03', [-4, -6, 10], 46, { name: 'Left hand on the back' });
 
-export default move({
+export default liftToes(move({
   id: 'HighSingleScrap', name: 'High single scrap', side: 'R', from: 'NEUTRAL', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
   // HighSingle's setup and its first follow-through keys: the frames 0 to 24 are those of the high single itself
   setup: [...Base.setup, ...Base.success.slice(0, 5)],
@@ -71,4 +72,4 @@ export default move({
     success: [[30, 'Change off'], [38, 'Mat'], [54, 'Control']],
     defense: [[27, 'Whizzer'], [35, 'Limp leg'], [44, 'Mat'], [62, 'Control']],
   },
-});
+}), { keep: [Base] });

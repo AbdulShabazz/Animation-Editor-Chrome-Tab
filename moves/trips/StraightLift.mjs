@@ -8,6 +8,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { RA, RB, KA, KB } from '../../tools/poses_base.mjs';
 import { W } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const LOCK = { hL: RA.hL, hR: RA.hR };                 // the body lock, held until B is back on the mat
 const PEEL = { hL: O('hand_l', [1, 2, 3], { name: 'Left hand peels the lock' }), hR: O('hand_r', [1, -2, 3], { name: 'Right hand peels the lock' }) };
@@ -15,13 +16,14 @@ const AL = [-1.6, 30.4, 14], AR = [-41.5, -5.6, 14];   // A's feet in the rear s
 const AIN = [-10, -2, 14];                             // A's right foot stepped up between B's feet, under his hips
 const BL = [30, 20, 14], BR = [4, -20, 14];            // B's feet
 
-export default move({
+export default liftToes(move({
   id: 'StraightLift', name: 'Straight lift, mat return', side: 'R', from: 'REAR', to: 'BROKEN', failTo: 'REAR', actor: 'A',
   share: { frame: 13, mode: 'mid', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, RA, RB],
     // B sinks the hips and gets the hands on the lock; A steps the right foot up under him
-    [3, null, W({ base: [14, 0], pel: [0, 0, 75], pitch: 32, spine: 20, head: -26, ...PEEL }, { fL: BL, fR: BR }), { ease: 'out' }],
+    // (start, 2026-12-04: B starts slower from rest; written 'out', his head left frame 0 at up to 5 cm a frame)
+    [3, null, W({ base: [14, 0], pel: [0, 0, 75], pitch: 32, spine: 20, head: -26, ...PEEL }, { fL: BL, fR: BR }), { ease: [0.5, 0, 0.6, 1] }],
     [4, W({ base: [-16, 6], yaw: -6, pel: [0, 0, 69], pitch: 32, spine: 18, head: -24, hyaw: -25, ...LOCK },
       { fL: AL, fR: [-28, -5, 22], fwL: 6, fwR: -10 }), null],
     [8, W({ base: [-10, 4], yaw: -4, pel: [0, 0, 62], pitch: 24, spine: 16, head: -22, hyaw: -25, ...LOCK },
@@ -75,4 +77,4 @@ export default move({
     [38, RA, RB, { ease: 'out' }],
   ],
   marks: { success: [[16, 'Lift'], [28, 'Mat']], defense: [[15, 'Leg hooked']] },
-});
+}));

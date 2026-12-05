@@ -259,6 +259,40 @@
      "holdsOrientation": false
     },
     {
+     "name": "Right arm around the hips",
+     "curveName": "hand_r_Right_arm_around_the_hips",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "thigh_r",
+     "startFrame": 148,
+     "endFrame": 154,
+     "startTime": 2.4667,
+     "endTime": 2.5667,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
+    },
+    {
+     "name": "Left arm around the hips",
+     "curveName": "hand_l_Left_arm_around_the_hips",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "thigh_l",
+     "startFrame": 148,
+     "endFrame": 154,
+     "startTime": 2.4667,
+     "endTime": 2.5667,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
+    },
+    {
      "name": "Foot lock: Right foot",
      "curveName": "foot_r_Foot_lock_Right_foot",
      "type": "pin",
@@ -325,7 +359,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvenm19q",
+     "id": "ntfmx9nwtiu1ip",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -335,15 +369,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 60,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvenu19t",
+     "id": "ntfmx9nwtj41is",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -353,19 +390,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 60,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "LiftHold"
+      "technique": "LiftHold",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LiftHold"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvenz19v",
+     "id": "ntfmx9nwtja1iu",
      "name": "Spin",
      "type": "notify",
      "time": 0.266667,
@@ -375,15 +419,18 @@
      "sourceFrame": 16,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Spin"
+      "label": "Spin",
+      "properties": {
+       "Label": "Spin"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvenw19u",
+     "id": "ntfmx9nwtj61it",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.4,
@@ -393,19 +440,26 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 36,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "LiftHold"
+      "technique": "LiftHold",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LiftHold"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xveo119w",
+     "id": "ntfmx9nwtjd1iv",
      "name": "Up",
      "type": "notify",
      "time": 0.666667,
@@ -415,15 +469,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Up"
+      "label": "Up",
+      "properties": {
+       "Label": "Up"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvenp19r",
+     "id": "ntfmx9nwtiy1iq",
      "name": "Phase_Defense",
      "type": "state",
      "time": 1,
@@ -433,15 +490,18 @@
      "sourceFrame": 60,
      "sourceDurationFrames": 94,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvenr19s",
+     "id": "ntfmx9nwtj11ir",
      "name": "Branch",
      "type": "notify",
      "time": 1,
@@ -451,16 +511,19 @@
      "sourceFrame": 60,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "LiftHold",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xveo419x",
+     "id": "ntfmx9nwtjg1iw",
      "name": "ArmsRound",
      "type": "notify",
      "time": 1,
@@ -470,15 +533,18 @@
      "sourceFrame": 60,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Arms round"
+      "label": "Arms round",
+      "properties": {
+       "Label": "Arms round"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xveo719y",
+     "id": "ntfmx9nwtjj1ix",
      "name": "Shuffle",
      "type": "notify",
      "time": 1.2,
@@ -488,15 +554,18 @@
      "sourceFrame": 72,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Shuffle"
+      "label": "Shuffle",
+      "properties": {
+       "Label": "Shuffle"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xveoc19z",
+     "id": "ntfmx9nwtjm1iy",
      "name": "Break",
      "type": "notify",
      "time": 1.633333,
@@ -506,15 +575,18 @@
      "sourceFrame": 98,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Break"
+      "label": "Break",
+      "properties": {
+       "Label": "Break"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xveog1a0",
+     "id": "ntfmx9nwtjo1iz",
      "name": "Cover",
      "type": "notify",
      "time": 2.333333,
@@ -524,15 +596,18 @@
      "sourceFrame": 140,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Cover"
+      "label": "Cover",
+      "properties": {
+       "Label": "Cover"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xveok1a1",
+     "id": "ntfmx9nwtjq1j0",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2.466667,
@@ -542,7 +617,7 @@
      "sourceFrame": 148,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Par Terre Series",
       "entry": "Left Lift Fail",
@@ -551,7 +626,18 @@
       "winnerRole": "opponent",
       "next": "Right Tilt Series",
       "endsOn": "PARTERRE",
-      "technique": "LiftHold"
+      "technique": "LiftHold",
+      "properties": {
+       "Series": "Par Terre Series",
+       "Entry": "Left Lift Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Right Tilt Series",
+       "EndsOn": "PARTERRE",
+       "Technique": "LiftHold",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -581,7 +667,15 @@
     "limit": 2
    },
    "retimed": false,
-   "sourceSeconds": 2.5667
+   "sourceSeconds": 2.5667,
+   "legal": {
+    "folk": false,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": "par terre: not in folkstyle"
+   }
   },
   "Male": {
    "files": {
@@ -729,6 +823,40 @@
      "holdsOrientation": false
     },
     {
+     "name": "Right arm around the hips",
+     "curveName": "hand_r_Right_arm_around_the_hips",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "thigh_r",
+     "startFrame": 148,
+     "endFrame": 154,
+     "startTime": 2.4667,
+     "endTime": 2.5667,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
+    },
+    {
+     "name": "Left arm around the hips",
+     "curveName": "hand_l_Left_arm_around_the_hips",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "thigh_l",
+     "startFrame": 148,
+     "endFrame": 154,
+     "startTime": 2.4667,
+     "endTime": 2.5667,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
+    },
+    {
      "name": "Foot lock: Right foot",
      "curveName": "foot_r_Foot_lock_Right_foot",
      "type": "pin",
@@ -795,7 +923,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvksx19i",
+     "id": "ntfmx9nwzv41g7",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -805,15 +933,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 60,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvkt419l",
+     "id": "ntfmx9nwzvd1ga",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -823,19 +954,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 60,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "LiftHold"
+      "technique": "LiftHold",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LiftHold"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvkt819n",
+     "id": "ntfmx9nwzvj1gc",
      "name": "Spin",
      "type": "notify",
      "time": 0.266667,
@@ -845,15 +983,18 @@
      "sourceFrame": 16,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Spin"
+      "label": "Spin",
+      "properties": {
+       "Label": "Spin"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvkt619m",
+     "id": "ntfmx9nwzvg1gb",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.4,
@@ -863,19 +1004,26 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 36,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "LiftHold"
+      "technique": "LiftHold",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LiftHold"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvkta19o",
+     "id": "ntfmx9nwzvm1gd",
      "name": "Up",
      "type": "notify",
      "time": 0.666667,
@@ -885,15 +1033,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Up"
+      "label": "Up",
+      "properties": {
+       "Label": "Up"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvksz19j",
+     "id": "ntfmx9nwzv71g8",
      "name": "Phase_Defense",
      "type": "state",
      "time": 1,
@@ -903,15 +1054,18 @@
      "sourceFrame": 60,
      "sourceDurationFrames": 94,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvkt119k",
+     "id": "ntfmx9nwzv91g9",
      "name": "Branch",
      "type": "notify",
      "time": 1,
@@ -921,16 +1075,19 @@
      "sourceFrame": 60,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "LiftHold",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvktd19p",
+     "id": "ntfmx9nwzvq1ge",
      "name": "ArmsRound",
      "type": "notify",
      "time": 1,
@@ -940,15 +1097,18 @@
      "sourceFrame": 60,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Arms round"
+      "label": "Arms round",
+      "properties": {
+       "Label": "Arms round"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvktf19q",
+     "id": "ntfmx9nwzvu1gf",
      "name": "Shuffle",
      "type": "notify",
      "time": 1.2,
@@ -958,15 +1118,18 @@
      "sourceFrame": 72,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Shuffle"
+      "label": "Shuffle",
+      "properties": {
+       "Label": "Shuffle"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvkth19r",
+     "id": "ntfmx9nwzvx1gg",
      "name": "Break",
      "type": "notify",
      "time": 1.633333,
@@ -976,15 +1139,18 @@
      "sourceFrame": 98,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Break"
+      "label": "Break",
+      "properties": {
+       "Label": "Break"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvktk19s",
+     "id": "ntfmx9nwzw01gh",
      "name": "Cover",
      "type": "notify",
      "time": 2.333333,
@@ -994,15 +1160,18 @@
      "sourceFrame": 140,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Cover"
+      "label": "Cover",
+      "properties": {
+       "Label": "Cover"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvktn19t",
+     "id": "ntfmx9nwzw31gi",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2.466667,
@@ -1012,7 +1181,7 @@
      "sourceFrame": 148,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Par Terre Series",
       "entry": "Left Lift Fail",
@@ -1021,7 +1190,18 @@
       "winnerRole": "opponent",
       "next": "Right Tilt Series",
       "endsOn": "PARTERRE",
-      "technique": "LiftHold"
+      "technique": "LiftHold",
+      "properties": {
+       "Series": "Par Terre Series",
+       "Entry": "Left Lift Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Right Tilt Series",
+       "EndsOn": "PARTERRE",
+       "Technique": "LiftHold",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1051,7 +1231,15 @@
     "limit": 2
    },
    "retimed": false,
-   "sourceSeconds": 2.5667
+   "sourceSeconds": 2.5667,
+   "legal": {
+    "folk": false,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": "par terre: not in folkstyle"
+   }
   }
  }
 }

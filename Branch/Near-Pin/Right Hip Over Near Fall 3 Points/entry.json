@@ -52,7 +52,7 @@
    "name": "Shoulders_Down",
    "type": "state",
    "time": 0,
-   "duration": 0.016667,
+   "duration": 0.05,
    "track": "Count"
   },
   {
@@ -192,11 +192,11 @@
      "targetCharacter": "A",
      "targetBone": "head",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -298,7 +298,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xv0508y",
+     "id": "ntfmx9nwek58u",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -308,20 +308,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "A",
       "role": "performer",
       "closes": "Settle",
       "next": "Right Hip Over Near Fall 4 Points",
-      "technique": "HipOverNearFall3"
+      "technique": "HipOverNearFall3",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "continuation",
+       "Closes": "Settle",
+       "Next": "Right Hip Over Near Fall 4 Points",
+       "Technique": "HipOverNearFall3"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv0548z",
+     "id": "ntfmx9nwek88v",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0,
@@ -331,20 +338,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Settle",
       "next": "Right Hip Over Near Fall 4 Points",
-      "technique": "HipOverNearFall3"
+      "technique": "HipOverNearFall3",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "continuation",
+       "Closes": "Settle",
+       "Next": "Right Hip Over Near Fall 4 Points",
+       "Technique": "HipOverNearFall3"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv05k90",
+     "id": "ntfmx9nwekl8w",
      "name": "NearFall_Criteria",
      "type": "state",
      "time": 0,
@@ -354,35 +368,45 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 60,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "criteria",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#f0a030"
     },
     {
-     "id": "ntfmx7xv05o91",
+     "id": "ntfmx9nwekn8x",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0,
-     "duration": 0.016667,
+     "duration": 0.05,
      "frame": 0,
-     "durationFrames": 1,
+     "durationFrames": 3,
      "sourceFrame": 0,
-     "sourceDurationFrames": 1,
+     "sourceDurationFrames": 3,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "down",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xv05v93",
+     "id": "ntfmx9nweks8z",
      "name": "Elbows",
      "type": "notify",
      "time": 0.066667,
@@ -392,15 +416,18 @@
      "sourceFrame": 4,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Elbows"
+      "label": "Elbows",
+      "properties": {
+       "Label": "Elbows"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv05y94",
+     "id": "ntfmx9nwekv90",
      "name": "SitUp",
      "type": "notify",
      "time": 0.166667,
@@ -410,15 +437,18 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sit up"
+      "label": "Sit up",
+      "properties": {
+       "Label": "Sit up"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv06295",
+     "id": "ntfmx9nwekx91",
      "name": "Crank",
      "type": "notify",
      "time": 0.3,
@@ -428,15 +458,18 @@
      "sourceFrame": 18,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Crank"
+      "label": "Crank",
+      "properties": {
+       "Label": "Crank"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv05r92",
+     "id": "ntfmx9nwekq8y",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0.5,
@@ -446,16 +479,21 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 30,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "down",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xv06696",
+     "id": "ntfmx9nwel192",
      "name": "Settle",
      "type": "notify",
      "time": 0.5,
@@ -465,15 +503,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Settle"
+      "label": "Settle",
+      "properties": {
+       "Label": "Settle"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv06997",
+     "id": "ntfmx9nwel493",
      "name": "Outcome_Done",
      "type": "notify",
      "time": 0.9,
@@ -483,7 +524,7 @@
      "sourceFrame": 54,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Near-Pin",
       "entry": "Right Hip Over Near Fall 3 Points",
@@ -492,7 +533,18 @@
       "winnerRole": "none",
       "next": "Right Hip Over Near Fall 4 Points",
       "endsOn": "HIPOVER_HOLD",
-      "technique": "HipOverNearFall3"
+      "technique": "HipOverNearFall3",
+      "properties": {
+       "Series": "Near-Pin",
+       "Entry": "Right Hip Over Near Fall 3 Points",
+       "Result": "Done",
+       "Winner": "none",
+       "WinnerRole": "none",
+       "Next": "Right Hip Over Near Fall 4 Points",
+       "EndsOn": "HIPOVER_HOLD",
+       "Technique": "HipOverNearFall3",
+       "NotifyName": "Outcome_Done"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -518,10 +570,18 @@
    },
    "validation": {
     "mat": 2,
-    "intersect": 4
+    "intersect": 5
    },
    "retimed": false,
-   "sourceSeconds": 1
+   "sourceSeconds": 1,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
   },
   "Male": {
    "files": {
@@ -616,11 +676,11 @@
      "targetCharacter": "A",
      "targetBone": "head",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -722,7 +782,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xv2149j",
+     "id": "ntfmx9nwg2i9a",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -732,20 +792,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "A",
       "role": "performer",
       "closes": "Settle",
       "next": "Right Hip Over Near Fall 4 Points",
-      "technique": "HipOverNearFall3"
+      "technique": "HipOverNearFall3",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "continuation",
+       "Closes": "Settle",
+       "Next": "Right Hip Over Near Fall 4 Points",
+       "Technique": "HipOverNearFall3"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv2169k",
+     "id": "ntfmx9nwg2l9b",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0,
@@ -755,20 +822,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Settle",
       "next": "Right Hip Over Near Fall 4 Points",
-      "technique": "HipOverNearFall3"
+      "technique": "HipOverNearFall3",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "continuation",
+       "Closes": "Settle",
+       "Next": "Right Hip Over Near Fall 4 Points",
+       "Technique": "HipOverNearFall3"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv21i9l",
+     "id": "ntfmx9nwg2z9c",
      "name": "NearFall_Criteria",
      "type": "state",
      "time": 0,
@@ -778,35 +852,45 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 60,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "criteria",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#f0a030"
     },
     {
-     "id": "ntfmx7xv21m9m",
+     "id": "ntfmx9nwg329d",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0,
-     "duration": 0.016667,
+     "duration": 0.066667,
      "frame": 0,
-     "durationFrames": 1,
+     "durationFrames": 4,
      "sourceFrame": 0,
-     "sourceDurationFrames": 1,
+     "sourceDurationFrames": 4,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "down",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xv21q9o",
+     "id": "ntfmx9nwg379f",
      "name": "Elbows",
      "type": "notify",
      "time": 0.066667,
@@ -816,15 +900,18 @@
      "sourceFrame": 4,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Elbows"
+      "label": "Elbows",
+      "properties": {
+       "Label": "Elbows"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv21s9p",
+     "id": "ntfmx9nwg399g",
      "name": "SitUp",
      "type": "notify",
      "time": 0.166667,
@@ -834,15 +921,18 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sit up"
+      "label": "Sit up",
+      "properties": {
+       "Label": "Sit up"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv21t9q",
+     "id": "ntfmx9nwg3b9h",
      "name": "Crank",
      "type": "notify",
      "time": 0.3,
@@ -852,15 +942,18 @@
      "sourceFrame": 18,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Crank"
+      "label": "Crank",
+      "properties": {
+       "Label": "Crank"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv21o9n",
+     "id": "ntfmx9nwg349e",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0.5,
@@ -870,16 +963,21 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 30,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "down",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xv21v9r",
+     "id": "ntfmx9nwg3d9i",
      "name": "Settle",
      "type": "notify",
      "time": 0.5,
@@ -889,15 +987,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Settle"
+      "label": "Settle",
+      "properties": {
+       "Label": "Settle"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv21x9s",
+     "id": "ntfmx9nwg3f9j",
      "name": "Outcome_Done",
      "type": "notify",
      "time": 0.9,
@@ -907,7 +1008,7 @@
      "sourceFrame": 54,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Near-Pin",
       "entry": "Right Hip Over Near Fall 3 Points",
@@ -916,7 +1017,18 @@
       "winnerRole": "none",
       "next": "Right Hip Over Near Fall 4 Points",
       "endsOn": "HIPOVER_HOLD",
-      "technique": "HipOverNearFall3"
+      "technique": "HipOverNearFall3",
+      "properties": {
+       "Series": "Near-Pin",
+       "Entry": "Right Hip Over Near Fall 3 Points",
+       "Result": "Done",
+       "Winner": "none",
+       "WinnerRole": "none",
+       "Next": "Right Hip Over Near Fall 4 Points",
+       "EndsOn": "HIPOVER_HOLD",
+       "Technique": "HipOverNearFall3",
+       "NotifyName": "Outcome_Done"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -941,11 +1053,19 @@
     }
    },
    "validation": {
-    "intersect": 6,
+    "intersect": 5,
     "mat": 2
    },
    "retimed": false,
-   "sourceSeconds": 1
+   "sourceSeconds": 1,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
   }
  }
 }

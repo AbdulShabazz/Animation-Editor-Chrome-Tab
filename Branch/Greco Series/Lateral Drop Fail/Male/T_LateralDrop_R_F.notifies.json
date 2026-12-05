@@ -33,7 +33,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvq4s1gs",
+   "id": "ntfmx9nx47a1p0",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +43,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 32,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvq4y1gv",
+   "id": "ntfmx9nx47n1p3",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +64,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 32,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "LateralDrop"
+    "technique": "LateralDrop",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "LateralDrop"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvq501gw",
+   "id": "ntfmx9nx47q1p4",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.216667,
@@ -83,19 +93,26 @@
    "sourceFrame": 13,
    "sourceDurationFrames": 19,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "LateralDrop"
+    "technique": "LateralDrop",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "LateralDrop"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvq4u1gt",
+   "id": "ntfmx9nx47f1p1",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.533333,
@@ -105,15 +122,18 @@
    "sourceFrame": 32,
    "sourceDurationFrames": 80,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvq4w1gu",
+   "id": "ntfmx9nx47i1p2",
    "name": "Branch",
    "type": "notify",
    "time": 0.533333,
@@ -123,16 +143,19 @@
    "sourceFrame": 32,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "LateralDrop",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvq531gx",
+   "id": "ntfmx9nx47u1p5",
    "name": "Base",
    "type": "notify",
    "time": 0.666667,
@@ -142,15 +165,18 @@
    "sourceFrame": 40,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Base"
+    "label": "Base",
+    "properties": {
+     "Label": "Base"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvq551gy",
+   "id": "ntfmx9nx47y1p6",
    "name": "Stalled",
    "type": "notify",
    "time": 0.866667,
@@ -160,15 +186,18 @@
    "sourceFrame": 52,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Stalled"
+    "label": "Stalled",
+    "properties": {
+     "Label": "Stalled"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvq571gz",
+   "id": "ntfmx9nx4811p7",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.766667,
@@ -178,7 +207,7 @@
    "sourceFrame": 106,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Greco Series",
     "entry": "Lateral Drop Fail",
@@ -187,7 +216,18 @@
     "winnerRole": "opponent",
     "next": "Stalemate",
     "endsOn": "TIE",
-    "technique": "LateralDrop"
+    "technique": "LateralDrop",
+    "properties": {
+     "Series": "Greco Series",
+     "Entry": "Lateral Drop Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "Stalemate",
+     "EndsOn": "TIE",
+     "Technique": "LateralDrop",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

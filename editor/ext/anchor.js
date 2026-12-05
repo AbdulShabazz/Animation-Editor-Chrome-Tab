@@ -9,6 +9,7 @@
      ring (curved arrows)  drag: the wrestler turns about the vertical axis through the pelvis
      Ctrl                  steps of 5 cm or 5 degrees
      Alt (at the press)    the whole clip moves: every Root Travel key and every mat pin
+     Shift (on release)    released pins are stored for their whole interval (see below)
      Esc                   cancels the drag and restores everything
 
    What moves is Root Travel (root.pos, root.yaw) on the frame of the playhead, by the
@@ -35,11 +36,59 @@
 
    All pins are released together, not only the failing ones, so the result is always one
    of two clean cases (planted limbs with the body moved over them, or the unchanged pose
-   at another place) and never a pose with one foot left behind. A pin has one place for
-   its whole interval, so a pin stored at a new place is there on all its frames. (Body
-   Follow with smoothing or lag reads the Root Travel of the neighbouring frames, which a
-   key on one frame does not move, so the body may lean towards them; the pinned limbs
-   still land where the move puts them.)
+   at another place) and never a pose with one foot left behind.
+
+   Where a released pin is stored. A contact has one place for its whole interval, but a
+   drag moves the wrestler only on the frames that its write to Root Travel reaches: on
+   every frame when it changed the rest value or set the first key of the channel, and
+   between the neighbouring keys when it keyed the frame of an animated Root Travel. So
+   the release compares Root Travel as the solver gets it (base, tracks, compile stages)
+   before and after the write, frame by frame, and a pin keeps its old place on the frames
+   of its interval on which the wrestler did not move (TOL_SAME):
+
+     no such frame         the contact takes the new place for its whole interval
+     such frames before    the contact is split at the playhead: the earlier part keeps
+     the playhead          the contact itself (id, settings, start, blend-in) and the old
+                           place; the part at the new place is a new contact (new id from
+                           the id function of the core, the same settings) from the
+                           playhead on
+     such frames after     the part at the new place ends before the first of them (the
+     the playhead          next Root Travel key), and one more new contact holds the old
+                           place from there to the old end, with the old blend-out. Without
+                           one the part at the new place runs to the old end.
+
+   The parts follow each other in project.contacts, in the order of time, where the
+   contact was, so the order towards every other contact is kept. Between an unmoved frame
+   and the playhead Root Travel leads from the old place to the new one, and the limb goes
+   with it:
+
+     hand, foot, grip      the solver applies the contacts in list order, each as a blend
+                           towards its place by its weight. The earlier part holds up to
+                           the frame before the playhead and the later one blends in over
+                           the frames since the last unmoved frame, so the limb glides in
+                           a straight line from the old place to the new one and is there
+                           exactly on the playhead (and back in the same way).
+     knee, elbow           the last contact of the list replaces the others, so two of
+                           them must not act on one frame: the earlier part ends on the
+                           last unmoved frame and fades out with the blend-out of the
+                           contact, the later one fades in over as many frames (each over
+                           at most half of the way); between them the joint is free.
+
+   A playhead on the first frame of the interval leaves no earlier part, one on the last
+   frame a part of one frame. A pin that only blends in or out on the playhead is treated
+   as if the playhead were on its first or last frame. When the wrestler did not move on
+   that frame, such a pin keeps its place, and its blend is shortened so that it ends (or
+   begins) on the playhead: there the limb is where the drag put it, and it leaves for
+   (or comes from) the old place over the frames between. A contact that follows a split
+   pin this way is its third part. This is the case in a second drag inside the blend of
+   an earlier split, where the limb stands between the places of two pins: the pin that
+   holds there is then stored where the limb was, moved, and not where the pin was.
+
+   Shift (held on release, shown in the label) or repin: "interval" stores every released
+   pin for its whole interval instead, whatever the drag wrote. (Body Follow with smoothing
+   or lag reads the Root Travel of the neighbouring frames, so the body leans towards a new
+   key a little before the frames counted as moved; the pinned limbs are where the contacts
+   put them.)
 
    Alt moves the whole clip instead: every key and the rest value of root.pos and root.yaw
    of the wrestler (base layer and tracks) and every mat pin of the wrestler go through the
@@ -51,7 +100,8 @@
    group of its own that contact sheets hide, and no exporter reads it.
 
    Automation: window.__editor.api.anchor (info, state, move, begin, drag, end, cancel,
-   show). api.anchor.move runs the code of a pointer drag: begin, update, end.
+   show). api.anchor.move runs the code of a pointer drag: begin, update, end. The option
+   repin ("moved", the default, or "interval") is the choice that Shift makes.
 
    Core patches: editor-src/patches/17-anchor.mjs (a solve request may carry the moved pins).
    ===================================================================================== */
@@ -63,7 +113,7 @@
   const live = name => (...a) => core[name](...a);
   const listen = live("Ue"), emitCore = live("Ze"), commit = live("$e"), toast = live("at"), el = live("I"), btn = live("Ie"),
     select = live("Kn"), markEdit = live("Co"), requestPose = live("Ro"), cancelLive = live("Pm"), commitLive = live("Im"),
-    writeValue = live("Cm"), layerValue = live("Fn"), editMode = live("l_"), weightOf = live("lc"),
+    writeValue = live("Cm"), layerValue = live("Fn"), editMode = live("l_"), weightOf = live("lc"), evalAt = live("an"), newId = live("Na"),
     makeState = live("To"), solveState = live("Eo"), withOverrides = live("h_"), qmul = live("ft"), qinv = live("Tn"), qrot = live("ct");
   const report = (what, err) => console.error(`Motion Editor 1.2 anchor: ${what}`, err);
 
@@ -75,6 +125,7 @@
   const TOL_SHIFT = 1;                     // cm the pins may pull the pelvis further than at the start of the drag
   const TOL_ERR = 0.5;                     // cm a contact error may grow
   const TWIST_MAX = 70;                    // degrees a planted foot may point away from the facing
+  const TOL_SAME = 1e-3;                   // cm or degrees: Root Travel that changes by less on a frame did not move there
   const SNAP_CM = 5, SNAP_DEG = 5;         // Ctrl
   const DEG = Math.PI / 180;
   const COLOR = { glyph: 0xffffff, ring: 0xdbe4ee, hot: 0x5eead4, susp: 0xff4d6d, clip: 0xfbbf24, ghost: 0x94a3b8 };
@@ -146,11 +197,14 @@
   // ---- pins of a wrestler on a frame ------------------------------------------------------------------
   // The enabled contacts of wrestler d.ci that act on the frame, with what a rigid move needs of each:
   // a mat pin its place, yaw and orientation; a grip its target in the world (the held bone as solved).
+  // limb: for a hand or foot, the target that all its contacts together give the limb on the frame (place,
+  // world yaw of a foot, orientation), which is the place of the pin itself when it alone holds the limb.
   function pinsOf(d, res) {
-    const p = app.project, id = p.chars[d.ci].id, out = [];
+    const p = app.project, id = p.chars[d.ci].id, out = [], targets = res.poses[d.ci].eff || {};
     p.contacts.forEach((k, index) => {
       if (!k || k.char !== id || k.enabled === false || !(weightOf(k, d.frame) > 0)) return;
-      const e = { index, id: k.id, name: k.name || "contact", type: k.type, eff: String(k.eff), start: k.start, end: k.end };
+      const e = { index, id: k.id, name: k.name || "contact", type: k.type, eff: String(k.eff), start: k.start, end: k.end }, t = targets[e.eff];
+      e.limb = t && Array.isArray(t.T) ? { T: t.T.slice(), yawW: t.yawW, q: t.orient && Array.isArray(t.orient.q) ? t.orient.q.slice() : null } : null;
       if (k.type === "grip") {
         const ti = p.chars.findIndex(c => c.id === k.tChar), bone = ti >= 0 ? d.rigs[ti].attach[k.tBone] : undefined;
         if (bone === undefined) return;                       // the solver ignores such a grip
@@ -210,6 +264,128 @@
     if (!Object.keys(d.cpatch).length) d.cpatch = null;
   }
 
+  // ---- where a released pin is stored -----------------------------------------------------------------
+  // (See "Where a released pin is stored" at the top of this file.)
+  const copy = v => JSON.parse(JSON.stringify(v));
+  // Root Travel of the wrestler of the drag on the frames 0..d.last, [x, y, z, yaw] per frame: of a compiled
+  // project (what the solver gets: base, tracks, compile stages), or of the layers of a project (base and
+  // tracks; what a compile gives on these frames when no compile stage writes Root Travel).
+  function travel(d, read) {
+    const out = new Array(d.last + 1);
+    for (let g = 0; g <= d.last; g++) { const v = read("root.pos", g); out[g] = [v[0], v[1], v[2], read("root.yaw", g)]; }
+    return out;
+  }
+  const compiledTravel = (d, project) => { const c = project.chars[d.ci]; return travel(d, (id, g) => evalAt(c, id, g)); };
+  const layeredTravel = (d, project) => travel(d, (id, g) => X.compositeOf(project, d.ci, id, g));
+  // Per frame 0..d.last: 1 when Root Travel b differs from Root Travel a, else 0. The frame of the drag itself
+  // counts as moved.
+  function movedFrames(d, a, b) {
+    const out = new Uint8Array(d.last + 1);
+    for (let g = 0; g <= d.last; g++) out[g] = a[g].some((v, i) => Math.abs(v - b[g][i]) > TOL_SAME) ? 1 : 0;
+    out[d.frame] = 1;
+    return out;
+  }
+  // The frames around the frame of the drag on which the wrestler moved: { from, to }; null means that every
+  // frame on that side moved (none of them keeps an old place).
+  function reachOf(d, moved) {
+    const r = { from: null, to: null };
+    for (let g = d.frame - 1; g >= 0 && r.from === null; g--) if (!moved[g]) r.from = g + 1;
+    for (let g = d.frame + 1; g < moved.length && r.to === null; g++) if (!moved[g]) r.to = g - 1;
+    return r;
+  }
+  // The project as a release would leave its Root Travel: a copy of the layers that the drag writes (the
+  // wrestler and its tracks, the written channels with keys of their own), with the uncommitted values written
+  // by the write path of the store, which decides between the base layer and the active track. The store
+  // writes into the project of the editor, so the copy stands in for it during these calls only.
+  function trialProject(d) {
+    const real = app.project, c = real.chars[d.ci], mine = app.live.filter(o => o.ci === d.ci), ids = new Set(mine.map(o => o.id));
+    const layer = h => ({ ...h, channels: Object.fromEntries(Object.entries(h.channels || {}).map(([id, ch]) => [id, ids.has(id) && ch && Array.isArray(ch.keys) ? { ...ch, keys: ch.keys.map(k => ({ ...k })) } : ch])) });
+    const trial = { ...real, chars: real.chars.map((x, i) => (i === d.ci ? { ...layer(x), base: { ...x.base } } : x)),
+      tracks: Array.isArray(real.tracks) ? real.tracks.map(t => (t && t.char === c.id && t.channels ? layer(t) : t)) : real.tracks };
+    app.project = trial;
+    try { for (const o of mine) writeValue(o.ci, o.id, o.v); } finally { app.project = real; }
+    return trial;
+  }
+  // The reach of the drag as it stands, for the label (the release reads the compiled project instead).
+  // split: one of the released pins would be stored in parts; kept: none of them would take the new place.
+  function previewReach(d) {
+    if (!d.travel0) return null;
+    try {
+      d.layers0 = d.layers0 || layeredTravel(d, app.project);        // the project does not change during a drag
+      const moved = movedFrames(d, d.layers0, layeredTravel(d, trialProject(d))), modes = d.carried.map(k => planOf(k, d, moved).mode);
+      return { ...reachOf(d, moved), split: modes.includes("split"), kept: modes.length > 0 && modes.every(m => m === "kept") };
+    } catch (err) { report("the frames that the drag moves could not be worked out", err); return null; }
+  }
+  // How a released pin is stored: whole (the new place for its whole interval), kept (the old place for its
+  // whole interval), or split at `at` (the frame of the drag, or the end of the interval nearest to it), with
+  // the last unmoved frame L before it and the first unmoved frame N after it (null: none). A kept pin only
+  // blends in or out on the frame of the drag, and the wrestler did not move on the frame where it holds;
+  // `blend` is the length with which this blend begins or ends on the frame of the drag, where the limb is
+  // then free to be at the place of the drag.
+  const blendOf = n => (n > 1 ? n : 0);                         // a blend of one frame has no frame of its own
+  function planOf(k, d, moved) {
+    const s = k.start, e = k.end;
+    if (!moved || !Number.isInteger(s) || !Number.isInteger(e) || e < s) return { mode: "whole" };
+    const at = Math.min(e, Math.max(s, d.frame)), still = g => g >= 0 && g < moved.length && !moved[g];
+    if (at !== d.frame && still(at)) return d.frame > e ? { mode: "kept", side: "blendOut", blend: blendOf(d.frame - e) } : { mode: "kept", side: "blendIn", blend: blendOf(s - d.frame) };
+    let L = null, N = null;
+    for (let g = at - 1; g >= s && L === null; g--) if (still(g)) L = g;
+    for (let g = at + 1; g <= e && N === null; g++) if (still(g)) N = g;
+    return L === null && N === null ? { mode: "whole" } : { mode: "split", at, L, N };
+  }
+  // The new place of a released pin from the limb instead of from the pin: where the limb was at the start of
+  // the drag, moved. This is the place to store when the pin holds on the frame of the drag and every other
+  // pin of its limb there is kept (the blend of such a pin then begins or ends on that frame, see planOf): a pin
+  // that was blending in over this one, like the later part of an earlier split, had the limb between the two
+  // places, and that is where the drag carried it. `shown`: the pose of the drag as solved (for the held bone).
+  function limbPatch(d, k, shown) {
+    const L = k.limb, tr = d.tr, turn = q => (tr.yaw ? qmul(tr.q, q) : q.slice());
+    if (k.type === "grip") {
+      const E = shown.poses[k.ti], out = { off: qrot(qinv(E.D[k.bone]), sub(tr.point(L.T), E.pos[k.bone])) };
+      if (k.worldRot && L.q) out.rot = qmul(qinv(E.D[k.bone]), turn(L.q));
+      return out;
+    }
+    const out = { pos: tr.point(L.T) };
+    if (k.yaw !== undefined && Number.isFinite(L.yawW)) out.yaw = L.yawW + tr.yaw;
+    if (k.rot && L.q) out.rot = turn(L.q);
+    return out;
+  }
+  // Stores a released pin (project.contacts[index], with the fields `patch` of its new place) by its plan.
+  // Returns its parts in the order of time: { id, start, end, place: "old" | "new" }.
+  function storePin(p, index, patch, plan) {
+    const K = p.contacts[index], part = (c, place) => ({ id: c.id, start: c.start, end: c.end, place });
+    if (plan.mode === "kept") { if (num(K[plan.side]) > plan.blend) K[plan.side] = plan.blend; return [part(K, "old")]; }
+    if (plan.mode === "whole") { Object.assign(K, copy(patch)); return [part(K, "new")]; }
+    const { at, L, N } = plan, old = copy(K), added = [], parts = [];
+    const glide = /^(hand|foot)_/.test(String(K.eff));            // the solver blends these by weight, in list order
+    const fade = Math.max(0, Math.round(num(old.blendOut)));      // a knee or elbow leaves and takes a place as the contact leaves its own
+    const another = fields => { const c = { ...copy(old), id: newId(old.type === "grip" ? "grip" : "pin"), ...fields }; added.push(c); return c; };
+    // Over the n frames from one place to the other. glide: the first part holds to the last frame and the
+    // second blends in over all of them. Otherwise the first fades out and the second fades in, each over
+    // at most half of the way, and no frame is under both.
+    const way = n => (glide ? { end: n - 1, out: 0, into: blendOf(n) } : { end: 0, out: Math.min(fade, Math.floor(n / 2)), into: blendOf(Math.min(fade, n - Math.floor(n / 2))) });
+    let now = K;                                                  // the part at the new place
+    if (L !== null) {
+      const w = way(at - L);
+      K.end = L + w.end; K.blendOut = w.out;
+      parts.push(part(K, "old"));
+      now = another({ start: at, blendIn: w.into });
+    }
+    Object.assign(now, copy(patch));
+    if (N !== null) {
+      const w = way(N - at);
+      now.end = at + w.end; now.blendOut = w.out;
+      parts.push(part(now, "new"), part(another({ start: N, blendIn: w.into }), "old"));
+    } else parts.push(part(now, "new"));
+    p.contacts.splice(index + 1, 0, ...added);
+    return parts;
+  }
+  // The frames of the release in words: "" when the pins take the new place on all their frames.
+  function reachText(d, r) {
+    if (!r || (r.from === null && r.to === null)) return "";
+    return r.to === null ? `from frame ${d.frame}` : r.from === null ? `up to frame ${r.to}` : r.to === d.frame ? `on frame ${d.frame}` : `on frames ${d.frame}–${r.to}`;
+  }
+
   // ---- a drag: begin, update, end -------------------------------------------------------------------
   // Pointer drags and api.anchor.move both run these three functions.
   function refuse(message, show = true) {
@@ -218,15 +394,18 @@
   }
   // kind "move" writes root.pos; "turn" and "both" write root.pos and root.yaw (the pivot is the pelvis,
   // so a turn moves the root as well). clip: the whole clip moves and the Auto Key rules do not apply.
-  function begin(ci = app.sel.ci, { kind = "both", clip = false } = {}) {
+  // repin: "moved" (released pins keep their old place where the wrestler did not move) or "interval".
+  const REPIN = ["moved", "interval"];
+  function begin(ci = app.sel.ci, { kind = "both", clip = false, repin = "moved" } = {}) {
     if (drag) return refuse("An anchor drag is already running.", false);
+    if (!REPIN.includes(repin)) return refuse(`repin is "moved" or "interval", not ${JSON.stringify(repin)}.`, false);
     const p = app.project, c = p && p.chars[ci];
     if (!c || !app.rigs[ci] || !app.rigs[ci].rig) return refuse(`There is no wrestler ${ci}.`, false);
     if (app.live.length) commitLive();                         // an unconfirmed edit of another control stays a step of its own
     const turns = kind !== "move", modes = {};
     if (!clip) for (const id of turns ? ["root.pos", "root.yaw"] : ["root.pos"]) { modes[id] = editMode(ci, id); if (!modes[id]) return refuse(REFUSED); }
     const d = { ci, kind, clip: !!clip, turns, modes, frame: app.frame, name: c.name || c.id, compiled: X.compile(p), rigs: app.rigs.map(r => r.rig),
-      cpatch: null, dx: 0, dz: 0, dyaw: 0, moved: false, suspended: false, carried: [] };
+      cpatch: null, dx: 0, dz: 0, dyaw: 0, moved: false, suspended: false, carried: [], whole: repin === "interval", reach: null };
     const res = solveFor(d), pose = res.poses[ci], rig = d.rigs[ci], pel = pose.pos[rig.map.pelvis], f = facing(pose.rootYaw);
     d.scale = rig.scale || 1;
     d.pivot = [pel[0], pel[2]];
@@ -238,6 +417,11 @@
     d.err0 = new Map();
     for (const g of pose.diag || []) if (g.type === "contact") d.err0.set(g.eff, Math.max(d.err0.get(g.eff) || 0, g.value));
     d.pins = pinsOf(d, res);
+    if (!clip && d.pins.length && Number.isInteger(d.frame) && d.frame >= 0) {
+      // Root Travel of before the drag, for the frames that the drag moves (the project is still unchanged)
+      d.last = Math.max(Math.round(num(p.length)), d.frame, ...d.pins.map(k => (Number.isInteger(k.end) ? k.end : 0)));
+      d.travel0 = compiledTravel(d, d.compiled);
+    }
     d.tr = transformOf(d.pivot, 0, 0, 0);
     if (clip) { d.suspended = true; d.carried = d.pins.filter(k => k.type === "pin"); }      // every mat pin goes along; grips stay
     drag = d;
@@ -283,6 +467,7 @@
       }
     }
     if (d.suspended) carry(d);
+    if (d.suspended && !d.clip) d.reach = previewReach(d);
     requestPose("draft");
     for (const it of list) emitCore("live", d.ci, it.id);
     refresh();
@@ -331,7 +516,8 @@
     drag = null;
     releasePointer(d);
     const out = { ok: true, cancelled: true, ci: d.ci, frame: d.frame, mode: d.clip ? "clip" : "frame", dx: d.dx, dz: d.dz, dyaw: d.dyaw, pivot: d.pivot.slice(),
-      suspended: false, why: d.why || null, pins: d.pins.map(k => ({ index: k.index, id: k.id, name: k.name, type: k.type, eff: k.eff, start: k.start, end: k.end, repinned: false })) };
+      suspended: false, why: d.why || null, repin: d.clip ? null : d.whole ? "interval" : "moved", reach: null, added: 0,
+      pins: d.pins.map(k => ({ index: k.index, id: k.id, name: k.name, type: k.type, eff: k.eff, start: k.start, end: k.end, repinned: false })) };
     if (cancel || !(d.dx || d.dz || d.dyaw)) {
       if (app.live.length) cancelLive(); else requestPose("full");
       refresh();
@@ -346,19 +532,45 @@
       for (const k of out.pins) k.repinned = k.type === "pin";
       toast(`${d.name} moved on every frame: ${plural(moved.keys, "Root Travel key")} and ${plural(moved.pins, "mat pin")}.`);
     } else {
+      // The pose of the drag, while its values are still uncommitted: only a grip that shares its hand with another pin needs it.
+      const shown = d.suspended && d.cpatch && d.carried.some(k => k.type === "grip" && d.carried.some(o => o !== k && o.eff === k.eff)) ? solveFor(d) : null;
       const list = app.live;
       app.live = [];
       for (const o of list) writeValue(o.ci, o.id, o.v);
       if (d.suspended && d.cpatch) {
         out.suspended = true;
-        for (const k of d.carried) {
-          const patch = d.cpatch[k.index];
-          if (!patch || !p.contacts[k.index]) continue;
-          Object.assign(p.contacts[k.index], patch);
-          out.pins.find(q => q.index === k.index).repinned = true;
+        // The frames that the write moved, from the project as it is now (not for Shift / repin "interval").
+        let moved = null;
+        if (!d.whole && d.travel0) {
+          try { moved = movedFrames(d, d.travel0, compiledTravel(d, X.compile(p))); }
+          catch (err) { report("the frames that the drag moved could not be worked out; the pins move for their whole interval", err); }
         }
-        const names = d.carried.map(k => `${k.name} ${k.start}–${k.end}`);
-        toast(`${d.name}: ${plural(names.length, "contact pin")} re-pinned at the new place (${names.join(", ")}).`);
+        if (moved) out.reach = reachOf(d, moved);
+        // From the last contact of the list to the first, so that the new contacts do not shift an index still to come.
+        const names = [], kept = [], plans = new Map(d.carried.map(k => [k, planOf(k, d, moved)]));
+        // A pin that alone holds its limb on the frame, the other pins of the limb being kept: see limbPatch.
+        const alone = k => !!k.limb && (k.type !== "grip" || !!shown) && plans.get(k).mode !== "kept" && k.start <= d.frame && d.frame <= k.end
+          && d.carried.some(o => o !== k && o.eff === k.eff) && d.carried.every(o => o === k || o.eff !== k.eff || plans.get(o).mode === "kept");
+        let split = 0, before = false, after = false;        // pins in parts; an old place before, and after, the new one
+        for (const k of d.carried.slice().sort((a, b) => b.index - a.index)) {
+          const q = out.pins.find(x => x.index === k.index);
+          if (!d.cpatch[k.index] || !p.contacts[k.index]) continue;
+          const patch = alone(k) ? limbPatch(d, k, shown) : d.cpatch[k.index];
+          const parts = storePin(p, k.index, patch, plans.get(k)), at = parts.findIndex(x => x.place === "new"), now = parts[at];
+          Object.assign(q, { repinned: !!now, from: now ? now.start : null, to: now ? now.end : null, parts });
+          out.added += parts.length - 1;
+          if (parts.length > 1) { split++; before = before || at > 0; after = after || at < parts.length - 1; }
+          if (now) names.unshift(`${k.name} ${now.start}–${now.end}`);
+          // a kept pin beside a re-pinned one of its limb holds the old place before or after it, like a part of that pin
+          else if (d.carried.some(o => o.eff === k.eff && plans.get(o).mode !== "kept")) { before = before || k.end < d.frame; after = after || k.start > d.frame; }
+          else kept.unshift(`${k.name} ${k.start}–${k.end}`);
+        }
+        const r = out.reach, one = names.length === 1;
+        const old = split ? [before && r.from !== null ? `up to frame ${r.from - 1}` : "", after && r.to !== null ? `from frame ${r.to + 1}` : ""].filter(Boolean).join(" and ") : "";
+        const its = kept.length === 1 ? "its" : "their";
+        toast(`${d.name}: ` + (names.length ? `${plural(names.length, "contact pin")} re-pinned ${(split && reachText(d, r)) || "at the new place"} (${names.join(", ")}).` : "no contact pin re-pinned.")
+          + (old ? ` The old ${one ? "place holds" : "places hold"} ${old}.` : "")
+          + (kept.length ? ` Not re-pinned, because the wrestler did not move on ${its} frames: ${kept.join(", ")}; ${kept.length === 1 ? "its blend now ends or begins" : "their blends now end or begin"} on the playhead.` : ""));
       }
     }
     commit("anchor");
@@ -377,16 +589,21 @@
   }
   function move(ci = app.sel.ci, o = {}) {
     const dx = num(o.dx), dz = num(o.dz !== undefined ? o.dz : o.dy), dyaw = num(o.dyaw);
-    const b = begin(ci, { kind: dyaw ? "both" : "move", clip: !!o.clip });
+    const b = begin(ci, { kind: dyaw ? "both" : "move", clip: !!o.clip, repin: o.repin === undefined ? "moved" : o.repin });
     if (!b.ok) return b;
     try { update(dx, dz, dyaw); }
     catch (err) { end(true); throw err; }
     return end(false);
   }
+  // The choice of a running drag, changed by automation ("moved" or "interval"; anything else is ignored).
+  function setRepin(v) {
+    if (drag && REPIN.includes(v)) drag.whole = v === "interval";
+  }
   function state() {
     const d = drag;
     return { dragging: !!d, ci: d ? d.ci : null, kind: d ? d.kind : null, clip: d ? d.clip : false, suspended: d ? d.suspended && !d.clip : false, why: d && d.why ? d.why : null,
       dx: d ? d.dx : 0, dz: d ? d.dz : 0, dyaw: d ? d.dyaw : 0, pins: d ? d.pins.length : 0, carried: d ? d.carried.length : 0,
+      repin: d && !d.clip ? (d.whole ? "interval" : "moved") : null, reach: d && d.suspended && !d.clip && !d.whole && d.reach ? { from: d.reach.from, to: d.reach.to } : null,
       marks: marks ? marks.children.length : 0, label: label && label.style.display !== "none" ? label.textContent : "", hover: hover ? { ...hover } : null };
   }
 
@@ -547,7 +764,11 @@
     let text;
     if (d) {
       const amount = d.kind === "turn" ? `${fmt(d.dyaw)}°` : `${fmt(d.dx)}, ${fmt(d.dz)} cm${d.dyaw ? `, ${fmt(d.dyaw)}°` : ""}`;
-      const pins = d.clip ? "every frame" : d.suspended ? `${plural(d.carried.length, "pin")} released: ${d.carried.length === 1 ? "it snaps" : "they snap"} here on release`
+      const one = d.carried.length === 1, its = one ? "its" : "their", plan = d.suspended && !d.clip && !d.whole && d.reach ? d.reach : null;
+      const where = plan && plan.split ? reachText(d, plan) : "", shift = (where || (plan && plan.kept)) && d.pointer !== undefined ? `  ·  Shift: all ${its} frames` : "";
+      const pins = d.clip ? "every frame" : d.suspended ? `${plural(d.carried.length, "pin")} released: `
+        + (plan && plan.kept ? `${one ? "it keeps its" : "they keep their"} place (the wrestler moves on none of ${its} frames)`
+          : `${one ? "it snaps" : "they snap"} here on release` + (d.whole ? `, on all ${its} frames` : where ? `, ${where}` : "")) + shift
         : d.pins.length ? `${plural(d.pins.length, "pin")} held` : "";
       text = `${d.name}  ${amount}${pins ? "  ·  " + pins : ""}`;
     } else {
@@ -609,7 +830,7 @@
     const cv = vp.renderer.domElement;
     if (hit.ci !== app.sel.ci) select(hit.ci);
     if (e.altKey) altAt = performance.now();
-    if (!begin(hit.ci, { kind: hit.part, clip: e.altKey }).ok) return;      // the press is taken (no orbit), nothing is edited
+    if (!begin(hit.ci, { kind: hit.part, clip: e.altKey, repin: e.shiftKey ? "interval" : "moved" }).ok) return;      // the press is taken (no orbit), nothing is edited
     const d = drag;
     d.pointer = e.pointerId; d.grab = hit.at;
     if (hit.part === "turn") {
@@ -623,7 +844,8 @@
   }
   function dragTo(e) {
     const d = drag, at = floorHit(e), snap = e.ctrlKey || e.metaKey;
-    if (!at) return;
+    d.whole = !!e.shiftKey;
+    if (!at) { refresh(); return; }
     if (d.kind === "turn") {
       if (Math.hypot(at[0] - d.pivot[0], at[1] - d.pivot[1]) < 3) return;       // too close to the pivot to give an angle
       const a = angleAbout(d.pivot, at);
@@ -668,6 +890,7 @@
     const up = e => {
       if (!drag || drag.pointer === undefined) return;
       e.stopImmediatePropagation();
+      if (e.type === "pointerup") drag.whole = !!e.shiftKey;
       try { end(e.type === "pointercancel"); }
       catch (err) { abort(); report("an anchor drag could not be stored", err); toast(`The move could not be stored: ${err.message}`, "error"); }
     };
@@ -681,12 +904,15 @@
   // Esc cancels the drag, before the shortcuts of the editor see the key. The Alt of an Alt-drag is not
   // left to the browser, which would open its menu.
   function onKey(e) {
-    if (e.key !== "Escape" || !drag) return;
+    // Shift during a pointer drag: the label shows at once where the released pins will be stored.
+    if (e.key === "Shift" && drag && drag.pointer !== undefined && !drag.clip) { drag.whole = e.type === "keydown"; refresh(); return; }
+    if (e.type !== "keydown" || e.key !== "Escape" || !drag) return;
     e.preventDefault(); e.stopImmediatePropagation();
     try { end(true); } catch (err) { abort(); report("the drag could not be cancelled", err); }
   }
   function onKeyUp(e) {
     if (e.key === "Alt" && performance.now() - altAt < 5000) { e.preventDefault(); altAt = 0; }
+    onKey(e);
   }
 
   // ---- visibility -------------------------------------------------------------------------------------
@@ -718,9 +944,9 @@
     const api = window.__editor.api;
     api.anchor = {
       info, state, move,
-      begin: (ci, o = {}) => begin(ci === undefined || ci === null ? app.sel.ci : ci, { kind: o.kind || "both", clip: !!o.clip }),
-      drag: (o = {}) => update(num(o.dx), num(o.dz !== undefined ? o.dz : o.dy), num(o.dyaw)),
-      end: () => end(false),
+      begin: (ci, o = {}) => begin(ci === undefined || ci === null ? app.sel.ci : ci, { kind: o.kind || "both", clip: !!o.clip, repin: o.repin === undefined ? "moved" : o.repin }),
+      drag: (o = {}) => { setRepin(o.repin); return update(num(o.dx), num(o.dz !== undefined ? o.dz : o.dy), num(o.dyaw)); },
+      end: (o = {}) => { setRepin(o && o.repin); return end(false); },
       cancel: () => end(true),
       show: on => setShow(on === undefined ? !ui.show : on),
       get shown() { return ui.show; },
@@ -737,7 +963,7 @@
     }
     window.__editor.anchor = {
       ui, get root() { return root; }, get items() { return items; }, get dragging() { return !!drag; }, get drag() { return drag; },
-      constants: { BEHIND, R_MOVE, R_TURN_IN, R_TURN_OUT, TOL_SHIFT, TOL_ERR, TWIST_MAX, SNAP_CM, SNAP_DEG, UI_KEY },
+      constants: { BEHIND, R_MOVE, R_TURN_IN, R_TURN_OUT, TOL_SHIFT, TOL_ERR, TWIST_MAX, TOL_SAME, SNAP_CM, SNAP_DEG, UI_KEY },
       sheetUnwrapped: typeof sheet0 === "function" ? (...args) => sheet0.apply(api, args) : null,
       // What a press at a page position would take: { ci, part } or null.
       pick: (x, y) => { const hit = ui.show && !othersFirst() ? pickAt({ clientX: x, clientY: y }) : null; return hit ? { ci: hit.ci, part: hit.part } : null; },
@@ -773,7 +999,7 @@
     };
     const bar = document.querySelector(".viewport .vp-bar") || document.querySelector(".vp-bar");
     if (bar) {
-      toolbarBtn = btn("Anchor", () => setShow(!ui.show), { cls: "mini", title: "Show the floor anchor behind each wrestler. Drag its disc to move the wrestler on the mat, its ring to turn the wrestler. Alt: the whole clip. Ctrl: steps. Esc: cancel." });
+      toolbarBtn = btn("Anchor", () => setShow(!ui.show), { cls: "mini", title: "Show the floor anchor behind each wrestler. Drag its disc to move the wrestler on the mat, its ring to turn the wrestler. Alt: the whole clip. Ctrl: steps. Shift on release: released pins move for their whole interval. Esc: cancel." });
       toolbarBtn.classList.add("anchor-show");
       toolbarBtn.classList.toggle("on", ui.show);
       bar.append(toolbarBtn);

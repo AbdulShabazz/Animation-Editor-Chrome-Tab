@@ -34,7 +34,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvbv2t0",
+   "id": "ntfmx9aa9m714t",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -44,15 +44,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 40,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvbvbt3",
+   "id": "ntfmx9aa9me14w",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -62,38 +65,50 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 40,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "EscapePetersonScrap"
+    "technique": "EscapePetersonScrap",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "EscapePetersonScrap"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvbw1t5",
+   "id": "ntfmx9aa9n214y",
    "name": "NearFall_Criteria",
    "type": "state",
    "time": 0,
-   "duration": 0.316667,
+   "duration": 0.733333,
    "frame": 0,
-   "durationFrames": 19,
+   "durationFrames": 44,
    "sourceFrame": 0,
-   "sourceDurationFrames": 19,
+   "sourceDurationFrames": 44,
    "track": "Count",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
    "payload": {
     "count": "criteria",
-    "bottom": "A"
+    "bottom": "A",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "A",
+     "Scored": true
+    }
    },
    "char": null,
    "color": "#f0a030"
   },
   {
-   "id": "ntfmx7xvbvdt4",
+   "id": "ntfmx9aa9mf14x",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.266667,
@@ -103,19 +118,26 @@
    "sourceFrame": 16,
    "sourceDurationFrames": 24,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "EscapePetersonScrap"
+    "technique": "EscapePetersonScrap",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "EscapePetersonScrap"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvbw8t7",
+   "id": "ntfmx9aa9n514z",
    "name": "Bridge",
    "type": "notify",
    "time": 0.4,
@@ -125,34 +147,18 @@
    "sourceFrame": 24,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Bridge"
+    "label": "Bridge",
+    "properties": {
+     "Label": "Bridge"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvbw5t6",
-   "name": "NearFall_Criteria",
-   "type": "state",
-   "time": 0.633333,
-   "duration": 0.083333,
-   "frame": 38,
-   "durationFrames": 5,
-   "sourceFrame": 38,
-   "sourceDurationFrames": 5,
-   "track": "Count",
-   "class": "",
-   "payload": {
-    "count": "criteria",
-    "bottom": "A"
-   },
-   "char": null,
-   "color": "#f0a030"
-  },
-  {
-   "id": "ntfmx7xvbv5t1",
+   "id": "ntfmx9aa9m914u",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.666667,
@@ -162,15 +168,18 @@
    "sourceFrame": 40,
    "sourceDurationFrames": 84,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvbv8t2",
+   "id": "ntfmx9aa9mc14v",
    "name": "Branch",
    "type": "notify",
    "time": 0.666667,
@@ -180,16 +189,19 @@
    "sourceFrame": 40,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "EscapePetersonScrap",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvbwbt8",
+   "id": "ntfmx9aa9n8150",
    "name": "Break",
    "type": "notify",
    "time": 0.766667,
@@ -199,15 +211,18 @@
    "sourceFrame": 46,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Break"
+    "label": "Break",
+    "properties": {
+     "Label": "Break"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvbwet9",
+   "id": "ntfmx9aa9nb151",
    "name": "Scramble",
    "type": "notify",
    "time": 1.133333,
@@ -217,15 +232,18 @@
    "sourceFrame": 68,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Scramble"
+    "label": "Scramble",
+    "properties": {
+     "Label": "Scramble"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvbwhta",
+   "id": "ntfmx9aa9ne152",
    "name": "Control",
    "type": "notify",
    "time": 1.4,
@@ -235,15 +253,18 @@
    "sourceFrame": 84,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Control"
+    "label": "Control",
+    "properties": {
+     "Label": "Control"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvbwktb",
+   "id": "ntfmx9aa9nj153",
    "name": "Outcome_ScrapSuccess",
    "type": "notify",
    "time": 1.966667,
@@ -253,7 +274,7 @@
    "sourceFrame": 118,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Left Peterson Series",
     "entry": "Escape Left Peterson Scrap Success",
@@ -262,7 +283,18 @@
     "winnerRole": "performer",
     "next": "Top / Down",
     "endsOn": "TOP",
-    "technique": "EscapePetersonScrap"
+    "technique": "EscapePetersonScrap",
+    "properties": {
+     "Series": "Left Peterson Series",
+     "Entry": "Escape Left Peterson Scrap Success",
+     "Result": "ScrapSuccess",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "Top / Down",
+     "EndsOn": "TOP",
+     "Technique": "EscapePetersonScrap",
+     "NotifyName": "Outcome_ScrapSuccess"
+    }
    },
    "char": null,
    "color": "#f59e0b"

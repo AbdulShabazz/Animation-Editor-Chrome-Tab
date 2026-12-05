@@ -29,11 +29,15 @@
   "Phases",
   "Windows",
   "Events",
-  "Flow"
+  "Flow",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvmae1dx",
+   "id": "ntfmx9aajgx1jk",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +47,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 48,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvmak1e0",
+   "id": "ntfmx9aajh31jn",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +68,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 48,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "HighSingleScrap"
+    "technique": "HighSingleScrap",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "HighSingleScrap"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvman1e1",
+   "id": "ntfmx9aajh51jo",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.316667,
@@ -83,19 +97,26 @@
    "sourceFrame": 19,
    "sourceDurationFrames": 29,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "HighSingleScrap"
+    "technique": "HighSingleScrap",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "HighSingleScrap"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvmap1e2",
+   "id": "ntfmx9aaji61jt",
    "name": "Grip",
    "type": "notify",
    "time": 0.533333,
@@ -105,15 +126,18 @@
    "sourceFrame": 32,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Grip"
+    "label": "Grip",
+    "properties": {
+     "Label": "Grip"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvmah1dy",
+   "id": "ntfmx9aajgz1jl",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.8,
@@ -123,15 +147,18 @@
    "sourceFrame": 48,
    "sourceDurationFrames": 102,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvmaj1dz",
+   "id": "ntfmx9aajh11jm",
    "name": "Branch",
    "type": "notify",
    "time": 0.8,
@@ -141,16 +168,82 @@
    "sourceFrame": 48,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "HighSingleScrap",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvmau1e3",
+   "id": "ntfmx9aajhx1jp",
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0.833333,
+   "duration": 0.516667,
+   "frame": 50,
+   "durationFrames": 31,
+   "sourceFrame": 50,
+   "sourceDurationFrames": 31,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.Standing",
+    "properties": {
+     "TagName": "Throw.Start.Standing"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9aajhz1jq",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.833333,
+   "duration": 0.516667,
+   "frame": 50,
+   "durationFrames": 31,
+   "sourceFrame": 50,
+   "sourceDurationFrames": 31,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9aaji21jr",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.833333,
+   "duration": 0.516667,
+   "frame": 50,
+   "durationFrames": 31,
+   "sourceFrame": 50,
+   "sourceDurationFrames": 31,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9aaji81ju",
    "name": "Whizzer",
    "type": "notify",
    "time": 0.9,
@@ -160,15 +253,18 @@
    "sourceFrame": 54,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Whizzer"
+    "label": "Whizzer",
+    "properties": {
+     "Label": "Whizzer"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvmaw1e4",
+   "id": "ntfmx9aajib1jv",
    "name": "LimpLeg",
    "type": "notify",
    "time": 1.166667,
@@ -178,15 +274,39 @@
    "sourceFrame": 70,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Limp leg"
+    "label": "Limp leg",
+    "properties": {
+     "Label": "Limp leg"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvmaz1e5",
+   "id": "ntfmx9aaji41js",
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 1.35,
+   "duration": 0.516667,
+   "frame": 81,
+   "durationFrames": 31,
+   "sourceFrame": 81,
+   "sourceDurationFrames": 31,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Prone",
+    "properties": {
+     "TagName": "Landing.Prone"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9aajid1jw",
    "name": "Mat",
    "type": "notify",
    "time": 1.466667,
@@ -196,15 +316,18 @@
    "sourceFrame": 88,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Mat"
+    "label": "Mat",
+    "properties": {
+     "Label": "Mat"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvmb11e6",
+   "id": "ntfmx9aajif1jx",
    "name": "Control",
    "type": "notify",
    "time": 2.066667,
@@ -214,15 +337,18 @@
    "sourceFrame": 124,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Control"
+    "label": "Control",
+    "properties": {
+     "Label": "Control"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvmb61e7",
+   "id": "ntfmx9aajih1jy",
    "name": "Outcome_ScrapFail",
    "type": "notify",
    "time": 2.4,
@@ -232,7 +358,7 @@
    "sourceFrame": 144,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "High Single Series",
     "entry": "High Single Left Scrap Fail",
@@ -241,7 +367,18 @@
     "winnerRole": "opponent",
     "next": "Top / Down",
     "endsOn": "TOP (A bottom)",
-    "technique": "HighSingleScrap"
+    "technique": "HighSingleScrap",
+    "properties": {
+     "Series": "High Single Series",
+     "Entry": "High Single Left Scrap Fail",
+     "Result": "ScrapFail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "Top / Down",
+     "EndsOn": "TOP (A bottom)",
+     "Technique": "HighSingleScrap",
+     "NotifyName": "Outcome_ScrapFail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

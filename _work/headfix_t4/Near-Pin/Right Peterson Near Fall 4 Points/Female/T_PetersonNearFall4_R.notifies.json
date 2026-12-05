@@ -1,0 +1,264 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_PetersonNearFall4_R",
+ "take": "",
+ "file": "T_PetersonNearFall4_R.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 61,
+ "length": 1,
+ "skeleton": "SK_Female.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_PetersonNearFall4_R_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_PetersonNearFall4_R_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Windows",
+  "Count",
+  "Events",
+  "Flow"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9ngxxv79",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.5,
+   "frame": 0,
+   "durationFrames": 30,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 30,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "continuation",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Settle",
+    "next": "Right Peterson Fall",
+    "technique": "PetersonNearFall4",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "continuation",
+     "Closes": "Settle",
+     "Next": "Right Peterson Fall",
+     "Technique": "PetersonNearFall4"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9ngxxz7a",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0,
+   "duration": 0.5,
+   "frame": 0,
+   "durationFrames": 30,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 30,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "continuation",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Settle",
+    "next": "Right Peterson Fall",
+    "technique": "PetersonNearFall4",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "continuation",
+     "Closes": "Settle",
+     "Next": "Right Peterson Fall",
+     "Technique": "PetersonNearFall4"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9ngxyd7b",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0,
+   "duration": 1,
+   "frame": 0,
+   "durationFrames": 60,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 60,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9ngxyi7d",
+   "name": "Heels",
+   "type": "notify",
+   "time": 0.066667,
+   "duration": 0,
+   "frame": 4,
+   "durationFrames": 0,
+   "sourceFrame": 4,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Heels",
+    "properties": {
+     "Label": "Heels"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9ngxyl7e",
+   "name": "Bridge",
+   "type": "notify",
+   "time": 0.166667,
+   "duration": 0,
+   "frame": 10,
+   "durationFrames": 0,
+   "sourceFrame": 10,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Bridge",
+    "properties": {
+     "Label": "Bridge"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9ngxyn7f",
+   "name": "Flattened",
+   "type": "notify",
+   "time": 0.366667,
+   "duration": 0,
+   "frame": 22,
+   "durationFrames": 0,
+   "sourceFrame": 22,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Flattened",
+    "properties": {
+     "Label": "Flattened"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9ngxyg7c",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 0.466667,
+   "duration": 0.133333,
+   "frame": 28,
+   "durationFrames": 8,
+   "sourceFrame": 28,
+   "sourceDurationFrames": 8,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "B",
+    "properties": {
+     "Count": "down",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9ngxyp7g",
+   "name": "Settle",
+   "type": "notify",
+   "time": 0.5,
+   "duration": 0,
+   "frame": 30,
+   "durationFrames": 0,
+   "sourceFrame": 30,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Settle",
+    "properties": {
+     "Label": "Settle"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9ngxyr7h",
+   "name": "Outcome_Done",
+   "type": "notify",
+   "time": 0.9,
+   "duration": 0,
+   "frame": 54,
+   "durationFrames": 0,
+   "sourceFrame": 54,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Near-Pin",
+    "entry": "Right Peterson Near Fall 4 Points",
+    "result": "Done",
+    "winner": "none",
+    "winnerRole": "none",
+    "next": "Right Peterson Fall",
+    "endsOn": "PETERSON_HOLD",
+    "technique": "PetersonNearFall4",
+    "properties": {
+     "Series": "Near-Pin",
+     "Entry": "Right Peterson Near Fall 4 Points",
+     "Result": "Done",
+     "Winner": "none",
+     "WinnerRole": "none",
+     "Next": "Right Peterson Fall",
+     "EndsOn": "PETERSON_HOLD",
+     "Technique": "PetersonNearFall4",
+     "NotifyName": "Outcome_Done"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

@@ -63,11 +63,39 @@
    "track": "Flow"
   },
   {
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0.433333,
+   "duration": 0.283333,
+   "track": "Cues_ThrowStart"
+  },
+  {
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.433333,
+   "duration": 0.283333,
+   "track": "Cues_ThrowLift"
+  },
+  {
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.433333,
+   "duration": 0.283333,
+   "track": "Cues_ThrowAmplitude"
+  },
+  {
    "name": "Sweep",
    "type": "notify",
    "time": 0.5,
    "duration": 0,
    "track": "Events"
+  },
+  {
+   "name": "Landing.Flank",
+   "type": "state",
+   "time": 0.716667,
+   "duration": 0.116667,
+   "track": "Cues_Landing"
   },
   {
    "name": "Mat",
@@ -362,7 +390,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvm2s1t6",
+     "id": "ntfmx9nwzgs1i7",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -372,15 +400,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvm301t9",
+     "id": "ntfmx9nwzh11ia",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -390,19 +421,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "LegSweepScrap"
+      "technique": "LegSweepScrap",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LegSweepScrap"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvm321ta",
+     "id": "ntfmx9nwzh41ib",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -412,19 +450,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "LegSweepScrap"
+      "technique": "LegSweepScrap",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LegSweepScrap"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvm2w1t7",
+     "id": "ntfmx9nwzgv1i8",
      "name": "Phase_Scrap",
      "type": "state",
      "time": 0.4,
@@ -434,15 +479,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 108,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Scrap"
+      "phase": "Scrap",
+      "properties": {
+       "Phase": "Scrap"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvm2y1t8",
+     "id": "ntfmx9nwzgy1i9",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -452,16 +500,82 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "LegSweepScrap",
-      "label": "Scrap"
+      "label": "Scrap",
+      "properties": {
+       "Label": "Scrap"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvm351tb",
+     "id": "ntfmx9nwzi51ic",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 0.433333,
+     "duration": 0.283333,
+     "frame": 26,
+     "durationFrames": 17,
+     "sourceFrame": 26,
+     "sourceDurationFrames": 17,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwzi91id",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0.433333,
+     "duration": 0.283333,
+     "frame": 26,
+     "durationFrames": 17,
+     "sourceFrame": 26,
+     "sourceDurationFrames": 17,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwzic1ie",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.433333,
+     "duration": 0.283333,
+     "frame": 26,
+     "durationFrames": 17,
+     "sourceFrame": 26,
+     "sourceDurationFrames": 17,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwzih1ig",
      "name": "Sweep",
      "type": "notify",
      "time": 0.5,
@@ -471,15 +585,39 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sweep"
+      "label": "Sweep",
+      "properties": {
+       "Label": "Sweep"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvm381tc",
+     "id": "ntfmx9nwzif1if",
+     "name": "Landing.Flank",
+     "type": "state",
+     "time": 0.716667,
+     "duration": 0.116667,
+     "frame": 43,
+     "durationFrames": 7,
+     "sourceFrame": 43,
+     "sourceDurationFrames": 7,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Flank",
+      "properties": {
+       "TagName": "Landing.Flank"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwzik1ih",
      "name": "Mat",
      "type": "notify",
      "time": 0.733333,
@@ -489,15 +627,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Mat"
+      "label": "Mat",
+      "properties": {
+       "Label": "Mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvm3a1td",
+     "id": "ntfmx9nwzim1ii",
      "name": "Control",
      "type": "notify",
      "time": 1.066667,
@@ -507,15 +648,18 @@
      "sourceFrame": 64,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvm3c1te",
+     "id": "ntfmx9nwziq1ij",
      "name": "Outcome_Scrap",
      "type": "notify",
      "time": 2.1,
@@ -525,7 +669,7 @@
      "sourceFrame": 126,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Greco Series",
       "entry": "Leg Sweep Right Scrap",
@@ -534,7 +678,18 @@
       "winnerRole": "performer",
       "next": "Top / Down",
       "endsOn": "TOP",
-      "technique": "LegSweepScrap"
+      "technique": "LegSweepScrap",
+      "properties": {
+       "Series": "Greco Series",
+       "Entry": "Leg Sweep Right Scrap",
+       "Result": "Scrap",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Top / Down",
+       "EndsOn": "TOP",
+       "Technique": "LegSweepScrap",
+       "NotifyName": "Outcome_Scrap"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -564,7 +719,20 @@
     "limit": 1
    },
    "retimed": false,
-   "sourceSeconds": 2.2
+   "sourceSeconds": 2.2,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "controlledTrip"
+    ],
+    "checks": {
+     "controlledTrip": true
+    },
+    "why": "a trip: controlled only (NCAA 5.3)",
+    "review": "UWW Greco-Roman forbids tripping and the active use of the legs; TODO.md 2.6 lists the body lock inside trip and the foot sweep as legal in all three rulesets, so the trips stay on until the designer rules"
+   }
   },
   "Male": {
    "files": {
@@ -836,7 +1004,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvtu81vb",
+     "id": "ntfmx9nx84c218",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -846,15 +1014,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvtuf1ve",
+     "id": "ntfmx9nx84i21b",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -864,19 +1035,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "LegSweepScrap"
+      "technique": "LegSweepScrap",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LegSweepScrap"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvtuh1vf",
+     "id": "ntfmx9nx84k21c",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -886,19 +1064,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "LegSweepScrap"
+      "technique": "LegSweepScrap",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LegSweepScrap"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvtub1vc",
+     "id": "ntfmx9nx84e219",
      "name": "Phase_Scrap",
      "type": "state",
      "time": 0.4,
@@ -908,15 +1093,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 108,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Scrap"
+      "phase": "Scrap",
+      "properties": {
+       "Phase": "Scrap"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvtud1vd",
+     "id": "ntfmx9nx84g21a",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -926,16 +1114,82 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "LegSweepScrap",
-      "label": "Scrap"
+      "label": "Scrap",
+      "properties": {
+       "Label": "Scrap"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvtuj1vg",
+     "id": "ntfmx9nx85f21d",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 0.433333,
+     "duration": 0.283333,
+     "frame": 26,
+     "durationFrames": 17,
+     "sourceFrame": 26,
+     "sourceDurationFrames": 17,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx85i21e",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0.433333,
+     "duration": 0.283333,
+     "frame": 26,
+     "durationFrames": 17,
+     "sourceFrame": 26,
+     "sourceDurationFrames": 17,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx85k21f",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.433333,
+     "duration": 0.283333,
+     "frame": 26,
+     "durationFrames": 17,
+     "sourceFrame": 26,
+     "sourceDurationFrames": 17,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx85p21h",
      "name": "Sweep",
      "type": "notify",
      "time": 0.5,
@@ -945,15 +1199,39 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sweep"
+      "label": "Sweep",
+      "properties": {
+       "Label": "Sweep"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvtul1vh",
+     "id": "ntfmx9nx85n21g",
+     "name": "Landing.Flank",
+     "type": "state",
+     "time": 0.716667,
+     "duration": 0.116667,
+     "frame": 43,
+     "durationFrames": 7,
+     "sourceFrame": 43,
+     "sourceDurationFrames": 7,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Flank",
+      "properties": {
+       "TagName": "Landing.Flank"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx85s21i",
      "name": "Mat",
      "type": "notify",
      "time": 0.733333,
@@ -963,15 +1241,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Mat"
+      "label": "Mat",
+      "properties": {
+       "Label": "Mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvtum1vi",
+     "id": "ntfmx9nx85u21j",
      "name": "Control",
      "type": "notify",
      "time": 1.066667,
@@ -981,15 +1262,18 @@
      "sourceFrame": 64,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvtuo1vj",
+     "id": "ntfmx9nx85x21k",
      "name": "Outcome_Scrap",
      "type": "notify",
      "time": 2.1,
@@ -999,7 +1283,7 @@
      "sourceFrame": 126,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Greco Series",
       "entry": "Leg Sweep Right Scrap",
@@ -1008,7 +1292,18 @@
       "winnerRole": "performer",
       "next": "Top / Down",
       "endsOn": "TOP",
-      "technique": "LegSweepScrap"
+      "technique": "LegSweepScrap",
+      "properties": {
+       "Series": "Greco Series",
+       "Entry": "Leg Sweep Right Scrap",
+       "Result": "Scrap",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Top / Down",
+       "EndsOn": "TOP",
+       "Technique": "LegSweepScrap",
+       "NotifyName": "Outcome_Scrap"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1038,7 +1333,20 @@
     "limit": 1
    },
    "retimed": false,
-   "sourceSeconds": 2.2
+   "sourceSeconds": 2.2,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "controlledTrip"
+    ],
+    "checks": {
+     "controlledTrip": true
+    },
+    "why": "a trip: controlled only (NCAA 5.3)",
+    "review": "UWW Greco-Roman forbids tripping and the active use of the legs; TODO.md 2.6 lists the body lock inside trip and the foot sweep as legal in all three rulesets, so the trips stay on until the designer rules"
+   }
   }
  }
 }

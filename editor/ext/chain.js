@@ -19,14 +19,42 @@
                     to another place; its × removes it; Clear empties the drawer. One entry
                     may give several cards.
      A card         keeps its own copy of what it plays, taken when it is added: the clip
-                    data, or for a file of a connected folder its file handle. Removing the
-                    entry from the clip list leaves the card, and removing the card leaves
-                    the entry. The cards are kept in this tab only; a reload empties them.
+                    data, or for a file of a connected folder what identifies the file
+                    (the name of the folder, the file name, the wrestler it is read for).
+                    Removing the entry from the clip list leaves the card, and removing
+                    the card leaves the entry.
+     Stored         The cards are part of the project (project.chain; a project without
+                    cards has no such field):
+                      { cards: [{ name, kind, clip: "<key>" },                  clip data
+                                { name, kind: "folder", file, folder, wrestler }],  a folder file
+                        clips: { "<key>": <clip data> } }
+                    Every distinct clip is stored once, under a hash of its JSON text, and
+                    the cards refer to it (one entry may give several cards). The cards
+                    are therefore saved and opened with the project, autosaved, restored
+                    after a reload, kept in the recovery snapshots and copied by a clone.
+                    Their clip data counts toward the size of the project: in every undo
+                    step in memory, the autosave, every snapshot and the saved file. A
+                    card of a folder file costs a few bytes: after a reload its file is
+                    found again in the connected folder of that name. Until then the card
+                    is shown as missing (greyed) and the preview skips it.
+     Undo           Adding, moving and removing a card, Clear and Return to Quick Load are
+                    each ONE undo step ("Chain: add card", "Chain: move card", "Chain:
+                    remove card", "Chain: clear", "Chain: return to Quick Load"), made
+                    with the commit of the core, so Ctrl+Z / Ctrl+Y, the History panel,
+                    the autosave and the persistent history carry them.
+     Loading        Quick Load, Open Copy and Insert change the timeline and leave the
+                    cards. An opened project (Open, a dropped project file, Quick Load of
+                    a project entry) brings its own cards; when it has none, the cards of
+                    the drawer stay, so a chain can be built across loads. New, a restored
+                    snapshot, undo, redo and api.setProject show exactly the cards of the
+                    project they bring.
      Context menu   (right-click on a card): Play from here, Return to Quick Load (the
                     card's clip goes back into the clip list as an imported entry, stored
                     by editor/ext/cliplist.js; a folder card returns with the clip read
-                    from its file; an entry that is still listed is selected instead of
-                    added twice), Remove from chain. Esc or a click elsewhere closes it.
+                    from its file; the card then holds the data of that entry, so it no
+                    longer needs the folder; an entry that is still listed is selected
+                    instead of added twice), Remove from chain. Esc or a click elsewhere
+                    closes it.
      A step         is what Quick Load of the card makes, built on a copy of the project
                     (the patched Quick Load of the core with the option dry). A card with
                     both wrestlers replaces everything and plays at its own frame rate and
@@ -38,7 +66,8 @@
      Folder files   are read from disk when the preview starts. An FBX or GLB whose name
                     ends on a wrestler (…_A, …_B) is read for that wrestler, any other one
                     for the wrestler selected when the card was added. A file that cannot
-                    be read is skipped with a message.
+                    be read is skipped with a message, and so is a card whose folder is
+                    not connected.
      The preview    solves the steps on the UI thread (To / Eo of the core, with the
                     tracks and drivers folded in by EXT12.compileIsolated) and writes the
                     poses straight into the character views. Step k lasts (frames - 1) /
@@ -58,8 +87,9 @@
                     size. A preview shows the same outline during the last 0.4 s before
                     a cut.
 
-   Nothing of the tab is changed: T.project, the playhead, the selection, the undo
-   history, the autosave, the recovery snapshots and the clip library stay as they are.
+   The preview and the seam hints change nothing of the tab: T.project, the playhead, the
+   selection, the undo history, the autosave, the recovery snapshots and the clip library
+   stay as they are. Only a change of the cards changes the project (Stored, Undo above).
    While the preview runs the viewport is covered by a layer of its own: the camera can
    be turned, moved and zoomed there, and nothing can be selected or dragged. Handles,
    paths, contact marks and driver primitives are hidden. A change of the timeline (a
@@ -79,6 +109,7 @@
   const clips = () => window.__editor.io.clips;
   const viewport = () => window.__editor.vp;
   const clone = v => JSON.parse(JSON.stringify(v));
+  const isObj = v => !!v && typeof v === "object" && !Array.isArray(v);
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
   const fpsText = v => (Number.isInteger(v) ? String(v) : String(+(+v).toFixed(3)));
@@ -93,9 +124,13 @@
 
   // ---- the chain -----------------------------------------------------------------------------------------
   // A card (an item of the chain) keeps its own copy of what it plays:
-  //   { id, name, kind, file, source, cover, clip }  clip: a copy of the clip data of the entry
-  //   { id, name, kind, file, source, cover, lazy, ci }  lazy: the file handle of a file of a connected folder
-  // `source` is the entry the card was made from; it only marks the rows of the clip list.
+  //   { id, name, kind, file, source, cover, clip, key }  clip: a copy of the clip data of the entry; key: the hash of its JSON text
+  //   { id, name, kind, file, source, cover, folder, wrestler, ci, lazy }  a file of a connected folder: the name of the folder, the
+  //                    wrestler it is read for (its id; ci: its index) and lazy, the file handle (null while that folder is not
+  //                    connected: the card is missing)
+  // `source` is the entry of the clip list the card belongs to; it only marks the rows of the clip list.
+  // The cards are stored in the project (project.chain, see "the stored chain" below). id, source, cover, ci and lazy belong
+  // to the page: they are made again when the cards are read from a project.
   const chain = [];
   let seq = 0;
   let loop = false;
@@ -131,14 +166,18 @@
   const folderWrestler = e => (isSingleFile(e.file) ? window.MotionEditorClipList.wrestlerOf(e.file, clamp(app.sel.ci || 0, 0, app.project.chars.length - 1)) : undefined);
   const coverOfEntry = e => (e.lazy ? coverOf({ ci: folderWrestler(e) }) : coverOfClip(e));
 
-  // A card made from an entry of the clip list.
-  function itemOf(e) {
+  // A card made from an entry of the clip list. `more`: cards made in the same step, not yet in the chain.
+  function itemOf(e, more = []) {
     const it = { id: ++seq, name: String(e.name || "Untitled"), kind: kindOf(e), file: e.file || null, source: e };
-    if (e.lazy) { it.lazy = e.lazy; it.ci = folderWrestler(e); }
-    else it.clip = clone(e);
+    if (e.lazy) {
+      const ci = folderWrestler(e);
+      Object.assign(it, { folder: folderName(), wrestler: ci === undefined ? undefined : charIds()[ci], ci, lazy: e.lazy });
+      handles.set(slot(it.folder, it.file), e.lazy);
+    } else Object.assign(it, keep(dataOf(e), more));
     it.cover = coverOf(it);
     return it;
   }
+  function itemsOf(entries) { const out = []; for (const e of entries) out.push(itemOf(e, out)); return out; }
 
   // Name of a step: its clip, and the wrestlers when it does not hold all of them.
   function stepName(items) {
@@ -172,7 +211,7 @@
 
   // Seconds a card plays, as far as known before a preview (a file of a folder: once it has been read).
   function durationOf(it) {
-    const c = it.clip || (it.loaded && it.loaded.clip);
+    const c = it.clip || readOf(it);
     return c && Number.isFinite(+c.length) ? Math.max(0, +c.length) / (+c.fps || 60) : null;
   }
   function stepDuration(g) {
@@ -180,16 +219,202 @@
     return d.some(x => x === null) ? null : Math.max(...d);
   }
 
-  // ---- changes of the chain --------------------------------------------------------------------------------
-  // The chain that plays is no longer the chain of the drawer: the preview stops.
-  function changed() {
+  // ---- the stored chain: project.chain ------------------------------------------------------------------------
+  // The cards are part of the project of the tab, so they are saved and opened with it, autosaved, restored after a
+  // reload, kept in the undo history and in the recovery snapshots, and copied by a clone:
+  //   project.chain = { cards: [{ name, kind, clip: "<key>" } | { name, kind: "folder", file, folder, wrestler }],
+  //                     clips: { "<key>": <clip data> } }
+  // A project without cards has no field `chain` (the files of the library exporters stay as they were). Every distinct
+  // clip is stored once, under the hash of its JSON text; a card of a folder file stores what identifies the file: the
+  // name of its folder, its file name and the id of the wrestler it is read for (none for a file of every wrestler).
+  const handles = new Map();           // "<folder>\n<file>" -> the file handle this page saw last for that file
+  const reads = new Map();             // "<folder>\n<file>\n<wrestler index>" -> { key, clip }: the last read of that file, shared by its cards
+  const entryKeys = new WeakMap();     // entry of the clip list -> { n, key }: the hash of its data (n: its number of fields)
+  const slot = (...parts) => parts.join("\n");
+  const folderName = () => (app.bridgeDir && typeof app.bridgeDir.name === "string" ? app.bridgeDir.name : "");
+  const KEEP_ON = new Set(["open"]);   // reasons of a new project that keeps the cards of the drawer when it brings none
+  let storedText = "";                 // JSON of project.chain.cards as last written or read; "" without cards
+  let committing = false;              // the commit in progress changes the cards, not the timeline
+
+  // 64 bits of a text as 16 hex digits (two 32-bit hashes of its characters, mixed).
+  function hashOf(text) {
+    let a = 0xdeadbeef, b = 0x41c6ce57;
+    for (let i = 0; i < text.length; i++) { const c = text.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+    a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+    b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+    return (b >>> 0).toString(16).padStart(8, "0") + (a >>> 0).toString(16).padStart(8, "0");
+  }
+  // The clip data a card keeps of an entry: a copy. The project of a project entry comes without cards of its own.
+  function dataOf(e) {
+    const d = clone(e);
+    if (isObj(d.project) && "chain" in d.project) delete d.project.chain;
+    return d;
+  }
+  // { clip, key } of clip data. A card that holds the same data already shares it (one entry may give several cards),
+  // and two different clips never share a key.
+  function keep(data, more = []) {
+    const text = JSON.stringify(data), hash = hashOf(text), cards = chain.concat(more);
+    for (let n = 1; ; n++) {
+      const key = n === 1 ? hash : `${hash}-${n}`, same = cards.find(x => x.clip && x.key === key);
+      if (!same) return { clip: data, key };
+      if (JSON.stringify(same.clip) === text) return { clip: same.clip, key };
+    }
+  }
+  const isClip = c => isObj(c) && Array.isArray(c.chars);
+  const missing = it => !it.clip && !it.lazy;
+  const missingNote = it => `Missing: “${it.file}” of the folder “${it.folder || "?"}” is not connected. Connect the folder “${it.folder || "?"}” again (the folder button of the Animations panel, or Reconnect there) and this card plays again.`;
+  // The last read of the file of a folder card, when there was one.
+  const readOf = it => { const r = it.loaded || (it.file ? reads.get(slot(it.folder, it.file, it.ci === undefined ? "" : it.ci)) : null); return r ? r.clip : null; };
+
+  // A card as the project stores it, and the cards of the drawer as the project stores them (null without cards).
+  const cardOf = it => (it.clip ? { name: it.name, kind: it.kind, ...(it.file ? { file: it.file } : {}), clip: it.key }
+    : { name: it.name, kind: it.kind, file: it.file, folder: it.folder || "", ...(it.wrestler === undefined ? {} : { wrestler: it.wrestler }) });
+  const cardsText = () => (chain.length ? JSON.stringify(chain.map(cardOf)) : "");
+  function toStored() {
+    if (!chain.length) return null;
+    const out = { cards: chain.map(cardOf) }, data = {};
+    for (const it of chain) if (it.clip && !(it.key in data)) data[it.key] = it.clip;
+    if (Object.keys(data).length) out.clips = data;
+    return out;
+  }
+  // The cards of a project that can be read: { cards, clips }, or null when it holds none.
+  function readStored(p) {
+    const c = isObj(p) ? p.chain : null;
+    if (!isObj(c) || !Array.isArray(c.cards)) return null;
+    const data = isObj(c.clips) ? c.clips : {};
+    const cards = c.cards.filter(x => isObj(x) && (typeof x.clip === "string" ? isClip(data[x.clip]) : typeof x.file === "string" && x.file !== ""));
+    return cards.length ? { cards, clips: data } : null;
+  }
+  // A project that is loaded, opened or set: cards that cannot be read and clips that no card refers to are dropped, and
+  // a chain without cards is removed, so a project without cards never has the field.
+  function tidy(p) {
+    if (!isObj(p) || !("chain" in p)) return p;
+    const c = readStored(p);
+    if (!c) { delete p.chain; return p; }
+    const used = new Set(c.cards.map(x => x.clip).filter(k => typeof k === "string"));
+    if (c.cards.length !== p.chain.cards.length) p.chain.cards = c.cards;
+    if (isObj(p.chain.clips)) {
+      for (const k of Object.keys(p.chain.clips)) if (!used.has(k)) delete p.chain.clips[k];
+      if (!Object.keys(p.chain.clips).length) delete p.chain.clips;
+    } else if ("clips" in p.chain) delete p.chain.clips;
+    return p;
+  }
+  // The file handle of a card of a folder file: the file of that name in the connected folder of that name, else the
+  // handle this page saw before for that folder and file. Without one the card is missing.
+  function resolveHandle(it) {
+    if (it.clip) return null;
+    const k = slot(it.folder, it.file);
+    const e = folderName() === it.folder ? clips().library.folder.find(x => x.lazy && x.file === it.file) : null;
+    if (e) handles.set(k, e.lazy);
+    it.lazy = (e && e.lazy) || handles.get(k) || null;
+    return it.lazy;
+  }
+  // A card of the drawer made from a card as the project stores it.
+  function itemOfCard(card, data) {
+    const it = { id: ++seq, name: String(card.name || "Untitled"), kind: typeof card.kind === "string" && card.kind ? card.kind : card.clip ? "file" : "folder", file: card.file || null, source: null };
+    if (typeof card.clip === "string") { it.key = card.clip; it.clip = data[card.clip]; }
+    else {
+      it.folder = typeof card.folder === "string" ? card.folder : "";
+      if (typeof card.wrestler === "string") it.wrestler = card.wrestler;
+      const ci = it.wrestler === undefined ? -1 : charIds().indexOf(it.wrestler);
+      it.ci = ci >= 0 ? ci : it.wrestler === undefined ? undefined : folderWrestler({ file: it.file });
+      resolveHandle(it);
+    }
+    it.cover = coverOf(it);
+    return it;
+  }
+  function keyOfEntry(e) {
+    const n = Object.keys(e).length, hit = entryKeys.get(e);
+    if (hit && hit.n === n) return hit.key;
+    const key = hashOf(JSON.stringify(dataOf(e)));
+    entryKeys.set(e, { n, key });
+    return key;
+  }
+  // After a reload, an undo or a change of the clip list: a missing card finds its file in the connected folder again,
+  // and a card finds the entry of the list it belongs to (by its file, or by its data). Returns what was found.
+  function relink() {
+    const all = clips().allClips(), out = { revived: 0, linked: 0 };
+    for (const it of chain) {
+      if (missing(it) && resolveHandle(it)) out.revived++;
+      if (it.source && all.includes(it.source)) continue;
+      const e = it.clip ? all.find(x => !x.lazy && String(x.name) === String(it.clip.name) && keyOfEntry(x) === String(it.key).split("-")[0])
+        : all.find(x => x.lazy && x.file === it.file && (x.lazy === it.lazy || folderName() === it.folder));
+      if (e) { it.source = e; out.linked++; }
+    }
+    return out;
+  }
+  // The project of the tab was replaced or restored (the start, undo, redo, a step of the history, Open, New, a
+  // snapshot, api.setProject): the drawer shows the cards that project holds. Returns true when they are other cards.
+  function adopt() {
+    const c = readStored(app.project), text = c ? JSON.stringify(c.cards) : "";
+    if (text === storedText) {
+      // the same cards in another copy of the project (the undo of an edit of the timeline): they play that copy's data
+      for (const it of chain) { if (it.clip && c && isClip(c.clips[it.key])) it.clip = c.clips[it.key]; it.cover = coverOf(it); }
+      return false;
+    }
+    storedText = text;
+    chain.splice(0, chain.length, ...(c ? c.cards.map(card => itemOfCard(card, c.clips)) : []));
+    relink();
     seams = null;
-    if (run) stop("chain"); else redraw();
+    if (run) stop("project"); else redraw();
+    scheduleMeasure();
+    return true;
+  }
+  // Writes the cards into the project as ONE undo step, with the commit of the core: the autosave and the persistent
+  // history carry it and Ctrl+Z takes it back. Nothing is written when the project holds these cards already.
+  function store(label) {
+    const text = cardsText();
+    if (!app.project || text === storedText) return false;
+    const next = toStored();
+    if (next) app.project.chain = next; else delete app.project.chain;
+    storedText = text;
+    committing = true;
+    try { core.$e(label); }
+    catch (err) { report("the cards could not be stored in the project", err); }
+    finally { committing = false; }
+    return true;
+  }
+  // What the project holds of the cards, with the size of every clip in place of its data (for scripts and checks).
+  function storedInfo() {
+    const c = app.project && app.project.chain;
+    if (!isObj(c) || !Array.isArray(c.cards)) return null;
+    const data = isObj(c.clips) ? c.clips : {}, out = { cards: clone(c.cards), clips: {}, size: JSON.stringify(c).length };
+    for (const key of Object.keys(data)) {
+      const d = data[key] || {};
+      out.clips[key] = { name: String(d.name || ""), fps: +d.fps || 60, length: +d.length || 0, size: JSON.stringify(d).length, cards: c.cards.filter(x => isObj(x) && x.clip === key).length };
+    }
+    return out;
+  }
+  // Every project that is loaded, opened or set passes here first (the wrapper of editor/ext/history.js, loaded later,
+  // sees the result). An opened project that brings no cards keeps the cards of the drawer (KEEP_ON); one that brings
+  // cards of its own replaces them, with a message.
+  const setProject0 = core.La;
+  core.La = function (project, opts) {
+    let note = "";
+    try {
+      tidy(project);
+      const cur = app.project, mine = isObj(project) && opts && KEEP_ON.has(opts.reason) && cur !== project ? readStored(cur) : null, own = mine ? readStored(project) : null;
+      if (mine && !own) project.chain = { cards: mine.cards.map(x => ({ ...x })), ...(Object.keys(mine.clips).length ? { clips: { ...mine.clips } } : {}) };
+      else if (mine && JSON.stringify(own.cards) !== JSON.stringify(mine.cards)) note = "The opened project brings a chain of its own, which replaces the cards of the drawer. Undo (Ctrl+Z) brings back the project before, with its cards.";
+    } catch (err) { report("the cards of the project could not be read", err); }
+    const out = setProject0.call(this, project, opts);
+    if (note) toast(note);
+    return out;
+  };
+
+  // ---- changes of the chain --------------------------------------------------------------------------------
+  // The chain that plays is no longer the chain of the drawer: the preview stops. The cards go into the project as one
+  // undo step named `label`.
+  function changed(label = "chain: cards") {
+    seams = null;
+    if (run) stop("chain");
+    store(label);
+    redraw();
     scheduleMeasure();
   }
-  function insertItems(items, at = chain.length) { chain.splice(clamp(at, 0, chain.length), 0, ...items); changed(); }
-  function removeAt(positions) { for (const i of [...positions].sort((a, b) => b - a)) chain.splice(i, 1); changed(); }
-  function clear() { chain.length = 0; changed(); }
+  function insertItems(items, at = chain.length) { chain.splice(clamp(at, 0, chain.length), 0, ...items); changed(items.length === 1 ? "chain: add card" : "chain: add cards"); }
+  function removeAt(positions) { for (const i of [...positions].sort((a, b) => b - a)) chain.splice(i, 1); changed("chain: remove card"); }
+  function clear() { chain.length = 0; changed("chain: clear"); }
   // Card gi (index) goes before card `to` (index; the number of cards for the end).
   function moveCard(gi, to) {
     const gs = layout().groups;
@@ -197,7 +422,7 @@
     const g = gs[gi], rest = gs.filter((_, k) => k !== gi);
     rest.splice(to > gi ? to - 1 : to, 0, g);
     chain.splice(0, chain.length, ...rest.flatMap(x => x.items));
-    changed();
+    changed("chain: move card");
     return true;
   }
   function setLoop(on) {
@@ -231,7 +456,7 @@
   // Ctrl+click (Cmd+click) appends a card and opens the drawer.
   function rowClick(e, ev) {
     if (!ev || !(ev.ctrlKey || ev.metaKey)) return false;
-    insertItems([itemOf(e)]);
+    insertItems(itemsOf([e]));
     setOpen(true);
     return true;
   }
@@ -284,8 +509,8 @@
     if (run && run.phase === "playing") { const s = run.steps[run.k]; return `Playing card ${s.group + 1} of ${gs.length}: ${s.name}`; }
     if (run) return "Loading the cards…";
     if (!gs.length) return "Drag animations here, or Ctrl+click them in the clip list";
-    const d = gs.map(stepDuration);
-    return `${plural(gs.length, "card")}${d.every(x => x !== null) ? ` · ${secText(d.reduce((a, b) => a + b, 0))}` : ""}`;
+    const d = gs.map(stepDuration), gone = gs.filter(g => g.items.some(missing)).length;
+    return `${plural(gs.length, "card")}${d.every(x => x !== null) ? ` · ${secText(d.reduce((a, b) => a + b, 0))}` : ""}${gone ? ` · ${gone} missing` : ""}`;
   }
   function renderHandle() {
     const h = drawer.handle;
@@ -298,7 +523,7 @@
     });
     if (on) play.prepend(svg(ICON.stop));
     const loopB = btn("", () => setLoop(!loop), { icon: "loop", size: 14, cls: "icononly chain-loop" + (loop ? " on" : ""), title: `Loop: start again after the last card (${loop ? "on" : "off"})` });
-    const clearB = drawer.open && n ? btn("Clear", () => clear(), { cls: "mini chain-clear", title: "Remove every card (the clip list is not changed)" }) : null;
+    const clearB = drawer.open && n ? btn("Clear", () => clear(), { cls: "mini chain-clear", title: "Remove every card (the clip list is not changed). Undo (Ctrl+Z) brings them back." }) : null;
     const hintsB = btn("Seam hints", () => setHints(!hintsOn), { cls: "mini chain-hints" + (hintsOn ? " on" : ""),
       title: `Seam hints (${hintsOn ? "on" : "off"}): mark the seams where two cards do not meet, explain them and suggest a change. Nothing is changed.` });
     h.replaceChildren(...[
@@ -323,16 +548,16 @@
     if (!keep) { closeMenu(); closeHint(); }
     box.classList.toggle("hints", hintsOn);
     const gs = layout().groups, now = run && run.phase === "playing" ? run.steps[run.k].group : -1, ids = charIds();
-    if (!gs.length) { box.replaceChildren(el("div.chain-empty", null, "Drag animations from the clip list here, or Ctrl+click them. A card keeps its own copy of the animation.")); return; }
+    if (!gs.length) { box.replaceChildren(el("div.chain-empty", null, "Drag animations from the clip list here, or Ctrl+click them. A card keeps its own copy of the animation; the cards are stored with the project.")); return; }
     box.replaceChildren(...gs.map((g, k) => {
       const d = stepDuration(g), s = seamBefore(k);
       const tag = g.items.length > 1 ? g.items.map(it => (it.cover || []).map(i => ids[i]).join("")).join(" + ") : g.cover && g.cover.length ? `${g.cover.map(i => ids[i]).join(", ")} only` : "";
       const label = g.items.length > 1 ? clipName(g.items[0]) : g.items[0].name;
       const kinds = [...new Set(g.items.map(it => it.kind))].join(", ");
-      const failed = g.items.some(it => skippedItems.has(it));
-      return el("div.chain-card" + (k === now ? ".now" : "") + (s && !s.seamless ? ".cut" : s ? ".seamless" : "") + (failed ? ".failed" : ""), {
+      const gone = g.items.filter(missing), failed = !gone.length && g.items.some(it => skippedItems.has(it));
+      return el("div.chain-card" + (k === now ? ".now" : "") + (s && !s.seamless ? ".cut" : s ? ".seamless" : "") + (failed ? ".failed" : "") + (gone.length ? ".missing" : ""), {
         "data-card": String(k + 1),
-        title: `${failed ? "Could not be read in the last preview, so it was skipped.\n" : ""}Card ${k + 1}: ${g.name} (${kinds}${g.items.some(it => it.file) ? `: ${g.items.map(it => it.file).filter(Boolean).join(", ")}` : ""})`
+        title: `${gone.length ? gone.map(missingNote).join("\n") + "\n" : failed ? "Could not be read in the last preview, so it was skipped.\n" : ""}Card ${k + 1}: ${g.name} (${kinds}${g.items.some(it => it.file) ? `: ${g.items.map(it => it.file).filter(Boolean).join(", ")}` : ""})`
           + `${g.cover && g.cover.length ? ". The other wrestler plays what the timeline holds, as after a Quick Load." : ""}`
           + `${s ? `\n${seamTitle(s, (gs[s.from] || gs[k - 1]).name, g.name)}` : ""}\nDrag to move it; double-click to play from here; right-click for more.`,
         onpointerdown: ev => press(ev, { kind: "card", card: k, label }),
@@ -345,10 +570,10 @@
           : s ? null : el("span.chain-seam.wait", { title: "Seam not measured yet" }, "…"),
         el("div.chain-card-top", null, el("b.chain-card-no", null, String(k + 1)), el("span.chain-card-name", null, label)),
         el("div.chain-card-meta", null,
-          el("span.chain-card-dur", null, d === null ? (g.items[0].file || "").split(".").pop().toUpperCase() || "?" : secText(d)),
+          el("span.chain-card-dur", null, gone.length ? "missing" : d === null ? (g.items[0].file || "").split(".").pop().toUpperCase() || "?" : secText(d)),
           tag ? el("span.chain-card-tag", null, tag) : null,
           el("span.grow"),
-          el("button.chain-card-x", { title: "Remove this card (the clip list is not changed)", onclick: ev => { ev.stopPropagation(); removeAt(g.at); } }, "×")));
+          el("button.chain-card-x", { title: "Remove this card (the clip list is not changed). Undo (Ctrl+Z) brings it back.", onclick: ev => { ev.stopPropagation(); removeAt(g.at); } }, "×")));
     }));
     if (hint) { const b = box.querySelector(`.chain-seam-badge[data-seam="${hint.k}"]`); if (b) b.classList.add("open"); else closeHint(); }
     reveal();
@@ -393,7 +618,7 @@
     const root = el("div.chain-menu", { role: "menu", oncontextmenu: ev => ev.preventDefault() },
       el("div.chain-menu-head", null, g.name),
       entry("Play from here", "Preview the chain from this card", k => preview({ from: k + 1 })),
-      entry("Return to Quick Load", "Put this card's animation back into the clip list as an imported entry (kept after a reload), where it can be quick-loaded and saved", k => returnToList(k)),
+      entry("Return to Quick Load", "Put this card's animation back into the clip list as an imported entry (kept after a reload), where it can be quick-loaded and saved. The card then holds the data of that entry.", k => returnToList(k)),
       el("div.chain-menu-sep"),
       entry("Remove from chain", "Remove this card (the clip list is not changed)", k => removeAt(layout().groups[k].at), ".bad"));
     document.body.append(root);
@@ -408,7 +633,8 @@
 
   // Return to Quick Load: every card of the step goes back into the clip list as an imported entry (stored like the
   // other imported entries, so it is kept after a reload), unless the entry it came from is still listed: then that
-  // entry is selected instead. A card of a folder file returns with the clip read from the file. The card stays.
+  // entry is selected instead. A card of a folder file returns with the clip read from the file. The card stays; it
+  // belongs to the new entry and holds its data from now on (one undo step), so it no longer needs the folder.
   async function returnToList(k) {
     const g = layout().groups[k];
     if (!g) return { added: [], found: [], failed: [] };
@@ -421,15 +647,19 @@
         delete data.builtin; delete data.lazy;
         const e = { ...data, name: it.clip ? it.clip.name || it.name : it.name, imported: true };
         L.folder.push(e);
-        it.source = e;
         added.push(it.name);
         pick = pick || e;
+        if (!chain.includes(it)) continue;                  // the card was removed while its file was read
+        for (const key of ["lazy", "folder", "wrestler", "ci", "loaded"]) delete it[key];
+        Object.assign(it, keep(dataOf(e)), { kind: "imported", file: null, source: e });
+        it.cover = coverOf(it);
       } catch (err) {
         report(`“${it.name}” could not be returned to the clip list`, err);
         failed.push(it.name);
       }
     }
     if (added.length && window.MotionEditorClipList) MotionEditorClipList.save();
+    if (cardsText() !== storedText) changed("chain: return to Quick Load");
     if (panel && typeof panel.select === "function" && pick) { try { panel.select(pick); } catch (err) { report("the entry could not be selected", err); } }
     else core.Ze("clips");
     const q = list => list.map(n => `“${n}”`).join(" and ");
@@ -578,25 +808,31 @@
     const gs = layout().groups, pos = t.card < gs.length ? gs[t.card].at[0] : chain.length;
     if (d.kind === "entry") {
       if (!clips().allClips().includes(d.entry)) return;
-      insertItems([itemOf(d.entry)], pos);
+      insertItems(itemsOf([d.entry]), pos);
       setOpen(true);
     } else if (d.kind === "card") moveCard(d.card, t.card);
   }
 
   // ---- the steps of a preview ----------------------------------------------------------------------------------
   // The clip of a card: its own copy, or for a file of a connected folder the file read from disk as its Quick Load
-  // reads it; the result is kept until the file, the wrestler or what the conversion depends on changes.
+  // reads it; the result is kept until the file, the wrestler or what the conversion depends on changes, and shared
+  // by the cards of one file. A card whose folder is not connected cannot be read.
   async function load(it) {
     if (it.clip) return it.clip;
+    if (!it.lazy && !resolveHandle(it)) throw new Error(`its file “${it.file}” is in the folder “${it.folder || "?"}”, which is not connected`);
     const file = await it.lazy.getFile(), ci = it.ci === undefined ? clamp(app.sel.ci || 0, 0, app.project.chars.length - 1) : it.ci;
     const every = panel && panel.keyEvery ? +panel.keyEvery() || 4 : 4, c = app.project.chars[ci];
     const key = JSON.stringify([file.name, file.size, file.lastModified, ci, every, app.project.fps, c && c.model, c && core.an(c, "root.pos", 0), c && core.an(c, "root.yaw", 0)]);
-    if (it.loaded && it.loaded.key === key) return it.loaded.clip;
+    const at = slot(it.folder, it.file, it.ci === undefined ? "" : it.ci), hit = it.loaded && it.loaded.key === key ? it.loaded : reads.get(at);
+    if (hit && hit.key === key) { it.loaded = hit; return hit.clip; }
     const list = await core.Yp(file, ci, every);
     if (!Array.isArray(list) || !list[0]) throw new Error("the file holds no animation");
     it.loaded = { key, clip: list[0] };
+    reads.set(at, it.loaded);
     return list[0];
   }
+  // The timeline as the base of a step: the project without its cards.
+  const baseOf = () => JSON.stringify({ ...app.project, chain: undefined });
 
   // Quick Load of `clip` into `project` (a private copy), and nothing else: the patched Quick Load returns
   // before the selection, the playhead, the undo step, the autosave and the message. The core and the
@@ -789,7 +1025,7 @@
       if (gs.length < 2) { seams = []; seamsOfTimeline = false; return seams; }
       const rigs = app.rigs.map(R => R.rig);
       if (!viewport().views.length || !rigs.length) return null;
-      const baseText = JSON.stringify(app.project), steps = [];
+      const baseText = baseOf(), steps = [];
       for (const [gi, g] of gs.entries()) {
         try {
           const loaded = [];
@@ -936,7 +1172,7 @@
   }
 
   async function prepare(me, groups) {
-    const baseText = JSON.stringify(app.project), rigs = app.rigs.map(R => R.rig);
+    const baseText = baseOf(), rigs = app.rigs.map(R => R.rig);
     for (const [gi, g] of groups.entries()) {
       const items = [], loaded = [];
       for (const it of g.items) {
@@ -1233,8 +1469,9 @@
   function state() {
     const d = layout(), me = run, ids = charIds();
     const out = {
-      chain: chain.map((it, i) => ({ id: it.id, name: it.name, kind: it.kind, file: it.file, card: d.stepOf[i] + 1, inList: clips().allClips().includes(it.source) })),
-      cards: d.groups.map((g, k) => ({ card: k + 1, name: g.name, items: g.items.map(it => it.name), wrestlers: g.cover ? g.cover.map(i => ids[i]) : ids.slice(), duration: stepDuration(g) })),
+      chain: chain.map((it, i) => ({ id: it.id, name: it.name, kind: it.kind, file: it.file, card: d.stepOf[i] + 1, inList: clips().allClips().includes(it.source),
+        clip: it.clip ? it.key : null, folder: it.clip ? null : it.folder, missing: missing(it) })),
+      cards: d.groups.map((g, k) => ({ card: k + 1, name: g.name, items: g.items.map(it => it.name), wrestlers: g.cover ? g.cover.map(i => ids[i]) : ids.slice(), duration: stepDuration(g), missing: g.items.some(missing) })),
       loop, previewing: !!me, phase: me ? me.phase : "idle", seams: seams ? clone(seams) : null, ended: ended ? clone(ended) : null,
       drawer: { open: drawer.open, height: Math.round(drawer.open ? fit(drawer.height) : DRAWER.handle), openHeight: Math.round(drawer.height) },
     };
@@ -1306,9 +1543,10 @@
   const API = {
     // the clip list as the panel shows it: [{ index, name, kind, file, wrestlers }]
     entries: () => clips().allClips().map((e, index) => ({ index, name: String(e.name), kind: kindOf(e), file: e.file || null, wrestlers: (coverOfEntry(e) || app.project.chars.map((_, i) => i)).map(i => app.project.chars[i].id) })),
-    set(list) { const next = resolve(list || []).map(itemOf); chain.splice(0, chain.length, ...next); changed(); return state(); },
+    // Every call that changes the cards (set, add, remove, move, clear, returnToList) is one undo step of the editor.
+    set(list) { const next = itemsOf(resolve(list || [])); chain.splice(0, chain.length, ...next); changed("chain: set cards"); return state(); },
     // add(entries, at): the cards go before card `at` (from 1), at the end without it
-    add(list, at) { const gs = layout().groups, n = Math.round(at); insertItems(resolve(list).map(itemOf), Number.isFinite(n) && n >= 1 && n <= gs.length ? gs[n - 1].at[0] : chain.length); return state(); },
+    add(list, at) { const gs = layout().groups, n = Math.round(at); insertItems(itemsOf(resolve(list)), Number.isFinite(n) && n >= 1 && n <= gs.length ? gs[n - 1].at[0] : chain.length); return state(); },
     remove(card) { const g = layout().groups[Math.round(card) - 1]; if (g) removeAt(g.at); return state(); },
     // returnToList(card): Return to Quick Load of the context menu; resolves to { added, found, failed } (names)
     returnToList: card => returnToList(Math.round(card) - 1),
@@ -1333,6 +1571,9 @@
     hints(on) { return on === undefined ? hintsOn : setHints(on); },
     seamView: card => seamView(card),
     outline: () => ({ visible: !!(ghost.group && ghost.group.visible), ...(ghost.info || {}) }),
+    // stored(): the cards as the project holds them (project.chain), each clip with its size (characters of JSON) in
+    // place of its data: { cards, clips: { key: { name, fps, length, size, cards } }, size }; null without cards
+    stored: storedInfo,
   };
 
   // ---- styles --------------------------------------------------------------------------------------------------------
@@ -1369,6 +1610,10 @@ section.center > .viewport { bottom: var(--chain-dock, 0px); }
 .chain-card.dragged { opacity: .35; }
 .chain-card.failed { border-style: dashed; border-color: var(--bad); }
 .chain-card.failed .chain-card-dur { color: var(--bad); }
+/* A card whose folder is not connected: greyed until the folder is connected again */
+.chain-card.missing { border-style: dashed; background: #171b20; color: var(--mute); filter: grayscale(1); opacity: .6; }
+.chain-card.missing .chain-card-no { background: #3a424d; color: var(--dim); }
+.chain-card.missing .chain-card-dur { font-style: italic; }
 .chain-card.drop-before::before, .chain-card.drop-after::after { content: ""; position: absolute; top: 1px; bottom: 1px; width: 3px; border-radius: 2px; background: var(--accent); }
 .chain-card.drop-before::before { left: -12px; }
 .chain-card.drop-after::after { right: -12px; }
@@ -1468,7 +1713,19 @@ body.chain-resizing, body.chain-resizing * { cursor: ns-resize !important; }
     }
     // The timeline changed or moved: the viewport shows it again.
     listen("frame", () => { if (run) stop("frame"); });
+    // The cards of another project, or of another step of the history. (The events of the core stop at a listener that
+    // throws, so nothing of the cards may fail the listeners after this one.)
+    const adopted = () => { try { return adopt(); } catch (err) { report("the cards of the project could not be shown", err); return false; } };
+    EXT12.on("project-replaced", adopted);
+    // The list or the connected folder changed: missing cards and the rows of the cards are found again
+    const found = () => {
+      try { const r = relink(); if (r.revived) { seams = null; scheduleMeasure(); } if (r.revived || r.linked) redraw(); }
+      catch (err) { report("the cards could not be matched with the clip list", err); }
+    };
+    listen("clips", found);
+    listen("bridge", found);
     listen("project", () => {
+      if (committing || adopted()) return;                          // the cards changed, not the timeline
       const stale = !!seams && seamsOfTimeline;
       if (stale) seams = null;
       if (run) stop("project"); else if (stale) renderCards();
@@ -1492,7 +1749,7 @@ body.chain-resizing, body.chain-resizing * { cursor: ns-resize !important; }
       e.preventDefault(); e.stopImmediatePropagation();
     }, true);
     if (window.__editor.api) window.__editor.api.chain = API;
-    redraw();
+    if (!adopted()) redraw();                                       // the cards of the project the tab starts with
   }
 
   window.MotionEditorChain = { panel: panelHook, rowClass, rowClick, rowDown, badge, api: API, SEAMLESS, DRAWER };

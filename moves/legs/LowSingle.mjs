@@ -8,6 +8,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NA, NB, OA, OB, CLIMB_A, FALL_B2, state } from '../../tools/poses_base.mjs';
 import { W, UNDER_POST, UNDER_REACH, nearGrip } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [FHA, FHB] = state('FRONTHEAD', true);
 const AR0 = [-84, -17], BR0 = [84, 17];
@@ -15,7 +16,7 @@ const kneesA = { wfL: [-80, 4, 13], wfR: [-86, -22, 13], fpL: -72, fpR: -72, kL:
 const heel = O('foot_l', [3, -5, -2], { name: 'Right hand cupping the heel' });
 const backL = O('spine_03', [-2, -10, 12], { name: 'Left hand on the back' }), backR = O('spine_03', [-2, 8, 12], { name: 'Right hand on the back' });
 
-export default move({
+export default liftToes(move({
   id: 'LowSingle', name: 'Low single', side: 'R', from: 'NEUTRAL', to: 'TOP', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
   share: { frame: 14, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -62,4 +63,4 @@ export default move({
     [34, FHA, FHB, { ease: 'out' }],
   ],
   marks: { setup: [[10, 'Dive']], success: [[16, 'Heel cupped'], [24, 'Mat']], defense: [[15, 'Foot kicked back'], [19, 'Sprawl']] },
-});
+}));

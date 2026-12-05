@@ -42,6 +42,20 @@
    "track": "Windows"
   },
   {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0,
+   "duration": 0.866667,
+   "track": "Count"
+  },
+  {
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 0,
+   "duration": 0.266667,
+   "track": "Count"
+  },
+  {
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.3,
@@ -191,11 +205,11 @@
      "effector": "hand_l",
      "targetCharacter": "B",
      "targetBone": "head",
-     "startFrame": 8,
+     "startFrame": 10,
      "endFrame": 44,
-     "startTime": 0.1333,
+     "startTime": 0.1667,
      "endTime": 0.7333,
-     "easeInFrames": 6,
+     "easeInFrames": 2,
      "easeOutFrames": 2,
      "holdsOrientation": false
     },
@@ -474,7 +488,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xv7heui",
+     "id": "ntfmx9nwn98zn",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -484,15 +498,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv7hkul",
+     "id": "ntfmx9nwn9hzq",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -502,19 +519,74 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "EscapeFarArmBarScrap"
+      "technique": "EscapeFarArmBarScrap",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "EscapeFarArmBarScrap"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv7hnum",
+     "id": "ntfmx9nwnakzs",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 0,
+     "duration": 0.866667,
+     "frame": 0,
+     "durationFrames": 52,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 52,
+     "track": "Count",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+     "payload": {
+      "count": "criteria",
+      "bottom": "A",
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "A",
+       "Scored": true
+      }
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx9nwnanzt",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 0,
+     "duration": 0.266667,
+     "frame": 0,
+     "durationFrames": 16,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 16,
+     "track": "Count",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+     "payload": {
+      "count": "down",
+      "bottom": "A",
+      "properties": {
+       "Count": "down",
+       "Bottom": "A",
+       "Scored": true
+      }
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx9nwn9jzr",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.3,
@@ -524,19 +596,26 @@
      "sourceFrame": 18,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "EscapeFarArmBarScrap"
+      "technique": "EscapeFarArmBarScrap",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "EscapeFarArmBarScrap"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv7hguj",
+     "id": "ntfmx9nwn9bzo",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.733333,
@@ -546,15 +625,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 112,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv7hiuk",
+     "id": "ntfmx9nwn9ezp",
      "name": "Branch",
      "type": "notify",
      "time": 0.733333,
@@ -564,16 +646,19 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "EscapeFarArmBarScrap",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xv7hqun",
+     "id": "ntfmx9nwnaqzu",
      "name": "Break",
      "type": "notify",
      "time": 0.833333,
@@ -583,15 +668,18 @@
      "sourceFrame": 50,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Break"
+      "label": "Break",
+      "properties": {
+       "Label": "Break"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv7hsuo",
+     "id": "ntfmx9nwnatzv",
      "name": "Sprawl",
      "type": "notify",
      "time": 1.033333,
@@ -601,15 +689,18 @@
      "sourceFrame": 62,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sprawl"
+      "label": "Sprawl",
+      "properties": {
+       "Label": "Sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv7hvup",
+     "id": "ntfmx9nwnawzw",
      "name": "Control",
      "type": "notify",
      "time": 1.866667,
@@ -619,15 +710,18 @@
      "sourceFrame": 112,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv7hxuq",
+     "id": "ntfmx9nwnazzx",
      "name": "Outcome_ScrapFail",
      "type": "notify",
      "time": 2.5,
@@ -637,7 +731,7 @@
      "sourceFrame": 150,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Far Arm Bar Series",
       "entry": "Escape Far Arm Bar Scrap Fail",
@@ -646,7 +740,18 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "TOP (A bottom)",
-      "technique": "EscapeFarArmBarScrap"
+      "technique": "EscapeFarArmBarScrap",
+      "properties": {
+       "Series": "Far Arm Bar Series",
+       "Entry": "Escape Far Arm Bar Scrap Fail",
+       "Result": "ScrapFail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Top / Down",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "EscapeFarArmBarScrap",
+       "NotifyName": "Outcome_ScrapFail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -676,7 +781,92 @@
     "limit": 1
    },
    "retimed": false,
-   "sourceSeconds": 2.6
+   "sourceSeconds": 2.6,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "handsOffFace"
+    ],
+    "checks": {
+     "handsOffFace": null
+    },
+    "why": "no hand on the face (NCAA 5.6.12)"
+   },
+   "response": {
+    "class": "escape",
+    "also": [
+     "sitout"
+    ],
+    "route": "shove the head down, rip the barred arm out, sit up, scramble for the top",
+    "posture": "BackExposed",
+    "supports": [
+     "FootL",
+     "FootR",
+     "Shoulders"
+    ],
+    "free": [
+     "ArmL",
+     "ArmR",
+     "HipL",
+     "HipR"
+    ],
+    "side": "None",
+    "opponentSide": "R",
+    "hold": {
+     "compatible": [
+      "ArmBar"
+     ],
+     "requires": [],
+     "clears": [
+      "ArmBar"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "ARMBAR_FAR (A held)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "neck",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "thigh_r",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "TOP (A bottom)",
+     "posture": "Base",
+     "onTop": "B",
+     "holdCleared": true,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   },
   "Male": {
    "files": {
@@ -777,11 +967,11 @@
      "effector": "hand_l",
      "targetCharacter": "B",
      "targetBone": "head",
-     "startFrame": 8,
+     "startFrame": 10,
      "endFrame": 44,
-     "startTime": 0.1333,
+     "startTime": 0.1667,
      "endTime": 0.7333,
-     "easeInFrames": 6,
+     "easeInFrames": 2,
      "easeOutFrames": 2,
      "holdsOrientation": false
     },
@@ -1060,7 +1250,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvb0rpp",
+     "id": "ntfmx9nwrk7tm",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -1070,15 +1260,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvb11ps",
+     "id": "ntfmx9nwrkgtp",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -1088,19 +1281,74 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "EscapeFarArmBarScrap"
+      "technique": "EscapeFarArmBarScrap",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "EscapeFarArmBarScrap"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvb14pt",
+     "id": "ntfmx9nwrlntr",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 0,
+     "duration": 0.883333,
+     "frame": 0,
+     "durationFrames": 53,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 53,
+     "track": "Count",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+     "payload": {
+      "count": "criteria",
+      "bottom": "A",
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "A",
+       "Scored": true
+      }
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx9nwrlqts",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 0,
+     "duration": 0.283333,
+     "frame": 0,
+     "durationFrames": 17,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 17,
+     "track": "Count",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+     "payload": {
+      "count": "down",
+      "bottom": "A",
+      "properties": {
+       "Count": "down",
+       "Bottom": "A",
+       "Scored": true
+      }
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx9nwrkktq",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.3,
@@ -1110,19 +1358,26 @@
      "sourceFrame": 18,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "EscapeFarArmBarScrap"
+      "technique": "EscapeFarArmBarScrap",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "EscapeFarArmBarScrap"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvb0vpq",
+     "id": "ntfmx9nwrkatn",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.733333,
@@ -1132,15 +1387,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 112,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvb0ypr",
+     "id": "ntfmx9nwrkdto",
      "name": "Branch",
      "type": "notify",
      "time": 0.733333,
@@ -1150,16 +1408,19 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "EscapeFarArmBarScrap",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvb17pu",
+     "id": "ntfmx9nwrlstt",
      "name": "Break",
      "type": "notify",
      "time": 0.833333,
@@ -1169,15 +1430,18 @@
      "sourceFrame": 50,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Break"
+      "label": "Break",
+      "properties": {
+       "Label": "Break"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvb1bpv",
+     "id": "ntfmx9nwrlutu",
      "name": "Sprawl",
      "type": "notify",
      "time": 1.033333,
@@ -1187,15 +1451,18 @@
      "sourceFrame": 62,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sprawl"
+      "label": "Sprawl",
+      "properties": {
+       "Label": "Sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvb1epw",
+     "id": "ntfmx9nwrlxtv",
      "name": "Control",
      "type": "notify",
      "time": 1.866667,
@@ -1205,15 +1472,18 @@
      "sourceFrame": 112,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvb1hpx",
+     "id": "ntfmx9nwrm0tw",
      "name": "Outcome_ScrapFail",
      "type": "notify",
      "time": 2.5,
@@ -1223,7 +1493,7 @@
      "sourceFrame": 150,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Far Arm Bar Series",
       "entry": "Escape Far Arm Bar Scrap Fail",
@@ -1232,7 +1502,18 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "TOP (A bottom)",
-      "technique": "EscapeFarArmBarScrap"
+      "technique": "EscapeFarArmBarScrap",
+      "properties": {
+       "Series": "Far Arm Bar Series",
+       "Entry": "Escape Far Arm Bar Scrap Fail",
+       "Result": "ScrapFail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Top / Down",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "EscapeFarArmBarScrap",
+       "NotifyName": "Outcome_ScrapFail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1262,7 +1543,92 @@
     "limit": 1
    },
    "retimed": false,
-   "sourceSeconds": 2.6
+   "sourceSeconds": 2.6,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "handsOffFace"
+    ],
+    "checks": {
+     "handsOffFace": null
+    },
+    "why": "no hand on the face (NCAA 5.6.12)"
+   },
+   "response": {
+    "class": "escape",
+    "also": [
+     "sitout"
+    ],
+    "route": "shove the head down, rip the barred arm out, sit up, scramble for the top",
+    "posture": "BackExposed",
+    "supports": [
+     "FootL",
+     "FootR",
+     "Shoulders"
+    ],
+    "free": [
+     "ArmL",
+     "ArmR",
+     "HipL",
+     "HipR"
+    ],
+    "side": "None",
+    "opponentSide": "R",
+    "hold": {
+     "compatible": [
+      "ArmBar"
+     ],
+     "requires": [],
+     "clears": [
+      "ArmBar"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "ARMBAR_FAR (A held)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "neck",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "thigh_r",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "TOP (A bottom)",
+     "posture": "Base",
+     "onTop": "B",
+     "holdCleared": true,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   }
  }
 }

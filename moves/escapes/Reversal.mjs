@@ -9,6 +9,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { W, A0, B0, BOT_A, RIDE_B, spinPair } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const WAIST = O('spine_01', [-8, 13, -8]), ELBOW = O('upperarm_l', [-4, -2, -14]);
 const WAIST2 = O('spine_01', [10, -2, 6], { name: 'Right arm around the waist' });
@@ -57,12 +58,13 @@ const B_BEHIND = W(B0, { base: [0, -14], yaw: 152, pel: [0, 0, 55], pitch: 56, s
 const A_REBASE = W(A0, { base: [-26, 4], yaw: 174, pel: [0, 0, 42], pitch: 82, spine: 2, head: -22 });
 const B_COVER = W(B0, { base: [4, -18], yaw: 164, pel: [0, 0, 56], pitch: 60, hL: ELBOW, hR: WAIST });
 
-export default move({
+export default liftToes(move({
   id: 'Reversal', name: 'Switch', side: 'R', from: 'TOP (A bottom)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
   share: { frame: 17, mode: 'avg', ease: 'inout' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, BOT_A, RIDE_B],
-    [4, A_SHIFT, B_LOAD, { easeA: 'out' }],
+    // (start, 2026-12-04: A's first key starts slower off frame 0; the female right elbow moved 2.5 cm on the first frame)
+    [4, A_SHIFT, B_LOAD, { easeA: [0.55, 0, 0.6, 1] }],
     [8, A_SLIDE, B_HANG],
     [13, A_SWITCH, B_PULLED, { easeA: 'out' }],
   ],
@@ -81,4 +83,4 @@ export default move({
     [37, BOT_A, RIDE_B, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[19, 'Hips kicked away'], [26, 'Behind'], [33, 'Reversal']], defense: [[18, 'Thigh pulled away'], [24, 'Hips followed']] },
-});
+}));

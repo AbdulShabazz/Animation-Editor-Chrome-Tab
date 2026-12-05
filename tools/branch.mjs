@@ -11,17 +11,23 @@
 //   node tools/branch.mjs game [--from Existing] [--only <text>]   re-export the game's own clips at 60 fps into the library
 //   node tools/branch.mjs mirror-idles [--only <POS>] [--sex Male|Female|both]
 //                                                                the mirror images of the game's position idles (Left clips start and end there)
+//   node tools/branch.mjs stamp [--only <text>] [--dry-run]      write the notify classes into the clips on disk, without baking
 //
 // --only keeps entries whose path contains the text (case-insensitive); --series keeps series by name; --new keeps
 // entries whose folder has no entry.json yet; --existing keeps the clips of the older set, --branch those written for the
 // branch. Every clip keeps its duration and is baked at 60 fps (key times are rescaled, nothing is retimed).
+// Every notify names its Blueprint class and carries its payload as payload.properties (tools/notify_classes.mjs):
+// --outcome-class <path> sets the class of the Outcome notifies, --notify-classes <file.json> other classes, and
+// --notify-classes none exports without classes (export, game, mirror-idles and stamp).
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ANIM } from './cdp.mjs';
 import { Session, applyClip } from './session.mjs';
-import { buildMove, clipNames, SEX } from './dsl.mjs';
+import { buildMove, clipNames, SEX, statesOf } from './dsl.mjs';
 import { TREE, flatten, folderOf } from './branch_tree.mjs';
+import { classMap, stampNotify, stampList } from './notify_classes.mjs';
+import { clipMeta } from './clip_meta.mjs';
 
 const argv = process.argv.slice(2), cmd = argv.shift(), opt = {};
 const files = [];
@@ -30,6 +36,10 @@ for (let i = 0; i < argv.length; i++) {
   else files.push(argv[i]);
 }
 const OUT = path.join(ANIM, opt.out || 'Branch');
+// Blueprint class of each kind of notify (tools/notify_classes.mjs): every exported notify names its class and carries
+// its payload as payload.properties. --outcome-class <path> replaces the class of the Outcome notifies,
+// --notify-classes <file.json> other entries, --notify-classes none exports without classes (null).
+const CLASSES = classMap(opt, f => JSON.parse(fs.readFileSync(path.resolve(f), 'utf8')));
 export const FPS = 60, MIN_SECONDS = 0;      // MIN_SECONDS above 0 would retime shorter clips to that length; durations stay as authored
 // Techniques of which the game already had a short clip under another name (Existing/<sex>/<name>_A.fbx).
 const GAME_CLIP = { SingleLegShot: 'T_SingleLeg', DoubleLegShot: 'T_DoubleLeg', CollarTieUp: 'T_CollarTie', FrontHeadlockGoBehind: 'T_GoBehind',
@@ -132,6 +142,8 @@ function sameNextPairs(entries) {
 // bottom is the wrestler on his back (B unless given). down: 'auto' measures the flat shoulders on the baked clip (PAGE_PREPARE).
 // next of an entry that leads into a near-fall ladder
 const LADDER_NEXT = next => next === 'Near-Pin' || /Near Fall 2 Points$/.test(next || '');
+// the holds with a wrestler on his back (a clip that starts in one gets measured count states when it has none)
+const HOLD_POS = /^(NEARFALL|PETERSON_HOLD|HIPOVER_HOLD|CRADLE_HOLD|CRADLE_PIN|TILT_HOLD|TILT_PIN|ARMBAR_|SPLADLE)/;
 const DOWN_HEIGHT = 18;      // cm on the male rig: a shoulder joint at most this high is on the mat (15.9 cm in NEARFALL)
 const countOf = (spec, tag) => {
   const c = spec.count;
@@ -171,7 +183,9 @@ const PAGE_PREPARE = `(job => {
   const t = api.setTiming(short ? { fps: job.fps, frames: Math.round(job.minSeconds * job.fps) + 1, fit: "retime" } : { fps: job.fps, keep: "duration" });
   if (!t.ok) throw new Error("timing: " + t.error);
   const q = e.app.project, L = q.length, marks = (q.markers || []).slice().sort((a, b) => a.f - b.f), br = marks.find(m => m.kind === "branch");
-  const add = n => { const r = api.addNotify(n); if (!r) throw new Error("notify refused: " + n.name); };
+  // every notify names its Blueprint class and carries its payload as payload.properties (job.stamp: stampNotify of
+  // tools/notify_classes.mjs; job.classes null: no classes)
+  const add = n => { const r = api.addNotify(job.stamp && job.classes ? job.stamp(n, job.classes) : n); if (!r) throw new Error("notify refused: " + n.name); };
   if (br && br.f > 0 && br.f < L) {
     add({ name: "Phase_Setup", f: 0, dur: br.f, track: "Phases", color: "#5fb878", payload: { phase: "Setup" } });
     add({ name: "Phase_" + job.phase, f: br.f, dur: L - br.f, track: "Phases", color: "#5fb878", payload: { phase: job.phase } });
@@ -204,7 +218,9 @@ const PAGE_PREPARE = `(job => {
   //   down      both shoulder joints (upperarm_l, upperarm_r) at most h above the mat, the chest facing up (60 degrees or less)
   //   criteria  not facing the mat (chest under 110 degrees from the ceiling) and: both shoulders within 1.4 h of the mat
   //             (within about four inches of lying flat), or the lower shoulder on the mat (h) with the line of the shoulders
-  //             at 45 degrees or less to the mat, or the chest at 45 degrees or less with the head on the mat (a bridge)
+  //             at 45 degrees or less to the mat, or the chest at 45 degrees or less with the head on the mat (a bridge), or
+  //             the back flat to the mat (the chest at 30 degrees or less from the ceiling) with the lower shoulder within
+  //             1.4 h (2026-12-04: a wrestler rocking on his back no longer drops out of the criteria for a few frames)
   // A clip that leads into a ladder gets both measured (exportAll) and its criteria carry scored: false: the points of a
   // near fall start with the first rung.
   const measure = (id, h) => {
@@ -215,7 +231,7 @@ const PAGE_PREPARE = `(job => {
       const fr = [s[1] * u[2] - s[2] * u[1], s[2] * u[0] - s[0] * u[2], s[0] * u[1] - s[1] * u[0]], n = Math.hypot(fr[0], fr[1], fr[2]) || 1;
       const chest = Math.acos(Math.max(-1, Math.min(1, fr[1] / n))) * 180 / Math.PI, low = Math.min(sL[1], sR[1]), high = Math.max(sL[1], sR[1]);
       const tilt = Math.atan2(Math.abs(s[1]), Math.hypot(s[0], s[2])) * 180 / Math.PI;
-      const criteria = chest < 110 && (high <= 1.4 * h || (low <= h && tilt <= 45) || (chest <= 45 && j.head[1] <= 1.4 * h));
+      const criteria = chest < 110 && (high <= 1.4 * h || (low <= h && tilt <= 45) || (chest <= 45 && j.head[1] <= 1.4 * h) || (chest <= 30 && low <= 1.4 * h));
       flags.push({ down: sL[1] <= h && sR[1] <= h && chest <= 60, criteria });
     }
     const ranges = key => { const out = []; let a = -1; flags.forEach((x, f) => { if (x[key] && a < 0) a = f; if (!x[key] && a >= 0) { out.push([a, f]); a = -1; } }); if (a >= 0) out.push([a, L]); return out; };
@@ -232,10 +248,13 @@ const PAGE_PREPARE = `(job => {
     }
   }
   // spec.states: gameplay-tag style notify states (tracks Cues_<kind>); Left / Right are exchanged in a mirror image
+  // the track of a state: Cue.Stance.* on Cues_Stance, Cue.Tie.Weight.* on Cues_TieWeight, Throw.Lift.* on Cues_ThrowLift,
+  // Landing.* on Cues_Landing (2026-12-04: one track per kind, so that the values of one kind never overlap)
+  const cueTrack = name => { const p = name.split("."); return p[0] === "Cue" ? (p[1] === "Tie" ? "Tie" + (p[2] || "") : p[1] || "Other") : p.length > 2 ? p[0] + p[1] : p[0] || "Other"; };
   for (const st of job.states || []) {
     const f0 = Math.max(0, Math.min(st.f0, L - 1)), f1 = Math.max(f0 + 1, Math.min(st.f1, L)), name = job.mirrored ? job.swapLR(st.name) : st.name;
     // one track for each kind of cue (Cue.Stance... on Cues_Stance), so that states of different kinds may overlap
-    add({ name, f: f0, dur: f1 - f0, track: "Cues_" + (name.split(".")[1] || "Other"), color: "#9b7fe0", ...(st.char ? { char: st.char } : {}), payload: { tag: name, ...st.payload } });
+    add({ name, f: f0, dur: f1 - f0, track: "Cues_" + cueTrack(name), color: "#9b7fe0", ...(st.char ? { char: st.char } : {}), payload: { tag: name, ...st.payload } });
   }
   const used = new Set();
   for (const m of marks) {
@@ -248,6 +267,11 @@ const PAGE_PREPARE = `(job => {
   add({ name: "Outcome_" + job.result, f: Math.max(0, L - job.outcomeLead), track: "Flow",
     payload: { series: job.series, entry: job.entry, result: job.result, winner: job.winner, winnerRole: job.winner === "A" ? "performer" : job.winner === "B" ? "opponent" : "none",
       next: job.next, endsOn: job.endsOn, technique: job.technique } });
+  // A clip that ends on a position turned 180 degrees about the pair origin (an end position named <POS>_TURNED, built
+  // with rot180, for example BROKEN_TURNED) tells the game on its last frame to turn the pair 180 degrees about the pair
+  // origin (what RotOnSuccess does to PairYaw), so that the next clip, which starts on the base position, joins (2026-12-04)
+  if (/_TURNED$/i.test(job.endsOn || ""))
+    add({ name: "TurnPair180", f: L, track: "Flow", color: "#e0c050", payload: { yaw: 180, pivot: "pair", endsOn: job.endsOn.replace(/_TURNED$/i, "") } });
   return { timing: t, retimed: short, sourceSeconds: seconds, notifies: api.notifies().length };
 })`;
 
@@ -317,8 +341,19 @@ async function exportAll() {
             // spec frames are 30 per second; window and count frames are scaled like every key
             // a clip that leads into a ladder (next Near-Pin or a hold's "Near Fall 2 Points") and has no count of its own
             // gets measured count states; its criteria are marked scored: false (the points start with the first rung)
-            const at60 = f => Math.round(f * FPS / 30), cnt = countOf(r.spec, r.tag) || (LADDER_NEXT(en.next)
-              ? { bottom: /\(A (bottom|held|under)/i.test(r.endsOn || '') ? 'A' : 'B', down: 'auto', criteria: 'auto', scored: false } : null);
+            // A clip with back exposure outside the ladders (2026-12-04, TODO.md section 3, "Count states for the remaining
+            // clips"): a throw, trip or turn with a landing (its UWW states, tools/uww_states.mjs) or a clip that starts in a
+            // hold with a wrestler held on his back gets measured count states, scored, for the wrestler underneath; when the
+            // measurement finds nothing, the clip gets none
+            const exposed = () => {
+              const land = statesOf(r.spec, r.tag, sex).find(x => /^Landing\./.test(x[2]));
+              if (land) return land[4] || 'B';
+              if (HOLD_POS.test(r.from || '')) return /\(A (bottom|held|under)/i.test(r.from) ? 'A' : 'B';
+              return null;
+            };
+            const at60 = f => Math.round(f * FPS / 30), bot = exposed(), cnt = countOf(r.spec, r.tag) || (LADDER_NEXT(en.next)
+              ? { bottom: /\(A (bottom|held|under)/i.test(r.endsOn || '') ? 'A' : 'B', down: 'auto', criteria: 'auto', scored: false }
+              : bot ? { bottom: bot, down: 'auto', criteria: 'auto' } : null);
             const arg = { clip: r.clip, fps: FPS, minSeconds: MIN_SECONDS, phase, technique: r.spec.id, mirrored: r.mirrored, result: res,
               series: en.series, entry: en.png || en.label, next: en.next || '', endsOn: r.endsOn || '', outcomeLead: 6, winner: winnerOf(en, r),
               window: r.spec.window ? { A: r.spec.window.A ? r.spec.window.A.map(at60) : null, B: r.spec.window.B ? r.spec.window.B.map(at60) : null } : null,
@@ -326,8 +361,8 @@ async function exportAll() {
               downHeight: +(DOWN_HEIGHT * SEX[sex].k).toFixed(2),
               // spec.states (2026-12-04): notify states named like gameplay tags that tell the game what a clip shows
               // (the neutral cues of TODO.md 2.6): [[first, last, name, payload?, wrestler?], ...] in spec frames
-              states: (r.spec.states || []).map(([a, b, name, payload, char]) => ({ f0: at60(a), f1: at60(b), name, payload: payload || {}, char: char || null })) };
-            const prep = await page.eval(`${PAGE_PREPARE}({ ...${JSON.stringify(arg)}, pascal: ${pascal.toString()}, swapLR: ${swapLR.toString()} })`);
+              states: statesOf(r.spec, r.tag, sex).map(([a, b, name, payload, char]) => ({ f0: at60(a), f1: at60(b), name, payload: payload || {}, char: char || null })) };
+            const prep = await page.eval(`${PAGE_PREPARE}({ ...${JSON.stringify({ ...arg, classes: CLASSES })}, pascal: ${pascal.toString()}, swapLR: ${swapLR.toString()}, stamp: ${stampNotify.toString()} })`);
             const ex = await page.eval('window.__editor.api.exportClip({ step: 1 })');
             const dir = path.join(OUT, ...en.path, sex);
             removeOwn(path.join(OUT, ...en.path), sex, [`${r.clip}.fbx`, `${r.clip}_A.fbx`, `${r.clip}_B.fbx`, `${r.clip}.notifies.json`, `${r.clip}.motion.json`]);
@@ -401,8 +436,9 @@ async function exportAll() {
 }
 
 // ---------------------------------------------------------------- index: INDEX.md, manifest.json, clips.csv
-// (Near-Pin includes the ladders of the holds since 2026-12-01: a clip that ends in such a hold leads back to its ladder)
-const NEXT_POS = { 'Neutral': ['NEUTRAL'], 'Top / Down': ['TOP', 'BROKEN'], 'Top / Bottom': ['TOP', 'BROKEN'], 'Near-Pin': ['NEARFALL', 'PETERSON_HOLD', 'HIPOVER_HOLD'], 'Pin Series': ['BROKEN'], 'Reversal Series': ['TOP'],
+// (Near-Pin includes the ladders of the holds since 2026-12-01: a clip that ends in such a hold leads back to its ladder;
+// the pins of the cradles and the tilt, and the arm-bar holds and the spladle hold since 2026-12-04)
+const NEXT_POS = { 'Neutral': ['NEUTRAL'], 'Top / Down': ['TOP', 'BROKEN'], 'Top / Bottom': ['TOP', 'BROKEN'], 'Near-Pin': ['NEARFALL', 'PETERSON_HOLD', 'HIPOVER_HOLD', 'CRADLE_PIN', 'TILT_PIN', 'ARMBAR_NEAR', 'ARMBAR_DOUBLE', 'SPLADLE'], 'Pin Series': ['BROKEN'], 'Reversal Series': ['TOP'],
   'Mat Return Series': ['REAR'], 'Stalemate': ['OVER_UNDER', 'FRONTHEAD'] };
 const endMatches = (next, endsOn) => { const want = NEXT_POS[next]; return !want || !endsOn ? null : want.some(w => endsOn.toUpperCase().startsWith(w)); };
 
@@ -424,9 +460,25 @@ async function index(specsIn) {
   const seriesMeta = new Map();
   const collect = (list, p) => { for (const s of list) { const q = [...p, folderOf(s.series)]; seriesMeta.set(q.join('/'), s); if (s.children) collect(s.children, q); } };
   collect(TREE, []);
+  // Ruleset legality and response data (tools/clip_meta.mjs; TODO.md 2.2 and 2.7) are merged into the record of every
+  // entry here and written back to its entry.json when they changed: the index alone carries a change of that table
+  // into entry.json and manifest.json, without a bake. (legal judges a technique on its Success clip, hence all
+  // records are read first.)
+  const recText = new Map(), recs = new Map();
+  for (const en of entries) {
+    const ej = path.join(OUT, ...en.path, 'entry.json');
+    if (fs.existsSync(ej)) { recText.set(ej, fs.readFileSync(ej, 'utf8')); recs.set(ej, JSON.parse(recText.get(ej))); }
+  }
+  const meta = clipMeta([...recs.values()]);
+  let metaWritten = 0;
   for (const en of entries) {
     const r = resolve(en, specs), dir = path.join(OUT, ...en.path), ej = path.join(dir, 'entry.json');
-    const rec = fs.existsSync(ej) ? JSON.parse(fs.readFileSync(ej, 'utf8')) : null;
+    const rec = recs.get(ej) || null;
+    if (rec && r) {
+      meta.apply(rec);
+      const text = JSON.stringify(rec, null, 1);
+      if (text !== recText.get(ej)) { fs.writeFileSync(ej, text); metaWritten++; }
+    }
     // the series folder is the longest prefix of the path that names a series
     let sp = en.path.slice(0, 1);
     for (let i = en.path.length - 1; i >= 1; i--) if (seriesMeta.has(en.path.slice(0, i).join('/'))) { sp = en.path.slice(0, i); break; }
@@ -462,6 +514,7 @@ async function index(specsIn) {
       clips.push({ clip: rec.clip, technique: rec.technique, title: rec.title, family: rec.family, sex, side: rec.side, mirrored: rec.mirrored, kind: rec.kind, actor: rec.actor,
         from: rec.from, to: rec.endsOn, series: rec.series, entry: rec.entry, next: rec.next, path: rec.path, origin: rec.origin, files: v.files, fps: v.fps, frames: v.frames, duration: v.duration,
         boundaryFrame: v.boundaryFrame, boundaryTime: v.boundaryTime, phases: v.phases, markers: v.markers, contacts: v.contacts, notifies: v.notifies, start: v.start, validation: v.validation,
+        ...(v.legal ? { legal: v.legal } : {}), ...(v.response ? { response: v.response } : {}),
         ...(rec.solo ? { solo: true } : {}) });
       csv.push(csvRow(rec, sex, v));
     }
@@ -500,6 +553,9 @@ async function index(specsIn) {
     counts, clips, entries: entriesOut, gameOriginals, solo }, null, 1));
   fs.writeFileSync(path.join(OUT, 'clips.csv'), csv.map(row => row.map(v => (/[",]/.test(String(v)) ? JSON.stringify(String(v)) : v)).join(',')).join('\n') + '\n');
   console.log(`index: ${JSON.stringify(counts)}`);
+  const lg = clips.filter(c => c.legal), off = k => lg.filter(c => !c.legal[k]).length;
+  console.log(`clip data: ${metaWritten} entry.json updated; legal on ${lg.length} clips (not in folkstyle ${off('folk')}, freestyle ${off('free')}, Greco-Roman ${off('greco')}); response data on ${clips.filter(c => c.response).length} clips`
+    + (meta.missing.size ? `; NO response data yet for ${[...meta.missing].join(', ')} (tools/clip_meta.mjs, RESPONSE_ID)` : ''));
 }
 
 // ---------------------------------------------------------------- bake: a project saved from the editor
@@ -575,7 +631,8 @@ const PAGE_IMPORT = `(async job => {
   const t = api.setTiming({ fps: job.fps, keep: "duration" });
   if (!t.ok) throw new Error("timing: " + t.error);
   const L = e.app.project.length;
-  if (!api.addNotify({ name: "Outcome_" + job.result, f: Math.max(0, L - 6), track: "Flow", payload: { series: "Game originals", entry: job.entry, result: job.result, winner: job.result === "Success" ? "A" : job.result === "Fail" ? "B" : "none", winnerRole: job.result === "Success" ? "performer" : job.result === "Fail" ? "opponent" : "none", technique: job.clip } })) throw new Error("notify refused");
+  const outcome = { name: "Outcome_" + job.result, f: Math.max(0, L - 6), track: "Flow", payload: { series: "Game originals", entry: job.entry, result: job.result, winner: job.result === "Success" ? "A" : job.result === "Fail" ? "B" : "none", winnerRole: job.result === "Success" ? "performer" : job.result === "Fail" ? "opponent" : "none", technique: job.clip } };
+  if (!api.addNotify(job.stamp && job.classes ? job.stamp(outcome, job.classes) : outcome)) throw new Error("notify refused");
   out.timing = t;
   return out;
 })`;
@@ -605,7 +662,7 @@ async function game() {
           const pairFiles = it.A && it.B ? [it.A, it.B] : [it.solo || it.A || it.B], solo = pairFiles.length === 1;
           await applyClip(page, reset);
           const urls = pairFiles.map(f => pathToFileURL(path.join(dir, f)).href);
-          const prep = await page.eval(`${PAGE_IMPORT}(${JSON.stringify({ urls, clip: stem, fps: FPS, result: g.result, entry: g.label })})`);
+          const prep = await page.eval(`${PAGE_IMPORT}({ ...${JSON.stringify({ urls, clip: stem, fps: FPS, result: g.result, entry: g.label, classes: CLASSES })}, stamp: ${stampNotify.toString()} })`);
           const ex = await page.eval('window.__editor.api.exportClip({ step: 1 })');
           const out = path.join(OUT, ...parts, sex), files = {};
           removeOwn(path.join(OUT, ...parts), sex, [`${stem}.fbx`, `${stem}_A.fbx`, `${stem}_B.fbx`, `${stem}.notifies.json`, `${stem}.motion.json`]);
@@ -688,9 +745,10 @@ async function mirrorIdles() {
             if (!t.ok) throw new Error("timing: " + t.error);
             for (const n of api.notifies()) api.removeNotify(n.id);
             const L = e.app.project.length;
-            if (job.had && !api.addNotify({ name: "Outcome_Done", f: Math.max(0, L - 6), track: "Flow", payload: { series: "Game originals", entry: job.entry, result: "Done", winner: "none", winnerRole: "none", technique: job.clip } })) throw new Error("notify refused");
+            const outcome = { name: "Outcome_Done", f: Math.max(0, L - 6), track: "Flow", payload: { series: "Game originals", entry: job.entry, result: "Done", winner: "none", winnerRole: "none", technique: job.clip } };
+            if (job.had && !api.addNotify(job.stamp && job.classes ? job.stamp(outcome, job.classes) : outcome)) throw new Error("notify refused");
             return { length: L, fps: e.app.project.fps };
-          })(${JSON.stringify({ clip: stem, entry: label, fps: FPS, had })})`);
+          })({ ...${JSON.stringify({ clip: stem, entry: label, fps: FPS, had, classes: CLASSES })}, stamp: ${stampNotify.toString()} })`);
           const ex = await page.eval('window.__editor.api.exportClip({ step: 1 })');
           const out = path.join(OUT, ...parts, sex), files = {};
           removeOwn(path.join(OUT, ...parts), sex, [`${stem}_A.fbx`, `${stem}_B.fbx`, `${stem}.notifies.json`, `${stem}.motion.json`]);
@@ -736,6 +794,49 @@ async function mirrorIdles() {
   await index();
 }
 
-const run = { list, export: exportAll, index: () => index(), bake, game, 'mirror-idles': mirrorIdles }[cmd];
-if (!run) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 12).join('\n')); process.exit(1); }
+// ---------------------------------------------------------------- stamp: notify classes on the clips that are on disk
+// Writes the Blueprint class path and payload.properties of every notify (tools/notify_classes.mjs) into the clips that
+// are already exported, without baking: the notifies of each sex in entry.json, the sidecar <clip>.notifies.json and the
+// project <clip>.motion.json (a project loaded into the editor then exports the same sidecar). The FBX files are not
+// touched: their curves and their editor block stay as they were baked. Only files that change are written, so a second
+// run writes nothing. Then INDEX.md, manifest.json and clips.csv are rewritten. (2026-12-04)
+//   --only <text>   entries whose path contains the text      --dry-run   count, write nothing
+async function stamp() {
+  if (!CLASSES) throw new Error('stamp: with --notify-classes none there is nothing to write');
+  const only = opt.only ? String(opt.only).toLowerCase() : null, dry = !!opt['dry-run'];
+  const n = { entries: 0, notifies: 0, entryFiles: 0, sidecars: 0, projects: 0, missing: 0 };
+  const put = (file, before, text) => { if (text === before) return 0; if (!dry) fs.writeFileSync(file, text); return 1; };
+  const one = (dir, rel) => {
+    const ej = path.join(dir, 'entry.json'), text = fs.readFileSync(ej, 'utf8'), rec = JSON.parse(text);
+    n.entries++;
+    for (const v of Object.values(rec.sexes || {})) {
+      n.notifies += stampList(v.notifies, CLASSES);
+      for (const [key, list] of [['notifies', 'sidecars'], ['project', 'projects']]) {
+        const f = v.files && v.files[key] ? path.join(OUT, v.files[key]) : null;
+        if (!f) continue;
+        if (!fs.existsSync(f)) { n.missing++; console.log(`   MISSING ${v.files[key]} (named by ${rel}/entry.json)`); continue; }
+        const before = fs.readFileSync(f, 'utf8'), doc = JSON.parse(before);
+        if (!stampList(doc.notifies, CLASSES)) continue;
+        // each file keeps the layout its export gave it: the sidecar indented by one space, the project compact
+        n[list] += put(f, before, key === 'notifies' ? JSON.stringify(doc, null, 1) : JSON.stringify(doc));
+      }
+    }
+    n.entryFiles += put(ej, text, JSON.stringify(rec, null, 1));
+  };
+  const walk = (dir, parts) => {
+    for (const d of fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }) : []) {
+      if (!d.isDirectory() || d.name === 'Male' || d.name === 'Female' || d.name === 'original 30 fps') continue;
+      const sub = path.join(dir, d.name), p = [...parts, d.name], rel = p.join('/');
+      if (fs.existsSync(path.join(sub, 'entry.json')) && (!only || rel.toLowerCase().includes(only))) one(sub, rel);
+      walk(sub, p);
+    }
+  };
+  walk(OUT, []);
+  console.log(`stamp${dry ? ' (dry run, nothing written)' : ''}: ${n.entries} entries; ${n.notifies} notifies changed in ${n.entryFiles} entry.json; ${n.sidecars} sidecars and ${n.projects} projects ${dry ? 'would be ' : ''}rewritten; ${n.missing} files missing`);
+  for (const [kind, p] of Object.entries(CLASSES)) console.log(`   ${kind.padEnd(8)} ${p || '(no class)'}`);
+  if (!dry) await index();
+}
+
+const run = { list, export: exportAll, index: () => index(), bake, game, 'mirror-idles': mirrorIdles, stamp }[cmd];
+if (!run) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 21).join('\n')); process.exit(1); }
 run().catch(e => { console.error(e.stack || e); process.exit(1); });

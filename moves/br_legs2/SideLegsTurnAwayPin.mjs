@@ -22,6 +22,7 @@ import { move, D, O } from '../../tools/dsl.mjs';
 import { KA, KB, state } from '../../tools/poses_base.mjs';
 import { SL_A, SL_B } from '../br_legs/poses.mjs';
 import { V, M, K, KA_FL, KA_FR, spin, turned } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const FAR_ELBOW = O('lowerarm_l', [-2, 6, 0], { name: 'Right arm hooks under the far elbow' });
 const ARMPIT = O('upperarm_l', [-5, 8, 3], { name: 'Right hand slips back to the armpit' });
@@ -78,7 +79,7 @@ const B_COVER = D(FB, { pel: [0, 0, 44], pitch: 68, spine: 16, head: -36, hR: WA
 const stepR = p => D(p, { fR: [p.fR[0], p.fR[1], p.fR[2] + 8] }), stepL = p => D(p, { fL: [p.fL[0], p.fL[1], p.fL[2] + 8] });
 const at = (ang, a, b) => [spin(a, ang, PIVOT), spin(b, ang, PIVOT)];
 
-export default move({
+export default liftToes(move({
   id: 'SideLegsTurnAwayPin', name: 'Side legs ride: turn away from the legs (Pin Series)', side: 'R', from: 'SIDE_LEGS_RIDE', to: 'BROKEN', failTo: 'BROKEN (A bottom)', actor: 'A',
   setup: [
     [0, SL_A, SL_B],
@@ -128,4 +129,4 @@ export default move({
     [72, FA, FB, { ease: 'out' }],
   ],
   marks: { success: [[25, 'Rocked'], [39, 'Back down'], [45, 'Legs out'], [56, 'Control']], defense: [[23, 'Sits back'], [27, 'Leg free'], [39, 'Reversal'], [59, 'Control']] },
-});
+}));

@@ -192,11 +192,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_l",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -282,7 +282,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvfuv1cg",
+     "id": "ntfmx9nwu1g1kj",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -292,15 +292,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 36,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvfv11cj",
+     "id": "ntfmx9nwu1s1km",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -310,19 +313,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 36,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "KneeSnatch"
+      "technique": "KneeSnatch",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeSnatch"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvfv31ck",
+     "id": "ntfmx9nwu1w1kn",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.233333,
@@ -332,19 +342,26 @@
      "sourceFrame": 14,
      "sourceDurationFrames": 22,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "KneeSnatch"
+      "technique": "KneeSnatch",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeSnatch"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvfuy1ch",
+     "id": "ntfmx9nwu1k1kk",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.6,
@@ -354,15 +371,18 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 96,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvfuz1ci",
+     "id": "ntfmx9nwu1p1kl",
      "name": "Branch",
      "type": "notify",
      "time": 0.6,
@@ -372,16 +392,19 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "KneeSnatch",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvfv51cl",
+     "id": "ntfmx9nwu201ko",
      "name": "LegBack",
      "type": "notify",
      "time": 0.666667,
@@ -391,15 +414,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Leg back"
+      "label": "Leg back",
+      "properties": {
+       "Label": "Leg back"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvfv71cm",
+     "id": "ntfmx9nwu251kp",
      "name": "SquareUp",
      "type": "notify",
      "time": 0.833333,
@@ -409,15 +435,18 @@
      "sourceFrame": 50,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Square up"
+      "label": "Square up",
+      "properties": {
+       "Label": "Square up"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvfv91cn",
+     "id": "ntfmx9nwu281kq",
      "name": "Break",
      "type": "notify",
      "time": 1.133333,
@@ -427,15 +456,18 @@
      "sourceFrame": 68,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Break"
+      "label": "Break",
+      "properties": {
+       "Label": "Break"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvfvb1co",
+     "id": "ntfmx9nwu2c1kr",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2.1,
@@ -445,7 +477,7 @@
      "sourceFrame": 126,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Snatch Series",
       "entry": "Knee Snatch Left Fail",
@@ -454,7 +486,18 @@
       "winnerRole": "opponent",
       "next": "Neutral",
       "endsOn": "NEUTRAL",
-      "technique": "KneeSnatch"
+      "technique": "KneeSnatch",
+      "properties": {
+       "Series": "Snatch Series",
+       "Entry": "Knee Snatch Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Neutral",
+       "EndsOn": "NEUTRAL",
+       "Technique": "KneeSnatch",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -483,7 +526,21 @@
     "mat": 1
    },
    "retimed": false,
-   "sourceSeconds": 2.2
+   "sourceSeconds": 2.2,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noSlam",
+     "noCutBack"
+    ],
+    "checks": {
+     "noSlam": true,
+     "noCutBack": true
+    },
+    "why": "leg attack: not in Greco-Roman; a lift or throw: under control only (NCAA 5.6.1, 5.6.3); no single-leg cut back (NCAA App. A 42)"
+   }
   },
   "Male": {
    "files": {
@@ -585,11 +642,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_l",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -675,7 +732,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvlwj19n",
+     "id": "ntfmx9nx09i1gd",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -685,15 +742,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 36,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvlwq19q",
+     "id": "ntfmx9nx09q1gg",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -703,19 +763,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 36,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "KneeSnatch"
+      "technique": "KneeSnatch",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeSnatch"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvlwr19r",
+     "id": "ntfmx9nx09s1gh",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.233333,
@@ -725,19 +792,26 @@
      "sourceFrame": 14,
      "sourceDurationFrames": 22,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "KneeSnatch"
+      "technique": "KneeSnatch",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeSnatch"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvlwl19o",
+     "id": "ntfmx9nx09k1ge",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.6,
@@ -747,15 +821,18 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 96,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvlwo19p",
+     "id": "ntfmx9nx09m1gf",
      "name": "Branch",
      "type": "notify",
      "time": 0.6,
@@ -765,16 +842,19 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "KneeSnatch",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvlwt19s",
+     "id": "ntfmx9nx09u1gi",
      "name": "LegBack",
      "type": "notify",
      "time": 0.666667,
@@ -784,15 +864,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Leg back"
+      "label": "Leg back",
+      "properties": {
+       "Label": "Leg back"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvlww19t",
+     "id": "ntfmx9nx09v1gj",
      "name": "SquareUp",
      "type": "notify",
      "time": 0.833333,
@@ -802,15 +885,18 @@
      "sourceFrame": 50,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Square up"
+      "label": "Square up",
+      "properties": {
+       "Label": "Square up"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvlwy19u",
+     "id": "ntfmx9nx09x1gk",
      "name": "Break",
      "type": "notify",
      "time": 1.133333,
@@ -820,15 +906,18 @@
      "sourceFrame": 68,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Break"
+      "label": "Break",
+      "properties": {
+       "Label": "Break"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvlx219v",
+     "id": "ntfmx9nx09z1gl",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2.1,
@@ -838,7 +927,7 @@
      "sourceFrame": 126,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Snatch Series",
       "entry": "Knee Snatch Left Fail",
@@ -847,7 +936,18 @@
       "winnerRole": "opponent",
       "next": "Neutral",
       "endsOn": "NEUTRAL",
-      "technique": "KneeSnatch"
+      "technique": "KneeSnatch",
+      "properties": {
+       "Series": "Snatch Series",
+       "Entry": "Knee Snatch Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Neutral",
+       "EndsOn": "NEUTRAL",
+       "Technique": "KneeSnatch",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -876,7 +976,21 @@
     "mat": 1
    },
    "retimed": false,
-   "sourceSeconds": 2.2
+   "sourceSeconds": 2.2,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noSlam",
+     "noCutBack"
+    ],
+    "checks": {
+     "noSlam": true,
+     "noCutBack": true
+    },
+    "why": "leg attack: not in Greco-Roman; a lift or throw: under control only (NCAA 5.6.1, 5.6.3); no single-leg cut back (NCAA App. A 42)"
+   }
   }
  }
 }

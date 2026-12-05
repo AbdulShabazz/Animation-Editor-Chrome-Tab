@@ -70,6 +70,34 @@
    "track": "Events"
   },
   {
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.566667,
+   "duration": 0.116667,
+   "track": "Cues_ThrowStart"
+  },
+  {
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.566667,
+   "duration": 0.116667,
+   "track": "Cues_ThrowLift"
+  },
+  {
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.566667,
+   "duration": 0.116667,
+   "track": "Cues_ThrowAmplitude"
+  },
+  {
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 0.683333,
+   "duration": 0.516667,
+   "track": "Cues_Landing"
+  },
+  {
    "name": "Behind",
    "type": "notify",
    "time": 1.1,
@@ -429,7 +457,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvu4m2gk",
+     "id": "ntfmx9nx6u3203",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -439,15 +467,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvu4t2gn",
+     "id": "ntfmx9nx6u9206",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -457,19 +488,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "PeekOut"
+      "technique": "PeekOut",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "PeekOut"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvu4v2go",
+     "id": "ntfmx9nx6ub207",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -479,19 +517,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "PeekOut"
+      "technique": "PeekOut",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "PeekOut"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvu4o2gl",
+     "id": "ntfmx9nx6u5204",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.4,
@@ -501,15 +546,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 76,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvu4q2gm",
+     "id": "ntfmx9nx6u7205",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -519,16 +567,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "PeekOut",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvu4x2gp",
+     "id": "ntfmx9nx6vb20c",
      "name": "HeadOut",
      "type": "notify",
      "time": 0.533333,
@@ -538,15 +589,102 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Head out"
+      "label": "Head out",
+      "properties": {
+       "Label": "Head out"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvu4z2gq",
+     "id": "ntfmx9nx6uy208",
+     "name": "Throw.Start.ParTerre",
+     "type": "state",
+     "time": 0.566667,
+     "duration": 0.116667,
+     "frame": 34,
+     "durationFrames": 7,
+     "sourceFrame": 34,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.ParTerre",
+      "properties": {
+       "TagName": "Throw.Start.ParTerre"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx6v1209",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0.566667,
+     "duration": 0.116667,
+     "frame": 34,
+     "durationFrames": 7,
+     "sourceFrame": 34,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx6v320a",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.566667,
+     "duration": 0.116667,
+     "frame": 34,
+     "durationFrames": 7,
+     "sourceFrame": 34,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx6v620b",
+     "name": "Landing.Prone",
+     "type": "state",
+     "time": 0.683333,
+     "duration": 0.516667,
+     "frame": 41,
+     "durationFrames": 31,
+     "sourceFrame": 41,
+     "sourceDurationFrames": 31,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Prone",
+      "properties": {
+       "TagName": "Landing.Prone"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx6vd20d",
      "name": "Behind",
      "type": "notify",
      "time": 1.1,
@@ -556,15 +694,18 @@
      "sourceFrame": 66,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Behind"
+      "label": "Behind",
+      "properties": {
+       "Label": "Behind"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvu512gr",
+     "id": "ntfmx9nx6vg20e",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.566667,
@@ -574,7 +715,7 @@
      "sourceFrame": 94,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Peek out Right Success",
@@ -583,7 +724,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "TOP",
-      "technique": "PeekOut"
+      "technique": "PeekOut",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Peek out Right Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "TOP",
+       "Technique": "PeekOut",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -609,10 +761,104 @@
    },
    "validation": {
     "intersect": 6,
-    "mat": 4
+    "mat": 7
    },
    "retimed": false,
-   "sourceSeconds": 1.6667
+   "sourceSeconds": 1.6667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   },
+   "response": {
+    "class": "reversal",
+    "also": [],
+    "route": "peek out: post on the hips, pop the head out under the arm, go behind",
+    "posture": "Base",
+    "supports": [
+     "KneeL",
+     "KneeR",
+     "FootL",
+     "FootR"
+    ],
+    "free": [
+     "ArmL",
+     "ArmR",
+     "HipR",
+     "Neck"
+    ],
+    "side": "Out",
+    "opponentSide": "Front",
+    "hold": {
+     "compatible": [
+      "FrontHead"
+     ],
+     "requires": [],
+     "clears": [
+      "FrontHead"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "FRONTHEAD (A bottom)",
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "calf_r",
+       "type": "grip"
+      },
+      {
+       "by": "A",
+       "effector": "hand_r",
+       "on": "B",
+       "bone": "calf_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "neck",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "TOP",
+     "posture": "Base",
+     "onTop": "A",
+     "holdCleared": true,
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "A",
+       "effector": "hand_r",
+       "on": "B",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   },
   "Male": {
    "files": {
@@ -958,7 +1204,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw37q291",
+     "id": "ntfmx9nxg402je",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -968,15 +1214,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw37w294",
+     "id": "ntfmx9nxg462jh",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -986,19 +1235,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "PeekOut"
+      "technique": "PeekOut",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "PeekOut"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw37y295",
+     "id": "ntfmx9nxg482ji",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -1008,19 +1264,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "PeekOut"
+      "technique": "PeekOut",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "PeekOut"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw37s292",
+     "id": "ntfmx9nxg422jf",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.4,
@@ -1030,15 +1293,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 76,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw37u293",
+     "id": "ntfmx9nxg442jg",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -1048,16 +1314,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "PeekOut",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw380296",
+     "id": "ntfmx9nxg512jn",
      "name": "HeadOut",
      "type": "notify",
      "time": 0.533333,
@@ -1067,15 +1336,102 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Head out"
+      "label": "Head out",
+      "properties": {
+       "Label": "Head out"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw382297",
+     "id": "ntfmx9nxg4r2jj",
+     "name": "Throw.Start.ParTerre",
+     "type": "state",
+     "time": 0.566667,
+     "duration": 0.116667,
+     "frame": 34,
+     "durationFrames": 7,
+     "sourceFrame": 34,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.ParTerre",
+      "properties": {
+       "TagName": "Throw.Start.ParTerre"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxg4u2jk",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0.566667,
+     "duration": 0.116667,
+     "frame": 34,
+     "durationFrames": 7,
+     "sourceFrame": 34,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxg4w2jl",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.566667,
+     "duration": 0.116667,
+     "frame": 34,
+     "durationFrames": 7,
+     "sourceFrame": 34,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxg4y2jm",
+     "name": "Landing.Prone",
+     "type": "state",
+     "time": 0.683333,
+     "duration": 0.516667,
+     "frame": 41,
+     "durationFrames": 31,
+     "sourceFrame": 41,
+     "sourceDurationFrames": 31,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Prone",
+      "properties": {
+       "TagName": "Landing.Prone"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxg532jo",
      "name": "Behind",
      "type": "notify",
      "time": 1.1,
@@ -1085,15 +1441,18 @@
      "sourceFrame": 66,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Behind"
+      "label": "Behind",
+      "properties": {
+       "Label": "Behind"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw384298",
+     "id": "ntfmx9nxg552jp",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.566667,
@@ -1103,7 +1462,7 @@
      "sourceFrame": 94,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Peek out Right Success",
@@ -1112,7 +1471,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "TOP",
-      "technique": "PeekOut"
+      "technique": "PeekOut",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Peek out Right Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "TOP",
+       "Technique": "PeekOut",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1141,7 +1511,101 @@
     "mat": 4
    },
    "retimed": false,
-   "sourceSeconds": 1.6667
+   "sourceSeconds": 1.6667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   },
+   "response": {
+    "class": "reversal",
+    "also": [],
+    "route": "peek out: post on the hips, pop the head out under the arm, go behind",
+    "posture": "Base",
+    "supports": [
+     "KneeL",
+     "KneeR",
+     "FootL",
+     "FootR"
+    ],
+    "free": [
+     "ArmL",
+     "ArmR",
+     "HipR",
+     "Neck"
+    ],
+    "side": "Out",
+    "opponentSide": "Front",
+    "hold": {
+     "compatible": [
+      "FrontHead"
+     ],
+     "requires": [],
+     "clears": [
+      "FrontHead"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "FRONTHEAD (A bottom)",
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "calf_r",
+       "type": "grip"
+      },
+      {
+       "by": "A",
+       "effector": "hand_r",
+       "on": "B",
+       "bone": "calf_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "neck",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "TOP",
+     "posture": "Base",
+     "onTop": "A",
+     "holdCleared": true,
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "A",
+       "effector": "hand_r",
+       "on": "B",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   }
  }
 }

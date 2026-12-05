@@ -1,0 +1,982 @@
+{
+ "series": "Not in the branch",
+ "entry": "Escape from the tilt Right Fail",
+ "png": "Escape from the tilt Right Fail",
+ "inPng": false,
+ "next": null,
+ "path": "Not in the branch/Escape from the tilt/Escape from the tilt Right Fail",
+ "clip": "T_EscapeTilt_R_F",
+ "technique": "EscapeTilt",
+ "title": "Escape from the tilt",
+ "source": "moves/br_esc_cradle/EscapeTilt.mjs",
+ "family": "br_esc_cradle",
+ "kind": "defense",
+ "side": "R",
+ "mirrored": false,
+ "actor": "A",
+ "from": "TILT_HOLD (A held)",
+ "endsOn": "TILT_HOLD (A held)",
+ "result": "Fail",
+ "winner": "B",
+ "onTop": "B",
+ "origin": "new",
+ "gameClip": null,
+ "fps": 60,
+ "frames": 137,
+ "duration": 2.2667,
+ "retimed": false,
+ "sourceSeconds": 2.2667,
+ "notifies": [
+  {
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.666667,
+   "track": "Phases"
+  },
+  {
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.666667,
+   "track": "Windows"
+  },
+  {
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.266667,
+   "duration": 0.4,
+   "track": "Windows"
+  },
+  {
+   "name": "Phase_Defense",
+   "type": "state",
+   "time": 0.666667,
+   "duration": 1.6,
+   "track": "Phases"
+  },
+  {
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.666667,
+   "duration": 0,
+   "track": "Flow"
+  },
+  {
+   "name": "WristPulled",
+   "type": "notify",
+   "time": 0.766667,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "Tilt",
+   "type": "notify",
+   "time": 0.966667,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "Exposure",
+   "type": "notify",
+   "time": 1.2,
+   "duration": 0,
+   "track": "Events"
+  },
+  {
+   "name": "Outcome_Fail",
+   "type": "notify",
+   "time": 2.166667,
+   "duration": 0,
+   "track": "Flow"
+  }
+ ],
+ "sexes": {
+  "Male": {
+   "files": {
+    "A": "Not in the branch/Escape from the tilt/Escape from the tilt Right Fail/Male/T_EscapeTilt_R_F_A.fbx",
+    "B": "Not in the branch/Escape from the tilt/Escape from the tilt Right Fail/Male/T_EscapeTilt_R_F_B.fbx",
+    "notifies": "Not in the branch/Escape from the tilt/Escape from the tilt Right Fail/Male/T_EscapeTilt_R_F.notifies.json",
+    "project": "Not in the branch/Escape from the tilt/Escape from the tilt Right Fail/Male/T_EscapeTilt_R_F.motion.json"
+   },
+   "fps": 60,
+   "frames": 137,
+   "duration": 2.2667,
+   "boundaryFrame": 40,
+   "boundaryTime": 0.6667,
+   "phases": [
+    {
+     "name": "Setup",
+     "startFrame": 0,
+     "endFrame": 40,
+     "startTime": 0,
+     "endTime": 0.6667
+    },
+    {
+     "name": "Defense",
+     "startFrame": 40,
+     "endFrame": 136,
+     "startTime": 0.6667,
+     "endTime": 2.2667,
+     "clamped": true
+    }
+   ],
+   "markers": [
+    {
+     "name": "Defense",
+     "kind": "branch",
+     "frame": 40,
+     "sourceFrame": 40,
+     "time": 0.6667
+    },
+    {
+     "name": "Wrist pulled",
+     "kind": "event",
+     "frame": 46,
+     "sourceFrame": 46,
+     "time": 0.7667
+    },
+    {
+     "name": "Tilt",
+     "kind": "event",
+     "frame": 58,
+     "sourceFrame": 58,
+     "time": 0.9667
+    },
+    {
+     "name": "Exposure",
+     "kind": "event",
+     "frame": 72,
+     "sourceFrame": 72,
+     "time": 1.2
+    }
+   ],
+   "contacts": [
+    {
+     "name": "Left hand on the near wrist",
+     "curveName": "hand_l_Left_hand_on_the_near_wrist",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_l",
+     "targetCharacter": "A",
+     "targetBone": "hand_l",
+     "startFrame": 0,
+     "endFrame": 136,
+     "startTime": 0,
+     "endTime": 2.2667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
+    },
+    {
+     "name": "Right arm hooked around the far thigh",
+     "curveName": "hand_r_Right_arm_hooked_around_the_far_thigh",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "calf_r",
+     "startFrame": 0,
+     "endFrame": 136,
+     "startTime": 0,
+     "endTime": 2.2667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
+    },
+    {
+     "name": "Right hand on the gripping hand",
+     "curveName": "hand_r_Right_hand_on_the_gripping_hand",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "hand_l",
+     "startFrame": 10,
+     "endFrame": 120,
+     "startTime": 0.1667,
+     "endTime": 2,
+     "easeInFrames": 8,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    }
+   ],
+   "notifies": [
+    {
+     "id": "ntfmx9i41ev289",
+     "name": "Phase_Setup",
+     "type": "state",
+     "time": 0,
+     "duration": 0.666667,
+     "frame": 0,
+     "durationFrames": 40,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 40,
+     "track": "Phases",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+     "payload": {
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
+     },
+     "char": null,
+     "color": "#5fb878"
+    },
+    {
+     "id": "ntfmx9i41f328c",
+     "name": "BranchWindow_A",
+     "type": "state",
+     "time": 0,
+     "duration": 0.666667,
+     "frame": 0,
+     "durationFrames": 40,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 40,
+     "track": "Windows",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+     "payload": {
+      "window": "branch",
+      "wrestler": "A",
+      "role": "performer",
+      "closes": "Branch",
+      "technique": "EscapeTilt",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "EscapeTilt"
+      }
+     },
+     "char": "A",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx9i41f628d",
+     "name": "BranchWindow_B",
+     "type": "state",
+     "time": 0.266667,
+     "duration": 0.4,
+     "frame": 16,
+     "durationFrames": 24,
+     "sourceFrame": 16,
+     "sourceDurationFrames": 24,
+     "track": "Windows",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+     "payload": {
+      "window": "branch",
+      "wrestler": "B",
+      "role": "opponent",
+      "closes": "Branch",
+      "technique": "EscapeTilt",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "EscapeTilt"
+      }
+     },
+     "char": "B",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx9i41ey28a",
+     "name": "Phase_Defense",
+     "type": "state",
+     "time": 0.666667,
+     "duration": 1.6,
+     "frame": 40,
+     "durationFrames": 96,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 96,
+     "track": "Phases",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+     "payload": {
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
+     },
+     "char": null,
+     "color": "#5fb878"
+    },
+    {
+     "id": "ntfmx9i41f128b",
+     "name": "Branch",
+     "type": "notify",
+     "time": 0.666667,
+     "duration": 0,
+     "frame": 40,
+     "durationFrames": 0,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "technique": "EscapeTilt",
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
+     },
+     "char": null,
+     "color": "#f59e0b"
+    },
+    {
+     "id": "ntfmx9i41fv28e",
+     "name": "WristPulled",
+     "type": "notify",
+     "time": 0.766667,
+     "duration": 0,
+     "frame": 46,
+     "durationFrames": 0,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Wrist pulled",
+      "properties": {
+       "Label": "Wrist pulled"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9i41fy28f",
+     "name": "Tilt",
+     "type": "notify",
+     "time": 0.966667,
+     "duration": 0,
+     "frame": 58,
+     "durationFrames": 0,
+     "sourceFrame": 58,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Tilt",
+      "properties": {
+       "Label": "Tilt"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9i41g128g",
+     "name": "Exposure",
+     "type": "notify",
+     "time": 1.2,
+     "duration": 0,
+     "frame": 72,
+     "durationFrames": 0,
+     "sourceFrame": 72,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Exposure",
+      "properties": {
+       "Label": "Exposure"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9i41g428h",
+     "name": "Outcome_Fail",
+     "type": "notify",
+     "time": 2.166667,
+     "duration": 0,
+     "frame": 130,
+     "durationFrames": 0,
+     "sourceFrame": 130,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+     "payload": {
+      "series": "Not in the branch",
+      "entry": "Escape from the tilt Right Fail",
+      "result": "Fail",
+      "winner": "B",
+      "winnerRole": "opponent",
+      "next": "",
+      "endsOn": "TILT_HOLD (A held)",
+      "technique": "EscapeTilt",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Escape from the tilt Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "TILT_HOLD (A held)",
+       "Technique": "EscapeTilt",
+       "NotifyName": "Outcome_Fail"
+      }
+     },
+     "char": null,
+     "color": "#f59e0b"
+    }
+   ],
+   "start": {
+    "A": {
+     "location": [
+      -70,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "B": {
+     "location": [
+      70,
+      0,
+      0
+     ],
+     "yaw": -180
+    }
+   },
+   "validation": {
+    "mat": 5,
+    "intersect": 2
+   },
+   "retimed": false,
+   "sourceSeconds": 2.2667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   },
+   "response": {
+    "class": "escape",
+    "also": [
+     "turnout"
+    ],
+    "route": "free hand on the grip, rip the wrist free and post it, kick out of the thigh hook, turn the hips down",
+    "posture": [
+     "BackExposed",
+     "SideLying"
+    ],
+    "supports": [
+     "FootL",
+     "FootR",
+     "Shoulders"
+    ],
+    "free": [
+     "ArmR",
+     "LegR",
+     "HipL",
+     "HipR"
+    ],
+    "side": "Out",
+    "opponentSide": "Behind",
+    "hold": {
+     "compatible": [
+      "Tilt"
+     ],
+     "requires": [],
+     "clears": [
+      "Tilt"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "TILT_HOLD (A held)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "hand_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "calf_r",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "TILT_HOLD (A held)",
+     "posture": "BackExposed",
+     "onTop": "B",
+     "holdCleared": false,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "hand_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "calf_r",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
+  },
+  "Female": {
+   "files": {
+    "A": "Not in the branch/Escape from the tilt/Escape from the tilt Right Fail/Female/T_EscapeTilt_R_F_A.fbx",
+    "B": "Not in the branch/Escape from the tilt/Escape from the tilt Right Fail/Female/T_EscapeTilt_R_F_B.fbx",
+    "notifies": "Not in the branch/Escape from the tilt/Escape from the tilt Right Fail/Female/T_EscapeTilt_R_F.notifies.json",
+    "project": "Not in the branch/Escape from the tilt/Escape from the tilt Right Fail/Female/T_EscapeTilt_R_F.motion.json"
+   },
+   "fps": 60,
+   "frames": 137,
+   "duration": 2.2667,
+   "boundaryFrame": 40,
+   "boundaryTime": 0.6667,
+   "phases": [
+    {
+     "name": "Setup",
+     "startFrame": 0,
+     "endFrame": 40,
+     "startTime": 0,
+     "endTime": 0.6667
+    },
+    {
+     "name": "Defense",
+     "startFrame": 40,
+     "endFrame": 136,
+     "startTime": 0.6667,
+     "endTime": 2.2667,
+     "clamped": true
+    }
+   ],
+   "markers": [
+    {
+     "name": "Defense",
+     "kind": "branch",
+     "frame": 40,
+     "sourceFrame": 40,
+     "time": 0.6667
+    },
+    {
+     "name": "Wrist pulled",
+     "kind": "event",
+     "frame": 46,
+     "sourceFrame": 46,
+     "time": 0.7667
+    },
+    {
+     "name": "Tilt",
+     "kind": "event",
+     "frame": 58,
+     "sourceFrame": 58,
+     "time": 0.9667
+    },
+    {
+     "name": "Exposure",
+     "kind": "event",
+     "frame": 72,
+     "sourceFrame": 72,
+     "time": 1.2
+    }
+   ],
+   "contacts": [
+    {
+     "name": "Left hand on the near wrist",
+     "curveName": "hand_l_Left_hand_on_the_near_wrist",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_l",
+     "targetCharacter": "A",
+     "targetBone": "hand_l",
+     "startFrame": 0,
+     "endFrame": 136,
+     "startTime": 0,
+     "endTime": 2.2667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
+    },
+    {
+     "name": "Right arm hooked around the far thigh",
+     "curveName": "hand_r_Right_arm_hooked_around_the_far_thigh",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "calf_r",
+     "startFrame": 0,
+     "endFrame": 136,
+     "startTime": 0,
+     "endTime": 2.2667,
+     "easeInFrames": 0,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
+    },
+    {
+     "name": "Right hand on the gripping hand",
+     "curveName": "hand_r_Right_hand_on_the_gripping_hand",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "hand_l",
+     "startFrame": 10,
+     "endFrame": 120,
+     "startTime": 0.1667,
+     "endTime": 2,
+     "easeInFrames": 8,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    }
+   ],
+   "notifies": [
+    {
+     "id": "ntfmx9i41j427y",
+     "name": "Phase_Setup",
+     "type": "state",
+     "time": 0,
+     "duration": 0.666667,
+     "frame": 0,
+     "durationFrames": 40,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 40,
+     "track": "Phases",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+     "payload": {
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
+     },
+     "char": null,
+     "color": "#5fb878"
+    },
+    {
+     "id": "ntfmx9i41jc281",
+     "name": "BranchWindow_A",
+     "type": "state",
+     "time": 0,
+     "duration": 0.666667,
+     "frame": 0,
+     "durationFrames": 40,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 40,
+     "track": "Windows",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+     "payload": {
+      "window": "branch",
+      "wrestler": "A",
+      "role": "performer",
+      "closes": "Branch",
+      "technique": "EscapeTilt",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "EscapeTilt"
+      }
+     },
+     "char": "A",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx9i41jg282",
+     "name": "BranchWindow_B",
+     "type": "state",
+     "time": 0.266667,
+     "duration": 0.4,
+     "frame": 16,
+     "durationFrames": 24,
+     "sourceFrame": 16,
+     "sourceDurationFrames": 24,
+     "track": "Windows",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+     "payload": {
+      "window": "branch",
+      "wrestler": "B",
+      "role": "opponent",
+      "closes": "Branch",
+      "technique": "EscapeTilt",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "EscapeTilt"
+      }
+     },
+     "char": "B",
+     "color": "#e06c9f"
+    },
+    {
+     "id": "ntfmx9i41j727z",
+     "name": "Phase_Defense",
+     "type": "state",
+     "time": 0.666667,
+     "duration": 1.6,
+     "frame": 40,
+     "durationFrames": 96,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 96,
+     "track": "Phases",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+     "payload": {
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
+     },
+     "char": null,
+     "color": "#5fb878"
+    },
+    {
+     "id": "ntfmx9i41j9280",
+     "name": "Branch",
+     "type": "notify",
+     "time": 0.666667,
+     "duration": 0,
+     "frame": 40,
+     "durationFrames": 0,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "technique": "EscapeTilt",
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
+     },
+     "char": null,
+     "color": "#f59e0b"
+    },
+    {
+     "id": "ntfmx9i41k7283",
+     "name": "WristPulled",
+     "type": "notify",
+     "time": 0.766667,
+     "duration": 0,
+     "frame": 46,
+     "durationFrames": 0,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Wrist pulled",
+      "properties": {
+       "Label": "Wrist pulled"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9i41ka284",
+     "name": "Tilt",
+     "type": "notify",
+     "time": 0.966667,
+     "duration": 0,
+     "frame": 58,
+     "durationFrames": 0,
+     "sourceFrame": 58,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Tilt",
+      "properties": {
+       "Label": "Tilt"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9i41kd285",
+     "name": "Exposure",
+     "type": "notify",
+     "time": 1.2,
+     "duration": 0,
+     "frame": 72,
+     "durationFrames": 0,
+     "sourceFrame": 72,
+     "sourceDurationFrames": 0,
+     "track": "Events",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+     "payload": {
+      "label": "Exposure",
+      "properties": {
+       "Label": "Exposure"
+      }
+     },
+     "char": null,
+     "color": "#4db6e6"
+    },
+    {
+     "id": "ntfmx9i41kf286",
+     "name": "Outcome_Fail",
+     "type": "notify",
+     "time": 2.166667,
+     "duration": 0,
+     "frame": 130,
+     "durationFrames": 0,
+     "sourceFrame": 130,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+     "payload": {
+      "series": "Not in the branch",
+      "entry": "Escape from the tilt Right Fail",
+      "result": "Fail",
+      "winner": "B",
+      "winnerRole": "opponent",
+      "next": "",
+      "endsOn": "TILT_HOLD (A held)",
+      "technique": "EscapeTilt",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Escape from the tilt Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "TILT_HOLD (A held)",
+       "Technique": "EscapeTilt",
+       "NotifyName": "Outcome_Fail"
+      }
+     },
+     "char": null,
+     "color": "#f59e0b"
+    }
+   ],
+   "start": {
+    "A": {
+     "location": [
+      -70,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    "B": {
+     "location": [
+      70,
+      0,
+      0
+     ],
+     "yaw": -180
+    }
+   },
+   "validation": {
+    "mat": 5,
+    "intersect": 2
+   },
+   "retimed": false,
+   "sourceSeconds": 2.2667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   },
+   "response": {
+    "class": "escape",
+    "also": [
+     "turnout"
+    ],
+    "route": "free hand on the grip, rip the wrist free and post it, kick out of the thigh hook, turn the hips down",
+    "posture": [
+     "BackExposed",
+     "SideLying"
+    ],
+    "supports": [
+     "FootL",
+     "FootR",
+     "Shoulders"
+    ],
+    "free": [
+     "ArmR",
+     "LegR",
+     "HipL",
+     "HipR"
+    ],
+    "side": "Out",
+    "opponentSide": "Behind",
+    "hold": {
+     "compatible": [
+      "Tilt"
+     ],
+     "requires": [],
+     "clears": [
+      "Tilt"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "TILT_HOLD (A held)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "hand_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "calf_r",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "TILT_HOLD (A held)",
+     "posture": "BackExposed",
+     "onTop": "B",
+     "holdCleared": false,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "hand_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "calf_r",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
+  }
+ }
+}

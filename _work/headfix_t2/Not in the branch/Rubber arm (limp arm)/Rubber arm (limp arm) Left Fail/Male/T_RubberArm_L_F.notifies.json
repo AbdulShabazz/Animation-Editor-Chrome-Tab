@@ -1,0 +1,215 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_RubberArm_L_F",
+ "take": "",
+ "file": "T_RubberArm_L_F.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 87,
+ "length": 1.433333,
+ "skeleton": "SK_Male.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_RubberArm_L_F_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_RubberArm_L_F_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Flow",
+  "Events"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9iij9z2z2",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.433333,
+   "frame": 0,
+   "durationFrames": 26,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 26,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9iija72z5",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.433333,
+   "frame": 0,
+   "durationFrames": 26,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 26,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "RubberArm",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "RubberArm"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9iija92z6",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.166667,
+   "duration": 0.266667,
+   "frame": 10,
+   "durationFrames": 16,
+   "sourceFrame": 10,
+   "sourceDurationFrames": 16,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "RubberArm",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "RubberArm"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9iija12z3",
+   "name": "Phase_Defense",
+   "type": "state",
+   "time": 0.433333,
+   "duration": 1,
+   "frame": 26,
+   "durationFrames": 60,
+   "sourceFrame": 26,
+   "sourceDurationFrames": 60,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9iija42z4",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.433333,
+   "duration": 0,
+   "frame": 26,
+   "durationFrames": 0,
+   "sourceFrame": 26,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "technique": "RubberArm",
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx9iijac2z7",
+   "name": "WhizzerRePummelled",
+   "type": "notify",
+   "time": 0.533333,
+   "duration": 0,
+   "frame": 32,
+   "durationFrames": 0,
+   "sourceFrame": 32,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Whizzer re-pummelled",
+    "properties": {
+     "Label": "Whizzer re-pummelled"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9iijae2z8",
+   "name": "Outcome_Fail",
+   "type": "notify",
+   "time": 1.333333,
+   "duration": 0,
+   "frame": 80,
+   "durationFrames": 0,
+   "sourceFrame": 80,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Not in the branch",
+    "entry": "Rubber arm (limp arm) Left Fail",
+    "result": "Fail",
+    "winner": "B",
+    "winnerRole": "opponent",
+    "next": "",
+    "endsOn": "NEUTRAL",
+    "technique": "RubberArm",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Rubber arm (limp arm) Left Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "NEUTRAL",
+     "Technique": "RubberArm",
+     "NotifyName": "Outcome_Fail"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

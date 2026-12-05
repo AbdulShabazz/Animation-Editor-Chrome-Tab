@@ -29,11 +29,16 @@
   "Phases",
   "Windows",
   "Events",
-  "Flow"
+  "Flow",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing",
+  "Count"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xw6ys2j3",
+   "id": "ntfmx9nxiz62pg",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +48,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 24,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw6yx2j6",
+   "id": "ntfmx9nxizb2pj",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +69,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 24,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "AnkleLace"
+    "technique": "AnkleLace",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "AnkleLace"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw6yy2j7",
+   "id": "ntfmx9nxizd2pk",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -83,19 +98,26 @@
    "sourceFrame": 10,
    "sourceDurationFrames": 14,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "AnkleLace"
+    "technique": "AnkleLace",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "AnkleLace"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw6z02j8",
+   "id": "ntfmx9nxizy2pr",
    "name": "AnklesCinched",
    "type": "notify",
    "time": 0.166667,
@@ -105,15 +127,18 @@
    "sourceFrame": 10,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Ankles cinched"
+    "label": "Ankles cinched",
+    "properties": {
+     "Label": "Ankles cinched"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw6yt2j4",
+   "id": "ntfmx9nxiz82ph",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.4,
@@ -123,15 +148,18 @@
    "sourceFrame": 24,
    "sourceDurationFrames": 58,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw6yv2j5",
+   "id": "ntfmx9nxiza2pi",
    "name": "Branch",
    "type": "notify",
    "time": 0.4,
@@ -141,16 +169,19 @@
    "sourceFrame": 24,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "AnkleLace",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xw6z22j9",
+   "id": "ntfmx9nxj002ps",
    "name": "ShoulderDown",
    "type": "notify",
    "time": 0.533333,
@@ -160,15 +191,126 @@
    "sourceFrame": 32,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Shoulder down"
+    "label": "Shoulder down",
+    "properties": {
+     "Label": "Shoulder down"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw6z32ja",
+   "id": "ntfmx9nxizq2pn",
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.6,
+   "duration": 0.05,
+   "frame": 36,
+   "durationFrames": 3,
+   "sourceFrame": 36,
+   "sourceDurationFrames": 3,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.ParTerre",
+    "properties": {
+     "TagName": "Throw.Start.ParTerre"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxizs2po",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.6,
+   "duration": 0.05,
+   "frame": 36,
+   "durationFrames": 3,
+   "sourceFrame": 36,
+   "sourceDurationFrames": 3,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxizu2pp",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.6,
+   "duration": 0.05,
+   "frame": 36,
+   "durationFrames": 3,
+   "sourceFrame": 36,
+   "sourceDurationFrames": 3,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxizw2pq",
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 0.65,
+   "duration": 0.283333,
+   "frame": 39,
+   "durationFrames": 17,
+   "sourceFrame": 39,
+   "sourceDurationFrames": 17,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Danger",
+    "properties": {
+     "TagName": "Landing.Danger"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxizn2pl",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0.716667,
+   "duration": 0.133333,
+   "frame": 43,
+   "durationFrames": 8,
+   "sourceFrame": 43,
+   "sourceDurationFrames": 8,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9nxj022pt",
    "name": "Exposure",
    "type": "notify",
    "time": 0.733333,
@@ -178,15 +320,42 @@
    "sourceFrame": 44,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Exposure"
+    "label": "Exposure",
+    "properties": {
+     "Label": "Exposure"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw6z52jb",
+   "id": "ntfmx9nxizp2pm",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 0.016667,
+   "frame": 46,
+   "durationFrames": 1,
+   "sourceFrame": 46,
+   "sourceDurationFrames": 1,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "B",
+    "properties": {
+     "Count": "down",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9nxj042pu",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 1.266667,
@@ -196,7 +365,7 @@
    "sourceFrame": 76,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Not in the branch",
     "entry": "Ankle lace Left Success",
@@ -205,7 +374,18 @@
     "winnerRole": "performer",
     "next": "",
     "endsOn": "LACE",
-    "technique": "AnkleLace"
+    "technique": "AnkleLace",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Ankle lace Left Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "",
+     "EndsOn": "LACE",
+     "Technique": "AnkleLace",
+     "NotifyName": "Outcome_Success"
+    }
    },
    "char": null,
    "color": "#f59e0b"

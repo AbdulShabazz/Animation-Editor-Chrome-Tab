@@ -1,0 +1,215 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_SlideBy_R_F",
+ "take": "",
+ "file": "T_SlideBy_R_F.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 69,
+ "length": 1.133333,
+ "skeleton": "SK_Female.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_SlideBy_R_F_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_SlideBy_R_F_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Flow",
+  "Events"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9izwo48i",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.4,
+   "frame": 0,
+   "durationFrames": 24,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 24,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9izwoc8l",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.4,
+   "frame": 0,
+   "durationFrames": 24,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 24,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "SlideBy",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SlideBy"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9izwof8m",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.166667,
+   "duration": 0.233333,
+   "frame": 10,
+   "durationFrames": 14,
+   "sourceFrame": 10,
+   "sourceDurationFrames": 14,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "SlideBy",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SlideBy"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9izwo78j",
+   "name": "Phase_Defense",
+   "type": "state",
+   "time": 0.4,
+   "duration": 0.733333,
+   "frame": 24,
+   "durationFrames": 44,
+   "sourceFrame": 24,
+   "sourceDurationFrames": 44,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9izwo98k",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.4,
+   "duration": 0,
+   "frame": 24,
+   "durationFrames": 0,
+   "sourceFrame": 24,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "technique": "SlideBy",
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx9izwoi8n",
+   "name": "ElbowDown",
+   "type": "notify",
+   "time": 0.5,
+   "duration": 0,
+   "frame": 30,
+   "durationFrames": 0,
+   "sourceFrame": 30,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Elbow down",
+    "properties": {
+     "Label": "Elbow down"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9izwol8o",
+   "name": "Outcome_Fail",
+   "type": "notify",
+   "time": 1.033333,
+   "duration": 0,
+   "frame": 62,
+   "durationFrames": 0,
+   "sourceFrame": 62,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Not in the branch",
+    "entry": "Slide-by Right Fail",
+    "result": "Fail",
+    "winner": "B",
+    "winnerRole": "opponent",
+    "next": "",
+    "endsOn": "TIE",
+    "technique": "SlideBy",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Slide-by Right Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "TIE",
+     "Technique": "SlideBy",
+     "NotifyName": "Outcome_Fail"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

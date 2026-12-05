@@ -24,6 +24,7 @@ import { KA, KB, PA, PB, BRIDGE_B } from '../../tools/poses_base.mjs';
 import { B_T60, B_T90, B_T135 } from '../pins/poses.mjs';
 import { SL_A, SL_B } from '../br_legs/poses.mjs';
 import { V, M, mix, step, KA_FL, KA_FR, PA_FL, PA_FR, W_FL, W_FR, sideA, halfA, overA, HIP, T25 } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const FAR_ELBOW = O('lowerarm_l', [-3, 5, 2], { name: 'Right hand hooks the far elbow' });
 const ARMPIT = O('upperarm_l', [-5, 8, 3], { name: 'Right hand slips back to the armpit' });
@@ -61,7 +62,7 @@ const B_HEAVY = V(B_POST, { twist: 0, at: [22, 0, 14], spine: -8, head: -22, hya
 const A_COME = V(A_LOST, { at: [3, 7, 43], yaw: 14, pitch: 76, hL: KA_L, hR: KA_R, wfL: [-45, 28, 28], wfyL: 10, wkL: [0.4, 0.6, -0.7], wfR: [-61, -2, 14], ...OUT_R });
 const A_SIDE = M(KA, { base: [0, 16], yaw: -8, pel: [0, 0, 42], pitch: 73, hL: KA_L, hR: KA_R }, { fL: KA_FL, fR: [-61, 11, 21] });
 
-export default move({
+export default liftToes(move({
   id: 'SideLegsTurnSame', name: 'Side legs ride: turn toward the legs', side: 'R', from: 'SIDE_LEGS_RIDE', to: 'NEARFALL', failTo: 'BROKEN', actor: 'A',
   setup: [
     [0, SL_A, SL_B],
@@ -118,4 +119,4 @@ export default move({
     [64, KA, KB, { ease: 'out' }],
   ],
   marks: { success: [[26, 'Arm through'], [33, 'Legs out'], [49, 'Exposure'], [59, 'Mat']], defense: [[26, 'Post'], [30, 'Break'], [41, 'Control']] },
-});
+}));

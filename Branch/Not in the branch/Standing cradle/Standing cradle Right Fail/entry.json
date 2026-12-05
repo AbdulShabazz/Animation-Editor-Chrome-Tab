@@ -168,7 +168,7 @@
      "startTime": 0,
      "endTime": 0.0333,
      "easeInFrames": 0,
-     "easeOutFrames": 2,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -252,22 +252,6 @@
      "holdsOrientation": false
     },
     {
-     "name": "Left hand on lowerarm r",
-     "curveName": "hand_l_Left_hand_on_lowerarm_r",
-     "type": "grip",
-     "character": "A",
-     "effector": "hand_l",
-     "targetCharacter": "B",
-     "targetBone": "lowerarm_r",
-     "startFrame": 56,
-     "endFrame": 58,
-     "startTime": 0.9333,
-     "endTime": 0.9667,
-     "easeInFrames": 10,
-     "easeOutFrames": 8,
-     "holdsOrientation": false
-    },
-    {
      "name": "Right hand on neck 01",
      "curveName": "hand_r_Right_hand_on_neck_01",
      "type": "grip",
@@ -276,9 +260,9 @@
      "targetCharacter": "B",
      "targetBone": "neck",
      "startFrame": 56,
-     "endFrame": 58,
+     "endFrame": 62,
      "startTime": 0.9333,
-     "endTime": 0.9667,
+     "endTime": 1.0333,
      "easeInFrames": 10,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -343,7 +327,7 @@
      "endFrame": 68,
      "startTime": 1.1333,
      "endTime": 1.1333,
-     "easeInFrames": 10,
+     "easeInFrames": 4,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -382,7 +366,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvvzl2la",
+     "id": "ntfmx9nx8dr2ub",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -392,15 +376,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvvzr2ld",
+     "id": "ntfmx9nx8dy2ue",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -410,19 +397,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "StandingCradle"
+      "technique": "StandingCradle",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "StandingCradle"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvvzu2le",
+     "id": "ntfmx9nx8e02uf",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -432,19 +426,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "StandingCradle"
+      "technique": "StandingCradle",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "StandingCradle"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvvzo2lb",
+     "id": "ntfmx9nx8du2uc",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -454,15 +455,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvvzq2lc",
+     "id": "ntfmx9nx8dw2ud",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -472,16 +476,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "StandingCradle",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvvzw2lf",
+     "id": "ntfmx9nx8e22ug",
      "name": "LegKickedBack",
      "type": "notify",
      "time": 0.5,
@@ -491,15 +498,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Leg kicked back"
+      "label": "Leg kicked back",
+      "properties": {
+       "Label": "Leg kicked back"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvvzy2lg",
+     "id": "ntfmx9nx8e32uh",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.033333,
@@ -509,7 +519,7 @@
      "sourceFrame": 62,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Standing cradle Right Fail",
@@ -518,7 +528,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "TIE",
-      "technique": "StandingCradle"
+      "technique": "StandingCradle",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Standing cradle Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "TIE",
+       "Technique": "StandingCradle",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -543,10 +564,22 @@
     }
    },
    "validation": {
-    "intersect": 13
+    "intersect": 14
    },
    "retimed": false,
-   "sourceSeconds": 1.1333
+   "sourceSeconds": 1.1333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noSlam"
+    ],
+    "checks": {
+     "noSlam": true
+    },
+    "why": "ends in a hold on the legs: not in Greco-Roman; a lift or throw: under control only (NCAA 5.6.1, 5.6.3)"
+   }
   },
   "Male": {
    "files": {
@@ -638,7 +671,7 @@
      "startTime": 0,
      "endTime": 0.0333,
      "easeInFrames": 0,
-     "easeOutFrames": 2,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -722,22 +755,6 @@
      "holdsOrientation": false
     },
     {
-     "name": "Left hand on lowerarm r",
-     "curveName": "hand_l_Left_hand_on_lowerarm_r",
-     "type": "grip",
-     "character": "A",
-     "effector": "hand_l",
-     "targetCharacter": "B",
-     "targetBone": "lowerarm_r",
-     "startFrame": 56,
-     "endFrame": 58,
-     "startTime": 0.9333,
-     "endTime": 0.9667,
-     "easeInFrames": 10,
-     "easeOutFrames": 8,
-     "holdsOrientation": false
-    },
-    {
      "name": "Right hand on neck 01",
      "curveName": "hand_r_Right_hand_on_neck_01",
      "type": "grip",
@@ -746,9 +763,9 @@
      "targetCharacter": "B",
      "targetBone": "neck",
      "startFrame": 56,
-     "endFrame": 58,
+     "endFrame": 62,
      "startTime": 0.9333,
-     "endTime": 0.9667,
+     "endTime": 1.0333,
      "easeInFrames": 10,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -813,7 +830,7 @@
      "endFrame": 68,
      "startTime": 1.1333,
      "endTime": 1.1333,
-     "easeInFrames": 10,
+     "easeInFrames": 4,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -852,7 +869,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw5ex2j7",
+     "id": "ntfmx9nxhsx2n0",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -862,15 +879,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw5f42ja",
+     "id": "ntfmx9nxht32n3",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -880,19 +900,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "StandingCradle"
+      "technique": "StandingCradle",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "StandingCradle"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw5f62jb",
+     "id": "ntfmx9nxht52n4",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -902,19 +929,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "StandingCradle"
+      "technique": "StandingCradle",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "StandingCradle"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw5ez2j8",
+     "id": "ntfmx9nxhsz2n1",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -924,15 +958,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw5f12j9",
+     "id": "ntfmx9nxht12n2",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -942,16 +979,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "StandingCradle",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw5f92jc",
+     "id": "ntfmx9nxht72n5",
      "name": "LegKickedBack",
      "type": "notify",
      "time": 0.5,
@@ -961,15 +1001,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Leg kicked back"
+      "label": "Leg kicked back",
+      "properties": {
+       "Label": "Leg kicked back"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw5fc2jd",
+     "id": "ntfmx9nxht82n6",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.033333,
@@ -979,7 +1022,7 @@
      "sourceFrame": 62,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Standing cradle Right Fail",
@@ -988,7 +1031,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "TIE",
-      "technique": "StandingCradle"
+      "technique": "StandingCradle",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Standing cradle Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "TIE",
+       "Technique": "StandingCradle",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1016,7 +1070,19 @@
     "intersect": 7
    },
    "retimed": false,
-   "sourceSeconds": 1.1333
+   "sourceSeconds": 1.1333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noSlam"
+    ],
+    "checks": {
+     "noSlam": true
+    },
+    "why": "ends in a hold on the legs: not in Greco-Roman; a lift or throw: under control only (NCAA 5.6.1, 5.6.3)"
+   }
   }
  }
 }

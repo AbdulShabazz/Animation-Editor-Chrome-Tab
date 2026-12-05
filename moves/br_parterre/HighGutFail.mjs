@@ -12,6 +12,7 @@ import { OB, KB } from '../../tools/poses_base.mjs';
 import { GUT_B, HIGH_L, HIGH_R, LOW_L, LOW_R, gutTurn, LEGS_BACK } from '../parterre/poses.mjs';
 import Base from '../parterre/HighGut.mjs';
 import { XT_A, XT_B, xtA, xtB, mat } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const T = gutTurn({ L: HIGH_L, R: HIGH_R, up: 15 });
 const boundary = Base.setup[Base.setup.length - 1][0];
@@ -44,8 +45,8 @@ const b52 = xtB({ base: [12, -29], yaw: 172, pel: [0, 0, 52], pitch: 64, fpL: -4
 const a56 = crawl([-22, -3], 170, { pel: [0, 0, 45], head: -26 });
 const b58 = xtB({ base: [7, -22], yaw: 168, pel: [0, 0, 55], pitch: 61 }, { fL: [-4, -50, 14] });
 
-export default single({
-  id: 'HighGutFail', name: 'High gut wrench, fail', side: 'R', from: 'GUT', to: 'TOP (A bottom)',
+export default liftToes(single({
+  id: 'HighGutFail', name: 'High gut wrench, fail', side: 'R', from: 'GUT', to: 'TOP (A bottom)',
   branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
     ...Base.setup,
@@ -66,4 +67,4 @@ export default single({
     [72, XT_A, XT_B, { ease: 'out', reseat: true }],
   ],
   marks: [[boundary, 'Defense', 'branch'], [22, 'Lock slips', 'event'], [29, 'Break', 'event'], [58, 'Control', 'event']],
-});
+}), { keep: [Base] });

@@ -11,6 +11,9 @@ import { move, D } from '../../tools/dsl.mjs';
 const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.off) === '6,-8,-2' ? { hL: { ...p.hL, off: [6, -8, -1] } } : {}),
   ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { TA, TB, PA, PB, air, mat, grip, LAND_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { TA_TIED, TA_SEAT } from '../_tietail.mjs';   // the settle into TIE (2026-12-04)
+import { tieStart } from '../_start.mjs';   // the start: the hands on the elbows let go where they are held, from rest (2026-12-04)
 
 const over = b => grip(b, 1, 'upperarm_l', [0, 8, -10], { name: 'Right overhook' });
 const under = b => grip(b, 1, 'spine_03', [-12, -9, -4], { name: 'Left underhook on the back' });
@@ -41,10 +44,10 @@ const bF26 = { base: [24, 88], yaw: 268, pel: [0, 0, 62], pitch: 32, spine: 12, 
 
 const aFeet16 = { fL: [10, 56, 14, 100], fR: [44, 20, 14, 70] }, bFeet16 = { fL: [42, 66, 14, 250], fR: [8, 86, 14, 280] };
 
-export default move({
+export default liftToes(move({
   id: 'LateralDrop', name: 'Lateral drop', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'TIE', actor: 'A',
   share: { frame: 17, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
-  setup: [
+  setup: tieStart([
     [0, TA, TB],
     // A steps in and pummels: right arm over B's left, left arm swimming under his right
     [4, mat({ ...a4, hR: over(b5) }, { fL: [-10, 12, 14, 20], fR: [-71, -26, 14], hL: [8, 22, 96] }), null, { ease: 'out' }],
@@ -57,7 +60,7 @@ export default move({
     // boundary: left foot stepped outside and deep, hips in under B; he is tall and tight but still on his feet
     [16, mat({ ...a16, hR: over(b16), hL: under(b16) }, aFeet16),
          mat({ ...b16, hL: bUnder(a16), hR: bOver(a16) }, bFeet16), { easeA: 'in' }],
-  ],
+  ]),
   success: [
     // A arches back and lifts with the underhook; B's feet come off the mat and he tips over the overhooked arm
     [20, mat({ ...a20, hR: over(b20), hL: under(b20) }, aFeet16),
@@ -88,7 +91,10 @@ export default move({
          mat({ ...b9, base: [40, 36], yaw: 208 }, { fL: [32, 10, 14, 205], fR: [58, 54, 14, 215], hL: [14, 10, 102], hR: [8, 36, 106] })],
     [50, mat({ ...a4, base: [-38, -8], yaw: 4, pitch: 32, spine: 20, head: -28, hyaw: 0 }, { fL: [-20, 12, 14], fR: [-62, -26, 14], hR: [-4, -16, 106], hL: [-4, 20, 98] }),
          mat({ ...b5, base: [50, 10], yaw: 184, pitch: 34, spine: 20, head: -28, hyaw: 0 }, { fL: [30, -12, 14], fR: [72, 28, 14], hL: [12, -6, 104], hR: [6, 20, 108] })],
-    [56, TA, TB, { ease: 'out' }],
+    // A is in the tie a few frames early, the left hand on the place of the elbow grip; the last key closes the grips in
+    // place while A holds still and B settles (moves/_tietail.mjs, 2026-12-04)
+    [53, TA_TIED, TB, { ease: 'out' }],   // B is in the tie as well: A's hand closes on an elbow that has stopped
+    [56, TA_SEAT, TB, { ease: 'out', easeA: 'hold', reseat: true }],
   ],
   marks: { success: [[20, 'Arch'], [31, 'Impact']], defense: [[20, 'Base'], [26, 'Stalled']] },
-});
+}));

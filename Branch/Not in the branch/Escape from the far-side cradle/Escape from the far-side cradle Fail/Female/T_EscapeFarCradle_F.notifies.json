@@ -28,12 +28,13 @@
  "tracks": [
   "Phases",
   "Windows",
+  "Count",
   "Flow",
   "Events"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvpz924i",
+   "id": "ntfmx9nx31p1rd",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +44,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 40,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvpzh24l",
+   "id": "ntfmx9nx31y1rg",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +65,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 40,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "EscapeFarCradle"
+    "technique": "EscapeFarCradle",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "EscapeFarCradle"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvpzk24m",
+   "id": "ntfmx9nx3211rh",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.266667,
@@ -83,19 +94,50 @@
    "sourceFrame": 16,
    "sourceDurationFrames": 24,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "EscapeFarCradle"
+    "technique": "EscapeFarCradle",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "EscapeFarCradle"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvpzc24j",
+   "id": "ntfmx9nx33f1ri",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0.316667,
+   "duration": 0.2,
+   "frame": 19,
+   "durationFrames": 12,
+   "sourceFrame": 19,
+   "sourceDurationFrames": 12,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "A",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "A",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9nx31s1re",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.666667,
@@ -105,15 +147,18 @@
    "sourceFrame": 40,
    "sourceDurationFrames": 96,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvpzf24k",
+   "id": "ntfmx9nx31v1rf",
    "name": "Branch",
    "type": "notify",
    "time": 0.666667,
@@ -123,16 +168,19 @@
    "sourceFrame": 40,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "EscapeFarCradle",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvpzn24n",
+   "id": "ntfmx9nx33m1rk",
    "name": "Kick",
    "type": "notify",
    "time": 0.766667,
@@ -142,15 +190,18 @@
    "sourceFrame": 46,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Kick"
+    "label": "Kick",
+    "properties": {
+     "Label": "Kick"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvpzq24o",
+   "id": "ntfmx9nx33p1rl",
    "name": "Clamp",
    "type": "notify",
    "time": 0.966667,
@@ -160,15 +211,42 @@
    "sourceFrame": 58,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Clamp"
+    "label": "Clamp",
+    "properties": {
+     "Label": "Clamp"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvpzs24p",
+   "id": "ntfmx9nx33j1rj",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0.983333,
+   "duration": 0.4,
+   "frame": 59,
+   "durationFrames": 24,
+   "sourceFrame": 59,
+   "sourceDurationFrames": 24,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "A",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "A",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9nx33r1rm",
    "name": "Exposure",
    "type": "notify",
    "time": 1.2,
@@ -178,15 +256,18 @@
    "sourceFrame": 72,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Exposure"
+    "label": "Exposure",
+    "properties": {
+     "Label": "Exposure"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvpzv24q",
+   "id": "ntfmx9nx33u1rn",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 2.166667,
@@ -196,7 +277,7 @@
    "sourceFrame": 130,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Not in the branch",
     "entry": "Escape from the far-side cradle Fail",
@@ -205,7 +286,18 @@
     "winnerRole": "opponent",
     "next": "",
     "endsOn": "CRADLE_HOLD_FAR (A held)",
-    "technique": "EscapeFarCradle"
+    "technique": "EscapeFarCradle",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Escape from the far-side cradle Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "CRADLE_HOLD_FAR (A held)",
+     "Technique": "EscapeFarCradle",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

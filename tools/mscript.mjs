@@ -1,7 +1,7 @@
 // Motion Script command line: a thin wrapper around the language core editor/ext/mscript-core.js, which the
 // editor's Script tab loads as well (see tools/MSCRIPT.md).
 //
-//   node tools/mscript.mjs decompile <clip>.motion.json [--relative] [--out <file>.ms] [--no-poses]
+//   node tools/mscript.mjs decompile <clip>.motion.json [--relative] [--out <file>.ms] [--no-poses] [--no-calls]
 //   node tools/mscript.mjs compile <script>.ms [--out <file>.motion.json] [--base <project>] [--check [--sex Male|Female]]
 //   node tools/mscript.mjs roundtrip <clip>.motion.json [...]      decompile, compile and compare (exit 1 on a difference)
 //   node tools/mscript.mjs poses                                    rewrite editor/ext/mscript-poses.js from tools/poses_base.mjs
@@ -31,7 +31,9 @@ export const rigsFor = sex => (RIGS[sex] ? { A: RIGS[sex], B: RIGS[sex] } : {});
 
 export function decompileFile(file, opts = {}) {
   const p = JSON.parse(fs.readFileSync(file, 'utf8'));
-  return MScript.decompile(p, { poses: opts.poses === false ? false : loadPoses(), relative: !!opts.relative, source: opts.source });
+  // stepTo and the movements are written as calls where the clip has their keys (--no-calls: plain keys); they are
+  // checked with the body measures compile uses here (tools/rigs), then with the built-in ones
+  return MScript.decompile(p, { poses: opts.poses === false ? false : loadPoses(), relative: !!opts.relative, source: opts.source, calls: opts.calls !== false, rigs: opts.rigs || rigsFor(MScript.rigOfProject(p)) });
 }
 export function compileText(text, opts = {}) {
   const poses = loadPoses();
@@ -96,10 +98,19 @@ async function main(argv) {
   const [cmd, ...rest] = argv;
   const flag = n => rest.includes(n);
   const val = n => { const i = rest.indexOf(n); return i >= 0 ? rest[i + 1] : undefined; };
-  const files = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--out', '--base', '--sex'].includes(rest[i - 1])));
+  const files = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--out', '--base', '--sex', '--keep'].includes(rest[i - 1])));
   if (cmd === 'decompile') {
     if (!files[0]) throw new Error('decompile needs a .motion.json file');
-    const { text } = decompileFile(files[0], { relative: flag('--relative'), poses: !flag('--no-poses'), source: path.basename(files[0]) });
+    let { text } = decompileFile(files[0], { relative: flag('--relative'), poses: !flag('--no-poses'), calls: !flag('--no-calls'), source: path.basename(files[0]) });
+    if (val('--keep')) {
+      // decompile <clip>.motion.json --keep <old>.ms: the clip merged into that script, so the comments, the order and
+      // the layout of <old>.ms stay and only what the clip changed is rewritten (editor/ext/mscript-merge.js)
+      const p = JSON.parse(fs.readFileSync(files[0], 'utf8')), Merge = require(path.join(ANIM, 'editor', 'ext', 'mscript-merge.js'));
+      const m = Merge.merge(fs.readFileSync(val('--keep'), 'utf8').replace(/\r\n/g, '\n'), p, { relative: flag('--relative'), poses: loadPoses(), rigs: rigsFor(MScript.rigOfProject(p)), source: path.basename(files[0]), decompile: flag('--no-poses') ? { poses: false } : undefined });
+      const how = { same: 'it says this clip already', statement: 'the changed statements were rewritten', block: 'the time blocks of the changed frames were rewritten', header: 'written anew, but for its first comment lines', full: 'written anew (nothing of it could be kept)' };
+      console.error(`kept ${val('--keep')}: ${how[m.level]}${m.verified ? '' : '; NOT verified: the decompiled script does not compile to the clip'}`);
+      text = m.text;
+    }
     if (val('--out')) { fs.writeFileSync(val('--out'), text); console.log(`${val('--out')} written (${text.split('\n').length - 1} lines)`); } else process.stdout.write(text);
     return 0;
   }
@@ -127,7 +138,7 @@ async function main(argv) {
     let bad = 0;
     for (const f of files) {
       const p = JSON.parse(fs.readFileSync(f, 'utf8'));
-      const { text } = MScript.decompile(p, { poses: loadPoses(), relative: flag('--relative') });
+      const { text } = MScript.decompile(p, { poses: loadPoses(), relative: flag('--relative'), calls: !flag('--no-calls'), rigs: rigsFor(MScript.rigOfProject(p)) });
       const r = compileText(text, {});
       const d = r.ok ? MScript.diff(p, r.project) : r.errors.map(e => `line ${e.line}: ${e.msg}`);
       if (d.length) bad++;

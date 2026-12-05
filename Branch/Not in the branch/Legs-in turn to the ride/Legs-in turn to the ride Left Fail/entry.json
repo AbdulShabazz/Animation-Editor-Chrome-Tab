@@ -63,6 +63,34 @@
    "track": "Flow"
   },
   {
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 0.15,
+   "track": "Cues_ThrowStart"
+  },
+  {
+   "name": "Throw.Lift.Partial",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 0.15,
+   "track": "Cues_ThrowLift"
+  },
+  {
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 0.15,
+   "track": "Cues_ThrowAmplitude"
+  },
+  {
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 0.916667,
+   "duration": 0.516667,
+   "track": "Cues_Landing"
+  },
+  {
    "name": "HooksLoose",
    "type": "notify",
    "time": 0.933333,
@@ -328,7 +356,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx8x47jj2u",
+     "id": "ntfmx9nx4i11uz",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -338,15 +366,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx8x47jv2x",
+     "id": "ntfmx9nx4i61v2",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -356,19 +387,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "LegsTurnPin"
+      "technique": "LegsTurnPin",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LegsTurnPin"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx8x47jy2y",
+     "id": "ntfmx9nx4i81v3",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -378,19 +416,26 @@
      "sourceFrame": 16,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "LegsTurnPin"
+      "technique": "LegsTurnPin",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LegsTurnPin"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx8x47jn2v",
+     "id": "ntfmx9nx4i31v0",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.666667,
@@ -400,15 +445,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 112,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx8x47jq2w",
+     "id": "ntfmx9nx4i51v1",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -418,16 +466,103 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "LegsTurnPin",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx8x47k12z",
+     "id": "ntfmx9nx4j01v4",
+     "name": "Throw.Start.ParTerre",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 0.15,
+     "frame": 46,
+     "durationFrames": 9,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 9,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.ParTerre",
+      "properties": {
+       "TagName": "Throw.Start.ParTerre"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx4j31v5",
+     "name": "Throw.Lift.Partial",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 0.15,
+     "frame": 46,
+     "durationFrames": 9,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 9,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.Partial",
+      "properties": {
+       "TagName": "Throw.Lift.Partial"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx4j51v6",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 0.15,
+     "frame": 46,
+     "durationFrames": 9,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 9,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx4j71v7",
+     "name": "Landing.Prone",
+     "type": "state",
+     "time": 0.916667,
+     "duration": 0.516667,
+     "frame": 55,
+     "durationFrames": 31,
+     "sourceFrame": 55,
+     "sourceDurationFrames": 31,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Prone",
+      "properties": {
+       "TagName": "Landing.Prone"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx4j91v8",
      "name": "HooksLoose",
      "type": "notify",
      "time": 0.933333,
@@ -437,15 +572,18 @@
      "sourceFrame": 56,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hooks loose"
+      "label": "Hooks loose",
+      "properties": {
+       "Label": "Hooks loose"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8x47k330",
+     "id": "ntfmx9nx4jb1v9",
      "name": "BackDoor",
      "type": "notify",
      "time": 1.2,
@@ -455,15 +593,18 @@
      "sourceFrame": 72,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Back door"
+      "label": "Back door",
+      "properties": {
+       "Label": "Back door"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8x47k631",
+     "id": "ntfmx9nx4jc1va",
      "name": "Mat",
      "type": "notify",
      "time": 1.733333,
@@ -473,15 +614,18 @@
      "sourceFrame": 104,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Mat"
+      "label": "Mat",
+      "properties": {
+       "Label": "Mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8x47k932",
+     "id": "ntfmx9nx4jf1vb",
      "name": "Control",
      "type": "notify",
      "time": 2.066667,
@@ -491,15 +635,18 @@
      "sourceFrame": 124,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8x47kb33",
+     "id": "ntfmx9nx4jh1vc",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2.433333,
@@ -509,7 +656,7 @@
      "sourceFrame": 146,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Legs-in turn to the ride Left Fail",
@@ -518,7 +665,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "BROKEN (A bottom)",
-      "technique": "LegsTurnPin"
+      "technique": "LegsTurnPin",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Legs-in turn to the ride Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "BROKEN (A bottom)",
+       "Technique": "LegsTurnPin",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -543,11 +701,19 @@
     }
    },
    "validation": {
-    "mat": 21,
-    "intersect": 8
+    "mat": 25,
+    "intersect": 6
    },
    "retimed": false,
-   "sourceSeconds": 2.5333
+   "sourceSeconds": 2.5333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   }
   },
   "Male": {
    "files": {
@@ -778,7 +944,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx8x48b029",
+     "id": "ntfmx9nxdo02d6",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -788,15 +954,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx8x48b82c",
+     "id": "ntfmx9nxdo82d9",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -806,19 +975,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "LegsTurnPin"
+      "technique": "LegsTurnPin",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LegsTurnPin"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx8x48ba2d",
+     "id": "ntfmx9nxdoa2da",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -828,19 +1004,26 @@
      "sourceFrame": 16,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "LegsTurnPin"
+      "technique": "LegsTurnPin",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LegsTurnPin"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx8x48b32a",
+     "id": "ntfmx9nxdo32d7",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.666667,
@@ -850,15 +1033,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 112,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx8x48b52b",
+     "id": "ntfmx9nxdo52d8",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -868,16 +1054,103 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "LegsTurnPin",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx8x48bd2e",
+     "id": "ntfmx9nxdp82db",
+     "name": "Throw.Start.ParTerre",
+     "type": "state",
+     "time": 0.8,
+     "duration": 0.116667,
+     "frame": 48,
+     "durationFrames": 7,
+     "sourceFrame": 48,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.ParTerre",
+      "properties": {
+       "TagName": "Throw.Start.ParTerre"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxdpb2dc",
+     "name": "Throw.Lift.Partial",
+     "type": "state",
+     "time": 0.8,
+     "duration": 0.116667,
+     "frame": 48,
+     "durationFrames": 7,
+     "sourceFrame": 48,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.Partial",
+      "properties": {
+       "TagName": "Throw.Lift.Partial"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxdpe2dd",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.8,
+     "duration": 0.116667,
+     "frame": 48,
+     "durationFrames": 7,
+     "sourceFrame": 48,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxdpg2de",
+     "name": "Landing.Prone",
+     "type": "state",
+     "time": 0.916667,
+     "duration": 0.516667,
+     "frame": 55,
+     "durationFrames": 31,
+     "sourceFrame": 55,
+     "sourceDurationFrames": 31,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Prone",
+      "properties": {
+       "TagName": "Landing.Prone"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxdpj2df",
      "name": "HooksLoose",
      "type": "notify",
      "time": 0.933333,
@@ -887,15 +1160,18 @@
      "sourceFrame": 56,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hooks loose"
+      "label": "Hooks loose",
+      "properties": {
+       "Label": "Hooks loose"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8x48bf2f",
+     "id": "ntfmx9nxdpm2dg",
      "name": "BackDoor",
      "type": "notify",
      "time": 1.2,
@@ -905,15 +1181,18 @@
      "sourceFrame": 72,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Back door"
+      "label": "Back door",
+      "properties": {
+       "Label": "Back door"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8x48bi2g",
+     "id": "ntfmx9nxdpo2dh",
      "name": "Mat",
      "type": "notify",
      "time": 1.733333,
@@ -923,15 +1202,18 @@
      "sourceFrame": 104,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Mat"
+      "label": "Mat",
+      "properties": {
+       "Label": "Mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8x48bk2h",
+     "id": "ntfmx9nxdpr2di",
      "name": "Control",
      "type": "notify",
      "time": 2.066667,
@@ -941,15 +1223,18 @@
      "sourceFrame": 124,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8x48bn2i",
+     "id": "ntfmx9nxdpu2dj",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2.433333,
@@ -959,7 +1244,7 @@
      "sourceFrame": 146,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Legs-in turn to the ride Left Fail",
@@ -968,7 +1253,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "BROKEN (A bottom)",
-      "technique": "LegsTurnPin"
+      "technique": "LegsTurnPin",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Legs-in turn to the ride Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "BROKEN (A bottom)",
+       "Technique": "LegsTurnPin",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -993,11 +1289,19 @@
     }
    },
    "validation": {
-    "mat": 18,
-    "intersect": 6
+    "mat": 17,
+    "intersect": 5
    },
    "retimed": false,
-   "sourceSeconds": 2.5333
+   "sourceSeconds": 2.5333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   }
   }
  }
 }

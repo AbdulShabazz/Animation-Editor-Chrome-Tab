@@ -33,7 +33,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx7xuyms2l",
+   "id": "ntfmx9nwdfs2n",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +43,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 24,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xuymz2o",
+   "id": "ntfmx9nwdg22q",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +64,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 24,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "StandingPeterson"
+    "technique": "StandingPeterson",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "StandingPeterson"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xuyn32p",
+   "id": "ntfmx9nwdg72r",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -83,19 +93,26 @@
    "sourceFrame": 10,
    "sourceDurationFrames": 14,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "StandingPeterson"
+    "technique": "StandingPeterson",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "StandingPeterson"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xuymu2m",
+   "id": "ntfmx9nwdfw2o",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.4,
@@ -105,15 +122,18 @@
    "sourceFrame": 24,
    "sourceDurationFrames": 44,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xuymx2n",
+   "id": "ntfmx9nwdfz2p",
    "name": "Branch",
    "type": "notify",
    "time": 0.4,
@@ -123,16 +143,19 @@
    "sourceFrame": 24,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "StandingPeterson",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xuyn82q",
+   "id": "ntfmx9nwdgb2s",
    "name": "WristFreeHipsBack",
    "type": "notify",
    "time": 0.5,
@@ -142,15 +165,18 @@
    "sourceFrame": 30,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Wrist free, hips back"
+    "label": "Wrist free, hips back",
+    "properties": {
+     "Label": "Wrist free, hips back"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xuynb2r",
+   "id": "ntfmx9nwdge2t",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.033333,
@@ -160,7 +186,7 @@
    "sourceFrame": 62,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Mat Return Series",
     "entry": "Left Standing Peterson Fail",
@@ -169,7 +195,18 @@
     "winnerRole": "opponent",
     "next": "Neutral",
     "endsOn": "REAR (A held)",
-    "technique": "StandingPeterson"
+    "technique": "StandingPeterson",
+    "properties": {
+     "Series": "Mat Return Series",
+     "Entry": "Left Standing Peterson Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "Neutral",
+     "EndsOn": "REAR (A held)",
+     "Technique": "StandingPeterson",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

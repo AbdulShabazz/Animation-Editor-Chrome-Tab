@@ -7,6 +7,7 @@
 // settle keys at the end are taken out: the count is held still, both settle with one key into the end and hold).
 import { single } from '../../tools/dsl.mjs';
 import { W, O, HH_A, HH_B, HIPOVER_FALL_END } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [FE_A, FE_B] = HIPOVER_FALL_END;
 const PUSH = O('head', [1, -7, 2], { name: 'Left hand shoving the head' });
@@ -16,14 +17,15 @@ const HEELS = { wfL: [-56, -30, 14], wfR: [-57, 5, 14] };                    // 
 // B flat on both shoulders, held from 'Fall' to 'Whistle'
 const FLAT = W(HH_B, { at: [-22, -14, 14], twist: 180, spine: -2, head: 4, hyaw: -14, hL: REST, whR: [24, -2, 46], ...HEELS });
 
-export default single({
+export default liftToes(single({
   id: 'HipOverFall', name: 'Hip Over Fall', side: 'R', from: 'HIPOVER_HOLD', to: 'HIPOVER_FALL_END',
   // near-fall criteria from the start to the release; both shoulders held down from 'Fall' to the release ('Whistle' 1 s after 'Fall')
   count: { criteria: [[0, 48]], down: 'auto' },
   keys: [
     [0, HH_A, HH_B],
-    // the heels walk in, the hand shoves the head
-    [2, null, W(HH_B, { at: [-22, -14, 19], twist: 168, spine: -6, head: 0, hyaw: -10, hL: PUSH, ...HEELS }), { ease: 'out' }],
+    // the heels walk in, the hand shoves the head (on frame 3, it was 2: the feet moved 5.2 cm in one 60 fps frame; the
+    // starts of clips, 2026-12-04)
+    [3, null, W(HH_B, { at: [-22, -14, 19], twist: 168, spine: -6, head: 0, hyaw: -10, hL: PUSH, ...HEELS }), { ease: 'out' }],
     [3, W(HH_A, { at: [14, 30, 26], pitch: 62, head: -22, hyaw: 32 }), null],
     // the last bridge; A rides up on the toes
     [6, null, W(HH_B, { at: [-22, -14, 31], twist: 166, spine: -22, head: -26, hyaw: -2, hL: PUSH, whR: [30, 6, 34], ...HEELS }), { ease: 'out' }],
@@ -50,4 +52,4 @@ export default single({
     [78, FE_A, FE_B, { ease: 'out' }],
   ],
   marks: [[6, 'Bridge', 'event'], [15, 'Fall', 'event'], [45, 'Whistle', 'event'], [48, 'Release', 'event']],
-});
+}));

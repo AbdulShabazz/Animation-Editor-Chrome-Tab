@@ -5,30 +5,53 @@ Imports the wrestling clips of Animations/Branch (the branch library) into the U
         -unattended -nullrhi -nosplash -stdout
 
 Environment variables (all optional):
-    WRESTLING_DIR     folder that holds manifest.json            default: <this file>/../Branch
-    WRESTLING_DEST    content path; {sex} is replaced            default: /Game/Characters/{sex}/Anims/Wrestling
-    WRESTLING_SAVE    1 = save the imported assets               default: 0 (dry run: import, report, discard)
-    WRESTLING_FILTER  only clips whose name contains this text   default: all
-    WRESTLING_LIMIT   stop after this many clips                 default: no limit
+    WRESTLING_DIR            folder that holds manifest.json            default: <this file>/../Branch
+    WRESTLING_DEST           content path; {sex} is replaced            default: /Game/Characters/{sex}/Anims/Wrestling
+    WRESTLING_SAVE           1 = save the imported assets               default: 0 (dry run: import, report, discard)
+    WRESTLING_FILTER         only clips whose name contains this text   default: all
+    WRESTLING_LIMIT          stop after this many clips                 default: no limit
+    WRESTLING_LISTS          manifest lists to import, comma-separated  default: clips,gameOriginals,solo
+                             (clips: the library; gameOriginals: the game's own paired clips at 60 fps, with the
+                             position idles and their mirror images; solo: the game's one-wrestler L_ clips)
+    WRESTLING_SKIP_EXISTING  1 = leave a sequence that already exists   default: 0 (import again over it)
+                             in the destination untouched (resumes an interrupted run)
+    WRESTLING_SKELETON       skeleton asset path; {sex} is replaced     default: /Game/Characters/{sex}/SK_{sex}_Skeleton
+    WRESTLING_SKELETON_MALE, WRESTLING_SKELETON_FEMALE                  the skeleton of one sex (before WRESTLING_SKELETON)
+                             A path may name a Skeleton or a Skeletal Mesh, whose skeleton is then used.
+    WRESTLING_RUN            1 = run main() whatever the module name    default: run when executed as a script
+                             is, 0 = never (only define the functions)
 
-For every clip of manifest.json the script imports the A and B FBX (a clip with "solo": true, the neutral cues, has
-only A, imported under the clip's own name like the game's L_ clips) as Animation Sequences on the
-skeleton of that sex (bones are matched by name), leaves root motion off (the roots are static), and adds
+For every clip of the chosen lists the script imports the A and B FBX as Animation Sequences <clip>_A and <clip>_B on
+the skeleton of that sex (bones are matched by name). A clip with one wrestler ("solo": true, or no B file: the
+neutral cues and the list "solo") has only A, imported under the clip's own name like the game's L_ clips. Root motion
+stays off (the roots are static). Each sequence gets
     - sync markers on a "Markers" track: Branch_<name> at the setup / follow-through boundary, and one per event,
     - a float curve Phase_<name> per phase (1 while the phase plays),
     - a float curve Contact_<effector> per grip or mat pin (1 while it is held),
     - the Anim Notifies and Anim Notify States of the clip (manifest "notifies", or the sidecar
       <clip>.notifies.json when the manifest names one) on notify tracks named ME_<track>.
       An instant notify is created with AnimationLibrary.add_animation_notify_event, a state with
-      add_animation_notify_state_event. The class comes from the "class" path of the notify; without
-      one a concrete engine class that carries the name is used (AnimNotify_PlayMontageNotify /
-      AnimNotify_PlayMontageNotifyWindow, property notify_name). A notify with "char" set is added
-      only to the sequence of that wrestler. A re-import first removes the ME_ tracks of the
-      previous run, so notifies are not duplicated; tracks made by hand are left alone.
+      add_animation_notify_state_event. The class comes from the "class" path of the notify (the library names the
+      Blueprint classes of /Game/Anim/Notifies, tools/notify_classes.mjs) and "payload.properties" is copied onto the
+      instance; without a class, or when the project does not have it, a concrete engine class that carries the name
+      is used (AnimNotify_PlayMontageNotify / AnimNotify_PlayMontageNotifyWindow, property notify_name). A notify
+      with "char" set is added only to the sequence of that wrestler.
+
+A second import of a sequence is idempotent: the ME_ notify tracks, the sync markers of the "Markers" track and the
+Phase_ and Contact_ curves of the previous run are removed before they are written again. Tracks, markers on other
+tracks and curves made by hand are left alone.
 
 Each sequence is sampled at the exported frame rate of its clip (manifest "fps", when it is a whole
 number; see me_sample_rate), and its frame count and play length are checked against the manifest
 ("frames"; length = (frames - 1) / fps).
+
+A dry run (WRESTLING_SAVE unset) discards what it created: the sequences that were not in the destination before the
+run, and a destination folder that did not exist before it. Sequences that were already there are never deleted.
+
+main() runs only when the file is executed as a script (__name__ is "__main__"; see run_as_script and the last
+lines). Other tools may import the file, or execute its source, and call import_fbx, annotate, add_notifies,
+clip_notifies and the rest themselves; the game's asset pipeline (Tools/50_branch_assets.py) does so. A launcher
+that executes the source under another module name sets WRESTLING_RUN=1 to run the import.
 
 The notify calls follow Epic's Python API pages; like the rest of this script they need one run
 against the engine (start with the dry run, WRESTLING_SAVE unset).
@@ -44,7 +67,16 @@ DEST = os.environ.get("WRESTLING_DEST") or "/Game/Characters/{sex}/Anims/Wrestli
 SAVE = os.environ.get("WRESTLING_SAVE", "0") == "1"
 FILTER = os.environ.get("WRESTLING_FILTER", "")
 LIMIT = int(os.environ.get("WRESTLING_LIMIT", "0"))
+MANIFEST_LISTS = ("clips", "gameOriginals", "solo")            # the lists of manifest.json that hold clip records
+LISTS = [s.strip() for s in (os.environ.get("WRESTLING_LISTS") or ",".join(MANIFEST_LISTS)).split(",") if s.strip()]
+SKIP_EXISTING = os.environ.get("WRESTLING_SKIP_EXISTING", "0") == "1"
 SKELETON = {"Male": "/Game/Characters/Male/SK_Male_Skeleton", "Female": "/Game/Characters/Female/SK_Female_Skeleton"}
+for _sex in list(SKELETON):
+    _path = os.environ.get("WRESTLING_SKELETON_" + _sex.upper()) or (os.environ.get("WRESTLING_SKELETON") or "").replace("{sex}", _sex)
+    if _path:
+        SKELETON[_sex] = _path
+MARKER_TRACK = "Markers"                                       # sync markers of this importer
+CURVE_PREFIXES = ("Phase_", "Contact_")                        # float curves of this importer
 
 lib = unreal.AnimationLibrary
 
@@ -116,6 +148,12 @@ def import_fbx(path, dest, name, skeleton, fps=None):
 
 
 def curve(seq, name, spans, eps):
+    if lib.does_curve_exist(seq, name, unreal.RawCurveTrackTypes.RCT_FLOAT):
+        # a second import: the keys of the first one would be doubled
+        try:
+            lib.remove_curve(seq, name, False)
+        except Exception as exc:  # noqa: BLE001
+            log("curve", name, "could not be removed before it is written again:", exc)
     if not lib.does_curve_exist(seq, name, unreal.RawCurveTrackTypes.RCT_FLOAT):
         lib.add_curve(seq, name, unreal.RawCurveTrackTypes.RCT_FLOAT, False)
     length = seq.get_play_length()
@@ -325,22 +363,55 @@ def clip_notifies(clip):
     return clip.get("notifies") or []
 
 
+def clear_markers(seq, track=MARKER_TRACK):
+    """Makes a second import idempotent: removes the sync markers that an earlier run put on the Markers track
+    (the track itself stays). Returns True when the sequence has the track."""
+    if track not in [str(n) for n in lib.get_animation_notify_track_names(seq)]:
+        return False
+    try:
+        if hasattr(lib, "remove_animation_sync_markers_by_track"):
+            lib.remove_animation_sync_markers_by_track(seq, track)
+    except Exception as exc:  # noqa: BLE001
+        log("sync markers of track", track, "could not be cleared:", exc)
+    return True
+
+
+def clear_curves(seq, prefixes=CURVE_PREFIXES):
+    """Makes a second import idempotent: removes the float curves that an earlier run wrote (Phase_<name>,
+    Contact_<effector>), also those the clip no longer has. Curves with other names stay. Returns the number removed."""
+    removed = 0
+    try:
+        names = [str(n) for n in lib.get_animation_curve_names(seq, unreal.RawCurveTrackTypes.RCT_FLOAT)]
+    except Exception:  # noqa: BLE001
+        return 0                                               # curve() still replaces each curve it writes
+    for name in names:
+        if name.startswith(tuple(prefixes)):
+            try:
+                lib.remove_curve(seq, name, False)
+                removed += 1
+            except Exception as exc:  # noqa: BLE001
+                log("curve", name, "could not be removed:", exc)
+    return removed
+
+
 def annotate(seq, clip, char_id):
     eps = 1.0 / float(clip["fps"])
     length = seq.get_play_length()
-    track = "Markers"
-    if track not in [str(n) for n in lib.get_animation_notify_track_names(seq)]:
+    track = MARKER_TRACK
+    if not clear_markers(seq, track):
         lib.add_animation_notify_track(seq, track)
-    for m in clip["markers"]:
+    for m in clip.get("markers") or []:
         name = clean(m["name"])
         if m.get("kind") == "branch":
             name = "Branch_" + name
         lib.add_animation_sync_marker(seq, name, min(length, m["time"]), track)
-    if len(clip["phases"]) > 1:
-        for ph in clip["phases"]:
+    clear_curves(seq)
+    phases = clip.get("phases") or []
+    if len(phases) > 1:
+        for ph in phases:
             curve(seq, "Phase_" + clean(ph["name"]), [(ph["startTime"], ph["endTime"])], eps)
     spans = {}
-    for c in clip["contacts"]:
+    for c in clip.get("contacts") or []:
         if c["character"] == char_id:
             spans.setdefault("Contact_" + clean(c["effector"]), []).append((c["startTime"], c["endTime"]))
     for name, sp in spans.items():
@@ -349,27 +420,115 @@ def annotate(seq, clip, char_id):
     seq.set_editor_property("enable_root_motion", False)
 
 
+def clip_chars(clip):
+    """Wrestlers of a manifest clip and the asset name of each: [(wrestler id, sequence name)].
+    A pair gives <clip>_A and <clip>_B. A clip with one wrestler ("solo": true, or no B file: the neutral cues and
+    the records of the list "solo") gives <clip> alone, like the game's L_ clips."""
+    if clip.get("solo") or "B" not in (clip.get("files") or {}):
+        return [("A", clip["clip"])]
+    return [("A", clip["clip"] + "_A"), ("B", clip["clip"] + "_B")]
+
+
+def manifest_clips(manifest):
+    """The clip records to import: the lists of WRESTLING_LISTS in that order, each record once, after
+    WRESTLING_FILTER and WRESTLING_LIMIT. A list that the manifest does not have is skipped."""
+    out, seen = [], set()
+    for key in LISTS:
+        if key not in MANIFEST_LISTS:
+            log("WRESTLING_LISTS:", key, "is not a clip list (" + ", ".join(MANIFEST_LISTS) + "); skipped")
+            continue
+        rows = manifest.get(key)
+        if not isinstance(rows, list):
+            if os.environ.get("WRESTLING_LISTS"):
+                log("WRESTLING_LISTS: the manifest has no list", key)
+            continue
+        for clip in rows:
+            mark = (clip.get("clip"), clip.get("sex"))
+            if FILTER in clip["clip"] and mark not in seen:
+                seen.add(mark)
+                out.append(clip)
+    return out[:LIMIT] if LIMIT else out
+
+
+SKELETONS = {}                                                 # sex -> skeleton asset, loaded once
+
+
+def skeleton_of(sex):
+    """The skeleton of a sex (SKELETON, with the WRESTLING_SKELETON overrides), or None when it cannot be loaded.
+    A path that names a Skeletal Mesh gives the skeleton of that mesh."""
+    if sex not in SKELETONS:
+        asset, path = None, SKELETON.get(sex) or ""
+        try:
+            asset = unreal.load_asset(path) if path else None
+        except Exception as exc:  # noqa: BLE001
+            log("skeleton", path, "could not be loaded:", exc)
+        SKELETONS[sex] = getattr(asset, "skeleton", None) or asset
+    return SKELETONS[sex]
+
+
+def asset_exists(dest, name):
+    """True when the destination already holds an asset of that name."""
+    try:
+        return bool(unreal.EditorAssetLibrary.does_asset_exist(dest + "/" + name))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def directory_exists(path):
+    try:
+        return bool(unreal.EditorAssetLibrary.does_directory_exist(path))
+    except Exception:  # noqa: BLE001
+        return True                                            # unknown: treated as existing, so it is never deleted whole
+
+
+def discard(created, dirs):
+    """The end of a dry run: deletes what this run created and nothing else. created: [(destination, name)] of the
+    sequences that were not there before; dirs: {destination: existed before the run}."""
+    eal = unreal.EditorAssetLibrary
+    for d, existed in dirs.items():
+        if existed:
+            continue
+        try:
+            eal.delete_directory(d)
+        except Exception as exc:  # noqa: BLE001
+            log("cleanup", d, exc)
+    for d, name in created:
+        if not dirs.get(d, True):
+            continue                                           # went with its folder
+        try:
+            eal.delete_asset(d + "/" + name)
+        except Exception as exc:  # noqa: BLE001
+            log("cleanup", d + "/" + name, exc)
+
+
 def main():
     unreal.SystemLibrary.execute_console_command(None, "Interchange.FeatureFlags.Import.FBX 0")
     with open(SRC + "/manifest.json", "r", encoding="utf-8") as fh:
         manifest = json.load(fh)
-    clips = [c for c in manifest["clips"] if FILTER in c["clip"]]
-    if LIMIT:
-        clips = clips[:LIMIT]
-    done, failed, touched = 0, [], set()
+    clips = manifest_clips(manifest)
+    done, skipped, failed, created, dirs = 0, 0, [], [], {}
     for clip in clips:
         sex = clip["sex"]
-        skeleton = unreal.load_asset(SKELETON[sex])
+        skeleton = skeleton_of(sex)
         dest = DEST.format(sex=sex)
-        # a solo clip (the neutral cues) has one wrestler: <clip>.fbx, imported as <clip> like the game's L_ clips
-        for char_id in (("A",) if clip.get("solo") else ("A", "B")):
-            path = SRC + "/" + clip["files"][char_id]
-            name = clip["clip"] if clip.get("solo") else clip["clip"] + "_" + char_id
-            fps = clip.get("fps") or manifest.get("fps")
+        if dest not in dirs:
+            dirs[dest] = directory_exists(dest)
+        fps = clip.get("fps") or manifest.get("fps")
+        # one wrestler (the neutral cues, the list "solo"): <clip>.fbx, imported as <clip> like the game's L_ clips
+        for char_id, name in clip_chars(clip):
             try:
+                if skeleton is None:
+                    raise RuntimeError("the skeleton %s was not found" % (SKELETON.get(sex) or "of " + str(sex)))
+                existed = asset_exists(dest, name)
+                if existed and SKIP_EXISTING:
+                    skipped += 1
+                    continue
+                path = SRC + "/" + clip["files"][char_id]
                 seq = import_fbx(path, dest, name, skeleton, fps)
                 if not seq:
                     raise RuntimeError("no animation sequence was created")
+                if not existed:
+                    created.append((dest, name))
                 annotate(seq, clip, char_id)
                 frames = lib.get_num_frames(seq)
                 if abs(frames - (clip["frames"] - 1)) > 1:
@@ -381,21 +540,28 @@ def main():
                 if SAVE:
                     unreal.EditorAssetLibrary.save_loaded_asset(seq)
                 done += 1
-                touched.add(dest)
             except Exception as exc:  # noqa: BLE001
                 failed.append((name, sex, str(exc)))
                 log("FAILED", name, sex, exc)
     if not SAVE:
-        for d in touched:
-            try:
-                unreal.EditorAssetLibrary.delete_directory(d)
-            except Exception as exc:  # noqa: BLE001
-                log("cleanup", d, exc)
-    log("DONE", done, "sequences from", len(clips), "clips;", len(failed), "failed;", "saved" if SAVE else "dry run, nothing saved")
+        discard(created, dirs)
+    log("DONE", done, "sequences from", len(clips), "clips;", len(failed), "failed;", skipped, "skipped (existing);",
+        "lists", ",".join(LISTS) + ";", "saved" if SAVE else "dry run, nothing saved")
 
 
+def run_as_script():
+    """True when main() is to run: the file is executed as a script (the pythonscript commandlet, "Execute Python
+    Script" in the editor, runpy with run_name "__main__"), or WRESTLING_RUN=1 asks for it. WRESTLING_RUN=0 forbids
+    it. Imported as a module, or executed under another name, the file only defines its functions and constants."""
+    want = os.environ.get("WRESTLING_RUN", "")
+    return want == "1" or (want != "0" and __name__ == "__main__")
+
+
+# ---- script entry ------------------------------------------------------------------------------
+# Keep this block last and at column 0. Tools/50_branch_assets.py of the game loads the functions by
+# executing the text above the last "try:" line that is followed by "    main()".
 try:
-    main()
+    main() if run_as_script() else None
 except Exception:
     import traceback
     log("ERROR", traceback.format_exc())

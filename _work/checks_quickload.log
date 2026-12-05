@@ -1,4 +1,5 @@
 PASS setup: the pair projects place A at [0, 0, -70] (yaw 0) and B at [0, 0, 70] (yaw 180); the NEUTRAL pelvises stand 70 cm either side of the centre  NEUTRAL: pelvis A [0.0, 72.0, -70.0], B [0.0, 72.0, 70.0]; TOP: pelvis A [20.0, 54.0, -6.0], B [0.0, 46.0, 22.0]
+PASS setup: the plain Quick Load of S_<P>.motion.json (no scale in the file, made on SK_Male) is the pair project on SK_Male exactly: A at [0, 0, -70], B at [0, 0, 70], every joint within 0.001 cm  NEUTRAL: A [0.0, 0.0, -70.0], B [0.0, 0.0, 70.0], joints 0.0000 / 0.0000 cm; TOP: A [0.0, 0.0, -70.0], B [0.0, 0.0, 70.0], joints 0.0000 / 0.0000 cm
 PASS a file of one wrestler whose name ends on _A, _B (any case, after _ - . or a space, or the name of the wrestler) is read for that wrestler; any other file for the selected one  0,1,1,1,0,1,0,0,0,0
 PASS NEUTRAL, 60 fps editor files, Import with A selected: S_NEUTRAL_A.fbx holds wrestler A, S_NEUTRAL_B.fbx wrestler B  S_NEUTRAL: A; S_NEUTRAL: B
 PASS NEUTRAL, 60 fps editor files, Import, A selected, Quick Load B then A: both wrestlers stand and move as in the pair project  pelvis A [0.0, 72.0, -70.0] (pair [0.0, 72.0, -70.0]), B [0.0, 72.0, 70.0] (pair [0.0, 72.0, 70.0]); every joint within A 0.0 cm (23 joints), B 0.0 cm (23 joints); roots A [0.0, 0.0, -70.0] 0.0°, B [0.0, 0.0, 70.0] 180.0°
@@ -85,5 +86,16 @@ PASS an entry imported by an earlier version (B's data read for A, not turned) i
 PASS … on a copy: the entry of the list is left as it is  entry root.pos [0.0, 0.0, 70.0]
 PASS … and when it is inserted at frame 0  A root [0.0, 0.0, -70.0] 0.0°; info: Inserted “S_NEUTRAL (earlier import)” at frame 0
 PASS a file without editor data and without _A / _B is read for the selected wrestler and keeps its place (A at z -62)  A root [0.0, 0.0, -62.0] 0.0°; info: Unreal Take: the file is in the wrestler's own space (root at the origin); the fitted clip is placed where Wrestler A starts in this project.
+PASS a project of SK_Male Quick Loaded onto SK_Male (scale 0.9910): its distances are kept (A at z -70, B at z 70), every joint as Open shows the file (within 0.001 cm); the reader keeps the models  A z -70, B z 70; models ["SK_Male.fbx","SK_Male.fbx"], scale 1; joints off Open by 0.0000 cm
+PASS … the same when it is inserted at frame 0 (Insert)  A z -70, B z 70; models ["SK_Male.fbx","SK_Male.fbx"], scale 1
+PASS … and opened as a copy (Open Copy)  A z -70, B z 70; models ["SK_Male.fbx","SK_Male.fbx"], scale 1
+PASS … and as a clip JSON (the project without "app", as a drop reads it)  A z -70, B z 70; models ["SK_Male.fbx","SK_Male.fbx"], scale undefined
+PASS a project made on the mannequin ("builtin") is converted from scale 1 as before: A at z -69.37, B at z 69.37  A z -69.37, B z 69.37; models ["builtin","builtin"], scale 1
+PASS each wrestler at the scale of its own model: A (SK_Male) at z -70, B (mannequin) at z 69.37  A z -70, B z 69.37; models ["SK_Male.fbx","builtin"], scale 1
+PASS a file that states its scale keeps it (scale 1: A at z -69.37; no models kept)  A z -69.37, B z 69.37; models null, scale 1
+PASS … (twice the rig scale: A at z -35)  A z -35, B z 35; models null, scale 1.9819202294383946
+PASS a model never loaded in this browser is read at scale 1, as before (A at z -69.37), without a message  A z -69.37, B z 69.37; models ["SK_Unknown.fbx","SK_Unknown.fbx"], scale 1
+PASS the scale of every rig loaded is remembered in this browser (localStorage motion-editor.rigscales.v1)  {"SK_Male.fbx":0.9909601147191973,"SK_Female.fbx":0.9285739151431086}
+PASS a project of SK_Female Quick Loaded onto SK_Male (SK_Female loaded before): converted by 1.0672 (A at z -74.7)  A z -74.7, B z 74.7; models ["SK_Female.fbx","SK_Female.fbx"], scale 1
 screenshot D:\crc_wav\NCWChampionships\Animations\_work\checks_quickload\quickload\quickload_NEUTRAL_folder_A_selected_B_then_A.png
 all checks passed

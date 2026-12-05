@@ -514,18 +514,21 @@ try {
     ok('embedded unreal_import_animations.py: both FBX imported with custom_sample_rate 25; sequences of 4 s at 25 fps', opts1.length === 2 && opts1.every(c => JSON.stringify(c[2]) === '{"use_default_sample_rate":false,"custom_sample_rate":25}')
       && seqs1.length === 2 && seqs1.every(s => s.rate === 25 && Math.abs(s.length - 4) < 1e-9), log1 ? `${options(log1)}; ${seqs1.map(s => `${s.rate} fps ${s.length} s`).join(', ')}` : lastLine(e1.err));
     // 2. tools/unreal_import_wrestling.py with a manifest as tools/me.mjs writes it; a second clip whose
-    //    manifest frame count does not fit the play length fails with the new check.
+    //    manifest frame count does not fit the play length fails with the new check. The list "solo" (as
+    //    tools/branch.mjs writes it: one wrestler, no B file) is imported too, as one sequence at the same rate.
     const wd = path.join(dir, 'wrestling'), meta = at25.meta;
     fs.mkdirSync(path.join(wd, 'Male'), { recursive: true });
     for (const id of ['A', 'B']) fs.writeFileSync(path.join(wd, 'Male', `T_Timing_${id}.fbx`), at25[id === 'A' ? 'fbx' : 'fbxB']);
     const entry = (name, frames) => ({ clip: name, sex: 'Male', files: { A: 'Male/T_Timing_A.fbx', B: 'Male/T_Timing_B.fbx' }, fps: meta.fps, frames, duration: meta.duration, phases: meta.phases, markers: meta.markers, contacts: meta.contacts, notifies: meta.notifies });
-    fs.writeFileSync(path.join(wd, 'manifest.json'), JSON.stringify({ fps: 30, clips: [entry('T_Timing', meta.frameCount), entry('T_Timing_Long', meta.frameCount + 1)] }));
+    fs.writeFileSync(path.join(wd, 'manifest.json'), JSON.stringify({ fps: 30, clips: [entry('T_Timing', meta.frameCount), entry('T_Timing_Long', meta.frameCount + 1)],
+      solo: [{ ...entry('L_Timing', meta.frameCount), files: { A: 'Male/T_Timing_A.fbx' } }] }));
     const l2 = path.join(dir, 'tool.json'), e2 = run(PY, ['-B', driver, path.join(ANIM, 'tools', 'unreal_import_wrestling.py')], { MOCK_LOG: l2, WRESTLING_DIR: wd });
     const log2 = fs.existsSync(l2) ? JSON.parse(fs.readFileSync(l2, 'utf8')) : null;
     const lines = log2 ? log2.warnings.filter(w => /WIMPORT/.test(w)) : [];
     const done = lines.find(x => /DONE/.test(x)) || '', fails = lines.filter(x => /FAILED/.test(x));
-    ok('tools/unreal_import_wrestling.py: custom_sample_rate 25 from the manifest; the matching clip imports', !!log2 && /DONE 2 sequences from 2 clips; 2 failed/.test(done)
-      && log2.calls.filter(c => c[0] === 'import_options').every(c => c[2].custom_sample_rate === 25 && c[2].use_default_sample_rate === false), `${done || lastLine(e2.err)}; ${log2 ? options(log2).slice(0, 120) : ''}`);
+    const opts2 = log2 ? log2.calls.filter(c => c[0] === 'import_options') : [], solo2 = log2 ? log2.calls.filter(c => c[0] === 'import' && /\/L_Timing\.L_Timing$/.test(c[2])) : [];
+    ok('tools/unreal_import_wrestling.py: custom_sample_rate 25 from the manifest; the matching clip and the one-wrestler clip of the list "solo" import', !!log2 && /DONE 3 sequences from 3 clips; 2 failed/.test(done)
+      && opts2.length === 5 && opts2.every(c => c[2].custom_sample_rate === 25 && c[2].use_default_sample_rate === false) && solo2.length === 1, `${done || lastLine(e2.err)}; ${log2 ? options(log2).slice(0, 120) : ''}`);
     ok('tools/unreal_import_wrestling.py: a play length that differs from (frames - 1) / fps fails the clip', fails.length === 2 && fails.every(x => /T_Timing_Long_[AB].*play length 4\.0000 s, expected 4\.0400 s/.test(x)), fails.join(' | ').slice(0, 200));
     // 3. The rate rule: whole numbers only.
     const py = write('unreal/rate.py', [

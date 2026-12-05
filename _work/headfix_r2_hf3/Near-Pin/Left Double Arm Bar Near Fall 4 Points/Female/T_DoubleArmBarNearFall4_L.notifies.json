@@ -1,0 +1,288 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_DoubleArmBarNearFall4_L",
+ "take": "",
+ "file": "T_DoubleArmBarNearFall4_L.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 61,
+ "length": 1,
+ "skeleton": "SK_Female.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_DoubleArmBarNearFall4_L_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_DoubleArmBarNearFall4_L_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Windows",
+  "Count",
+  "Events",
+  "Flow"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9jy87y11",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.5,
+   "frame": 0,
+   "durationFrames": 30,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 30,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "continuation",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Settle",
+    "next": "Left Double Arm Bar Fall",
+    "technique": "DoubleArmBarNearFall4",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "continuation",
+     "Closes": "Settle",
+     "Next": "Left Double Arm Bar Fall",
+     "Technique": "DoubleArmBarNearFall4"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9jy88212",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0,
+   "duration": 0.5,
+   "frame": 0,
+   "durationFrames": 30,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 30,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "continuation",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Settle",
+    "next": "Left Double Arm Bar Fall",
+    "technique": "DoubleArmBarNearFall4",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "continuation",
+     "Closes": "Settle",
+     "Next": "Left Double Arm Bar Fall",
+     "Technique": "DoubleArmBarNearFall4"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9jy88h13",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0,
+   "duration": 1,
+   "frame": 0,
+   "durationFrames": 60,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 60,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9jy88l14",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 0,
+   "duration": 0.033333,
+   "frame": 0,
+   "durationFrames": 2,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 2,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "B",
+    "properties": {
+     "Count": "down",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9jy88r16",
+   "name": "Heels",
+   "type": "notify",
+   "time": 0.066667,
+   "duration": 0,
+   "frame": 4,
+   "durationFrames": 0,
+   "sourceFrame": 4,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Heels",
+    "properties": {
+     "Label": "Heels"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9jy88v17",
+   "name": "Bridge",
+   "type": "notify",
+   "time": 0.233333,
+   "duration": 0,
+   "frame": 14,
+   "durationFrames": 0,
+   "sourceFrame": 14,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Bridge",
+    "properties": {
+     "Label": "Bridge"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9jy88y18",
+   "name": "Flattened",
+   "type": "notify",
+   "time": 0.366667,
+   "duration": 0,
+   "frame": 22,
+   "durationFrames": 0,
+   "sourceFrame": 22,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Flattened",
+    "properties": {
+     "Label": "Flattened"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9jy88o15",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 0.5,
+   "duration": 0.5,
+   "frame": 30,
+   "durationFrames": 30,
+   "sourceFrame": 30,
+   "sourceDurationFrames": 30,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "B",
+    "properties": {
+     "Count": "down",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9jy89119",
+   "name": "Settle",
+   "type": "notify",
+   "time": 0.5,
+   "duration": 0,
+   "frame": 30,
+   "durationFrames": 0,
+   "sourceFrame": 30,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Settle",
+    "properties": {
+     "Label": "Settle"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9jy8941a",
+   "name": "Outcome_Done",
+   "type": "notify",
+   "time": 0.9,
+   "duration": 0,
+   "frame": 54,
+   "durationFrames": 0,
+   "sourceFrame": 54,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Near-Pin",
+    "entry": "Left Double Arm Bar Near Fall 4 Points",
+    "result": "Done",
+    "winner": "none",
+    "winnerRole": "none",
+    "next": "Left Double Arm Bar Fall",
+    "endsOn": "ARMBAR_DOUBLE",
+    "technique": "DoubleArmBarNearFall4",
+    "properties": {
+     "Series": "Near-Pin",
+     "Entry": "Left Double Arm Bar Near Fall 4 Points",
+     "Result": "Done",
+     "Winner": "none",
+     "WinnerRole": "none",
+     "Next": "Left Double Arm Bar Fall",
+     "EndsOn": "ARMBAR_DOUBLE",
+     "Technique": "DoubleArmBarNearFall4",
+     "NotifyName": "Outcome_Done"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

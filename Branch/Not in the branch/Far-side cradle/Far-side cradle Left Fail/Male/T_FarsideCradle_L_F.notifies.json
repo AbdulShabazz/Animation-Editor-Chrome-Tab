@@ -33,7 +33,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx7xw3qk2ah",
+   "id": "ntfmx9nxgll2k3",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +43,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 24,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw3qq2ak",
+   "id": "ntfmx9nxglu2k6",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +64,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 24,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "FarsideCradle"
+    "technique": "FarsideCradle",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "FarsideCradle"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw3qs2al",
+   "id": "ntfmx9nxglx2k7",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -83,19 +93,26 @@
    "sourceFrame": 10,
    "sourceDurationFrames": 14,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "FarsideCradle"
+    "technique": "FarsideCradle",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "FarsideCradle"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw3qm2ai",
+   "id": "ntfmx9nxglo2k4",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.4,
@@ -105,15 +122,18 @@
    "sourceFrame": 24,
    "sourceDurationFrames": 46,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw3qo2aj",
+   "id": "ntfmx9nxglr2k5",
    "name": "Branch",
    "type": "notify",
    "time": 0.4,
@@ -123,16 +143,19 @@
    "sourceFrame": 24,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "FarsideCradle",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xw3qu2am",
+   "id": "ntfmx9nxgm22k8",
    "name": "LegBack",
    "type": "notify",
    "time": 0.5,
@@ -142,15 +165,18 @@
    "sourceFrame": 30,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Leg back"
+    "label": "Leg back",
+    "properties": {
+     "Label": "Leg back"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw3qw2an",
+   "id": "ntfmx9nxgm62k9",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.066667,
@@ -160,7 +186,7 @@
    "sourceFrame": 64,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Not in the branch",
     "entry": "Far-side cradle Left Fail",
@@ -169,7 +195,18 @@
     "winnerRole": "opponent",
     "next": "",
     "endsOn": "TOP",
-    "technique": "FarsideCradle"
+    "technique": "FarsideCradle",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Far-side cradle Left Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "TOP",
+     "Technique": "FarsideCradle",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

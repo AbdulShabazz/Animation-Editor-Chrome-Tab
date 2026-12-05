@@ -6,16 +6,19 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, RA, RB } from '../../tools/poses_base.mjs';
 import { G, TIE_A, TIE_B, REAR_A, REAR_B, NECK_A, BICEPS_A, BICEPS_B, LOCK_L, LOCK_R, GRAB_L, GRAB_R } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { TA_TIED, TA_SEAT } from '../_tietail.mjs';   // the settle into TIE (2026-12-04)
+import { tieStart } from '../_start.mjs';   // the start: the hands on the elbows let go where they are held, from rest (2026-12-04)
 
 const AL = TIE_A.L, AR = TIE_A.R, BL = TIE_B.L, BR = TIE_B.R;
 const NECK = NECK_A, ELBOW = O('lowerarm_l', [-2, 1, 0], { name: 'Left hand cups the left elbow' });
 const BLADE = O('spine_03', [-3, -12, 10], { name: 'Right hand on the left shoulder blade' });
 const AR2 = [-46, -42, 14];                       // A's right foot stepped outside B's lead foot
 
-export default move({
+export default liftToes(move({
   id: 'SlideBy', name: 'Slide-by', side: 'R', from: 'TIE', to: 'REAR', failTo: 'TIE', actor: 'A',
   share: { frame: 13, mode: 'avg', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
-  setup: [
+  setup: tieStart([
     [0, TA, TB],
     // A drives into the collar; B is stood up and gives ground (both re-pummel to the biceps as they move)
     [4, D(TA, { pel: [5, 0, 77], pitch: 33, spine: 19, head: -30, hL: BICEPS_A }), null, { ease: 'out' }],
@@ -26,7 +29,7 @@ export default move({
     // boundary: A stops resisting and gives the angle; the left hand has crossed to B's left elbow, B is falling in
     [12, G({ base: [-55, -17], yaw: 3, pel: [0, 0, 71], pitch: 44, spine: 24, stw: -8, head: -28, hyaw: -6, hL: ELBOW, hR: NECK, FL: AL, FR: AR }, TA),
          D(TB, { pel: [3, 0, 74], pitch: 43, spine: 26, head: -30, fpR: -25, hL: O('upperarm_r', [5, 2, -8]), eL: [0.3, 0.2, -1] })],
-  ],
+  ]),
   success: [
     // the elbow is popped up and across; A's head slips outside the arm, which falls over A's neck and back
     [14, G({ base: [-48, -25], yaw: 4, pel: [0, 0, 67], pitch: 47, spine: 24, stw: -10, head: -26, hyaw: 4, hL: ELBOW, hR: BLADE, FL: AL, FR: [-66, -30, 20], fpR: -20 }, TA),
@@ -56,7 +59,10 @@ export default move({
     // A gives the angle up and both circle back to the tie
     [27, G({ base: [-52, -13], yaw: 3, pel: [0, 0, 75], pitch: 38, hL: BICEPS_A, hR: NECK, FL: AL, FR: [-66, -36, 20] }, TA),
          G({ base: [52, 9], yaw: 183, pel: [0, 0, 75], pitch: 38, hL: BICEPS_B, FL: [37, -16, 20], YL: 198, FR: BR }, TB)],
-    [34, TA, TB, { ease: 'out', reseat: true }],
+    // A is in the tie a few frames early, the left hand on the place of the elbow grip; the last key closes the grips in
+    // place while A holds still and B settles (moves/_tietail.mjs, 2026-12-04)
+    [31, TA_TIED, null, { easeA: 'out' }],
+    [34, TA_SEAT, TB, { ease: 'out', easeA: 'hold', reseat: true }],
   ],
   marks: { success: [[14, 'Elbow across'], [25, 'Behind']], defense: [[15, 'Elbow down']] },
-});
+}));

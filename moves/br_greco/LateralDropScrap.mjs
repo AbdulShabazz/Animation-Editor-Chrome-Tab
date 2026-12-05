@@ -8,6 +8,7 @@
 import { single, D } from '../../tools/dsl.mjs';
 import Base from '../throws/LateralDrop.mjs';
 import { lay, grip, mat, coverToTop, KA, KB } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const BOUNDARY = Base.setup[Base.setup.length - 1][0];                             // frame 16
 const aFeet16 = { fL: [10, 56, 14, 100], fR: [44, 20, 14, 70] };                    // A's feet on the boundary (pair space)
@@ -43,7 +44,7 @@ const B32 = lay({ ...b32, fpL: -80, fpR: -80 }, {}, { fL: [-56, 16, 12, 0], fR: 
 const A37 = lay(a37, {}, { fR: [-36, -24, 12, 10], kR: [0.9, -0.3, -0.5], fL: [-26, 26, 14, 20], kL: [0.7, 0.5, 0.5] });
 const B37 = lay(b37, {}, { fL: [-56, 16, 12, 0], fR: [-54, -14, 12, 0], hL: [72, 30, 9], hR: [78, -26, 9], kL: [0, 1, -0.3], kR: [0, -1, -0.3], eL: [-0.4, 1, 0.1], eR: [-0.4, -1, 0.1] });
 
-export default single({
+export default liftToes(single({
   id: 'LateralDropScrap', name: 'Lateral drop scrap', side: 'R', from: 'TIE', to: 'TOP', actor: 'A',
   branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
@@ -65,4 +66,4 @@ export default single({
     ...coverToTop(60),
   ],
   marks: [[BOUNDARY, 'Scrap', 'branch'], [20, 'Lift', 'event'], [28, 'Mat', 'event'], [43, 'Control', 'event']],
-});
+}), { keep: [Base] });

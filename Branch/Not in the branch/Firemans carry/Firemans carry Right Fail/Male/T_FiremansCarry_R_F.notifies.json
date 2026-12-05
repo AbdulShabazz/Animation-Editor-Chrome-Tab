@@ -28,12 +28,16 @@
  "tracks": [
   "Phases",
   "Windows",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing",
   "Flow",
   "Events"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xwap82qm",
+   "id": "ntfmx9nxm7a2wn",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +47,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 22,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xwapg2qp",
+   "id": "ntfmx9nxm7g2wq",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +68,89 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 22,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "FiremansCarry"
+    "technique": "FiremansCarry",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "FiremansCarry"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xwapi2qq",
+   "id": "ntfmx9nxm7y2ws",
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0,
+   "duration": 0.266667,
+   "frame": 0,
+   "durationFrames": 16,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 16,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.Standing",
+    "properties": {
+     "TagName": "Throw.Start.Standing"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxm812wt",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0,
+   "duration": 0.266667,
+   "frame": 0,
+   "durationFrames": 16,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 16,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxm822wu",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0,
+   "duration": 0.266667,
+   "frame": 0,
+   "durationFrames": 16,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 16,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxm7i2wr",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.15,
@@ -83,19 +160,47 @@
    "sourceFrame": 9,
    "sourceDurationFrames": 13,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "FiremansCarry"
+    "technique": "FiremansCarry",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "FiremansCarry"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xwapb2qn",
+   "id": "ntfmx9nxm852wv",
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 0.266667,
+   "duration": 0.516667,
+   "frame": 16,
+   "durationFrames": 31,
+   "sourceFrame": 16,
+   "sourceDurationFrames": 31,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Prone",
+    "properties": {
+     "TagName": "Landing.Prone"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxm7c2wo",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.366667,
@@ -105,15 +210,18 @@
    "sourceFrame": 22,
    "sourceDurationFrames": 52,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xwapd2qo",
+   "id": "ntfmx9nxm7e2wp",
    "name": "Branch",
    "type": "notify",
    "time": 0.366667,
@@ -123,16 +231,19 @@
    "sourceFrame": 22,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "FiremansCarry",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xwapl2qr",
+   "id": "ntfmx9nxm872ww",
    "name": "Sprawl",
    "type": "notify",
    "time": 0.5,
@@ -142,15 +253,18 @@
    "sourceFrame": 30,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Sprawl"
+    "label": "Sprawl",
+    "properties": {
+     "Label": "Sprawl"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xwapo2qs",
+   "id": "ntfmx9nxm882wx",
    "name": "FrontHeadlock",
    "type": "notify",
    "time": 0.7,
@@ -160,15 +274,18 @@
    "sourceFrame": 42,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Front headlock"
+    "label": "Front headlock",
+    "properties": {
+     "Label": "Front headlock"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xwapr2qt",
+   "id": "ntfmx9nxm8a2wy",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.133333,
@@ -178,7 +295,7 @@
    "sourceFrame": 68,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Not in the branch",
     "entry": "Fireman's carry Right Fail",
@@ -187,7 +304,18 @@
     "winnerRole": "opponent",
     "next": "",
     "endsOn": "FRONTHEAD (A bottom)",
-    "technique": "FiremansCarry"
+    "technique": "FiremansCarry",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Fireman's carry Right Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "FRONTHEAD (A bottom)",
+     "Technique": "FiremansCarry",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

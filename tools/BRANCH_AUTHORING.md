@@ -40,6 +40,14 @@ The text in parentheses after a branch entry is where the game goes next. End th
 
 `from`, `to` and `failTo` of the spec name these positions. A clip always starts exactly on a position (frame 0).
 
+**Turned ends.** When the technique leaves the pair facing the other way round (the opponent's head where his hips were),
+end it on the position turned 180 degrees about the pair origin: build both poses with `rot180` and name the end
+`<POS>_TURNED`, for example `to: 'BROKEN_TURNED'` with `[rot180(KA), rot180(KB)]` (Back Heel Trip) or
+`to: 'NEARFALL_TURNED'` with `[rot180(PA), rot180(PB)]` (Head Chancery Drive Opponent Success). The export puts the point
+notify `TurnPair180` on the `Flow` track at the last frame, payload `{ yaw: 180, pivot: 'pair', endsOn: '<POS>' }`: the game
+turns the pair 180 degrees about the pair origin there (what `RotOnSuccess` does to `PairYaw`), so the next clip, which
+starts on `<POS>`, joins without a jump. The end check compares such a clip with the idle of `<POS>` turned 180 degrees.
+
 ## Scrap clips
 
 A "Scrap" is a scramble: the technique is neither finished nor stopped cleanly and both wrestlers fight for position.
@@ -60,6 +68,43 @@ The export turns every mark into an Unreal Anim Notify and adds `Branch` (bounda
 - Use these names where they fit, otherwise a short plain name of your own: `Grip`, `Level change`, `Lift`, `Impact`,
   `Mat`, `Exposure` (the back is turned to the mat), `Control` (takedown or reversal secured), `Break` (a hold is
   broken), `Escape`, `Fall`, `Whistle`, `Stalemate`.
+- Mark the frame on which a thrown, tripped or taken-down wrestler lands with `Impact`, `Mat` or `Landed` (or
+  `Hip on the mat`, `Hands on the mat`). The folkstyle check reads the first of these as the landing (see "Ruleset
+  legality" below).
+- The export gives every notify the Blueprint class of its kind and its payload as `payload.properties`
+  (`tools/notify_classes.mjs`; the README, "Anim Notifies of every clip"). A spec does nothing for this.
+
+## Ruleset legality
+
+`tools/clip_meta.mjs` says which rulesets allow each technique (`legal: { folk, free, greco }`) and
+`node tools/branch.mjs index` writes it into `entry.json` and `manifest.json`. A new spec is legal in all three unless
+the rules of that file say otherwise (par terre positions are off in folkstyle; leg attacks, holds on a leg and leg
+rides are off in Greco-Roman). Author with the folkstyle conditions in mind (NCAA Rule 5.6, `TODO.md` 2.2):
+- **A lift or throw returns the opponent under control.** Keep a hand of the thrower on the opponent on the key of the
+  landing mark: a grip (`O(...)`), not a free hand position. A throw that lets go before the landing is taken out of
+  folkstyle by the index (the Back-step throw and the Whizzer hip-over on 2026-12-04).
+- **A headlock or front headlock includes the arm:** while one hand holds the head or neck, the other holds the arm, at
+  the elbow or above where the technique allows.
+- **No choke:** keep the forearm and the hand off the front of the neck. Under the chin and along the jaw is the limit.
+- **Double arm bar:** the hands do not meet behind the back.
+- **Single-leg finishes:** the attacker does not leave both feet and kick the legs back while he holds the leg.
+- **No hand on the eyes, nose or mouth.** Do not name a grip "on the face"; push the forehead, the jaw or the shoulder.
+- `node tools/legality_review.mjs --only <Id>` measures these on the exported clip. Report what it prints; the rulings
+  are entered in `tools/clip_meta.mjs` with the library tools, not by the author of a clip.
+
+## Response data
+
+A clip that the wrestler underneath or held performs (it starts on a position with "(A bottom)" or "(A held)") needs an
+entry in `RESPONSE_ID` of `tools/clip_meta.mjs` (`TODO.md` 2.7). The index names a spec that has none. Give these facts
+in your report, for the clip as you wrote it (the mirror image exchanges left and right by itself):
+- the option it is: escape, reversal, sit-out, neck bridge, turn in or turn out, and other options its movement contains;
+- the posture it starts from: belly down, base, seated, side-lying, back exposed, bridging or standing;
+- the mat supports it needs (each hand, elbow, knee and foot, the head, the shoulder blades);
+- the limbs and joints that must be free to move (each arm and leg, each hip and shoulder, the neck);
+- whether it turns toward the opponent (in), away from him (out) or neither, and where the opponent is at the start;
+- what the opponent must be doing for it to work (for example an arm around the waist), and what rules it out;
+- the performer's posture at the end of each branch.
+The grips at the start and at the end are measured from the clips.
 
 ## Response windows
 
@@ -86,13 +131,16 @@ clip of each sex: a frame is flat when both shoulder joints (`upperarm_l`, `uppe
 most 18 cm above the mat (17 cm on the female rig; NEARFALL has them at 15.9 cm) with the chest facing up (60 degrees or
 less from the ceiling). The states then show exactly what the clip shows. `criteria: 'auto'` measures the criteria the
 same way: not facing the mat, and both shoulders within 25 cm of the mat (24 cm female), or the lower shoulder on the
-mat with the line of the shoulders at 45 degrees or less, or the chest at 45 degrees or less with the head on the mat.
+mat with the line of the shoulders at 45 degrees or less, or the chest at 45 degrees or less with the head on the mat, or
+the back flat to the mat (the chest at 30 degrees or less from the ceiling) with the lower shoulder within 25 cm.
 
 A clip that leads into a ladder (its entry's `next` is Near-Pin or a hold's `Near Fall 2 Points`) and has no `count` of
 its own gets `{ down: 'auto', criteria: 'auto' }` from the export, with `bottom` from its end position, and its
 `NearFall_Criteria` carry `scored: false`: the near-fall points start with the first rung. A clip that ends on a hold
 whose grips are written as `O(...)` should start those grips afresh on its last key (a grip keeps the offset of the first
-key of its run): give the key before the last a hair-different offset, as `ENDRUN` in `moves/throws/Hiplock.mjs` does. The game adds up contiguous `Shoulders_Down` time across clips, so no sequence other than a fall may show the
+key of its run): give the key before the last a hair-different offset, as `ENDRUN` in `moves/throws/Hiplock.mjs` does. Since 2026-12-04 a clip
+without `count` that does not lead into a ladder also gets both measured (scored) when it shows back exposure: when it
+has a `Landing.*` state (below) or starts in a hold with a wrestler held on his back (`HOLD_POS` in `tools/branch.mjs`). The game adds up contiguous `Shoulders_Down` time across clips, so no sequence other than a fall may show the
 shoulders flat for 1 s: a clip that can follow a near fall lifts a shoulder within about 0.3 s, and a clip that leads
 back into the ladder ends with at most about 0.4 s flat.
 
@@ -130,6 +178,16 @@ being performed."
   remove a whole beat: that is the author's job. `calm: false` keeps a spec as written, `calm: { ... }` tunes the
   tolerances, and `calm: { keep: [frames] }` keeps keys on those frames. `CALM_DEBUG=1` prints which keys stay.
 
+## The first frames
+
+A clip starts where the clip before it ended, settled, so nothing may jump on its first frames (README, "Starts of
+clips"). The builder starts each wrestler's first moving segment from rest (`START` in `tools/dsl.mjs`; `start: false`
+or `start: { A: false }` keeps the written timing). Give the first beat time: a hand, foot or knee that travels 20 cm or
+more needs 4 spec frames or more from frame 0, and a grip that closes on the first beat should close as the hand arrives
+(`blendIn: 0` or `1`). A grip of A on B's forearm or hand that lets go on the first frames needs its keyed place
+(`O(bone, off, { keyed })`; for TIE use `tieStartA` / `tieStartB` / `tieStart` of `moves/_start.mjs`). Check with the
+exported clip: no joint over 2 cm between frames 0 and 1.
+
 ## One-wrestler clips
 
 `solo: true` on a single clip writes only A, as `<clip>.fbx`, in the convention of the game's `L_` clips: the left
@@ -140,8 +198,17 @@ A solo spec gets no automatic mirror image.
 ## States for the game
 
 `states: [[first, last, name, payload?, wrestler?], ...]` (spec frames) adds notify states named like gameplay tags,
-for example `Cue.Stance.Lead.Left`, on a track for each kind (`Cues_Stance` for `Cue.Stance.*`). Use them for what the game
+for example `Cue.Stance.Lead.Left`, on a track for each kind (`Cues_Stance` for `Cue.Stance.*`, `Cues_TieArm` for
+`Cue.Tie.Arm.*`, `Cues_ThrowLift` for `Throw.Lift.*`, `Cues_Landing` for `Landing.*`). Use them for what the game
 must read from a clip rather than measure (the neutral cues; TODO.md 2.6). A mirror image exchanges Left and Right.
+`states` may also be given per clip: `{ all: [...], S: [...], F: [...], C: [...] }`.
+
+Two generated tables add states by spec id; do not write these by hand:
+- `Throw.Start.*`, `Throw.Lift.*`, `Throw.Amplitude.*`, `Landing.*` (the UWW scoring facts, TODO.md 2.2):
+  `node tools/uww_facts.mjs` measures every throw, lift and turn on both rigs and writes `tools/uww_states.mjs`. Run it
+  again after changing a throw, a trip or a turn, then export.
+- `Cue.Tie.*`, `Cue.Level.*`, `Cue.Stance.*` of the tie loops and tie clips: `node tools/tie_cues.mjs` (the arm cues
+  per clip are in its table) writes `tools/tie_states.mjs`.
 
 ## Files
 
@@ -170,4 +237,6 @@ must read from a clip rather than measure (the neutral cues; TODO.md 2.6). A mir
 
 End with a table, one row per spec: file, id, kind (`move` / `single`), side, from, to, failTo, frames of each
 branch, marks, problem counts of the last male and female check, and any flaw you could not remove. List the positions
-you defined (name, file, one-line description). State plainly what is unfinished.
+you defined (name, file, one-line description). For a throw, a headlock, a single-leg finish and a double arm bar, give
+the result of `tools/legality_review.mjs`; for a clip of the wrestler underneath, the facts of "Response data". State
+plainly what is unfinished.

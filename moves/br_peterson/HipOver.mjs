@@ -14,6 +14,7 @@
 // before.
 import { move } from '../../tools/dsl.mjs';
 import { W, O, onAt, bodyPt, A0, B0, BOT_A, RIDE_B, HH_A, HH_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const WAIST2 = O('spine_01', [-8, 13, -9], { name: 'Right arm around the waist' }), ELBOW2 = O('upperarm_l', [-4, -2, -13], { name: 'Left hand on the elbow' });
 const ONHIP = O('pelvis', [4, -12, 6], { name: 'Left hand on the hip' }), ONB = O('pelvis', [2, 8, 10], { name: 'Right hand on the hip' });
@@ -55,12 +56,12 @@ const A_FALLS = W(A_AIR, { at: [-16, -3, 52], yaw: 192, pitch: 90, spine: 4, hea
 const B_REWRAP = W(B_HEAVY, { at: [10, -22, 50], yaw: 167, pitch: 62, head: -30, hR: WAIST2, hL: ELBOW2 });
 const A_KNEES = W(A_FALLS, { at: [-21, -1, 46], yaw: 181, pitch: 86, spine: 0, head: -24, whL: [-82, -22, 8], whR: [-82, 22, 8], fpR: -75, wfyR: 168, legR: [[-22, 19, 7], [14, 16, 11]] });
 
-export default move({
+export default liftToes(move({
   id: 'HipOver', name: 'Whizzer hip over', side: 'R', from: 'TOP (A bottom)', to: 'HIPOVER_HOLD', failTo: 'TOP (A bottom)', actor: 'A',
   calm: { keep: [50, 66] },   // A's keys on frames 50 and 66 stay: B's left hand takes A's head on 50, as before (the last frame is HIPOVER_ENTRY of br_holdfall2), and A holds the ride to 66 while B's arm leaves his back
   setup: [
     [0, BOT_A, RIDE_B],
-    [5, A_UP, null, { ease: 'out' }],
+    [5, A_UP, null],   // the default timing (it was 'out'): the foot that posts (40 cm) starts from rest (START; the starts of clips, 2026-12-04)
     [11, A_WHIZ, null],
     [13, null, B_HANG],
     [17, A_STEP, null],
@@ -90,4 +91,4 @@ export default move({
     [64, BOT_A, RIDE_B, { ease: 'out' }],
   ],
   marks: { setup: [[11, 'Grip', 'event']], success: [[26, 'Lift'], [34, 'Exposure'], [42, 'Mat'], [50, 'Control']], defense: [[25, 'Break'], [33, 'Fall'], [41, 'Base']] },
-});
+}));

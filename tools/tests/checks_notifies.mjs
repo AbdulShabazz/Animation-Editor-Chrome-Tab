@@ -1059,12 +1059,248 @@ try {
     const entry = (name, sidecar) => ({ clip: name, sex: 'Male', files: { A: `Male/${clip}_A.fbx`, B: `Male/${clip}_B.fbx`, ...(sidecar ? { notifies: `Male/${clip}.notifies.json` } : {}) },
       fps: meta.fps, frames: meta.frameCount, duration: meta.duration, phases: meta.phases, markers: meta.markers, contacts: meta.contacts, notifies: meta.notifies });
     fs.writeFileSync(path.join(wd, 'manifest.json'), JSON.stringify({ clips: [entry(clip, true), entry('T_Manifest_Only', false)] }));
-    const m2 = runScript('tool', path.join(ANIM, 'tools', 'unreal_import_wrestling.py'), { WRESTLING_DIR: wd });
+    // (saved runs: a dry run discards what it created, and the second run of this check is a re-import over the first)
+    const m2 = runScript('tool', path.join(ANIM, 'tools', 'unreal_import_wrestling.py'), { WRESTLING_DIR: wd, WRESTLING_SAVE: '1' });
     const done = m2.two ? m2.two.warnings.filter(w => /WIMPORT DONE/.test(w)) : [];
     ok('tools/unreal_import_wrestling.py: both clips imported in both runs', done.length === 2 && done.every(w => /DONE 4 sequences from 2 clips; 0 failed/.test(w)), done.join(' | ') || (m2.two ? m2.two.warnings.slice(-2).join(' | ') : m2.res.err.trim().split('\n').pop()));
     verify('tools/unreal_import_wrestling.py (sidecar)', m2, (log, id) => Object.keys(log.assets).find(k => k.endsWith(`${clip}_${id}`) || k.includes(`/${clip}_${id}.`)), 4);
     const manifestOnly = m2.two && ['A', 'B'].every(id => { const k = Object.keys(m2.two.assets).find(x => x.includes(`T_Manifest_Only_${id}.`)); return k && !differs(expected(id, m2.two.assets[k].length), tracksOf(m2.two.assets[k]), 2e-6); });
     ok('tools/unreal_import_wrestling.py: without a sidecar the manifest list is used', !!manifestOnly);
+
+    // ---- the library importer as a tool (2026-12-04): script guard, manifest lists, one-wrestler records, skip-existing,
+    //      skeleton overrides, idempotent markers and curves, and a dry run that deletes only what it created.
+    // The driver runs the script several times in one process (one mocked project), each step with its own WRESTLING_
+    // variables, and dumps the mock after each step. A step with "cut" executes the source as the game's asset pipeline
+    // does (Tools/50_branch_assets.py): the text above the last "try: main()" block, under another module name.
+    const toolPath = path.join(ANIM, 'tools', 'unreal_import_wrestling.py');
+    const stepDriver = write('unreal/run_steps.py', [
+      'import json, os, runpy, sys',
+      `sys.path.insert(0, ${JSON.stringify(TESTS)})`,
+      'import unreal_mock',
+      'sys.modules["unreal"] = unreal_mock',
+      'script = sys.argv[1]',
+      'plan = json.load(open(sys.argv[2], encoding="utf-8"))',
+      'marks = []',
+      'for step in plan:',
+      '    for k in [k for k in os.environ if k.startswith("WRESTLING_")]:',
+      '        del os.environ[k]',
+      '    os.environ.update(step.get("env") or {})',
+      '    before = [len(unreal_mock.CALLS), len(unreal_mock.WARNINGS)]',
+      '    if step.get("cut"):',
+      '        src = open(script, "r", encoding="utf-8").read()',
+      '        ns = {"__file__": script, "__name__": "wimport"}',
+      '        exec(compile(src[:src.rindex("\\ntry:\\n    main()")], script, "exec"), ns)',
+      '        rest = src[src.rindex("\\ntry:\\n    main()"):]',
+      '    else:',
+      '        ns = runpy.run_path(script, run_name=step.get("name", "__main__"))',
+      '        rest = ""',
+      '    os.environ["MOCK_LOG"] = step["log"]',
+      '    unreal_mock._dump()',
+      '    del os.environ["MOCK_LOG"]',
+      '    marks.append({"calls": before[0], "warnings": before[1], "rest": rest, "defined": sorted(k for k, v in ns.items() if callable(v) and not k.startswith("_"))})',
+      'print(json.dumps(marks))',
+    ].join('\n') + '\n');
+    const steps = (name, plan) => {
+      const list = plan.map((st, i) => ({ ...st, log: path.join(dir, `${name}.step${i + 1}.json`) }));
+      for (const st of list) fs.rmSync(st.log, { force: true });
+      const res = run(PY, ['-B', stepDriver, toolPath, write(`unreal/${name}.plan.json`, JSON.stringify(list))]);
+      const marks = res.code === 0 ? JSON.parse(res.out.trim().split('\n').pop()) : null;
+      return list.map((st, i) => {
+        const log = fs.existsSync(st.log) ? JSON.parse(fs.readFileSync(st.log, 'utf8')) : null, mark = marks ? marks[i] : null;
+        // what this step added to the shared mock: its calls and its WIMPORT lines
+        return { log, mark, err: res.err, calls: log && mark ? log.calls.slice(mark.calls) : [], lines: log && mark ? log.warnings.slice(mark.warnings).filter(w => /WIMPORT/.test(w)) : [],
+          warnings: log && mark ? log.warnings.slice(mark.warnings) : [], names: log ? Object.keys(log.assets).map(k => k.split('.').pop()).sort() : [] };
+      });
+    };
+    const same = (a, b) => !differs(a, b, 0);
+    const doneOf = st => st.lines.find(x => /WIMPORT DONE/.test(x)) || (st.err || '').trim().split('\n').pop() || 'no DONE line';
+    const importsOf = st => st.calls.filter(c => c[0] === 'import').length;
+    // A library with the three lists: a pair in "clips" (with a sidecar), a pair in "gameOriginals", and a record of
+    // "solo" with one wrestler: no B file and no "solo" flag, as tools/branch.mjs writes that list.
+    const wl = path.join(dir, 'lists');
+    fs.mkdirSync(path.join(wl, 'Male'), { recursive: true });
+    for (const [n, id] of [['T_Lib_A', 'A'], ['T_Lib_B', 'B'], ['T_Game_A', 'A'], ['T_Game_B', 'B'], ['L_Solo', 'A']]) fs.writeFileSync(path.join(wl, 'Male', n + '.fbx'), r.fbx[id]);
+    fs.writeFileSync(path.join(wl, 'Male', 'T_Lib.notifies.json'), r.sidecar);
+    const record = (name, files) => ({ clip: name, sex: 'Male', files, fps: meta.fps, frames: meta.frameCount, duration: meta.duration, phases: meta.phases, markers: meta.markers, contacts: meta.contacts, notifies: meta.notifies });
+    fs.writeFileSync(path.join(wl, 'manifest.json'), JSON.stringify({
+      clips: [record('T_Lib', { A: 'Male/T_Lib_A.fbx', B: 'Male/T_Lib_B.fbx', notifies: 'Male/T_Lib.notifies.json' })],
+      gameOriginals: [record('T_Game', { A: 'Male/T_Game_A.fbx', B: 'Male/T_Game_B.fbx' })],
+      solo: [record('L_Solo', { A: 'Male/L_Solo.fbx' })] }));
+    const base = { WRESTLING_DIR: wl }, DESTDIR = '/Game/Characters/Male/Anims/Wrestling';
+    const g = steps('lists', [
+      { name: 'wimport_as_module', env: base },                                                             // 1 not a script run
+      { cut: true, env: base },                                                                             // 2 the game's way of loading the functions
+      { env: { ...base, WRESTLING_SAVE: '1' } },                                                            // 3 every list, saved
+      { env: { ...base, WRESTLING_SAVE: '1', WRESTLING_SKIP_EXISTING: '1' } },                              // 4 nothing left to do
+      { env: { ...base, WRESTLING_SAVE: '1' } },                                                            // 5 a second import over the first
+      { env: base },                                                                                        // 6 a dry run over saved sequences
+      { env: { ...base, WRESTLING_LISTS: 'solo,entries', WRESTLING_DEST: '/Game/Fresh/{sex}' } },           // 7 one list, dry run into a new folder
+      { env: { ...base, WRESTLING_LISTS: 'solo', WRESTLING_SAVE: '1', WRESTLING_DEST: '/Game/Sk1/{sex}', WRESTLING_SKELETON: '/Game/Rigs/{sex}/SK_{sex}_Skeleton' } },     // 8
+      { env: { ...base, WRESTLING_LISTS: 'solo', WRESTLING_SAVE: '1', WRESTLING_DEST: '/Game/Sk2/{sex}', WRESTLING_SKELETON: '/Game/Rigs/{sex}/SK_{sex}_Skeleton', WRESTLING_SKELETON_MALE: '/Game/MH/SKM_Male_Body' } },   // 9
+      { env: { ...base, WRESTLING_LISTS: 'solo', WRESTLING_SAVE: '1', WRESTLING_DEST: '/Game/Sk3/{sex}', WRESTLING_SKELETON_MALE: '/Game/Missing/Nothing' } },             // 10
+      { name: 'launcher', env: { ...base, WRESTLING_RUN: '1', WRESTLING_LISTS: 'solo', WRESTLING_DEST: '/Game/Run1/{sex}' } },                                             // 11 another module name, asked to run
+      { env: { ...base, WRESTLING_RUN: '0', WRESTLING_LISTS: 'solo', WRESTLING_DEST: '/Game/Run0/{sex}' } },                                                               // 12 a script run, forbidden
+    ]);
+    if (!g[0].log) ok('tools/unreal_import_wrestling.py: the stepped mock run completed', false, (g[0].err || '').trim().split('\n').slice(-3).join(' | '));
+    else {
+      const API = ['add_notifies', 'annotate', 'clean', 'clip_notifies', 'curve', 'import_fbx', 'log', 'main', 'me_notify_class', 'me_read_notifies', 'me_remove_own_tracks', 'me_sample_rate'];
+      ok('tools/unreal_import_wrestling.py: run under another module name it imports nothing and defines its functions (the __main__ guard); WRESTLING_RUN=1 runs it there, WRESTLING_RUN=0 never',
+        g[0].calls.length === 0 && g[0].lines.length === 0 && API.every(n => g[0].mark.defined.includes(n)) && /DONE 1 sequences from 1 clips; 0 failed/.test(doneOf(g[10])) && importsOf(g[10]) === 1
+        && g[11].calls.length === 0 && g[11].lines.length === 0, `${g[0].calls.length} calls; ${g[0].mark.defined.length} functions; WRESTLING_RUN=1 under another name: ${importsOf(g[10])} import; WRESTLING_RUN=0 as a script: ${g[11].calls.length} calls`);
+      ok('tools/unreal_import_wrestling.py: the text above the last "try: main()" block loads the same functions (Tools/50_branch_assets.py); only the entry block follows it',
+        g[1].calls.length === 0 && API.every(n => g[1].mark.defined.includes(n)) && /^\ntry:\n    main\(\) if run_as_script\(\) else None\nexcept Exception:\n    import traceback\n    log\("ERROR", traceback\.format_exc\(\)\)\n$/.test(g[1].mark.rest),
+        JSON.stringify(g[1].mark.rest.slice(0, 60)));
+      const all = ['L_Solo', 'T_Game_A', 'T_Game_B', 'T_Lib_A', 'T_Lib_B'];
+      ok('tools/unreal_import_wrestling.py: clips, gameOriginals and solo are imported by default; a record without a B file is one sequence named like the clip',
+        /DONE 5 sequences from 3 clips; 0 failed; 0 skipped \(existing\); lists clips,gameOriginals,solo; saved/.test(doneOf(g[2])) && same(g[2].names, all) && importsOf(g[2]) === 5
+        && g[2].calls.filter(c => c[0] === 'import_skeleton').every(c => c[2] === '/Game/Characters/Male/SK_Male_Skeleton'), `${doneOf(g[2])}; ${g[2].names.join(' ')}`);
+      ok('tools/unreal_import_wrestling.py: WRESTLING_SKIP_EXISTING leaves the sequences that exist untouched', /DONE 0 sequences from 3 clips; 0 failed; 5 skipped \(existing\)/.test(doneOf(g[3])) && importsOf(g[3]) === 0 && g[3].calls.every(c => c[0] === 'console' || c[0] === 'log_warning'),
+        `${doneOf(g[3])}; calls ${g[3].calls.map(c => c[0]).join(' ')}`);
+      // a second import: the same sync markers, curve keys and ME_ tracks as after the first, none doubled
+      const shape = log => Object.fromEntries(Object.entries(log.assets).map(([k, a]) => [k, { sync: a.sync, keys: a.curve_keys, tracks: tracksOf(a) }]));
+      const first = shape(g[2].log), second = shape(g[4].log), d5 = differs(first, second, 0);
+      const marks = Object.values(first).reduce((n, a) => n + a.sync.length, 0), keys = Object.values(first).reduce((n, a) => n + Object.values(a.keys).reduce((x, y) => x + y, 0), 0);
+      const cleared = g[4].calls.filter(c => c[0] === 'remove_sync_markers_by_track' && c[1] === 'Markers'), removedCurves = g[4].calls.filter(c => c[0] === 'remove_curve').length;
+      ok('tools/unreal_import_wrestling.py: a second import is idempotent: sync markers, Phase_ and Contact_ curve keys and ME_ tracks are not doubled',
+        /DONE 5 sequences from 3 clips; 0 failed; 0 skipped/.test(doneOf(g[4])) && !d5 && marks > 0 && keys > 0 && cleared.length === 5 && cleared.reduce((n, c) => n + c[2], 0) === marks && removedCurves > 0,
+        d5 || `${marks} sync markers and ${keys} curve keys on 5 sequences, the same after the second import (${cleared.length} Markers tracks cleared, ${removedCurves} curves replaced)`);
+      const deletes = st => st.calls.filter(c => c[0] === 'delete_directory' || c[0] === 'delete_asset').map(c => `${c[0]} ${c[1]}`);
+      ok('tools/unreal_import_wrestling.py: a dry run over saved sequences deletes nothing', /DONE 5 sequences from 3 clips; 0 failed; 0 skipped \(existing\); lists clips,gameOriginals,solo; dry run, nothing saved/.test(doneOf(g[5])) && deletes(g[5]).length === 0
+        && same(g[5].names, all) && !g[5].calls.some(c => c[0] === 'save'), `${doneOf(g[5])}; deleted: ${deletes(g[5]).join(', ') || 'nothing'}`);
+      ok('tools/unreal_import_wrestling.py: WRESTLING_LISTS picks the lists (a name that is no clip list is reported); a dry run into a new folder discards that folder only',
+        /DONE 1 sequences from 1 clips; 0 failed; 0 skipped \(existing\); lists solo,entries; dry run/.test(doneOf(g[6])) && g[6].lines.some(x => /entries is not a clip list/.test(x)) && same(deletes(g[6]), ['delete_directory /Game/Fresh/Male'])
+        && g[6].calls.filter(c => c[0] === 'import').map(c => c[2]).join() === '/Game/Fresh/Male/L_Solo.L_Solo' && same(g[6].names, all), `${doneOf(g[6])}; ${deletes(g[6]).join(', ')}; left: ${g[6].names.join(' ')}`);
+      const skel = st => st.calls.filter(c => c[0] === 'import_skeleton').map(c => c[2]).join();
+      const noSkel = g[9].lines.filter(x => /FAILED/.test(x));
+      ok('tools/unreal_import_wrestling.py: WRESTLING_SKELETON ({sex}) and WRESTLING_SKELETON_MALE set the skeleton; a Skeletal Mesh gives its skeleton; a missing one fails the clip before any import',
+        skel(g[7]) === '/Game/Rigs/Male/SK_Male_Skeleton' && skel(g[8]) === '/Game/MH/SKM_Male_Body_Skeleton' && importsOf(g[9]) === 0 && noSkel.length === 1
+        && /FAILED L_Solo Male the skeleton \/Game\/Missing\/Nothing was not found/.test(noSkel[0]) && /DONE 0 sequences from 1 clips; 1 failed/.test(doneOf(g[9])), `${skel(g[7])} | ${skel(g[8])} | ${noSkel[0] || doneOf(g[9])}`);
+    }
+
+    // ---- notify classes of the library (tools/notify_classes.mjs, 2026-12-04): every notify that tools/branch.mjs
+    //      exports names the Blueprint class of its kind (/Game/Anim/Notifies/<Asset>.<Asset>_C) and carries its payload
+    //      as payload.properties, which the importer copies onto the instance.
+    const NC = await import(pathToFileURL(path.join(ANIM, 'tools', 'notify_classes.mjs')).href);
+    const cmap = NC.classMap({});
+    const bad = (() => { try { NC.classMap({ 'outcome-class': 'BP_AN_Outcome' }); return 'accepted'; } catch (err) { return err.message; } })();
+    ok('notify classes: seven kinds, each /Game/Anim/Notifies/<Asset>.<Asset>_C; --outcome-class replaces the Outcome class, --notify-classes none switches the classes off, a path of another form is refused',
+      Object.keys(cmap).join() === 'outcome,turn,event,window,count,cue,phase' && Object.entries(cmap).every(([k, v]) => v === `/Game/Anim/Notifies/${NC.NOTIFY_CLASSES[k].asset}.${NC.NOTIFY_CLASSES[k].asset}_C`)
+      && NC.classMap({ 'outcome-class': '/Game/Mine/BP_Out.BP_Out_C' }).outcome === '/Game/Mine/BP_Out.BP_Out_C' && NC.classMap({ 'outcome-class': true }).outcome === cmap.outcome
+      && NC.classMap({ 'notify-classes': 'none' }) === null && /not of the form/.test(bad), `${cmap.outcome}; refused: ${bad.slice(0, 60)}`);
+    const sample = [
+      { name: 'Outcome_Success', f: 94, track: 'Flow', payload: { series: 'Reversal Series', entry: 'Escape Success', result: 'Success', winner: 'A', winnerRole: 'performer', next: 'Neutral', endsOn: 'NEUTRAL', technique: 'StandupEscape' } },
+      { name: 'TurnPair180', f: 100, track: 'Flow', payload: { yaw: 180, pivot: 'pair', endsOn: 'BROKEN' } },
+      { name: 'Branch', f: 26, track: 'Flow', payload: { technique: 'StandupEscape', label: 'Follow-through' } },
+      { name: 'GripBroken', type: 'notify', duration: 0, track: 'Events', class: '', payload: { label: 'Grip broken' } },
+      { name: 'BranchWindow_B', f: 10, dur: 16, track: 'Windows', char: 'B', payload: { window: 'continuation', wrestler: 'B', role: 'opponent', closes: 'Settle', next: 'T_NearFall3', technique: 'NearFall2' } },
+      { name: 'NearFall_Criteria', type: 'state', duration: 0.5, track: 'Count', class: '', payload: { count: 'criteria', bottom: 'A', scored: false } },
+      { name: 'Shoulders_Down', f: 0, dur: 3, track: 'Count', payload: { count: 'down', bottom: 'B' } },
+      { name: 'Cue.Stance.Lead.Left', f: 0, dur: 60, track: 'Cues_Stance', char: 'A', payload: { tag: 'Cue.Stance.Lead.Left' } },
+      { name: 'Phase_FollowThrough', f: 26, dur: 74, track: 'Phases', payload: { phase: 'FollowThrough' } },
+      { name: 'Hold', f: 5, dur: 9, track: 'Notifies', payload: { grip: 'wrist' } },                                             // a state of no kind: no class
+      { name: 'Impact', f: 30, track: 'Events', class: '/Game/Notifies/BP_AN_Impact.BP_AN_Impact_C', payload: { properties: { strength: 2 } } },   // a class set by hand stays
+    ];
+    const stamped = sample.map(n => NC.stampNotify(n, cmap)), again = stamped.map(n => NC.stampNotify(n, cmap));
+    const asset = n => (n.class || '').split('.').pop(), propsOf = n => JSON.stringify((n.payload || {}).properties || null);
+    ok('notify classes: stampNotify gives each notify the class of its kind and its payload as properties; other fields and the payload stay',
+      stamped.map(asset).join() === 'BP_AN_Outcome_C,BP_AN_TurnPair_C,BP_AN_Event_C,BP_AN_Event_C,BP_ANS_Window_C,BP_ANS_Count_C,BP_ANS_Count_C,BP_ANS_Cue_C,BP_ANS_Phase_C,,BP_AN_Impact_C'
+      && propsOf(stamped[0]) === '{"Series":"Reversal Series","Entry":"Escape Success","Result":"Success","Winner":"A","WinnerRole":"performer","Next":"Neutral","EndsOn":"NEUTRAL","Technique":"StandupEscape","NotifyName":"Outcome_Success"}'
+      && propsOf(stamped[1]) === '{"Yaw":180,"Pivot":"pair","EndsOn":"BROKEN"}' && propsOf(stamped[2]) === '{"Label":"Follow-through"}' && propsOf(stamped[3]) === '{"Label":"Grip broken"}'
+      && propsOf(stamped[4]) === '{"Wrestler":"B","Kind":"continuation","Closes":"Settle","Next":"T_NearFall3","Technique":"NearFall2"}' && propsOf(stamped[5]) === '{"Count":"criteria","Bottom":"A","Scored":false}'
+      && propsOf(stamped[6]) === '{"Count":"down","Bottom":"B","Scored":true}' && propsOf(stamped[7]) === '{"TagName":"Cue.Stance.Lead.Left"}' && propsOf(stamped[8]) === '{"Phase":"FollowThrough"}'
+      && stamped[9] === sample[9] && stamped[10] === sample[10] && stamped[0].payload.series === 'Reversal Series' && stamped[4].char === 'B' && stamped[4].f === 10 && sample[0].class === undefined,
+      stamped.map(asset).join(' '));
+    ok('notify classes: a second stamp changes nothing; a stale class of the table is replaced', again.every((n, i) => n === stamped[i])
+      && asset(NC.stampNotify({ ...stamped[0], name: 'Branch' }, cmap)) === 'BP_AN_Event_C' && NC.stampList(sample.map(n => ({ ...n })), cmap) === 9 && NC.stampList(stamped.slice(), cmap) === 0);
+    // The importer against a project that has the classes, and against one that does not (the class folder is another).
+    const libDir = path.join(ANIM, 'Branch', 'Single Leg Series', 'Knee Tap Left Success'), libClip = 'T_KneeTap_L_S';
+    const libEntry = JSON.parse(fs.readFileSync(path.join(libDir, 'entry.json'), 'utf8')).sexes.Male;
+    const libSide = JSON.parse(fs.readFileSync(path.join(libDir, 'Male', `${libClip}.notifies.json`), 'utf8'));
+    const libraries = {};
+    for (const [tag, map] of [['with', cmap], ['without', NC.classMap({ 'notify-classes': 'dir.json' }, () => ({ dir: '/Game/NotThere' }))]]) {
+      const wk = path.join(dir, 'classes_' + tag), doc = JSON.parse(JSON.stringify(libSide));
+      for (const n of doc.notifies) { n.class = ''; if (n.payload) delete n.payload.properties; }      // as exported before the classes existed
+      NC.stampList(doc.notifies, map);
+      fs.mkdirSync(path.join(wk, 'Male'), { recursive: true });
+      for (const id of ['A', 'B']) fs.copyFileSync(path.join(libDir, 'Male', `${libClip}_${id}.fbx`), path.join(wk, 'Male', `${libClip}_${id}.fbx`));
+      fs.writeFileSync(path.join(wk, 'Male', `${libClip}.notifies.json`), JSON.stringify(doc, null, 1));
+      fs.writeFileSync(path.join(wk, 'manifest.json'), JSON.stringify({ fps: 60, clips: [{ clip: libClip, sex: 'Male', files: { A: `Male/${libClip}_A.fbx`, B: `Male/${libClip}_B.fbx`, notifies: `Male/${libClip}.notifies.json` },
+        fps: libEntry.fps, frames: libEntry.frames, duration: libEntry.duration, phases: libEntry.phases, markers: libEntry.markers, contacts: libEntry.contacts, notifies: [] }] }));
+      libraries[tag] = { wk, doc };
+    }
+    const decode = run(PY, ['-B', path.join(ANIM, 'tools', 'notifies_decode.py'), path.join(libraries.with.wk, 'Male', `${libClip}.notifies.json`), '--quiet']);
+    const c = steps('classes', [
+      { env: { WRESTLING_DIR: libraries.with.wk, WRESTLING_SAVE: '1', WRESTLING_DEST: '/Game/WithClasses/{sex}' } },
+      { env: { WRESTLING_DIR: libraries.without.wk, WRESTLING_SAVE: '1', WRESTLING_DEST: '/Game/WithoutClasses/{sex}' } },
+    ]);
+    if (!c[0].log || !c[1].log) ok('notify classes: the mocked imports completed', false, (c[0].err || '').trim().split('\n').slice(-3).join(' | '));
+    else {
+      const wanted = (doc, id) => { const out = {}; for (const n of doc.notifies.filter(x => !x.char || x.char === id)) (out['ME_' + n.track] = out['ME_' + n.track] || []).push({ kind: n.type, class: n.class.split('.').pop(), props: n.payload.properties }); return out; };
+      const got = (st, dest, id) => { const a = st.log.assets[`${dest}/${libClip}_${id}.${libClip}_${id}`]; return a ? Object.fromEntries(Object.entries(a.tracks).filter(([k]) => k.startsWith('ME_')).map(([k, ev]) => [k, ev.map(x => ({ kind: x.kind, class: x.class, props: x.props }))])) : null; };
+      const dA = differs(wanted(libraries.with.doc, 'A'), got(c[0], '/Game/WithClasses/Male', 'A'), 0), dB = differs(wanted(libraries.with.doc, 'B'), got(c[0], '/Game/WithClasses/Male', 'B'), 0);
+      const kinds = [...new Set(libraries.with.doc.notifies.map(n => n.class.split('.').pop()))].sort();
+      ok('notify classes: the importer creates each library notify with its Blueprint class and sets payload.properties on it (the sidecar passes tools/notifies_decode.py)',
+        decode.code === 0 && !dA && !dB && kinds.length >= 4 && libraries.with.doc.notifies.every(n => /^\/Game\/Anim\/Notifies\/BP_ANS?_[A-Za-z]+\.BP_ANS?_[A-Za-z]+_C$/.test(n.class))
+        && !c[0].warnings.some(w => /was not found|was not set|is not a/.test(w)) && /DONE 2 sequences from 1 clips; 0 failed/.test(doneOf(c[0])), dA || dB || `${libraries.with.doc.notifies.length} notifies of ${libClip}: ${kinds.join(' ')}`);
+      const tracks = got(c[1], '/Game/WithoutClasses/Male', 'A') || {}, events = Object.values(tracks).flat();
+      ok('notify classes: without the classes in the project the import still completes: default classes, the notify name kept, a warning for each class path',
+        /DONE 2 sequences from 1 clips; 0 failed/.test(doneOf(c[1])) && events.length === libraries.without.doc.notifies.filter(n => !n.char || n.char === 'A').length
+        && events.every(x => /^AnimNotify_PlayMontageNotify(Window)?$/.test(x.class) && typeof x.props.notify_name === 'string') && c[1].warnings.some(w => /\/Game\/NotThere\/BP_AN_Outcome\.BP_AN_Outcome_C was not found; the default class is used/.test(w)),
+        `${events.length} notifies on ${Object.keys(tracks).join(' ')}; ${doneOf(c[1])}`);
+    }
+
+    // ---- ruleset legality and response data (tools/clip_meta.mjs, 2026-12-04): merged into entry.json and manifest.json
+    //      by `node tools/branch.mjs index`, from tables keyed by spec id.
+    const CM = await import(pathToFileURL(path.join(ANIM, 'tools', 'clip_meta.mjs')).href);
+    const grip = (who, eff, bone, f0, f1, extra = {}) => ({ type: 'grip', character: who, effector: eff, targetCharacter: who === 'A' ? 'B' : 'A', targetBone: bone, startFrame: f0, endFrame: f1,
+      startTime: f0 / 60, endTime: f1 / 60, easeInFrames: 10, easeOutFrames: 8, ...extra });
+    const ev = (name, f) => ({ name, track: 'Events', type: 'notify', time: f / 60 });
+    const entryOf = (technique, family, kind, from, endsOn, v, more = {}) => ({ technique, family, kind, from, endsOn, mirrored: false, sexes: { Male: { fps: 60, frames: 91, boundaryTime: 0.4, contacts: [], notifies: [], ...v } }, ...more });
+    // a throw whose hand stays on the arm across three keys, and one that lets go 12 frames before the landing
+    const keeps = entryOf('HipToss', 'throws', 'success', 'TIE', 'NEARFALL', { contacts: [grip('A', 'hand_l', 'upperarm_r', 46, 48), grip('A', 'hand_l', 'upperarm_r', 54, 56), grip('A', 'hand_l', 'lowerarm_r', 62, 64)], notifies: [ev('Impact', 60)] });
+    const letsGo = entryOf('Backstep', 'trips', 'success', 'TIE', 'NEARFALL', { contacts: [grip('A', 'hand_r', 'neck', 24, 26), grip('A', 'hand_l', 'hand_r', 16, 32), grip('A', 'hand_r', 'neck', 38, 40), grip('A', 'hand_l', 'neck', 70, 72)], notifies: [ev('Landed', 52)] });
+    const letsGoFail = entryOf('Backstep', 'trips', 'defense', 'TIE', 'TIE', {});
+    const shot = entryOf('LowSingle', 'legs', 'success', 'NEUTRAL', 'TOP', {}), gut = entryOf('GutWrench', 'parterre', 'success', 'PARTERRE', 'GUT', {}), lace = entryOf('LegLace', 'br_parterre', 'success', 'PARTERRE', 'LACE', {});
+    const tie = entryOf('CollarTieUp', 'br_shots', 'success', 'NEUTRAL', 'TIE', {}), rung = entryOf('TiltNearFall3', 'br_holdfall', 'single', 'TILT_PIN', 'TILT_PIN', {}), fresh = entryOf('SomethingNew', 'br_new', 'single', 'NEUTRAL', 'NEUTRAL', {});
+    const all = [keeps, letsGo, letsGoFail, shot, gut, lace, tie, rung, fresh], cmA = CM.clipMeta(all);
+    for (const r of all) cmA.apply(r);
+    const L = r => r.sexes.Male.legal, flags = r => `${+L(r).folk}${+L(r).free}${+L(r).greco}`;
+    ok('clip data: legal is { folk, free, greco } with conditions, checks and the reason; par terre is off in folkstyle, leg attacks and holds on the legs in Greco-Roman, a new spec is legal everywhere',
+      all.every(r => ['folk', 'free', 'greco'].every(k => typeof L(r)[k] === 'boolean') && Array.isArray(L(r).conditions) && typeof L(r).why === 'string')
+      && flags(shot) === '110' && flags(gut) === '011' && flags(lace) === '010' && flags(tie) === '111' && flags(rung) === '110' && flags(fresh) === '111' && L(fresh).why === '' && /par terre/.test(L(gut).why) && /leg attack/.test(L(shot).why),
+      all.map(r => `${r.technique} ${flags(r)}`).join(', '));
+    ok('clip data: a throw is judged on its Success clip: a hand that holds across the keys is control at the landing; a hold that ends before the landing takes the technique, Success and Fail, out of folkstyle',
+      L(keeps).checks.noSlam === true && L(keeps).folk && L(letsGo).checks.noSlam === false && !L(letsGo).folk && !L(letsGoFail).folk && L(letsGoFail).checks.noSlam === false && L(letsGo).checks.headlockWithArm === true
+      && L(letsGo).checks.noChoke === true && /no grip on the opponent at the landing/.test(L(letsGo).why) && L(letsGo).free && L(letsGo).greco,
+      `holds: ${CM.holdsOf(keeps.sexes.Male).map(h => `${h.effector} ${h.t0.toFixed(2)}-${h.t1.toFixed(2)}`).join(', ')} | ${CM.holdsOf(letsGo.sexes.Male).map(h => `${h.effector} ${h.t0.toFixed(2)}-${h.t1.toFixed(2)}`).join(', ')}; landing 0.87`);
+    // a response clip, authored and mirrored: names exchanged, the end grips taken from the clips that start on the end position
+    const ride = [grip('B', 'hand_l', 'upperarm_l', 0, 2, { easeInFrames: 0 }), grip('B', 'hand_r', 'pelvis', 0, 8, { easeInFrames: 0 })];
+    const standS = entryOf('StandupEscape', 'escapes', 'success', 'TOP (A bottom)', 'NEUTRAL', { contacts: ride }), standF = entryOf('StandupEscape', 'escapes', 'defense', 'TOP (A bottom)', 'TOP (A bottom)', { contacts: ride });
+    const standM = { ...entryOf('StandupEscape', 'escapes', 'defense', 'TOP (A bottom)', 'TOP (A bottom)', { contacts: [grip('B', 'hand_r', 'upperarm_r', 0, 2, { easeInFrames: 0 }), grip('B', 'hand_l', 'pelvis', 0, 8, { easeInFrames: 0 })] }), mirrored: true };
+    const start = entryOf('StartNeutral', 'starts', 'single', 'NEUTRAL', 'NEUTRAL', {}), unknown = entryOf('NewEscape', 'escapes', 'success', 'TOP (A bottom)', 'NEUTRAL', {});
+    const resp = [standS, standF, standM, start, unknown], cmB = CM.clipMeta(resp);
+    for (const r of resp) cmB.apply(r);
+    const Rs = standS.sexes.Male.response, Rf = standF.sexes.Male.response, Rm = standM.sexes.Male.response, inVocab = x => [].concat(x.posture).every(q => CM.POSTURE.includes(q)) && x.supports.every(q => CM.SUPPORT.includes(q))
+      && x.free.every(q => CM.LIMB.includes(q)) && CM.SIDE.includes(x.side) && CM.RESPONSE_CLASS.includes(x.class) && x.hold.compatible.every(q => CM.HOLD.includes(q)) && x.hold.clears.every(q => CM.HOLD.includes(q));
+    ok('clip data: response gives the class, posture, supports, free limbs, side, hold and end of an escape in the names of the game; Success clears the hold, Fail does not',
+      !!Rs && !!Rf && inVocab(Rs) && Rs.class === 'escape' && Rs.posture === 'Base' && Rs.side === 'Out' && Rs.opponentSide === 'L' && same(Rs.hold.compatible, ['Waist']) && same(Rs.hold.clears, ['Waist'])
+      && Rs.end.position === 'NEUTRAL' && Rs.end.posture === 'Standing' && Rs.end.onTop === null && Rs.end.holdCleared === true && Rs.end.contacts.length === 0
+      && Rf.end.posture === 'Base' && Rf.end.onTop === 'B' && Rf.end.holdCleared === false && Rs.start.contacts.length === 2 && !start.sexes.Male.response && !!start.sexes.Male.legal,
+      Rs ? `${Rs.class} ${Rs.posture} ${Rs.side}; supports ${Rs.supports.join(' ')}; free ${Rs.free.join(' ')}` : 'no response');
+    ok('clip data: a mirror image exchanges left and right; the grips at the end are those of the position the clip ends on; a response spec without data is reported',
+      !!Rm && same(Rm.supports, Rs.supports.map(x => x.replace(/[LR]$/, q => (q === 'L' ? 'R' : 'L'))).sort((a, b) => CM.SUPPORT.indexOf(a) - CM.SUPPORT.indexOf(b))) && Rm.opponentSide === 'R' && Rm.side === Rs.side
+      && Rf.end.contactsFrom === 'position' && same(Rf.end.contacts.map(x => `${x.by} ${x.effector} ${x.bone}`), ['B hand_l upperarm_l', 'B hand_r pelvis'])
+      && same(Rm.end.contacts.map(x => `${x.by} ${x.effector} ${x.bone}`), ['B hand_r upperarm_r', 'B hand_l pelvis']) && same([...cmB.missing], ['NewEscape']) && !unknown.sexes.Male.response,
+      Rm ? `mirror image: supports ${Rm.supports.join(' ')}, opponent on ${Rm.opponentSide}; missing: ${[...cmB.missing].join()}` : 'no response');
+    const againText = JSON.stringify(resp);
+    for (const r of resp) cmB.apply(r);
+    // the library on disk: every clip of the manifest carries the data (node tools/branch.mjs index)
+    const man = JSON.parse(fs.readFileSync(path.join(ANIM, 'Branch', 'manifest.json'), 'utf8')), noLegal = man.clips.filter(x => !x.legal || ['folk', 'free', 'greco'].some(k => typeof x.legal[k] !== 'boolean'));
+    const withResp = man.clips.filter(x => x.response), badResp = withResp.filter(x => !inVocab(x.response) || !x.response.end.posture), byTech = new Map();
+    for (const x of man.clips) { const k = `${x.technique}|${x.mirrored}|${x.sex}`, v = JSON.stringify([x.legal.folk, x.legal.free, x.legal.greco]); byTech.set(k, (byTech.get(k) || new Set()).add(v)); }
+    ok('clip data: a second merge changes nothing; in manifest.json every clip has legal (the same for the Success and the Fail of a technique) and every response uses the names of the game',
+      JSON.stringify(resp) === againText && man.clips.length > 0 && noLegal.length === 0 && withResp.length > 100 && badResp.length === 0 && [...byTech.values()].every(v => v.size === 1),
+      `${man.clips.length} clips, ${withResp.length} with response; without legal ${noLegal.length}, response names not understood ${badResp.length}${badResp[0] ? ' (' + badResp[0].clip + ')' : ''}`);
     const check = run(process.execPath, ['--check', path.join(ANIM, 'tools', 'me.mjs')]);
     ok('tools/me.mjs parses (manifest writes notifies and files.notifies)', check.code === 0 && /files\.notifies|notifies: sex/.test(fs.readFileSync(path.join(ANIM, 'tools', 'me.mjs'), 'utf8')), check.err.trim().split('\n')[0] || 'node --check ok');
   });

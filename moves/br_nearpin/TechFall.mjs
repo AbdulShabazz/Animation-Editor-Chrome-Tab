@@ -6,11 +6,12 @@
 // press and of the sit back; B's extra key of the sit up).
 import { single, D, O } from '../../tools/dsl.mjs';
 import { PA, PB, M, LEGS, PA_FL, PA_FR, B_HEELS, TECH_END, dir } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [TE_A, TE_B] = TECH_END;
 const PUSH_SH = O('upperarm_l', [4, -6, 4], { name: 'Left hand pushing the far shoulder' });
 const TOP_HIP = O('pelvis', [-4, -4, 14], { name: 'Right hand over the top hip' });
-const HIP_PUSH = O('pelvis', [4, -12, -5], { name: 'Right hand pushing the hip' });
+const HIP_PUSH = O('pelvis', [4, -12, -5], { name: 'Right hand pushing the hip', blendIn: 1 });   // closes late: the hand travels on its keys (2026-12-04)
 const NK = O('neck_01', [6, -8, 2], { name: 'Left arm around the head' });     // one grip while B is up on the side
 const TOES = { fL: PA_FL, fR: PA_FR };                                          // A's toes stay where the hold has them
 // B on the right side, belly toward A: as far as he gets
@@ -19,7 +20,7 @@ const A_STUFF = M(PA, { base: [38, 64], pel: [-3, 0, 37], pitch: 72, head: -24, 
 // B's seat on the way up (pair-space mat points for hands and feet)
 const seat = (o, mat) => M(D(TE_B, o), {}, mat);
 
-export default single({
+export default liftToes(single({
   id: 'TechFall', name: 'Technical fall', from: 'NEARFALL', to: 'TECH_END',
   // near-fall criteria (measured: B's chest at 45 degrees or less to the mat) until B gets onto the side, and again from
   // when he is pressed back until he rolls away after the whistle
@@ -56,4 +57,4 @@ export default single({
     [84, TE_A, TE_B, { ease: 'inout' }],
   ],
   marks: [[5, 'Exposure', 'event'], [17, 'Bridge', 'event'], [44, 'Whistle', 'event'], [50, 'Release', 'event']],
-});
+}));

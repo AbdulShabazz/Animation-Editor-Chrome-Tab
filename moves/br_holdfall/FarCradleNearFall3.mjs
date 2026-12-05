@@ -5,11 +5,15 @@
 // Calmed 2026-12-03 (A's left toe walked in and back and B's breathing key are taken out; see thin() in poses.mjs).
 import { single } from '../../tools/dsl.mjs';
 import { rung3, SIDES } from './_cradle.mjs';
-import { thin } from './poses.mjs';
+import { thin, D } from './poses.mjs';
 
 const FL = { fL: SIDES.far.pin[0].fL };
 const r = rung3('far');
-const keys = thin(r.keys, { A: { drop: [17], set: { 7: FL, 11: FL } }, B: { drop: [22] } }), marks = r.marks;
+// 2026-12-04, the first frames: B's left hand was on A's head by frame 3 (45 cm past its own shoulder, the elbow flipping).
+// On 3 it is lifted on the way, the elbow led, and it frames on the head on 6; B's first key starts from rest and runs on.
+const REST = [0.42, 0, 0.75, 0.75];
+const keys = thin(r.keys, { A: { drop: [17], set: { 7: FL, 11: FL } }, B: { drop: [22], set: { 3: { hL: [51, -29, 38], eL: [-0.5, -0.6, 0.6] }, 6: p => D(p, { hL: { ...p.hL, blendOut: 1 } }) } } })
+  .map(k => (k[0] === 3 ? [k[0], k[1], k[2], { ...k[3], easeB: REST }] : k)), marks = r.marks;
 
 export default single({
   id: 'FarCradleNearFall3', name: 'Far Cradle Near Fall 3 Points', from: 'CRADLE_PIN_FAR', to: 'CRADLE_PIN_FAR',

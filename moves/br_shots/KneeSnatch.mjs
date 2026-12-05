@@ -12,6 +12,8 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, NA, NB, OA, OB } from '../../tools/poses_base.mjs';
 import { W, toW, kneeR, kneeL, whiz, post, hipL, hipR, lift, turnSide, COVER_A, COVER_B, TAL, TBR, AL0, AR0, BL0, BR0 } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { tieStartB } from '../_start.mjs';   // the start: B's hand on A's elbow lets go from rest (2026-12-04)
 
 const ta = toW(TA), tb = toW(TB);
 const AR = [-38, -38];                                               // A's right foot after the outside step
@@ -23,10 +25,10 @@ const block = O('upperarm_r', [5, -2, -4], { name: 'Left forearm blocks the reac
 // arm, B posts on A's right biceps and rides that arm down as it drops.
 const aPost = O('upperarm_r', [-6, -2, -6], { name: 'Left hand under the right arm' }), bPost = O('upperarm_r', [6, 2, -4], { name: 'Left hand on the biceps' });
 
-export default move({
+export default liftToes(move({
   id: 'KneeSnatch', name: 'Knee snatch', side: 'R', from: 'TIE', to: 'TOP', failTo: 'NEUTRAL', actor: 'A',
   share: { frame: 19, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
-  setup: [
+  setup: tieStartB([
     [0, TA, TB],
     // the collar is pulled down and toward A's right hip; B's head comes with it and the lead foot comes off the mat
     [4, W({ ...ta, at: [-54, -10, 74], pitch: 35, spine: 24, head: -28 }), null, { ease: 'out' }],
@@ -40,7 +42,7 @@ export default move({
     // boundary: outside foot down, head inside on the chest, the hand a hand's width behind the knee
     [18, W({ at: [-27, -24, 60], yaw: 14, pitch: 58, spine: 10, head: -46, hyaw: 6, wfL: TAL, wfR: AR, fyR: -14, hL: aPost, whR: [24, -24, 49] }),
          W({ ...tb, at: [46, 6, 76], pitch: 36, spine: 22, head: -24, wfL: BLin, hR: shL, hL: bPost, eL: [0, 1, 0.3] }), { easeA: 'in' }],
-  ],
+  ]),
   success: [
     // snatch: the hand cups behind the knee and scoops it off the mat, the left hand joins; B overhooks and posts
     [21, W({ at: [-26, -20, 68], yaw: 10, pitch: 44, spine: 16, head: -36, hyaw: 10, wfL: TAL, wfR: AR, fyR: -14, hR: kneeR, hL: kneeL }), null, { ease: 'out' }],
@@ -91,4 +93,4 @@ export default move({
     success: [[21, 'Grip'], [26, 'Lift'], [48, 'Mat'], [62, 'Control']],
     defense: [[20, 'Leg back'], [25, 'Square up'], [34, 'Break']],
   },
-});
+}));

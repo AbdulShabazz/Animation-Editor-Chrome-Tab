@@ -9,7 +9,9 @@ import { W, toW, TAL, TAR, AL0, AR0, BL0, BR0 } from './poses.mjs';
 
 const ta = toW(TA), tb = toW(TB);
 // The working grips differ from the grips of TA / TB by one centimetre; the settle keys take the position's own grips afresh.
-const collar = O('neck_01', [8, 2, 5], { name: 'Right hand on the collar' }), elbow = O('lowerarm_r', [0, 0, 2], { name: 'Left hand on the elbow' });
+// A's hand on the elbow sits 2 cm toward B and 2 cm lower than it did: on the female rig B's elbow comes within the
+// arm's minimum fold of A's shoulder as B's hand goes to the collar (L10, 2026-12-04).
+const collar = O('neck_01', [8, 2, 5], { name: 'Right hand on the collar' }), elbow = O('lowerarm_r', [2, 0, 0], { name: 'Left hand on the elbow' });
 const bCollar = O('neck_01', [-8, -2, 5], { name: 'Right hand on the collar' }), bElbow = O('lowerarm_r', [0, 0, 2], { name: 'Left hand on the elbow' });
 const wristBlock = O('hand_r', [2, 0, -3], { name: 'Left hand blocks the wrist' });
 const tieA = { hR: collar, hL: elbow }, tieB = { hR: bCollar, hL: bElbow };

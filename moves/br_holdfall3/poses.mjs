@@ -38,3 +38,31 @@ export const HOLDS = {
   near: { hold: ARMBAR_NEAR, side: 'L', free: true },
   double: { hold: ARMBAR_DOUBLE, side: 'LR', free: false },
 };
+
+// ---------------------------------------------------------------- the start of a clip (2026-12-04)
+/**
+ * A key list with the first key of one wrestler retimed: the first row after frame 0 that poses `who` ('A' or 'B') is
+ * played on frame `to` (its own frame if `to` is not given) with the timing `ease` (its own if not given). `grips`
+ * ({ hR: { blendIn: 0 } }) adds blend settings to the grips that key starts. A row that poses both wrestlers is split; the
+ * rows come back in the order of their frames. Everything else of `rung` ({ keys, marks, keep }) is returned as it is:
+ * the marks stay on their frames.
+ * For a first beat that has too little time for its travel (the starts of clips: tools/dsl.mjs START, moves/_start.mjs):
+ * a frame or two later and with 'in' (the curve through the keys rounds the arrival off by itself) the hand, the elbow
+ * or the foot leaves the hold slowly instead of covering most of its way on frames 1 to 3 of the 60 fps clip. A grip
+ * that the key starts pulls the hand in ahead of its keys while it blends in; a grip of B has an exact keyed target, so
+ * with blendIn 0 the hand travels on its keys and the grip closes on arrival.
+ */
+export function firstKey(rung, who, { to, ease, grips = {} } = {}) {
+  const col = who === 'A' ? 1 : 2, keys = rung.keys.slice(), i = keys.findIndex(k => k[0] > 0 && k[col]);
+  if (i < 0) throw new Error(`firstKey: no key of ${who} after frame 0`);
+  const [from, a0, b0, opt = {}] = keys[i], f = to ?? from, o = { ...opt };
+  const regrip = q => { const r = { ...q }; for (const h in grips) { if (!r[h] || !r[h].on) throw new Error(`firstKey: ${who}'s ${h} is not a grip on that key`); r[h] = { ...r[h], ...grips[h] }; } return r; };
+  const a = col === 1 ? regrip(a0) : a0, b = col === 2 ? regrip(b0) : b0;
+  if (ease !== undefined) { delete o['ease' + who]; o.ease = ease; }
+  if (keys.some((k, j) => j !== i && k[col] && k[0] > 0 && k[0] <= f)) throw new Error(`firstKey: ${who} has another key by frame ${f}`);
+  const other = col === 1 ? b : a;
+  keys.splice(i, 1, ...(other ? [col === 1 ? [from, null, b, opt] : [from, a, null, opt]] : []));
+  const at = keys.findIndex(k => k[0] > f);
+  keys.splice(at < 0 ? keys.length : at, 0, col === 1 ? [f, a, null, o] : [f, null, b, o]);
+  return { ...rung, keys };
+}

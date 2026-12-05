@@ -1,0 +1,478 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_TurkLate_R_F",
+ "take": "",
+ "file": "T_TurkLate_R_F.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 121,
+ "length": 2,
+ "skeleton": "SK_Female.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_TurkLate_R_F_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_TurkLate_R_F_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Flow",
+  "Events",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing",
+  "Count"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9l9f6r1w",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.466667,
+   "frame": 0,
+   "durationFrames": 28,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 28,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9l9f721z",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.466667,
+   "frame": 0,
+   "durationFrames": 28,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 28,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "TurkLate",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "TurkLate"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9l9f7520",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.183333,
+   "duration": 0.283333,
+   "frame": 11,
+   "durationFrames": 17,
+   "sourceFrame": 11,
+   "sourceDurationFrames": 17,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "TurkLate",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "TurkLate"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9l9f6v1x",
+   "name": "Phase_Defense",
+   "type": "state",
+   "time": 0.466667,
+   "duration": 1.533333,
+   "frame": 28,
+   "durationFrames": 92,
+   "sourceFrame": 28,
+   "sourceDurationFrames": 92,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9l9f6z1y",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.466667,
+   "duration": 0,
+   "frame": 28,
+   "durationFrames": 0,
+   "sourceFrame": 28,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "technique": "TurkLate",
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx9l9f8v27",
+   "name": "TurkLate",
+   "type": "notify",
+   "time": 0.6,
+   "duration": 0,
+   "frame": 36,
+   "durationFrames": 0,
+   "sourceFrame": 36,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Turk late",
+    "properties": {
+     "Label": "Turk late"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9l9f8z28",
+   "name": "ArmTrapped",
+   "type": "notify",
+   "time": 0.7,
+   "duration": 0,
+   "frame": 42,
+   "durationFrames": 0,
+   "sourceFrame": 42,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Arm trapped",
+    "properties": {
+     "Label": "Arm trapped"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9l9f9329",
+   "name": "SitThrough",
+   "type": "notify",
+   "time": 0.766667,
+   "duration": 0,
+   "frame": 46,
+   "durationFrames": 0,
+   "sourceFrame": 46,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Sit-through",
+    "properties": {
+     "Label": "Sit-through"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9l9f8i23",
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.8,
+   "duration": 0.216667,
+   "frame": 48,
+   "durationFrames": 13,
+   "sourceFrame": 48,
+   "sourceDurationFrames": 13,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.ParTerre",
+    "properties": {
+     "TagName": "Throw.Start.ParTerre"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9l9f8m24",
+   "name": "Throw.Lift.Full",
+   "type": "state",
+   "time": 0.8,
+   "duration": 0.216667,
+   "frame": 48,
+   "durationFrames": 13,
+   "sourceFrame": 48,
+   "sourceDurationFrames": 13,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.Full",
+    "properties": {
+     "TagName": "Throw.Lift.Full"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9l9f8p25",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.8,
+   "duration": 0.216667,
+   "frame": 48,
+   "durationFrames": 13,
+   "sourceFrame": 48,
+   "sourceDurationFrames": 13,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9l9f982a",
+   "name": "Roll",
+   "type": "notify",
+   "time": 0.833333,
+   "duration": 0,
+   "frame": 50,
+   "durationFrames": 0,
+   "sourceFrame": 50,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Roll",
+    "properties": {
+     "Label": "Roll"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9l9f8s26",
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 1.016667,
+   "duration": 0.266667,
+   "frame": 61,
+   "durationFrames": 16,
+   "sourceFrame": 61,
+   "sourceDurationFrames": 16,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Danger",
+    "properties": {
+     "TagName": "Landing.Danger"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9l9f8b21",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.05,
+   "duration": 0.166667,
+   "frame": 63,
+   "durationFrames": 10,
+   "sourceFrame": 63,
+   "sourceDurationFrames": 10,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "A",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "A",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9l9f9c2b",
+   "name": "Over",
+   "type": "notify",
+   "time": 1.133333,
+   "duration": 0,
+   "frame": 68,
+   "durationFrames": 0,
+   "sourceFrame": 68,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Over",
+    "properties": {
+     "Label": "Over"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9l9f8e22",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 1.15,
+   "duration": 0.016667,
+   "frame": 69,
+   "durationFrames": 1,
+   "sourceFrame": 69,
+   "sourceDurationFrames": 1,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "A",
+    "properties": {
+     "Count": "down",
+     "Bottom": "A",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9l9f9g2c",
+   "name": "Behind",
+   "type": "notify",
+   "time": 1.3,
+   "duration": 0,
+   "frame": 78,
+   "durationFrames": 0,
+   "sourceFrame": 78,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Behind",
+    "properties": {
+     "Label": "Behind"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9l9f9j2d",
+   "name": "Control",
+   "type": "notify",
+   "time": 1.733333,
+   "duration": 0,
+   "frame": 104,
+   "durationFrames": 0,
+   "sourceFrame": 104,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Control",
+    "properties": {
+     "Label": "Control"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9l9f9m2e",
+   "name": "Outcome_Fail",
+   "type": "notify",
+   "time": 1.9,
+   "duration": 0,
+   "frame": 114,
+   "durationFrames": 0,
+   "sourceFrame": 114,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Pin Series",
+    "entry": "Turk Right Fail",
+    "result": "Fail",
+    "winner": "B",
+    "winnerRole": "opponent",
+    "next": "Top / Down",
+    "endsOn": "TOP (A bottom)",
+    "technique": "TurkLate",
+    "properties": {
+     "Series": "Pin Series",
+     "Entry": "Turk Right Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "Top / Down",
+     "EndsOn": "TOP (A bottom)",
+     "Technique": "TurkLate",
+     "NotifyName": "Outcome_Fail"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

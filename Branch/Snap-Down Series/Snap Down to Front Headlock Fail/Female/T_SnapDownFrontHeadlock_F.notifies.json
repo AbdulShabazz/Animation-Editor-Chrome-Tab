@@ -33,7 +33,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvoph24g",
+   "id": "ntfmx9nx22i1p4",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +43,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 28,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvopq24j",
+   "id": "ntfmx9nx22p1p7",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +64,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 28,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "SnapDownFrontHeadlock"
+    "technique": "SnapDownFrontHeadlock",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SnapDownFrontHeadlock"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvopt24k",
+   "id": "ntfmx9nx22r1p8",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.183333,
@@ -83,19 +93,26 @@
    "sourceFrame": 11,
    "sourceDurationFrames": 17,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "SnapDownFrontHeadlock"
+    "technique": "SnapDownFrontHeadlock",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SnapDownFrontHeadlock"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvopv24l",
+   "id": "ntfmx9nx22u1p9",
    "name": "BStepsIn",
    "type": "notify",
    "time": 0.333333,
@@ -105,15 +122,18 @@
    "sourceFrame": 20,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "B steps in"
+    "label": "B steps in",
+    "properties": {
+     "Label": "B steps in"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvopk24h",
+   "id": "ntfmx9nx22l1p5",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.466667,
@@ -123,15 +143,18 @@
    "sourceFrame": 28,
    "sourceDurationFrames": 50,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvopn24i",
+   "id": "ntfmx9nx22n1p6",
    "name": "Branch",
    "type": "notify",
    "time": 0.466667,
@@ -141,16 +164,19 @@
    "sourceFrame": 28,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "SnapDownFrontHeadlock",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvopx24m",
+   "id": "ntfmx9nx22w1pa",
    "name": "HipsUnder",
    "type": "notify",
    "time": 0.566667,
@@ -160,15 +186,18 @@
    "sourceFrame": 34,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Hips under"
+    "label": "Hips under",
+    "properties": {
+     "Label": "Hips under"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvopz24n",
+   "id": "ntfmx9nx2301pb",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.2,
@@ -178,7 +207,7 @@
    "sourceFrame": 72,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Snap-Down Series",
     "entry": "Snap Down to Front Headlock Fail",
@@ -187,7 +216,18 @@
     "winnerRole": "opponent",
     "next": "",
     "endsOn": "TIE",
-    "technique": "SnapDownFrontHeadlock"
+    "technique": "SnapDownFrontHeadlock",
+    "properties": {
+     "Series": "Snap-Down Series",
+     "Entry": "Snap Down to Front Headlock Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "TIE",
+     "Technique": "SnapDownFrontHeadlock",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

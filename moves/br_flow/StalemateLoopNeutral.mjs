@@ -54,7 +54,9 @@ const a2 = { at: A2, yaw: YA, L: AL2, R: AR1, f: 47 };
 const A = [
   [0, NA],
   // the lead hand shoots out and takes B's right wrist; the weight comes onto the lead foot
-  [5, st([-64, 0], 0, AL, AR, { h: 70.5, pitch: 34, stw: -8, head: -31, hR: [40, -15, 90] }, { hL: A_WRIST }), 'out'],
+  // (start, 2026-12-04: this hand and B's below start slower from rest and make it up by their keys; written 'out',
+  // the hands left frame 0 at up to 7 cm a frame, the elbows at 9)
+  [5, st([-64, 0], 0, AL, AR, { h: 70.5, pitch: 34, stw: -8, head: -31, hR: [40, -15, 90] }, { hL: A_WRIST }), [0.55, 0, 0.65, 1]],
   // B circles it free: the hand comes back to the guard
   [10, st([-68.5, 0.5], 0, AL, AR, { h: 71.5, pitch: 31, stw: -2, head: -35 }, { hL: [-28, 20, 90] })],
   // circles a short step to the left: the lead foot steps, the body turns on the rear foot
@@ -76,7 +78,7 @@ const b2 = { at: B2, yaw: YB, L: BL2, R: BR1, f: 49 };
 const B = [
   [0, NB],
   // the right hand comes out to meet A's
-  [4, st([67, 0], 180, BL, BR, { h: 71.5, pitch: 33, head: -32 }, { hR: [3, 15, 104], hL: [28, -15, 91] }), 'out'],
+  [4, st([67, 0], 180, BL, BR, { h: 71.5, pitch: 33, head: -32 }, { hR: [3, 15, 104], hL: [28, -15, 91] }), [0.55, 0, 0.65, 1]],
   // circles the wrist down and out of the grip, the hips back
   [9, st([72, 0], 180, BL, BR, { h: 71, pitch: 31, stw: 8, head: -37 }, { hR: [22, 25, 80], hL: [27, -16, 93] }), 'out'],
   [14, st([70, 0], 180, BL, BR, { h: 72, head: -35 }, { hR: [27, 17, 93], hL: [28, -16, 92] })],

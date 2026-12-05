@@ -30,11 +30,15 @@
   "Windows",
   "Flow",
   "Events",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing",
   "Count"
  ],
  "notifies": [
   {
-   "id": "ntfmx8zkvdls",
+   "id": "ntfmx9aauaf2b6",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -44,15 +48,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 36,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx8zkve3v",
+   "id": "ntfmx9aaual2b9",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -62,19 +69,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 36,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "ChanceryDrive"
+    "technique": "ChanceryDrive",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "ChanceryDrive"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx8zkve8w",
+   "id": "ntfmx9aauao2ba",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.233333,
@@ -84,19 +98,26 @@
    "sourceFrame": 14,
    "sourceDurationFrames": 22,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "ChanceryDrive"
+    "technique": "ChanceryDrive",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "ChanceryDrive"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx8zkvdqt",
+   "id": "ntfmx9aauah2b7",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.6,
@@ -106,15 +127,18 @@
    "sourceFrame": 36,
    "sourceDurationFrames": 112,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx8zkvdtu",
+   "id": "ntfmx9aauaj2b8",
    "name": "Branch",
    "type": "notify",
    "time": 0.6,
@@ -124,16 +148,19 @@
    "sourceFrame": 36,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "ChanceryDrive",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx8zkvg0z",
+   "id": "ntfmx9aauc82bh",
    "name": "HalfNelson",
    "type": "notify",
    "time": 0.766667,
@@ -143,15 +170,127 @@
    "sourceFrame": 46,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Half nelson"
+    "label": "Half nelson",
+    "properties": {
+     "Label": "Half nelson"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx8zkvg310",
+   "id": "ntfmx9aaubu2bd",
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 1.216667,
+   "duration": 0.15,
+   "frame": 73,
+   "durationFrames": 9,
+   "sourceFrame": 73,
+   "sourceDurationFrames": 9,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.ParTerre",
+    "properties": {
+     "TagName": "Throw.Start.ParTerre"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9aaubx2be",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 1.216667,
+   "duration": 0.15,
+   "frame": 73,
+   "durationFrames": 9,
+   "sourceFrame": 73,
+   "sourceDurationFrames": 9,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9aauc12bf",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 1.216667,
+   "duration": 0.15,
+   "frame": 73,
+   "durationFrames": 9,
+   "sourceFrame": 73,
+   "sourceDurationFrames": 9,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9aauc42bg",
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 1.366667,
+   "duration": 1.1,
+   "frame": 82,
+   "durationFrames": 66,
+   "sourceFrame": 82,
+   "sourceDurationFrames": 66,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Danger",
+    "properties": {
+     "TagName": "Landing.Danger"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9aaubo2bb",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.5,
+   "duration": 0.966667,
+   "frame": 90,
+   "durationFrames": 58,
+   "sourceFrame": 90,
+   "sourceDurationFrames": 58,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false,
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "B",
+     "Scored": false
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9aaucb2bi",
    "name": "Exposure",
    "type": "notify",
    "time": 1.566667,
@@ -161,35 +300,18 @@
    "sourceFrame": 94,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Exposure"
+    "label": "Exposure",
+    "properties": {
+     "Label": "Exposure"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx8zkvfsx",
-   "name": "NearFall_Criteria",
-   "type": "state",
-   "time": 1.7,
-   "duration": 0.766667,
-   "frame": 102,
-   "durationFrames": 46,
-   "sourceFrame": 102,
-   "sourceDurationFrames": 46,
-   "track": "Count",
-   "class": "",
-   "payload": {
-    "count": "criteria",
-    "bottom": "B",
-    "scored": false
-   },
-   "char": null,
-   "color": "#f0a030"
-  },
-  {
-   "id": "ntfmx8zkvg711",
+   "id": "ntfmx9aauce2bj",
    "name": "Mat",
    "type": "notify",
    "time": 1.766667,
@@ -199,15 +321,18 @@
    "sourceFrame": 106,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Mat"
+    "label": "Mat",
+    "properties": {
+     "Label": "Mat"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx8zkvga12",
+   "id": "ntfmx9aauch2bk",
    "name": "Control",
    "type": "notify",
    "time": 1.833333,
@@ -217,34 +342,42 @@
    "sourceFrame": 110,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Control"
+    "label": "Control",
+    "properties": {
+     "Label": "Control"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx8zkvfxy",
+   "id": "ntfmx9aaubr2bc",
    "name": "Shoulders_Down",
    "type": "state",
-   "time": 2.233333,
-   "duration": 0.233333,
-   "frame": 134,
-   "durationFrames": 14,
-   "sourceFrame": 134,
-   "sourceDurationFrames": 14,
+   "time": 2.216667,
+   "duration": 0.25,
+   "frame": 133,
+   "durationFrames": 15,
+   "sourceFrame": 133,
+   "sourceDurationFrames": 15,
    "track": "Count",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
    "payload": {
     "count": "down",
-    "bottom": "B"
+    "bottom": "B",
+    "properties": {
+     "Count": "down",
+     "Bottom": "B",
+     "Scored": true
+    }
    },
    "char": null,
    "color": "#e05252"
   },
   {
-   "id": "ntfmx8zkvgd13",
+   "id": "ntfmx9aauck2bl",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 2.366667,
@@ -254,7 +387,7 @@
    "sourceFrame": 142,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Left Head Chancery Series",
     "entry": "Drive Opponent Success",
@@ -262,11 +395,47 @@
     "winner": "A",
     "winnerRole": "performer",
     "next": "Near-Pin",
-    "endsOn": "NEARFALL",
-    "technique": "ChanceryDrive"
+    "endsOn": "NEARFALL_TURNED",
+    "technique": "ChanceryDrive",
+    "properties": {
+     "Series": "Left Head Chancery Series",
+     "Entry": "Drive Opponent Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "Near-Pin",
+     "EndsOn": "NEARFALL_TURNED",
+     "Technique": "ChanceryDrive",
+     "NotifyName": "Outcome_Success"
+    }
    },
    "char": null,
    "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx9aaucm2bm",
+   "name": "TurnPair180",
+   "type": "notify",
+   "time": 2.466667,
+   "duration": 0,
+   "frame": 148,
+   "durationFrames": 0,
+   "sourceFrame": 148,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_TurnPair.BP_AN_TurnPair_C",
+   "payload": {
+    "yaw": 180,
+    "pivot": "pair",
+    "endsOn": "NEARFALL",
+    "properties": {
+     "Yaw": 180,
+     "Pivot": "pair",
+     "EndsOn": "NEARFALL"
+    }
+   },
+   "char": null,
+   "color": "#e0c050"
   }
  ]
 }

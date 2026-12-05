@@ -70,6 +70,55 @@
    "track": "Flow"
   },
   {
+   "name": "Cue.Level.Upright",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 1.466667,
+   "track": "Cues_Level"
+  },
+  {
+   "name": "Cue.Level.Upright",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 1.466667,
+   "track": "Cues_Level"
+  },
+  {
+   "name": "Cue.Stance.Lead.Right",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 1.466667,
+   "track": "Cues_Stance"
+  },
+  {
+   "name": "Cue.Stance.Lead.Right",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 1.466667,
+   "track": "Cues_Stance"
+  },
+  {
+   "name": "Cue.Tie.Arm.CollarHead",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 1.466667,
+   "track": "Cues_TieArm"
+  },
+  {
+   "name": "Cue.Tie.Weight.Pull",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 0.15,
+   "track": "Cues_TieWeight"
+  },
+  {
+   "name": "Cue.Tie.Weight.Push",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 0.25,
+   "track": "Cues_TieWeight"
+  },
+  {
    "name": "Grip",
    "type": "notify",
    "time": 0.766667,
@@ -77,11 +126,32 @@
    "track": "Events"
   },
   {
+   "name": "Cue.Tie.Weight.Still",
+   "type": "state",
+   "time": 0.916667,
+   "duration": 1.316667,
+   "track": "Cues_TieWeight"
+  },
+  {
+   "name": "Cue.Tie.Arm.CollarHead",
+   "type": "state",
+   "time": 1,
+   "duration": 1.233333,
+   "track": "Cues_TieArm"
+  },
+  {
    "name": "Answer",
    "type": "notify",
    "time": 1,
    "duration": 0,
    "track": "Events"
+  },
+  {
+   "name": "Cue.Tie.Weight.Still",
+   "type": "state",
+   "time": 1.016667,
+   "duration": 1.216667,
+   "track": "Cues_TieWeight"
   },
   {
    "name": "Outcome_Success",
@@ -282,7 +352,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvhsh1k5",
+     "id": "ntfmx9nwvdg1qx",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -292,15 +362,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvhso1k8",
+     "id": "ntfmx9nwvdp1r0",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -310,19 +383,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "CollarTieUp"
+      "technique": "CollarTieUp",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "CollarTieUp"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvhsq1k9",
+     "id": "ntfmx9nwvdr1r1",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -332,19 +412,26 @@
      "sourceFrame": 16,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "CollarTieUp"
+      "technique": "CollarTieUp",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "CollarTieUp"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvhss1ka",
+     "id": "ntfmx9nwvef1rc",
      "name": "Reach",
      "type": "notify",
      "time": 0.466667,
@@ -354,15 +441,18 @@
      "sourceFrame": 28,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Reach"
+      "label": "Reach",
+      "properties": {
+       "Label": "Reach"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvhsk1k6",
+     "id": "ntfmx9nwvdj1qy",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.666667,
@@ -372,15 +462,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 94,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvhsm1k7",
+     "id": "ntfmx9nwvdm1qz",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -390,16 +483,166 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "CollarTieUp",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvhsu1kb",
+     "id": "ntfmx9nwvdt1r2",
+     "name": "Cue.Level.Upright",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 1.466667,
+     "frame": 46,
+     "durationFrames": 88,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 88,
+     "track": "Cues_Level",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Level.Upright",
+      "properties": {
+       "TagName": "Cue.Level.Upright"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwvdv1r3",
+     "name": "Cue.Level.Upright",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 1.466667,
+     "frame": 46,
+     "durationFrames": 88,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 88,
+     "track": "Cues_Level",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Level.Upright",
+      "properties": {
+       "TagName": "Cue.Level.Upright"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwvdx1r4",
+     "name": "Cue.Stance.Lead.Right",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 1.466667,
+     "frame": 46,
+     "durationFrames": 88,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 88,
+     "track": "Cues_Stance",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Stance.Lead.Right",
+      "properties": {
+       "TagName": "Cue.Stance.Lead.Right"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwvdz1r5",
+     "name": "Cue.Stance.Lead.Right",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 1.466667,
+     "frame": 46,
+     "durationFrames": 88,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 88,
+     "track": "Cues_Stance",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Stance.Lead.Right",
+      "properties": {
+       "TagName": "Cue.Stance.Lead.Right"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwve11r6",
+     "name": "Cue.Tie.Arm.CollarHead",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 1.466667,
+     "frame": 46,
+     "durationFrames": 88,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 88,
+     "track": "Cues_TieArm",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Tie.Arm.CollarHead",
+      "properties": {
+       "TagName": "Cue.Tie.Arm.CollarHead"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwve41r7",
+     "name": "Cue.Tie.Weight.Pull",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 0.15,
+     "frame": 46,
+     "durationFrames": 9,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 9,
+     "track": "Cues_TieWeight",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Tie.Weight.Pull",
+      "properties": {
+       "TagName": "Cue.Tie.Weight.Pull"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwve61r8",
+     "name": "Cue.Tie.Weight.Push",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 0.25,
+     "frame": 46,
+     "durationFrames": 15,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 15,
+     "track": "Cues_TieWeight",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Tie.Weight.Push",
+      "properties": {
+       "TagName": "Cue.Tie.Weight.Push"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwveh1rd",
      "name": "Grip",
      "type": "notify",
      "time": 0.766667,
@@ -409,15 +652,60 @@
      "sourceFrame": 46,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Grip"
+      "label": "Grip",
+      "properties": {
+       "Label": "Grip"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvhsw1kc",
+     "id": "ntfmx9nwve81r9",
+     "name": "Cue.Tie.Weight.Still",
+     "type": "state",
+     "time": 0.916667,
+     "duration": 1.316667,
+     "frame": 55,
+     "durationFrames": 79,
+     "sourceFrame": 55,
+     "sourceDurationFrames": 79,
+     "track": "Cues_TieWeight",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Tie.Weight.Still",
+      "properties": {
+       "TagName": "Cue.Tie.Weight.Still"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwveb1ra",
+     "name": "Cue.Tie.Arm.CollarHead",
+     "type": "state",
+     "time": 1,
+     "duration": 1.233333,
+     "frame": 60,
+     "durationFrames": 74,
+     "sourceFrame": 60,
+     "sourceDurationFrames": 74,
+     "track": "Cues_TieArm",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Tie.Arm.CollarHead",
+      "properties": {
+       "TagName": "Cue.Tie.Arm.CollarHead"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwvej1re",
      "name": "Answer",
      "type": "notify",
      "time": 1,
@@ -427,15 +715,39 @@
      "sourceFrame": 60,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Answer"
+      "label": "Answer",
+      "properties": {
+       "Label": "Answer"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvhsy1kd",
+     "id": "ntfmx9nwved1rb",
+     "name": "Cue.Tie.Weight.Still",
+     "type": "state",
+     "time": 1.016667,
+     "duration": 1.216667,
+     "frame": 61,
+     "durationFrames": 73,
+     "sourceFrame": 61,
+     "sourceDurationFrames": 73,
+     "track": "Cues_TieWeight",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Tie.Weight.Still",
+      "properties": {
+       "TagName": "Cue.Tie.Weight.Still"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwvel1rf",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.133333,
@@ -445,7 +757,7 @@
      "sourceFrame": 128,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Collar Tie Series",
       "entry": "Collar Tie Left Success",
@@ -454,7 +766,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "TIE",
-      "technique": "CollarTieUp"
+      "technique": "CollarTieUp",
+      "properties": {
+       "Series": "Collar Tie Series",
+       "Entry": "Collar Tie Left Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "TIE",
+       "Technique": "CollarTieUp",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -479,11 +802,18 @@
     }
    },
    "validation": {
-    "contact": 1,
     "intersect": 4
    },
    "retimed": false,
-   "sourceSeconds": 2.2333
+   "sourceSeconds": 2.2333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
   },
   "Male": {
    "files": {
@@ -675,7 +1005,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvohq1do",
+     "id": "ntfmx9nx2nh1j8",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -685,15 +1015,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvohw1dr",
+     "id": "ntfmx9nx2nn1jb",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -703,19 +1036,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "CollarTieUp"
+      "technique": "CollarTieUp",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "CollarTieUp"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvoi21ds",
+     "id": "ntfmx9nx2np1jc",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -725,19 +1065,26 @@
      "sourceFrame": 16,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "CollarTieUp"
+      "technique": "CollarTieUp",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "CollarTieUp"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvoi71dt",
+     "id": "ntfmx9nx2oc1jn",
      "name": "Reach",
      "type": "notify",
      "time": 0.466667,
@@ -747,15 +1094,18 @@
      "sourceFrame": 28,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Reach"
+      "label": "Reach",
+      "properties": {
+       "Label": "Reach"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvoht1dp",
+     "id": "ntfmx9nx2nj1j9",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.666667,
@@ -765,15 +1115,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 94,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvohu1dq",
+     "id": "ntfmx9nx2nl1ja",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -783,16 +1136,166 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "CollarTieUp",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvoia1du",
+     "id": "ntfmx9nx2nr1jd",
+     "name": "Cue.Level.Upright",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 1.466667,
+     "frame": 46,
+     "durationFrames": 88,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 88,
+     "track": "Cues_Level",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Level.Upright",
+      "properties": {
+       "TagName": "Cue.Level.Upright"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx2nt1je",
+     "name": "Cue.Level.Upright",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 1.466667,
+     "frame": 46,
+     "durationFrames": 88,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 88,
+     "track": "Cues_Level",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Level.Upright",
+      "properties": {
+       "TagName": "Cue.Level.Upright"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx2nv1jf",
+     "name": "Cue.Stance.Lead.Right",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 1.466667,
+     "frame": 46,
+     "durationFrames": 88,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 88,
+     "track": "Cues_Stance",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Stance.Lead.Right",
+      "properties": {
+       "TagName": "Cue.Stance.Lead.Right"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx2nx1jg",
+     "name": "Cue.Stance.Lead.Right",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 1.466667,
+     "frame": 46,
+     "durationFrames": 88,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 88,
+     "track": "Cues_Stance",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Stance.Lead.Right",
+      "properties": {
+       "TagName": "Cue.Stance.Lead.Right"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx2nz1jh",
+     "name": "Cue.Tie.Arm.CollarHead",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 1.466667,
+     "frame": 46,
+     "durationFrames": 88,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 88,
+     "track": "Cues_TieArm",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Tie.Arm.CollarHead",
+      "properties": {
+       "TagName": "Cue.Tie.Arm.CollarHead"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx2o11ji",
+     "name": "Cue.Tie.Weight.Pull",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 0.2,
+     "frame": 46,
+     "durationFrames": 12,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 12,
+     "track": "Cues_TieWeight",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Tie.Weight.Pull",
+      "properties": {
+       "TagName": "Cue.Tie.Weight.Pull"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx2o31jj",
+     "name": "Cue.Tie.Weight.Push",
+     "type": "state",
+     "time": 0.766667,
+     "duration": 0.25,
+     "frame": 46,
+     "durationFrames": 15,
+     "sourceFrame": 46,
+     "sourceDurationFrames": 15,
+     "track": "Cues_TieWeight",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Tie.Weight.Push",
+      "properties": {
+       "TagName": "Cue.Tie.Weight.Push"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx2oe1jo",
      "name": "Grip",
      "type": "notify",
      "time": 0.766667,
@@ -802,15 +1305,60 @@
      "sourceFrame": 46,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Grip"
+      "label": "Grip",
+      "properties": {
+       "Label": "Grip"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvoid1dv",
+     "id": "ntfmx9nx2o51jk",
+     "name": "Cue.Tie.Weight.Still",
+     "type": "state",
+     "time": 0.966667,
+     "duration": 1.266667,
+     "frame": 58,
+     "durationFrames": 76,
+     "sourceFrame": 58,
+     "sourceDurationFrames": 76,
+     "track": "Cues_TieWeight",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Tie.Weight.Still",
+      "properties": {
+       "TagName": "Cue.Tie.Weight.Still"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx2o81jl",
+     "name": "Cue.Tie.Arm.CollarHead",
+     "type": "state",
+     "time": 1,
+     "duration": 1.233333,
+     "frame": 60,
+     "durationFrames": 74,
+     "sourceFrame": 60,
+     "sourceDurationFrames": 74,
+     "track": "Cues_TieArm",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Tie.Arm.CollarHead",
+      "properties": {
+       "TagName": "Cue.Tie.Arm.CollarHead"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx2of1jp",
      "name": "Answer",
      "type": "notify",
      "time": 1,
@@ -820,15 +1368,39 @@
      "sourceFrame": 60,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Answer"
+      "label": "Answer",
+      "properties": {
+       "Label": "Answer"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvoig1dw",
+     "id": "ntfmx9nx2oa1jm",
+     "name": "Cue.Tie.Weight.Still",
+     "type": "state",
+     "time": 1.016667,
+     "duration": 1.216667,
+     "frame": 61,
+     "durationFrames": 73,
+     "sourceFrame": 61,
+     "sourceDurationFrames": 73,
+     "track": "Cues_TieWeight",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Cue.Tie.Weight.Still",
+      "properties": {
+       "TagName": "Cue.Tie.Weight.Still"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx2oh1jq",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.133333,
@@ -838,7 +1410,7 @@
      "sourceFrame": 128,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Collar Tie Series",
       "entry": "Collar Tie Left Success",
@@ -847,7 +1419,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "TIE",
-      "technique": "CollarTieUp"
+      "technique": "CollarTieUp",
+      "properties": {
+       "Series": "Collar Tie Series",
+       "Entry": "Collar Tie Left Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "TIE",
+       "Technique": "CollarTieUp",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -873,10 +1456,18 @@
    },
    "validation": {
     "mat": 1,
-    "intersect": 5
+    "intersect": 2
    },
    "retimed": false,
-   "sourceSeconds": 2.2333
+   "sourceSeconds": 2.2333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
   }
  }
 }

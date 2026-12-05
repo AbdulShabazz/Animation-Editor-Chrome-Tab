@@ -11,6 +11,7 @@ import { single, D } from '../../tools/dsl.mjs';
 import { gutTurn } from '../parterre/poses.mjs';
 import Base from '../parterre/MidGut.mjs';
 import { XT_A, XT_B, xtA, xtB, mat, kneeling } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const T = gutTurn();
 const boundary = Base.setup[Base.setup.length - 1][0];
@@ -60,7 +61,7 @@ const b47 = mat({ ...XT_B, base: [-1, -35], yaw: 182, pel: [0, 0, 46], pitch: 70
 const a52 = xtA({ base: [-25, -3], yaw: 181, pel: [0, 0, 41], pitch: 86, head: -26 }, { fL: [15, -11, 11], hL: [-80, -24, 8], hR: [-80, 20, 8] });
 const b53 = xtB({ base: [7, -25], yaw: 170, pel: [0, 0, 52], pitch: 64, fpL: -20 });
 
-export default single({
+export default liftToes(single({
   id: 'MidGutFail', name: 'Mid gut wrench, fail', side: 'R', from: 'GUT', to: 'TOP (A bottom)',
   branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
@@ -85,4 +86,4 @@ export default single({
     [68, XT_A, XT_B, { ease: 'out', reseat: true }],
   ],
   marks: [[boundary, 'Defense', 'branch'], [19, 'Lock slips', 'event'], [23, 'Break', 'event'], [36, 'Exposure', 'event'], [53, 'Control', 'event']],
-});
+}), { keep: [Base] });

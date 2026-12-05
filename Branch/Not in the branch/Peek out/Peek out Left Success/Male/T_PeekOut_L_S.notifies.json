@@ -29,11 +29,15 @@
   "Phases",
   "Windows",
   "Flow",
-  "Events"
+  "Events",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xw3452ex",
+   "id": "ntfmx9nxfz02ij",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +47,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 24,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw34c2f0",
+   "id": "ntfmx9nxfz62im",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +68,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 24,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "PeekOut"
+    "technique": "PeekOut",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "PeekOut"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw34e2f1",
+   "id": "ntfmx9nxfz82in",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -83,19 +97,26 @@
    "sourceFrame": 10,
    "sourceDurationFrames": 14,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "PeekOut"
+    "technique": "PeekOut",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "PeekOut"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw3472ey",
+   "id": "ntfmx9nxfz22ik",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.4,
@@ -105,15 +126,18 @@
    "sourceFrame": 24,
    "sourceDurationFrames": 76,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw34a2ez",
+   "id": "ntfmx9nxfz42il",
    "name": "Branch",
    "type": "notify",
    "time": 0.4,
@@ -123,16 +147,19 @@
    "sourceFrame": 24,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "PeekOut",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xw34g2f2",
+   "id": "ntfmx9nxg0c2is",
    "name": "HeadOut",
    "type": "notify",
    "time": 0.533333,
@@ -142,15 +169,102 @@
    "sourceFrame": 32,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Head out"
+    "label": "Head out",
+    "properties": {
+     "Label": "Head out"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw34i2f3",
+   "id": "ntfmx9nxfzv2io",
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.566667,
+   "duration": 0.116667,
+   "frame": 34,
+   "durationFrames": 7,
+   "sourceFrame": 34,
+   "sourceDurationFrames": 7,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.ParTerre",
+    "properties": {
+     "TagName": "Throw.Start.ParTerre"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxg002ip",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.566667,
+   "duration": 0.116667,
+   "frame": 34,
+   "durationFrames": 7,
+   "sourceFrame": 34,
+   "sourceDurationFrames": 7,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxg042iq",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.566667,
+   "duration": 0.116667,
+   "frame": 34,
+   "durationFrames": 7,
+   "sourceFrame": 34,
+   "sourceDurationFrames": 7,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxg092ir",
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 0.683333,
+   "duration": 0.516667,
+   "frame": 41,
+   "durationFrames": 31,
+   "sourceFrame": 41,
+   "sourceDurationFrames": 31,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Prone",
+    "properties": {
+     "TagName": "Landing.Prone"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nxg0f2it",
    "name": "Behind",
    "type": "notify",
    "time": 1.1,
@@ -160,15 +274,18 @@
    "sourceFrame": 66,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Behind"
+    "label": "Behind",
+    "properties": {
+     "Label": "Behind"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw34m2f4",
+   "id": "ntfmx9nxg0h2iu",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 1.566667,
@@ -178,7 +295,7 @@
    "sourceFrame": 94,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Not in the branch",
     "entry": "Peek out Left Success",
@@ -187,7 +304,18 @@
     "winnerRole": "performer",
     "next": "",
     "endsOn": "TOP",
-    "technique": "PeekOut"
+    "technique": "PeekOut",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Peek out Left Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "",
+     "EndsOn": "TOP",
+     "Technique": "PeekOut",
+     "NotifyName": "Outcome_Success"
+    }
    },
    "char": null,
    "color": "#f59e0b"

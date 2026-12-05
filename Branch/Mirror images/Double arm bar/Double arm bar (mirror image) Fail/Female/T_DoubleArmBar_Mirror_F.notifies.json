@@ -33,7 +33,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx8wkbey6h",
+   "id": "ntfmx9o6swm4j",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +43,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 28,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx8wkbf76k",
+   "id": "ntfmx9o6swt4m",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +64,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 28,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "DoubleArmBar"
+    "technique": "DoubleArmBar",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "DoubleArmBar"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx8wkbf96l",
+   "id": "ntfmx9o6swv4n",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.183333,
@@ -83,19 +93,26 @@
    "sourceFrame": 11,
    "sourceDurationFrames": 17,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "DoubleArmBar"
+    "technique": "DoubleArmBar",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "DoubleArmBar"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx8wkbf16i",
+   "id": "ntfmx9o6swo4k",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.466667,
@@ -105,15 +122,18 @@
    "sourceFrame": 28,
    "sourceDurationFrames": 58,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx8wkbf46j",
+   "id": "ntfmx9o6swr4l",
    "name": "Branch",
    "type": "notify",
    "time": 0.466667,
@@ -123,16 +143,19 @@
    "sourceFrame": 28,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "DoubleArmBar",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx8wkbfc6m",
+   "id": "ntfmx9o6swy4o",
    "name": "ArmFree",
    "type": "notify",
    "time": 0.6,
@@ -142,15 +165,18 @@
    "sourceFrame": 36,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Arm free"
+    "label": "Arm free",
+    "properties": {
+     "Label": "Arm free"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx8wkbfe6n",
+   "id": "ntfmx9o6sx04p",
    "name": "Post",
    "type": "notify",
    "time": 0.733333,
@@ -160,15 +186,18 @@
    "sourceFrame": 44,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Post"
+    "label": "Post",
+    "properties": {
+     "Label": "Post"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx8wkbfg6o",
+   "id": "ntfmx9o6sx24q",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.333333,
@@ -178,7 +207,7 @@
    "sourceFrame": 80,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Mirror images",
     "entry": "Double arm bar (mirror image) Fail",
@@ -187,7 +216,18 @@
     "winnerRole": "opponent",
     "next": "",
     "endsOn": "BROKEN",
-    "technique": "DoubleArmBar"
+    "technique": "DoubleArmBar",
+    "properties": {
+     "Series": "Mirror images",
+     "Entry": "Double arm bar (mirror image) Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "BROKEN",
+     "Technique": "DoubleArmBar",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

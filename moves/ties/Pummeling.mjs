@@ -5,9 +5,10 @@
 import { move, D, O, rot180 } from '../../tools/dsl.mjs';
 import { TA, TB } from '../../tools/poses_base.mjs';
 import { X, DX, UH_A, UH_B, OU_A, OU2_A } from './poses.mjs';
+import { tieStart } from '../_start.mjs';   // the start: the hands on the elbows let go where they are held, from rest (2026-12-04)
 
 const FEET = { fL: [-29, 12], fR: [-50, -28] };
-const LET_GO = { ...TA.hL, blendOut: 1 }, LET_GO_B = { ...TB.hL, blendOut: 1 };   // TIE's own grips (2026-12-01: per-sex offset and elbow, see TA)
+const LET_GO = { ...TA.hL, blendOut: 1, extend: false }, LET_GO_B = { ...TB.hL, blendOut: 1 };   // TIE's own grips (2026-12-01: per-sex offset and elbow, see TA)
 // stepping in from the tie: the right hand leaves the collar and dives under the arm while the right foot closes the distance
 const IN_A = X({ base: [-40, -8], pel: [0, 0, 75], pitch: 32, spine: 22, stw: 6, head: -26, hyaw: 4, eR: [0.2, -0.6, -0.8], eL: [0, 0.9, 0.2] },
   { fL: [-29, 12], fR: [-61, -27, 21], hR: [2, -12, 98], hL: [-12, 28, 106] });
@@ -42,7 +43,7 @@ const exchanged = keys => keys.map(([f, a, b, o = {}]) => [f, b ? rot180(b) : nu
 
 export default move({
   id: 'Pummeling', name: 'Pummeling', side: 'R', from: 'TIE', to: 'UNDERHOOK', failTo: 'UNDERHOOKED', actor: 'A',
-  setup: [
+  setup: tieStart([
     [0, D(TA, { hL: LET_GO }), D(TB, { hL: LET_GO_B })],     // TA / TB; the hands on the elbows let go at once
     // both let go of the collar and swim the right arm inside while stepping in: over-under, chest to chest
     [4, IN_A, null, { ease: 'in' }],
@@ -53,7 +54,7 @@ export default move({
     [11, SWIM_A, null],
     [12, null, rot180(SWIM_A)],
     [15, OU2_A, rot180(OU2_A)],
-  ],
+  ]),
   success: win,
   defense: exchanged(win),
   marks: { setup: [[8, 'Over-under'], [11, 'Swim']], success: [[19, 'Swim, elbow clamped'], [30, 'Underhook']], defense: [[19, 'B swims, elbow clamped'], [30, 'B underhook']] },

@@ -70,11 +70,46 @@
    "track": "Events"
   },
   {
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.8,
+   "duration": 0.1,
+   "track": "Cues_ThrowStart"
+  },
+  {
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.8,
+   "duration": 0.1,
+   "track": "Cues_ThrowLift"
+  },
+  {
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.8,
+   "duration": 0.1,
+   "track": "Cues_ThrowAmplitude"
+  },
+  {
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 0.9,
+   "duration": 0.6,
+   "track": "Cues_Landing"
+  },
+  {
    "name": "Back",
    "type": "notify",
    "time": 1.033333,
    "duration": 0,
    "track": "Events"
+  },
+  {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.133333,
+   "duration": 0.033333,
+   "track": "Count"
   },
   {
    "name": "Outcome_Success",
@@ -348,7 +383,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xv3mjhf",
+     "id": "ntfmx9nwjfxmz",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -358,15 +393,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv3mphi",
+     "id": "ntfmx9nwjg8n2",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -376,19 +414,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "NearsideCradleLate"
+      "technique": "NearsideCradleLate",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "NearsideCradleLate"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv3mshj",
+     "id": "ntfmx9nwjgan3",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -398,19 +443,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "NearsideCradleLate"
+      "technique": "NearsideCradleLate",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "NearsideCradleLate"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv3mlhg",
+     "id": "ntfmx9nwjg1n0",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.4,
@@ -420,15 +472,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 66,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv3mnhh",
+     "id": "ntfmx9nwjg4n1",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -438,16 +493,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "NearsideCradleLate",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xv3n9hk",
+     "id": "ntfmx9nwjh8n9",
      "name": "Lock",
      "type": "notify",
      "time": 0.666667,
@@ -457,15 +515,102 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Lock"
+      "label": "Lock",
+      "properties": {
+       "Label": "Lock"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv3nbhl",
+     "id": "ntfmx9nwjgyn5",
+     "name": "Throw.Start.ParTerre",
+     "type": "state",
+     "time": 0.8,
+     "duration": 0.1,
+     "frame": 48,
+     "durationFrames": 6,
+     "sourceFrame": 48,
+     "sourceDurationFrames": 6,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.ParTerre",
+      "properties": {
+       "TagName": "Throw.Start.ParTerre"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwjh1n6",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0.8,
+     "duration": 0.1,
+     "frame": 48,
+     "durationFrames": 6,
+     "sourceFrame": 48,
+     "sourceDurationFrames": 6,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwjh4n7",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.8,
+     "duration": 0.1,
+     "frame": 48,
+     "durationFrames": 6,
+     "sourceFrame": 48,
+     "sourceDurationFrames": 6,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwjh6n8",
+     "name": "Landing.Danger",
+     "type": "state",
+     "time": 0.9,
+     "duration": 0.6,
+     "frame": 54,
+     "durationFrames": 36,
+     "sourceFrame": 54,
+     "sourceDurationFrames": 36,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Danger",
+      "properties": {
+       "TagName": "Landing.Danger"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwjhbna",
      "name": "Back",
      "type": "notify",
      "time": 1.033333,
@@ -475,15 +620,43 @@
      "sourceFrame": 62,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Back"
+      "label": "Back",
+      "properties": {
+       "Label": "Back"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv3ndhm",
+     "id": "ntfmx9nwjgun4",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.133333,
+     "duration": 0.033333,
+     "frame": 68,
+     "durationFrames": 2,
+     "sourceFrame": 68,
+     "sourceDurationFrames": 2,
+     "track": "Count",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false,
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "B",
+       "Scored": false
+      }
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx9nwjhdnb",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.4,
@@ -493,7 +666,7 @@
      "sourceFrame": 84,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Pin Series",
       "entry": "Near Cradle Success",
@@ -502,7 +675,18 @@
       "winnerRole": "performer",
       "next": "Near Cradle Near Fall 2 Points",
       "endsOn": "CRADLE",
-      "technique": "NearsideCradleLate"
+      "technique": "NearsideCradleLate",
+      "properties": {
+       "Series": "Pin Series",
+       "Entry": "Near Cradle Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Near Cradle Near Fall 2 Points",
+       "EndsOn": "CRADLE",
+       "Technique": "NearsideCradleLate",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -527,11 +711,19 @@
     }
    },
    "validation": {
-    "intersect": 11,
-    "mat": 14
+    "intersect": 12,
+    "mat": 16
    },
    "retimed": false,
-   "sourceSeconds": 1.5
+   "sourceSeconds": 1.5,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "ends in a hold on the legs: not in Greco-Roman"
+   }
   },
   "Male": {
    "files": {
@@ -796,7 +988,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xv6ewix",
+     "id": "ntfmx9nwmu7li",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -806,15 +998,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv6f7j0",
+     "id": "ntfmx9nwmuhll",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -824,19 +1019,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "NearsideCradleLate"
+      "technique": "NearsideCradleLate",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "NearsideCradleLate"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv6fbj1",
+     "id": "ntfmx9nwmuklm",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -846,19 +1048,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "NearsideCradleLate"
+      "technique": "NearsideCradleLate",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "NearsideCradleLate"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv6eziy",
+     "id": "ntfmx9nwmualj",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.4,
@@ -868,15 +1077,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 66,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv6f3iz",
+     "id": "ntfmx9nwmuelk",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -886,16 +1098,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "NearsideCradleLate",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xv6ggj2",
+     "id": "ntfmx9nwmvlls",
      "name": "Lock",
      "type": "notify",
      "time": 0.666667,
@@ -905,15 +1120,102 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Lock"
+      "label": "Lock",
+      "properties": {
+       "Label": "Lock"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv6gkj3",
+     "id": "ntfmx9nwmv9lo",
+     "name": "Throw.Start.ParTerre",
+     "type": "state",
+     "time": 0.8,
+     "duration": 0.1,
+     "frame": 48,
+     "durationFrames": 6,
+     "sourceFrame": 48,
+     "sourceDurationFrames": 6,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.ParTerre",
+      "properties": {
+       "TagName": "Throw.Start.ParTerre"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwmvdlp",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0.8,
+     "duration": 0.1,
+     "frame": 48,
+     "durationFrames": 6,
+     "sourceFrame": 48,
+     "sourceDurationFrames": 6,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwmvflq",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.8,
+     "duration": 0.1,
+     "frame": 48,
+     "durationFrames": 6,
+     "sourceFrame": 48,
+     "sourceDurationFrames": 6,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwmvilr",
+     "name": "Landing.Danger",
+     "type": "state",
+     "time": 0.9,
+     "duration": 0.6,
+     "frame": 54,
+     "durationFrames": 36,
+     "sourceFrame": 54,
+     "sourceDurationFrames": 36,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Danger",
+      "properties": {
+       "TagName": "Landing.Danger"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwmvolt",
      "name": "Back",
      "type": "notify",
      "time": 1.033333,
@@ -923,15 +1225,43 @@
      "sourceFrame": 62,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Back"
+      "label": "Back",
+      "properties": {
+       "Label": "Back"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv6goj4",
+     "id": "ntfmx9nwmv5ln",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.116667,
+     "duration": 0.383333,
+     "frame": 67,
+     "durationFrames": 23,
+     "sourceFrame": 67,
+     "sourceDurationFrames": 23,
+     "track": "Count",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "scored": false,
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "B",
+       "Scored": false
+      }
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx9nwmvslu",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.4,
@@ -941,7 +1271,7 @@
      "sourceFrame": 84,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Pin Series",
       "entry": "Near Cradle Success",
@@ -950,7 +1280,18 @@
       "winnerRole": "performer",
       "next": "Near Cradle Near Fall 2 Points",
       "endsOn": "CRADLE",
-      "technique": "NearsideCradleLate"
+      "technique": "NearsideCradleLate",
+      "properties": {
+       "Series": "Pin Series",
+       "Entry": "Near Cradle Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Near Cradle Near Fall 2 Points",
+       "EndsOn": "CRADLE",
+       "Technique": "NearsideCradleLate",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -980,7 +1321,15 @@
     "contact": 1
    },
    "retimed": false,
-   "sourceSeconds": 1.5
+   "sourceSeconds": 1.5,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "ends in a hold on the legs: not in Greco-Roman"
+   }
   }
  }
 }

@@ -6,6 +6,7 @@
 // no extra settle of B before par terre).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { PT_A, PT_B, GUT_A, GUT_B, LOCK_L, SIDE, TOPREL, relMix, ride, gutTurn, LEGS_BACK, LEGS_DRIVE } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const T = gutTurn();
 const HIP_L = PT_A.hL, HIP_R = PT_A.hR;
@@ -22,7 +23,7 @@ const B_FIGHT = D(T.set[1], { pel: [0, 0, 16.5], twist: 5, spine: -4, stw: -10, 
 const B_PEEL = D(B_FIGHT, { base: [22, 2], pel: [0, 0, 14.5], twist: -6, spine: -10, stw: -6, head: -20, hyaw: -30, eR: [-0.4, -1, 0.3], fL: [-64, 46, 12] });
 const B_FREE = D(PT_B, { base: [22, 1], twist: -2, spine: -10, head: -26, hyaw: -10, hL: [76, 20, 8], hR: [70, -26, 8], fL: [-68, 34, 12], fR: [-70, -24, 12] });
 
-export default move({
+export default liftToes(move({
   id: 'GutWrench', name: 'Gut wrench', side: 'R', from: 'PARTERRE', to: 'GUT', failTo: 'PARTERRE', actor: 'A',
   share: { frame: 18, mode: 'avg' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -58,4 +59,4 @@ export default move({
     [37, PT_A, PT_B, { ease: 'out' }],
   ],
   marks: { setup: [[11, 'Lock']], success: [[20, 'Load'], [29, 'Exposure'], [41, 'Mat']], defense: [[19, 'Hand fight'], [24, 'Wrist peeled']] },
-});
+}));

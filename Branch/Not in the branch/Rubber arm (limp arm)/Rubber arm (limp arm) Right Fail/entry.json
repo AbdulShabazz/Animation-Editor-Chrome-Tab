@@ -238,7 +238,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvukv2ev",
+     "id": "ntfmx9nx7aa2q1",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -248,15 +248,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvul12ey",
+     "id": "ntfmx9nx7ag2q4",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -266,19 +269,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "RubberArm"
+      "technique": "RubberArm",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "RubberArm"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvul32ez",
+     "id": "ntfmx9nx7ai2q5",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -288,19 +298,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 16,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "RubberArm"
+      "technique": "RubberArm",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "RubberArm"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvukx2ew",
+     "id": "ntfmx9nx7ac2q2",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.433333,
@@ -310,15 +327,18 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 60,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvukz2ex",
+     "id": "ntfmx9nx7ae2q3",
      "name": "Branch",
      "type": "notify",
      "time": 0.433333,
@@ -328,16 +348,19 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "RubberArm",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvul52f0",
+     "id": "ntfmx9nx7ak2q6",
      "name": "WhizzerRePummelled",
      "type": "notify",
      "time": 0.533333,
@@ -347,15 +370,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Whizzer re-pummelled"
+      "label": "Whizzer re-pummelled",
+      "properties": {
+       "Label": "Whizzer re-pummelled"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvul62f1",
+     "id": "ntfmx9nx7am2q7",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.333333,
@@ -365,7 +391,7 @@
      "sourceFrame": 80,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Rubber arm (limp arm) Right Fail",
@@ -374,7 +400,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "NEUTRAL",
-      "technique": "RubberArm"
+      "technique": "RubberArm",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Rubber arm (limp arm) Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "NEUTRAL",
+       "Technique": "RubberArm",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -399,11 +436,19 @@
     }
    },
    "validation": {
-    "mat": 5,
+    "mat": 3,
     "intersect": 1
    },
    "retimed": false,
-   "sourceSeconds": 1.4333
+   "sourceSeconds": 1.4333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   }
   },
   "Male": {
    "files": {
@@ -565,7 +610,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw3m22fq",
+     "id": "ntfmx9nxgmj2jz",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -575,15 +620,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw3mb2ft",
+     "id": "ntfmx9nxgmq2k2",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -593,19 +641,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "RubberArm"
+      "technique": "RubberArm",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "RubberArm"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw3mf2fu",
+     "id": "ntfmx9nxgms2k3",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -615,19 +670,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 16,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "RubberArm"
+      "technique": "RubberArm",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "RubberArm"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw3m62fr",
+     "id": "ntfmx9nxgmm2k0",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.433333,
@@ -637,15 +699,18 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 60,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw3m92fs",
+     "id": "ntfmx9nxgmo2k1",
      "name": "Branch",
      "type": "notify",
      "time": 0.433333,
@@ -655,16 +720,19 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "RubberArm",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw3mi2fv",
+     "id": "ntfmx9nxgmu2k4",
      "name": "WhizzerRePummelled",
      "type": "notify",
      "time": 0.533333,
@@ -674,15 +742,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Whizzer re-pummelled"
+      "label": "Whizzer re-pummelled",
+      "properties": {
+       "Label": "Whizzer re-pummelled"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw3mm2fw",
+     "id": "ntfmx9nxgmw2k5",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.333333,
@@ -692,7 +763,7 @@
      "sourceFrame": 80,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Rubber arm (limp arm) Right Fail",
@@ -701,7 +772,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "NEUTRAL",
-      "technique": "RubberArm"
+      "technique": "RubberArm",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Rubber arm (limp arm) Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "NEUTRAL",
+       "Technique": "RubberArm",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -726,10 +808,19 @@
     }
    },
    "validation": {
-    "mat": 6
+    "mat": 5,
+    "intersect": 1
    },
    "retimed": false,
-   "sourceSeconds": 1.4333
+   "sourceSeconds": 1.4333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   }
   }
  }
 }

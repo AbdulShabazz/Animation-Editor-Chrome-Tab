@@ -492,7 +492,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvukm22y",
+     "id": "ntfmx9nx75u2qg",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -502,15 +502,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvukx231",
+     "id": "ntfmx9nx7612qj",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -520,19 +523,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "RubberArm"
+      "technique": "RubberArm",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "RubberArm"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvul0232",
+     "id": "ntfmx9nx7632qk",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -542,19 +552,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 16,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "RubberArm"
+      "technique": "RubberArm",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "RubberArm"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvukq22z",
+     "id": "ntfmx9nx75w2qh",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.433333,
@@ -564,15 +581,18 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 60,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvuku230",
+     "id": "ntfmx9nx75z2qi",
      "name": "Branch",
      "type": "notify",
      "time": 0.433333,
@@ -582,16 +602,19 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "RubberArm",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvul4233",
+     "id": "ntfmx9nx7662ql",
      "name": "ArmOut",
      "type": "notify",
      "time": 0.566667,
@@ -601,15 +624,18 @@
      "sourceFrame": 34,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Arm out"
+      "label": "Arm out",
+      "properties": {
+       "Label": "Arm out"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvul8234",
+     "id": "ntfmx9nx7682qm",
      "name": "HandsLocked",
      "type": "notify",
      "time": 1.066667,
@@ -619,15 +645,18 @@
      "sourceFrame": 64,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hands locked"
+      "label": "Hands locked",
+      "properties": {
+       "Label": "Hands locked"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvulb235",
+     "id": "ntfmx9nx76a2qn",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.333333,
@@ -637,7 +666,7 @@
      "sourceFrame": 80,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Rubber arm (limp arm) Left Success",
@@ -646,7 +675,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "REAR",
-      "technique": "RubberArm"
+      "technique": "RubberArm",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Rubber arm (limp arm) Left Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "REAR",
+       "Technique": "RubberArm",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -675,7 +715,15 @@
     "intersect": 8
    },
    "retimed": false,
-   "sourceSeconds": 1.4333
+   "sourceSeconds": 1.4333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   }
   },
   "Male": {
    "files": {
@@ -1084,7 +1132,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw3fn29y",
+     "id": "ntfmx9nxg822jk",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -1094,15 +1142,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw3fx2a1",
+     "id": "ntfmx9nxg882jn",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -1112,19 +1163,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "RubberArm"
+      "technique": "RubberArm",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "RubberArm"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw3g12a2",
+     "id": "ntfmx9nxg8a2jo",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -1134,19 +1192,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 16,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "RubberArm"
+      "technique": "RubberArm",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "RubberArm"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw3fr29z",
+     "id": "ntfmx9nxg842jl",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.433333,
@@ -1156,15 +1221,18 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 60,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw3fu2a0",
+     "id": "ntfmx9nxg862jm",
      "name": "Branch",
      "type": "notify",
      "time": 0.433333,
@@ -1174,16 +1242,19 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "RubberArm",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw3g42a3",
+     "id": "ntfmx9nxg8c2jp",
      "name": "ArmOut",
      "type": "notify",
      "time": 0.566667,
@@ -1193,15 +1264,18 @@
      "sourceFrame": 34,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Arm out"
+      "label": "Arm out",
+      "properties": {
+       "Label": "Arm out"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw3g82a4",
+     "id": "ntfmx9nxg8e2jq",
      "name": "HandsLocked",
      "type": "notify",
      "time": 1.066667,
@@ -1211,15 +1285,18 @@
      "sourceFrame": 64,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hands locked"
+      "label": "Hands locked",
+      "properties": {
+       "Label": "Hands locked"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw3gc2a5",
+     "id": "ntfmx9nxg8g2jr",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.333333,
@@ -1229,7 +1306,7 @@
      "sourceFrame": 80,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Rubber arm (limp arm) Left Success",
@@ -1238,7 +1315,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "REAR",
-      "technique": "RubberArm"
+      "technique": "RubberArm",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Rubber arm (limp arm) Left Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "REAR",
+       "Technique": "RubberArm",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1264,10 +1352,18 @@
    },
    "validation": {
     "mat": 2,
-    "intersect": 6
+    "intersect": 7
    },
    "retimed": false,
-   "sourceSeconds": 1.4333
+   "sourceSeconds": 1.4333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   }
   }
  }
 }

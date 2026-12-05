@@ -49,6 +49,27 @@
    "track": "Windows"
   },
   {
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.35,
+   "duration": 0.55,
+   "track": "Cues_ThrowStart"
+  },
+  {
+   "name": "Throw.Lift.Partial",
+   "type": "state",
+   "time": 0.35,
+   "duration": 0.333333,
+   "track": "Cues_ThrowLift"
+  },
+  {
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.35,
+   "duration": 0.55,
+   "track": "Cues_ThrowAmplitude"
+  },
+  {
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.466667,
@@ -75,6 +96,13 @@
    "time": 0.8,
    "duration": 0,
    "track": "Events"
+  },
+  {
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 0.9,
+   "duration": 0.3,
+   "track": "Cues_Landing"
   },
   {
    "name": "Outcome_Fail",
@@ -268,7 +296,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvtlt2gx",
+     "id": "ntfmx9nx6gl2n4",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -278,15 +306,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 28,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvtlz2h0",
+     "id": "ntfmx9nx6gs2n7",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -296,19 +327,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 28,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "HighLegBack"
+      "technique": "HighLegBack",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HighLegBack"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvtm12h1",
+     "id": "ntfmx9nx6gu2n8",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.183333,
@@ -318,19 +356,89 @@
      "sourceFrame": 11,
      "sourceDurationFrames": 17,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "HighLegBack"
+      "technique": "HighLegBack",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HighLegBack"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvtlv2gy",
+     "id": "ntfmx9nx6h42n9",
+     "name": "Throw.Start.ParTerre",
+     "type": "state",
+     "time": 0.35,
+     "duration": 0.55,
+     "frame": 21,
+     "durationFrames": 33,
+     "sourceFrame": 21,
+     "sourceDurationFrames": 33,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.ParTerre",
+      "properties": {
+       "TagName": "Throw.Start.ParTerre"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx6h72na",
+     "name": "Throw.Lift.Partial",
+     "type": "state",
+     "time": 0.35,
+     "duration": 0.333333,
+     "frame": 21,
+     "durationFrames": 20,
+     "sourceFrame": 21,
+     "sourceDurationFrames": 20,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.Partial",
+      "properties": {
+       "TagName": "Throw.Lift.Partial"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx6ha2nb",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.35,
+     "duration": 0.55,
+     "frame": 21,
+     "durationFrames": 33,
+     "sourceFrame": 21,
+     "sourceDurationFrames": 33,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx6gn2n5",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.466667,
@@ -340,15 +448,18 @@
      "sourceFrame": 28,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvtlx2gz",
+     "id": "ntfmx9nx6gq2n6",
      "name": "Branch",
      "type": "notify",
      "time": 0.466667,
@@ -358,16 +469,19 @@
      "sourceFrame": 28,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "HighLegBack",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvtm42h2",
+     "id": "ntfmx9nx6he2nd",
      "name": "AnkleLifted",
      "type": "notify",
      "time": 0.566667,
@@ -377,15 +491,18 @@
      "sourceFrame": 34,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Ankle lifted"
+      "label": "Ankle lifted",
+      "properties": {
+       "Label": "Ankle lifted"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvtm62h3",
+     "id": "ntfmx9nx6hg2ne",
      "name": "BrokenDown",
      "type": "notify",
      "time": 0.8,
@@ -395,15 +512,39 @@
      "sourceFrame": 48,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Broken down"
+      "label": "Broken down",
+      "properties": {
+       "Label": "Broken down"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvtm92h4",
+     "id": "ntfmx9nx6hc2nc",
+     "name": "Landing.Prone",
+     "type": "state",
+     "time": 0.9,
+     "duration": 0.3,
+     "frame": 54,
+     "durationFrames": 18,
+     "sourceFrame": 54,
+     "sourceDurationFrames": 18,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Prone",
+      "properties": {
+       "TagName": "Landing.Prone"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx6hh2nf",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.1,
@@ -413,7 +554,7 @@
      "sourceFrame": 66,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "High leg back Right Fail",
@@ -422,7 +563,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "BROKEN (A bottom)",
-      "technique": "HighLegBack"
+      "technique": "HighLegBack",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "High leg back Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "BROKEN (A bottom)",
+       "Technique": "HighLegBack",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -447,11 +599,91 @@
     }
    },
    "validation": {
-    "intersect": 5,
-    "mat": 13
+    "intersect": 4,
+    "mat": 14
    },
    "retimed": false,
-   "sourceSeconds": 1.2
+   "sourceSeconds": 1.2,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "answers a hold on the ankle: not in Greco-Roman"
+   },
+   "response": {
+    "class": "escape",
+    "also": [],
+    "route": "tripod, kick the held leg back through the grip, turn and face",
+    "posture": "Base",
+    "supports": [
+     "HandL",
+     "HandR",
+     "FootR"
+    ],
+    "free": [
+     "LegL",
+     "HipL",
+     "HipR"
+    ],
+    "side": "In",
+    "opponentSide": "L",
+    "hold": {
+     "compatible": [
+      "Waist"
+     ],
+     "requires": [
+      "the ankle held from behind"
+     ],
+     "clears": [
+      "Waist"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "TOP (A bottom)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "BROKEN (A bottom)",
+     "posture": "BellyDown",
+     "onTop": "B",
+     "holdCleared": false,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "lowerarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "clip"
+    }
+   }
   },
   "Male": {
    "files": {
@@ -636,7 +868,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw2sd2bq",
+     "id": "ntfmx9nxfoz2hk",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -646,15 +878,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 28,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw2si2bt",
+     "id": "ntfmx9nxfp52hn",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -664,19 +899,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 28,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "HighLegBack"
+      "technique": "HighLegBack",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HighLegBack"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw2sk2bu",
+     "id": "ntfmx9nxfp72ho",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.183333,
@@ -686,19 +928,89 @@
      "sourceFrame": 11,
      "sourceDurationFrames": 17,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "HighLegBack"
+      "technique": "HighLegBack",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HighLegBack"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw2sf2br",
+     "id": "ntfmx9nxfpk2hp",
+     "name": "Throw.Start.ParTerre",
+     "type": "state",
+     "time": 0.383333,
+     "duration": 0.516667,
+     "frame": 23,
+     "durationFrames": 31,
+     "sourceFrame": 23,
+     "sourceDurationFrames": 31,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.ParTerre",
+      "properties": {
+       "TagName": "Throw.Start.ParTerre"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxfpn2hq",
+     "name": "Throw.Lift.Partial",
+     "type": "state",
+     "time": 0.383333,
+     "duration": 0.3,
+     "frame": 23,
+     "durationFrames": 18,
+     "sourceFrame": 23,
+     "sourceDurationFrames": 18,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.Partial",
+      "properties": {
+       "TagName": "Throw.Lift.Partial"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxfpq2hr",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.383333,
+     "duration": 0.516667,
+     "frame": 23,
+     "durationFrames": 31,
+     "sourceFrame": 23,
+     "sourceDurationFrames": 31,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxfp12hl",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.466667,
@@ -708,15 +1020,18 @@
      "sourceFrame": 28,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw2sg2bs",
+     "id": "ntfmx9nxfp32hm",
      "name": "Branch",
      "type": "notify",
      "time": 0.466667,
@@ -726,16 +1041,19 @@
      "sourceFrame": 28,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "HighLegBack",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw2sl2bv",
+     "id": "ntfmx9nxfpx2ht",
      "name": "AnkleLifted",
      "type": "notify",
      "time": 0.566667,
@@ -745,15 +1063,18 @@
      "sourceFrame": 34,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Ankle lifted"
+      "label": "Ankle lifted",
+      "properties": {
+       "Label": "Ankle lifted"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw2sn2bw",
+     "id": "ntfmx9nxfq02hu",
      "name": "BrokenDown",
      "type": "notify",
      "time": 0.8,
@@ -763,15 +1084,39 @@
      "sourceFrame": 48,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Broken down"
+      "label": "Broken down",
+      "properties": {
+       "Label": "Broken down"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw2sp2bx",
+     "id": "ntfmx9nxfpu2hs",
+     "name": "Landing.Prone",
+     "type": "state",
+     "time": 0.9,
+     "duration": 0.3,
+     "frame": 54,
+     "durationFrames": 18,
+     "sourceFrame": 54,
+     "sourceDurationFrames": 18,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Prone",
+      "properties": {
+       "TagName": "Landing.Prone"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxfq32hv",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.1,
@@ -781,7 +1126,7 @@
      "sourceFrame": 66,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "High leg back Right Fail",
@@ -790,7 +1135,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "BROKEN (A bottom)",
-      "technique": "HighLegBack"
+      "technique": "HighLegBack",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "High leg back Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "BROKEN (A bottom)",
+       "Technique": "HighLegBack",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -815,11 +1171,91 @@
     }
    },
    "validation": {
-    "intersect": 4,
-    "mat": 15
+    "intersect": 3,
+    "mat": 16
    },
    "retimed": false,
-   "sourceSeconds": 1.2
+   "sourceSeconds": 1.2,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "answers a hold on the ankle: not in Greco-Roman"
+   },
+   "response": {
+    "class": "escape",
+    "also": [],
+    "route": "tripod, kick the held leg back through the grip, turn and face",
+    "posture": "Base",
+    "supports": [
+     "HandL",
+     "HandR",
+     "FootR"
+    ],
+    "free": [
+     "LegL",
+     "HipL",
+     "HipR"
+    ],
+    "side": "In",
+    "opponentSide": "L",
+    "hold": {
+     "compatible": [
+      "Waist"
+     ],
+     "requires": [
+      "the ankle held from behind"
+     ],
+     "clears": [
+      "Waist"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "TOP (A bottom)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "BROKEN (A bottom)",
+     "posture": "BellyDown",
+     "onTop": "B",
+     "holdCleared": false,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "lowerarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "clip"
+    }
+   }
   }
  }
 }

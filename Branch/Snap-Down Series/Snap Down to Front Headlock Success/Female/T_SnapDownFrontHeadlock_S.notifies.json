@@ -28,12 +28,16 @@
  "tracks": [
   "Phases",
   "Windows",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
   "Events",
-  "Flow"
+  "Flow",
+  "Cues_Landing"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvopf21n",
+   "id": "ntfmx9nx22d2c8",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +47,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 28,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvopm21q",
+   "id": "ntfmx9nx22l2cb",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +68,89 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 28,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "SnapDownFrontHeadlock"
+    "technique": "SnapDownFrontHeadlock",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SnapDownFrontHeadlock"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvopp21r",
+   "id": "ntfmx9nx2342cd",
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0,
+   "duration": 0.616667,
+   "frame": 0,
+   "durationFrames": 37,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 37,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.Standing",
+    "properties": {
+     "TagName": "Throw.Start.Standing"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx2372ce",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0,
+   "duration": 0.616667,
+   "frame": 0,
+   "durationFrames": 37,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 37,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx23a2cf",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0,
+   "duration": 0.616667,
+   "frame": 0,
+   "durationFrames": 37,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 37,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx22n2cc",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.183333,
@@ -83,19 +160,26 @@
    "sourceFrame": 11,
    "sourceDurationFrames": 17,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "SnapDownFrontHeadlock"
+    "technique": "SnapDownFrontHeadlock",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SnapDownFrontHeadlock"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvopr21s",
+   "id": "ntfmx9nx23e2ch",
    "name": "BStepsIn",
    "type": "notify",
    "time": 0.333333,
@@ -105,15 +189,18 @@
    "sourceFrame": 20,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "B steps in"
+    "label": "B steps in",
+    "properties": {
+     "Label": "B steps in"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvopi21o",
+   "id": "ntfmx9nx22g2c9",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.466667,
@@ -123,15 +210,18 @@
    "sourceFrame": 28,
    "sourceDurationFrames": 48,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvopk21p",
+   "id": "ntfmx9nx22i2ca",
    "name": "Branch",
    "type": "notify",
    "time": 0.466667,
@@ -141,16 +231,19 @@
    "sourceFrame": 28,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "SnapDownFrontHeadlock",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvopt21t",
+   "id": "ntfmx9nx23h2ci",
    "name": "Snap",
    "type": "notify",
    "time": 0.566667,
@@ -160,15 +253,39 @@
    "sourceFrame": 34,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Snap"
+    "label": "Snap",
+    "properties": {
+     "Label": "Snap"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvopv21u",
+   "id": "ntfmx9nx23c2cg",
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 0.616667,
+   "duration": 0.516667,
+   "frame": 37,
+   "durationFrames": 31,
+   "sourceFrame": 37,
+   "sourceDurationFrames": 31,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Prone",
+    "properties": {
+     "TagName": "Landing.Prone"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx23j2cj",
    "name": "HandsOnTheMat",
    "type": "notify",
    "time": 0.7,
@@ -178,15 +295,18 @@
    "sourceFrame": 42,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Hands on the mat"
+    "label": "Hands on the mat",
+    "properties": {
+     "Label": "Hands on the mat"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvopx21v",
+   "id": "ntfmx9nx23l2ck",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 1.166667,
@@ -196,7 +316,7 @@
    "sourceFrame": 70,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Snap-Down Series",
     "entry": "Snap Down to Front Headlock Success",
@@ -205,7 +325,18 @@
     "winnerRole": "performer",
     "next": "",
     "endsOn": "FRONTHEAD",
-    "technique": "SnapDownFrontHeadlock"
+    "technique": "SnapDownFrontHeadlock",
+    "properties": {
+     "Series": "Snap-Down Series",
+     "Entry": "Snap Down to Front Headlock Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "",
+     "EndsOn": "FRONTHEAD",
+     "Technique": "SnapDownFrontHeadlock",
+     "NotifyName": "Outcome_Success"
+    }
    },
    "char": null,
    "color": "#f59e0b"

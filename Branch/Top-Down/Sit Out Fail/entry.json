@@ -317,7 +317,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvbmf12p",
+     "id": "ntfmx9nwqu91bp",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -327,15 +327,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvbmo12s",
+     "id": "ntfmx9nwquf1bs",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -345,19 +348,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "SitOutTurn"
+      "technique": "SitOutTurn",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "SitOutTurn"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvbmq12t",
+     "id": "ntfmx9nwquh1bt",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -367,19 +377,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "SitOutTurn"
+      "technique": "SitOutTurn",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "SitOutTurn"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvbmi12q",
+     "id": "ntfmx9nwqub1bq",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -389,15 +406,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 52,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvbml12r",
+     "id": "ntfmx9nwqud1br",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -407,16 +427,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "SitOutTurn",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvbms12u",
+     "id": "ntfmx9nwqui1bu",
      "name": "ArmChopped",
      "type": "notify",
      "time": 0.533333,
@@ -426,15 +449,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Arm chopped"
+      "label": "Arm chopped",
+      "properties": {
+       "Label": "Arm chopped"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvbmw12v",
+     "id": "ntfmx9nwqul1bv",
      "name": "DraggedBack",
      "type": "notify",
      "time": 0.733333,
@@ -444,15 +470,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Dragged back"
+      "label": "Dragged back",
+      "properties": {
+       "Label": "Dragged back"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvbmz12w",
+     "id": "ntfmx9nwqum1bw",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.166667,
@@ -462,7 +491,7 @@
      "sourceFrame": 70,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Top / Down",
       "entry": "Sit Out Fail",
@@ -471,7 +500,18 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "TOP (A bottom)",
-      "technique": "SitOutTurn"
+      "technique": "SitOutTurn",
+      "properties": {
+       "Series": "Top / Down",
+       "Entry": "Sit Out Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Top / Down",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "SitOutTurn",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -497,10 +537,97 @@
    },
    "validation": {
     "intersect": 4,
-    "mat": 7
+    "mat": 8
    },
    "retimed": false,
-   "sourceSeconds": 1.2667
+   "sourceSeconds": 1.2667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   },
+   "response": {
+    "class": "sitout",
+    "also": [
+     "turnin",
+     "escape"
+    ],
+    "route": "sit out, strip the hands, turn in and come up facing",
+    "posture": "Base",
+    "supports": [
+     "HandL",
+     "HandR",
+     "FootL",
+     "FootR"
+    ],
+    "free": [
+     "ArmR",
+     "LegL",
+     "LegR",
+     "HipL",
+     "HipR",
+     "ShoulderR"
+    ],
+    "side": "In",
+    "opponentSide": "L",
+    "hold": {
+     "compatible": [
+      "Waist"
+     ],
+     "requires": [],
+     "clears": [
+      "Waist"
+     ],
+     "blockedBy": [
+      "LegRide"
+     ]
+    },
+    "start": {
+     "position": "TOP (A bottom)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "TOP (A bottom)",
+     "posture": "Base",
+     "onTop": "B",
+     "holdCleared": false,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   },
   "Male": {
    "files": {
@@ -734,7 +861,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvhnd10z",
+     "id": "ntfmx9nww7q182",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -744,15 +871,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvhnj112",
+     "id": "ntfmx9nww7x185",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -762,19 +892,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "SitOutTurn"
+      "technique": "SitOutTurn",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "SitOutTurn"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvhnm113",
+     "id": "ntfmx9nww7z186",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -784,19 +921,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "SitOutTurn"
+      "technique": "SitOutTurn",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "SitOutTurn"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvhnf110",
+     "id": "ntfmx9nww7u183",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -806,15 +950,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 52,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvhnh111",
+     "id": "ntfmx9nww7w184",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -824,16 +971,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "SitOutTurn",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvhno114",
+     "id": "ntfmx9nww81187",
      "name": "ArmChopped",
      "type": "notify",
      "time": 0.533333,
@@ -843,15 +993,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Arm chopped"
+      "label": "Arm chopped",
+      "properties": {
+       "Label": "Arm chopped"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvhnq115",
+     "id": "ntfmx9nww84188",
      "name": "DraggedBack",
      "type": "notify",
      "time": 0.733333,
@@ -861,15 +1014,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Dragged back"
+      "label": "Dragged back",
+      "properties": {
+       "Label": "Dragged back"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvhns116",
+     "id": "ntfmx9nww88189",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.166667,
@@ -879,7 +1035,7 @@
      "sourceFrame": 70,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Top / Down",
       "entry": "Sit Out Fail",
@@ -888,7 +1044,18 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "TOP (A bottom)",
-      "technique": "SitOutTurn"
+      "technique": "SitOutTurn",
+      "properties": {
+       "Series": "Top / Down",
+       "Entry": "Sit Out Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Top / Down",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "SitOutTurn",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -917,7 +1084,94 @@
     "mat": 8
    },
    "retimed": false,
-   "sourceSeconds": 1.2667
+   "sourceSeconds": 1.2667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   },
+   "response": {
+    "class": "sitout",
+    "also": [
+     "turnin",
+     "escape"
+    ],
+    "route": "sit out, strip the hands, turn in and come up facing",
+    "posture": "Base",
+    "supports": [
+     "HandL",
+     "HandR",
+     "FootL",
+     "FootR"
+    ],
+    "free": [
+     "ArmR",
+     "LegL",
+     "LegR",
+     "HipL",
+     "HipR",
+     "ShoulderR"
+    ],
+    "side": "In",
+    "opponentSide": "L",
+    "hold": {
+     "compatible": [
+      "Waist"
+     ],
+     "requires": [],
+     "clears": [
+      "Waist"
+     ],
+     "blockedBy": [
+      "LegRide"
+     ]
+    },
+    "start": {
+     "position": "TOP (A bottom)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "TOP (A bottom)",
+     "posture": "Base",
+     "onTop": "B",
+     "holdCleared": false,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   }
  }
 }

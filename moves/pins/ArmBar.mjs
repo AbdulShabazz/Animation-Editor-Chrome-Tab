@@ -30,6 +30,7 @@ const B0 = D(KB, { twist: 8, pel: [0, 0, 15], head: -24, hyaw: 20, hL: [40, 27, 
 
 export default move({
   id: 'ArmBar', name: 'Arm bar', side: 'R', from: 'BROKEN', to: 'ARMBAR_NEAR', failTo: 'BROKEN', actor: 'A',
+  start: { B: false },   // (start, 2026-12-04) B keeps the written start: eased, the heels' 5 cm spread on frames 1-3 counts as a step on the female rig
   setup: [
     [0, KA, KB],
     // A's left hand slips outside and under the near elbow; the weight moves up over the shoulders

@@ -33,7 +33,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx7xw2il27n",
+   "id": "ntfmx9nxfbs2i0",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +43,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 26,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw2ir27q",
+   "id": "ntfmx9nxfby2i3",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +64,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 26,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "ArmWhizzer"
+    "technique": "ArmWhizzer",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "ArmWhizzer"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw2it27r",
+   "id": "ntfmx9nxfc02i4",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -83,19 +93,26 @@
    "sourceFrame": 10,
    "sourceDurationFrames": 16,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "ArmWhizzer"
+    "technique": "ArmWhizzer",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "ArmWhizzer"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw2in27o",
+   "id": "ntfmx9nxfbu2i1",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.433333,
@@ -105,15 +122,18 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 44,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw2ip27p",
+   "id": "ntfmx9nxfbw2i2",
    "name": "Branch",
    "type": "notify",
    "time": 0.433333,
@@ -123,16 +143,19 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "ArmWhizzer",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xw2iu27s",
+   "id": "ntfmx9nxfc22i5",
    "name": "LimpArm",
    "type": "notify",
    "time": 0.533333,
@@ -142,15 +165,18 @@
    "sourceFrame": 32,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Limp arm"
+    "label": "Limp arm",
+    "properties": {
+     "Label": "Limp arm"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw2iw27t",
+   "id": "ntfmx9nxfc42i6",
    "name": "WhizzerLost",
    "type": "notify",
    "time": 0.6,
@@ -160,15 +186,18 @@
    "sourceFrame": 36,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Whizzer lost"
+    "label": "Whizzer lost",
+    "properties": {
+     "Label": "Whizzer lost"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw2iy27u",
+   "id": "ntfmx9nxfc52i7",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.066667,
@@ -178,7 +207,7 @@
    "sourceFrame": 64,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Not in the branch",
     "entry": "Arm whizzer Right Fail",
@@ -187,7 +216,18 @@
     "winnerRole": "opponent",
     "next": "",
     "endsOn": "SINGLE (A held)",
-    "technique": "ArmWhizzer"
+    "technique": "ArmWhizzer",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Arm whizzer Right Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "SINGLE (A held)",
+     "Technique": "ArmWhizzer",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

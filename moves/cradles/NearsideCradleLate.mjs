@@ -13,6 +13,7 @@ import Base from './NearsideCradle.mjs';
 import { mat } from '../throws/poses.mjs';
 import { sitRollB, tailKeys, tailMarks } from './_late.mjs';
 import { calmTail } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [S16, A16, B16] = Base.success[0];                   // the first key of the follow-through, shared by the Fail
 const NECK = O('neck_01', [-2, 2, 6], { name: 'Left arm over the neck' });           // the grip of NearsideCradle (same run)
@@ -35,7 +36,7 @@ const A26 = mat({ base: [-6, 8], yaw: -120, pel: [0, 0, 74], pitch: 100, twist: 
   hR: O('pelvis', [0, 0, 16], { name: 'Right hand pushes off the hip' }), fpL: -20, fpR: -20, kL: [0, 0.6, 0.8], kR: [0, 0.2, 1] },
   { hL: [2, -10, 44], fL: [8, 40, 58, -120], fR: [-6, 30, 62, -120] });
 
-export default move({
+export default liftToes(move({
   ...Base,
   id: 'NearsideCradleLate', name: 'Near-side cradle, locked late', failTo: 'TOP (A bottom)',
   defense: [
@@ -49,4 +50,4 @@ export default move({
     ...calmTail(tailKeys(T0)),
   ],
   marks: { success: Base.marks.success, defense: [[16, 'Head to knee'], [20, 'Lock late'], [22, 'Sit-out'], [24, 'Roll'], ...tailMarks(T0)] },
-});
+}), { keep: [Base] });

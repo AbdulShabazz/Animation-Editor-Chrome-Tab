@@ -29,11 +29,15 @@
   "Phases",
   "Windows",
   "Events",
-  "Flow"
+  "Flow",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xw27a26z",
+   "id": "ntfmx9aazq12n0",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +47,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 40,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw27l272",
+   "id": "ntfmx9aazq82n3",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +68,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 40,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "SingleLegShot"
+    "technique": "SingleLegShot",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SingleLegShot"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw27o273",
+   "id": "ntfmx9aazqa2n4",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.266667,
@@ -83,19 +97,26 @@
    "sourceFrame": 16,
    "sourceDurationFrames": 24,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "SingleLegShot"
+    "technique": "SingleLegShot",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SingleLegShot"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw27s274",
+   "id": "ntfmx9aazrh2n9",
    "name": "LevelChange",
    "type": "notify",
    "time": 0.466667,
@@ -105,15 +126,18 @@
    "sourceFrame": 28,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Level change"
+    "label": "Level change",
+    "properties": {
+     "Label": "Level change"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw27e270",
+   "id": "ntfmx9aazq42n1",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.666667,
@@ -123,15 +147,18 @@
    "sourceFrame": 40,
    "sourceDurationFrames": 120,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw27h271",
+   "id": "ntfmx9aazq62n2",
    "name": "Branch",
    "type": "notify",
    "time": 0.666667,
@@ -141,16 +168,19 @@
    "sourceFrame": 40,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "SingleLegShot",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xw27v275",
+   "id": "ntfmx9aazrj2na",
    "name": "Grip",
    "type": "notify",
    "time": 0.766667,
@@ -160,15 +190,102 @@
    "sourceFrame": 46,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Grip"
+    "label": "Grip",
+    "properties": {
+     "Label": "Grip"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw280276",
+   "id": "ntfmx9aazr62n5",
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 1.45,
+   "duration": 0.35,
+   "frame": 87,
+   "durationFrames": 21,
+   "sourceFrame": 87,
+   "sourceDurationFrames": 21,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.Standing",
+    "properties": {
+     "TagName": "Throw.Start.Standing"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9aazra2n6",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 1.45,
+   "duration": 0.35,
+   "frame": 87,
+   "durationFrames": 21,
+   "sourceFrame": 87,
+   "sourceDurationFrames": 21,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9aazrc2n7",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 1.45,
+   "duration": 0.35,
+   "frame": 87,
+   "durationFrames": 21,
+   "sourceFrame": 87,
+   "sourceDurationFrames": 21,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9aazrf2n8",
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 1.8,
+   "duration": 0.25,
+   "frame": 108,
+   "durationFrames": 15,
+   "sourceFrame": 108,
+   "sourceDurationFrames": 15,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Danger",
+    "properties": {
+     "TagName": "Landing.Danger"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9aazrm2nb",
    "name": "Mat",
    "type": "notify",
    "time": 1.866667,
@@ -178,15 +295,18 @@
    "sourceFrame": 112,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Mat"
+    "label": "Mat",
+    "properties": {
+     "Label": "Mat"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw284277",
+   "id": "ntfmx9aazro2nc",
    "name": "Control",
    "type": "notify",
    "time": 2.333333,
@@ -196,15 +316,18 @@
    "sourceFrame": 140,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Control"
+    "label": "Control",
+    "properties": {
+     "Label": "Control"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw287278",
+   "id": "ntfmx9aazrq2nd",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 2.566667,
@@ -214,7 +337,7 @@
    "sourceFrame": 154,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Not in the branch",
     "entry": "Single-leg shot Left Success",
@@ -223,7 +346,18 @@
     "winnerRole": "performer",
     "next": "",
     "endsOn": "TOP",
-    "technique": "SingleLegShot"
+    "technique": "SingleLegShot",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Single-leg shot Left Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "",
+     "EndsOn": "TOP",
+     "Technique": "SingleLegShot",
+     "NotifyName": "Outcome_Success"
+    }
    },
    "char": null,
    "color": "#f59e0b"

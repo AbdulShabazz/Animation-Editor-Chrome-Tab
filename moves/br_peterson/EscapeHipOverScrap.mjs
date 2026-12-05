@@ -10,6 +10,7 @@
 import { move } from '../../tools/dsl.mjs';
 import Base, { A_TOP, B_UP } from './EscapeHipOver.mjs';
 import { W, O, A0, B0, BOT_A, RIDE_B, TOP_A, TOP_B, state } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [OA, OB] = state('TOP');
 const WAIST2 = O('spine_01', [-8, 13, -9], { name: 'Right arm around the waist' }), ELBOW2 = O('upperarm_l', [-4, -2, -13], { name: 'Left hand on the elbow' });
@@ -39,7 +40,7 @@ const B_SWING = W(B_SPRAWL, { at: [2, -31, 46], yaw: 140, pitch: 66, spine: 18, 
 const A_SQUARE = W(A_CRAWL, { at: [-13, 2, 44], yaw: 180, pitch: 86, head: -24, whL: [-74, -20, 8], whR: [-74, 24, 8], wfyL: 192, wfyR: 168, legL: [[-12, -18, 7], [24, -16, 11]], legR: [[-12, 20, 7], [24, 18, 11]] });
 const B_AROUND = W(B_SWING, { at: [7, -25, 49], yaw: 158, pitch: 64, spine: 20, head: -34, hR: WAIST2, hL: ELBOW2, fpL: 0, wfyL: 191, legL: [[-26, -35, 38], [-6, -50, 14]], fpR: -75, wfyR: 154, legR: [[22, -22, 8], [54, -32, 11]] });
 
-export default move({
+export default liftToes(move({
   id: 'EscapeHipOverScrap', name: 'Scramble out of the hip over hold', side: 'R', from: 'HIPOVER_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
   // A is the held wrestler: the near-fall criteria and the flat shoulders are measured on the export (2026-12-01)
   count: { bottom: 'A', down: 'auto', criteria: 'auto' },
@@ -74,4 +75,4 @@ export default move({
     [64, BOT_A, RIDE_B, { ease: 'out' }],
   ],
   marks: { setup: [[12, 'Bridge', 'event']], success: [[23, 'Break'], [35, 'Scramble'], [42, 'Control']], defense: [[24, 'Break'], [30, 'Sprawl'], [44, 'Control']] },
-});
+}), { keep: [Base] });

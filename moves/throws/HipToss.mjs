@@ -10,6 +10,9 @@ import { move, D, O } from '../../tools/dsl.mjs';
 const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.off) === '6,-8,-2' ? { hL: { ...p.hL, off: [6, -8, -1] } } : {}),
   ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { TA, TB, PA, PB, air, mat, grip, ROLL_B, LAND_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { TA_TIED, TA_SEAT } from '../_tietail.mjs';   // the settle into TIE (2026-12-04)
+import { tieStartB } from '../_start.mjs';   // the start: B's hand on A's elbow lets go from rest (2026-12-04)
 
 const ELBOW = TA.hL;                                   // the tie's grip on B's right elbow is never released
 const COLLAR = TB.hR;
@@ -39,10 +42,10 @@ const WRIST = O('hand_r', [0, 0, 2], { name: 'Left hand pins the right arm acros
 const aFeet14 = { fL: [10, -26, 14, 190], fR: [14, 0, 14, 170] }, aFeet23 = { fL: [46, 22, 14, 250], fR: [20, 32, 14, 230] };
 const bFeetF = { fL: [52, 12, 14], fR: [80, 52, 14] };
 
-export default move({
+export default liftToes(move({
   id: 'HipToss', name: 'Hip toss', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'TIE', actor: 'A',
   share: { frame: 15, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
-  setup: [
+  setup: tieStartB([
     [0, TA, TB],
     // A lets go of the collar and swims the right arm under, head outside B's shoulder; B clamps an overhook on that arm
     [5, mat({ ...a5, hL: ELBOW }, { fL: [-8, 4, 14], fR: [-71, -26, 14], hR: [18, -16, 92] }), null, { ease: 'out' }],
@@ -53,7 +56,7 @@ export default move({
     // boundary: the back-step is finished, A's hips are in front of B's, but B's weight is still on his own feet
     [14, mat({ ...a14, hR: grip(b14, 1, 'upperarm_l', [-8, -6, -6], { name: 'Right arm under the arm and around the back' }), eR: [0, 1, -0.5], hL: WRIST }, aFeet14),
          mat({ ...b14, hL: grip(a14, 0, 'spine_02', [-13, -8, 0], { name: 'Left hand pushes on the back' }), hR: PEC }, { fL: [40, 2, 14], fR: [60, 42, 14] }), { easeA: 'in' }],
-  ],
+  ]),
   success: [
     // load: A sinks, turns under and pulls the elbow across; B comes up on the hip and his feet leave the mat
     [19, mat({ ...a19, hR: grip(b19, 1, 'pelvis', [-6, -12, 6], { name: 'Right arm around the waist' }), hL: WRIST }, { fL: [42, 12, 14, 250], fR: [16, 18, 14, 225] }),
@@ -84,7 +87,10 @@ export default move({
          mat({ base: [62, 22], yaw: 194, pel: [0, 0, 66], pitch: 42, spine: 16, head: -30 }, { ...bFeetF, hL: [22, 4, 98], hR: [20, 30, 100] })],
     [35, mat({ base: [-40, -10], yaw: 6, pel: [0, 0, 75], pitch: 34, head: -30 }, { fL: [-18, 10, 14], fR: [-60, -26, 14], hR: [-4, -20, 106], hL: [-2, 20, 98] }),
          mat({ base: [55, 10], yaw: 183, pel: [0, 0, 74], pitch: 38, head: -28 }, { fL: [36, -10, 14], fR: [76, 30, 14], hL: [16, -6, 104], hR: [10, 20, 108] })],
-    [42, TA, TB, { ease: 'out' }],
+    // A is in the tie a few frames early, the left hand on the place of the elbow grip; the last key closes the grips in
+    // place while A holds still and B settles (moves/_tietail.mjs, 2026-12-04)
+    [39, TA_TIED, TB, { ease: 'out' }],   // B is in the tie as well: A's hand closes on an elbow that has stopped
+    [42, TA_SEAT, TB, { ease: 'out', easeA: 'hold', reseat: true }],
   ],
   marks: { success: [[19, 'Loaded'], [30, 'Impact']], defense: [[18, 'Hips back']] },
-});
+}));

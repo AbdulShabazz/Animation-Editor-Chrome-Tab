@@ -8,6 +8,8 @@ import { single } from '../../tools/dsl.mjs';
 import { TP_A, TP_B, bT, aT, TA_FL_POST, CHIN, WRIST_SET, THIGH_SET } from './_tilt.mjs';
 
 const POST = { fL: TA_FL_POST };
+const REST = [0.42, 0, 0.75, 0.75];                                            // from rest, arriving at speed: the motion runs on through the key
+const CHIN_IN = { ...CHIN, blendIn: 1 };                                             // closes late: the hand travels on its keys
 
 export default single({
   id: 'TiltNearFall3', name: 'Tilt Near Fall 3 Points', side: 'R', from: 'TILT_PIN', to: 'TILT_PIN',
@@ -15,10 +17,12 @@ export default single({
   count: { criteria: [[0, 30]], down: 'auto' },
   keys: [
     [0, TP_A, TP_B],
-    // the hand under the chin, the shoulders turned toward the stomach
-    [3, aT(TP_A, { pitch: 26, head: -14, hyaw: 36 }, POST), bT(TP_B, { pel: [0, 0, 33], pitch: 104, twist: -152, spine: 8, head: 10, hyaw: 14, hR: CHIN, eR: null }), { ease: 'out' }],
+    // the shoulders turn toward the stomach and the free hand comes up in front of the shoulder (2026-12-04: it was under the
+    // chin by frame 3, 80 cm straight through its own shoulder; it gets there on 7, as the hips buck)
+    [3, aT(TP_A, { pitch: 26, head: -14, hyaw: 36 }, POST), null, { ease: 'out' }],
+    [4, null, bT(TP_B, { pel: [0, 0, 33], pitch: 104, twist: -152, spine: 8, head: 10, hyaw: 14, hR: [55, 27, 52], eR: null }), { ease: REST }],
     // the hips buck up off the thighs; A sits back with them
-    [7, aT(TP_A, { pel: [0, 0, 22], pitch: 20, head: -16, hyaw: 28 }, POST), bT(TP_B, { pel: [0, 0, 38], pitch: 98, twist: -148, spine: 6, head: 8, hR: CHIN, eR: null }), { easeB: 'out' }],
+    [7, aT(TP_A, { pel: [0, 0, 22], pitch: 20, head: -16, hyaw: 28 }, POST), bT(TP_B, { pel: [0, 0, 38], pitch: 98, twist: -148, spine: 6, head: 8, hR: CHIN_IN, eR: null })],
     // A drives the chest across: B comes back down
     [11, aT(TP_A, { pitch: 33, head: -22 }, POST), bT(TP_B, { pel: [0, 0, 33], pitch: 106, twist: -160, spine: 6, head: 8, hR: [50, 32, 16], eR: [0, 1, 0.2] }), { easeA: 'in' }],
     [14, null, bT(TP_B, { pel: [0, 0, 33], pitch: 107, twist: -163, spine: 5, head: 7, hR: [54, 33, 12], eR: [0, 1, 0.2] })],

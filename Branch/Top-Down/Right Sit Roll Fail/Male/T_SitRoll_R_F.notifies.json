@@ -33,7 +33,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvh8t12v",
+   "id": "ntfmx9nwvxb13s",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +43,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 24,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvh8y12y",
+   "id": "ntfmx9nwvxm13v",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +64,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 24,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "SitRoll"
+    "technique": "SitRoll",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SitRoll"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvh9212z",
+   "id": "ntfmx9nwvxp13w",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -83,19 +93,26 @@
    "sourceFrame": 10,
    "sourceDurationFrames": 14,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "SitRoll"
+    "technique": "SitRoll",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SitRoll"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvh8u12w",
+   "id": "ntfmx9nwvxf13t",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.4,
@@ -105,15 +122,18 @@
    "sourceFrame": 24,
    "sourceDurationFrames": 46,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvh8x12x",
+   "id": "ntfmx9nwvxi13u",
    "name": "Branch",
    "type": "notify",
    "time": 0.4,
@@ -123,16 +143,19 @@
    "sourceFrame": 24,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "SitRoll",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvh96130",
+   "id": "ntfmx9nwvxt13x",
    "name": "HandPosted",
    "type": "notify",
    "time": 0.566667,
@@ -142,15 +165,18 @@
    "sourceFrame": 34,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Hand posted"
+    "label": "Hand posted",
+    "properties": {
+     "Label": "Hand posted"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvh99131",
+   "id": "ntfmx9nwvxw13y",
    "name": "ArmFree",
    "type": "notify",
    "time": 0.766667,
@@ -160,15 +186,18 @@
    "sourceFrame": 46,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Arm free"
+    "label": "Arm free",
+    "properties": {
+     "Label": "Arm free"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvh9d132",
+   "id": "ntfmx9nwvxz13z",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.066667,
@@ -178,7 +207,7 @@
    "sourceFrame": 64,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Top / Down",
     "entry": "Right Sit Roll Fail",
@@ -187,7 +216,18 @@
     "winnerRole": "opponent",
     "next": "",
     "endsOn": "TOP (A bottom)",
-    "technique": "SitRoll"
+    "technique": "SitRoll",
+    "properties": {
+     "Series": "Top / Down",
+     "Entry": "Right Sit Roll Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "TOP (A bottom)",
+     "Technique": "SitRoll",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

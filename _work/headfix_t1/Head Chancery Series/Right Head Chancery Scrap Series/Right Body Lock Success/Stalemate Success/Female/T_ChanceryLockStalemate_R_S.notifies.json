@@ -1,0 +1,278 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_ChanceryLockStalemate_R_S",
+ "take": "",
+ "file": "T_ChanceryLockStalemate_R_S.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 169,
+ "length": 2.8,
+ "skeleton": "SK_Female.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_ChanceryLockStalemate_R_S_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_ChanceryLockStalemate_R_S_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Flow",
+  "Events"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9i40qd22u",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.666667,
+   "frame": 0,
+   "durationFrames": 40,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 40,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9i40qk22x",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.666667,
+   "frame": 0,
+   "durationFrames": 40,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 40,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "ChanceryLockStalemate",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "ChanceryLockStalemate"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9i40qn22y",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.266667,
+   "duration": 0.4,
+   "frame": 16,
+   "durationFrames": 24,
+   "sourceFrame": 16,
+   "sourceDurationFrames": 24,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "ChanceryLockStalemate",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "ChanceryLockStalemate"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9i40qg22v",
+   "name": "Phase_FollowThrough",
+   "type": "state",
+   "time": 0.666667,
+   "duration": 2.133333,
+   "frame": 40,
+   "durationFrames": 128,
+   "sourceFrame": 40,
+   "sourceDurationFrames": 128,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9i40qi22w",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.666667,
+   "duration": 0,
+   "frame": 40,
+   "durationFrames": 0,
+   "sourceFrame": 40,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "technique": "ChanceryLockStalemate",
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx9i40qq22z",
+   "name": "Standing",
+   "type": "notify",
+   "time": 1,
+   "duration": 0,
+   "frame": 60,
+   "durationFrames": 0,
+   "sourceFrame": 60,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Standing",
+    "properties": {
+     "Label": "Standing"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9i40qu230",
+   "name": "Stalemate",
+   "type": "notify",
+   "time": 1.5,
+   "duration": 0,
+   "frame": 90,
+   "durationFrames": 0,
+   "sourceFrame": 90,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Stalemate",
+    "properties": {
+     "Label": "Stalemate"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9i40qx231",
+   "name": "Whistle",
+   "type": "notify",
+   "time": 1.833333,
+   "duration": 0,
+   "frame": 110,
+   "durationFrames": 0,
+   "sourceFrame": 110,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Whistle",
+    "properties": {
+     "Label": "Whistle"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9i40r0232",
+   "name": "Break",
+   "type": "notify",
+   "time": 1.966667,
+   "duration": 0,
+   "frame": 118,
+   "durationFrames": 0,
+   "sourceFrame": 118,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Break",
+    "properties": {
+     "Label": "Break"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9i40r4233",
+   "name": "Outcome_Success",
+   "type": "notify",
+   "time": 2.7,
+   "duration": 0,
+   "frame": 162,
+   "durationFrames": 0,
+   "sourceFrame": 162,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Right Head Chancery Scrap Series",
+    "entry": "Stalemate Success",
+    "result": "Success",
+    "winner": "none",
+    "winnerRole": "none",
+    "next": "Neutral",
+    "endsOn": "NEUTRAL",
+    "technique": "ChanceryLockStalemate",
+    "properties": {
+     "Series": "Right Head Chancery Scrap Series",
+     "Entry": "Stalemate Success",
+     "Result": "Success",
+     "Winner": "none",
+     "WinnerRole": "none",
+     "Next": "Neutral",
+     "EndsOn": "NEUTRAL",
+     "Technique": "ChanceryLockStalemate",
+     "NotifyName": "Outcome_Success"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

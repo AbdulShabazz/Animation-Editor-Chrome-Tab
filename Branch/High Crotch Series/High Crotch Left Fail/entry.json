@@ -192,11 +192,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_l",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -223,11 +223,11 @@
      "effector": "hand_l",
      "targetCharacter": "B",
      "targetBone": "lowerarm_r",
-     "startFrame": 6,
+     "startFrame": 8,
      "endFrame": 12,
-     "startTime": 0.1,
+     "startTime": 0.1333,
      "endTime": 0.2,
-     "easeInFrames": 4,
+     "easeInFrames": 6,
      "easeOutFrames": 4,
      "holdsOrientation": false
     },
@@ -314,7 +314,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvgif173",
+     "id": "ntfmx9nwu771l6",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -324,15 +324,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvgip176",
+     "id": "ntfmx9nwu7g1l9",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -342,19 +345,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "HighCrotch"
+      "technique": "HighCrotch",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HighCrotch"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvgiv178",
+     "id": "ntfmx9nwu7l1lb",
      "name": "ElbowPop",
      "type": "notify",
      "time": 0.1,
@@ -364,15 +374,18 @@
      "sourceFrame": 6,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Elbow pop"
+      "label": "Elbow pop",
+      "properties": {
+       "Label": "Elbow pop"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvgis177",
+     "id": "ntfmx9nwu7i1la",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.133333,
@@ -382,19 +395,26 @@
      "sourceFrame": 8,
      "sourceDurationFrames": 12,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "HighCrotch"
+      "technique": "HighCrotch",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HighCrotch"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvgii174",
+     "id": "ntfmx9nwu7b1l7",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.333333,
@@ -404,15 +424,18 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 54,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvgim175",
+     "id": "ntfmx9nwu7d1l8",
      "name": "Branch",
      "type": "notify",
      "time": 0.333333,
@@ -422,16 +445,19 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "HighCrotch",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvgiy179",
+     "id": "ntfmx9nwu7p1lc",
      "name": "Whizzer",
      "type": "notify",
      "time": 0.4,
@@ -441,15 +467,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Whizzer"
+      "label": "Whizzer",
+      "properties": {
+       "Label": "Whizzer"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvgj117a",
+     "id": "ntfmx9nwu7r1ld",
      "name": "Sprawl",
      "type": "notify",
      "time": 0.533333,
@@ -459,15 +488,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sprawl"
+      "label": "Sprawl",
+      "properties": {
+       "Label": "Sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvgj417b",
+     "id": "ntfmx9nwu7t1le",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.133333,
@@ -477,7 +509,7 @@
      "sourceFrame": 68,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "High Crotch Series",
       "entry": "High Crotch Left Fail",
@@ -486,7 +518,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "NEUTRAL",
-      "technique": "HighCrotch"
+      "technique": "HighCrotch",
+      "properties": {
+       "Series": "High Crotch Series",
+       "Entry": "High Crotch Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "NEUTRAL",
+       "Technique": "HighCrotch",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -516,7 +559,21 @@
     "limit": 1
    },
    "retimed": false,
-   "sourceSeconds": 1.2333
+   "sourceSeconds": 1.2333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noSlam",
+     "noCutBack"
+    ],
+    "checks": {
+     "noSlam": true,
+     "noCutBack": true
+    },
+    "why": "leg attack: not in Greco-Roman; a lift or throw: under control only (NCAA 5.6.1, 5.6.3); no single-leg cut back (NCAA App. A 42)"
+   }
   },
   "Male": {
    "files": {
@@ -618,11 +675,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_l",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -649,11 +706,11 @@
      "effector": "hand_l",
      "targetCharacter": "B",
      "targetBone": "lowerarm_r",
-     "startFrame": 6,
+     "startFrame": 8,
      "endFrame": 12,
-     "startTime": 0.1,
+     "startTime": 0.1333,
      "endTime": 0.2,
-     "easeInFrames": 4,
+     "easeInFrames": 6,
      "easeOutFrames": 4,
      "holdsOrientation": false
     },
@@ -740,7 +797,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvmq11au",
+     "id": "ntfmx9nx0s61h0",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -750,15 +807,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvmq71ax",
+     "id": "ntfmx9nx0sc1h3",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -768,19 +828,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "HighCrotch"
+      "technique": "HighCrotch",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HighCrotch"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvmqb1az",
+     "id": "ntfmx9nx0sg1h5",
      "name": "ElbowPop",
      "type": "notify",
      "time": 0.1,
@@ -790,15 +857,18 @@
      "sourceFrame": 6,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Elbow pop"
+      "label": "Elbow pop",
+      "properties": {
+       "Label": "Elbow pop"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvmq91ay",
+     "id": "ntfmx9nx0se1h4",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.133333,
@@ -808,19 +878,26 @@
      "sourceFrame": 8,
      "sourceDurationFrames": 12,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "HighCrotch"
+      "technique": "HighCrotch",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HighCrotch"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvmq31av",
+     "id": "ntfmx9nx0s91h1",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.333333,
@@ -830,15 +907,18 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 54,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvmq51aw",
+     "id": "ntfmx9nx0sb1h2",
      "name": "Branch",
      "type": "notify",
      "time": 0.333333,
@@ -848,16 +928,19 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "HighCrotch",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvmqc1b0",
+     "id": "ntfmx9nx0si1h6",
      "name": "Whizzer",
      "type": "notify",
      "time": 0.4,
@@ -867,15 +950,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Whizzer"
+      "label": "Whizzer",
+      "properties": {
+       "Label": "Whizzer"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvmqe1b1",
+     "id": "ntfmx9nx0sk1h7",
      "name": "Sprawl",
      "type": "notify",
      "time": 0.533333,
@@ -885,15 +971,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sprawl"
+      "label": "Sprawl",
+      "properties": {
+       "Label": "Sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvmqg1b2",
+     "id": "ntfmx9nx0sm1h8",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.133333,
@@ -903,7 +992,7 @@
      "sourceFrame": 68,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "High Crotch Series",
       "entry": "High Crotch Left Fail",
@@ -912,7 +1001,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "NEUTRAL",
-      "technique": "HighCrotch"
+      "technique": "HighCrotch",
+      "properties": {
+       "Series": "High Crotch Series",
+       "Entry": "High Crotch Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "NEUTRAL",
+       "Technique": "HighCrotch",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -937,11 +1037,26 @@
     }
    },
    "validation": {
+    "intersect": 3,
     "mat": 2,
-    "intersect": 2
+    "limit": 1
    },
    "retimed": false,
-   "sourceSeconds": 1.2333
+   "sourceSeconds": 1.2333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noSlam",
+     "noCutBack"
+    ],
+    "checks": {
+     "noSlam": true,
+     "noCutBack": true
+    },
+    "why": "leg attack: not in Greco-Roman; a lift or throw: under control only (NCAA 5.6.1, 5.6.3); no single-leg cut back (NCAA App. A 42)"
+   }
   }
  }
 }

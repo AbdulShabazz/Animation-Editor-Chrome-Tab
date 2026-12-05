@@ -1,0 +1,309 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_EscapeFarArmBar_Mirror_F",
+ "take": "",
+ "file": "T_EscapeFarArmBar_Mirror_F.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 129,
+ "length": 2.133333,
+ "skeleton": "SK_Female.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_EscapeFarArmBar_Mirror_F_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_EscapeFarArmBar_Mirror_F_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Count",
+  "Flow",
+  "Events"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9nh2fruc",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.733333,
+   "frame": 0,
+   "durationFrames": 44,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 44,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9nh2fzuf",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.733333,
+   "frame": 0,
+   "durationFrames": 44,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 44,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "EscapeFarArmBar",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "EscapeFarArmBar"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9nh2gruh",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0,
+   "duration": 2.133333,
+   "frame": 0,
+   "durationFrames": 128,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 128,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "A",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "A",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9nh2gvui",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 0,
+   "duration": 0.266667,
+   "frame": 0,
+   "durationFrames": 16,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 16,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "A",
+    "properties": {
+     "Count": "down",
+     "Bottom": "A",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9nh2g2ug",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.3,
+   "duration": 0.433333,
+   "frame": 18,
+   "durationFrames": 26,
+   "sourceFrame": 18,
+   "sourceDurationFrames": 26,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "EscapeFarArmBar",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "EscapeFarArmBar"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9nh2fuud",
+   "name": "Phase_Defense",
+   "type": "state",
+   "time": 0.733333,
+   "duration": 1.4,
+   "frame": 44,
+   "durationFrames": 84,
+   "sourceFrame": 44,
+   "sourceDurationFrames": 84,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9nh2fwue",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.733333,
+   "duration": 0,
+   "frame": 44,
+   "durationFrames": 0,
+   "sourceFrame": 44,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "technique": "EscapeFarArmBar",
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx9nh2h0uk",
+   "name": "BarSunk",
+   "type": "notify",
+   "time": 0.833333,
+   "duration": 0,
+   "frame": 50,
+   "durationFrames": 0,
+   "sourceFrame": 50,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Bar sunk",
+    "properties": {
+     "Label": "Bar sunk"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9nh2h2ul",
+   "name": "Mat",
+   "type": "notify",
+   "time": 1.1,
+   "duration": 0,
+   "frame": 66,
+   "durationFrames": 0,
+   "sourceFrame": 66,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Mat",
+    "properties": {
+     "Label": "Mat"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9nh2gyuj",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 1.916667,
+   "duration": 0.216667,
+   "frame": 115,
+   "durationFrames": 13,
+   "sourceFrame": 115,
+   "sourceDurationFrames": 13,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "A",
+    "properties": {
+     "Count": "down",
+     "Bottom": "A",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9nh2h5um",
+   "name": "Outcome_Fail",
+   "type": "notify",
+   "time": 2.033333,
+   "duration": 0,
+   "frame": 122,
+   "durationFrames": 0,
+   "sourceFrame": 122,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Far Arm Bar Series",
+    "entry": "Escape Far Arm Bar (mirror image) Fail",
+    "result": "Fail",
+    "winner": "B",
+    "winnerRole": "opponent",
+    "next": "Far Arm Bar Hop Over (mirror image)",
+    "endsOn": "ARMBAR_FAR (A held)",
+    "technique": "EscapeFarArmBar",
+    "properties": {
+     "Series": "Far Arm Bar Series",
+     "Entry": "Escape Far Arm Bar (mirror image) Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "Far Arm Bar Hop Over (mirror image)",
+     "EndsOn": "ARMBAR_FAR (A held)",
+     "Technique": "EscapeFarArmBar",
+     "NotifyName": "Outcome_Fail"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

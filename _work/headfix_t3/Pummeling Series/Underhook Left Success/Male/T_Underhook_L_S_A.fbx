@@ -1,0 +1,2459 @@
+; FBX 7.4.0 project file
+; Created by Motion Editor (browser animation editor)
+; ----------------------------------------------------
+; MotionEditor-Project-Begin v1 utf8-json-base64
+; eyJmb3JtYXQiOiJtb3Rpb24tZWRpdG9yLmZieC1wcm9qZWN0IiwidmVyc2lvbiI6MSwiZ2VuZXJh
+; dG9yIjoiTW90aW9uIEVkaXRvciAxLjIuMCIsImNsaXAiOnsibmFtZSI6IlRfVW5kZXJob29rX0xf
+; UyIsInRha2UiOiIiLCJmcHMiOjYwLCJsZW5ndGgiOjc2LCJleHBvcnRGcHMiOjYwLCJzdGVwIjox
+; LCJmcmFtZXMiOjc3LCJzcGFjZSI6Im93biIsInJvb3RNb3Rpb24iOnRydWV9LCJjaGFyYWN0ZXIi
+; OnsiaWQiOiJBIiwibmFtZSI6IldyZXN0bGVyIEEiLCJpbmRleCI6MCwic2tlbGV0b24iOiJTS19N
+; YWxlLmZieCIsImJvbmVzIjoyMywic2NhbGUiOjAuOTkwOTYwMTE0NzE5MTk3M30sImNoYW5uZWxz
+; Ijp7InBlbHZpcy5wb3MiOnsia2V5cyI6W3siZiI6MCwidiI6WzgsLTE1LjY0OCwyMS40ODVdLCJl
+; IjpbMC40MiwwLDAuNzUsMC43NV19LHsiZiI6OCwidiI6WzgsLTE4LjY0OCwyMS40ODVdfSx7ImYi
+; OjE2LCJ2IjpbMTEsLTE5LjY0OCwyNy40ODVdLCJlIjpbMC40MiwwLDEsMV19LHsiZiI6MjQsInYi
+; OlsxNCwtMTkuNjQ4LDI4LjQ4NV19LHsiZiI6MjgsInYiOlsxNC4wNTksLTIwLjA5LDMxLjk4NV0s
+; ImUiOlswLDAsMC41OCwxXX0seyJmIjozMiwidiI6WzE0LC0xNy42NDgsMzcuNDg1XX0seyJmIjo0
+; NCwidiI6WzE0LC0xMy42NDgsNDIuNDg1XX0seyJmIjo2MCwidiI6WzE0LC0xNC42NDgsNDIuNDg1
+; XSwiZSI6WzAsMCwwLjU4LDFdfSx7ImYiOjc2LCJ2IjpbMTQsLTE2LjY0OCw0Mi40ODVdfV19LCJ0
+; b3Jzby5yb3QiOnsia2V5cyI6W3siZiI6MCwidiI6WzIyLDAsMF0sImUiOlswLjQyLDAsMC43NSww
+; Ljc1XX0seyJmIjo4LCJ2IjpbMjQsLTgsMF19LHsiZiI6MTYsInYiOlsyMiwtOCwwXSwiZSI6WzAu
+; NDIsMCwxLDFdfSx7ImYiOjI0LCJ2IjpbMjAsLTEwLDBdfSx7ImYiOjI4LCJ2IjpbMTkuODQ5LC0x
+; MC4xMjMsMF0sImUiOlswLDAsMC41OCwxXX0seyJmIjozMiwidiI6WzE4LC0xMCwwXX0seyJmIjo0
+; NCwidiI6WzE2LC0xMCwwXX0seyJmIjo2MCwidiI6WzE2LC0xMCwwXSwiZSI6WzAsMCwwLjU4LDFd
+; fSx7ImYiOjc2LCJ2IjpbMTYsLTEwLDBdfV19LCJoZWFkLnJvdCI6eyJrZXlzIjpbeyJmIjowLCJ2
+; IjpbLTMwLDAsMF0sImUiOlswLjQyLDAsMC43NSwwLjc1XX0seyJmIjo4LCJ2IjpbLTI4LDAsMF19
+; LHsiZiI6MTYsInYiOlstMjcsNiwwXSwiZSI6WzAuNDIsMCwxLDFdfSx7ImYiOjI0LCJ2IjpbLTI2
+; LDEwLDBdfSx7ImYiOjI4LCJ2IjpbLTIzLjc4NCwxMC44OTYsMF0sImUiOlswLDAsMC41OCwxXX0s
+; eyJmIjozMiwidiI6Wy0yNCwxMiwwXX0seyJmIjo0NCwidiI6Wy0yMiwxNSwwXX0seyJmIjo2MCwi
+; diI6Wy0yMiwxNSwwXSwiZSI6WzAsMCwwLjU4LDFdfSx7ImYiOjc2LCJ2IjpbLTIyLDE1LDBdfV19
+; LCJoYW5kX3IucG9zIjp7ImtleXMiOlt7ImYiOjAsInYiOlstNDUuNTI1LDg3LjE5Nyw3NC41NDJd
+; LCJlIjpbMC40MiwwLDAuNzUsMC43NV19LHsiZiI6OCwidiI6Wy00NS4zMzMsODkuMzkzLDc2LjU4
+; N119LHsiZiI6MTYsInYiOlstNDMuODIsODkuODgsODMuMTg5XSwiZSI6WzAuNDIsMCwxLDFdfSx7
+; ImYiOjI0LCJ2IjpbLTQwLjk4NCw4OC42NTcsOTQuMzQ2XX0seyJmIjoyOCwidiI6Wy00Mi4zODQs
+; ODguNDA3LDk2LjgyXSwiZSI6WzAsMCwwLjU4LDFdfSx7ImYiOjMyLCJ2IjpbLTQzLjM0OSw5MC4y
+; NTUsOTMuNTFdfSx7ImYiOjQ0LCJ2IjpbLTQ3LjIzNCw5Ni44MzksOTUuNDU1XX0seyJmIjo2MCwi
+; diI6Wy00Ny4zNTIsOTcuNzA2LDkyLjkxOV0sImUiOlswLDAsMC41OCwxXX0seyJmIjo3NiwidiI6
+; Wy00Ni44MTEsOTcuNDQ2LDkyLjI3NV19XX0sImhhbmRfci5zd2l2ZWwiOnsia2V5cyI6W3siZiI6
+; MCwidiI6LTU3LjMsImUiOlswLjQyLDAsMC43NSwwLjc1XX0seyJmIjo4LCJ2IjotNTcuM30seyJm
+; IjoxNiwidiI6MTMuNDgsImUiOlswLjQyLDAsMSwxXX0seyJmIjoyNCwidiI6MTkuNjR9LHsiZiI6
+; MjgsInYiOjE4LjE3OCwiZSI6WzAsMCwwLjU4LDFdfSx7ImYiOjMyLCJ2IjoyMS4wN30seyJmIjo0
+; NCwidiI6MjIuNDV9LHsiZiI6NjAsInYiOjIxLjM3LCJlIjpbMCwwLDAuNTgsMV19LHsiZiI6NzYs
+; InYiOjIwLjUxfV19LCJoYW5kX3Iuc2hydWciOnsia2V5cyI6W3siZiI6MCwidiI6MCwiZSI6WzAu
+; NDIsMCwwLjc1LDAuNzVdfSx7ImYiOjgsInYiOjB9LHsiZiI6MTYsInYiOjAsImUiOlswLjQyLDAs
+; MSwxXX0seyJmIjoyNCwidiI6MH0seyJmIjoyOCwidiI6MCwiZSI6WzAsMCwwLjU4LDFdfSx7ImYi
+; OjMyLCJ2IjowfSx7ImYiOjQ0LCJ2IjowfSx7ImYiOjYwLCJ2IjowLCJlIjpbMCwwLDAuNTgsMV19
+; LHsiZiI6NzYsInYiOjB9XX0sImhhbmRfci53cmlzdCI6eyJrZXlzIjpbeyJmIjowLCJ2IjpbMCww
+; LDBdLCJlIjpbMC40MiwwLDAuNzUsMC43NV19LHsiZiI6OCwidiI6WzAsMCwwXX0seyJmIjoxNiwi
+; diI6WzAsMCwwXSwiZSI6WzAuNDIsMCwxLDFdfSx7ImYiOjI0LCJ2IjpbMCwwLDBdfSx7ImYiOjI4
+; LCJ2IjpbMCwwLDBdLCJlIjpbMCwwLDAuNTgsMV19LHsiZiI6MzIsInYiOlswLDAsMF19LHsiZiI6
+; NDQsInYiOlswLDAsMF19LHsiZiI6NjAsInYiOlswLDAsMF0sImUiOlswLDAsMC41OCwxXX0seyJm
+; Ijo3NiwidiI6WzAsMCwwXX1dfSwiZm9vdF9yLnBvcyI6eyJrZXlzIjpbeyJmIjowLCJ2IjpbLTEy
+; LDE0LDQxXSwiZSI6WzAuNDIsMCwwLjc1LDAuNzVdfSx7ImYiOjgsInYiOlstMTIsMTQsNDFdfSx7
+; ImYiOjE2LCJ2IjpbLTExLjk2NSwxNCw0MS4wMTddLCJlIjpbMC40MiwwLDEsMV19LHsiZiI6MjQs
+; InYiOlstMTEuOTk2LDE0LDQwLjk1NF19LHsiZiI6MjgsInYiOlstMTEuMzE4LDE2Ljc5NCw0My43
+; MjFdLCJlIjpbMCwwLDAuNTgsMV19LHsiZiI6MzIsInYiOlstMTAsMjEsNDguOTc2XX0seyJmIjo0
+; NCwidiI6Wy03Ljk2NSwxNCw1NS45OTldfSx7ImYiOjYwLCJ2IjpbLTcuOTY1LDE0LDU1Ljk5OV0s
+; ImUiOlswLDAsMC41OCwxXX0seyJmIjo3NiwidiI6Wy03Ljk2NSwxNCw1NS45OTldfV19LCJmb290
+; X3IueWF3Ijp7ImtleXMiOlt7ImYiOjAsInYiOi0xMiwiZSI6WzAuNDIsMCwwLjc1LDAuNzVdfSx7
+; ImYiOjgsInYiOi0xMn0seyJmIjoxNiwidiI6LTE1LCJlIjpbMC40MiwwLDEsMV19LHsiZiI6MjQs
+; InYiOi0xOH0seyJmIjoyOCwidiI6LTE5LjIxMywiZSI6WzAsMCwwLjU4LDFdfSx7ImYiOjMyLCJ2
+; IjotMjB9LHsiZiI6NDQsInYiOi0yMn0seyJmIjo2MCwidiI6LTIyLCJlIjpbMCwwLDAuNTgsMV19
+; LHsiZiI6NzYsInYiOi0yMn1dfSwiZm9vdF9yLnJvbGwiOnsia2V5cyI6W3siZiI6MCwidiI6MCwi
+; ZSI6WzAuNDIsMCwwLjc1LDAuNzVdfSx7ImYiOjgsInYiOjB9LHsiZiI6MTYsInYiOjAsImUiOlsw
+; LjQyLDAsMSwxXX0seyJmIjoyNCwidiI6MH0seyJmIjoyOCwidiI6MCwiZSI6WzAsMCwwLjU4LDFd
+; fSx7ImYiOjMyLCJ2IjowfSx7ImYiOjQ0LCJ2IjowfSx7ImYiOjYwLCJ2IjowLCJlIjpbMCwwLDAu
+; NTgsMV19LHsiZiI6NzYsInYiOjB9XX0sImZvb3Rfci5zd2l2ZWwiOnsia2V5cyI6W3siZiI6MCwi
+; diI6OS44NSwiZSI6WzAuNDIsMCwwLjc1LDAuNzVdfSx7ImYiOjgsInYiOjEwLjN9LHsiZiI6MTYs
+; InYiOjguMTYsImUiOlswLjQyLDAsMSwxXX0seyJmIjoyNCwidiI6Ny40OX0seyJmIjoyOCwidiI6
+; OC42MzMsImUiOlswLDAsMC41OCwxXX0seyJmIjozMiwidiI6OC4wNn0seyJmIjo0NCwidiI6OC43
+; NX0seyJmIjo2MCwidiI6OC43OSwiZSI6WzAsMCwwLjU4LDFdfSx7ImYiOjc2LCJ2Ijo4Ljg3fV19
+; LCJoYW5kX2wucG9zIjp7ImtleXMiOlt7ImYiOjAsInYiOlstOS44LDExNy40Miw4NC44ODNdLCJl
+; IjpbMC40MiwwLDAuNzUsMC43NV19LHsiZiI6OCwidiI6WzgsMTAwLDc2XX0seyJmIjoxNiwidiI6
+; WzE4LjY5OCw5Ny43MTMsOTAuNDU3XSwiZSI6WzAuNDIsMCwxLDFdfSx7ImYiOjI0LCJ2IjpbMjEu
+; MDQzLDEwMi42MjgsOTYuMTk4XX0seyJmIjoyOCwidiI6WzE5LjAwOCwxMDguNDA4LDk3LjMzOV0s
+; ImUiOlswLDAsMC41OCwxXX0seyJmIjozMiwidiI6WzE1LjUyMywxMjEuMDQ0LDk2LjEwM119LHsi
+; ZiI6NDQsInYiOls3LjA1NywxMzYuMzI4LDEwMS4wMjddfSx7ImYiOjYwLCJ2IjpbNi4xOTMsMTM5
+; LjI1OSw5Ny42NzFdLCJlIjpbMCwwLDAuNTgsMV19LHsiZiI6NzYsInYiOls3Ljk0NSwxMzcuMjA2
+; LDk1LjcxOV19XX0sImhhbmRfbC5zd2l2ZWwiOnsia2V5cyI6W3siZiI6MCwidiI6MTYxLjkzLCJl
+; IjpbMC40MiwwLDAuNzUsMC43NV19LHsiZiI6OCwidiI6MTM3LjkzfSx7ImYiOjE2LCJ2IjoxMy40
+; OSwiZSI6WzAuNDIsMCwxLDFdfSx7ImYiOjI0LCJ2IjotMS45NX0seyJmIjoyOCwidiI6LTM2LjY3
+; LCJlIjpbMCwwLDAuNTgsMV19LHsiZiI6MzIsInYiOi0zMy43Mn0seyJmIjo0NCwidiI6MzIuMTl9
+; LHsiZiI6NjAsInYiOjE2MC43MiwiZSI6WzAsMCwwLjU4LDFdfSx7ImYiOjc2LCJ2IjoxOTAuOX1d
+; fSwiaGFuZF9sLnNocnVnIjp7ImtleXMiOlt7ImYiOjAsInYiOjAsImUiOlswLjQyLDAsMC43NSww
+; Ljc1XX0seyJmIjo4LCJ2IjowfSx7ImYiOjE2LCJ2IjowLCJlIjpbMC40MiwwLDEsMV19LHsiZiI6
+; MjQsInYiOjEwfSx7ImYiOjI4LCJ2IjoxMi41MzcsImUiOlswLDAsMC41OCwxXX0seyJmIjozMiwi
+; diI6MTZ9LHsiZiI6NDQsInYiOjI2fSx7ImYiOjYwLCJ2IjoyMCwiZSI6WzAsMCwwLjU4LDFdfSx7
+; ImYiOjc2LCJ2IjoyMH1dfSwiaGFuZF9sLndyaXN0Ijp7ImtleXMiOlt7ImYiOjAsInYiOlswLDAs
+; MF0sImUiOlswLjQyLDAsMC43NSwwLjc1XX0seyJmIjo4LCJ2IjpbMCwwLDBdfSx7ImYiOjE2LCJ2
+; IjpbMCwwLDBdLCJlIjpbMC40MiwwLDEsMV19LHsiZiI6MjQsInYiOlswLDAsMF19LHsiZiI6Mjgs
+; InYiOlswLDAsMF0sImUiOlswLDAsMC41OCwxXX0seyJmIjozMiwidiI6WzAsMCwwXX0seyJmIjo0
+; NCwidiI6WzAsMCwwXX0seyJmIjo2MCwidiI6WzAsMCwwXSwiZSI6WzAsMCwwLjU4LDFdfSx7ImYi
+; Ojc2LCJ2IjpbMCwwLDBdfV19LCJmb290X2wucG9zIjp7ImtleXMiOlt7ImYiOjAsInYiOlsyNiwx
+; NCwtMV0sImUiOlswLjQyLDAsMC43NSwwLjc1XX0seyJmIjo4LCJ2IjpbMjYsMTQsLTFdfSx7ImYi
+; OjE2LCJ2IjpbMjguMDE1LDIxLDkuOTY3XSwiZSI6WzAuNDIsMCwxLDFdfSx7ImYiOjI0LCJ2Ijpb
+; MzAuMDIxLDE0LDIwLjAzMV19LHsiZiI6MjgsInYiOlszMC4xMzgsMTMuNTcsMjAuNjExXSwiZSI6
+; WzAsMCwwLjU4LDFdfSx7ImYiOjMyLCJ2IjpbMzAuMDI3LDE0LDE5Ljk2NV19LHsiZiI6NDQsInYi
+; OlsyOS45NTYsMTQsMjAuMDM3XX0seyJmIjo2MCwidiI6WzMzLjAxLDIwLDI0LjAyOF0sImUiOlsw
+; LDAsMC41OCwxXX0seyJmIjo3NiwidiI6WzMzLjk3NywxNCwyNi4wMjZdfV19LCJmb290X2wueWF3
+; Ijp7ImtleXMiOlt7ImYiOjAsInYiOjEyLCJlIjpbMC40MiwwLDAuNzUsMC43NV19LHsiZiI6OCwi
+; diI6MTJ9LHsiZiI6MTYsInYiOjksImUiOlswLjQyLDAsMSwxXX0seyJmIjoyNCwidiI6Nn0seyJm
+; IjoyOCwidiI6NC43ODcsImUiOlswLDAsMC41OCwxXX0seyJmIjozMiwidiI6NH0seyJmIjo0NCwi
+; diI6Mn0seyJmIjo2MCwidiI6MiwiZSI6WzAsMCwwLjU4LDFdfSx7ImYiOjc2LCJ2IjoyfV19LCJm
+; b290X2wucm9sbCI6eyJrZXlzIjpbeyJmIjowLCJ2IjowLCJlIjpbMC40MiwwLDAuNzUsMC43NV19
+; LHsiZiI6OCwidiI6MH0seyJmIjoxNiwidiI6MCwiZSI6WzAuNDIsMCwxLDFdfSx7ImYiOjI0LCJ2
+; IjowfSx7ImYiOjI4LCJ2IjowLCJlIjpbMCwwLDAuNTgsMV19LHsiZiI6MzIsInYiOjB9LHsiZiI6
+; NDQsInYiOjB9LHsiZiI6NjAsInYiOjAsImUiOlswLDAsMC41OCwxXX0seyJmIjo3NiwidiI6MH1d
+; fSwiZm9vdF9sLnN3aXZlbCI6eyJrZXlzIjpbeyJmIjowLCJ2Ijo0LjU3LCJlIjpbMC40MiwwLDAu
+; NzUsMC43NV19LHsiZiI6OCwidiI6NC4yMX0seyJmIjoxNiwidiI6NC41NywiZSI6WzAuNDIsMCwx
+; LDFdfSx7ImYiOjI0LCJ2Ijo2LjE0fSx7ImYiOjI4LCJ2Ijo1LjQxOSwiZSI6WzAsMCwwLjU4LDFd
+; fSx7ImYiOjMyLCJ2Ijo2LjA4fSx7ImYiOjQ0LCJ2Ijo3LjA2fSx7ImYiOjYwLCJ2Ijo2LjMxLCJl
+; IjpbMCwwLDAuNTgsMV19LHsiZiI6NzYsInYiOjYuMDN9XX0sInBlbHZpcy5yb3QiOnsia2V5cyI6
+; W3siZiI6MCwidiI6WzM4LDAsMF0sImUiOlswLjQyLDAsMC43NSwwLjc1XX0seyJmIjo4LCJ2Ijpb
+; NDAsMCwwXX0seyJmIjoxNiwidiI6WzM4LC0zLDBdLCJlIjpbMC40MiwwLDEsMV19LHsiZiI6MjQs
+; InYiOlszNCwtNiwwXX0seyJmIjoyOCwidiI6WzM0LjQxOCwtOC45MDksLTIuMjNdLCJlIjpbMCww
+; LDAuNTgsMV19LHsiZiI6MzIsInYiOlsyOSwtOCwwXX0seyJmIjo0NCwidiI6WzIwLC0xMCwwXX0s
+; eyJmIjo2MCwidiI6WzIyLC0xMCwwXSwiZSI6WzAsMCwwLjU4LDFdfSx7ImYiOjc2LCJ2IjpbMjQs
+; LTEwLDBdfV19fSwiYmFzZSI6eyJyb290LnBvcyI6WzAsMCwtNzBdLCJyb290LnlhdyI6MCwicGVs
+; dmlzLnBvcyI6WzgsLTE1LjY0OCwyMS40ODVdLCJwZWx2aXMucm90IjpbMzgsMCwwXSwidG9yc28u
+; cm90IjpbMjIsMCwwXSwiaGVhZC5yb3QiOlstMzAsMCwwXSwiaGFuZF9sLnBvcyI6Wy05LjgsMTE3
+; LjQyLDg0Ljg4M10sImhhbmRfbC53cmlzdCI6WzAsMCwwXSwiaGFuZF9sLnN3aXZlbCI6MTYxLjkz
+; LCJoYW5kX2wuc2hydWciOjAsImhhbmRfbC5vcGVuIjo3MCwiaGFuZF9sLnNoYXBlIjozLCJoYW5k
+; X2wuc3ByZWFkIjoyMCwiaGFuZF9sLnRodW1iIjozMCwiaGFuZF9sLmN1cmwwIjowLCJoYW5kX2wu
+; Y3VybDEiOjAsImhhbmRfbC5jdXJsMiI6MCwiaGFuZF9sLmN1cmwzIjowLCJoYW5kX2wuY3VybDQi
+; OjAsImZvb3RfbC5wb3MiOlsyNiwxNCwtMV0sImZvb3RfbC55YXciOjEyLCJmb290X2wucm9sbCI6
+; MCwiZm9vdF9sLnN3aXZlbCI6NC41NywiaGFuZF9yLnBvcyI6Wy00NS41MjUsODcuMTk3LDc0LjU0
+; Ml0sImhhbmRfci53cmlzdCI6WzAsMCwwXSwiaGFuZF9yLnN3aXZlbCI6LTU3LjMsImhhbmRfci5z
+; aHJ1ZyI6MCwiaGFuZF9yLm9wZW4iOjcwLCJoYW5kX3Iuc2hhcGUiOjMsImhhbmRfci5zcHJlYWQi
+; OjIwLCJoYW5kX3IudGh1bWIiOjMwLCJoYW5kX3IuY3VybDAiOjAsImhhbmRfci5jdXJsMSI6MCwi
+; aGFuZF9yLmN1cmwyIjowLCJoYW5kX3IuY3VybDMiOjAsImhhbmRfci5jdXJsNCI6MCwiZm9vdF9y
+; LnBvcyI6Wy0xMiwxNCw0MV0sImZvb3Rfci55YXciOi0xMiwiZm9vdF9yLnJvbGwiOjAsImZvb3Rf
+; ci5zd2l2ZWwiOjkuODUsImZvbGxvdy5ib2R5IjowLCJmb2xsb3cudG9yc28iOjAsImZvbGxvdy5y
+; ZWFjaCI6ODUsImZvbGxvdy5zbW9vdGgiOjAsImZvbGxvdy5sYWciOjB9LCJmb2xsb3ciOnsiZHJp
+; dmVyIjoibm9uZSIsImFsbG93SCI6dHJ1ZSwiYWxsb3dWIjp0cnVlLCJhbGxvd1IiOnRydWV9LCJ0
+; cmFja3MiOltdLCJub3RpZmllcyI6W3siaWQiOiJudGZteDluMWh2ZTF6eiIsImYiOjAsImR1ciI6
+; MjQsIm5hbWUiOiJQaGFzZV9TZXR1cCIsInRyYWNrIjoiUGhhc2VzIiwiY2xhc3MiOiIvR2FtZS9B
+; bmltL05vdGlmaWVzL0JQX0FOU19QaGFzZS5CUF9BTlNfUGhhc2VfQyIsInBheWxvYWQiOnsicGhh
+; c2UiOiJTZXR1cCIsInByb3BlcnRpZXMiOnsiUGhhc2UiOiJTZXR1cCJ9fSwiY29sb3IiOiIjNWZi
+; ODc4In0seyJpZCI6Im50Zm14OW4xaHZuMjAyIiwiZiI6MCwiZHVyIjoyNCwibmFtZSI6IkJyYW5j
+; aFdpbmRvd19BIiwidHJhY2siOiJXaW5kb3dzIiwiY2xhc3MiOiIvR2FtZS9BbmltL05vdGlmaWVz
+; L0JQX0FOU19XaW5kb3cuQlBfQU5TX1dpbmRvd19DIiwicGF5bG9hZCI6eyJ3aW5kb3ciOiJicmFu
+; Y2giLCJ3cmVzdGxlciI6IkEiLCJyb2xlIjoicGVyZm9ybWVyIiwiY2xvc2VzIjoiQnJhbmNoIiwi
+; dGVjaG5pcXVlIjoiVW5kZXJob29rIiwicHJvcGVydGllcyI6eyJXcmVzdGxlciI6IkEiLCJLaW5k
+; IjoiYnJhbmNoIiwiQ2xvc2VzIjoiQnJhbmNoIiwiTmV4dCI6IiIsIlRlY2huaXF1ZSI6IlVuZGVy
+; aG9vayJ9fSwiY29sb3IiOiIjZTA2YzlmIiwiY2hhciI6IkEifSx7ImlkIjoibnRmbXg5bjFodnMy
+; MDQiLCJmIjowLCJkdXIiOjc2LCJuYW1lIjoiQ3VlLkxldmVsLlVwcmlnaHQiLCJ0cmFjayI6IkN1
+; ZXNfTGV2ZWwiLCJjbGFzcyI6Ii9HYW1lL0FuaW0vTm90aWZpZXMvQlBfQU5TX0N1ZS5CUF9BTlNf
+; Q3VlX0MiLCJwYXlsb2FkIjp7InRhZyI6IkN1ZS5MZXZlbC5VcHJpZ2h0IiwicHJvcGVydGllcyI6
+; eyJUYWdOYW1lIjoiQ3VlLkxldmVsLlVwcmlnaHQifX0sImNvbG9yIjoiIzliN2ZlMCIsImNoYXIi
+; OiJBIn0seyJpZCI6Im50Zm14OW4xaHZ4MjA2IiwiZiI6MCwiZHVyIjo3NiwibmFtZSI6IkN1ZS5T
+; dGFuY2UuTGVhZC5SaWdodCIsInRyYWNrIjoiQ3Vlc19TdGFuY2UiLCJjbGFzcyI6Ii9HYW1lL0Fu
+; aW0vTm90aWZpZXMvQlBfQU5TX0N1ZS5CUF9BTlNfQ3VlX0MiLCJwYXlsb2FkIjp7InRhZyI6IkN1
+; ZS5TdGFuY2UuTGVhZC5SaWdodCIsInByb3BlcnRpZXMiOnsiVGFnTmFtZSI6IkN1ZS5TdGFuY2Uu
+; TGVhZC5SaWdodCJ9fSwiY29sb3IiOiIjOWI3ZmUwIiwiY2hhciI6IkEifSx7ImlkIjoibnRmbXg5
+; bjFodzEyMDgiLCJmIjowLCJkdXIiOjE2LCJuYW1lIjoiQ3VlLlRpZS5Bcm0uQ29sbGFySGVhZCIs
+; InRyYWNrIjoiQ3Vlc19UaWVBcm0iLCJjbGFzcyI6Ii9HYW1lL0FuaW0vTm90aWZpZXMvQlBfQU5T
+; X0N1ZS5CUF9BTlNfQ3VlX0MiLCJwYXlsb2FkIjp7InRhZyI6IkN1ZS5UaWUuQXJtLkNvbGxhckhl
+; YWQiLCJwcm9wZXJ0aWVzIjp7IlRhZ05hbWUiOiJDdWUuVGllLkFybS5Db2xsYXJIZWFkIn19LCJj
+; b2xvciI6IiM5YjdmZTAiLCJjaGFyIjoiQSJ9LHsiaWQiOiJudGZteDluMWh3NzIwYSIsImYiOjAs
+; ImR1ciI6OSwibmFtZSI6IkN1ZS5UaWUuV2VpZ2h0LlN0aWxsIiwidHJhY2siOiJDdWVzX1RpZVdl
+; aWdodCIsImNsYXNzIjoiL0dhbWUvQW5pbS9Ob3RpZmllcy9CUF9BTlNfQ3VlLkJQX0FOU19DdWVf
+; QyIsInBheWxvYWQiOnsidGFnIjoiQ3VlLlRpZS5XZWlnaHQuU3RpbGwiLCJwcm9wZXJ0aWVzIjp7
+; IlRhZ05hbWUiOiJDdWUuVGllLldlaWdodC5TdGlsbCJ9fSwiY29sb3IiOiIjOWI3ZmUwIiwiY2hh
+; ciI6IkEifSx7ImlkIjoibnRmbXg5bjFod2UyMGMiLCJmIjo5LCJkdXIiOjksIm5hbWUiOiJDdWUu
+; VGllLldlaWdodC5QdXNoIiwidHJhY2siOiJDdWVzX1RpZVdlaWdodCIsImNsYXNzIjoiL0dhbWUv
+; QW5pbS9Ob3RpZmllcy9CUF9BTlNfQ3VlLkJQX0FOU19DdWVfQyIsInBheWxvYWQiOnsidGFnIjoi
+; Q3VlLlRpZS5XZWlnaHQuUHVzaCIsInByb3BlcnRpZXMiOnsiVGFnTmFtZSI6IkN1ZS5UaWUuV2Vp
+; Z2h0LlB1c2gifX0sImNvbG9yIjoiIzliN2ZlMCIsImNoYXIiOiJBIn0seyJpZCI6Im50Zm14OW4x
+; aHdoMjBkIiwiZiI6MTgsImR1ciI6NiwibmFtZSI6IkN1ZS5UaWUuV2VpZ2h0LlN0aWxsIiwidHJh
+; Y2siOiJDdWVzX1RpZVdlaWdodCIsImNsYXNzIjoiL0dhbWUvQW5pbS9Ob3RpZmllcy9CUF9BTlNf
+; Q3VlLkJQX0FOU19DdWVfQyIsInBheWxvYWQiOnsidGFnIjoiQ3VlLlRpZS5XZWlnaHQuU3RpbGwi
+; LCJwcm9wZXJ0aWVzIjp7IlRhZ05hbWUiOiJDdWUuVGllLldlaWdodC5TdGlsbCJ9fSwiY29sb3Ii
+; OiIjOWI3ZmUwIiwiY2hhciI6IkEifSx7ImlkIjoibnRmbXg5bjFodmgyMDAiLCJmIjoyNCwiZHVy
+; Ijo1MiwibmFtZSI6IlBoYXNlX0ZvbGxvd1Rocm91Z2giLCJ0cmFjayI6IlBoYXNlcyIsImNsYXNz
+; IjoiL0dhbWUvQW5pbS9Ob3RpZmllcy9CUF9BTlNfUGhhc2UuQlBfQU5TX1BoYXNlX0MiLCJwYXls
+; b2FkIjp7InBoYXNlIjoiRm9sbG93VGhyb3VnaCIsInByb3BlcnRpZXMiOnsiUGhhc2UiOiJGb2xs
+; b3dUaHJvdWdoIn19LCJjb2xvciI6IiM1ZmI4NzgifSx7ImlkIjoibnRmbXg5bjFodmsyMDEiLCJm
+; IjoyNCwiZHVyIjowLCJuYW1lIjoiQnJhbmNoIiwidHJhY2siOiJGbG93IiwiY2xhc3MiOiIvR2Ft
+; ZS9BbmltL05vdGlmaWVzL0JQX0FOX0V2ZW50LkJQX0FOX0V2ZW50X0MiLCJwYXlsb2FkIjp7InRl
+; Y2huaXF1ZSI6IlVuZGVyaG9vayIsImxhYmVsIjoiRm9sbG93LXRocm91Z2giLCJwcm9wZXJ0aWVz
+; Ijp7IkxhYmVsIjoiRm9sbG93LXRocm91Z2gifX0sImNvbG9yIjoiI2Y1OWUwYiJ9LHsiaWQiOiJu
+; dGZteDluMWh3azIwZSIsImYiOjI0LCJkdXIiOjUyLCJuYW1lIjoiQ3VlLlRpZS5Bcm0uVW5kZXJo
+; b29rIiwidHJhY2siOiJDdWVzX1RpZUFybSIsImNsYXNzIjoiL0dhbWUvQW5pbS9Ob3RpZmllcy9C
+; UF9BTlNfQ3VlLkJQX0FOU19DdWVfQyIsInBheWxvYWQiOnsidGFnIjoiQ3VlLlRpZS5Bcm0uVW5k
+; ZXJob29rIiwicHJvcGVydGllcyI6eyJUYWdOYW1lIjoiQ3VlLlRpZS5Bcm0uVW5kZXJob29rIn19
+; LCJjb2xvciI6IiM5YjdmZTAiLCJjaGFyIjoiQSJ9LHsiaWQiOiJudGZteDluMWh3bTIwZiIsImYi
+; OjI0LCJkdXIiOjE5LCJuYW1lIjoiQ3VlLlRpZS5XZWlnaHQuUHVzaCIsInRyYWNrIjoiQ3Vlc19U
+; aWVXZWlnaHQiLCJjbGFzcyI6Ii9HYW1lL0FuaW0vTm90aWZpZXMvQlBfQU5TX0N1ZS5CUF9BTlNf
+; Q3VlX0MiLCJwYXlsb2FkIjp7InRhZyI6IkN1ZS5UaWUuV2VpZ2h0LlB1c2giLCJwcm9wZXJ0aWVz
+; Ijp7IlRhZ05hbWUiOiJDdWUuVGllLldlaWdodC5QdXNoIn19LCJjb2xvciI6IiM5YjdmZTAiLCJj
+; aGFyIjoiQSJ9LHsiaWQiOiJudGZteDluMWh3dDIwaCIsImYiOjQzLCJkdXIiOjMzLCJuYW1lIjoi
+; Q3VlLlRpZS5XZWlnaHQuU3RpbGwiLCJ0cmFjayI6IkN1ZXNfVGllV2VpZ2h0IiwiY2xhc3MiOiIv
+; R2FtZS9BbmltL05vdGlmaWVzL0JQX0FOU19DdWUuQlBfQU5TX0N1ZV9DIiwicGF5bG9hZCI6eyJ0
+; YWciOiJDdWUuVGllLldlaWdodC5TdGlsbCIsInByb3BlcnRpZXMiOnsiVGFnTmFtZSI6IkN1ZS5U
+; aWUuV2VpZ2h0LlN0aWxsIn19LCJjb2xvciI6IiM5YjdmZTAiLCJjaGFyIjoiQSJ9LHsiaWQiOiJu
+; dGZteDluMWh4MTIwayIsImYiOjQ0LCJkdXIiOjAsIm5hbWUiOiJVbmRlcmhvb2tEZWVwIiwidHJh
+; Y2siOiJFdmVudHMiLCJjbGFzcyI6Ii9HYW1lL0FuaW0vTm90aWZpZXMvQlBfQU5fRXZlbnQuQlBf
+; QU5fRXZlbnRfQyIsInBheWxvYWQiOnsibGFiZWwiOiJVbmRlcmhvb2sgZGVlcCIsInByb3BlcnRp
+; ZXMiOnsiTGFiZWwiOiJVbmRlcmhvb2sgZGVlcCJ9fSwiY29sb3IiOiIjNGRiNmU2In0seyJpZCI6
+; Im50Zm14OW4xaHg0MjBsIiwiZiI6NzAsImR1ciI6MCwibmFtZSI6Ik91dGNvbWVfU3VjY2VzcyIs
+; InRyYWNrIjoiRmxvdyIsImNsYXNzIjoiL0dhbWUvQW5pbS9Ob3RpZmllcy9CUF9BTl9PdXRjb21l
+; LkJQX0FOX091dGNvbWVfQyIsInBheWxvYWQiOnsic2VyaWVzIjoiUHVtbWVsaW5nIFNlcmllcyIs
+; ImVudHJ5IjoiVW5kZXJob29rIExlZnQgU3VjY2VzcyIsInJlc3VsdCI6IlN1Y2Nlc3MiLCJ3aW5u
+; ZXIiOiJBIiwid2lubmVyUm9sZSI6InBlcmZvcm1lciIsIm5leHQiOiIiLCJlbmRzT24iOiJVTkRF
+; UkhPT0siLCJ0ZWNobmlxdWUiOiJVbmRlcmhvb2siLCJwcm9wZXJ0aWVzIjp7IlNlcmllcyI6IlB1
+; bW1lbGluZyBTZXJpZXMiLCJFbnRyeSI6IlVuZGVyaG9vayBMZWZ0IFN1Y2Nlc3MiLCJSZXN1bHQi
+; OiJTdWNjZXNzIiwiV2lubmVyIjoiQSIsIldpbm5lclJvbGUiOiJwZXJmb3JtZXIiLCJOZXh0Ijoi
+; IiwiRW5kc09uIjoiVU5ERVJIT09LIiwiVGVjaG5pcXVlIjoiVW5kZXJob29rIiwiTm90aWZ5TmFt
+; ZSI6Ik91dGNvbWVfU3VjY2VzcyJ9fSwiY29sb3IiOiIjZjU5ZTBiIn1dLCJkcml2ZXJzIjp7Imdy
+; b3VwcyI6W119LCJjb250YWN0cyI6W3sidHlwZSI6ImdyaXAiLCJuYW1lIjoiUmlnaHQgaGFuZCBv
+; biBsb3dlcmFybSByIiwiY2hhciI6IkEiLCJlZmYiOiJoYW5kX3IiLCJ0Q2hhciI6IkIiLCJ0Qm9u
+; ZSI6Imxvd2VyYXJtX2wiLCJyZWYiOiJsb3dlcmFybV9yIiwid09mZiI6WzAsMSwwXSwib2ZmIjpb
+; MC44MzcsMC4zMjMsMC40NDJdLCJyb3QiOlswLDAsMCwxXSwic3RhcnQiOjAsImVuZCI6MjQsImJs
+; ZW5kSW4iOjAsImJsZW5kT3V0Ijo4LCJlbmFibGVkIjp0cnVlLCJvcmllbnQiOmZhbHNlLCJhdXRv
+; Ijp0cnVlLCJpZCI6ImdyaXBteDluMWh0ajF6bSJ9LHsidHlwZSI6ImdyaXAiLCJuYW1lIjoiTGVm
+; dCBoYW5kIG9uIG5lY2sgMDEiLCJjaGFyIjoiQSIsImVmZiI6ImhhbmRfbCIsInRDaGFyIjoiQiIs
+; InRCb25lIjoibmVjayIsInJlZiI6Im5lY2tfMDEiLCJ3T2ZmIjpbMS44LDUsOC44XSwib2ZmIjpb
+; MS44LC0zLjE5NCwtOS42MDRdLCJyb3QiOlswLDAsMCwxXSwic3RhcnQiOjAsImVuZCI6MiwiYmxl
+; bmRJbiI6MCwiYmxlbmRPdXQiOjgsImVuYWJsZWQiOnRydWUsIm9yaWVudCI6ZmFsc2UsImF1dG8i
+; OnRydWUsImlkIjoiZ3JpcG14OW4xaHRqMXpuIn0seyJ0eXBlIjoiZ3JpcCIsIm5hbWUiOiJMZWZ0
+; IGhhbmQgb24gdXBwZXJhcm0gbCIsImNoYXIiOiJBIiwiZWZmIjoiaGFuZF9sIiwidENoYXIiOiJC
+; IiwidEJvbmUiOiJ1cHBlcmFybV9yIiwicmVmIjoidXBwZXJhcm1fbCIsIndPZmYiOlstNSwtMTIs
+; MV0sIm9mZiI6Wy01LjY1OCwtMTEuNDY3LC0yLjU0N10sInJvdCI6WzAsMCwwLDFdLCJzdGFydCI6
+; MTYsImVuZCI6MTgsImJsZW5kSW4iOjYsImJsZW5kT3V0Ijo4LCJlbmFibGVkIjp0cnVlLCJvcmll
+; bnQiOmZhbHNlLCJhdXRvIjp0cnVlLCJpZCI6ImdyaXBteDluMWh0ajF6cSJ9LHsidHlwZSI6Imdy
+; aXAiLCJuYW1lIjoiTGVmdCBhcm0gdW5kZXIgdGhlIGFybXBpdCIsImNoYXIiOiJBIiwiZWZmIjoi
+; aGFuZF9sIiwidENoYXIiOiJCIiwidEJvbmUiOiJ1cHBlcmFybV9yIiwicmVmIjoidXBwZXJhcm1f
+; bCIsIndPZmYiOlstNCwtNyw1XSwib2ZmIjpbLTUuNTI5LC0zLjQ0NCwtNi44OTddLCJyb3QiOlsw
+; LDAsMCwxXSwic3RhcnQiOjI0LCJlbmQiOjI2LCJibGVuZEluIjo2LCJibGVuZE91dCI6OCwiZW5h
+; YmxlZCI6dHJ1ZSwib3JpZW50IjpmYWxzZSwiYXV0byI6dHJ1ZSwiaWQiOiJncmlwbXg5bjFodGox
+; enIifSx7InR5cGUiOiJncmlwIiwibmFtZSI6IlJpZ2h0IGhhbmQgb24gdGhlIGVsYm93IiwiY2hh
+; ciI6IkEiLCJlZmYiOiJoYW5kX3IiLCJ0Q2hhciI6IkIiLCJ0Qm9uZSI6Imxvd2VyYXJtX2wiLCJy
+; ZWYiOiJsb3dlcmFybV9yIiwid09mZiI6WzAsLTIsLTJdLCJvZmYiOlstMS4xMDUsLTAuOTA0LC0y
+; LjQ0Ml0sInJvdCI6WzAsMCwwLDFdLCJzdGFydCI6MzIsImVuZCI6NzYsImJsZW5kSW4iOjYsImJs
+; ZW5kT3V0Ijo4LCJlbmFibGVkIjp0cnVlLCJvcmllbnQiOmZhbHNlLCJhdXRvIjp0cnVlLCJpZCI6
+; ImdyaXBteDluMWh0ajF6dSJ9LHsidHlwZSI6ImdyaXAiLCJuYW1lIjoiTGVmdCB1bmRlcmhvb2ss
+; IGhhbmQgb24gdGhlIGJhY2sgb2YgdGhlIHNob3VsZGVyIiwiY2hhciI6IkEiLCJlZmYiOiJoYW5k
+; X2wiLCJ0Q2hhciI6IkIiLCJ0Qm9uZSI6InVwcGVyYXJtX3IiLCJyZWYiOiJ1cHBlcmFybV9sIiwi
+; d09mZiI6Wy0yLDMsN10sIm9mZiI6WzAuODM4LC0wLjA0NywtNy44MjldLCJyb3QiOlswLDAsMCwx
+; XSwic3RhcnQiOjMyLCJlbmQiOjc2LCJibGVuZEluIjo2LCJibGVuZE91dCI6OCwiZW5hYmxlZCI6
+; dHJ1ZSwib3JpZW50IjpmYWxzZSwiYXV0byI6dHJ1ZSwiaWQiOiJncmlwbXg5bjFodGoxenYifV0s
+; Im1hcmtlcnMiOlt7ImlkIjoibW14OW4xaHRqMXp4IiwiZiI6MjQsIm5hbWUiOiJGb2xsb3ctdGhy
+; b3VnaCIsImtpbmQiOiJicmFuY2gifSx7ImlkIjoibW14OW4xaHRqMXp5IiwiZiI6NDQsIm5hbWUi
+; OiJVbmRlcmhvb2sgZGVlcCIsImtpbmQiOiJldmVudCJ9XSwiY3VydmVzIjp7Imhhc2giOiJmbnYx
+; YTY0OjFiODc4YTc1Yjc5NTY0ZDciLCJjb3ZlcnMiOiJVVEYtOCB0ZXh0IGZyb20gdGhlIGxpbmUg
+; J09iamVjdHM6JyB0byB0aGUgZW5kIG9mIHRoZSBmaWxlLCBMRiBsaW5lIGVuZHMifX0=
+; MotionEditor-Project-End
+
+FBXHeaderExtension:  {
+	FBXHeaderVersion: 1003
+	FBXVersion: 7400
+	CreationTimeStamp:  {
+		Version: 1000
+		Year: 2026
+		Month: 12
+		Day: 4
+		Hour: 18
+		Minute: 52
+		Second: 3
+		Millisecond: 0
+	}
+	Creator: "Motion Editor 1.2"
+}
+GlobalSettings:  {
+	Version: 1000
+	Properties70:  {
+		P: "UpAxis", "int", "Integer", "",2
+		P: "UpAxisSign", "int", "Integer", "",1
+		P: "FrontAxis", "int", "Integer", "",1
+		P: "FrontAxisSign", "int", "Integer", "",-1
+		P: "CoordAxis", "int", "Integer", "",0
+		P: "CoordAxisSign", "int", "Integer", "",1
+		P: "OriginalUpAxis", "int", "Integer", "",2
+		P: "OriginalUpAxisSign", "int", "Integer", "",1
+		P: "UnitScaleFactor", "double", "Number", "",1
+		P: "OriginalUnitScaleFactor", "double", "Number", "",1
+		P: "TimeMode", "enum", "", "",3
+		P: "TimeSpanStart", "KTime", "Time", "",0
+		P: "TimeSpanStop", "KTime", "Time", "",58502466800
+		P: "CustomFrameRate", "double", "Number", "",60
+	}
+}
+
+Documents:  {
+	Count: 1
+	Document: 999999, "Scene", "Scene" {
+		Properties70:  {
+			P: "SourceObject", "object", "", ""
+			P: "ActiveAnimStackName", "KString", "", "", "T_Underhook_L_S"
+		}
+		RootNode: 0
+	}
+}
+References:  {
+}
+Definitions:  {
+	Version: 100
+	Count: 149
+	ObjectType: "GlobalSettings" {
+		Count: 1
+	}
+	ObjectType: "NodeAttribute" {
+		Count: 23
+	}
+	ObjectType: "Model" {
+		Count: 23
+	}
+	ObjectType: "AnimationStack" {
+		Count: 1
+	}
+	ObjectType: "AnimationLayer" {
+		Count: 1
+	}
+	ObjectType: "AnimationCurveNode" {
+		Count: 25
+	}
+	ObjectType: "AnimationCurve" {
+		Count: 75
+	}
+}
+
+Objects:  {
+	NodeAttribute: 1000024, "NodeAttribute::root", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000001, "Model::root", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,0,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",89.99999,0,0
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000025, "NodeAttribute::pelvis", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000002, "Model::pelvis", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",8,76.000275,21.000212
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",46.72167,0,0
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000026, "NodeAttribute::spine_01", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000003, "Model::spine_01", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,8.142371,0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",0.764617,0,0
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000027, "NodeAttribute::spine_02", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000004, "Model::spine_02", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,12.441421,-0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",-3.308145,0,0
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000028, "NodeAttribute::spine_03", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000005, "Model::spine_03", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,12.640784,-0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",10.71138,0,0
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000029, "NodeAttribute::neck_01", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000006, "Model::neck_01", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,23.236645,-0.000002
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",23.733592,0,0
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000030, "NodeAttribute::head", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000007, "Model::head", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,9.600573,0.000007
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",-48.623109,0,0
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000031, "NodeAttribute::clavicle_l", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000008, "Model::clavicle_l", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",2.67,15.925002,1.424202
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",-133.776418,-82.615302,34.26954
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000032, "NodeAttribute::upperarm_l", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000009, "Model::upperarm_l", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-0,17.685425,-0.000015
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",38.644657,-36.756549,168.34421
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000033, "NodeAttribute::lowerarm_l", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000010, "Model::lowerarm_l", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0.00001,28.764814,0.000008
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",-11.714792,8.186812,-6.988672
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000034, "NodeAttribute::hand_l", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000011, "Model::hand_l", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-0.000005,20.695154,0.000001
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",-2.332586,-16.564861,15.358687
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000035, "NodeAttribute::clavicle_r", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000012, "Model::clavicle_r", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-2.67,15.925002,1.424202
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",-133.776418,82.615302,-34.26954
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000036, "NodeAttribute::upperarm_r", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000013, "Model::upperarm_r", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,17.685425,-0.000015
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",103.07375,-6.912874,127.670181
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000037, "NodeAttribute::lowerarm_r", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000014, "Model::lowerarm_r", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-0.00001,28.764814,0.000008
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",-118.173281,66.090187,49.722758
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000038, "NodeAttribute::hand_r", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000015, "Model::hand_r", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0.000005,20.695154,0.000001
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",-2.332585,16.564855,-15.358689
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000039, "NodeAttribute::thigh_l", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000016, "Model::thigh_l", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",8.900001,-2.610203,0.45014
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",121.390383,19.801568,3.434641
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000040, "NodeAttribute::calf_l", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000017, "Model::calf_l", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-0,39.502204,0.000001
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",64.330613,-4.979538,6.626758
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000041, "NodeAttribute::foot_l", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000018, "Model::foot_l", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-0.000001,36.291346,-0.000001
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",-99.454843,8.586634,3.677652
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000042, "NodeAttribute::ball_l", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000019, "Model::ball_l", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-0,14.583776,-0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",-122.40645,48.694691,-142.676277
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000043, "NodeAttribute::thigh_r", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000020, "Model::thigh_r", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",-8.900001,-2.610203,0.45014
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",81.126313,-19.029061,9.978203
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000044, "NodeAttribute::calf_r", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000021, "Model::calf_r", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,39.502204,0.000001
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",62.359117,4.779682,-6.460996
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000045, "NodeAttribute::foot_r", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000022, "Model::foot_r", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0.000001,36.291346,-0.000001
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",-60.836084,-5.898856,1.730216
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	NodeAttribute: 1000046, "NodeAttribute::ball_r", "LimbNode" {
+		TypeFlags: "Skeleton"
+	}
+	Model: 1000023, "Model::ball_r", "LimbNode" {
+		Version: 232
+		Properties70:  {
+			P: "InheritType", "enum", "", "",1
+			P: "DefaultAttributeIndex", "int", "Integer", "",0
+			P: "Lcl Translation", "Lcl Translation", "", "A",0,14.583776,-0
+			P: "Lcl Rotation", "Lcl Rotation", "", "A",-122.40645,-48.694691,142.676277
+			P: "Lcl Scaling", "Lcl Scaling", "", "A",1,1,1
+		}
+		Shading: Y
+		Culling: "CullingOff"
+	}
+	AnimationStack: 1000047, "AnimStack::T_Underhook_L_S", "" {
+		Properties70:  {
+			P: "LocalStart", "KTime", "Time", "",0
+			P: "LocalStop", "KTime", "Time", "",58502466800
+			P: "ReferenceStart", "KTime", "Time", "",0
+			P: "ReferenceStop", "KTime", "Time", "",58502466800
+		}
+	}
+	AnimationLayer: 1000048, "AnimLayer::BaseLayer", "" {
+	}
+	AnimationCurveNode: 1000049, "AnimCurveNode::T", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",0
+			P: "d|Y", "Number", "", "A",0
+			P: "d|Z", "Number", "", "A",0
+		}
+	}
+	AnimationCurveNode: 1000053, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",89.99999
+			P: "d|Y", "Number", "", "A",0
+			P: "d|Z", "Number", "", "A",0
+		}
+	}
+	AnimationCurveNode: 1000057, "AnimCurveNode::T", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",8
+			P: "d|Y", "Number", "", "A",76.000275
+			P: "d|Z", "Number", "", "A",21.000212
+		}
+	}
+	AnimationCurveNode: 1000061, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",46.72167
+			P: "d|Y", "Number", "", "A",0
+			P: "d|Z", "Number", "", "A",0
+		}
+	}
+	AnimationCurveNode: 1000065, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",0.764617
+			P: "d|Y", "Number", "", "A",0
+			P: "d|Z", "Number", "", "A",0
+		}
+	}
+	AnimationCurveNode: 1000069, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",-3.308145
+			P: "d|Y", "Number", "", "A",0
+			P: "d|Z", "Number", "", "A",0
+		}
+	}
+	AnimationCurveNode: 1000073, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",10.71138
+			P: "d|Y", "Number", "", "A",0
+			P: "d|Z", "Number", "", "A",0
+		}
+	}
+	AnimationCurveNode: 1000077, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",23.733592
+			P: "d|Y", "Number", "", "A",0
+			P: "d|Z", "Number", "", "A",0
+		}
+	}
+	AnimationCurveNode: 1000081, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",-48.623109
+			P: "d|Y", "Number", "", "A",0
+			P: "d|Z", "Number", "", "A",0
+		}
+	}
+	AnimationCurveNode: 1000085, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",-133.776418
+			P: "d|Y", "Number", "", "A",-82.615302
+			P: "d|Z", "Number", "", "A",34.26954
+		}
+	}
+	AnimationCurveNode: 1000089, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",38.644657
+			P: "d|Y", "Number", "", "A",-36.756549
+			P: "d|Z", "Number", "", "A",168.34421
+		}
+	}
+	AnimationCurveNode: 1000093, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",-11.714792
+			P: "d|Y", "Number", "", "A",8.186812
+			P: "d|Z", "Number", "", "A",-6.988672
+		}
+	}
+	AnimationCurveNode: 1000097, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",-2.332586
+			P: "d|Y", "Number", "", "A",-16.564861
+			P: "d|Z", "Number", "", "A",15.358687
+		}
+	}
+	AnimationCurveNode: 1000101, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",-133.776418
+			P: "d|Y", "Number", "", "A",82.615302
+			P: "d|Z", "Number", "", "A",-34.26954
+		}
+	}
+	AnimationCurveNode: 1000105, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",103.07375
+			P: "d|Y", "Number", "", "A",-6.912874
+			P: "d|Z", "Number", "", "A",127.670181
+		}
+	}
+	AnimationCurveNode: 1000109, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",-118.173281
+			P: "d|Y", "Number", "", "A",66.090187
+			P: "d|Z", "Number", "", "A",49.722758
+		}
+	}
+	AnimationCurveNode: 1000113, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",-2.332585
+			P: "d|Y", "Number", "", "A",16.564855
+			P: "d|Z", "Number", "", "A",-15.358689
+		}
+	}
+	AnimationCurveNode: 1000117, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",121.390383
+			P: "d|Y", "Number", "", "A",19.801568
+			P: "d|Z", "Number", "", "A",3.434641
+		}
+	}
+	AnimationCurveNode: 1000121, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",64.330613
+			P: "d|Y", "Number", "", "A",-4.979538
+			P: "d|Z", "Number", "", "A",6.626758
+		}
+	}
+	AnimationCurveNode: 1000125, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",-99.454843
+			P: "d|Y", "Number", "", "A",8.586634
+			P: "d|Z", "Number", "", "A",3.677652
+		}
+	}
+	AnimationCurveNode: 1000129, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",-122.40645
+			P: "d|Y", "Number", "", "A",48.694691
+			P: "d|Z", "Number", "", "A",-142.676277
+		}
+	}
+	AnimationCurveNode: 1000133, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",81.126313
+			P: "d|Y", "Number", "", "A",-19.029061
+			P: "d|Z", "Number", "", "A",9.978203
+		}
+	}
+	AnimationCurveNode: 1000137, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",62.359117
+			P: "d|Y", "Number", "", "A",4.779682
+			P: "d|Z", "Number", "", "A",-6.460996
+		}
+	}
+	AnimationCurveNode: 1000141, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",-60.836084
+			P: "d|Y", "Number", "", "A",-5.898856
+			P: "d|Z", "Number", "", "A",1.730216
+		}
+	}
+	AnimationCurveNode: 1000145, "AnimCurveNode::R", "" {
+		Properties70:  {
+			P: "d|X", "Number", "", "A",-122.40645
+			P: "d|Y", "Number", "", "A",-48.694691
+			P: "d|Z", "Number", "", "A",142.676277
+		}
+	}
+	AnimationCurve: 1000050, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000051, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000052, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000054, "AnimCurve::", "" {
+		Default: 89.99999
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992,89.999992
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000055, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000056, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000058, "AnimCurve::", "" {
+		Default: 8
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 8,8,8,8,8,8,8,8,8,8.087891,8.328125,8.685547,9.125,9.611328,10.109375,10.583984,11,11.078586,11.288002,11.604685,12.01148,12.488019,13.006064,13.526786,14,14.034109,14.051625,14.058078,14.059,14.040071,14.013902,14.00145,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000059, "AnimCurve::", "" {
+		Default: 76.000275
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 76.000275,75.934311,75.736244,75.405647,74.952332,74.410095,73.844627,73.3461,73.000275,72.7659,72.562775,72.3909,72.250267,72.140892,72.062767,72.015892,72.000267,72.000267,72.000267,72.000267,72.000267,72.000267,72.000267,72.000267,72.000267,71.931198,71.779266,71.627327,71.558266,72.198517,73.186806,73.816551,74.000267,74.417282,74.855759,75.304695,75.753082,76.189919,76.604202,76.984932,77.321114,77.601738,77.815811,77.952316,78.000267,77.99453,77.977806,77.950829,77.91433,77.869041,77.815697,77.755028,77.687767,77.614647,77.5364,77.453758,77.367455,77.278221,77.18679,77.093895,77.000267,76.837166,76.666878,76.492386,76.317101,76.144142,75.97625,75.815842,75.665024,75.525604,75.3992,75.287254,75.191154,75.112343,75.052559,75.014091,75.000267
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000060, "AnimCurve::", "" {
+		Default: 21.000212
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 21.000212,21.000212,21.000212,21.000212,21.000212,21.000212,21.000212,21.00021,21.00021,21.210171,21.773647,22.59103,23.56271,24.589077,25.570522,26.407436,27.00021,27.074181,27.231457,27.383362,27.475029,27.499943,27.507446,27.609749,28.00021,28.547085,29.37521,30.390835,31.50021,33.689381,35.622639,36.699062,37.00021,37.650021,38.28204,38.888882,39.463173,39.997532,40.484585,40.91695,41.287247,41.5881,41.81213,41.951962,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021,42.00021
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000062, "AnimCurve::", "" {
+		Default: 46.72167
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 46.721668,46.766266,46.906651,47.156563,47.515575,47.944809,48.356289,48.636646,48.721668,48.676746,48.549793,48.352531,48.096668,47.793934,47.456043,47.094715,46.721668,46.639751,46.392941,45.95977,45.335709,44.561607,43.738216,43.037422,42.721668,42.820541,43.050129,43.292801,43.406879,41.904888,39.595142,38.13839,37.721668,36.787392,35.803444,34.794773,33.786335,32.803089,31.869984,31.011969,30.254004,29.621037,29.138023,28.829914,28.721668,28.736805,28.78026,28.849108,28.940416,29.051258,29.178701,29.319813,29.47167,29.631336,29.795889,29.962393,30.127918,30.289541,30.444324,30.589346,30.721668,30.925941,31.11883,31.302666,31.477945,31.644705,31.80274,31.95167,32.090954,32.219902,32.337624,32.443031,32.53474,32.611034,32.669701,32.707867,32.721668
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000063, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,0,0,0,0,0,0,0,0,-0.087891,-0.328125,-0.685547,-1.125,-1.611328,-2.109375,-2.583984,-3,-3.077336,-3.272955,-3.54808,-3.882113,-4.271207,-4.728226,-5.284455,-6,-6.536257,-7.072865,-7.482031,-7.644147,-7.790414,-7.944805,-7.995425,-8,-8.039351,-8.148149,-8.312501,-8.518518,-8.752316,-9,-9.247685,-9.481482,-9.6875,-9.851852,-9.960648,-10,-9.999999,-10,-10,-9.999999,-10,-10,-10.000001,-10,-10,-10,-10,-10,-10,-10,-10,-9.999999,-10.000001,-10,-10,-10,-10.000001,-10,-10,-10.000001,-10,-10,-10,-10.000001,-10,-10.000001,-10,-10
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000064, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,0,0,0,0,0,0,0,0,-0,-0,-0,-0,-0,-0,-0,-0,-0.000001,-0.000001,-0.000001,-0.000001,-0.000001,-0.000001,-0.000001,-0.000001,-0.290535,-0.92915,-1.566634,-1.855959,-1.282002,-0.455664,-0.048208,-0.000001,-0.000001,-0.000001,-0.000002,-0.000001,-0.000001,-0.000001,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000001,-0.000001,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002,-0.000002
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000066, "AnimCurve::", "" {
+		Default: 0.764617
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0.764617,0.779477,0.826202,0.909144,1.02779,1.168854,1.303277,1.394411,1.421977,1.402448,1.349061,1.269633,1.171979,1.063905,0.953226,0.847761,0.755308,0.737858,0.691416,0.621319,0.531334,0.425725,0.310271,0.192827,0.083402,0.06117,0.057919,0.054733,0.032705,-0.185135,-0.413406,-0.54613,-0.583266,-0.663766,-0.744021,-0.822748,-0.898659,-0.970466,-1.036882,-1.096613,-1.148371,-1.190872,-1.222823,-1.242941,-1.249934,-1.249933,-1.249933,-1.249932,-1.249934,-1.249935,-1.249935,-1.249932,-1.249935,-1.249933,-1.249934,-1.249936,-1.249933,-1.249935,-1.249934,-1.249932,-1.249935,-1.249935,-1.249932,-1.249932,-1.249935,-1.249933,-1.249935,-1.249934,-1.249932,-1.249933,-1.249934,-1.249935,-1.249934,-1.249935,-1.249933,-1.249933,-1.249932
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000067, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,-0.058774,-0.243792,-0.573153,-1.046303,-1.611991,-2.154279,-2.523758,-2.635809,-2.635809,-2.635809,-2.635809,-2.635809,-2.635809,-2.635809,-2.635809,-2.635809,-2.636814,-2.648309,-2.685475,-2.759322,-2.872091,-3.015154,-3.167639,-3.294746,-3.318174,-3.330205,-3.334637,-3.335271,-3.322269,-3.304296,-3.295742,-3.294746,-3.294747,-3.294747,-3.294745,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294745,-3.294746,-3.294745,-3.294745,-3.294746,-3.294745,-3.294746,-3.294745,-3.294745,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294746,-3.294747,-3.294746,-3.294747,-3.294746,-3.294746,-3.294746
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000068, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,0.009016,0.0374,0.08793,0.16053,0.247359,0.330642,0.387419,0.404644,0.404644,0.404644,0.404644,0.404644,0.404644,0.404644,0.404644,0.404644,0.404798,0.406566,0.41228,0.423634,0.440977,0.462982,0.486444,0.506006,0.509612,0.511464,0.512146,0.512244,0.510243,0.507476,0.506159,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006,0.506006
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000070, "AnimCurve::", "" {
+		Default: -3.308145
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -3.308146,-3.293288,-3.246575,-3.163667,-3.045143,-2.904365,-2.770387,-2.679676,-2.652259,-2.671772,-2.725101,-2.804449,-2.902004,-3.009967,-3.12053,-3.225893,-3.318245,-3.335683,-3.382076,-3.45212,-3.542049,-3.647578,-3.762931,-3.880253,-3.989527,-4.011721,-4.014969,-4.018151,-4.040142,-4.257624,-4.485534,-4.618038,-4.655114,-4.735479,-4.815606,-4.894208,-4.969994,-5.041684,-5.107988,-5.167619,-5.219295,-5.261727,-5.293629,-5.31371,-5.32069,-5.320693,-5.320691,-5.320691,-5.320693,-5.320691,-5.320689,-5.32069,-5.320691,-5.320692,-5.320692,-5.320692,-5.320692,-5.32069,-5.320691,-5.320694,-5.320688,-5.320691,-5.320692,-5.320693,-5.320689,-5.320693,-5.320691,-5.320691,-5.320692,-5.320693,-5.32069,-5.32069,-5.32069,-5.320691,-5.320693,-5.320693,-5.320691
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000071, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,-0.058646,-0.243227,-0.571685,-1.043251,-1.606593,-2.14616,-2.513515,-2.624879,-2.625039,-2.625475,-2.626121,-2.626906,-2.627768,-2.628639,-2.629461,-2.630174,-2.631311,-2.643139,-2.680773,-2.755195,-2.868645,-3.012501,-3.165867,-3.293877,-3.317496,-3.329552,-3.334012,-3.334844,-3.323771,-3.307745,-3.300297,-3.299606,-3.300267,-3.30092,-3.301555,-3.30216,-3.302729,-3.30325,-3.303714,-3.304113,-3.304439,-3.304683,-3.304837,-3.304888,-3.304888,-3.304889,-3.304889,-3.304888,-3.304889,-3.304889,-3.304889,-3.304889,-3.30489,-3.304889,-3.30489,-3.304889,-3.304889,-3.304889,-3.304889,-3.304889,-3.304889,-3.304889,-3.304888,-3.304889,-3.304888,-3.304889,-3.304889,-3.304889,-3.30489,-3.304889,-3.304889,-3.304888,-3.304888,-3.304888,-3.304889,-3.304889
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000072, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,0.009815,0.040912,0.097017,0.1793,0.280296,0.37981,0.449132,0.4704,0.469504,0.467056,0.463414,0.458934,0.453975,0.448895,0.444052,0.439806,0.439172,0.438949,0.44185,0.449715,0.462876,0.479959,0.497857,0.511644,0.514014,0.515699,0.516203,0.515019,0.500353,0.484442,0.475529,0.473243,0.468602,0.463974,0.459433,0.455053,0.45091,0.447078,0.44363,0.440642,0.438188,0.436344,0.435182,0.434778,0.434778,0.434778,0.434778,0.434778,0.434778,0.434778,0.434778,0.434778,0.434778,0.434778,0.434778,0.434778,0.434778,0.434778,0.434779,0.434778,0.434778,0.434778,0.434778,0.434778,0.434778,0.434778,0.434778,0.434778,0.434779,0.434778,0.434778,0.434778,0.434778,0.434778,0.434779,0.434778
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000074, "AnimCurve::", "" {
+		Default: 10.71138
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 10.71138,10.726248,10.772989,10.856021,10.974884,11.116292,11.25105,11.342385,11.370003,11.350513,11.297236,11.217979,11.120525,11.01268,10.902238,10.796991,10.704743,10.687325,10.641008,10.571144,10.481538,10.376482,10.261751,10.14516,10.036545,10.014487,10.011285,10.008133,9.986185,9.76903,9.541451,9.409128,9.372118,9.291892,9.211905,9.13344,9.05778,8.986217,8.920031,8.860499,8.808913,8.76656,8.734716,8.714664,8.707694,8.707696,8.707697,8.707699,8.707699,8.707698,8.707697,8.707699,8.707698,8.707699,8.707696,8.707698,8.707699,8.707699,8.707697,8.707697,8.707696,8.7077,8.707695,8.707699,8.707696,8.707699,8.707697,8.707696,8.707698,8.707699,8.707698,8.707697,8.707699,8.707697,8.707699,8.707696,8.707698
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000075, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,-0.059113,-0.245154,-0.576168,-1.051299,-1.618718,-2.161974,-2.531706,-2.643767,-2.644004,-2.644646,-2.645585,-2.64671,-2.64792,-2.649121,-2.650227,-2.651169,-2.652353,-2.664377,-2.70246,-2.777659,-2.892221,-3.037437,-3.192226,-3.321409,-3.345245,-3.357406,-3.361907,-3.362759,-3.351671,-3.335436,-3.327805,-3.327069,-3.32763,-3.328162,-3.32866,-3.329116,-3.329526,-3.329887,-3.330194,-3.330452,-3.330654,-3.330801,-3.33089,-3.330921,-3.330922,-3.330922,-3.330922,-3.330923,-3.330922,-3.330923,-3.330922,-3.330922,-3.330922,-3.33092,-3.330922,-3.330924,-3.330923,-3.330923,-3.330922,-3.330922,-3.330921,-3.330921,-3.330923,-3.330923,-3.330924,-3.330922,-3.330921,-3.330922,-3.330922,-3.330922,-3.330923,-3.330923,-3.330923,-3.330922,-3.330921,-3.330923
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000076, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,0.00643,0.027072,0.065323,0.123651,0.198622,0.275855,0.331491,0.348846,0.347042,0.342112,0.334773,0.325746,0.315752,0.305513,0.295751,0.287191,0.285684,0.282618,0.279999,0.279032,0.279872,0.281708,0.283027,0.281839,0.281273,0.281927,0.281933,0.279398,0.252786,0.224796,0.208772,0.20439,0.19503,0.185697,0.17654,0.167709,0.159355,0.151627,0.144676,0.138652,0.133705,0.129986,0.127645,0.126831,0.126831,0.126831,0.12683,0.126831,0.126831,0.126831,0.12683,0.126831,0.126831,0.126831,0.126831,0.126831,0.126831,0.126831,0.126831,0.126831,0.12683,0.126831,0.126831,0.126831,0.126831,0.126831,0.126831,0.126831,0.12683,0.126831,0.126831,0.126831,0.126831,0.126831,0.126831,0.126831
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000078, "AnimCurve::", "" {
+		Default: 23.733592
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 23.733593,23.75115,23.803545,23.890236,24.008284,24.149485,24.298553,24.434095,24.533594,24.602734,24.661779,24.713152,24.759293,24.80258,24.845325,24.889759,24.938053,24.948338,24.972527,25.002701,25.035479,25.073214,25.124779,25.206604,25.346006,25.545616,25.844156,26.115784,26.234737,26.208143,26.170828,26.153313,26.151482,26.168056,26.212513,26.279282,26.362776,26.457394,26.557568,26.657688,26.752165,26.835388,26.901768,26.945702,26.961592,26.961592,26.961594,26.961588,26.96159,26.96159,26.96159,26.961586,26.961594,26.961588,26.961592,26.961594,26.961588,26.96159,26.961588,26.961594,26.961592,26.961594,26.961588,26.961588,26.961592,26.961592,26.961592,26.961592,26.961588,26.961588,26.961586,26.961588,26.961594,26.961594,26.961594,26.96159,26.96159
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000079, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,-0,0,-0,-0,0,-0,0,0,0.075479,0.280132,0.581274,0.946224,1.342298,1.736816,2.097095,2.390455,2.441878,2.572326,2.755144,2.971872,3.209614,3.459772,3.717604,3.984073,4.112607,4.194031,4.259718,4.341041,4.504063,4.643941,4.741824,4.780874,4.890258,5.011336,5.140068,5.272408,5.404318,5.531753,5.650672,5.757034,5.846796,5.915915,5.960352,5.976061,5.976062,5.976062,5.976062,5.976061,5.976062,5.976062,5.976061,5.97606,5.976062,5.976062,5.976062,5.976063,5.976062,5.976061,5.976062,5.976061,5.976061,5.976061,5.976061,5.976062,5.976062,5.976061,5.976062,5.976062,5.976062,5.976061,5.976062,5.976061,5.97606,5.976062,5.976062,5.976062
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000080, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,0,0,-0,-0,-0,0,-0,-0,0.006751,0.025053,0.051986,0.08463,0.120066,0.155375,0.187632,0.213908,0.218515,0.230204,0.246589,0.26602,0.287344,0.309793,0.332942,0.356882,0.368435,0.375755,0.381662,0.388976,0.403643,0.416233,0.425046,0.428563,0.438416,0.449325,0.460929,0.472863,0.484764,0.496265,0.507003,0.51661,0.524721,0.530969,0.534986,0.536406,0.536406,0.536406,0.536407,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406,0.536406
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000082, "AnimCurve::", "" {
+		Default: -48.623109
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -48.623108,-48.596775,-48.518173,-48.388145,-48.211082,-47.999268,-47.775665,-47.572361,-47.423119,-47.319435,-47.231415,-47.156281,-47.091228,-47.033062,-46.978039,-46.921753,-46.859241,-46.845692,-46.814377,-46.776497,-46.736748,-46.691338,-46.626751,-46.518337,-46.325417,-46.034836,-45.59362,-45.191757,-45.019405,-45.070522,-45.136379,-45.169781,-45.175446,-45.159031,-45.102081,-45.012703,-44.898983,-44.768932,-44.630581,-44.491856,-44.360691,-44.244965,-44.152557,-44.091328,-44.069157,-44.06916,-44.069157,-44.06916,-44.069157,-44.06916,-44.06916,-44.069157,-44.069157,-44.069157,-44.06916,-44.069157,-44.06916,-44.069164,-44.069157,-44.069157,-44.069164,-44.069164,-44.069157,-44.06916,-44.069157,-44.06916,-44.069164,-44.06916,-44.069157,-44.06916,-44.069157,-44.06916,-44.06916,-44.06916,-44.06916,-44.069157,-44.069157
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000083, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,0,-0,0,0,-0,0,0,-0,0.107157,0.397551,0.824652,1.342014,1.903234,2.461936,2.971771,3.386422,3.45904,3.643251,3.901407,4.207389,4.542828,4.895225,5.257203,5.628888,5.802918,5.906172,5.987779,6.097162,6.327185,6.525249,6.663514,6.718449,6.871329,7.039264,7.216733,7.398242,7.57833,7.751588,7.91265,8.056205,8.176978,8.269732,8.329232,8.350236,8.350236,8.350236,8.350236,8.350237,8.350237,8.350236,8.350236,8.350237,8.350236,8.350235,8.350236,8.350236,8.350237,8.350236,8.350236,8.350237,8.350237,8.350236,8.350236,8.350236,8.350236,8.350236,8.350236,8.350236,8.350236,8.350236,8.350236,8.350236,8.350236,8.350236,8.350236,8.350236
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000084, "AnimCurve::", "" {
+		Default: 0
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 0,0,0,0,0,0,-0,0,0,-0.03793,-0.141183,-0.293706,-0.479233,-0.681374,-0.883655,-1.06951,-1.222246,-1.249213,-1.317629,-1.413562,-1.527483,-1.65308,-1.786832,-1.928112,-2.08076,-2.168548,-2.242621,-2.30645,-2.363457,-2.449857,-2.522215,-2.573727,-2.594867,-2.656699,-2.728505,-2.80765,-2.891431,-2.977042,-3.061571,-3.141979,-3.215123,-3.277761,-3.326594,-3.358297,-3.369581,-3.369582,-3.369581,-3.369582,-3.369581,-3.369582,-3.369581,-3.369582,-3.369582,-3.369581,-3.369581,-3.369581,-3.369581,-3.369582,-3.369581,-3.369581,-3.369582,-3.369581,-3.369581,-3.369582,-3.369581,-3.369581,-3.369583,-3.369581,-3.369581,-3.369581,-3.369581,-3.369581,-3.369581,-3.369582,-3.369581,-3.369581,-3.369581
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000086, "AnimCurve::", "" {
+		Default: -133.776418
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -133.776413,-133.776443,-133.776443,-133.776443,-133.776443,-133.776428,-133.776443,-133.776459,-133.776459,-133.776443,-133.776489,-133.776443,-133.776443,-133.776459,-133.776474,-133.776428,-133.776474,-133.782074,-133.846832,-134.060242,-134.502396,-135.224854,-136.230286,-137.431213,-138.592697,-139.08403,-139.424988,-139.726959,-140.110184,-140.901443,-141.622803,-142.151947,-142.369431,-142.993332,-143.703369,-144.478897,-145.296799,-146.131561,-146.955276,-147.738327,-148.449554,-149.057327,-149.529739,-149.835403,-149.943787,-149.888641,-149.732986,-149.49173,-149.180084,-148.813309,-148.406479,-147.974686,-147.532455,-147.094101,-146.673294,-146.283264,-145.936813,-145.646194,-145.423569,-145.281052,-145.230682,-145.230713,-145.230698,-145.230667,-145.230698,-145.230682,-145.230698,-145.230713,-145.230667,-145.230713,-145.230667,-145.230698,-145.230667,-145.230713,-145.230698,-145.230682,-145.230713
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000087, "AnimCurve::", "" {
+		Default: -82.615302
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -82.615303,-82.615311,-82.615311,-82.615311,-82.615311,-82.615326,-82.615311,-82.615318,-82.615349,-82.615288,-82.615379,-82.615311,-82.615311,-82.615326,-82.615341,-82.615326,-82.615341,-82.616371,-82.62854,-82.667732,-82.744919,-82.860947,-83.004822,-83.154572,-83.280785,-83.329338,-83.361664,-83.389206,-83.42289,-83.488243,-83.543251,-83.580994,-83.595909,-83.636787,-83.679985,-83.723602,-83.765587,-83.804596,-83.839317,-83.869156,-83.8936,-83.912659,-83.926193,-83.934471,-83.93734,-83.935867,-83.931763,-83.925194,-83.916275,-83.905235,-83.892159,-83.877533,-83.86158,-83.84481,-83.827805,-83.811241,-83.795815,-83.782341,-83.771721,-83.764839,-83.762375,-83.762344,-83.762329,-83.762375,-83.762329,-83.762375,-83.762329,-83.762344,-83.76236,-83.762344,-83.76236,-83.762329,-83.762375,-83.762344,-83.762405,-83.762375,-83.762344
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000088, "AnimCurve::", "" {
+		Default: 34.26954
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 34.269539,34.269566,34.269566,34.269566,34.269566,34.269554,34.269566,34.269581,34.269577,34.269573,34.269608,34.269566,34.269566,34.269569,34.269596,34.269554,34.269585,34.289505,34.518211,35.263741,36.769676,39.132263,42.251568,45.772503,49.009956,50.338032,51.246853,52.043556,53.044151,55.075726,56.891415,58.203453,58.738171,60.258415,61.965698,63.805313,65.719994,67.650185,69.533821,71.307259,72.905212,74.262024,75.311615,75.988609,76.228355,76.106392,75.761948,75.227325,74.535172,73.718185,72.808807,71.839645,70.842583,69.849419,68.891197,67.998619,67.201897,66.530701,66.014656,65.683342,65.566154,65.56617,65.566154,65.566147,65.566154,65.566154,65.566154,65.56617,65.566139,65.56617,65.566139,65.566154,65.566147,65.56617,65.566185,65.566154,65.56617
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000090, "AnimCurve::", "" {
+		Default: 38.644657
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 38.644657,39.118427,40.525951,43.749062,49.698692,56.922325,64.266792,70.703766,74.036728,77.088425,88.148026,106.805336,99.915169,92.916466,99.546997,117.440063,138.718353,138.091354,146.08313,152.647293,151.598495,148.843613,150.260574,158.095459,169.70726,171.419098,164.91716,153.718262,144.902054,155.666733,173.326111,178.801071,175.241928,173.726501,173.802048,173.296646,171.408447,170.665497,169.693329,168.391235,166.672485,164.449814,161.680344,158.62468,149.71611,137.50325,132.140732,131.079086,131.93338,133.741928,136.049576,138.499863,140.768417,142.685684,144.144043,145.077728,145.454834,145.205933,144.10965,142.431396,140.523666,137.554016,135.140167,133.272766,131.858734,130.778656,129.92128,129.197342,128.542755,127.917252,127.301651,126.695068,126.112282,125.581329,125.141167,124.838806,124.726204
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000091, "AnimCurve::", "" {
+		Default: -36.756549
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -36.75655,-37.296146,-38.680538,-40.809738,-43.960209,-47.964924,-52.992306,-58.828037,-63.325748,-66.60273,-70.717514,-71.653244,-65.587151,-59.260479,-61.274883,-65.640701,-66.822868,-66.909943,-67.028152,-66.242233,-65.027466,-63.723736,-62.449825,-60.763699,-56.859047,-53.120293,-49.496155,-47.00848,-46.73209,-46.42173,-37.805683,-32.217098,-34.581837,-34.403965,-28.944393,-15.999928,-8.785518,-8.662689,-9.744763,-11.584702,-13.896588,-16.365398,-18.435699,-14.743105,4.500979,13.67872,14.675477,13.631299,11.863549,9.520061,6.572411,3.032344,-0.985342,-5.338202,-9.86182,-14.384434,-18.751886,-24.007458,-28.308622,-31.511316,-33.5779,-35.440712,-36.337349,-36.671196,-36.682552,-36.517227,-36.26334,-35.974014,-35.680737,-35.401234,-35.144329,-34.913673,-34.710865,-34.538296,-34.401291,-34.30925,-34.275265
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000092, "AnimCurve::", "" {
+		Default: 168.34421
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 168.344208,167.596039,165.460007,163.080826,162.373901,163.421448,165.822891,169.444565,176.188171,181.602783,175.485565,160.721375,177.368942,193.441772,187.595428,166.496323,142.529404,145.232117,137.472076,130.94989,133.250595,138.125137,138.777084,132.398651,120.989594,121.28627,131.894211,145.542328,154.479843,134.831253,104.631927,93.871719,96.074913,93.249054,82.930046,64.274628,54.818577,55.523987,58.163567,62.198837,67.262878,72.922028,78.377228,75.289902,44.560482,19.667986,10.888067,10.592835,14.174959,19.846041,26.772451,34.350063,42.12125,49.910259,57.625816,65.214989,72.636292,80.636345,88.210861,95.111,100.964165,108.468536,113.834373,117.55764,120.059715,121.711899,122.82386,123.639969,124.34095,125.048103,125.827881,126.696732,127.625908,128.547211,129.360214,129.942413,130.16391
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000094, "AnimCurve::", "" {
+		Default: -11.714792
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -11.714792,-11.673176,-11.615763,-15.248158,-27.501085,-44.430828,-61.929684,-77.180855,-88.345955,-95.187401,-97.877731,-96.935905,-94.006523,-90.854362,-89.068314,-89.264961,-90.603798,-91.542572,-92.451431,-92.284904,-90.228142,-87.150658,-84.489304,-83.525742,-84.611572,-86.133156,-88.149963,-90.084793,-91.2463,-92.728493,-93.305984,-93.618881,-94.089966,-94.41333,-93.965744,-92.644943,-91.178024,-89.64164,-87.671883,-85.277397,-82.480186,-79.308449,-75.790199,-72.494186,-69.556992,-67.122551,-65.195969,-63.478527,-62.064503,-61.02655,-60.437862,-60.326557,-60.616226,-61.216274,-62.034828,-62.981373,-63.993187,-66.694054,-69.033363,-70.839882,-71.979439,-73.087585,-73.918076,-74.552872,-75.045464,-75.43573,-75.754303,-76.024673,-76.264236,-76.484909,-76.693451,-76.891769,-77.077255,-77.243118,-77.379028,-77.471764,-77.506203
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000095, "AnimCurve::", "" {
+		Default: 8.186812
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 8.186812,8.189119,8.192273,7.9224,5.933043,0.27714,-9.417778,-21.122276,-31.383131,-38.23542,-41.032673,-40.046917,-37.025612,-33.850727,-32.088207,-32.280933,-33.601841,-34.537018,-35.449268,-35.28162,-33.229698,-30.226574,-27.698538,-26.799929,-27.813219,-29.25223,-31.192617,-33.08799,-34.241089,-35.728699,-36.313107,-36.630871,-37.110729,-37.441143,-36.984024,-35.644382,-34.173004,-32.651028,-30.72934,-28.44021,-25.83527,-22.977999,-19.936951,-17.218185,-14.906718,-13.073063,-11.675887,-10.471088,-9.50821,-8.818203,-8.433194,-8.360918,-8.549363,-8.943261,-9.488288,-10.129559,-10.828081,-12.758167,-14.505957,-15.903137,-16.805391,-17.698057,-18.376799,-18.901175,-19.311377,-19.638388,-19.906649,-20.135244,-20.338501,-20.526314,-20.704321,-20.874058,-21.033209,-21.175861,-21.292992,-21.373032,-21.402779
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000096, "AnimCurve::", "" {
+		Default: -6.988672
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -6.988672,-6.963551,-6.9289,-9.125598,-16.535267,-26.449087,-35.67841,-42.218403,-45.731411,-47.246162,-47.70245,-47.551632,-47.021027,-46.345596,-45.915173,-45.96423,-46.287273,-46.50227,-46.701309,-46.665516,-46.198574,-45.415211,-44.657848,-44.365845,-44.694229,-45.134266,-45.680588,-46.164333,-46.435448,-46.760204,-46.880257,-46.943798,-47.037426,-47.1003,-47.01297,-46.742538,-46.41991,-46.057064,-45.554935,-44.889702,-44.038521,-42.980705,-41.698223,-40.399254,-39.16769,-38.097576,-37.220909,-36.418373,-35.743412,-35.240124,-34.951809,-34.897068,-35.039383,-35.332611,-35.729122,-36.182499,-36.660889,-37.904816,-38.941181,-39.713856,-40.188309,-40.639771,-40.971542,-41.221275,-41.41272,-41.562931,-41.684566,-41.787117,-41.877449,-41.960209,-42.038036,-42.111675,-42.180241,-42.241295,-42.291145,-42.325058,-42.337635
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000098, "AnimCurve::", "" {
+		Default: -2.332586
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -2.332586,-2.332585,-2.332587,-2.332586,-2.332587,-2.332586,-2.332586,-2.332587,-2.332586,-2.332586,-2.332586,-2.332587,-2.332586,-2.332586,-2.332585,-2.332586,-2.332585,-2.332586,-2.332585,-2.332586,-2.332586,-2.332586,-2.332587,-2.332586,-2.332586,-2.332586,-2.332587,-2.332585,-2.332586,-2.332587,-2.332586,-2.332586,-2.332586,-2.332586,-2.332586,-2.332586,-2.332586,-2.332586,-2.332587,-2.332586,-2.332586,-2.332586,-2.332586,-2.332587,-2.332588,-2.332589,-2.332585,-2.332586,-2.332583,-2.332586,-2.332585,-2.332584,-2.332588,-2.332585,-2.332586,-2.332586,-2.332586,-2.332586,-2.332586,-2.332586,-2.332586,-2.332586,-2.332585,-2.332587,-2.332586,-2.332586,-2.332586,-2.332586,-2.332586,-2.332584,-2.332587,-2.332586,-2.332586,-2.332588,-2.332589,-2.332587,-2.332586
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000099, "AnimCurve::", "" {
+		Default: -16.564861
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -16.564861,-16.564857,-16.564856,-16.564859,-16.564857,-16.564859,-16.564857,-16.564857,-16.564859,-16.564857,-16.564857,-16.564857,-16.564857,-16.564857,-16.564859,-16.564857,-16.564859,-16.564859,-16.564857,-16.564857,-16.564857,-16.564857,-16.564857,-16.564859,-16.564861,-16.564856,-16.564857,-16.564857,-16.564857,-16.564857,-16.564857,-16.564859,-16.564859,-16.564857,-16.564857,-16.564857,-16.564857,-16.564859,-16.564859,-16.564857,-16.564859,-16.564859,-16.564859,-16.564859,-16.564857,-16.564861,-16.564857,-16.564856,-16.564857,-16.564859,-16.564857,-16.564854,-16.564857,-16.564861,-16.564859,-16.564857,-16.564856,-16.564857,-16.564859,-16.564859,-16.564857,-16.564857,-16.564859,-16.564857,-16.564859,-16.564859,-16.564857,-16.564861,-16.564859,-16.564857,-16.564857,-16.564857,-16.564857,-16.564857,-16.564859,-16.564857,-16.564857
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000100, "AnimCurve::", "" {
+		Default: 15.358687
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 15.358686,15.35869,15.358695,15.358687,15.35869,15.35869,15.358687,15.358694,15.358689,15.35869,15.35869,15.358693,15.358692,15.358688,15.358686,15.358693,15.358688,15.35869,15.358689,15.358693,15.35869,15.35869,15.358694,15.35869,15.358694,15.358692,15.358691,15.35869,15.358689,15.358694,15.358689,15.358692,15.358689,15.358692,15.358692,15.35869,15.358692,15.358692,15.358691,15.35869,15.35869,15.358692,15.35869,15.358692,15.358692,15.358691,15.358691,15.358691,15.358687,15.358692,15.35869,15.358686,15.358692,15.35869,15.358692,15.358692,15.35869,15.35869,15.358689,15.35869,15.35869,15.358689,15.358692,15.358692,15.358692,15.358692,15.358692,15.358693,15.358689,15.358691,15.358692,15.358689,15.358693,15.358692,15.358694,15.358691,15.358688
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000102, "AnimCurve::", "" {
+		Default: -133.776418
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -133.776413,-133.776443,-133.776443,-133.776413,-133.776443,-133.776459,-133.776459,-133.776489,-133.776474,-133.776443,-133.776459,-133.776443,-133.776428,-133.776459,-133.776459,-133.776459,-133.776474,-133.776428,-133.776428,-133.776459,-133.776459,-133.776428,-133.776459,-133.776459,-133.776428,-133.776459,-133.776443,-133.776443,-133.776428,-133.776459,-133.776428,-133.776459,-133.776459,-133.776489,-133.776459,-133.776443,-133.776443,-133.776443,-133.776459,-133.776489,-133.776428,-133.776459,-133.776474,-133.776443,-133.776443,-133.776428,-133.776428,-133.776459,-133.776459,-133.776443,-133.776459,-133.776443,-133.776474,-133.776443,-133.776443,-133.776489,-133.776459,-133.776474,-133.776459,-133.776459,-133.776474,-133.776474,-133.776443,-133.776459,-133.776474,-133.776459,-133.776428,-133.776459,-133.776428,-133.776474,-133.776459,-133.776459,-133.776459,-133.776428,-133.776443,-133.776443,-133.776443
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000103, "AnimCurve::", "" {
+		Default: 82.615302
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 82.615303,82.615311,82.615311,82.615288,82.615356,82.615326,82.615303,82.615395,82.615341,82.615311,82.615349,82.615295,82.615273,82.615303,82.615326,82.615341,82.615341,82.615273,82.615326,82.615326,82.615303,82.615326,82.615303,82.615318,82.615326,82.615303,82.615341,82.615311,82.615326,82.615318,82.615326,82.615326,82.615326,82.615379,82.615326,82.615311,82.615356,82.615311,82.615326,82.615341,82.615326,82.615303,82.615341,82.615311,82.615311,82.615326,82.615326,82.615303,82.615341,82.615341,82.615303,82.615311,82.615341,82.615311,82.615311,82.615379,82.615303,82.615341,82.615326,82.615326,82.615356,82.615356,82.615311,82.615303,82.615341,82.615318,82.615311,82.615326,82.615326,82.615311,82.615303,82.615303,82.615349,82.615326,82.615311,82.615311,82.615311
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000104, "AnimCurve::", "" {
+		Default: -34.26954
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -34.269539,-34.269566,-34.269566,-34.269535,-34.269566,-34.269569,-34.269577,-34.269596,-34.269585,-34.269566,-34.269577,-34.269562,-34.269547,-34.269577,-34.269569,-34.269581,-34.269596,-34.269547,-34.269554,-34.269569,-34.269577,-34.269554,-34.269577,-34.269581,-34.269554,-34.269577,-34.269562,-34.269566,-34.269554,-34.269581,-34.269554,-34.269569,-34.269569,-34.269608,-34.269581,-34.269566,-34.269566,-34.269566,-34.269569,-34.2696,-34.269554,-34.269577,-34.269585,-34.269566,-34.269566,-34.269554,-34.269554,-34.269577,-34.269581,-34.269562,-34.269577,-34.269566,-34.269585,-34.269566,-34.269566,-34.269608,-34.269577,-34.269596,-34.269569,-34.269569,-34.269592,-34.269588,-34.269566,-34.269577,-34.269585,-34.269581,-34.26955,-34.269569,-34.269554,-34.269592,-34.269577,-34.269577,-34.269577,-34.269554,-34.269566,-34.269566,-34.269566
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000106, "AnimCurve::", "" {
+		Default: 103.07375
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 103.073753,102.918991,102.510834,102.017097,101.739174,102.058403,103.209038,105.003944,106.85685,108.760788,111.177544,114.113586,117.73214,121.462036,124.401939,154.439468,154.863922,220.843246,252.337158,235.598373,199.173798,179.157364,167.492569,160.412384,156.620773,152.747635,148.792191,149.12999,154.85582,183.084534,224.115555,249.321884,261.749329,271.389648,276.552643,279.339966,280.655701,280.937317,280.10849,277.716522,272.873474,262.873169,233.105209,177.2258,176.247131,173.159866,170.452728,167.990356,165.664963,163.405212,161.181488,159.106293,157.273346,155.677261,154.316315,153.176697,152.594269,215.295746,242.896973,253.48175,257.718994,260.629974,262.447479,263.60144,264.338776,264.807892,265.105682,265.298523,265.432953,265.540741,265.641754,265.745972,265.854767,265.962524,266.058228,266.127167,266.153473
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000107, "AnimCurve::", "" {
+		Default: -6.912874
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -6.912874,-6.975928,-7.159806,-7.411539,-7.566155,-7.390166,-6.770826,-5.850846,-4.933951,-5.236453,-7.178163,-10.088142,-13.542225,-17.435596,-22.704464,-11.894266,67.654587,74.39476,74.644638,77.456688,76.812668,75.420052,74.701797,74.515884,74.453911,75.632614,78.628395,80.951073,82.181755,84.355186,84.616081,82.769829,80.885643,79.402611,78.265099,77.541931,77.219238,77.186478,77.422974,78.063858,79.282982,81.325996,84.327682,84.640434,84.533516,84.356422,84.163361,83.96244,83.760605,83.564178,83.3797,83.202873,83.025749,82.851463,82.683228,82.523712,82.411949,83.879028,81.862022,80.142769,79.177414,78.317726,77.704102,77.275108,76.978668,76.775238,76.634727,76.534271,76.456909,76.390762,76.3284,76.266243,76.204185,76.145012,76.093872,76.057655,76.043953
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000108, "AnimCurve::", "" {
+		Default: 127.670181
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 127.670181,127.769676,128.055344,128.538925,129.316956,130.50769,132.046295,133.557724,134.507919,132.443634,125.91024,115.705177,102.504684,86.515503,65.898529,-12.779119,-113.801826,-84.624077,-84.754776,-124.99527,-170.120834,-190.70842,-200.424744,-204.770279,-206.459686,-204.81015,-196.550064,-183.903915,-172.724625,-148.824585,-117.918213,-102.611961,-93.264473,-81.582283,-74.571655,-69.998192,-66.783249,-64.042107,-61.632065,-60.144604,-60.580185,-65.689995,-89.880783,-141.229584,-141.662018,-144.265427,-146.511337,-148.577942,-150.615646,-152.736816,-155.009644,-157.252884,-159.273865,-161.067932,-162.626022,-163.952301,-164.718506,-104.198883,-78.291107,-68.962379,-65.5093,-63.249901,-61.961586,-61.246109,-60.878468,-60.726898,-60.70713,-60.762264,-60.852512,-60.950478,-61.038475,-61.106609,-61.151646,-61.175522,-61.183784,-61.183887,-61.18288
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000110, "AnimCurve::", "" {
+		Default: -118.173281
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -118.173279,-118.319756,-118.68692,-119.111885,-119.429588,-119.53994,-119.381462,-118.853294,-117.869766,-116.939758,-116.623428,-116.879417,-117.503403,-118.568642,-119.880196,-118.410446,-115.966637,-119.912506,-115.554306,-108.054016,-101.425224,-98.008675,-96.54528,-96.105736,-96.144615,-93.764862,-86.986473,-77.806175,-72.222069,-74.773514,-82.397568,-90.351753,-94.227509,-94.273102,-94.292511,-94.298431,-94.296883,-94.294121,-94.295723,-94.303619,-94.324547,-94.389618,-94.541229,-94.227417,-94.183632,-94.148361,-94.119446,-94.098259,-94.086349,-94.085228,-94.096275,-94.119003,-94.150291,-94.187363,-94.227554,-94.268425,-94.315353,-94.367805,-94.384048,-94.396317,-94.404381,-94.414619,-94.412415,-94.410065,-94.408234,-94.406891,-94.405876,-94.405151,-94.404594,-94.404175,-94.403862,-94.403625,-94.403427,-94.403297,-94.403206,-94.403145,-94.40313
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000111, "AnimCurve::", "" {
+		Default: 66.090187
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 66.090187,66.378365,67.141716,68.126587,68.977585,69.309891,68.839691,67.511604,65.516716,63.905849,63.395103,63.807205,64.859383,66.888596,70.57045,77.164825,79.126106,70.724342,61.765358,52.214344,44.811058,41.17028,39.640137,39.183834,39.224136,36.779377,30.068712,21.662458,16.999569,19.08456,25.759518,33.352016,37.251163,37.29776,37.317593,37.323643,37.322056,37.319233,37.320873,37.328949,37.350334,37.416882,37.572052,37.251076,37.206356,37.170338,37.140808,37.119202,37.107048,37.1059,37.117168,37.140369,37.172302,37.210159,37.251221,37.292973,37.34095,37.394581,37.41119,37.423733,37.431992,37.442467,37.440201,37.437801,37.435936,37.434547,37.433521,37.432774,37.432201,37.431774,37.431454,37.43121,37.431019,37.430882,37.430786,37.430717,37.430695
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000112, "AnimCurve::", "" {
+		Default: 49.722758
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 49.722759,49.770271,49.909523,50.121902,50.340336,50.435665,50.302509,49.984634,49.635693,49.43634,49.384762,49.425995,49.546921,49.861069,50.856781,55.834801,59.180721,50.915367,49.248669,48.770382,48.186237,47.722664,47.486267,47.410736,47.4175,46.973064,45.370605,42.44672,40.288006,41.307281,44.012196,46.227932,47.064304,47.073177,47.076942,47.078091,47.077782,47.077251,47.07756,47.079098,47.083145,47.095718,47.124855,47.064293,47.055752,47.048859,47.043205,47.039051,47.03672,47.036499,47.038654,47.043133,47.04924,47.056488,47.064316,47.072258,47.081364,47.091515,47.094654,47.097015,47.098579,47.100552,47.100121,47.099678,47.099316,47.099056,47.098862,47.098724,47.09861,47.09853,47.098473,47.098427,47.098396,47.098362,47.098347,47.098335,47.098331
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000114, "AnimCurve::", "" {
+		Default: -2.332585
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -2.332585,-2.332586,-2.332586,-2.332584,-2.332588,-2.332586,-2.332586,-2.332585,-2.332587,-2.332586,-2.332586,-2.332587,-2.332586,-2.332586,-2.332585,-2.332589,-2.332586,-2.332585,-2.332587,-2.332583,-2.332588,-2.332582,-2.332586,-2.332582,-2.33258,-2.332582,-2.33259,-2.332585,-2.332588,-2.332588,-2.332588,-2.332589,-2.332582,-2.33259,-2.332585,-2.332584,-2.332586,-2.332585,-2.332585,-2.332587,-2.332587,-2.332585,-2.332587,-2.332588,-2.332588,-2.332586,-2.332579,-2.332586,-2.332586,-2.332582,-2.332584,-2.332586,-2.332585,-2.332582,-2.332585,-2.332582,-2.332585,-2.33259,-2.33259,-2.332586,-2.332585,-2.33259,-2.332587,-2.332587,-2.332589,-2.332584,-2.332589,-2.332585,-2.332587,-2.332587,-2.332586,-2.332583,-2.332588,-2.332583,-2.332587,-2.332586,-2.332583
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000115, "AnimCurve::", "" {
+		Default: 16.564855
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 16.564856,16.564859,16.564861,16.564854,16.564859,16.564856,16.564859,16.564857,16.564857,16.564856,16.564859,16.564863,16.564859,16.564856,16.564859,16.564857,16.564859,16.564857,16.564859,16.564859,16.564859,16.564861,16.564861,16.564856,16.564859,16.564857,16.564857,16.564861,16.564854,16.564857,16.564859,16.564859,16.564861,16.564857,16.564856,16.564863,16.564854,16.564857,16.564861,16.564865,16.564859,16.564859,16.564861,16.564859,16.564863,16.564856,16.564856,16.564857,16.564859,16.564857,16.564859,16.564861,16.564857,16.564859,16.564857,16.564854,16.564857,16.564859,16.564856,16.564857,16.564859,16.564861,16.564854,16.564859,16.564859,16.564857,16.564857,16.564859,16.564859,16.564857,16.564859,16.564856,16.564859,16.564857,16.564859,16.564857,16.564857
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000116, "AnimCurve::", "" {
+		Default: -15.358689
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -15.358689,-15.358692,-15.35869,-15.358686,-15.358693,-15.35869,-15.35869,-15.35869,-15.358692,-15.358691,-15.358691,-15.358692,-15.358692,-15.358691,-15.35869,-15.358694,-15.358691,-15.358687,-15.35869,-15.358689,-15.358692,-15.358691,-15.35869,-15.358688,-15.358687,-15.358687,-15.358693,-15.358692,-15.35869,-15.358688,-15.358692,-15.358692,-15.358687,-15.358688,-15.358693,-15.35869,-15.358693,-15.358688,-15.358694,-15.35869,-15.358686,-15.35869,-15.358692,-15.358691,-15.358688,-15.358695,-15.358688,-15.358693,-15.35869,-15.358689,-15.358687,-15.358688,-15.358691,-15.358687,-15.358688,-15.35869,-15.358692,-15.358692,-15.358689,-15.358693,-15.358686,-15.358694,-15.35869,-15.35869,-15.358696,-15.358688,-15.358693,-15.358692,-15.358694,-15.358686,-15.35869,-15.358693,-15.358691,-15.358689,-15.358696,-15.35869,-15.358686
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000118, "AnimCurve::", "" {
+		Default: 121.390383
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 121.390381,121.284294,120.96019,120.40715,119.640358,118.736519,117.847244,117.163437,116.812805,116.339882,115.412651,114.206093,112.870323,111.523262,110.256104,109.146683,108.278595,108.114166,107.706596,107.171349,106.628563,106.210899,106.030571,106.103279,106.254143,106.720772,107.431961,108.412033,109.671516,114.656761,120.526894,124.035965,125.022217,127.198868,129.448547,131.72403,133.977402,136.159836,138.221329,140.110458,141.774429,143.159027,144.209229,144.869705,145.085922,144.795914,144.325836,143.705093,142.963928,142.131943,141.237015,140.304733,139.358261,138.418304,137.503372,136.630112,135.81366,135.068054,134.406738,133.84317,133.391296,132.838074,132.457581,132.204361,132.04715,131.960724,131.923859,131.918488,131.929611,131.945374,131.957291,131.960388,131.953201,131.937622,131.918365,131.901917,131.895172
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000119, "AnimCurve::", "" {
+		Default: 19.801568
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 19.801569,19.813255,19.847654,19.903494,19.978647,20.069284,20.168661,20.26597,20.345615,20.44894,20.611368,20.804607,21.002247,21.180309,21.316879,21.391386,21.383945,21.370985,21.323919,21.225773,21.066498,20.849432,20.591381,20.320501,20.07358,20.208151,20.474146,20.685793,20.672688,20.138535,19.540052,19.202168,19.119551,18.971024,18.842821,18.734095,18.644018,18.571644,18.515764,18.474852,18.447021,18.43004,18.421425,18.418535,18.418774,18.443048,18.497734,18.579363,18.684565,18.810017,18.952354,19.108097,19.2736,19.444986,19.618107,19.788506,19.95141,20.10174,20.234138,20.34304,20.42275,20.502016,20.53652,20.538229,20.516405,20.47879,20.431866,20.38096,20.330309,20.283113,20.241602,20.207085,20.180048,20.160276,20.147074,20.139521,20.137007
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000120, "AnimCurve::", "" {
+		Default: 3.434641
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 3.434641,3.440145,3.454723,3.474245,3.495536,3.519793,3.554014,3.60676,3.674425,3.769624,3.902692,4.044314,4.166057,4.24058,4.241281,4.142564,3.921481,3.855624,3.657705,3.309201,2.800144,2.148711,1.405111,0.645123,-0.043075,0.172686,0.832441,1.578766,2.073284,2.286121,2.318991,2.408667,2.4976,2.777235,3.027899,3.249225,3.441519,3.605627,3.742799,3.854584,3.942683,4.008816,4.054581,4.081274,4.089703,4.124185,4.230772,4.399851,4.622036,4.888178,5.189327,5.516648,5.861289,6.214254,6.566266,6.907649,7.228291,7.517599,7.764591,7.958003,8.086511,8.183794,8.187241,8.12431,8.016341,7.880753,7.731661,7.580248,7.435071,7.302339,7.186173,7.088859,7.011118,6.952459,6.911628,6.887257,6.878894
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000122, "AnimCurve::", "" {
+		Default: 64.330613
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 64.330612,64.500069,65.006111,65.841927,66.971191,68.298622,69.65873,70.840454,71.653603,72.999611,75.540146,78.79599,82.330147,85.761047,88.753227,90.998352,92.193336,92.301384,92.423027,92.219513,91.405632,89.819229,87.485649,84.706947,82.174179,81.773232,81.789627,81.860458,81.640366,79.251137,75.950417,73.799828,73.166977,71.729736,70.206215,68.626694,67.024376,65.436043,63.902283,62.467609,61.180401,60.092117,59.256084,58.725498,58.550774,58.914528,59.662746,60.729885,62.04911,63.555351,65.187386,66.888718,68.607964,70.298492,71.917969,73.427551,74.791176,75.974663,76.944954,77.669182,78.113716,78.346001,78.160805,77.67897,76.991776,76.173912,75.287758,74.385422,73.509644,72.694267,71.964462,71.337036,70.821167,70.419685,70.131371,69.954521,69.892792
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000123, "AnimCurve::", "" {
+		Default: -4.979538
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -4.979538,-4.997042,-5.049615,-5.137445,-5.258068,-5.402711,-5.554083,-5.688178,-5.781827,-5.939295,-6.24473,-6.651569,-7.112298,-7.578104,-7.998902,-8.323393,-8.499128,-8.515121,-8.533148,-8.503,-8.383053,-8.152044,-7.819001,-7.433075,-7.091555,-7.038398,-7.040567,-7.049941,-7.020839,-6.7098,-6.295049,-6.034348,-5.959087,-5.790652,-5.615912,-5.438931,-5.263804,-5.094639,-4.935523,-4.790498,-4.663545,-4.558566,-4.479396,-4.42982,-4.413609,-4.447423,-4.517745,-4.619823,-4.748893,-4.900115,-5.068559,-5.249184,-5.436859,-5.626383,-5.812514,-5.989995,-6.153577,-6.298032,-6.418169,-6.508832,-6.5649,-6.594324,-6.570858,-6.510063,-6.424006,-6.322577,-6.213909,-6.104581,-5.999756,-5.903307,-5.817924,-5.745235,-5.685969,-5.640158,-5.607428,-5.587424,-5.580453
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000124, "AnimCurve::", "" {
+		Default: 6.626758
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 6.626758,6.640779,6.68243,6.750496,6.841003,6.945209,7.049472,7.137954,7.19768,7.294427,7.469668,7.679687,7.888357,8.07093,8.213508,8.310028,8.357677,8.361856,8.366537,8.358691,8.32656,8.260468,8.155032,8.016978,7.879584,7.856841,7.857778,7.861812,7.849247,7.707703,7.497047,7.350674,7.30627,7.203223,7.090712,6.970592,6.845223,6.717554,6.591158,6.470245,6.359615,6.264545,6.190579,6.143226,6.127561,6.160132,6.226658,6.320428,6.434495,6.562154,6.697268,6.834451,6.969149,7.09762,7.216891,7.324625,7.419021,7.498655,7.562328,7.608891,7.637062,7.651658,7.640028,7.609516,7.565364,7.511851,7.452699,7.391227,7.330388,7.272713,7.220259,7.174541,7.136526,7.106677,7.085099,7.071807,7.067155
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000126, "AnimCurve::", "" {
+		Default: -99.454843
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -99.454842,-99.561119,-99.878906,-100.405167,-101.119102,-101.962982,-102.833374,-103.595078,-104.12294,-104.935791,-106.41568,-108.272514,-110.233055,-112.047516,-113.486336,-114.334969,-114.390282,-114.278206,-113.82225,-112.780205,-110.980286,-108.420746,-105.316658,-102.12886,-99.606194,-99.720001,-100.537437,-101.666084,-102.714035,-103.743935,-103.976112,-103.862122,-103.787651,-103.557022,-103.264854,-102.919769,-102.532585,-102.116592,-101.687569,-101.263802,-100.865845,-100.516037,-100.237625,-100.053589,-99.985001,-100.064644,-100.355553,-100.821175,-101.424492,-102.129463,-102.902115,-103.710999,-104.527351,-105.324913,-106.079712,-106.769653,-107.374176,-107.873863,-108.250046,-108.484398,-108.558495,-108.393768,-108.002533,-107.454071,-106.802345,-106.091446,-105.357948,-104.632088,-103.938538,-103.296738,-102.721344,-102.222527,-101.806572,-101.476791,-101.235016,-101.0839,-101.03051
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000127, "AnimCurve::", "" {
+		Default: 8.586634
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 8.586635,8.590973,8.602963,8.620567,8.642488,8.669651,8.70506,8.750653,8.800456,8.840446,8.856251,8.828057,8.739779,8.583156,8.359136,8.078011,7.759091,7.685631,7.483547,7.170878,6.778504,6.359175,5.972303,5.651345,5.368277,5.271009,5.095139,4.978486,5.053439,5.64503,6.285767,6.654754,6.750801,6.940591,7.118915,7.284416,7.435863,7.572146,7.692277,7.795382,7.880688,7.947508,7.995222,8.02324,8.03097,8.020757,8.031224,8.061214,8.110077,8.17729,8.262168,8.363587,8.479786,8.608211,8.745417,8.887021,9.02773,9.161427,9.281346,9.380315,9.4511,9.518086,9.54404,9.539742,9.514087,9.474607,9.427488,9.377618,9.328696,9.283371,9.243396,9.20976,9.182835,9.162512,9.14838,9.139963,9.137078
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000128, "AnimCurve::", "" {
+		Default: 3.677652
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 3.677652,3.663587,3.622328,3.556085,3.46895,3.367509,3.260679,3.159348,3.077418,2.878544,2.462149,1.901655,1.267958,0.626611,0.036923,-0.448578,-0.784892,-0.835454,-0.95838,-1.118918,-1.293963,-1.467373,-1.619178,-1.716691,-1.717224,-1.550384,-1.294752,-1.082892,-1.045082,-1.238421,-1.377247,-1.427125,-1.436817,-1.447736,-1.443126,-1.424096,-1.392264,-1.349837,-1.29966,-1.245226,-1.190626,-1.140416,-1.099403,-1.072323,-1.063431,-1.080564,-1.106974,-1.138962,-1.172803,-1.205065,-1.232812,-1.253685,-1.2659,-1.268193,-1.259729,-1.240023,-1.208854,-1.166198,-1.112196,-1.047115,-0.971337,-0.822012,-0.653924,-0.474336,-0.289524,-0.104596,0.076293,0.249747,0.412977,0.563675,0.699924,0.820096,0.92275,1.006481,1.069677,1.110173,1.124695
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000130, "AnimCurve::", "" {
+		Default: -122.40645
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406456,-122.406448,-122.406456,-122.406448,-122.406456,-122.406456,-122.406448,-122.406448,-122.406448,-122.406448,-122.406464,-122.406448,-122.406448,-122.406464,-122.406448,-122.406448,-122.406448,-122.406456,-122.406448,-122.406448,-122.406456,-122.406464,-122.406464,-122.406441,-122.406464,-122.406448,-122.406448,-122.406464,-122.406448,-122.406448,-122.406464,-122.406456,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000131, "AnimCurve::", "" {
+		Default: 48.694691
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694695,48.694687,48.694695,48.694691,48.694695,48.694695,48.694691,48.694691,48.694687,48.694691,48.694695,48.694691,48.694687,48.694695,48.694691,48.694691,48.694687,48.694695,48.694691,48.694691,48.694698,48.694695,48.694695,48.694691,48.694695,48.694691,48.694691,48.694695,48.694691,48.694691,48.694695,48.694695,48.694687,48.694687,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691,48.694691
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000132, "AnimCurve::", "" {
+		Default: -142.676277
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -142.67627,-142.67627,-142.67627,-142.67627,-142.67627,-142.67627,-142.67627,-142.67627,-142.67627,-142.676285,-142.676285,-142.676285,-142.67627,-142.676285,-142.676285,-142.67627,-142.67627,-142.676285,-142.67627,-142.676285,-142.67627,-142.676285,-142.676285,-142.67627,-142.676285,-142.67627,-142.676285,-142.67627,-142.67627,-142.676285,-142.676285,-142.676285,-142.67627,-142.676285,-142.67627,-142.67627,-142.676285,-142.67627,-142.67627,-142.676285,-142.676285,-142.676285,-142.676285,-142.67627,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285,-142.676285
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000134, "AnimCurve::", "" {
+		Default: 81.126313
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 81.126312,80.973969,80.510506,79.723244,78.63224,77.336174,76.033058,74.980835,74.373299,74.186501,74.334419,74.767296,75.430687,76.259293,77.174446,78.085152,78.892014,79.034981,79.421379,80.015076,80.782738,81.671036,82.593674,83.42041,83.96537,83.470154,82.119156,80.46299,79.026924,78.877266,80.328163,81.651436,82.16938,83.679344,85.534782,87.659416,89.976257,92.405472,94.862289,97.255005,99.482857,101.434387,102.987442,104.012016,104.377785,104.351547,104.278526,104.162941,104.009018,103.82103,103.603241,103.359894,103.095238,102.813538,102.519028,102.215988,101.908607,101.601135,101.29776,101.002731,100.7202,100.256462,99.794907,99.337639,98.889267,98.454399,98.037247,97.641693,97.271255,96.929214,96.618721,96.342903,96.10508,95.909088,95.759682,95.663147,95.628357
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000135, "AnimCurve::", "" {
+		Default: -19.029061
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -19.02906,-19.039396,-19.069401,-19.116493,-19.176249,-19.242855,-19.311083,-19.377449,-19.435905,-19.556158,-19.794859,-20.115541,-20.480703,-20.854897,-21.206972,-21.511307,-21.747698,-21.785641,-21.886013,-22.0343,-22.215828,-22.412214,-22.601948,-22.762821,-22.874781,-22.720886,-22.479452,-22.296476,-22.333384,-22.812061,-23.192917,-23.289547,-23.259031,-23.055599,-22.760462,-22.400328,-21.99951,-21.579851,-21.161024,-20.761147,-20.397449,-20.087004,-19.847313,-19.696642,-19.654051,-19.659491,-19.665503,-19.672106,-19.67931,-19.68713,-19.69558,-19.704679,-19.714441,-19.724899,-19.736082,-19.748039,-19.76082,-19.774481,-19.789095,-19.804743,-19.821501,-19.852116,-19.884689,-19.918404,-19.952425,-19.986023,-20.018564,-20.049528,-20.078468,-20.105032,-20.128925,-20.149906,-20.167755,-20.18227,-20.193197,-20.200186,-20.202688
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000136, "AnimCurve::", "" {
+		Default: 9.978203
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 9.978203,10.005313,10.090984,10.24456,10.467253,10.736511,10.998019,11.17933,11.237288,11.049166,10.529023,9.753057,8.799454,7.750443,6.692997,5.718416,4.921051,4.784764,4.430702,3.916618,3.286845,2.58521,1.861559,1.175038,0.59283,0.959934,1.95636,3.046804,3.690904,2.751798,1.166786,0.387597,0.29856,0.333162,0.40944,0.516631,0.645156,0.786989,0.935417,1.084443,1.228008,1.359294,1.470286,1.55183,1.594372,1.604705,1.623601,1.650164,1.683516,1.722761,1.767016,1.815394,1.867008,1.920961,1.976362,2.032298,2.087868,2.142149,2.19422,2.243147,2.28799,2.357124,2.422017,2.483716,2.542566,2.598696,2.652112,2.702716,2.75033,2.794694,2.835456,2.872182,2.904322,2.931192,2.951941,2.965481,2.970384
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000138, "AnimCurve::", "" {
+		Default: 62.359117
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 62.359116,62.528442,63.03352,63.866249,64.989388,66.308418,67.660934,68.840256,69.658081,70.351608,71.1875,72.076653,72.934273,73.688385,74.283913,74.68248,74.858322,74.859116,74.837524,74.75338,74.581009,74.321251,74.008522,73.71817,73.575233,74.387901,76.18821,78.450233,80.687325,83.92012,85.881142,86.358597,86.221771,85.223488,83.647369,81.589439,79.146454,76.420593,73.524269,70.584969,67.75013,65.190712,63.101341,61.693794,61.180584,61.195168,61.237694,61.306328,61.399181,61.514381,61.650021,61.804184,61.974979,62.160507,62.358883,62.568264,62.786793,63.012661,63.244083,63.479298,63.716576,64.129868,64.560196,64.999336,65.438286,65.869141,66.285049,66.680237,67.049805,67.389664,67.69632,67.966682,68.197868,68.386787,68.529716,68.62149,68.654449
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000139, "AnimCurve::", "" {
+		Default: 4.779682
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 4.779682,4.796572,4.847261,4.931836,5.047873,5.187003,5.332844,5.46261,5.55401,5.632416,5.728009,5.830992,5.931581,6.021048,6.092367,6.140426,6.161711,6.161807,6.159191,6.149002,6.128165,6.096857,6.059313,6.0246,6.007562,6.10488,6.324342,6.607555,6.895691,7.325923,7.594733,7.661065,7.64202,7.503932,7.289002,7.014114,6.696377,6.353055,6.001497,5.658984,5.342574,5.068907,4.854102,4.713819,4.663563,4.664982,4.669129,4.675831,4.684908,4.696194,4.709512,4.724691,4.741555,4.759935,4.779658,4.800552,4.822442,4.84516,4.868529,4.892381,4.916543,4.958869,5.003263,5.048908,5.094875,5.140326,5.184509,5.226776,5.266551,5.303337,5.336702,5.366255,5.391625,5.412427,5.428206,5.438356,5.442005
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000140, "AnimCurve::", "" {
+		Default: -6.460996
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -6.460996,-6.475422,-6.518243,-6.588153,-6.681058,-6.788088,-6.895446,-6.987039,-7.049423,-7.101592,-7.163562,-7.228372,-7.289792,-7.342898,-7.384235,-7.411602,-7.423599,-7.423653,-7.422182,-7.416444,-7.404656,-7.386809,-7.365186,-7.344978,-7.334984,-7.391398,-7.512796,-7.65818,-7.793909,-7.975463,-8.076956,-8.100658,-8.093907,-8.043656,-7.960824,-7.846327,-7.701291,-7.528103,-7.331413,-7.118991,-6.902442,-6.69754,-6.523969,-6.403978,-6.359631,-6.360897,-6.364581,-6.370526,-6.378559,-6.38851,-6.400206,-6.413476,-6.428142,-6.444034,-6.460977,-6.478809,-6.497364,-6.51648,-6.536003,-6.555778,-6.575651,-6.610104,-6.645747,-6.681872,-6.717735,-6.752696,-6.786212,-6.817846,-6.84724,-6.87411,-6.898223,-6.919376,-6.937383,-6.952044,-6.963105,-6.97019,-6.972733
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000142, "AnimCurve::", "" {
+		Default: -60.836084
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -60.836082,-60.903484,-61.10368,-61.431145,-61.868279,-62.375957,-62.891609,-63.33947,-63.652042,-64.078835,-64.828201,-65.787498,-66.84391,-67.888145,-68.817093,-69.535034,-69.953239,-69.982422,-70.015327,-69.967522,-69.785278,-69.466957,-69.07338,-68.736382,-68.674812,-69.10675,-69.833862,-70.735397,-71.707939,-73.34568,-74.44931,-74.791176,-74.759712,-74.363464,-73.700569,-72.811203,-71.736015,-70.518929,-69.209732,-67.866692,-66.559082,-65.368797,-64.390457,-63.727707,-63.484459,-63.489799,-63.506149,-63.532852,-63.569157,-63.614353,-63.667702,-63.728481,-63.795937,-63.869347,-63.947998,-64.031158,-64.118164,-64.20829,-64.300903,-64.395325,-64.490929,-64.658089,-64.832428,-65.010323,-65.187927,-65.361946,-65.529541,-65.68837,-65.836502,-65.972313,-66.094513,-66.201965,-66.293602,-66.368309,-66.424713,-66.460876,-66.473854
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000143, "AnimCurve::", "" {
+		Default: -5.898856
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -5.898856,-5.900173,-5.905449,-5.917279,-5.936146,-5.957083,-5.969052,-5.959897,-5.928731,-5.846774,-5.695579,-5.510212,-5.322537,-5.156454,-5.025631,-4.933854,-4.877745,-4.866939,-4.836997,-4.789602,-4.727867,-4.660442,-4.605328,-4.594146,-4.679447,-4.901607,-5.293167,-5.618915,-5.668411,-5.234665,-4.766554,-4.497239,-4.424726,-4.282856,-4.16529,-4.079004,-4.028857,-4.016596,-4.04039,-4.094845,-4.171313,-4.258527,-4.34345,-4.412412,-4.452573,-4.457778,-4.460846,-4.461971,-4.46135,-4.459184,-4.455667,-4.450999,-4.445376,-4.438991,-4.432039,-4.424705,-4.417179,-4.409643,-4.402279,-4.395267,-4.388784,-4.377996,-4.366602,-4.354815,-4.342877,-4.33101,-4.319419,-4.308289,-4.297777,-4.288025,-4.279159,-4.27129,-4.264527,-4.258976,-4.254763,-4.252053,-4.251077
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000144, "AnimCurve::", "" {
+		Default: 1.730216
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 1.730216,1.750852,1.813496,1.919546,2.065965,2.239132,2.411972,2.549406,2.625968,2.540612,2.225853,1.728889,1.10014,0.39525,-0.324779,-0.994676,-1.546583,-1.642281,-1.890023,-2.247026,-2.679198,-3.153464,-3.63559,-4.090816,-4.487355,-4.220788,-3.606176,-2.906433,-2.404448,-2.01742,-1.768141,-1.576858,-1.484212,-1.201539,-0.889579,-0.569989,-0.262193,0.017972,0.259026,0.45428,0.602005,0.705304,0.771443,0.810213,0.830899,0.835703,0.842153,0.850167,0.859657,0.870534,0.882706,0.896081,0.910565,0.926064,0.942486,0.959741,0.97774,0.996396,1.015625,1.035347,1.055485,1.090628,1.1269,1.16366,1.200192,1.23587,1.270165,1.30263,1.332898,1.360661,1.385659,1.407666,1.426464,1.441815,1.453423,1.460877,1.463553
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000146, "AnimCurve::", "" {
+		Default: -122.40645
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406464,-122.406464,-122.406448,-122.406448,-122.406464,-122.406464,-122.406456,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406456,-122.406448,-122.406448,-122.406448,-122.406464,-122.406448,-122.406448,-122.406448,-122.406448,-122.406441,-122.406448,-122.406464,-122.406464,-122.406448,-122.406464,-122.406464,-122.406448,-122.406464,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448,-122.406448
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000147, "AnimCurve::", "" {
+		Default: -48.694691
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: -48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694695,-48.694695,-48.694691,-48.694691,-48.694695,-48.694691,-48.694695,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694687,-48.694691,-48.694691,-48.694687,-48.694687,-48.694695,-48.694687,-48.694695,-48.694687,-48.694695,-48.694687,-48.694695,-48.694687,-48.694691,-48.694687,-48.694687,-48.694691,-48.694695,-48.694691,-48.694691,-48.694695,-48.694691,-48.694695,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691,-48.694691
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+	AnimationCurve: 1000148, "AnimCurve::", "" {
+		Default: 142.676277
+		KeyVer: 4008
+		KeyTime: *77 {
+			a: 0,769769300,1539538600,2309307900,3079077200,3848846500,4618615800,5388385100,6158154400,6927923700,7697693000,8467462300,9237231600,10007000900,10776770200,11546539500,12316308800,13086078100,13855847400,14625616700,15395386000,16165155300,16934924600,17704693900,18474463200,19244232500,20014001800,20783771100,21553540400,22323309700,23093079000,23862848300,24632617600,25402386900,26172156200,26941925500,27711694800,28481464100,29251233400,30021002700,30790772000,31560541300,32330310600,33100079900,33869849200,34639618500,35409387800,36179157100,36948926400,37718695700,38488465000,39258234300,40028003600,40797772900,41567542200,42337311500,43107080800,43876850100,44646619400,45416388700,46186158000,46955927300,47725696600,48495465900,49265235200,50035004500,50804773800,51574543100,52344312400,53114081700,53883851000,54653620300,55423389600,56193158900,56962928200,57732697500,58502466800
+		}
+		KeyValueFloat: *77 {
+			a: 142.67627,142.67627,142.67627,142.67627,142.67627,142.67627,142.67627,142.67627,142.67627,142.676285,142.676285,142.67627,142.67627,142.676285,142.676285,142.676285,142.67627,142.67627,142.67627,142.67627,142.67627,142.676285,142.67627,142.67627,142.676285,142.67627,142.676285,142.676285,142.67627,142.676285,142.676285,142.676285,142.67627,142.67627,142.67627,142.67627,142.67627,142.676285,142.676285,142.67627,142.676285,142.676285,142.67627,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285,142.676285
+		}
+		KeyAttrFlags: *1 {
+			a: 24836
+		}
+		KeyAttrDataFloat: *4 {
+			a: 0,0,255790911,0
+		}
+		KeyAttrRefCount: *1 {
+			a: 77
+		}
+	}
+}
+
+Connections:  {
+	C: "OO",1000001,0
+	C: "OO",1000024,1000001
+	C: "OO",1000049,1000048
+	C: "OP",1000049,1000001, "Lcl Translation"
+	C: "OP",1000050,1000049, "d|X"
+	C: "OP",1000051,1000049, "d|Y"
+	C: "OP",1000052,1000049, "d|Z"
+	C: "OO",1000053,1000048
+	C: "OP",1000053,1000001, "Lcl Rotation"
+	C: "OP",1000054,1000053, "d|X"
+	C: "OP",1000055,1000053, "d|Y"
+	C: "OP",1000056,1000053, "d|Z"
+	C: "OO",1000002,1000001
+	C: "OO",1000025,1000002
+	C: "OO",1000057,1000048
+	C: "OP",1000057,1000002, "Lcl Translation"
+	C: "OP",1000058,1000057, "d|X"
+	C: "OP",1000059,1000057, "d|Y"
+	C: "OP",1000060,1000057, "d|Z"
+	C: "OO",1000061,1000048
+	C: "OP",1000061,1000002, "Lcl Rotation"
+	C: "OP",1000062,1000061, "d|X"
+	C: "OP",1000063,1000061, "d|Y"
+	C: "OP",1000064,1000061, "d|Z"
+	C: "OO",1000003,1000002
+	C: "OO",1000026,1000003
+	C: "OO",1000065,1000048
+	C: "OP",1000065,1000003, "Lcl Rotation"
+	C: "OP",1000066,1000065, "d|X"
+	C: "OP",1000067,1000065, "d|Y"
+	C: "OP",1000068,1000065, "d|Z"
+	C: "OO",1000004,1000003
+	C: "OO",1000027,1000004
+	C: "OO",1000069,1000048
+	C: "OP",1000069,1000004, "Lcl Rotation"
+	C: "OP",1000070,1000069, "d|X"
+	C: "OP",1000071,1000069, "d|Y"
+	C: "OP",1000072,1000069, "d|Z"
+	C: "OO",1000005,1000004
+	C: "OO",1000028,1000005
+	C: "OO",1000073,1000048
+	C: "OP",1000073,1000005, "Lcl Rotation"
+	C: "OP",1000074,1000073, "d|X"
+	C: "OP",1000075,1000073, "d|Y"
+	C: "OP",1000076,1000073, "d|Z"
+	C: "OO",1000006,1000005
+	C: "OO",1000029,1000006
+	C: "OO",1000077,1000048
+	C: "OP",1000077,1000006, "Lcl Rotation"
+	C: "OP",1000078,1000077, "d|X"
+	C: "OP",1000079,1000077, "d|Y"
+	C: "OP",1000080,1000077, "d|Z"
+	C: "OO",1000007,1000006
+	C: "OO",1000030,1000007
+	C: "OO",1000081,1000048
+	C: "OP",1000081,1000007, "Lcl Rotation"
+	C: "OP",1000082,1000081, "d|X"
+	C: "OP",1000083,1000081, "d|Y"
+	C: "OP",1000084,1000081, "d|Z"
+	C: "OO",1000008,1000005
+	C: "OO",1000031,1000008
+	C: "OO",1000085,1000048
+	C: "OP",1000085,1000008, "Lcl Rotation"
+	C: "OP",1000086,1000085, "d|X"
+	C: "OP",1000087,1000085, "d|Y"
+	C: "OP",1000088,1000085, "d|Z"
+	C: "OO",1000009,1000008
+	C: "OO",1000032,1000009
+	C: "OO",1000089,1000048
+	C: "OP",1000089,1000009, "Lcl Rotation"
+	C: "OP",1000090,1000089, "d|X"
+	C: "OP",1000091,1000089, "d|Y"
+	C: "OP",1000092,1000089, "d|Z"
+	C: "OO",1000010,1000009
+	C: "OO",1000033,1000010
+	C: "OO",1000093,1000048
+	C: "OP",1000093,1000010, "Lcl Rotation"
+	C: "OP",1000094,1000093, "d|X"
+	C: "OP",1000095,1000093, "d|Y"
+	C: "OP",1000096,1000093, "d|Z"
+	C: "OO",1000011,1000010
+	C: "OO",1000034,1000011
+	C: "OO",1000097,1000048
+	C: "OP",1000097,1000011, "Lcl Rotation"
+	C: "OP",1000098,1000097, "d|X"
+	C: "OP",1000099,1000097, "d|Y"
+	C: "OP",1000100,1000097, "d|Z"
+	C: "OO",1000012,1000005
+	C: "OO",1000035,1000012
+	C: "OO",1000101,1000048
+	C: "OP",1000101,1000012, "Lcl Rotation"
+	C: "OP",1000102,1000101, "d|X"
+	C: "OP",1000103,1000101, "d|Y"
+	C: "OP",1000104,1000101, "d|Z"
+	C: "OO",1000013,1000012
+	C: "OO",1000036,1000013
+	C: "OO",1000105,1000048
+	C: "OP",1000105,1000013, "Lcl Rotation"
+	C: "OP",1000106,1000105, "d|X"
+	C: "OP",1000107,1000105, "d|Y"
+	C: "OP",1000108,1000105, "d|Z"
+	C: "OO",1000014,1000013
+	C: "OO",1000037,1000014
+	C: "OO",1000109,1000048
+	C: "OP",1000109,1000014, "Lcl Rotation"
+	C: "OP",1000110,1000109, "d|X"
+	C: "OP",1000111,1000109, "d|Y"
+	C: "OP",1000112,1000109, "d|Z"
+	C: "OO",1000015,1000014
+	C: "OO",1000038,1000015
+	C: "OO",1000113,1000048
+	C: "OP",1000113,1000015, "Lcl Rotation"
+	C: "OP",1000114,1000113, "d|X"
+	C: "OP",1000115,1000113, "d|Y"
+	C: "OP",1000116,1000113, "d|Z"
+	C: "OO",1000016,1000002
+	C: "OO",1000039,1000016
+	C: "OO",1000117,1000048
+	C: "OP",1000117,1000016, "Lcl Rotation"
+	C: "OP",1000118,1000117, "d|X"
+	C: "OP",1000119,1000117, "d|Y"
+	C: "OP",1000120,1000117, "d|Z"
+	C: "OO",1000017,1000016
+	C: "OO",1000040,1000017
+	C: "OO",1000121,1000048
+	C: "OP",1000121,1000017, "Lcl Rotation"
+	C: "OP",1000122,1000121, "d|X"
+	C: "OP",1000123,1000121, "d|Y"
+	C: "OP",1000124,1000121, "d|Z"
+	C: "OO",1000018,1000017
+	C: "OO",1000041,1000018
+	C: "OO",1000125,1000048
+	C: "OP",1000125,1000018, "Lcl Rotation"
+	C: "OP",1000126,1000125, "d|X"
+	C: "OP",1000127,1000125, "d|Y"
+	C: "OP",1000128,1000125, "d|Z"
+	C: "OO",1000019,1000018
+	C: "OO",1000042,1000019
+	C: "OO",1000129,1000048
+	C: "OP",1000129,1000019, "Lcl Rotation"
+	C: "OP",1000130,1000129, "d|X"
+	C: "OP",1000131,1000129, "d|Y"
+	C: "OP",1000132,1000129, "d|Z"
+	C: "OO",1000020,1000002
+	C: "OO",1000043,1000020
+	C: "OO",1000133,1000048
+	C: "OP",1000133,1000020, "Lcl Rotation"
+	C: "OP",1000134,1000133, "d|X"
+	C: "OP",1000135,1000133, "d|Y"
+	C: "OP",1000136,1000133, "d|Z"
+	C: "OO",1000021,1000020
+	C: "OO",1000044,1000021
+	C: "OO",1000137,1000048
+	C: "OP",1000137,1000021, "Lcl Rotation"
+	C: "OP",1000138,1000137, "d|X"
+	C: "OP",1000139,1000137, "d|Y"
+	C: "OP",1000140,1000137, "d|Z"
+	C: "OO",1000022,1000021
+	C: "OO",1000045,1000022
+	C: "OO",1000141,1000048
+	C: "OP",1000141,1000022, "Lcl Rotation"
+	C: "OP",1000142,1000141, "d|X"
+	C: "OP",1000143,1000141, "d|Y"
+	C: "OP",1000144,1000141, "d|Z"
+	C: "OO",1000023,1000022
+	C: "OO",1000046,1000023
+	C: "OO",1000145,1000048
+	C: "OP",1000145,1000023, "Lcl Rotation"
+	C: "OP",1000146,1000145, "d|X"
+	C: "OP",1000147,1000145, "d|Y"
+	C: "OP",1000148,1000145, "d|Z"
+	C: "OO",1000048,1000047
+}
+Takes:  {
+	Current: "T_Underhook_L_S"
+	Take: "T_Underhook_L_S" {
+		FileName: "T_Underhook_L_S.tak"
+		LocalTime: 0,58502466800
+		ReferenceTime: 0,58502466800
+	}
+}

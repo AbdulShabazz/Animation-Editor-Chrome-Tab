@@ -26,15 +26,23 @@
           shoulder / hip, IK      the whole limb turns about the joint: the hand / foot
                                   target and the elbow / knee swivel are set so that
                                   elbow and hand (knee and ankle) are the start pose
-                                  turned about the joint; a foot also turns its yaw with
-                                  the leg. Held: only the swivel changes (the turn about
-                                  the shoulder-wrist / hip-ankle line).
+                                  turned about the joint. The foot is carried by the
+                                  shin: its yaw takes the turn about the vertical and
+                                  fk.<foot>.rot the rest (pitch and roll). Held: only
+                                  the swivel changes (the turn about the shoulder-wrist
+                                  / hip-ankle line).
           elbow / knee, IK        bends: the target turns about the elbow / knee and the
                                   swivel keeps the elbow / knee where it is (the upper
-                                  arm / thigh does not move). Held: refused.
+                                  arm / thigh does not move); the foot is carried as for
+                                  the hip. Held: refused.
+          Foot, IK                all three axes: the foot yaw and the heel lift follow
+                                  the turn as far as they can, and fk.<foot>.rot takes
+                                  the rest, so the foot bone turns by the drag. Held (a
+                                  contact keeps its yaw): fk.<foot>.rot alone, about the
+                                  ankle, which stays.
           any limb bone, FK       fk.<bone>.rot (Hand and Foot too). Held: refused for
                                   the shoulder, elbow, hip and knee.
-          Root, Pelvis, Chest, Head, and Hand / Foot in IK: the stock controls.
+          Root, Pelvis, Chest, Head, and the Hand in IK: the stock controls.
         Move (translate)
           shoulder                the clavicle turns (fk.<clavicle>.rot) so that the
                                   shoulder moves toward the pointer at the clavicle's
@@ -51,7 +59,18 @@
           Root, Pelvis, Hand, Foot: the stock controls (the IK target).
         A refused drag writes nothing and says why. Every drag keys by the Auto Key rules
         of the editor (a channel that is animated and has no key on the frame refuses the
-        drag) and is one undo step ("Joint").
+        drag; the foot yaw, the heel lift and the fk.<foot>.rot of a leg turn are left as
+        they are instead) and is one undo step ("Joint").
+
+        The foot. The solver gives the foot of a leg in IK the orientation Ry(yaw) Rx(heel
+        lift), whatever the shin does, and turns the heel lift about the ball. The third
+        axis and everything else those two cannot hold is stored in fk.<foot>.rot, the
+        three-axis FK rotation that the solver applies to the solved foot (about the
+        ankle; the toes are carried). No new channel and no change of the solver: a clip
+        without it solves as before. The value is measured: the frame is solved with the
+        other values of the drag and e(v') = e(v) * W1^-1 q W0 (W0 the foot at the press,
+        W1 the foot solved now, q the turn wanted), which is exact in IK, in FK and in a
+        blend, under a pin and beyond the range of the heel lift.
 
    3. The gizmo. Two toggles in the lower-left corner of the viewport: Translate (arrows)
       and Rotate (rings). Both on shows both around the same centre, like the combined
@@ -98,6 +117,9 @@
   const other = m => (m === "translate" ? "rotate" : "translate");
   const STOCK = ["root", "pelvis", "torso", "head", "hand_l", "hand_r", "foot_l", "foot_r"];
   const SIDE = { l: "Left", r: "Right" };
+  const FK_EPS = 0.002;                     // degrees: fk.<foot>.rot is not written while the other channels of a drag hold the turn this closely
+  const KNEE_MISS = 0.5;                    // degrees: a knee further than this from its side has not reached it (the swivel is at its limit)
+  const POLE = 0.1;                         // cosine of the pitch below which the yaw of a foot is not defined (toes within 5.7 degrees of straight up or down)
 
   // ---- small maths ------------------------------------------------------------------------------
   const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -123,6 +145,14 @@
   // the turn of q about a unit axis (swing-twist decomposition), degrees in (-180, 180]
   const twistAbout = (q, axis) => wrap180(2 * Math.atan2(dot([q[0], q[1], q[2]], axis), q[3]) / DEG);
   const qNorm = q => { const l = Math.hypot(q[0], q[1], q[2], q[3]) || 1; return q.map(x => x / l); };
+  // the angle of a rotation in degrees, exact for small turns
+  const qAngle = q => 2 * Math.atan2(Math.hypot(q[0], q[1], q[2]), Math.abs(q[3])) / DEG;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  // Euler angles [x, y, z] of the editor (q = Ry(y) Rx(x) Rz(z)): the second triple of the same rotation, and
+  // the one of the two that is nearer to ref.
+  const eulerAlt = e => [wrap180(180 - e[0]), wrap180(e[1] + 180), wrap180(e[2] + 180)];
+  const eulerGap = (a, b) => Math.abs(wrap180(a[0] - b[0])) + Math.abs(wrap180(a[1] - b[1])) + Math.abs(wrap180(a[2] - b[2]));
+  const eulerNear = (e, ref) => { const alt = eulerAlt(e); return eulerGap(alt, ref) < eulerGap(e, ref) - 1e-9 ? alt : e; };
 
   // ---- interface state (not project data) --------------------------------------------------------
   const ui = { translate: true, rotate: false };
@@ -139,6 +169,7 @@
   let forced = null;                   // a mode an API drag asks for
   let hoverCi = null, hoverJoint = null, lastDrag = null;
   const fkNow = {};                    // wrestler id -> bone of the FK BONES section (from the "fk-bone" event)
+  let footShown = "";                  // the selected Foot (wrestler id and control) that the FK BONES section has followed
 
   // ---- joints of a rig ------------------------------------------------------------------------------
   // kind: spine, neck, clavicle, upperarm, lowerarm, thigh, calf, ball. owner: the stock control the joint
@@ -188,6 +219,26 @@
   const contactName = k => `“${k.name || "contact"}”`;
   // the stock hand or foot control of a limb in pure FK
   const fkEnd = (ci, control) => !!limbOfControl(control) && limbFK(ci, limbOfControl(control));
+  // The foot of a stock Foot control: its bone and its channels. fkId is the three-axis FK rotation of the foot
+  // bone, which holds what the foot yaw and the heel lift cannot.
+  function footOf(ci, control) {
+    if (!/^foot_[lr]$/.test(control || "")) return null;
+    const rig = rigOf(ci), s = control.slice(-1), d = rig && rig.sides && rig.sides[s];
+    if (!d || !d.legL1 || !(d.foot >= 0)) return null;
+    const name = rig.skel.names[d.foot];
+    return { s, eff: control, bone: d.foot, name, yawId: `${control}.yaw`, rollId: `${control}.roll`, fkId: `fk.${name}.rot` };
+  }
+  // An enabled contact that holds the yaw of foot eff on the frame (a mat pin does, a grip that stores a yaw), or null.
+  function yawHolder(ci, eff, frame = app.frame) {
+    const c = app.project && app.project.chars[ci];
+    if (!c) return null;
+    return (app.project.contacts || []).find(k => k && k.char === c.id && k.enabled !== false && k.eff === eff && k.orient !== false && k.yaw !== undefined && weightOf(k, frame) > 0) || null;
+  }
+  // true when channel id of wrestler ci holds data (keys or a rest value)
+  function holdsData(ci, id) {
+    const c = app.project && app.project.chars[ci];
+    return !!(c && ((c.channels && c.channels[id]) || (c.base && c.base[id] !== undefined)));
+  }
 
   // ---- what a drag does -----------------------------------------------------------------------------------
   // The modes an element of the scene can be moved in.
@@ -210,16 +261,30 @@
     return want.length ? want : allowed.slice(0, 1);
   }
 
-  // The rule of a drag: { kind, writes, refused, note }.
-  //   kind   stock | fk | orbit | twist | bend | swing | swivel | swing-fk | shoulder | hip
+  // The rule of a drag: { kind, writes, refused, note, optional, brief }.
+  //   kind      stock | fk | foot | orbit | twist | bend | swing | swivel | swing-fk | shoulder | hip
+  //   optional  the channels of `writes` that are left as they are when the Auto Key rules do not let the
+  //             drag write them (the others refuse the drag)
+  //   brief     the note in a few words, for the label of the gizmo during the drag (the note when there is none)
   function ruleOf(sel, mode) {
     const ci = sel.ci, rig = rigOf(ci);
-    const out = (kind, writes, note, refused = null) => ({ kind, writes, note, refused });
+    const out = (kind, writes, note, refused = null, optional = [], brief = note) => ({ kind, writes, note, refused, optional, brief });
     if (!rig) return out("none", [], "", "There is no character to move.");
     if (!sel.joint) {
       if (mode === "rotate" && fkEnd(ci, sel.control)) {
         const s = sel.control.slice(-1), bone = rig.skel.names[sel.control.startsWith("hand") ? rig.sides[s].hand : rig.sides[s].foot];
         return out("fk", [`fk.${bone}.rot`], `${limbLabel(limbOfControl(sel.control))} is in FK: the rotation is the FK rotation of ${bone}`, null);
+      }
+      const F = mode === "rotate" ? footOf(ci, sel.control) : null;
+      if (F) {
+        // A contact that holds the yaw of the foot (a mat pin): the yaw channel does not act under it, and the
+        // heel lift would move the ankle about the ball. The foot turns in place: the FK rotation alone, about
+        // the ankle, which stays on the contact.
+        const pin = yawHolder(ci, F.eff);
+        if (pin) return out("foot", [F.fkId], `${SIDE[F.s]} Foot is held by ${contactName(pin)}, which keeps its place and its yaw: the foot turns about the ankle by the FK rotation of ${F.name} (the Heel Lift of the inspector still raises the heel about the ball)`,
+          null, [], `held by ${contactName(pin)}: turns about the ankle (FK rotation)`);
+        return out("foot", [F.yawId, F.rollId, F.fkId], `turns the foot about all three axes: the turn about the vertical is the Foot Yaw, the pitch the Heel Lift (about the ball), the rest the FK rotation of ${F.name}`,
+          null, [F.yawId, F.rollId], "three axes: yaw, heel lift and FK rotation");
       }
       return out("stock", [], "");
     }
@@ -240,7 +305,9 @@
     const endName = arm ? `${SIDE[s]} Hand` : `${SIDE[s]} Foot`, midName = arm ? `${SIDE[s].toLowerCase()} elbow` : `${SIDE[s].toLowerCase()} knee`;
     const upper = j.kind === "upperarm" || j.kind === "thigh";
     const posId = `${eff}.pos`, swId = `${eff}.swivel`, yawId = arm ? null : `${eff}.yaw`;
-    const ik = (kind, note) => out(kind, kind === "twist" || kind === "swivel" ? [swId] : [posId, swId].concat(yawId ? [yawId] : []), note);
+    // a leg that turns carries its foot: the foot yaw and the FK rotation of the foot bone (both optional)
+    const foot = arm ? null : footOf(ci, eff), carried = arm ? [] : [yawId].concat(foot ? [foot.fkId] : []);
+    const ik = (kind, note, brief = note) => (kind === "twist" || kind === "swivel" ? out(kind, [swId], note) : out(kind, [posId, swId].concat(carried), note, null, carried, brief));
     if (mode === "translate") {
       if (j.kind === "upperarm") return out("shoulder", [`fk.${rig.skel.names[d.clavicle]}.rot`], fk ? "the clavicle turns and the arm (FK) goes with it" : "the clavicle turns; the hand stays on its target");
       if (j.kind === "thigh") return out("hip", ["pelvis.pos"], "moves the pelvis: both hips; the feet stay on their targets");
@@ -251,7 +318,7 @@
         return out("swing-fk", [`fk.${root}.rot`], `FK: turns ${root} so that the ${midName} goes toward the pointer`);
       }
       if (held) return ik("swivel", `${endName} is held by ${contactName(held)}: the ${midName} swivels about the ${arm ? "shoulder–wrist" : "hip–ankle"} line`);
-      return ik("swing", `the ${midName} goes toward the pointer; the ${arm ? "arm" : "leg"} turns about the ${arm ? "shoulder" : "hip"}`);
+      return ik("swing", `the ${midName} goes toward the pointer; the ${arm ? "arm" : "leg"} turns about the ${arm ? "shoulder" : "hip"}${arm ? "" : " and carries the foot"}`);
     }
     // rotate
     if (pinned) return out("none", [], "", `The ${midName} is held by ${contactName(pinned)} on this frame; ${upper ? "the limb" : "the joint"} cannot turn.`);
@@ -261,10 +328,12 @@
     }
     if (upper) {
       if (held) return ik("twist", `${endName} is held by ${contactName(held)}: only the ${arm ? "elbow" : "knee"} swivels (the turn about the ${arm ? "shoulder–wrist" : "hip–ankle"} line)`);
-      return ik("orbit", `turns the whole ${arm ? "arm about the shoulder" : "leg about the hip"} (target and swivel${arm ? "" : ", foot yaw"})`);
+      return arm ? ik("orbit", "turns the whole arm about the shoulder (target and swivel)")
+        : ik("orbit", "turns the whole leg about the hip (target and swivel); the shin carries the foot (foot yaw and FK rotation of the foot)", "turns the whole leg about the hip; the shin carries the foot");
     }
     if (held) return out("none", [], "", `${endName} is held by ${contactName(held)} on this frame, so the ${midName} cannot bend without letting go. Rotate the ${arm ? "shoulder" : "hip"} instead (it swivels the ${midName}) or release the contact.`);
-    return ik("bend", `bends the ${midName}; the ${arm ? "upper arm" : "thigh"} stays`);
+    return arm ? ik("bend", `bends the ${midName}; the upper arm stays`)
+      : ik("bend", `bends the ${midName}; the thigh stays and the shin carries the foot (foot yaw and FK rotation of the foot)`, `bends the ${midName}; the shin carries the foot`);
   }
   const limbLabel = limb => ({ arm_l: "Left Arm", arm_r: "Right Arm", leg_l: "Left Leg", leg_r: "Right Leg" })[limb] || limb;
 
@@ -305,16 +374,20 @@
     if (d.rule.refused) return refuse(d, d.rule.refused);
     if (d.rule.kind === "none") return refuse(d, "This element cannot be moved that way.");
     // the Auto Key rules of the editor, for every channel before anything is written
+    d.skip = new Set();
+    const optional = d.rule.optional || [];
     for (const id of d.rule.writes) {
       const m = editMode(ci, id);
       if (!m) {
-        if (id.endsWith(".yaw")) { d.noYaw = true; continue; }        // the foot keeps its yaw
+        if (optional.includes(id)) { d.skip.add(id); continue; }                  // left as it is: the foot keeps this value
         const def = X.control(id);
         return refuse(d, `${def ? def.label : id} is animated but has no key on this frame. Turn on Auto Key or key the control (K) first.`);
       }
       d.modes[id] = m;
       d.L0[id] = cloneVal(liveValue(ci, id));
     }
+    // a channel of the rule that this drag writes (not one that the Auto Key rules leave as it is), or null
+    const written = id => (d.rule.writes.includes(id) && !d.skip.has(id) ? id : null);
     const P = d.P0 = solvePose(d, []);
     d.Rroot = qAxis([0, 1, 0], P.rootYaw || 0);
     const j = sel.joint ? jointOf(ci, sel.joint) : null;
@@ -329,11 +402,22 @@
     } else if (kind === "shoulder") {
       const sd = rig.sides[j.side];
       d.W0 = worldQuat(rig, P, sd.clavicle); d.C0 = P.pos[sd.clavicle]; d.U0 = P.pos[sd.upperarm];
+    } else if (kind === "foot") {
+      // the Foot of a leg in IK: B0 is the orientation the solver gives it from the yaw and the heel lift
+      // (Ry(yaw) Rx(heel lift), relative to the rest pose), W0 the world rotation of the foot bone
+      const F = footOf(ci, sel.control), e = P.eff && P.eff[F.eff], def = X.control(F.rollId);
+      const B0 = e && e.Rf ? e.Rf.slice() : P.D[F.bone].slice(), e0 = quatToEuler(B0);
+      d.foot = { bone: F.bone, fkId: F.fkId, yawId: written(F.yawId), rollId: written(F.rollId), B0, e0, prev: e0.slice(), dy: 0, dx: 0,
+        min: def && typeof def.min === "number" ? def.min : -30, max: def && typeof def.max === "number" ? def.max : 90 };
+      d.W0 = worldQuat(rig, P, F.bone);
     } else if (kind !== "hip" && kind !== "stock") {
       // IK limb: shoulder / hip S, elbow / knee M, wrist / ankle E, the world target T of the position channel
       const arm = j.kind === "upperarm" || j.kind === "lowerarm", sd = rig.sides[j.side], eff = arm ? `hand_${j.side}` : `foot_${j.side}`, e = P.eff && P.eff[eff];
+      const F = arm ? null : footOf(ci, eff);
       d.limb = { arm, root: arm ? sd.upperarm : sd.thigh, mid: arm ? sd.lowerarm : sd.calf, end: arm ? sd.hand : sd.foot, k: arm ? sd.sign : -sd.sign,
-        posId: `${eff}.pos`, swId: `${eff}.swivel`, yawId: arm || d.noYaw ? null : `${eff}.yaw` };
+        posId: `${eff}.pos`, swId: `${eff}.swivel`, yawId: arm ? null : written(`${eff}.yaw`), fkId: F ? written(F.fkId) : null };
+      // the foot is carried by the shin: their world rotations at the press
+      if (d.limb.fkId) { d.Wend0 = worldQuat(rig, P, d.limb.end); d.Wmid0 = worldQuat(rig, P, d.limb.mid); }
       d.S0 = P.pos[d.limb.root]; d.M0 = P.pos[d.limb.mid]; d.E0 = P.pos[d.limb.end];
       d.T0 = e ? e.T.slice() : d.E0.slice();
       const goal = e ? (arm ? e.T : e.ankle || e.T) : d.E0;
@@ -344,52 +428,114 @@
   }
 
   // The swivel (and, with want.end, the target) that put the mid joint on the side of want.mid and the end
-  // at want.end. Each pass solves the frame on the UI thread and corrects by what it measures.
+  // at want.end. Each pass solves the frame on the UI thread and corrects by what it measures. miss: how far
+  // (degrees about the root-end line) the mid joint was from its side in the last pass, which stays large when
+  // the swivel is at its limit.
   function solveLimb(d, want) {
     const L = d.limb;
-    let pos = want.pos ? want.pos.slice() : null, sw = (d.L0[L.swId] || 0) + 0, P = null;
+    let pos = want.pos ? want.pos.slice() : null, sw = (d.L0[L.swId] || 0) + 0, P = null, miss = 0, settled = false;
     const yaw = L.yawId && want.yaw !== undefined ? want.yaw : undefined;
-    for (let it = 0; it < 6; it++) {
+    const solve = () => {
       const extra = [[L.swId, sw]];
       if (pos) extra.push([L.posId, pos]);
       if (yaw !== undefined) extra.push([L.yawId, yaw]);
-      P = solvePose(d, extra);
+      if (L.fkId) extra.push([L.fkId, d.L0[L.fkId]]);          // the foot's FK rotation of the press: carryFk measures against it
+      return solvePose(d, extra);
+    };
+    for (let it = 0; it < 6 && !settled; it++) {
+      P = solve();
       const S = P.pos[L.root], M = P.pos[L.mid], E = P.pos[L.end], axis = norm(sub(E, S));
       const phi = angleAbout(norm(perp(sub(M, S), axis)), norm(perp(sub(want.mid, S), axis)), axis);
       let err = 0;
       if (pos && want.end && d.reach) { const e = sub(want.end, E); err = len(e); if (err > 1e-4) pos = add(pos, qrot(qinv(d.Rroot), e)); }
-      if (Math.abs(phi) < 1e-4 && err < 1e-4) break;
-      sw = clampSwivel(L, sw + phi / L.k);
+      miss = Math.abs(phi);
+      settled = miss < 1e-4 && err < 1e-4;
+      if (!settled) sw = clampSwivel(L, sw + phi / L.k);
     }
-    return { pos, sw, yaw };
+    // The passes ran out (a knee at the limit of its swivel, an IK/FK blend that follows the targets in part): the
+    // pose that carryFk measures the foot on is solved once more with the values that are returned.
+    if (!settled && L.fkId) P = solve();
+    return { pos, sw, yaw, P, miss };
+  }
+  // fk.<bone>.rot (channel id) that takes a bone to the world rotation q W0, W0 being its world rotation at the
+  // press. W1 is its world rotation in a solve with the other values of the drag and the FK rotation of the
+  // press, v0. The FK rotation of a bone is applied last and about the bone's own axes (W = B e(v), B what the
+  // solve gives the bone without it), so e(v') = e(v0) W1^-1 q W0: exact in IK, in FK and in a blend. Of the
+  // two Euler triples of the result the one nearer to v0 is taken. null while the drag has not needed the
+  // channel (the other channels hold the turn within FK_EPS degrees), so that it is not keyed for nothing.
+  function carryFk(d, id, W0, W1, q) {
+    const n = qNorm(qmul(qinv(W1), qmul(q, W0)));
+    if (!d.fkUsed && qAngle(n) < FK_EPS) return null;
+    d.fkUsed = true;
+    const v0 = d.L0[id];
+    return eulerNear(quatToEuler(qNorm(qmul(eulerToQuat(v0), n))), v0);
   }
   function clampSwivel(L, v) {
     if (L.arm) return wrap180(v);
     const def = X.control(L.swId);
     return Math.max(def ? def.min : -120, Math.min(def ? def.max : 120, v));
   }
-  // The yaw (world, degrees) a foot turns when the leg turns by q: the turn of its forward direction about
-  // the vertical. 0 when the foot would point (nearly) straight up or down.
-  function footTurn(q, yawW0) {
-    const f0 = [Math.sin(yawW0 * DEG), 0, Math.cos(yawW0 * DEG)], f1 = qrot(q, f0);
-    if (Math.hypot(f1[0], f1[2]) < 0.2) return 0;
-    return wrap180(Math.atan2(f1[0], f1[2]) / DEG - yawW0);
+  // The changes of the foot yaw (degrees) to try when the leg turns by q; the first with which the knee reaches
+  // its side is taken, and the last otherwise.
+  //   1. The part of the turn about the vertical (the twist of q about Y). The rest of the turn, the pitch and
+  //      the roll of the foot with the shin, goes to fk.<foot>.rot (carryFk). This split stays steady when the
+  //      leg passes the vertical or the knee bends beyond a right angle.
+  //   2. The turn of the foot's forward direction about the vertical (0 when it would point nearly straight up
+  //      or down), the rule before the foot had its third axis. The knee pole of the solver follows the foot yaw,
+  //      so this one can keep the knee swivel within its range where the first does not. It is the only one
+  //      without the FK channel (the Auto Key rules leave it), when the foot only turns about the vertical.
+  function footYaws(d, q) {
+    const f0 = [Math.sin(d.yawW0 * DEG), 0, Math.cos(d.yawW0 * DEG)], f1 = qrot(q, f0);
+    const heading = Math.hypot(f1[0], f1[2]) < 0.2 ? 0 : wrap180(Math.atan2(f1[0], f1[2]) / DEG - d.yawW0);
+    return d.limb.fkId ? [twistAbout(q, [0, 1, 0]), heading] : [heading];
   }
   // The whole limb turned by q about pivot (orbit, bend, swing).
   function turnLimb(d, q, pivot, mid) {
     const L = d.limb, end = add(pivot, qrot(q, sub(d.E0, pivot))), tgt = add(pivot, qrot(q, sub(d.T0, pivot)));
     const pos = add(d.L0[L.posId], qrot(qinv(d.Rroot), sub(tgt, d.T0)));
-    const yaw = L.yawId ? wrap180(d.L0[L.yawId] + footTurn(q, d.yawW0)) : undefined;
-    const r = solveLimb(d, { pos, mid, end, yaw });
+    let r = null;
+    for (const turn of L.yawId ? footYaws(d, q) : [0]) {
+      r = solveLimb(d, { pos, mid, end, yaw: L.yawId ? wrap180(d.L0[L.yawId] + turn) : undefined });
+      if (r.miss < KNEE_MISS) break;
+    }
     const w = [[L.posId, r.pos], [L.swId, r.sw]];
     if (L.yawId) w.push([L.yawId, r.yaw]);
+    if (L.fkId) {
+      // the foot is carried by the shin: it keeps the rotation it had relative to the shin at the press. The
+      // turn is the one the shin made in the solve (q, but for a knee at the limit of its swivel).
+      const turned = qNorm(qmul(worldQuat(d.rig, r.P, L.mid), qinv(d.Wmid0)));
+      const fk = carryFk(d, L.fkId, d.Wend0, worldQuat(d.rig, r.P, L.end), turned);
+      if (fk) w.push([L.fkId, fk]);
+    }
     return w;
+  }
+  // The Foot of a leg in IK turned by q. The solver gives the foot the orientation B = Ry(yaw) Rx(heel lift), so
+  // the yaw and the heel lift take the Euler angles y and x of the turned orientation q B0 (as changes from the
+  // press, on the branch of the two Euler triples that continues the drag; the heel lift within its range; the
+  // yaw is kept while the toes point within 5.7 degrees of straight up or down, where it is not defined). What
+  // they cannot hold (the third axis, a pitch beyond the range of the heel lift, all of the turn of a foot that
+  // a contact holds or whose yaw and heel lift the Auto Key rules leave) is measured on the solved frame and
+  // stored in fk.<foot>.rot, so the foot bone ends at q times its rotation at the press. The heel lift turns
+  // about the ball and the FK rotation about the ankle.
+  function turnFoot(d, q) {
+    const F = d.foot, w = [];
+    let E = quatToEuler(qNorm(qmul(q, F.B0)));
+    const alt = eulerAlt(E), gap = c => Math.abs(wrap180(c[1] - F.prev[1])) + Math.abs(wrap180(c[2] - F.prev[2]));
+    if (gap(alt) < gap(E)) E = alt;
+    if (Math.abs(Math.cos(E[0] * DEG)) > POLE) { F.prev = E; F.dy = wrap180(E[1] - F.e0[1]); }
+    F.dx += wrap180(E[0] - F.e0[0] - F.dx);                    // continuous beyond half a turn
+    if (F.yawId) w.push([F.yawId, wrap180(d.L0[F.yawId] + F.dy)]);
+    if (F.rollId) w.push([F.rollId, clamp(d.L0[F.rollId] + F.dx, F.min, F.max)]);
+    const P = solvePose(d, w.concat([[F.fkId, d.L0[F.fkId]]]));
+    const fk = carryFk(d, F.fkId, d.W0, worldQuat(d.rig, P, F.bone), q);
+    return fk ? w.concat([[F.fkId, fk]]) : w;
   }
   // The values of a drag for a rotation q (world) or a translation v (world, cm) from the start.
   function writesFor(d, { q, v }) {
     const k = d.rule.kind, L = d.limb;
     switch (k) {
       case "fk": return [[d.rule.writes[0], fkRot(d.L0[d.rule.writes[0]], d.W0, q)]];
+      case "foot": return turnFoot(d, q);
       case "orbit": return turnLimb(d, q, d.S0, add(d.S0, qrot(q, sub(d.M0, d.S0))));
       case "bend": return turnLimb(d, q, d.M0, d.M0);
       case "twist": {
@@ -467,14 +613,14 @@
     const o = vp.offset(ci) + bone * 7;
     return o + 6 < buf.length ? { pos: [buf[o], buf[o + 1], buf[o + 2]], quat: [buf[o + 3], buf[o + 4], buf[o + 5], buf[o + 6]] } : null;
   }
-  function frameOf(sel) {
+  // rotating: the frame of the rotate gizmo (the arrows of a control are on the world axes).
+  function frameOf(sel, rotating = cur === "rotate" || combined()) {
     const ci = sel.ci, rig = rigOf(ci);
     if (!rig) return null;
     if (sel.joint) { const j = jointOf(ci, sel.joint); return j ? bufAt(ci, j.bone) : null; }
     const c = sel.control;
     if (fkEnd(ci, c)) { const s = c.slice(-1); return bufAt(ci, c.startsWith("hand") ? rig.sides[s].hand : rig.sides[s].foot); }
     const pos = vp.controlPos(ci, c);
-    const rotating = cur === "rotate" || combined();
     return { pos, quat: rotating ? vp.rotState(ci, c).D : [0, 0, 0, 1] };
   }
 
@@ -528,11 +674,12 @@
       return controlPos0.call(this, ci, control);
     };
 
-    // Drags of joints (and of a Hand or Foot in FK) are done here; the others by the editor (and tracks.js).
+    // Drags of joints, of a Hand or Foot in FK and the rotation of a Foot (three axes) are done here; the
+    // others by the editor (and tracks.js).
     const start0 = vp.dragStart, move0 = vp.dragMove, end0 = vp.dragEnd;
     vp.dragStart = function () {
       const sel = app.sel;
-      if (sel.joint || (cur === "rotate" && fkEnd(sel.ci, sel.control))) {
+      if (sel.joint || (cur === "rotate" && (fkEnd(sel.ci, sel.control) || !!footOf(sel.ci, sel.control)))) {
         this.dragging = true;
         try { this.drag = beginJointDrag(sel, cur); }
         catch (err) { report("a joint drag could not start", err); this.drag = { jg: true, refused: `The drag could not start: ${err.message}`, rule: null, writes: [], sel, ci: sel.ci, mode: cur }; }
@@ -829,7 +976,7 @@
     if (!anchorPos || (sel.joint && !vp.showHandles)) { vp.label.style.display = "none"; return; }
     const s = toScreen(anchorPos), r = vp.renderer.domElement.getBoundingClientRect();
     const name = j ? j.label : ({ hand_l: "Left Hand", hand_r: "Right Hand", foot_l: "Left Foot", foot_r: "Right Foot" })[sel.control] || sel.control;
-    vp.label.textContent = d ? `${name}  ·  ${d.refused ? "refused" : d.status}` : name;
+    vp.label.textContent = d ? `${name}  ·  ${d.refused ? "refused" : (d.rule && d.rule.brief) || d.status}` : name;
     vp.label.style.display = s.front ? "block" : "none";
     vp.label.style.left = s.x - r.left + "px";
     vp.label.style.top = s.y - r.top - 34 + "px";
@@ -841,13 +988,14 @@
     const sel = app.sel;
     if (sel.ci !== ci) return null;
     const j = sel.joint ? jointOf(ci, sel.joint) : null;
-    if (!j && !fkEnd(ci, sel.control)) return null;
+    if (!j && !fkEnd(ci, sel.control) && !footOf(ci, sel.control)) return null;
     const rows = [];
     const line = (label, text, bad) => rows.push(el("div.row", null, el("label", null, label), el("div.grow" + (bad ? ".jg-bad" : ".jg-rule"), null, text)));
     if (j) line("Joint", `${j.label} (${j.joint})${j.limb ? ` · ${limbLabel(j.limb)} in ${limbFK(ci, j.limb) ? "FK" : "IK"}` : ""}`);
     for (const m of allowedModes(sel)) {
       const r = ruleOf(sel, m);
-      line(m === "rotate" ? "Rotate" : "Move", r.refused ? r.refused : `${r.note}${r.writes.length ? ` (${r.writes.join(", ")})` : ""}`, !!r.refused);
+      const text = r.refused ? r.refused : r.kind === "stock" ? `moves the IK target (${sel.control}.pos)` : `${r.note}${r.writes.length ? ` (${r.writes.join(", ")})` : ""}`;
+      line(m === "rotate" ? "Rotate" : "Move", text, !!r.refused);
     }
     return core.zt("JOINT", rows);
   }
@@ -901,7 +1049,7 @@
     if (Array.isArray(o.quat)) return qNorm(o.quat);
     const axis = norm(o.axis || [0, 1, 0]);
     let q = qAxis(axis, +o.deg || 0);
-    if (o.space === "local") { const f = frameOf(app.sel); if (f) q = qmul(qmul(f.quat, q), qinv(f.quat)); }
+    if (o.space === "local") { const f = frameOf(app.sel, true); if (f) q = qmul(qmul(f.quat, q), qinv(f.quat)); }
     return q;
   }
   // A page point on a handle of the gizmo: on an arrow (translate) or a ring (rotate) of axis "X", "Y" or "Z",
@@ -1012,6 +1160,10 @@
         const writes = j ? MODES.some(m => allowedModes(s).includes(m) && ruleOf(s, m).writes.includes(id)) : true;
         if (has || writes) ids.push(id);
       }
+      // the FK rotation of the foot of a leg (the Foot, the Hip, the Knee or the Toes selected), which holds the
+      // part of the foot's turn that the yaw and the heel lift cannot: keyed when it holds data
+      const F = footOf(s.ci, s.control);
+      if (F && !ids.includes(F.fkId) && holdsData(s.ci, F.fkId)) ids.push(F.fkId);
       return ids;
     },
   };
@@ -1068,7 +1220,8 @@
     // K keys the joint as well (see keyIds)
     const key0 = core.Io;
     core.Io = function (...args) {
-      if (!app.sel.joint && !fkEnd(app.sel.ci, app.sel.control)) return key0.apply(this, args);
+      const foot = app.sel.joint ? null : footOf(app.sel.ci, app.sel.control);       // a Foot whose FK rotation holds data
+      if (!app.sel.joint && !fkEnd(app.sel.ci, app.sel.control) && !(foot && holdsData(app.sel.ci, foot.fkId))) return key0.apply(this, args);
       keyChannels(app.sel.ci, window.MotionEditorJoints.keyIds());
       commit("key");
     };
@@ -1084,6 +1237,11 @@
         const bone = ruleOf(s, "rotate").writes[0].slice(3, -4);
         if (fkNow[c.id] !== bone) queueMicrotask(() => { if (app.sel.ci === s.ci && app.sel.control === s.control && !app.sel.joint) X.selectFkBone(s.ci, bone); });
       }
+      // and a Foot in IK, whose gizmo writes the FK rotation of the foot bone as well: once when it is selected,
+      // so that another bone can be chosen in the section while the Foot stays selected
+      const F = c && !s.joint && !fkEnd(s.ci, s.control) ? footOf(s.ci, s.control) : null, key = F ? `${c.id}:${s.control}` : "";
+      if (F && key !== footShown && fkNow[c.id] !== F.name) queueMicrotask(() => { if (app.sel.ci === s.ci && app.sel.control === s.control && !app.sel.joint) X.selectFkBone(s.ci, F.name); });
+      footShown = key;
       syncPanel();
       refresh();
     });

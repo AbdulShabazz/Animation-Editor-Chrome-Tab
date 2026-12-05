@@ -14,6 +14,7 @@ const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.of
   ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { KA, KB, PA, PB, BRIDGE_A } from '../../tools/poses_base.mjs';
 import { M, mix, step, dir, KA_FL, KA_FR, PA_FL, PA_FR, LEGS } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const SHOULDER = off => O('upperarm_r', off, { name: 'Right hand hooking the far shoulder' });
 const NEAR_SH = O('upperarm_l', [-2, 2, 8], { name: 'Left hand pinning the near shoulder' });
@@ -36,13 +37,15 @@ const B0 = D(KB, { twist: -4, head: -26, hyaw: -12, hL: [56, 28, 9], hR: [60, -3
 // B turned toward the lifted leg (twist negative): body of the stage, the legs are given per key
 const turn = (base, h, pitch, twist, o) => D(KB, { base, pel: [0, 0, h], pitch, twist, ...o });
 
-export default move({
+export default liftToes(move({
   id: 'Turk', name: 'Turk', side: 'R', from: 'BROKEN', to: 'NEARFALL', failTo: 'BROKEN', actor: 'A',
   share: { frame: 15, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, KA, KB],
     // A's weight goes to the left knee and the right foot lifts over B's near leg
-    [4, M(KA, { base: [0, 20], pel: [0, 0, 40], pitch: 72, kR: [0, 1, 0.4] }, { fL: KA_FL, fR: [-44, 8, 26] }), null, { ease: 'out' }],
+    // (start, 2026-12-04: A starts slower from rest and makes it up by this key; written 'out', the lifting knee left
+    // frame 0 at up to 11 cm a frame)
+    [4, M(KA, { base: [0, 20], pel: [0, 0, 40], pitch: 72, kR: [0, 1, 0.4] }, { fL: KA_FL, fR: [-44, 8, 26] }), null, { ease: [0.5, 0, 0.65, 1] }],
     // B feels the step and widens the hands
     [6, null, D(KB, { head: -24, hL: [58, 30, 9], hR: [60, -34, 9] })],
     // the foot lands between B's legs with the knee on the mat
@@ -74,7 +77,8 @@ export default move({
     // B comes down on the back; the laced leg still holds the thigh up as A settles over him
     [37, M(D(A2, { pel: [-3, 0, 36], pitch: 73 }), { ...LACE, ...knee(-90, [0.4, -0.31, -0.86]) }, { fL: PA_FL, fR: [-20, 28, 34] }), null],
     // A kicks the leg out into the hold and B is flat; then the hold
-    [43, ENDRUN(M(D(PA, { pel: [-2, 0, 34], pitch: 76 }), {}, { fL: PA_FL, fR: step([-20, 28, 34], PA_FR, 4) })), null],
+    // (2026-12-04: the leg is planted on 43; it landed on the last frame, 4 cm per frame on the frames before)
+    [43, ENDRUN(M(D(PA, { pel: [-2, 0, 34], pitch: 76 }), {}, { fL: PA_FL, fR: PA_FR })), null],
     [46, null, PB, { easeB: 'inout' }],
     [50, PA, PB, { ease: 'inout' }],
   ],
@@ -94,4 +98,4 @@ export default move({
     [41, KA, KB, { ease: 'inout', reseat: true }],
   ],
   marks: { success: [[18, 'Turk lifted'], [37, 'Back']], defense: [[18, 'Leg straight'], [22, 'Kick free']] },
-});
+}));

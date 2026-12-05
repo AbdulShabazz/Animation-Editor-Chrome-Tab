@@ -29,11 +29,14 @@
   "Phases",
   "Windows",
   "Events",
+  "Cues_Level",
+  "Cues_Stance",
+  "Cues_TieWeight",
   "Flow"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvpw91hm",
+   "id": "ntfmx9nx3sw1nf",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +46,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 26,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvpwe1hp",
+   "id": "ntfmx9nx3t31ni",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +67,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 26,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "WristTieBaseball"
+    "technique": "WristTieBaseball",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "WristTieBaseball"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvpwg1hq",
+   "id": "ntfmx9nx3t51nj",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -83,19 +96,26 @@
    "sourceFrame": 10,
    "sourceDurationFrames": 16,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "WristTieBaseball"
+    "technique": "WristTieBaseball",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "WristTieBaseball"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvpwi1hr",
+   "id": "ntfmx9nx3tp1nt",
    "name": "Wrist",
    "type": "notify",
    "time": 0.233333,
@@ -105,15 +125,144 @@
    "sourceFrame": 14,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Wrist"
+    "label": "Wrist",
+    "properties": {
+     "Label": "Wrist"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvpwj1hs",
+   "id": "ntfmx9nx3t81nk",
+   "name": "Cue.Level.Upright",
+   "type": "state",
+   "time": 0.333333,
+   "duration": 0.933333,
+   "frame": 20,
+   "durationFrames": 56,
+   "sourceFrame": 20,
+   "sourceDurationFrames": 56,
+   "track": "Cues_Level",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Level.Upright",
+    "properties": {
+     "TagName": "Cue.Level.Upright"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx3ta1nl",
+   "name": "Cue.Level.Upright",
+   "type": "state",
+   "time": 0.333333,
+   "duration": 0.933333,
+   "frame": 20,
+   "durationFrames": 56,
+   "sourceFrame": 20,
+   "sourceDurationFrames": 56,
+   "track": "Cues_Level",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Level.Upright",
+    "properties": {
+     "TagName": "Cue.Level.Upright"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx3tb1nm",
+   "name": "Cue.Stance.Lead.Left",
+   "type": "state",
+   "time": 0.333333,
+   "duration": 0.933333,
+   "frame": 20,
+   "durationFrames": 56,
+   "sourceFrame": 20,
+   "sourceDurationFrames": 56,
+   "track": "Cues_Stance",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Stance.Lead.Left",
+    "properties": {
+     "TagName": "Cue.Stance.Lead.Left"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx3te1nn",
+   "name": "Cue.Stance.Lead.Left",
+   "type": "state",
+   "time": 0.333333,
+   "duration": 0.933333,
+   "frame": 20,
+   "durationFrames": 56,
+   "sourceFrame": 20,
+   "sourceDurationFrames": 56,
+   "track": "Cues_Stance",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Stance.Lead.Left",
+    "properties": {
+     "TagName": "Cue.Stance.Lead.Left"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx3tg1no",
+   "name": "Cue.Tie.Weight.Pull",
+   "type": "state",
+   "time": 0.333333,
+   "duration": 0.2,
+   "frame": 20,
+   "durationFrames": 12,
+   "sourceFrame": 20,
+   "sourceDurationFrames": 12,
+   "track": "Cues_TieWeight",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Weight.Pull",
+    "properties": {
+     "TagName": "Cue.Tie.Weight.Pull"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx3th1np",
+   "name": "Cue.Tie.Weight.Push",
+   "type": "state",
+   "time": 0.333333,
+   "duration": 0.333333,
+   "frame": 20,
+   "durationFrames": 20,
+   "sourceFrame": 20,
+   "sourceDurationFrames": 20,
+   "track": "Cues_TieWeight",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Weight.Push",
+    "properties": {
+     "TagName": "Cue.Tie.Weight.Push"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx3ts1nu",
    "name": "BaseballGrip",
    "type": "notify",
    "time": 0.333333,
@@ -123,15 +272,18 @@
    "sourceFrame": 20,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Baseball grip"
+    "label": "Baseball grip",
+    "properties": {
+     "Label": "Baseball grip"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvpwb1hn",
+   "id": "ntfmx9nx3sz1ng",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.433333,
@@ -141,15 +293,18 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 50,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvpwd1ho",
+   "id": "ntfmx9nx3t11nh",
    "name": "Branch",
    "type": "notify",
    "time": 0.433333,
@@ -159,16 +314,40 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "WristTieBaseball",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvpwl1ht",
+   "id": "ntfmx9nx3tj1nq",
+   "name": "Cue.Tie.Weight.Push",
+   "type": "state",
+   "time": 0.533333,
+   "duration": 0.266667,
+   "frame": 32,
+   "durationFrames": 16,
+   "sourceFrame": 32,
+   "sourceDurationFrames": 16,
+   "track": "Cues_TieWeight",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Weight.Push",
+    "properties": {
+     "TagName": "Cue.Tie.Weight.Push"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx3tu1nv",
    "name": "OffLine",
    "type": "notify",
    "time": 0.566667,
@@ -178,15 +357,60 @@
    "sourceFrame": 34,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Off line"
+    "label": "Off line",
+    "properties": {
+     "Label": "Off line"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvpwn1hu",
+   "id": "ntfmx9nx3tl1nr",
+   "name": "Cue.Tie.Weight.Still",
+   "type": "state",
+   "time": 0.666667,
+   "duration": 0.6,
+   "frame": 40,
+   "durationFrames": 36,
+   "sourceFrame": 40,
+   "sourceDurationFrames": 36,
+   "track": "Cues_TieWeight",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Weight.Still",
+    "properties": {
+     "TagName": "Cue.Tie.Weight.Still"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx3tn1ns",
+   "name": "Cue.Tie.Weight.Still",
+   "type": "state",
+   "time": 0.8,
+   "duration": 0.466667,
+   "frame": 48,
+   "durationFrames": 28,
+   "sourceFrame": 48,
+   "sourceDurationFrames": 28,
+   "track": "Cues_TieWeight",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Weight.Still",
+    "properties": {
+     "TagName": "Cue.Tie.Weight.Still"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx3tw1nw",
    "name": "ArmStraight",
    "type": "notify",
    "time": 0.833333,
@@ -196,15 +420,18 @@
    "sourceFrame": 50,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Arm straight"
+    "label": "Arm straight",
+    "properties": {
+     "Label": "Arm straight"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvpwo1hv",
+   "id": "ntfmx9nx3ty1nx",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 1.166667,
@@ -214,7 +441,7 @@
    "sourceFrame": 70,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Wrist Tie Series",
     "entry": "Wrist Tie Right Success",
@@ -223,7 +450,18 @@
     "winnerRole": "performer",
     "next": "",
     "endsOn": "WRIST_TIE",
-    "technique": "WristTieBaseball"
+    "technique": "WristTieBaseball",
+    "properties": {
+     "Series": "Wrist Tie Series",
+     "Entry": "Wrist Tie Right Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "",
+     "EndsOn": "WRIST_TIE",
+     "Technique": "WristTieBaseball",
+     "NotifyName": "Outcome_Success"
+    }
    },
    "char": null,
    "color": "#f59e0b"

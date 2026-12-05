@@ -204,7 +204,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvwhy2lo",
+     "id": "ntfmx9nx8t22v2",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -214,15 +214,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 22,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvwi42lr",
+     "id": "ntfmx9nx8t92v5",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -232,19 +235,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 22,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "SitThrough"
+      "technique": "SitThrough",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "SitThrough"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvwi62ls",
+     "id": "ntfmx9nx8tb2v6",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.15,
@@ -254,19 +264,26 @@
      "sourceFrame": 9,
      "sourceDurationFrames": 13,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "SitThrough"
+      "technique": "SitThrough",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "SitThrough"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvwi02lp",
+     "id": "ntfmx9nx8t52v3",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.366667,
@@ -276,15 +293,18 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 62,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvwi22lq",
+     "id": "ntfmx9nx8t72v4",
      "name": "Branch",
      "type": "notify",
      "time": 0.366667,
@@ -294,16 +314,19 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "SitThrough",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvwi72lt",
+     "id": "ntfmx9nx8te2v7",
      "name": "HipHeist",
      "type": "notify",
      "time": 0.533333,
@@ -313,15 +336,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hip heist"
+      "label": "Hip heist",
+      "properties": {
+       "Label": "Hip heist"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvwi92lu",
+     "id": "ntfmx9nx8tg2v8",
      "name": "Facing",
      "type": "notify",
      "time": 0.933333,
@@ -331,15 +357,18 @@
      "sourceFrame": 56,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Facing"
+      "label": "Facing",
+      "properties": {
+       "Label": "Facing"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvwib2lv",
+     "id": "ntfmx9nx8tj2v9",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.3,
@@ -349,7 +378,7 @@
      "sourceFrame": 78,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Sit through Left Success",
@@ -358,7 +387,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "NEUTRAL",
-      "technique": "SitThrough"
+      "technique": "SitThrough",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Sit through Left Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "NEUTRAL",
+       "Technique": "SitThrough",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -384,10 +424,77 @@
    },
    "validation": {
     "intersect": 3,
-    "mat": 8
+    "mat": 7
    },
    "retimed": false,
-   "sourceSeconds": 1.4
+   "sourceSeconds": 1.4,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   },
+   "response": {
+    "class": "sitout",
+    "also": [
+     "escape"
+    ],
+    "route": "sit through: tripod, kick the near leg through to the far side, hip heist and face",
+    "posture": "Base",
+    "supports": [
+     "HandR",
+     "FootL"
+    ],
+    "free": [
+     "ArmL",
+     "LegR",
+     "HipL",
+     "HipR"
+    ],
+    "side": "Out",
+    "opponentSide": "R",
+    "hold": {
+     "compatible": [
+      "Waist"
+     ],
+     "requires": [],
+     "clears": [
+      "Waist"
+     ],
+     "blockedBy": [
+      "LegRide"
+     ]
+    },
+    "start": {
+     "position": "TOP (A bottom)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "NEUTRAL",
+     "posture": "Standing",
+     "onTop": null,
+     "holdCleared": true,
+     "contacts": [],
+     "contactsFrom": "position"
+    }
+   }
   },
   "Male": {
    "files": {
@@ -508,7 +615,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw5yk2e0",
+     "id": "ntfmx9nxib12ni",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -518,15 +625,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 22,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw5yq2e3",
+     "id": "ntfmx9nxib82nl",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -536,19 +646,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 22,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "SitThrough"
+      "technique": "SitThrough",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "SitThrough"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw5ys2e4",
+     "id": "ntfmx9nxib92nm",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.15,
@@ -558,19 +675,26 @@
      "sourceFrame": 9,
      "sourceDurationFrames": 13,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "SitThrough"
+      "technique": "SitThrough",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "SitThrough"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw5ym2e1",
+     "id": "ntfmx9nxib42nj",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.366667,
@@ -580,15 +704,18 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 62,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw5yo2e2",
+     "id": "ntfmx9nxib62nk",
      "name": "Branch",
      "type": "notify",
      "time": 0.366667,
@@ -598,16 +725,19 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "SitThrough",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw5yu2e5",
+     "id": "ntfmx9nxibb2nn",
      "name": "HipHeist",
      "type": "notify",
      "time": 0.533333,
@@ -617,15 +747,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hip heist"
+      "label": "Hip heist",
+      "properties": {
+       "Label": "Hip heist"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw5yw2e6",
+     "id": "ntfmx9nxibe2no",
      "name": "Facing",
      "type": "notify",
      "time": 0.933333,
@@ -635,15 +768,18 @@
      "sourceFrame": 56,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Facing"
+      "label": "Facing",
+      "properties": {
+       "Label": "Facing"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw5yx2e7",
+     "id": "ntfmx9nxibg2np",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.3,
@@ -653,7 +789,7 @@
      "sourceFrame": 78,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Sit through Left Success",
@@ -662,7 +798,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "NEUTRAL",
-      "technique": "SitThrough"
+      "technique": "SitThrough",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Sit through Left Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "NEUTRAL",
+       "Technique": "SitThrough",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -691,7 +838,74 @@
     "mat": 8
    },
    "retimed": false,
-   "sourceSeconds": 1.4
+   "sourceSeconds": 1.4,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   },
+   "response": {
+    "class": "sitout",
+    "also": [
+     "escape"
+    ],
+    "route": "sit through: tripod, kick the near leg through to the far side, hip heist and face",
+    "posture": "Base",
+    "supports": [
+     "HandR",
+     "FootL"
+    ],
+    "free": [
+     "ArmL",
+     "LegR",
+     "HipL",
+     "HipR"
+    ],
+    "side": "Out",
+    "opponentSide": "R",
+    "hold": {
+     "compatible": [
+      "Waist"
+     ],
+     "requires": [],
+     "clears": [
+      "Waist"
+     ],
+     "blockedBy": [
+      "LegRide"
+     ]
+    },
+    "start": {
+     "position": "TOP (A bottom)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "NEUTRAL",
+     "posture": "Standing",
+     "onTop": null,
+     "holdCleared": true,
+     "contacts": [],
+     "contactsFrom": "position"
+    }
+   }
   }
  }
 }

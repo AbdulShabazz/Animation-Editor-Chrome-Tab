@@ -1,0 +1,366 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_SideLegsTurnAwayPin_L_F",
+ "take": "",
+ "file": "T_SideLegsTurnAwayPin_L_F.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 145,
+ "length": 2.4,
+ "skeleton": "SK_Female.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_SideLegsTurnAwayPin_L_F_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_SideLegsTurnAwayPin_L_F_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Flow",
+  "Events",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9n1maj2kl",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.666667,
+   "frame": 0,
+   "durationFrames": 40,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 40,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9n1maq2ko",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.666667,
+   "frame": 0,
+   "durationFrames": 40,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 40,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "SideLegsTurnAwayPin",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SideLegsTurnAwayPin"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9n1mas2kp",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.266667,
+   "duration": 0.4,
+   "frame": 16,
+   "durationFrames": 24,
+   "sourceFrame": 16,
+   "sourceDurationFrames": 24,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "SideLegsTurnAwayPin",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SideLegsTurnAwayPin"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9n1mam2km",
+   "name": "Phase_Defense",
+   "type": "state",
+   "time": 0.666667,
+   "duration": 1.733333,
+   "frame": 40,
+   "durationFrames": 104,
+   "sourceFrame": 40,
+   "sourceDurationFrames": 104,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9n1mao2kn",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.666667,
+   "duration": 0,
+   "frame": 40,
+   "durationFrames": 0,
+   "sourceFrame": 40,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "technique": "SideLegsTurnAwayPin",
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx9n1mbt2ku",
+   "name": "SitsBack",
+   "type": "notify",
+   "time": 0.766667,
+   "duration": 0,
+   "frame": 46,
+   "durationFrames": 0,
+   "sourceFrame": 46,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Sits back",
+    "properties": {
+     "Label": "Sits back"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1mbv2kv",
+   "name": "LegFree",
+   "type": "notify",
+   "time": 0.9,
+   "duration": 0,
+   "frame": 54,
+   "durationFrames": 0,
+   "sourceFrame": 54,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Leg free",
+    "properties": {
+     "Label": "Leg free"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1mbj2kq",
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.916667,
+   "duration": 0.1,
+   "frame": 55,
+   "durationFrames": 6,
+   "sourceFrame": 55,
+   "sourceDurationFrames": 6,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.ParTerre",
+    "properties": {
+     "TagName": "Throw.Start.ParTerre"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1mbm2kr",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.916667,
+   "duration": 0.1,
+   "frame": 55,
+   "durationFrames": 6,
+   "sourceFrame": 55,
+   "sourceDurationFrames": 6,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1mbo2ks",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.916667,
+   "duration": 0.1,
+   "frame": 55,
+   "durationFrames": 6,
+   "sourceFrame": 55,
+   "sourceDurationFrames": 6,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1mbq2kt",
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 1.016667,
+   "duration": 0.2,
+   "frame": 61,
+   "durationFrames": 12,
+   "sourceFrame": 61,
+   "sourceDurationFrames": 12,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Danger",
+    "properties": {
+     "TagName": "Landing.Danger"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1mby2kw",
+   "name": "Reversal",
+   "type": "notify",
+   "time": 1.3,
+   "duration": 0,
+   "frame": 78,
+   "durationFrames": 0,
+   "sourceFrame": 78,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Reversal",
+    "properties": {
+     "Label": "Reversal"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1mc02kx",
+   "name": "Control",
+   "type": "notify",
+   "time": 1.966667,
+   "duration": 0,
+   "frame": 118,
+   "durationFrames": 0,
+   "sourceFrame": 118,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Control",
+    "properties": {
+     "Label": "Control"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1mc42ky",
+   "name": "Outcome_Fail",
+   "type": "notify",
+   "time": 2.3,
+   "duration": 0,
+   "frame": 138,
+   "durationFrames": 0,
+   "sourceFrame": 138,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Not in the branch",
+    "entry": "Side legs ride: turn away from the legs (Pin Series) Left Fail",
+    "result": "Fail",
+    "winner": "B",
+    "winnerRole": "opponent",
+    "next": "",
+    "endsOn": "BROKEN (A bottom)",
+    "technique": "SideLegsTurnAwayPin",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Side legs ride: turn away from the legs (Pin Series) Left Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "BROKEN (A bottom)",
+     "Technique": "SideLegsTurnAwayPin",
+     "NotifyName": "Outcome_Fail"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

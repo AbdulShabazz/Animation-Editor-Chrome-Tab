@@ -1,0 +1,282 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_EscapeNearCradleScrap_F",
+ "take": "",
+ "file": "T_EscapeNearCradleScrap_F.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 169,
+ "length": 2.8,
+ "skeleton": "SK_Female.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_EscapeNearCradleScrap_F_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_EscapeNearCradleScrap_F_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Count",
+  "Flow",
+  "Events"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9nhab728d",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.733333,
+   "frame": 0,
+   "durationFrames": 44,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 44,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9nhabf28g",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.733333,
+   "frame": 0,
+   "durationFrames": 44,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 44,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "EscapeNearCradleScrap",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "EscapeNearCradleScrap"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9nhace28i",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0.283333,
+   "duration": 0.2,
+   "frame": 17,
+   "durationFrames": 12,
+   "sourceFrame": 17,
+   "sourceDurationFrames": 12,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "A",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "A",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9nhabh28h",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.3,
+   "duration": 0.433333,
+   "frame": 18,
+   "durationFrames": 26,
+   "sourceFrame": 18,
+   "sourceDurationFrames": 26,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "EscapeNearCradleScrap",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "EscapeNearCradleScrap"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9nhaba28e",
+   "name": "Phase_Defense",
+   "type": "state",
+   "time": 0.733333,
+   "duration": 2.066667,
+   "frame": 44,
+   "durationFrames": 124,
+   "sourceFrame": 44,
+   "sourceDurationFrames": 124,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9nhabc28f",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.733333,
+   "duration": 0,
+   "frame": 44,
+   "durationFrames": 0,
+   "sourceFrame": 44,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "technique": "EscapeNearCradleScrap",
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx9nhacg28j",
+   "name": "Break",
+   "type": "notify",
+   "time": 0.866667,
+   "duration": 0,
+   "frame": 52,
+   "durationFrames": 0,
+   "sourceFrame": 52,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Break",
+    "properties": {
+     "Label": "Break"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9nhacj28k",
+   "name": "HipsTurned",
+   "type": "notify",
+   "time": 1.333333,
+   "duration": 0,
+   "frame": 80,
+   "durationFrames": 0,
+   "sourceFrame": 80,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Hips turned",
+    "properties": {
+     "Label": "Hips turned"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9nhacm28l",
+   "name": "Base",
+   "type": "notify",
+   "time": 1.866667,
+   "duration": 0,
+   "frame": 112,
+   "durationFrames": 0,
+   "sourceFrame": 112,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Base",
+    "properties": {
+     "Label": "Base"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9nhacp28m",
+   "name": "Outcome_Fail",
+   "type": "notify",
+   "time": 2.7,
+   "duration": 0,
+   "frame": 162,
+   "durationFrames": 0,
+   "sourceFrame": 162,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Not in the branch",
+    "entry": "Scramble out of the near-side cradle Fail",
+    "result": "Fail",
+    "winner": "B",
+    "winnerRole": "opponent",
+    "next": "",
+    "endsOn": "TOP (A bottom)",
+    "technique": "EscapeNearCradleScrap",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Scramble out of the near-side cradle Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "TOP (A bottom)",
+     "Technique": "EscapeNearCradleScrap",
+     "NotifyName": "Outcome_Fail"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

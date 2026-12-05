@@ -8,6 +8,8 @@ import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, RA, RB } from '../../tools/poses_base.mjs';
 import { T2A, T2B } from '../../tools/poses_extra.mjs';
 import { G, feet, TIE_A, TIE_B, REAR_A, REAR_B, COLLAR_A, COLLAR_B, LOCK_L, LOCK_R, GRAB_L, GRAB_R } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { TA_TIED, TA_SEAT } from '../_tietail.mjs';   // the settle into TIE (2026-12-04)
 
 const A0 = feet(T2A), B0 = feet(T2B);
 const WRIST = O('hand_l', [-2, 0, 2], { name: 'Right hand on the wrist' });     // the grip of TWO_ON_ONE
@@ -15,7 +17,7 @@ const HIP = O('thigh_l', [-8, -2, 4], { name: 'Left hand on the near hip', blend
 const PUMMEL = [54, 24, 108];                     // left hand working inside the opponent's right arm (body frame)
 const AR2 = [-38, -36, 14];                       // A's right foot stepped under and behind
 
-export default move({
+export default liftToes(move({
   id: 'TwoOnOneDuckUnder', name: 'Two-on-one duck-under', from: 'TWO_ON_ONE', to: 'REAR', failTo: 'TIE', actor: 'A',
   setup: [
     [0, T2A, T2B],
@@ -57,7 +59,10 @@ export default move({
          G({ base: [50, 7], yaw: 184, pel: [0, 0, 75], pitch: 38, hL: PUMMEL, hR: COLLAR_B, FL: TIE_B.L, FR: TIE_B.R }, TB)],
     [33, G({ base: [-52, -8], yaw: 0, pel: [0, 0, 75], pitch: 38, hL: PUMMEL, hR: COLLAR_A, FL: TIE_A.L, FR: TIE_A.R }, TA),
          G({ base: [52, 8], yaw: 180, pel: [0, 0, 75], pitch: 38, hL: PUMMEL, hR: COLLAR_B, FL: TIE_B.L, FR: TIE_B.R }, TB)],
-    [39, TA, TB, { ease: 'out' }],
+    // A is in the tie a few frames early, the left hand on the place of the elbow grip; the last key closes the grips in
+    // place while A holds still and B settles (moves/_tietail.mjs, 2026-12-04)
+    [36, TA_TIED, null, { easeA: 'out' }],
+    [39, TA_SEAT, TB, { ease: 'out', easeA: 'hold', reseat: true }],
   ],
   marks: { setup: [[8, 'Arm lifted', 'event']], success: [[15, 'Head under'], [24, 'Behind']], defense: [[15, 'Elbow down']] },
-});
+}));

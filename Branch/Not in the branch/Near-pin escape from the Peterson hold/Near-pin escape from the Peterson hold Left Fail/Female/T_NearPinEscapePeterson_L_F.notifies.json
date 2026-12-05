@@ -28,12 +28,13 @@
  "tracks": [
   "Phases",
   "Windows",
+  "Count",
   "Events",
   "Flow"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvss1208",
+   "id": "ntfmx9aaovw2ik",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +44,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 40,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvss720b",
+   "id": "ntfmx9aaow22in",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +65,50 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 40,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "NearPinEscapePeterson"
+    "technique": "NearPinEscapePeterson",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "NearPinEscapePeterson"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvssa20c",
+   "id": "ntfmx9aaows2ip",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0,
+   "duration": 0.816667,
+   "frame": 0,
+   "durationFrames": 49,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 49,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "A",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "A",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9aaow42io",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.266667,
@@ -83,19 +118,26 @@
    "sourceFrame": 16,
    "sourceDurationFrames": 24,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "NearPinEscapePeterson"
+    "technique": "NearPinEscapePeterson",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "NearPinEscapePeterson"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvssc20d",
+   "id": "ntfmx9aaowv2iq",
    "name": "Bridge",
    "type": "notify",
    "time": 0.4,
@@ -105,15 +147,18 @@
    "sourceFrame": 24,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Bridge"
+    "label": "Bridge",
+    "properties": {
+     "Label": "Bridge"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvss3209",
+   "id": "ntfmx9aaovy2il",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.666667,
@@ -123,15 +168,18 @@
    "sourceFrame": 40,
    "sourceDurationFrames": 92,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvss520a",
+   "id": "ntfmx9aaow02im",
    "name": "Branch",
    "type": "notify",
    "time": 0.666667,
@@ -141,16 +189,19 @@
    "sourceFrame": 40,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "NearPinEscapePeterson",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvsse20e",
+   "id": "ntfmx9aaowx2ir",
    "name": "Break",
    "type": "notify",
    "time": 0.8,
@@ -160,15 +211,18 @@
    "sourceFrame": 48,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Break"
+    "label": "Break",
+    "properties": {
+     "Label": "Break"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvssg20f",
+   "id": "ntfmx9aaowz2is",
    "name": "Escape",
    "type": "notify",
    "time": 1.1,
@@ -178,15 +232,18 @@
    "sourceFrame": 66,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Escape"
+    "label": "Escape",
+    "properties": {
+     "Label": "Escape"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvssi20g",
+   "id": "ntfmx9aaox02it",
    "name": "Base",
    "type": "notify",
    "time": 1.6,
@@ -196,15 +253,18 @@
    "sourceFrame": 96,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Base"
+    "label": "Base",
+    "properties": {
+     "Label": "Base"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvssk20h",
+   "id": "ntfmx9aaox22iu",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 2.1,
@@ -214,7 +274,7 @@
    "sourceFrame": 126,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Not in the branch",
     "entry": "Near-pin escape from the Peterson hold Left Fail",
@@ -223,7 +283,18 @@
     "winnerRole": "opponent",
     "next": "",
     "endsOn": "TOP (A bottom)",
-    "technique": "NearPinEscapePeterson"
+    "technique": "NearPinEscapePeterson",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Near-pin escape from the Peterson hold Left Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "TOP (A bottom)",
+     "Technique": "NearPinEscapePeterson",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

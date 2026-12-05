@@ -13,6 +13,7 @@ import { move, D, O } from '../../tools/dsl.mjs';
 import { PT_A, PT_B } from '../parterre/poses.mjs';
 import { B_ARMS } from '../parterre/ReverseLift.mjs';
 import { aAt, aAtP, bAt, lat, lockAt, LH_A, LH_B, LH_FR, LH_FL, KN1L, KN2, KN3, KN4, KR1L, KR2, KR3, KR4, A_DROP } from './poses.mjs';
+import { between } from '../_settle.mjs';   // settle keys at the ends of clips (2026-12-04)
 
 // B flat on the mat leaves no room under the belly: until the hips come up, A's hands are round both sides of the waist
 const SIDES = { hL: O('spine_01', [0, -15, -3], { name: 'Left hand round the near side', blendIn: 1 }), hR: O('spine_01', [2, 15, -3], { name: 'Right hand round the far side', blendIn: 1, bySex: { Female: [2, 12, 0] } }),
@@ -62,7 +63,10 @@ export default move({
   id: 'LiftHold', name: 'Lift', side: 'R', from: 'PARTERRE', to: 'LIFT_HOLD', failTo: 'PARTERRE', actor: 'A',
   setup: [
     [0, PT_A, PT_B],
-    [4, KN1L, B_UPHEAD],
+    // (start, 2026-12-04, the first segment only: A's timing into his first key starts slower from rest and makes it up
+    // by the key; his left foot left frame 0 at up to 8 cm a frame. The key stays on frame 4: a frame later, the next
+    // quarter of the spin whips the left knee at 27 cm a frame)
+    [4, KN1L, B_UPHEAD, { easeA: [0.55, 0, 0.65, 0.55] }],
     [8, KN2, null],
     [12, KN3, B_FEEL],
     [16, KN4, null],
@@ -86,7 +90,10 @@ export default move({
     [60, KR3, B_ARMS],
     [65, KR2, null],
     [70, KR1L, null],
-    [77, PT_A, PT_B, { ease: 'out' }],
+    // the settle (2026-12-04, the tail only): A is 90 % of the way into PARTERRE 3 frames before the end; his feet still
+    // slid 1.5 to 3 cm per frame on the last frames
+    [74, between(KR1L, PT_A, 0.9), null, { easeA: 'out' }],
+    [77, PT_A, PT_B, { ease: 'out', easeA: 'inout' }],
   ],  marks: {
     setup: [[8, 'Spin'], [20, 'Up'], [30, 'Arms round']],
     success: [[36, 'Lock'], [44, 'Head buried'], [52, 'Lift'], [60, 'Heavy']],

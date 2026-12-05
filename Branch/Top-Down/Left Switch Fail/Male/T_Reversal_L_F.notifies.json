@@ -28,12 +28,16 @@
  "tracks": [
   "Phases",
   "Windows",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing",
   "Flow",
   "Events"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvgu1zu",
+   "id": "ntfmx9nwvdw134",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +47,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 26,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvgu7zx",
+   "id": "ntfmx9nwve3137",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +68,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 26,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "Reversal"
+    "technique": "Reversal",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "Reversal"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvgu8zy",
+   "id": "ntfmx9nwve5138",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -83,19 +97,110 @@
    "sourceFrame": 10,
    "sourceDurationFrames": 16,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "Reversal"
+    "technique": "Reversal",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "Reversal"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvgu3zv",
+   "id": "ntfmx9nwvel139",
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.316667,
+   "duration": 0.1,
+   "frame": 19,
+   "durationFrames": 6,
+   "sourceFrame": 19,
+   "sourceDurationFrames": 6,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.ParTerre",
+    "properties": {
+     "TagName": "Throw.Start.ParTerre"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwveo13a",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.316667,
+   "duration": 0.1,
+   "frame": 19,
+   "durationFrames": 6,
+   "sourceFrame": 19,
+   "sourceDurationFrames": 6,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwver13b",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.316667,
+   "duration": 0.1,
+   "frame": 19,
+   "durationFrames": 6,
+   "sourceFrame": 19,
+   "sourceDurationFrames": 6,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwves13c",
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 0.416667,
+   "duration": 0.183333,
+   "frame": 25,
+   "durationFrames": 11,
+   "sourceFrame": 25,
+   "sourceDurationFrames": 11,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Danger",
+    "properties": {
+     "TagName": "Landing.Danger"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvdy135",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.433333,
@@ -105,15 +210,18 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 48,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvgu5zw",
+   "id": "ntfmx9nwve1136",
    "name": "Branch",
    "type": "notify",
    "time": 0.433333,
@@ -123,16 +231,19 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "Reversal",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvguazz",
+   "id": "ntfmx9nwveu13d",
    "name": "ThighPulledAway",
    "type": "notify",
    "time": 0.6,
@@ -142,15 +253,18 @@
    "sourceFrame": 36,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Thigh pulled away"
+    "label": "Thigh pulled away",
+    "properties": {
+     "Label": "Thigh pulled away"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvguc100",
+   "id": "ntfmx9nwvew13e",
    "name": "HipsFollowed",
    "type": "notify",
    "time": 0.8,
@@ -160,15 +274,18 @@
    "sourceFrame": 48,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Hips followed"
+    "label": "Hips followed",
+    "properties": {
+     "Label": "Hips followed"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvgue101",
+   "id": "ntfmx9nwvey13f",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.133333,
@@ -178,7 +295,7 @@
    "sourceFrame": 68,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Top / Down",
     "entry": "Left Switch Fail",
@@ -187,7 +304,18 @@
     "winnerRole": "opponent",
     "next": "",
     "endsOn": "TOP (A bottom)",
-    "technique": "Reversal"
+    "technique": "Reversal",
+    "properties": {
+     "Series": "Top / Down",
+     "Entry": "Left Switch Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "TOP (A bottom)",
+     "Technique": "Reversal",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

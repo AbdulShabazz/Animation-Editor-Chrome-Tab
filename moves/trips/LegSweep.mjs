@@ -7,10 +7,11 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, OA, OB } from '../../tools/poses_base.mjs';
 import { W } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const GRIPS = { hR: TA.hR, hL: TA.hL }, BGRIPS = { hR: TB.hR, hL: TB.hL };     // the tie is kept until B is on the way down
 
-export default move({
+export default liftToes(move({
   id: 'LegSweep', name: 'Foot sweep', side: 'R', from: 'TIE', to: 'TOP', failTo: 'TIE', actor: 'A',
   share: { frame: 13, mode: 'hold', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -75,4 +76,4 @@ export default move({
     [36, TA, TB, { ease: 'out' }],
   ],
   marks: { success: [[15, 'Sweep'], [22, 'Hip on the mat']], defense: [[15, 'Foot lifted']] },
-});
+}));

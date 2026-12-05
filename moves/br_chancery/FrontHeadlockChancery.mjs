@@ -18,7 +18,11 @@ const HOOK = O('upperarm_r', [2, -5, -10.5], { name: 'Left arm sinks under the r
 const HIP = O('thigh_l', [8, -6, 0.5], { name: 'Right hand finds the hip' });
 const PEEL = O('hand_r', [0, -4, 1.5], { name: 'Left hand fights the hand under the chin' });
 const HEAD2 = O('neck_01', [5, 4, -10.5], { name: 'Right arm keeps the head' });
-const OUTSIDE = O('lowerarm_r', [0, 6, 1.5], { name: 'Left hand slips outside the elbow' });
+// blendOut (2026-12-04): the grip fades out over 60 frames after its last key, so that the last key's grip on the same
+// place takes over while it still holds. tools/dsl.mjs keys a grip on the opponent's forearm 45 cm off (it places A's hands
+// before B's arms are known), and while neither grip held fully the hand went toward that place: 8 cm per frame in the
+// last 16 frames.
+const OUTSIDE = O('lowerarm_r', [0, 6, 1.5], { name: 'Left hand slips outside the elbow', blendOut: 60 });
 const BELLY = O('spine_01', [9, -4, -3.5], { name: 'Right hand inside on the belly' });
 // A's feet: FRONTHEAD marks, the steps round to the left (setup), then the marks of CHANCERY
 const L0 = [-98, 26, 13], R0 = [-104, -26, 13], L1 = [-82, 56, 13], R1 = [-98, 8, 13], L2 = cha.fL, R2 = cha.fR;

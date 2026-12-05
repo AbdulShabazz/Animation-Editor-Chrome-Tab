@@ -165,11 +165,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_r",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -239,7 +239,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xv560jx",
+     "id": "ntfmx9nwkjfqv",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -249,15 +249,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv56bk0",
+     "id": "ntfmx9nwkjnqy",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -267,19 +270,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "KneeTap"
+      "technique": "KneeTap",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeTap"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv56ek1",
+     "id": "ntfmx9nwkjpqz",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.133333,
@@ -289,19 +299,26 @@
      "sourceFrame": 8,
      "sourceDurationFrames": 12,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "KneeTap"
+      "technique": "KneeTap",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeTap"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv565jy",
+     "id": "ntfmx9nwkjjqw",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.333333,
@@ -311,15 +328,18 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 56,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv568jz",
+     "id": "ntfmx9nwkjlqx",
      "name": "Branch",
      "type": "notify",
      "time": 0.333333,
@@ -329,16 +349,19 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "KneeTap",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xv56hk2",
+     "id": "ntfmx9nwkjrr0",
      "name": "Sprawl",
      "type": "notify",
      "time": 0.5,
@@ -348,15 +371,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sprawl"
+      "label": "Sprawl",
+      "properties": {
+       "Label": "Sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv56lk3",
+     "id": "ntfmx9nwkjtr1",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.166667,
@@ -366,7 +392,7 @@
      "sourceFrame": 70,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Single Leg Series",
       "entry": "Knee Tap Right Fail",
@@ -375,7 +401,18 @@
       "winnerRole": "opponent",
       "next": "Neutral",
       "endsOn": "NEUTRAL",
-      "technique": "KneeTap"
+      "technique": "KneeTap",
+      "properties": {
+       "Series": "Single Leg Series",
+       "Entry": "Knee Tap Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Neutral",
+       "EndsOn": "NEUTRAL",
+       "Technique": "KneeTap",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -400,12 +437,20 @@
     }
    },
    "validation": {
-    "intersect": 6,
+    "intersect": 8,
     "mat": 2,
     "limit": 1
    },
    "retimed": false,
-   "sourceSeconds": 1.2667
+   "sourceSeconds": 1.2667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "leg attack: not in Greco-Roman"
+   }
   },
   "Male": {
    "files": {
@@ -494,11 +539,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_r",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -568,7 +613,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xv81ajg",
+     "id": "ntfmx9nwoejlq",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -578,15 +623,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv81gjj",
+     "id": "ntfmx9nwoetlt",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -596,19 +644,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "KneeTap"
+      "technique": "KneeTap",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeTap"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv81ijk",
+     "id": "ntfmx9nwoewlu",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.133333,
@@ -618,19 +673,26 @@
      "sourceFrame": 8,
      "sourceDurationFrames": 12,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "KneeTap"
+      "technique": "KneeTap",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeTap"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv81cjh",
+     "id": "ntfmx9nwoenlr",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.333333,
@@ -640,15 +702,18 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 56,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv81eji",
+     "id": "ntfmx9nwoeqls",
      "name": "Branch",
      "type": "notify",
      "time": 0.333333,
@@ -658,16 +723,19 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "KneeTap",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xv81kjl",
+     "id": "ntfmx9nwoezlv",
      "name": "Sprawl",
      "type": "notify",
      "time": 0.5,
@@ -677,15 +745,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sprawl"
+      "label": "Sprawl",
+      "properties": {
+       "Label": "Sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv81mjm",
+     "id": "ntfmx9nwof3lw",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.166667,
@@ -695,7 +766,7 @@
      "sourceFrame": 70,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Single Leg Series",
       "entry": "Knee Tap Right Fail",
@@ -704,7 +775,18 @@
       "winnerRole": "opponent",
       "next": "Neutral",
       "endsOn": "NEUTRAL",
-      "technique": "KneeTap"
+      "technique": "KneeTap",
+      "properties": {
+       "Series": "Single Leg Series",
+       "Entry": "Knee Tap Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Neutral",
+       "EndsOn": "NEUTRAL",
+       "Technique": "KneeTap",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -729,12 +811,20 @@
     }
    },
    "validation": {
-    "intersect": 3,
+    "intersect": 4,
     "mat": 1,
     "limit": 1
    },
    "retimed": false,
-   "sourceSeconds": 1.2667
+   "sourceSeconds": 1.2667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "leg attack: not in Greco-Roman"
+   }
   }
  }
 }

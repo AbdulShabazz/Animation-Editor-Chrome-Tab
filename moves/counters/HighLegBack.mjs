@@ -11,6 +11,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NA, NB } from '../../tools/poses_base.mjs';
 import { TOPX_A, TOPX_B, BRKX_A, BRKX_B, G } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const HL = [-78, -20, 8], HR = [-78, 20, 8];               // A's posted hands (pair space; A faces -x, so the left hand is at -y)
 const RF = [-30, 18, 14];                                  // A's right foot stepped up under the hips
@@ -22,13 +23,14 @@ const BK = { fL: [-34, 16, 11], fR: [-34, -16, 11], fpL: -75, fpR: -75, kL: [1, 
 const BKW = { fL: [74, -69, 11], fR: [88, -40, 11] };      // where B's knees land behind A and stay until he comes up (pair space)
 const BKW5 = { fL: [62.4, -66, 11], fR: [82.3, -38.1, 11] }; // the knees a little short of it on frame 5: they slide on into it, no overshoot
 
-export default move({
+export default liftToes(move({
   id: 'HighLegBack', name: 'High leg back', side: 'R', from: 'TOP (A bottom)', to: 'NEUTRAL', failTo: 'BROKEN (A bottom)', actor: 'A',
   setup: [
     [0, TOPX_A, TOPX_B],
     // A pushes up off the hands; B lets the waist go and drops back to the left ankle
     [4, G(TOPX_A, { base: [-24, 1], pel: [0, 0, 48], pitch: 84, spine: 0, head: -24 }, { fL: [14, -16, 11], fR: [14, 16, 11], hL: [-82, -22, 8], hR: [-82, 22, 8] }), null, { ease: 'out' }],
-    [5, null, G(TOPX_B, { base: [42, -41], yaw: 156, pel: [0, 0, 46], pitch: 66, spine: 16, head: -30, hL: ANKLE, hR: [44, -14, 30], ...BK }, BKW5)],
+    // (start, 2026-12-04: B starts slower from rest and makes it up by this key; his knees left frame 0 at up to 8 cm a frame)
+    [5, null, G(TOPX_B, { base: [42, -41], yaw: 156, pel: [0, 0, 46], pitch: 66, spine: 16, head: -30, hL: ANKLE, hR: [44, -14, 30], ...BK }, BKW5), { ease: [0.45, 0, 0.65, 0.6] }],
     // the right foot steps up: tripod; B has the ankle in both hands and pulls it in
     [9, G(TOPX_A, { base: [-28, 3], pel: [0, 0, 56], pitch: 98, spine: 6, head: -30, ...UP, fpL: -60 }, { fL: [14, -16, 12], fR: RF, hL: HL, hR: HR }), null],
     [11, null, G(TOPX_B, { base: [50, -40], yaw: 155, pel: [0, 0, 40], pitch: 70, spine: 14, head: -26, hL: ANKLE, hR: SHIN, ...BK }, BKW)],
@@ -65,4 +67,4 @@ export default move({
     [36, BRKX_A, BRKX_B, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[18, 'Kick'], [27, 'Turn']], defense: [[17, 'Ankle lifted'], [24, 'Broken down']] },
-});
+}));

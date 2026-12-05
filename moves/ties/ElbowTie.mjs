@@ -7,6 +7,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, NA, NB } from '../../tools/poses_base.mjs';
 import { X, DX, ET_A, ET_B } from './poses.mjs';
+import { tieStart } from '../_start.mjs';   // the start: the hands on the elbows let go where they are held, from rest (2026-12-04)
 
 const AL = [-29, 12], AR = [-71, -26], BL = [29, -12], BR = [71, 26];
 const LET_GO = { ...TA.hL, blendOut: 2 }, LET_GO_B = { ...TB.hL, blendOut: 2 };   // TIE's own grips (2026-12-01: per-sex offset and elbow, see TA)
@@ -20,7 +21,7 @@ const B12 = X({ base: [52, 8], yaw: 180, pel: [-3, 0, 75], pitch: 40, spine: 22,
 
 export default move({
   id: 'ElbowTie', name: 'Elbow tie', side: 'R', from: 'TIE', to: 'ELBOW_TIE', failTo: 'NEUTRAL', actor: 'A',
-  setup: [
+  setup: tieStart([
     [0, D(TA, { hL: LET_GO }), D(TB, { hL: LET_GO_B })],     // TA / TB; the hands on the elbows let go at once
     // the collar hand drops outside B's left arm, the left hand goes up for the collar; B pushes on the chest
     [4, DX(TA, { pel: [0, 0, 75], pitch: 37, spine: 23, eR: [0, -0.8, -0.6], eL: [0.2, 0.8, -0.4] }, { hR: [6, -30, 98], hL: [0, 20, 108] }), null],
@@ -28,7 +29,7 @@ export default move({
     [8, DX(TA, { base: [-49, -9], yaw: 3, pel: [0, 0, 75], pitch: 37, spine: 23, hR: ET_A.hR, hL: ET_A.hL, eR: [0, -0.8, -0.6], eL: [0.1, 0.8, 0.1] }, { fL: AL, fR: AR }), null],
     [9, null, DX(TB, { base: [50, 8], pel: [-2, 0, 76], pitch: 39, hL: B_POST_L, hR: ET_B.hR, eL: [-0.2, 0.5, -0.8] }, { fL: BL, fR: BR })],
     [12, A12, B12],
-  ],
+  ]),
   success: [
     // A sits back and snaps the elbow across and down; the shoulder comes with it
     [16, DX(ET_A, { base: [-52, -13], pel: [-2, 0, 71], pitch: 39 }), null, { ease: 'out' }],

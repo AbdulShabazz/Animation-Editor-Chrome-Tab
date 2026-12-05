@@ -1,0 +1,395 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_CrossThroatPinfall_R_S",
+ "take": "",
+ "file": "T_CrossThroatPinfall_R_S.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 125,
+ "length": 2.066667,
+ "skeleton": "SK_Male.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_CrossThroatPinfall_R_S_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_CrossThroatPinfall_R_S_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Flow",
+  "Events",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing",
+  "Count"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9i3oor17",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.433333,
+   "frame": 0,
+   "durationFrames": 26,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 26,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9i3op21a",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.433333,
+   "frame": 0,
+   "durationFrames": 26,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 26,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "CrossThroatPinfall",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "CrossThroatPinfall"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9i3op61b",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.166667,
+   "duration": 0.266667,
+   "frame": 10,
+   "durationFrames": 16,
+   "sourceFrame": 10,
+   "sourceDurationFrames": 16,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "CrossThroatPinfall",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "CrossThroatPinfall"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9i3oov18",
+   "name": "Phase_FollowThrough",
+   "type": "state",
+   "time": 0.433333,
+   "duration": 1.633333,
+   "frame": 26,
+   "durationFrames": 98,
+   "sourceFrame": 26,
+   "sourceDurationFrames": 98,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9i3ooz19",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.433333,
+   "duration": 0,
+   "frame": 26,
+   "durationFrames": 0,
+   "sourceFrame": 26,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "technique": "CrossThroatPinfall",
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx9i3oqf1i",
+   "name": "Lever",
+   "type": "notify",
+   "time": 0.566667,
+   "duration": 0,
+   "frame": 34,
+   "durationFrames": 0,
+   "sourceFrame": 34,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Lever",
+    "properties": {
+     "Label": "Lever"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9i3oq21e",
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.833333,
+   "duration": 0.166667,
+   "frame": 50,
+   "durationFrames": 10,
+   "sourceFrame": 50,
+   "sourceDurationFrames": 10,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.ParTerre",
+    "properties": {
+     "TagName": "Throw.Start.ParTerre"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9i3oq61f",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.833333,
+   "duration": 0.166667,
+   "frame": 50,
+   "durationFrames": 10,
+   "sourceFrame": 50,
+   "sourceDurationFrames": 10,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9i3oq91g",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.833333,
+   "duration": 0.166667,
+   "frame": 50,
+   "durationFrames": 10,
+   "sourceFrame": 50,
+   "sourceDurationFrames": 10,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9i3oqc1h",
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 1,
+   "duration": 1.066667,
+   "frame": 60,
+   "durationFrames": 64,
+   "sourceFrame": 60,
+   "sourceDurationFrames": 64,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Danger",
+    "properties": {
+     "TagName": "Landing.Danger"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9i3opv1c",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.166667,
+   "duration": 0.9,
+   "frame": 70,
+   "durationFrames": 54,
+   "sourceFrame": 70,
+   "sourceDurationFrames": 54,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false,
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "B",
+     "Scored": false
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9i3oqi1j",
+   "name": "Back",
+   "type": "notify",
+   "time": 1.366667,
+   "duration": 0,
+   "frame": 82,
+   "durationFrames": 0,
+   "sourceFrame": 82,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Back",
+    "properties": {
+     "Label": "Back"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9i3opz1d",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 1.566667,
+   "duration": 0.5,
+   "frame": 94,
+   "durationFrames": 30,
+   "sourceFrame": 94,
+   "sourceDurationFrames": 30,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "B",
+    "properties": {
+     "Count": "down",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9i3oqm1k",
+   "name": "Fall",
+   "type": "notify",
+   "time": 1.6,
+   "duration": 0,
+   "frame": 96,
+   "durationFrames": 0,
+   "sourceFrame": 96,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Fall",
+    "properties": {
+     "Label": "Fall"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9i3oqp1l",
+   "name": "Outcome_Success",
+   "type": "notify",
+   "time": 1.966667,
+   "duration": 0,
+   "frame": 118,
+   "durationFrames": 0,
+   "sourceFrame": 118,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Mat Return Series",
+    "entry": "Cross-Throat Success",
+    "result": "Success",
+    "winner": "A",
+    "winnerRole": "performer",
+    "next": "Near-Pin",
+    "endsOn": "NEARFALL",
+    "technique": "CrossThroatPinfall",
+    "properties": {
+     "Series": "Mat Return Series",
+     "Entry": "Cross-Throat Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "Near-Pin",
+     "EndsOn": "NEARFALL",
+     "Technique": "CrossThroatPinfall",
+     "NotifyName": "Outcome_Success"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

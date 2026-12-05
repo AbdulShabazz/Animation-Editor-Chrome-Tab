@@ -1,72 +1,102 @@
-// Spladle (right), a counter to the single leg: B is on a knee with A's left leg and shuffles the trail knee up to finish.
-// A sprawls the hips onto B's shoulders, laces the captured leg around that near knee and reaches over the back for the
-// far leg. Follow-through: A scoops the far thigh with both arms and sits back; B is rolled over his head with the legs split
-// and both settle into the hold.
-// Defense: B pulls the laced knee back in under him, turns the far hip away and keeps the leg; the single leg is on again.
-// Calmed 2026-12-03 (no kick against the split and no lean back once B is on the shoulders: one settle key into the hold,
-// then a hold).
-import { move, D, O } from '../../tools/dsl.mjs';
-import { state } from '../../tools/poses_base.mjs';
-import { PW, DW, legHug, SPLADLE_HOLD_A, SPLADLE_HOLD_B } from './poses.mjs';
-import { nearGrip } from '../legs/poses.mjs';
+// Spladle (right). Re-authored 2026-12-04 to Mr Shabazz's description and photo: "If Player A has a standing right leg hook,
+// then the far left leg is the target. Player B should be standing with hands prone on the mat. Player A reaches across
+// his back and grabs the leg ducking his head underneath with such force on Player B's back that he rolls forward
+// ultimately stopped by Player A's body hitting the mat, ultimately a pinning position."
+// (The earlier spladle, a counter to the single leg from SINGLE (A held), was replaced; "it's not a separate maneuver".)
+//
+// Start: SIDE_LEGS_RIDE (moves/br_legs/poses.mjs), the position of the Right Legs In Series: A rides across B's back from
+// B's right side with the left leg laced in B's right leg (the hook is on from the first frame); B is flat.
+// Setup: B posts both hands and comes up on the free (left) foot, hips high, the laced leg held up by the lace (one step);
+// A comes up with him onto the right foot, the lace kept: the standing leg hook. A reaches across B's back and wraps both
+// arms round the far (left) thigh, and ducks the head down past the far hip with the chest on B's back (boundary, 0.63 s).
+// Success: A lifts the far thigh (B's last foot comes off the mat before his hips turn past it) and drives on the back;
+// B tucks the head and rolls forward over the shoulders, the hands leaving the mat as the hips pass over them; A goes
+// over with B's hips and hits the mat first on his right side in front of them, which stops the roll: B ends on the
+// upper back with the hips against A's belly, the far knee pulled toward his left shoulder and the laced leg stretched
+// along the mat (SPLADLE, moves/cradles/poses.mjs). A's grips seat on the hold's on the last key (reseat).
+// Fail (the counter): B pulls the far knee down out of the arms and sits the hips down onto both knees before A can lift,
+// pulling the laced leg out of the lace as it goes down; A, the reach and the hook gone, kneels at B's right side with the
+// arm round the waist: the referee's position from the right (TOP_RIGHT_SIDE, moves/starts/poses.mjs).
+// Steps: Success A 2, B 1; Fail A 1, B 2. Written key by key (calm: false): every key is a beat of the technique.
+import { move, O } from '../../tools/dsl.mjs';
+import { SL_A, SL_B } from '../br_legs/poses.mjs';
+import { W } from '../br_peterson/poses.mjs';
+import { TOP_RIGHT_SIDE } from '../starts/poses.mjs';
+import { SPLADLE_HOLD_A as SH_A, SPLADLE_HOLD_B as SH_B } from './poses.mjs';
 
-const [A0, B0] = state('SINGLE', true);
-// feet in pair space
-const A_L = [-12, 12, 14], A_R = [-68, -26, 14], A_RIN = [-52, -34, 14], A_SIT = [-26, -36, 14];
-const B_L = [14, -14, 14], B_R = [74, 20, 12], B_RUP = [52, 24, 12];
+const [TR_A, TR_B] = TOP_RIGHT_SIDE;
+// B's planted hands (as in the ride) and the free foot, pair space
+const B_HL = [78, 30, 9], B_HR = [80, -32, 9], B_FL_UP = [8, 22, 14];
+const A_FR_UP = [7.1, -47.7, 14];                                 // A's right foot, planted as he comes up (where TOP_RIGHT_SIDE has it)
 
-const KNEE_L = B0.hL, KNEE_R = B0.hR;                       // B's two hands on A's left knee
-const BACK_L = A0.hL, BACK_R = A0.hR;                       // A's two hands on B's upper back
-const LOWBACK = O('spine_01', [0, 6, 10], { name: 'Left hand on the low back' });
-const bKnee = { fpR: -70, kR: [1, -0.1, -0.5] };
+// ---- setup: B comes up on the hands and the free (left) foot, A rises with him on the right foot, the left leg laced
+const B_RISE = W(SL_B, { at: [24, 0, 34], pitch: 96, twist: -6, spine: 0, head: -18, hyaw: -10, whL: B_HL, whR: B_HR,
+  legL: [[0, 24, 20], [-24, 24, 30]], fpL: -40, legR: [[2, -22, 18], [-26, -24, 44]] });
+const B_UP = W(SL_B, { at: [27, 0, 58], pitch: 118, twist: -4, spine: 8, head: -4, hyaw: -6, whL: B_HL, whR: B_HR,
+  wfL: B_FL_UP, fpL: 0, wfyL: 6, wnL: [32, 26, 38], legR: [[12, -20, 38], [-18, -26, 44]] });
+const FAR_HIP = O('pelvis', [-2, 15, 6], { name: 'Right hand over the back to the far hip' }), NEAR_HIP = O('pelvis', [-4, -14, 4], { name: 'Left hand on the near hip' });
+const A_RISE = W(SL_A, { at: [8, -28, 58], pitch: 72, spine: 10, head: -26 });
+const A_UP = W(SL_A, { at: [8, -40, 88], yaw: 62, pitch: 76, spine: 18, head: -30, hyaw: -10, hR: FAR_HIP, hL: NEAR_HIP,
+  wfR: A_FR_UP, fpR: 0, wfyR: -11, wkR: [0.3, -0.3, 1], legL: [[14, -6, 50], [0, -32, 38]] });
+// the reach across the back: both arms round the far thigh (reachable from the chest on the back; the knee is not)
+const FAR_THIGH = O('thigh_l', [3, 12, -12], { name: 'Left arm round the far thigh' });
+const THIGH = O('thigh_l', [-4, 8, -6], { name: 'Right arm under the far thigh' });
+const A_REACH = W(A_UP, { at: [12, -38, 87], yaw: 66, pitch: 82, spine: 26, head: -16, hyaw: 0, hL: FAR_THIGH, hR: THIGH, eR: [0.2, 0.6, 0.8] });
+// boundary: the head ducked under the far hip, the chest on the back
+const A_DUCK = W(A_REACH, { at: [14, -36, 86], yaw: 72, pitch: 86, spine: 40, head: 8, hyaw: 12 });
+const B_SIT0 = W(B_UP, { at: [26, 0, 56], pitch: 116 });
 
-// ---- B: flattened at the boundary, then rolled over the head
-const B12 = PW({ base: [24, 0], yaw: 180, pel: [0, 0, 40], pitch: 72, spine: 16, head: -14, hR: KNEE_R, kL: [1, 0.5, 0.2], ...bKnee }, { hL: [-24, -34, 9], fL: B_L, fR: B_RUP });
-const B16 = PW({ base: [25, 4], yaw: 180, pel: [0, 0, 50], pitch: 104, spine: 30, head: 10, kL: [1, 0.6, 0.4], kR: [0.6, -1, -0.2], fpL: -30, fpR: -60 },
-  { hL: [-34, -22, 9], hR: [-36, 28, 9], fL: [12, -24, 30], fR: [46, 32, 12] });
-const B21 = PW({ base: [8, 3], yaw: 180, pel: [0, 0, 68], pitch: 146, spine: 36, head: -20, kL: [0.2, 0.6, 0.6], kR: [0, -1, 0], fpL: -30, fpR: -40 },
-  { hL: [-30, -30, 9], hR: [-30, 34, 9], fL: [-50, -34, 96], fR: [0, 60, 18] });
-const B26 = PW({ base: [-12, 2], yaw: 180, pel: [0, 0, 58], pitch: 190, spine: 50, head: 30, kL: [0.2, 0.6, 0.6], kR: [0, -1, 0.2], fpL: -30, fpR: -30 },
-  { hL: [10, -36, 9], hR: [8, 38, 9], fL: [-72, -40, 84], fR: [-36, 62, 16] });
+// ---- defense: B withdraws the far leg and sits the hips down onto his base before A can lift; the hook is cleared
+const B_SITS = W(B_UP, { at: [24, 0, 50], pitch: 100, spine: 2, head: -20, legL: [[24, 20, 6], [-12, 17, 11]], fpL: -75, wfyL: 0, legR: [[16, -20, 22], [-14, -22, 28]] });
+const B_BASE = W(TR_B, { at: [22, 0, 48], head: -26 });
+const A_EMPTY = W(A_DUCK, { at: [12, -36, 80], pitch: 84, spine: 26, head: -24, hyaw: 0, hL: O('spine_01', [2, 14, 2], { name: 'Left hand slips to the waist' }), hR: O('pelvis', [0, 14, 4], { name: 'Right hand on the far hip' }) });
+const A_KNEEL = W(TR_A, { at: [-4, -22, 58], pitch: 66, head: -34, legL: [[-8, -16, 20], [-40, -24, 16]], fpL: -60 });
 
-const sit = { kL: [0.3, 0.4, 1], kR: [0.6, -0.5, 1], fpL: -20 };
+// ---- success: the far knee comes up, B goes over the head, A goes over the hips and hits the mat first
+const B_TIP = W(B_UP, { at: [40, 0, 82], pitch: 142, spine: 26, head: 40, legL: [[44, 26, 50], [24, 32, 52]], fpL: -20, legR: [[34, -22, 62], [8, -28, 60]] });
+const A_DRIVE = W(A_DUCK, { at: [26, -36, 102], yaw: 62, pitch: 80, spine: 36, head: 4, wfR: [12, -40, 32], legL: [[34, -8, 58], [22, -32, 58]] });
+const B_OVER = W(B_UP, { at: [60, 0, 70], pitch: 186, spine: 30, head: 40, whL: [64, 34, 24], weL: [0.3, 1, 0], whR: [66, -34, 24], weR: [0.3, -1, 0],
+  legL: [[46, 26, 56], [62, 36, 76]], fpL: 0, legR: [[58, -24, 106], [66, -30, 140]] });
+const A_OVER = W(A_DUCK, { at: [72, -22, 96], yaw: 54, pitch: 126, twist: 20, spine: 26, head: -6, wfR: [40, -62, 52], fpR: 0, legL: [[76, -40, 80], [62, -30, 102]] });
+const B_LAND = W(SH_B, { at: [76, 0, 46], pitch: 226, spine: 14, head: 20, legR: [[94, -26, 54], [116, -40, 42]] });
+const B_MAT = W(SH_B, { at: [80, 0, 35], twist: -14 });
+const A_LAND = W(SH_A, { at: [114, -20, 46], yaw: 114, pitch: 103, twist: 40 });
 
 export default move({
-  id: 'Spladle', name: 'Spladle', side: 'R', from: 'SINGLE (A held)', to: 'SPLADLE', failTo: 'SINGLE (A held)', actor: 'A',
-  share: { frame: 14, mode: 'hold', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
+  id: 'Spladle', name: 'Spladle', side: 'R', from: 'SIDE_LEGS_RIDE', to: 'SPLADLE', failTo: 'TOP_RIGHT_SIDE', actor: 'A', calm: false,
   setup: [
-    [0, A0, B0],
-    // B shuffles the trail knee up and drives in to finish
-    [3, null, DW(B0, { base: [30, 0], pel: [0, 0, 48], pitch: 56, spine: 22, head: -16 }, { fL: B_L, fR: B_RUP })],
-    // A sprawls: the hips go back and down on B's shoulders
-    [5, DW(A0, { base: [-40, -4], pel: [0, 0, 73], pitch: 52, spine: 20, head: -30 }, { fL: [-10, 12, 16], fR: A_R }), null, { ease: 'out' }],
-    [8, PW({ base: [-32, -2], pel: [0, 0, 76], pitch: 58, spine: 20, head: -28, hL: LOWBACK, fpL: -20, kL: [1, 0.6, 0] }, { hR: [22, -22, 58], fL: [4, 30, 22], fR: [-58, -25, 20] }),
-        PW({ base: [26, 0], yaw: 180, pel: [0, 0, 44], pitch: 62, spine: 18, head: -16, hL: KNEE_L, hR: KNEE_R, kL: [1, 0.5, 0.2], ...bKnee }, { fL: B_L, fR: B_RUP })],
-    // boundary: the captured leg is laced around B's near knee, the right hand reaches down the far side for the thigh
-    [12, PW({ base: [-18, 2], pel: [0, 0, 66], pitch: 60, spine: 22, head: -26, hL: LOWBACK, fpL: -30, kL: [1, 0.7, 0.1], kR: [1, -0.7, 0] }, { hR: [14, -26, 44], fL: [24, 36, 13], fR: A_RIN }), B12, { easeA: 'in' }],
+    [0, SL_A, SL_B],
+    // B comes up on the hands and the free foot; A rises with him onto the right foot, the leg laced
+    [5, null, B_RISE, { ease: 'out' }],
+    [6, A_RISE, null],
+    [11, A_UP, B_UP],
+    // across the back to the far thigh, then the head ducked down past the far hip
+    [15, A_REACH, null],
+    [19, A_DUCK, B_SIT0],
   ],
   success: [
-    // both arms scoop the far thigh, A starts to sit back and B's hips come up
-    [16, PW({ base: [-30, 0], pel: [0, 0, 52], pitch: 40, spine: 26, head: -20, ...legHug(B16), fpL: -30, kL: [1, 0.8, 0.3] }, { fL: [14, 44, 14], fR: A_RIN }), B16, { ease: 'out' }],
-    // A sits; B goes over his head, posting both hands
-    [21, PW({ base: [-48, 0], pel: [0, 0, 30], pitch: 8, spine: 30, head: -10, ...legHug(B21), ...sit }, { fL: [-6, 52, 26], fR: [-28, -34, 14] }), B21],
-    // B is on the shoulders, the legs are pulled apart
-    [26, PW({ base: [-58, 0], pel: [0, 0, 22], pitch: -8, spine: 30, head: -6, ...legHug(B26), ...sit }, { fL: [-22, 52, 28], fR: A_SIT }), B26, { easeB: 'in' }],
-    // both settle into the hold and hold it
-    [32, SPLADLE_HOLD_A, SPLADLE_HOLD_B, { ease: 'inout' }],
-    [40, SPLADLE_HOLD_A, SPLADLE_HOLD_B, { ease: 'out' }],
+    // the far thigh comes up and A drives; B tucks the head between the hands
+    [24, A_DRIVE, B_TIP],
+    // B over the shoulders, the hands off the mat; A goes over with the hips
+    [29, A_OVER, B_OVER],
+    [34, A_LAND, B_LAND],
+    // A on the mat; B's hips come down against him, the left shoulder still turned up off the mat
+    [40, SH_A, B_MAT],
+    // both settle into the hold (the grips seat on the hold's); B's shoulders flat for the last 0.4 s, as a clip that
+    // leads into a ladder should end
+    [49, SH_A, SH_B, { reseat: true }],
+    [60, SH_A, SH_B],
   ],
   defense: [
-    // (the grips of SINGLE are a hair off the position's own until the last key, which seats them afresh: the Fail ends exactly
-    // on the game's SINGLE with the roles exchanged; 2026-12-01)
-    // B pulls the laced knee back in under him and circles the hips away from the reach; the lace and the hand come up empty
-    [15, PW({ base: [-22, 2], pel: [0, 0, 70], pitch: 58, spine: 22, head: -26, hL: LOWBACK, fpL: -30, kL: [1, 0.6, 0.1], kR: [1, -0.7, 0] }, { hR: [16, -20, 54], fL: [20, 40, 16], fR: A_RIN }),
-         nearGrip(PW({ base: [28, 12], yaw: 194, pel: [0, 0, 44], pitch: 66, spine: 18, head: -18, hL: KNEE_L, hR: KNEE_R, kL: [1, 0.3, 0.2], ...bKnee }, { fL: [18, -10, 14], fR: [60, 16, 12] })), { easeB: 'out' }],
-    // he drives up into the leg again; A has to get the hips back and hop on the standing foot
-    [21, nearGrip(DW(A0, { base: [-36, -4], pel: [-4, 0, 78], pitch: 44, spine: 22, head: -30 }, { fL: [-8, 14, 17], fR: [-60, -30, 20] })),
-         nearGrip(DW(B0, { base: [36, 6], yaw: 186, pel: [0, 0, 47], pitch: 56, spine: 20, head: -20 }, { fL: [16, -13, 14], fR: [72, 18, 12] })), { easeA: 'out' }],
-    [28, nearGrip(DW(A0, { pel: [-6, 0, 77], pitch: 43 }, { fL: A_L, fR: A_R })), nearGrip(DW(B0, { pel: [0, 0, 51], pitch: 39 }, { fL: B_L, fR: B_R }))],
-    [33, A0, B0, { ease: 'out' }],
+    // B pulls the far knee down out of the arms and sits the hips down onto both knees; the laced leg comes out of the
+    // lace as it goes down to its knee
+    [24, null, B_SITS, { ease: 'out' }],
+    [25, A_EMPTY, null],
+    // A's lace is open: he kneels on the left knee at B's right side, the left arm round the waist, the right hand on the
+    // near elbow (TOP_RIGHT_SIDE); B squares up on his base
+    [31, A_KNEEL, B_BASE],
+    [42, TR_A, TR_B, { ease: 'inout', reseat: true }],
+    [60, TR_A, TR_B],
   ],
-  marks: { success: [[16, 'Far leg scooped'], [26, 'Shoulders']], defense: [[15, 'Knee pulled in']] },
+  marks: { success: [[24, 'Far knee'], [29, 'Over'], [40, 'Mat']], defense: [[24, 'Sit down'], [31, 'Hook cleared'], [42, 'Control']] },
 });

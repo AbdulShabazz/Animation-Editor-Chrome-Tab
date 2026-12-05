@@ -11,6 +11,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { mat } from '../throws/poses.mjs';
 import { PT_A, PT_B, LACE_A, LACE_B, LACE_L, LACE_R, place } from '../parterre/poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // stations of A's hands on B's legs (pair-space offsets, taken on the flat legs)
 const thighL = O('thigh_l', [-13, 13, -1], { name: 'Left hand on the thigh' }), thighR = O('thigh_r', [-13, -13, -1], { name: 'Right hand on the thigh' });
@@ -59,7 +60,7 @@ const a37 = A({ yaw: -2, pitch: 68, head: -28, hyaw: 16, hL: PT_A.hL, hR: PT_A.h
 // B is broken down: the hips drop, the legs slide back out
 const b43 = B({ base: [28, 0], pel: [0, 0, 22], pitch: 86, spine: -8, head: -24, fL: [-62, 26, 12], fR: [-62, -26, 12] }, { hL: [100, 19, 8], hR: [100, -19, 8] });
 
-export default move({
+export default liftToes(move({
   id: 'LegLace', name: 'Leg lace', side: 'R', from: 'PARTERRE', to: 'LACE', failTo: 'PARTERRE', actor: 'A',
   share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -91,4 +92,4 @@ export default move({
     [62, PT_A, PT_B, { reseat: true }],
   ],
   marks: { setup: [[9, 'Slide']], success: [[24, 'Grip'], [30, 'Lock'], [35, 'Control']], defense: [[23, 'Break'], [29, 'Knees'], [37, 'Cover']] },
-});
+}));

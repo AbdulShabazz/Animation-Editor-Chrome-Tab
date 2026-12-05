@@ -225,7 +225,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw2ef31c",
+     "id": "ntfmx9nxe3a3ad",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -235,15 +235,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw2ek31f",
+     "id": "ntfmx9nxe3g3ag",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -253,19 +256,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "StraightLift"
+      "technique": "StraightLift",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "StraightLift"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw2em31g",
+     "id": "ntfmx9nxe3i3ah",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -275,19 +285,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "StraightLift"
+      "technique": "StraightLift",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "StraightLift"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw2eh31d",
+     "id": "ntfmx9nxe3c3ae",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -297,15 +314,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 52,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw2ei31e",
+     "id": "ntfmx9nxe3e3af",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -315,16 +335,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "StraightLift",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw2en31h",
+     "id": "ntfmx9nxe3j3ai",
      "name": "LegHooked",
      "type": "notify",
      "time": 0.5,
@@ -334,15 +357,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Leg hooked"
+      "label": "Leg hooked",
+      "properties": {
+       "Label": "Leg hooked"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw2eq31i",
+     "id": "ntfmx9nxe3l3aj",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.166667,
@@ -352,7 +378,7 @@
      "sourceFrame": 70,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Straight lift, mat return Right Fail",
@@ -361,7 +387,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "REAR",
-      "technique": "StraightLift"
+      "technique": "StraightLift",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Straight lift, mat return Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "REAR",
+       "Technique": "StraightLift",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -386,10 +423,22 @@
     }
    },
    "validation": {
-    "intersect": 6
+    "intersect": 7
    },
    "retimed": false,
-   "sourceSeconds": 1.2667
+   "sourceSeconds": 1.2667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "noSlam"
+    ],
+    "checks": {
+     "noSlam": true
+    },
+    "why": "a lift or throw: under control only (NCAA 5.6.1, 5.6.3)"
+   }
   },
   "Male": {
    "files": {
@@ -538,7 +587,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xwda92vj",
+     "id": "ntfmx9nxoh231j",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -548,15 +597,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xwdah2vm",
+     "id": "ntfmx9nxoh731m",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -566,19 +618,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "StraightLift"
+      "technique": "StraightLift",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "StraightLift"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xwdak2vn",
+     "id": "ntfmx9nxoh931n",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -588,19 +647,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "StraightLift"
+      "technique": "StraightLift",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "StraightLift"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xwdac2vk",
+     "id": "ntfmx9nxoh431k",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -610,15 +676,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 52,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xwdaf2vl",
+     "id": "ntfmx9nxoh631l",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -628,16 +697,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "StraightLift",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xwdam2vo",
+     "id": "ntfmx9nxohc31o",
      "name": "LegHooked",
      "type": "notify",
      "time": 0.5,
@@ -647,15 +719,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Leg hooked"
+      "label": "Leg hooked",
+      "properties": {
+       "Label": "Leg hooked"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwdao2vp",
+     "id": "ntfmx9nxohe31p",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.166667,
@@ -665,7 +740,7 @@
      "sourceFrame": 70,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Straight lift, mat return Right Fail",
@@ -674,7 +749,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "REAR",
-      "technique": "StraightLift"
+      "technique": "StraightLift",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Straight lift, mat return Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "REAR",
+       "Technique": "StraightLift",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -702,7 +788,19 @@
     "intersect": 5
    },
    "retimed": false,
-   "sourceSeconds": 1.2667
+   "sourceSeconds": 1.2667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "noSlam"
+    ],
+    "checks": {
+     "noSlam": true
+    },
+    "why": "a lift or throw: under control only (NCAA 5.6.1, 5.6.3)"
+   }
   }
  }
 }

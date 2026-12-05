@@ -26,6 +26,19 @@
    read it for that wrestler, whichever wrestler is selected; any other file is read
    for the selected wrestler. The chain drawer (editor/ext/chain.js) uses the same rule
    (nameTail, wrestlerOf below), so a card and a Quick Load of one file agree.
+
+   The rig scale of a project file. Quick Load, Open Copy, Insert and the chain drawer
+   convert the distances of a clip by (scale of the receiving rig) / (scale the clip was
+   made at). A clip saved with Save timeline as clip states its scale (field `scale`); a
+   project file (.motion.json) does not, but names the model of each wrestler
+   (chars[i].model: "builtin" or { asset: "SK_Male.fbx" }). The core read such a file
+   as made on the mannequin (scale 1), so a library project Quick Loaded onto SK_Male
+   (scale 0.991) stood about 0.6 cm closer to the centre than the same file opened. Now
+   the reader keeps the model of each wrestler (modelsOf: the clip's `models`) and the
+   conversion asks sourceScale for the scale of that model: 1 for the mannequin, the
+   scale of the rig when that model is loaded for a wrestler of the timeline, the scale
+   remembered from an earlier load of it in this browser (localStorage
+   motion-editor.rigscales.v1), else 1 as before.
    ===================================================================================== */
 (() => {
   "use strict";
@@ -56,6 +69,16 @@
   const del = k => tx("readwrite", s => s.delete(k));
 
   let warned = false, saving = Promise.resolve();
+
+  // The scales of the rigs seen in this browser, by asset name (the file name of the character).
+  const SCALE_KEY = "motion-editor.rigscales.v1";
+  let scales = null;
+  const knownScales = () => {
+    if (!scales) { try { scales = JSON.parse(localStorage.getItem(SCALE_KEY) || "{}") || {}; } catch { scales = {}; } }
+    return scales;
+  };
+  const assetOf = m => (m && typeof m === "object" && typeof m.asset === "string" && m.asset ? m.asset : "builtin");
+
   const API = {
     pending: null,     // the stored folder while the browser asks for access again
     ready: null,       // promise of the restore on start
@@ -84,6 +107,39 @@
       if (!SINGLE.test(name)) return fallback;
       const t = API.nameTail(name.replace(SINGLE, ""));
       return t ? t.ci : fallback;
+    },
+
+    // The model of each wrestler of a Motion Editor JSON (a project file, or a clip JSON with its characters), read by
+    // the file reader of the core: { models: ["SK_Male.fbx", "builtin"] }, or {} when the file states its scale (field
+    // `scale`, which the core uses as before) or names no model. The clip keeps it as its field `models`.
+    modelsOf(o) {
+      if (!o || (typeof o.scale === "number" && o.scale > 0) || !Array.isArray(o.chars)) return {};
+      if (!o.chars.some(c => c && c.model !== undefined)) return {};
+      return { models: o.chars.map(c => assetOf(c && c.model)) };
+    },
+
+    // The rig scale at which wrestler `ci` of a clip with `models` was made, for the conversion of its distances:
+    // 1 for the mannequin; the scale of the rig of that asset when it is loaded for a wrestler of the timeline; the scale
+    // remembered from an earlier load of that asset in this browser; else the clip's `scale`, or 1.
+    sourceScale(clip, ci) {
+      const asset = clip && clip.models ? clip.models[ci] : null;
+      if (!asset) return (clip && clip.scale) || 1;
+      if (asset === "builtin") return 1;
+      API.rememberRigs();
+      const s = knownScales()[asset];
+      return s > 0 ? s : (clip.scale || 1);
+    },
+
+    // Notes the scale of every rig loaded for a wrestler of the timeline (after every change of the characters).
+    rememberRigs() {
+      const T = I().T, known = knownScales();
+      let changed = false;
+      (T.rigs || []).forEach(R => {
+        const s = R && R.rig && R.rig.scale;
+        if (R && R.source && R.source !== "builtin" && !R.failed && s > 0 && known[R.source] !== s) { known[R.source] = s; changed = true; }
+      });
+      if (changed) { try { localStorage.setItem(SCALE_KEY, JSON.stringify(known)); } catch {} }
+      return known;
     },
 
     // Stores the imported entries of the list (the files of a folder are listed from the folder).
@@ -162,6 +218,7 @@
 
   window.MotionEditorClipList = API;
   MotionEditor.register("1.2 clip list: imported files and the connected folder survive a reload", () => {
+    try { API.rememberRigs(); I().Ue("models", () => API.rememberRigs()); } catch (err) { console.error(err); }
     API.ready = API.restore().catch(err => { console.error(err); return { error: String(err && err.message || err) }; });
   });
 })();

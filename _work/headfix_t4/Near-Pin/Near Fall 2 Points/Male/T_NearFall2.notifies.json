@@ -1,0 +1,309 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_NearFall2",
+ "take": "",
+ "file": "T_NearFall2.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 151,
+ "length": 2.5,
+ "skeleton": "SK_Male.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_NearFall2_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_NearFall2_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Windows",
+  "Count",
+  "Events",
+  "Flow"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9ngxa44n",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 2,
+   "frame": 0,
+   "durationFrames": 120,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 120,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "continuation",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Settle",
+    "next": "Near Fall 3 Points",
+    "technique": "NearFall2",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "continuation",
+     "Closes": "Settle",
+     "Next": "Near Fall 3 Points",
+     "Technique": "NearFall2"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9ngxa74o",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0,
+   "duration": 2,
+   "frame": 0,
+   "durationFrames": 120,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 120,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "continuation",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Settle",
+    "next": "Near Fall 3 Points",
+    "technique": "NearFall2",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "continuation",
+     "Closes": "Settle",
+     "Next": "Near Fall 3 Points",
+     "Technique": "NearFall2"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9ngxb84p",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0,
+   "duration": 2.5,
+   "frame": 0,
+   "durationFrames": 150,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 150,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9ngxbc4q",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 0,
+   "duration": 0.05,
+   "frame": 0,
+   "durationFrames": 3,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 3,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "B",
+    "properties": {
+     "Count": "down",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9ngxbl4s",
+   "name": "Turn",
+   "type": "notify",
+   "time": 0.1,
+   "duration": 0,
+   "frame": 6,
+   "durationFrames": 0,
+   "sourceFrame": 6,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Turn",
+    "properties": {
+     "Label": "Turn"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9ngxbp4t",
+   "name": "Bridge",
+   "type": "notify",
+   "time": 0.6,
+   "duration": 0,
+   "frame": 36,
+   "durationFrames": 0,
+   "sourceFrame": 36,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Bridge",
+    "properties": {
+     "Label": "Bridge"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9ngxbs4u",
+   "name": "Elbows",
+   "type": "notify",
+   "time": 1.2,
+   "duration": 0,
+   "frame": 72,
+   "durationFrames": 0,
+   "sourceFrame": 72,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Elbows",
+    "properties": {
+     "Label": "Elbows"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9ngxbv4v",
+   "name": "Buck",
+   "type": "notify",
+   "time": 1.466667,
+   "duration": 0,
+   "frame": 88,
+   "durationFrames": 0,
+   "sourceFrame": 88,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Buck",
+    "properties": {
+     "Label": "Buck"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9ngxbg4r",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 1.983333,
+   "duration": 0.516667,
+   "frame": 119,
+   "durationFrames": 31,
+   "sourceFrame": 119,
+   "sourceDurationFrames": 31,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "B",
+    "properties": {
+     "Count": "down",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9ngxby4w",
+   "name": "Settle",
+   "type": "notify",
+   "time": 2,
+   "duration": 0,
+   "frame": 120,
+   "durationFrames": 0,
+   "sourceFrame": 120,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Settle",
+    "properties": {
+     "Label": "Settle"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9ngxc24x",
+   "name": "Outcome_Done",
+   "type": "notify",
+   "time": 2.4,
+   "duration": 0,
+   "frame": 144,
+   "durationFrames": 0,
+   "sourceFrame": 144,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Near-Pin",
+    "entry": "Near Fall 2 Points",
+    "result": "Done",
+    "winner": "none",
+    "winnerRole": "none",
+    "next": "Near Fall 3 Points",
+    "endsOn": "NEARFALL",
+    "technique": "NearFall2",
+    "properties": {
+     "Series": "Near-Pin",
+     "Entry": "Near Fall 2 Points",
+     "Result": "Done",
+     "Winner": "none",
+     "WinnerRole": "none",
+     "Next": "Near Fall 3 Points",
+     "EndsOn": "NEARFALL",
+     "Technique": "NearFall2",
+     "NotifyName": "Outcome_Done"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

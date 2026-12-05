@@ -1,0 +1,366 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_LegSweepNeutral_R_S",
+ "take": "",
+ "file": "T_LegSweepNeutral_R_S.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 165,
+ "length": 2.733333,
+ "skeleton": "SK_Female.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_LegSweepNeutral_R_S_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_LegSweepNeutral_R_S_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Events",
+  "Flow",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9nwzlz1iz",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.766667,
+   "frame": 0,
+   "durationFrames": 46,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 46,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9nwzm81j2",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.766667,
+   "frame": 0,
+   "durationFrames": 46,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 46,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "LegSweepNeutral",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "LegSweepNeutral"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9nwzmb1j3",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.3,
+   "duration": 0.466667,
+   "frame": 18,
+   "durationFrames": 28,
+   "sourceFrame": 18,
+   "sourceDurationFrames": 28,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "LegSweepNeutral",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "LegSweepNeutral"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9nwzn81j8",
+   "name": "Grip",
+   "type": "notify",
+   "time": 0.666667,
+   "duration": 0,
+   "frame": 40,
+   "durationFrames": 0,
+   "sourceFrame": 40,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Grip",
+    "properties": {
+     "Label": "Grip"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9nwzm31j0",
+   "name": "Phase_FollowThrough",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 1.966667,
+   "frame": 46,
+   "durationFrames": 118,
+   "sourceFrame": 46,
+   "sourceDurationFrames": 118,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9nwzm61j1",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.766667,
+   "duration": 0,
+   "frame": 46,
+   "durationFrames": 0,
+   "sourceFrame": 46,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "technique": "LegSweepNeutral",
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx9nwzmy1j4",
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0.8,
+   "duration": 0.416667,
+   "frame": 48,
+   "durationFrames": 25,
+   "sourceFrame": 48,
+   "sourceDurationFrames": 25,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.Standing",
+    "properties": {
+     "TagName": "Throw.Start.Standing"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwzn21j5",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.8,
+   "duration": 0.416667,
+   "frame": 48,
+   "durationFrames": 25,
+   "sourceFrame": 48,
+   "sourceDurationFrames": 25,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwzn41j6",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.8,
+   "duration": 0.416667,
+   "frame": 48,
+   "durationFrames": 25,
+   "sourceFrame": 48,
+   "sourceDurationFrames": 25,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwzna1j9",
+   "name": "Sweep",
+   "type": "notify",
+   "time": 0.966667,
+   "duration": 0,
+   "frame": 58,
+   "durationFrames": 0,
+   "sourceFrame": 58,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Sweep",
+    "properties": {
+     "Label": "Sweep"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9nwzn61j7",
+   "name": "Landing.Flank",
+   "type": "state",
+   "time": 1.216667,
+   "duration": 0.283333,
+   "frame": 73,
+   "durationFrames": 17,
+   "sourceFrame": 73,
+   "sourceDurationFrames": 17,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Flank",
+    "properties": {
+     "TagName": "Landing.Flank"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwznd1ja",
+   "name": "HipOnTheMat",
+   "type": "notify",
+   "time": 1.233333,
+   "duration": 0,
+   "frame": 74,
+   "durationFrames": 0,
+   "sourceFrame": 74,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Hip on the mat",
+    "properties": {
+     "Label": "Hip on the mat"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9nwznf1jb",
+   "name": "Control",
+   "type": "notify",
+   "time": 2.033333,
+   "duration": 0,
+   "frame": 122,
+   "durationFrames": 0,
+   "sourceFrame": 122,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Control",
+    "properties": {
+     "Label": "Control"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9nwzni1jc",
+   "name": "Outcome_Success",
+   "type": "notify",
+   "time": 2.633333,
+   "duration": 0,
+   "frame": 158,
+   "durationFrames": 0,
+   "sourceFrame": 158,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Greco Series",
+    "entry": "Leg Sweep from Neutral Right Success",
+    "result": "Success",
+    "winner": "A",
+    "winnerRole": "performer",
+    "next": "Top / Down",
+    "endsOn": "TOP",
+    "technique": "LegSweepNeutral",
+    "properties": {
+     "Series": "Greco Series",
+     "Entry": "Leg Sweep from Neutral Right Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "Top / Down",
+     "EndsOn": "TOP",
+     "Technique": "LegSweepNeutral",
+     "NotifyName": "Outcome_Success"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

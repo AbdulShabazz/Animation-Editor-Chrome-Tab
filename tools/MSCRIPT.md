@@ -1,4 +1,4 @@
-# Motion Script (mscript) 1.0
+# Motion Script (mscript) 1.1
 
 <!-- Generated from the schema of editor/ext/mscript-core.js by `node tools/mscript.mjs docs`. Do not edit by hand. -->
 
@@ -91,8 +91,78 @@ has at the cursor:
 - hands that do not hold a grip are carried with the body;
 - durations and sizes are the standards (`defaults()`), each overridable per call.
 
-The decompiler writes movements as the plain keys they made: it does not recognise them, because their keys share channels
-with whatever else moves at the same time.
+**The decompiler writes these calls back.** It takes a candidate from the pattern of the clip (the mat pins named
+`Step: ...`, the key frames of the pelvis and the pose that follows), compiles it in the state the script has at that point,
+and keeps it only when every key the call writes and every pin it makes or ends is in the clip exactly. The finished script
+is compiled once more and compared with the clip. Whatever fails is written as plain keys and pins
+(`decompile --no-calls` and `decompile(p, { calls: false })` write everything so).
+
+- A call is found by the keys it made. When a later statement keyed one of its channels again on a frame of the call, that
+  key stays a statement after the call; a call most of whose keys were changed, or one written before a key of an earlier
+  time (`at()` back), comes back as plain keys. A call that does nothing (`face(B)` by a wrestler who faces B) leaves
+  nothing to find.
+- The clip cannot tell `defaults({ stepMs: 320 })` from `{ ms: 320 }` on a call. `defaults()` is written where it makes
+  the script shorter (a value that several calls share); otherwise each call names its own. A duration comes back as the
+  roundest ms that gives the same frames (at 60 fps, 309 to 324 ms are 19 frames: 320 is written).
+- `shuffle` comes back as `sidestep`. An option that changes nothing (`ease` of `stepTo`, `dashTo` and `stance`) is
+  not written, and of several option sets that give the same steps (`speed` and `stepLen` of `dashTo`) the one nearest
+  the standards is.
+- The movements depend on the body measures (rest pelvis, limb lengths) that `compile(text, { rigs })` is given. The
+  decompiler writes the measures it checked the calls with into `extras.rigs`, and `compile` takes them from there, so
+  the script gives the same keys in the panel, on the command line and in a test.
+- In a script with such calls, a grip or mat pin that ends on the frame it begins is written without `release()`: it
+  stays open, as after a `snapTo` that is never released, so a following `duck()` or `stepTo()` finds the hand holding
+  and the foot pinned.
+
+## Tracks and driver groups
+
+**Tracks.** `A.track('Lift the hips', { mode: 'additive', weight: 80 })` makes a track of A or sets its settings
+(`project.tracks`, in the order of their first statements). After `A.track('name')` come the wrestler's parts with their
+key moves, in the wrestler's own frame as for the base keys, and `weight()` for the weight curve:
+
+```js
+A.track('Lift the hips', { mode: 'additive', weight: 80 })
+delay(167)
+A.track('Lift the hips').pelvis.to(0, 0, 0) + A.track('Lift the hips').weight(0)
+delay(333)
+A.track('Lift the hips').pelvis.to(1.25, 0, 4.5, { ease: 'inOut' }) + A.track('Lift the hips').weight(100)
+```
+
+- The keys stand in the time blocks, so an inserted `delay` moves them with the rest of the clip. `push`, `rotBy`, ... are
+  changes from the track's own previous key and are not clamped (an additive track holds offsets, not joint values).
+- The option `weight` (0 to 100) is the track's weight, the move `weight()` its weight curve; `mode`, `targets`,
+  `color`, `enabled`, `mute`, `solo`, `locked` and `note` are its other settings. Without `targets` the track targets
+  the channels the script keys in it.
+- `snapTo`, `stepTo`, `impulse`, `pose` and the movements belong to the wrestler, not to a track.
+
+**Driver groups.** `A.driver('Spine twist')` names a driver group of A (`project.drivers.groups`, in the order of their
+first statements); what follows the call writes into the group:
+
+```js
+A.driver('Spine twist').rotator('Twist', { bone: 'pelvis', pos: [0, 14, 0], range: [-60, 60] })
+A.driver('Spine twist').assign('Twist', 'fk.spine_01.rot', 'y', { scale: 0.2 })
+B.driver('LookAt').plane('Look target', { at: [70, 0, 160], range: [[-60, 60], [-45, 45]] })
+B.driver('LookAt').lookAt('Look target', 'head')
+A.driver('Lag').rotator('Turn', { bone: 'spine_03', range: [-90, 90] })
+A.driver('Lag').script(`$head.yaw = clamp($prim.Turn.value, -80, 80);`)
+delay(500)
+A.driver('Lag').key('Turn', 60, { ease: 'inOut' })
+```
+
+- `rotator`, `slider` and `plane` make the primitives. A primitive sits at a point of the wrestler's frame (`at`) or on
+  a bone (`bone`, with `pos` in the axes of that bone).
+- `assign(primitive, channel, component, { scale, add })` is `channel = add + scale × value`. The component of a position
+  is `forward`, `left` or `up`, of a rotation `pitch`, `yaw` or `roll`, of an FK channel `x`, `y` or `z`.
+  `lookAt(primitive, bone)` aims a bone at the handle.
+- `script(text)` holds the group's JavaScript; a string between backticks spans lines. A script that arrives this way is
+  data: the editor runs it only when its text is trusted in the tab (Drivers tab, **Trust scripts in this project**).
+- `key(primitive, value)` keys the primitive at the cursor (`key('Look target', 10, -5)` for the u and v of a plane),
+  `keyBy` a change from its previous key.
+
+A track, a group or a primitive is named by its name. Where two of one wrestler (two primitives of one group) have the same
+name, the decompiler writes `{ id }` on the statement that makes each and names it by that id afterwards. A field that no
+option covers is written in `raw`. A track or group whose data no statement can write (a key without a frame, the keys of
+a primitive that does not exist) stays as data in `extras.tracks` or `extras.drivers`.
 
 ## The Script panel
 
@@ -121,9 +191,9 @@ this browser).
 ## Command line
 
 ```
-node tools/mscript.mjs decompile <clip>.motion.json [--relative] [--out <file>.ms] [--no-poses]
+node tools/mscript.mjs decompile <clip>.motion.json [--relative] [--out <file>.ms] [--no-poses] [--no-calls]
 node tools/mscript.mjs compile <script>.ms [--out <file>.motion.json] [--base <project>] [--check [--sex Male|Female]]
-node tools/mscript.mjs roundtrip <clip>.motion.json [...] [--relative]
+node tools/mscript.mjs roundtrip <clip>.motion.json [...] [--relative] [--no-calls]
 node tools/mscript.mjs poses        rewrite editor/ext/mscript-poses.js from tools/poses_base.mjs
 node tools/mscript.mjs docs         rewrite this file from the schema
 ```
@@ -147,16 +217,33 @@ library) and `tools/tests/checks_mscript.mjs` (the panel).
 ## The round trip
 
 `compile(decompile(p))` equals `p` after canonicalisation (the order of object keys; numbers as JSON writes them): every key with
-its value and ease, the channel properties, the base values, every contact, marker, notify, track and driver, fps, length and
-name. What the statements do not show goes into the closing `extras({...})`: wrestler settings (when they differ from the
-library's), base values that differ from the inferred ones (the first key of each channel, the standard root placement), ids,
-the solved grip offsets, tracks and drivers (as data), the order of lists that is not the order of time, and fields of
-contacts, markers and notifies that the options do not cover (`raw`, `drop`). Limits:
+its value and ease, the channel properties, the base values, every contact, marker, notify, track and driver group, fps,
+length and name. What the statements do not show goes into the closing `extras({...})`: wrestler settings (when they differ
+from the library's), base values that differ from the inferred ones (the first key of each channel, the standard root
+placement), the ids (by name), the solved grip offsets, the body measures of the movements (`rigs`), the order of lists
+that is not the order of the statements, and on its last line the fields of the project that the editor does not know
+(`top`). Fields of a contact, marker, notify, track, group or primitive that the options do not cover are written on its
+statement (`raw`, `drop`).
 
-- tracks and drivers are kept as data in `extras`, not as statements;
-- `pose(NAME)` and the movements depend on `tools/poses_base.mjs` (through the generated table) and on the standards when
-  the script is compiled: a script that names a position follows a later change of that position;
-- an edit that removes a contact or a notify shifts the ids that `extras` gives the later ones (ids are only names);
+**Ids.** No id depends on the position of a statement, so deleting, inserting or moving a statement changes no other id.
+
+- A marker, notify, track, driver group or primitive takes the id written on its own statement (`{ id: '...' }`), else
+  the id that `extras.ids` keeps under its name, else an id made from the clip's name and its own name. The decompiler
+  writes `{ id }` only where two items have one name.
+- A contact takes the id and the solved offsets of the entry of `extras.contacts` with its signature (who holds what,
+  where). Two contacts with one signature (the same grip taken twice) each name their id. A pin that `stepTo` or a
+  movement made takes the entry that was captured at the same place (`at`), so a step that the script moves is captured
+  anew by the editor.
+- A statement with a new name gets a new id, and so does a renamed one. Of two statements with one name and no `id`, the
+  first in the script keeps the stored id: write a new one after the old one, or give it its own `id`.
+- A script written by mscript 1.0 (the ids of markers and notifies listed by position, tracks and drivers as data in
+  `extras`) compiles to the same project as it did.
+
+Limits:
+
+- `pose(NAME)` depends on `tools/poses_base.mjs` (through the generated table) when the script is compiled: a script that
+  names a position follows a later change of that position. The movements depend on the standards of the language in the
+  same way;
 - comments and the layout of a script are not kept in the project: the panel writes the script anew after a change made
   elsewhere (timeline, undo).
 
@@ -166,14 +253,15 @@ contacts, markers and notifies that the options do not cover (`raw`, `drop`). Li
 | --- | --- | --- |
 | `clip(name, { fps, rig, take, start })` | The clip's name, frame rate, character set and take. Write it first. | `clip('T_ArmDrag_R_S', { fps: 60, rig: 'Male' })` |
 | `defaults({ snapMs, releaseMs, stepMs, shiftMs, forceMs, impulseMs, … })` | Change the standard durations and sizes for the rest of the script. | `defaults({ snapMs: 200, releaseMs: 100, stepMs: 300 })` |
+| `limits(kind)` | The limits of the kinematic checks for this clip: 'general' (ordinary wrestling) or 'throw' (a wrestler is thrown, lifted, taken down or drops to the mat). Without it the kind follows from the motion (see Kinematic limits). | `limits('throw')` |
 | `delay(ms)` | Advance the time cursor. Each key falls on the frame nearest to the cursor (frame = round(ms × fps / 1000)). | `delay(500)` |
 | `wait(ms)` | The same as delay. | `wait(250)` |
 | `at(ms)` | Set the time cursor. | `at(1200)` |
 | `atFrame(frame)` | Set the time cursor to an exact frame (used for fractional frames). | `atFrame(48)` |
 | `end()` | The clip ends at the cursor (its last frame). | `end()` |
-| `mark(name, { kind, raw, drop })` | A frame marker at the cursor (an event by default; kind 'branch' is a branch boundary). | `mark('Bridge')` |
+| `mark(name, { kind, id, raw, drop })` | A frame marker at the cursor (an event by default; kind 'branch' is a branch boundary). | `mark('Bridge')` |
 | `notify(name, { track, ms, frames, char, payload, color, … })` | An Anim Notify at the cursor; with ms (or frames) a notify state of that length. | `notify('Grip', { track: 'Events', payload: { label: 'Grip' } })` |
-| `extras(data)` | Data of the clip that the statements do not show (ids, solved grip offsets, tracks, drivers, wrestler settings). The decompiler writes it last; keep it to keep the clip exact. | `extras({ ... })` |
+| `extras(data)` | Data of the clip that the statements do not show (ids, solved grip offsets, wrestler settings, the body measures of the movements, fields the editor does not know). The decompiler writes it last; keep it to keep the clip exact. | `extras({ ... })` |
 
 Also accepted: `Delay` (delay), `Wait` (wait), `Mark` (mark), `End` (end).
 
@@ -229,7 +317,7 @@ Also accepted: `Delay` (delay), `Wait` (wait), `Mark` (mark), `End` (end).
 | `impulse` | forward (cm), left (cm), up (cm) | `settle`, `rise`, `damping`, `ease` | A damped spring: the effector is displaced by the vector, overshoots back and settles at rest. Clamped to the joint limits. Shortest: 120 ms. | `B.elbow_l.impulse(10, 9.5, -7.8, { settle: 300 })` |
 | `rot` | pitch (°), yaw (°), roll (°) | `ease`, `leave`, `ms`, `raw` | Key the rotation (degrees: pitch, yaw, roll). | `A.torso.rot(25, 0, 0)` |
 | `rotBy` | pitch (°), yaw (°), roll (°) | `ease`, `leave`, `ms`, `raw` | Key a rotation change from the previous key (degrees). Clamped to the joint limits. | `A.head.rotBy(-10, 0, 0)` |
-| `snapTo` | target | `ms`, `name`, `offset`, `ref`, `at`, `blend`, `orient`, `enabled`, `auto`, `endFrame`, `wOff`, `pos`, `raw`, `drop` | Grip a joint of the opponent, or pin the limb to the mat. Blends in from the cursor over ms (standard 200 ms); the line lasts that long. With blend: [in, out] it is a keyframe (fully on at the cursor). Standard: snapMs = 200 ms. Shortest: 50 ms. | `A.hand_r.snapTo(B.elbow_r)` |
+| `snapTo` | target | `ms`, `name`, `offset`, `ref`, `at`, `blend`, `orient`, `enabled`, `auto`, `endFrame`, `wOff`, `pos`, `id`, `raw`, `drop` | Grip a joint of the opponent, or pin the limb to the mat. Blends in from the cursor over ms (standard 200 ms); the line lasts that long. With blend: [in, out] it is a keyframe (fully on at the cursor). Standard: snapMs = 200 ms. Shortest: 50 ms. | `A.hand_r.snapTo(B.elbow_r)` |
 | `release` | target, optional | `ms` | End the latest open grip or mat pin of the effector at the cursor; it blends out over ms (standard 100 ms) and the line lasts that long. Standard: releaseMs = 100 ms. Shortest: 33 ms. | `A.hand_r.release()` |
 | `stepTo` | forward (cm), left (cm) | `ms`, `lift`, `shift`, `shiftMs`, `ease` | Lift, travel and plant in the standard 300 ms, ending in a mat pin so the planted limb does not slide. A foot first shifts the weight over the stance foot and returns it after the plant. Standard: stepMs = 300 ms. Shortest: 150 ms. | `A.foot_l.stepTo(30, 18)` |
 | `swivel` | value (°) | `ease`, `leave`, `ms`, `raw` | Key the swivel of the elbow or knee about the line from shoulder to wrist (hip to ankle). Without a value: hold. | `A.elbow_r.swivel(30)` |
@@ -294,6 +382,35 @@ Also accepted: `Delay` (delay), `Wait` (wait), `Mark` (mark), `End` (end).
 | `sprawl` | none | `ms`, `back` | Hips to the mat and the legs kicked back, hands posted; the feet are pinned where they land. Standard: sprawlBack = 55 cm, sprawlMs = 350 ms. Shortest: 150 ms. | `B.sprawl()` |
 | `standUp` | none | `ms`, `level` | Back up into a stance (mid by default): the feet step under the hips one after the other, then the hips rise. Standard: standUpMs = 700 ms. Shortest: 250 ms. | `A.standUp()` |
 | `lunge` | forward (cm), left (cm) | `ms`, `sink`, `lead` | One big step with the lead foot; the hips follow 60 % of the way and drop. Standard: lungeMs = 300 ms, lungeDrop = 15 cm. Shortest: 150 ms. | `A.lunge(40, 0)` |
+| `track` | name | `mode`, `weight`, `targets`, `color`, `enabled`, `mute`, `solo`, `locked`, `note`, `id`, `raw`, `drop` | A track of the wrestler: a layer over the base keys (project.tracks), made by its first statement. Alone it sets the track's settings; followed by a part and a move it keys the track at the cursor. | `A.track('Lift the hips', { mode: 'additive', weight: 80 })` |
+| `driver` | name | `enabled`, `scriptEnabled`, `ranges`, `id`, `raw`, `drop` | A driver group of the wrestler (project.drivers.groups), made by its first statement: primitives dragged in the viewport, assignments from their values to channels, and a script. Alone it sets the group's settings; followed by rotator, slider, plane, assign, lookAt, script or key it writes into the group. | `A.driver('Spine twist', { enabled: false })` |
+
+## Moves of a track
+
+After `A.track('name')` come the parts of the wrestler with their key moves (`to`, `push`, `rot`, `rotBy`, `swivel`, ..., `fk.<bone>`, `ikfk.<limb>`, `ch('<id>')`), and:
+
+| Move | Parameters | Options | What it does | Example |
+| --- | --- | --- | --- | --- |
+| `weight` | value (%) | `ease`, `leave`, `ms`, `raw` | Key the weight curve of the track (0 to 100; it multiplies the track's weight). Without a value: hold. | `A.track('Lift the hips').weight(0)` |
+| `weightBy` | delta (%) | `ease`, `leave`, `ms`, `raw` | Key a change of the weight curve of the track from its previous key. | `A.track('Lift the hips').weightBy(50)` |
+| `hold` | moves, ... | `ease`, `leave` | Key each named channel of the track with the value it has (a hold). | `A.track('Lift the hips').hold(pelvis.to, hand_r.to)` |
+| `channel` | id, props |  | Set properties of a channel of the track (the path type: interp 'linear'). | `A.track('Lift the hips').channel('pelvis.pos', { interp: 'linear' })` |
+
+## Statements of a driver group
+
+After `A.driver('name')`:
+
+| Statement | Parameters | Options | What it does | Example |
+| --- | --- | --- | --- | --- |
+| `rotator` | name | `bone`, `at`, `pos`, `rot`, `size`, `axis`, `range`, `value`, `id`, `raw`, `drop` | A primitive of the group: a ring with a handle, whose value is an angle about its axis in degrees. It sits in the world (at) or on a bone (bone, pos); key() keys its value. | `A.driver('Spine twist').rotator('Twist', { bone: 'pelvis', pos: [0, 14, 0], range: [-60, 60] })` |
+| `slider` | name | `bone`, `at`, `pos`, `rot`, `size`, `axis`, `range`, `value`, `id`, `raw`, `drop` | A primitive of the group: a rail with a knob, whose value is a distance along its axis in cm. It sits in the world (at) or on a bone (bone, pos); key() keys its value. | `A.driver('Reach').slider('Lift', { at: [45, 0, 140], range: [0, 30] })` |
+| `plane` | name | `bone`, `at`, `pos`, `rot`, `size`, `axis`, `range`, `value`, `id`, `raw`, `drop` | A primitive of the group: a square with a puck, whose value is two coordinates u and v in cm. It sits in the world (at) or on a bone (bone, pos); key() keys its value. | `A.driver('LookAt').plane('Look target', { at: [70, 0, 160], range: [[-60, 60], [-45, 45]] })` |
+| `assign` | primitive, channel, component, optional | `scale`, `add`, `from`, `raw`, `drop` | Drive a channel from the value of a primitive: channel = add + scale × value. Several assignments on one primitive move bones together. | `A.driver('Spine twist').assign('Twist', 'fk.spine_01.rot', 'y', { scale: 0.2 })` |
+| `lookAt` | primitive, bone | `weight`, `target`, `raw`, `drop` | Aim a bone at the handle of a primitive (yaw within 90 degrees, pitch within 70). | `A.driver('LookAt').lookAt('Look target', 'head')` |
+| `script` | text |  | The script of the group. The editor runs it only when its text is trusted in the tab (Drivers tab, Trust scripts in this project). | `A.driver('Lag').script(`$head.yaw = clamp($prim.Turn.value, -80, 80);`)` |
+| `key` | primitive, value, ... | `ease`, `leave`, `ms`, `raw` | Key the value of a primitive at the cursor. Without a value: hold. | `A.driver('Lag').key('Turn', 60, { ease: 'inOut' })` |
+| `keyBy` | primitive, delta, ... | `ease`, `leave`, `ms`, `raw` | Key a change of the value of a primitive from its previous key. | `A.driver('Lag').keyBy('Turn', -15)` |
+| `channel` | primitive, props |  | Set properties of the key channel of a primitive (the path type: interp 'linear'). | `A.driver('Lag').channel('Turn', { interp: 'linear' })` |
 
 ## Options
 
@@ -311,11 +428,11 @@ Also accepted: `Delay` (delay), `Wait` (wait), `Mark` (mark), `End` (end).
 | `offset` | vec | cm | [0, 0, 0] | Where the hand holds, from the target joint (forward, left, up) in the gripping wrestler's frame. | `{ offset: [2, 0, 4] }` |
 | `wOff` | vec | cm |  | The same offset in the editor's world axes [x = A's left, y = up, z = A's forward] (written when the wrestler's root yaw is not a multiple of 90). | `{ wOff: [0, 3, 2] }` |
 | `ref` | string |  |  | Joint of the target the offset is measured from (default: the joint named by the target). | `{ ref: 'neck_01' }` |
-| `at` | vec | cm |  | Point on the mat (forward, left, up) in the wrestler's own frame. Default: where the limb is. | `{ at: [20, 18, 14] }` |
-| `pos` | vec | cm |  | Mat point in the editor's world axes (written when the wrestler's frame cannot express it exactly). | `{ pos: [17, 13.9, -84] }` |
+| `at` | vec | cm |  | A point (forward, left, up) in the wrestler's own frame: where a mat pin holds the limb (default: where the limb is), or where a primitive without a bone sits. | `{ at: [20, 18, 14] }` |
+| `pos` | vec | cm |  | The same point in the editor's world axes (written when the wrestler's frame cannot express it exactly); for a primitive anchored to a bone, its offset in the axes of that bone. | `{ pos: [17, 13.9, -84] }` |
 | `blend` | array | ms |  | [in, out]: keyframe form of snapTo, as the decompiler writes it. The contact is fully on at the cursor; it blends in over the 'in' ms before and out over the 'out' ms after its release. The line takes no time. | `{ blend: [67, 133] }` |
 | `orient` | boolean |  |  | Hold the orientation of the limb too. | `{ orient: true }` |
-| `enabled` | boolean |  | true | false keeps the contact but switches it off. | `{ enabled: false }` |
+| `enabled` | boolean |  | true | false keeps the contact, track or driver group but switches it off. | `{ enabled: false }` |
 | `auto` | boolean |  | true | The editor captures the offset and orientation from the solved pose on the first frame (resolveContacts). | `{ auto: false }` |
 | `endFrame` | number | frame |  | Absolute last frame of the contact, for a contact that ends before it starts or without release(). | `{ endFrame: 40 }` |
 | `lift` | number | cm | 8 cm | Height of the limb at the middle of the step. | `{ lift: 10 }` |
@@ -347,6 +464,26 @@ Also accepted: `Delay` (delay), `Wait` (wait), `Mark` (mark), `End` (end).
 | `back` | number | cm | 55 cm | How far the feet go back. | `{ back: 60 }` |
 | `sink` | number | cm | 15 cm | How far the hips drop. | `{ sink: 12 }` |
 | `level` | string |  | mid | Stance level to stand up into. Values: `high`, `mid`, `low`. | `{ level: 'high' }` |
+| `id` | string |  |  | Id of the marker, notify, contact, track, driver group or primitive. The decompiler writes it only where the name alone would not tell two of them apart; the other ids are in extras.ids, by name. | `{ id: 'ntfmx90fk24r' }` |
+| `mode` | string |  | override | How a track acts on the layers below it: 'override' (its value replaces them, by its weight) or 'additive' (its value is added, times its weight). Values: `override`, `additive`. | `{ mode: 'additive' }` |
+| `weight` | number | % | 100 | Weight of a track or of a LookAt, 0 to 100. | `{ weight: 80 }` |
+| `targets` | array |  |  | Channel ids a track receives edits for in the editor (default: the channels the script keys in it). | `{ targets: ['pelvis.pos', 'hand_r.pos'] }` |
+| `mute` | boolean |  | false | A muted track does not act. | `{ mute: true }` |
+| `solo` | boolean |  | false | While a track of a wrestler is soloed, only its soloed tracks act. | `{ solo: true }` |
+| `locked` | boolean |  | false | The editor refuses edits of a locked track. | `{ locked: true }` |
+| `note` | string |  |  | A note kept with the track. | `{ note: 'for the left clip only' }` |
+| `scriptEnabled` | boolean |  | true | false keeps the script of a driver group but does not run it. | `{ scriptEnabled: false }` |
+| `ranges` | array | frames |  | Frame ranges on which a driver group acts, [[from, to], ...] (to null: to the end). Default: every frame. | `{ ranges: [[0, 19], [69, null]] }` |
+| `bone` | string |  |  | Bone a primitive is anchored to and follows (default: none, it sits in the world). | `{ bone: 'spine_03' }` |
+| `rot` | vec | ° | [0, 0, 0] | Orientation of a primitive (pitch, yaw, roll), in the world or in the axes of its bone. | `{ rot: [0, 180, 0] }` |
+| `size` | number | cm | 20 | Size of a primitive in the viewport. | `{ size: 30 }` |
+| `axis` | string |  | y (rotator), x (slider), z (plane) | Axis of a primitive: the axis a rotator turns about, a slider moves along, or the normal of a plane. Values: `x`, `y`, `z`. | `{ axis: 'y' }` |
+| `range` | array |  | ±180 (rotator), ±50 (slider, plane) | Range of a primitive's value: [min, max] (degrees for a rotator, cm for a slider), [[min, max], [min, max]] for the u and v of a plane. | `{ range: [-90, 90] }` |
+| `value` | number |  | 0 | Rest value of a primitive (what it has without keys); [u, v] for a plane. | `{ value: 15 }` |
+| `scale` | number |  | 1 | Factor of an assignment: channel = add + scale × value. | `{ scale: 0.5 }` |
+| `add` | number |  | 0 | Offset of an assignment: channel = add + scale × value. | `{ add: 10 }` |
+| `from` | string |  | value | Which value of the primitive an assignment reads: 'value', or 'u' or 'v' of a plane. Values: `value`, `u`, `v`. | `{ from: 'u' }` |
+| `target` | string |  |  | Rotation channel a LookAt writes (default: the channel of the bone: head.rot, torso.rot for spine_03, pelvis.rot, else fk.<bone>.rot). | `{ target: 'fk.neck_01.rot' }` |
 
 ## Standard durations and sizes (`defaults()`)
 
@@ -413,14 +550,14 @@ Bone names are accepted too (`B.lowerarm_r` is `B.elbow_r`), and `B.bone('<tBone
 
 | Check | Limit |
 | --- | --- |
-| Speed of the hand target | 6.0 m/s |
-| Speed of the foot target | 5.0 m/s |
-| Speed of the pelvis target | 3.0 m/s |
-| Speed of the root target | 3.0 m/s |
-| Acceleration of the hand target | 150 m/s² |
-| Acceleration of the foot target | 150 m/s² |
-| Acceleration of the pelvis target | 60 m/s² |
-| Acceleration of the root target | 60 m/s² |
+| Speed of the hand target | 10.0 m/s (`general`), 15.0 m/s (`throw`); see Kinematic limits |
+| Speed of the foot target | 10.0 m/s (`general`), 15.0 m/s (`throw`); see Kinematic limits |
+| Speed of the pelvis target | 4.0 m/s (`general`), 7.0 m/s (`throw`); see Kinematic limits |
+| Speed of the root target | 4.0 m/s (`general`), 7.0 m/s (`throw`); see Kinematic limits |
+| Acceleration of the hand target | 150 m/s² (`general`), 300 m/s² (`throw`) |
+| Acceleration of the foot target | 150 m/s² (`general`), 300 m/s² (`throw`) |
+| Acceleration of the pelvis target | 60 m/s² (`general`), 150 m/s² (`throw`) |
+| Acceleration of the root target | 60 m/s² (`general`), 150 m/s² (`throw`) |
 | Shortest `push` | 33 ms |
 | Shortest `to` | 33 ms |
 | Shortest `impulse` | 120 ms |
@@ -442,4 +579,23 @@ Bone names are accepted too (`B.lowerarm_r` is `B.elbow_r`), and `B.bone('<tBone
 | Shortest `lunge` | 150 ms |
 | Reach (every hand and foot key, and the movements) | a hand target farther from the pelvis than its shoulder offset + arm length (99.5 cm male), a foot farther than its hip offset + leg length (85 cm); the editor's validation measures the exact reach |
 | Joint limits (push, impulse, *By) | swivel ±180°, knee swivel ±120°, shrug -30 to 45°, heel lift -30 to 90°, foot yaw ±180°, fingers 0 to 100 %, torso lean -35 to 85°, turn ±65°, side ±40°, head nod ±60°, turn ±80°, tilt ±45°, wrist flex ±80°, deviation ±35°, twist ±95° |
+
+## Kinematic limits
+
+The speed of a target is measured from one frame to the next, its acceleration over 50 ms before and after a frame (a step of the velocity at a key counts over that time). Both are taken on the targets the solver follows, in the wrestler's own frame; the root, which the library keeps static, has its own limit. Frames on which a grip or a mat pin holds the part are left out. The limits depend on the kind of clip:
+
+| Kind | Clips | Speed of the hand, foot, pelvis, root | Acceleration of the hand, foot, pelvis, root |
+| --- | --- | --- | --- |
+| `general` | Ordinary wrestling, standing and on the mat: ties, hand fighting, steps, rides, turns, escapes, holds. | 10.0, 10.0, 4.0, 4.0 m/s | 150, 150, 60, 60 m/s² |
+| `throw` | A wrestler is thrown, lifted and returned, taken down, or drops to the mat (a shot, a sprawl, a sit-out). | 15.0, 15.0, 7.0, 7.0 m/s | 300, 300, 150, 150 m/s² |
+
+The kind of a clip is, in this order:
+
+1. the option `kind` of `plausibility(project, map, { kind: 'throw' })`;
+2. the script's `limits('throw')` or `limits('general')`, which the project keeps as its field `limits` and the decompiler writes back;
+3. else it follows from the motion: `throw` when a pelvis target comes down by 25 % of the rest pelvis height or more during the clip (23 cm for the male rig), else `general`.
+
+Each finding names its limit and the kind: `B.pelvis moves at 8.1 m/s around frame 51, above the pelvis speed limit of 7.0 m/s (throw limits: B's hips come down 83 cm).`
+
+The values are human figures: for `general` a hand as fast as a punch, a foot as fast as a sprinter's and hips as fast as a hard shot, with the acceleration of a punch and of a sprint start; for `throw` the whipping limbs of a thrown body, hips that fall from a lift with the thrower's drive, and a stop on the mat within 50 ms. They were set on 2026-12-04 and checked against the library (`node tools/mscript_limits.mjs`; the measurement is in `README.md`, "Kinematic limits"). The designer judges them: change the constant `LIMITS` of `editor/ext/mscript-core.js` (`speed`, `accel`, `kinds`, `accelMs`, `drop`), run the tool again and regenerate this file.
 

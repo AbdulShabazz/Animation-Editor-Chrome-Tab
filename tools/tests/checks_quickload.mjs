@@ -153,10 +153,9 @@ try {
   await put('rule2', 'S_NEUTRAL_edited.fbx', edited);
 
   // ---- the pair projects: where each wrestler of each idle stands (pelvis, every joint) on frames 0, 43 and 86.
-  // A project file carries no rig scale, so Quick Load of S_<P>.motion.json treats its distances as those of the
-  // built-in character and scales them to SK_Male (A at z -69.4). The idle itself (the FBX files, made on SK_Male)
-  // is the project on SK_Male as it is: the reference loads it with the scale of the rig (`base`). `asis` is the
-  // plain Quick Load of the file, for the check that it is unchanged.
+  // The idle itself (the FBX files, made on SK_Male) is the project on SK_Male as it is: the reference loads it with
+  // the scale of the rig stated in the file (`base`). `asis` is the plain Quick Load of the file, which states no
+  // scale; it is read at the scale of its model, SK_Male (until 2026-12-04 at the scale of the mannequin: A at z -69.4).
   const base = {}, asis = {};
   for (const P of POSITIONS) {
     [base[P], asis[P]] = await p.call(async (P, frames) => {
@@ -180,6 +179,12 @@ try {
     POSITIONS.every(P => dist(base[P].places[0].pos, [0, 0, -70]) < 0.01 && near0(base[P].places[0].yaw) < 0.01 && dist(base[P].places[1].pos, [0, 0, 70]) < 0.01 && yaw180(base[P].places[1].yaw) < 0.01)
       && pel('NEUTRAL', 0)[2] < -55 && pel('NEUTRAL', 1)[2] > 55,
     POSITIONS.map(P => `${P}: pelvis A ${v1(pel(P, 0))}, B ${v1(pel(P, 1))}`).join('; '));
+  {
+    const d = POSITIONS.map(P => [poseDiff(asis[P].joints, base[P].joints, 0), poseDiff(asis[P].joints, base[P].joints, 1)]);
+    ok('setup: the plain Quick Load of S_<P>.motion.json (no scale in the file, made on SK_Male) is the pair project on SK_Male exactly: A at [0, 0, -70], B at [0, 0, 70], every joint within 0.001 cm',
+      POSITIONS.every((P, i) => dist(asis[P].places[0].pos, [0, 0, -70]) < 0.001 && dist(asis[P].places[1].pos, [0, 0, 70]) < 0.001 && d[i][0].m < 0.001 && d[i][1].m < 0.001),
+      POSITIONS.map((P, i) => `${P}: A ${v1(asis[P].places[0].pos)}, B ${v1(asis[P].places[1].pos)}, joints ${d[i][0].m.toFixed(4)} / ${d[i][1].m.toFixed(4)} cm`).join('; '));
+  }
 
   // ---- the rule of the file name
   await section('the wrestler of a file name', async () => {
@@ -364,6 +369,63 @@ try {
     ok('a file without editor data and without _A / _B is read for the selected wrestler and keeps its place (A at z -62)',
       dist(r.places[0].pos, [0, 0, -62]) < 0.05 && near0(r.places[0].yaw) < 0.05 && r.last.mode === 'fitted' && !r.last.turned,
       `A root ${v1(r.places[0].pos)} ${f1(r.places[0].yaw)}°; ${r.toasts.filter(x => /own space|turned/.test(x)).join(' | ')}`);
+  });
+
+  // ---- the rig scale of a project file: read at the scale of the model it names (editor/ext/cliplist.js modelsOf,
+  // sourceScale; editor-src/patches/16-cliplist.mjs). The project S_NEUTRAL.motion.json names SK_Male.fbx for both.
+  await section('the rig scale of a project file', async () => {
+    const k = await p.eval('window.__editor.api.rigInfo(0).scale');
+    // Quick Load (or `how`: insert at frame 0, open copy) of S_NEUTRAL.motion.json changed by `edit` (a function body
+    // on o), from a file named `name`; the places on frame 0, the joints and what the reader kept.
+    const load = (edit, how = 'quick', name = 'S_NEUTRAL.motion.json') => p.call(async (edit, how, name, frames) => {
+      const t = window.__ql, e = window.__editor, o = JSON.parse(await (await t.file('NEUTRAL_60', 'S_NEUTRAL.motion.json')).text());
+      new Function('o', edit)(o);
+      await e.api.setProject(t.pair.TOP);
+      window.__goto && window.__goto(0); e.app.frame = 0;
+      const n = t.toasts.length, clips = await e.io.clipIo.clipsFromFile(new File([JSON.stringify(o)], name), 0);
+      if (how === 'insert') e.io.clips.insertClip(clips[0]); else e.io.clips.quickLoad(clips[0], { asCopy: how === 'copy' });
+      return { places: t.places(), joints: t.joints(frames), models: clips[0].models || null, scale: clips[0].scale, errors: t.toasts.slice(n).filter(x => /^(error|warn)/.test(x)) };
+    }, edit, how, name, FRAMES);
+    const at = (r, za, zb) => Math.abs(r.places[0].pos[2] - za) < 0.006 && Math.abs(r.places[1].pos[2] - zb) < 0.006 && Math.abs(r.places[0].pos[0]) < 0.006 && Math.abs(r.places[1].pos[0]) < 0.006;
+    const where = r => `A z ${r.places[0].pos[2]}, B z ${r.places[1].pos[2]}; models ${JSON.stringify(r.models)}, scale ${r.scale}${r.errors.length ? '; ' + r.errors.join(' | ') : ''}`;
+    const z = s => +(70 * s).toFixed(2);
+
+    let r = await load('');
+    const open = await p.call(async frames => {
+      const t = window.__ql, e = window.__editor, o = JSON.parse(await (await t.file('NEUTRAL_60', 'S_NEUTRAL.motion.json')).text());
+      await e.api.setProject(o);
+      return t.joints(frames);
+    }, FRAMES);
+    const dO = Math.max(poseDiff(r.joints, open, 0).m, poseDiff(r.joints, open, 1).m);
+    ok(`a project of SK_Male Quick Loaded onto SK_Male (scale ${k.toFixed(4)}): its distances are kept (A at z -70, B at z 70), every joint as Open shows the file (within 0.001 cm); the reader keeps the models`,
+      at(r, -70, 70) && dO < 0.001 && JSON.stringify(r.models) === '["SK_Male.fbx","SK_Male.fbx"]' && !r.errors.length, `${where(r)}; joints off Open by ${dO.toFixed(4)} cm`);
+    r = await load('', 'insert');
+    ok('… the same when it is inserted at frame 0 (Insert)', at(r, -70, 70), where(r));
+    r = await load('', 'copy');
+    ok('… and opened as a copy (Open Copy)', at(r, -70, 70), where(r));
+    r = await load('delete o.app;', 'quick', 'S_NEUTRAL_clip.json');
+    ok('… and as a clip JSON (the project without "app", as a drop reads it)', at(r, -70, 70) && JSON.stringify(r.models) === '["SK_Male.fbx","SK_Male.fbx"]', where(r));
+    r = await load('for (const c of o.chars) c.model = "builtin";');
+    ok(`a project made on the mannequin ("builtin") is converted from scale 1 as before: A at z ${-z(k)}, B at z ${z(k)}`, at(r, -z(k), z(k)) && JSON.stringify(r.models) === '["builtin","builtin"]', where(r));
+    r = await load('o.chars[1].model = "builtin";');
+    ok(`each wrestler at the scale of its own model: A (SK_Male) at z -70, B (mannequin) at z ${z(k)}`, at(r, -70, z(k)), where(r));
+    r = await load('o.scale = 1;');
+    ok(`a file that states its scale keeps it (scale 1: A at z ${-z(k)}; no models kept)`, at(r, -z(k), z(k)) && r.models === null && r.scale === 1, where(r));
+    r = await load(`o.scale = ${2 * k};`);
+    ok('… (twice the rig scale: A at z -35)', at(r, -35, 35), where(r));
+    r = await load('for (const c of o.chars) c.model = { asset: "SK_Unknown.fbx" };');
+    ok(`a model never loaded in this browser is read at scale 1, as before (A at z ${-z(k)}), without a message`, at(r, -z(k), z(k)) && !r.errors.length, where(r));
+
+    // A model that is not loaded now but was loaded before in this browser: its scale was remembered then.
+    const female = pathToFileURL(path.join(ANIM, 'Characters', 'SK_Female.fbx')).href, male = pathToFileURL(path.join(ANIM, 'Characters', 'SK_Male.fbx')).href;
+    const kF = await p.eval(`window.__editor.api.loadCharacter(${JSON.stringify(female)}).then(r => r.scale)`);
+    const kM = await p.eval(`window.__editor.api.loadCharacter(${JSON.stringify(male)}).then(r => r.scale)`);
+    const stored = await p.eval('JSON.parse(localStorage.getItem("motion-editor.rigscales.v1") || "{}")');
+    ok('the scale of every rig loaded is remembered in this browser (localStorage motion-editor.rigscales.v1)',
+      Math.abs(stored['SK_Female.fbx'] - kF) < 1e-12 && Math.abs(stored['SK_Male.fbx'] - kM) < 1e-12 && Math.abs(kM - k) < 1e-12 && Math.abs(kF - kM) > 0.01, JSON.stringify(stored));
+    r = await load('for (const c of o.chars) c.model = { asset: "SK_Female.fbx" };');
+    ok(`a project of SK_Female Quick Loaded onto SK_Male (SK_Female loaded before): converted by ${(kM / kF).toFixed(4)} (A at z ${-z(kM / kF)})`,
+      at(r, -z(kM / kF), z(kM / kF)) && JSON.stringify(r.models) === '["SK_Female.fbx","SK_Female.fbx"]', where(r));
   });
   if (shot) console.log(`screenshot ${shot}`);
 } catch (e) {

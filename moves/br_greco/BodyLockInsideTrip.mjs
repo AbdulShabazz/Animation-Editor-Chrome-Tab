@@ -11,6 +11,9 @@ import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB } from '../../tools/poses_base.mjs';
 import { X, DX } from '../ties/poses.mjs';
 import { lay, grip, mat, coverToTop, BASE_A, BASE_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { TA_FREE, TA_TIED, TA_SEAT } from '../_tietail.mjs';   // the settle into TIE (2026-12-04)
+import { tieStartB } from '../_start.mjs';   // the start: B's hand on A's elbow lets go from rest (2026-12-04)
 
 const AL = [-29, 12], AR = [-71, -26], BL = [29, -12], BR = [71, 26];                               // tie feet (pair space)
 const AL1 = [0, 12], AR1 = [-48, -28], AR2 = [-36, -26];                           // A's feet as he walks in
@@ -44,9 +47,9 @@ const B34 = lay({ ...b34, hL: WHIZ }, {}, { fL: [28, -34, 24], fR: [46, 42, 13, 
 const B38 = lay(b38, { fL: [10, 2, -66], fR: [24, -8, -52] }, { hL: [108, -34, 9], hR: [84, -32, 10], kL: [0.3, -1, 0.1], eL: [0.3, -0.2, 1], eR: [0.2, -0.5, 0.8] });
 const B43 = lay(b43, {}, { fL: [-14, 16, 11, 0], fR: [-14, -16, 11, 0], hL: [90, 26, 9], hR: [94, -26, 9], kL: [0.9, 0.3, 0], kR: [0.9, -0.3, -0.15], eL: [-0.4, 1, 0.1], eR: [-0.4, -1, 0.1] });
 
-export default move({
+export default liftToes(move({
   id: 'BodyLockInsideTrip', name: 'Body lock inside trip', side: 'R', from: 'TIE', to: 'TOP', failTo: 'TIE', actor: 'A',
-  setup: [
+  setup: tieStartB([
     [0, TA, D(TB, { hL: { ...TB.hL, blendOut: 2 } })],     // TB; the hand on the elbow lets go at once
     // pummel: the collar hand dips inside B's left arm; B clamps that elbow
     [3, DX(TA, { pel: [0, 0, 73], pitch: 40, spine: 24, stw: 8, head: -28 }, { hR: [6, -8, 100] }), null],
@@ -67,7 +70,7 @@ export default move({
     [19, null, X({ base: [34, 5], yaw: 180, pel: [-3, 0, 84], pitch: 4, spine: 12, head: -8, hyaw: -20, hL: WHIZ, hR: POST_R, eL: [0, 0.8, 0.4], eR: [0.2, -0.6, -0.6] }, { fL: BL, fR: [58, 23] })],
     // boundary: the right leg has stepped between B's feet and hooked behind his left calf
     [22, A22, B22, { easeA: 'in' }],
-  ],
+  ]),
   success: [
     // A drives chest to chest and lifts the hooked leg; B bends back, the left foot is off the mat and the right hops
     [26, mat({ base: [4, -6], yaw: -4, pel: [0, 0, 65], pitch: 20, spine: 18, head: -12, hyaw: -22, hL: LOCK_L, hR: LOCK_R, ...elbows, kR: [0.5, 0.7, -0.3] },
@@ -107,9 +110,12 @@ export default move({
          mat({ base: [60, 9], yaw: 180, pel: [0, 0, 71], pitch: 38, spine: 20, head: -30 },
            { fL: [46, -16, 22], fR: [...BR, 14], hL: [12, -22, 98], hR: [16, 20, 104] })],
     // both settle into the tie
-    [56, D(TA, { pel: [-2, 0, 75], pitch: 37, spine: 23, head: -28, hR: O('neck_01', [8, 2, 6]), hL: O('lowerarm_r', [0, 1, 1]) }),
+    [56, D(TA_FREE, { pel: [-2, 0, 75], pitch: 37, spine: 23, head: -28, hR: O('neck_01', [8, 2, 6]) }),
          D(TB, { pel: [1, 0, 77], pitch: 36, head: -32, hR: O('neck_01', [-8, -2, 6]), hL: O('lowerarm_r', [0, -1, 1]) }), { ease: 'inout' }],
-    [64, TA, TB, { ease: 'out' }],
+    // A is in the tie a few frames early, the left hand on the place of the elbow grip; the last key closes the grips in
+    // place while A holds still and B settles (moves/_tietail.mjs, 2026-12-04)
+    [61, TA_TIED, null, { easeA: 'out' }],
+    [64, TA_SEAT, TB, { ease: 'out', easeA: 'hold', reseat: true }],
   ],
   marks: { setup: [[18, 'Grip', 'event']], success: [[26, 'Trip'], [34, 'Mat'], [52, 'Control']], defense: [[25, 'Step over'], [29, 'Break']] },
-});
+}));

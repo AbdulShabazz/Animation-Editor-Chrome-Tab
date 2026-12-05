@@ -9,6 +9,7 @@
 // B's feet go straight to their places on the mat; A's hips no longer rise on the cover; at most three steps each).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { S, clA as a, clB as b, OU_A, OU_B, OU_FEET, LOCK_A, PA, PB, TOPX_A, TOPX_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const { AR: AR0, BL: BL0, BR: BR0 } = OU_FEET;
 export const AL1 = [-72, 16];                    // A's left foot after the step back (the driving foot)
@@ -28,7 +29,7 @@ const WAIST = O('spine_01', [-8, 13, -7], { name: 'Right arm around the waist' }
 const ARM = O('upperarm_l', [-4, -2, -13], { name: 'Left hand on the arm' });
 const BACK = O('spine_02', [8, -6, 12], { name: 'Left hand on the back' });
 
-export default move({
+export default liftToes(move({
   id: 'InsideTrip', name: 'Inside trip', side: 'R', from: 'OVER_UNDER', to: 'NEARFALL', failTo: 'TOP (A bottom)', actor: 'A',
   share: { frame: 25, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -99,4 +100,4 @@ export default move({
     success: [[31, 'Fall'], [35, 'Impact'], [44, 'Control']],
     defense: [[27, 'Break'], [44, 'Mat'], [51, 'Control']],
   },
-});
+}));

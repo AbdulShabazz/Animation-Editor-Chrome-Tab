@@ -57,6 +57,7 @@ const U7 = X(RIDE_B, { at: [7, -21, 55], yaw: 164, pitch: 60, hL: O('upperarm_l'
 
 export default move({
   id: 'EscapeFarArmBarScrap', name: 'Escape far arm bar, scramble', from: 'ARMBAR_FAR (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
+  count: { bottom: 'A', down: 'auto', criteria: 'auto' },   // A held on his back at the start (the far arm bar, 2026-12-04)
   share: false,     // Success and Fail already agree before the boundary (B's hands are held by grips there); keep them as written
   setup: Base.setup,
   success: [

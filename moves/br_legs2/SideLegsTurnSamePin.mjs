@@ -19,6 +19,7 @@ import { move, D, O } from '../../tools/dsl.mjs';
 import { KA, KB, state } from '../../tools/poses_base.mjs';
 import { SL_A, SL_B } from '../br_legs/poses.mjs';
 import { V, M, K, KA_FL, KA_FR, spin, turned } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const FAR_ELBOW = O('lowerarm_l', [-3, 5, 2], { name: 'Right hand hooks the far elbow' });
 const ARMPIT = O('upperarm_l', [-5, 8, 3], { name: 'Right hand slips back to the armpit' });
@@ -39,7 +40,8 @@ const B0 = V(B_FIGHT, { twist: 6, at: [22, -1, 16], head: -26, hyaw: 12, whL: [6
 
 // ---- success: B is rocked onto the right hip and fights back down; A dismounts in good order
 const A_DRAG = V(A0, { at: [9, -5, 43], yaw: 42, pitch: 76, wfL: [-24, -33, 18] });
-const B_ROCK1 = V(B0, { twist: 26, at: [22, -1, 16], head: -10, hyaw: 20, hL: [28, 22, 22], eL: [-0.5, 0.9, 0.5], whR: [80, -40, 9], eR: [-0.3, -1, 0.3], wfR: [-31, -22, 38] });
+// (the left toes drawn in 3 cm as the hip rocks up: the leg stays in reach, L10 2026-12-04)
+const B_ROCK1 = V(B0, { twist: 26, at: [22, -1, 16], head: -10, hyaw: 20, hL: [28, 22, 22], eL: [-0.5, 0.9, 0.5], whR: [80, -40, 9], eR: [-0.3, -1, 0.3], wfR: [-31, -22, 38], wfL: [-49, 25, 12] });
 const A_DRIVE = V(A_DRAG, { at: [10, -2, 47], yaw: 40, pitch: 73, spine: 14, head: -32 });
 // rocked high: the free leg swings out wide and the toes post
 const B_ROCK2 = V(B_ROCK1, { twist: 48, at: [22, -3, 18], head: -14, hyaw: 26, hL: [26, 20, 26], whR: [82, -42, 9], wfL: [-40, 36, 12], fpL: -70, wfyL: 40, wkL: [0.4, 0.8, -0.4], wfR: [-30, -20, 36] });
@@ -75,7 +77,7 @@ const B_COVER = D(FB, { pel: [0, 0, 44], pitch: 68, spine: 16, head: -36, hR: WA
 const stepR = p => D(p, { fR: [p.fR[0], p.fR[1], p.fR[2] + 8] }), stepL = p => D(p, { fL: [p.fL[0], p.fL[1], p.fL[2] + 8] });
 const at = (ang, a, b) => [spin(a, ang, PIVOT), spin(b, ang, PIVOT)];
 
-export default move({
+export default liftToes(move({
   id: 'SideLegsTurnSamePin', name: 'Side legs ride: turn toward the legs (Pin Series)', side: 'R', from: 'SIDE_LEGS_RIDE', to: 'BROKEN', failTo: 'BROKEN (A bottom)', actor: 'A',
   share: { frame: 23, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -129,4 +131,4 @@ export default move({
     [74, FA, FB, { ease: 'out' }],
   ],
   marks: { success: [[26, 'Rocked'], [40, 'Back down'], [46, 'Legs out'], [57, 'Control']], defense: [[25, 'Too far across'], [33, 'Slides off'], [38, 'Reversal'], [62, 'Control']] },
-});
+}));

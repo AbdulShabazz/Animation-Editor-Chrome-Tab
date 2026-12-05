@@ -7,6 +7,7 @@ import { single, O } from '../../tools/dsl.mjs';
 import { NA, NB } from '../../tools/poses_base.mjs';
 import Base, { SETUP, BOUNDARY } from './BlastDoubleScrap.mjs';
 import { W, TOES } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const AL = [-12, 36];                                    // A's lead foot (planted since the penetration step)
 const A_KNEE = [-50, 6, 12], kneeR = { fpR: -72, kR: [1, -0.1, -0.8] };   // A's right knee on the mat (BlastDoubleScrap)
@@ -14,7 +15,7 @@ const last = SETUP[SETUP.length - 1];
 const dblL = last[1].hL, knR = last[1].hR, whizR = last[2].hR, backL = last[2].hL;   // the grips of the scramble, carried on
 const shoveL = O('upperarm_r', [-2, -4, 4], { name: 'Left hand shoves the shoulder', blendOut: 2 }), shoveR = O('upperarm_l', [-2, 4, 4], { name: 'Right hand shoves the shoulder', blendOut: 2 });
 
-export default single({
+export default liftToes(single({
   id: 'BlastDoubleScrapStalemate', name: 'Blast double scrap, stalemate', from: 'NEUTRAL', to: 'NEUTRAL', actor: 'A',
   branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
@@ -35,4 +36,4 @@ export default single({
     [70, NA, NB, { ease: 'out' }],
   ],
   marks: [[BOUNDARY, 'Scrap', 'branch'], [15, 'Half sprawl', 'event'], [20, 'Mat', 'event'], [40, 'Break', 'event'], [56, 'Stalemate', 'event']],
-});
+}), { keep: [Base] });

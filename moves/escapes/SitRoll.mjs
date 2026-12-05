@@ -9,6 +9,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { PA, PB } from '../../tools/poses_base.mjs';
 import { W, A0, B0, BOT_A, RIDE_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const WAIST = O('spine_01', [-8, 13, -8]), ELBOW = O('upperarm_l', [-4, -2, -14]);
 const OVER = O('upperarm_r', [-9, -3, -6], { name: 'Right arm over the shoulder' });
@@ -52,7 +53,7 @@ const B_FREE = W(B_SIT, { base: [10, -14], yaw: 168, pel: [0, 0, 52], pitch: 60,
 const A_REBASE = W(A0, { base: [-26, 4], yaw: 178, pel: [0, 0, 40], pitch: 80, spine: 4, head: -22, wfL: [10, -16, 12], wfR: [10, 16, 12] });
 const B_COVER = W(B0, { base: [4, -19], pel: [0, 0, 57], pitch: 60, hR: WAIST, hL: ELBOW });
 
-export default move({
+export default liftToes(move({
   id: 'SitRoll', name: 'Sit out and roll', side: 'R', from: 'TOP (A bottom)', to: 'NEARFALL', failTo: 'TOP (A bottom)', actor: 'A',
   share: { frame: 14, mode: 'mid', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -75,4 +76,4 @@ export default move({
     [35, BOT_A, RIDE_B, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[17, 'Shoulder down'], [22, 'Over the top'], [28, 'On the back']], defense: [[17, 'Hand posted'], [23, 'Arm free']] },
-});
+}));

@@ -11,6 +11,7 @@
 import { move, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { W, V, SR_A, SR_B, SL_A, SL_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // ---- grips
 const onWristR = SR_B.hR;
@@ -77,7 +78,7 @@ const A_SLIP = V(A_UP, { at: [2, 0, 55], yaw: 4, pitch: 68, spine: 12, head: -32
 const A_BACK = V(A_UP, { at: [-3, 12, 56], yaw: -8, pitch: 62, spine: 16, head: -34, hL: armL, hR: hipR, wfL: [-30, 44, 13], wfR: [-44, -10, 22], fpR: -50, wkR: [0.8, -0.3, -0.5] });
 const A_SIDE = V(OA, { at: [-4, 18, 52], yaw: -12, pitch: 64, spine: 18, head: -36, hL: elbow, hR: waist, wfL: [-8, 50, 22], wfyL: 6, wfR: [-40, 36, 11], wnR: [-8, 30, 9] });
 
-export default move({
+export default liftToes(move({
   id: 'SideLegsInEntry', name: 'Side legs-in entry', side: 'R', from: 'SITOUT_REAR', to: 'SIDE_LEGS_RIDE', failTo: 'TOP', actor: 'A',
   calm: { keep: [50] },                // the lace lifting the right shin (Success): the figure-four needs it
   setup: [
@@ -121,4 +122,4 @@ export default move({
     [68, OA, OB, { ease: 'out' }],
   ],
   marks: { success: [[38, 'Mat'], [44, 'Right leg in'], [56, 'Figure-four'], [63, 'Control']], defense: [[28, 'Turn in'], [37, 'Leg cleared'], [47, 'Base'], [60, 'Control']] },
-});
+}));

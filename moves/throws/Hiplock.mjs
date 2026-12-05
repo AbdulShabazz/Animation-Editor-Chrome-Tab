@@ -10,6 +10,9 @@ import { move, D } from '../../tools/dsl.mjs';
 const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.off) === '6,-8,-2' ? { hL: { ...p.hL, off: [6, -8, -1] } } : {}),
   ...(p.hR && p.hR.on === 'thigh_r' && String(p.hR.off) === '-12,-10,6' ? { hR: { ...p.hR, off: [-12, -10, 7] } } : {}) });
 import { TA, TB, PA, PB, air, mat, grip, ROLL_B, LAND_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { TA_TIED, TA_SEAT } from '../_tietail.mjs';   // the settle into TIE (2026-12-04)
+import { tieStartB } from '../_start.mjs';   // the start: B's hand on A's elbow lets go from rest (2026-12-04)
 
 const ELBOW = TA.hL, COLLAR = TB.hR;
 const whiz = b => grip(b, 1, 'upperarm_l', [0, 10, -5], { name: 'Whizzer over the left arm' });
@@ -38,14 +41,15 @@ const bF25 = { base: [44, 44], yaw: 226, pel: [0, 0, 62], pitch: 40, spine: 16, 
 const UNDER = grip(TA, 0, 'spine_02', [0, -14, 0], { name: 'Left underhook' });
 const aFeet15 = { fL: [3, -24, 14, 165], fR: [15, 2, 14, 145] }, aFeetTop = { fL: [46, 22, 14, 250], fR: [20, 32, 14, 230] };
 
-export default move({
+export default liftToes(move({
   id: 'Hiplock', name: 'Hip lock', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'TIE', actor: 'A',
-  setup: [
+  setup: tieStartB([
     [0, TA, TB],
-    // B steps in and swims the left arm under A's right arm
-    [3, null, mat({ ...b3, hL: UNDER, hR: COLLAR }, { fL: [24, -12, 14], fR: [71, 26, 14] }), { ease: 'out' }],
+    // B steps in and swims the left arm under A's right arm (start, 2026-12-04: on frame 5, was 3, so that the swim from
+    // A's elbow to the underhook starts from rest; the underhook closes as the hand arrives)
     // A drops the right arm over it, clamps the whizzer and sags the hips back on it; B posts up to keep his shoulder
-    [5, D(TA, { ...a5, hR: whiz(b3), eR: [0.3, -0.8, 0.5], hL: ELBOW, fL: [13, 24, 14], fR: [-29, -14, 14] }), null],
+    [5, D(TA, { ...a5, hR: whiz(b3), eR: [0.3, -0.8, 0.5], hL: ELBOW, fL: [13, 24, 14], fR: [-29, -14, 14] }),
+        mat({ ...b3, hL: { ...UNDER, blendIn: 1 }, hR: COLLAR }, { fL: [24, -12, 14], fR: [71, 26, 14] })],
     [7, null, mat({ ...b7, hL: UNDER, hR: COLLAR }, { fL: [24, -12, 14], fR: [71, 26, 14] })],
     // A circles on the whizzer and cranks the shoulder down; B is bent over but still square
     [10, mat({ ...a10, hR: whiz(b11), eR: [0, -0.6, 0.8], hL: ELBOW }, { fL: [-29, 12, 14, 40], fR: [-20, -34, 14, 30] }), null],
@@ -53,7 +57,7 @@ export default move({
     // boundary: the right hip has stepped across, B's head is down by A's hip, his feet are still under him
     [15, mat({ ...a15, hR: whiz(b15), eR: [-0.6, 0, 0.8], hL: chin(b15) }, aFeet15),
          mat({ ...b15, hL: UNDER, hR: grip(a15, 0, 'pelvis', [0, -12, 0], { name: 'Right hand blocks the hip' }) }, { fL: [28, -2, 14], fR: [62, 42, 14] }), { easeA: 'in' }],
-  ],
+  ]),
   success: [
     // load: A turns under and pulls the trapped arm and the chin around; B's feet leave the mat
     [20, mat({ ...a20, hR: whiz(b20), eR: [-0.6, 0, 0.8], hL: grip(b20, 1, 'upperarm_l', [4, 4, -14], { name: 'Left hand pulls the trapped arm' }) }, { fL: [42, 12, 14, 250], fR: [16, 18, 14, 225] }),
@@ -81,7 +85,10 @@ export default move({
     [29, mat({ base: [-20, -14], yaw: 62, pel: [0, 0, 76], pitch: 14, spine: 10, head: -20, hyaw: -30 }, { fL: [-8, 2, 14], fR: [-22, -30, 14, 60], hR: [0, -22, 104], hL: [-16, 14, 106] }), null],
     [33, mat({ base: [-44, -10], yaw: 8, pel: [0, 0, 75], pitch: 30, head: -28 }, { fL: [-22, 10, 14], fR: [-62, -28, 14], hR: [-8, -20, 108], hL: [-6, 20, 100] }),
          mat({ base: [52, 14], yaw: 186, pel: [0, 0, 73], pitch: 38, head: -28, hL: UNDER }, { fL: [34, -8, 14], fR: [72, 36, 14], hR: [10, 22, 108] })],
-    [41, TA, TB, { ease: 'out' }],
+    // A is in the tie a few frames early, the left hand on the place of the elbow grip; the last key closes the grips in
+    // place while A holds still and B settles (moves/_tietail.mjs, 2026-12-04)
+    [38, TA_TIED, TB, { ease: 'out' }],   // B is in the tie as well: A's hand closes on an elbow that has stopped
+    [41, TA_SEAT, TB, { ease: 'out', easeA: 'hold', reseat: true }],
   ],
   marks: { success: [[20, 'Loaded'], [31, 'Impact']], defense: [[19, 'Hips down']] },
-});
+}));

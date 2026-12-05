@@ -33,7 +33,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx7xw1772w7",
+   "id": "ntfmx9nxd6k36z",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +43,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 26,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw17d2wa",
+   "id": "ntfmx9nxd6t372",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +64,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 26,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "NavyTilt"
+    "technique": "NavyTilt",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "NavyTilt"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw17g2wb",
+   "id": "ntfmx9nxd6v373",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -83,19 +93,26 @@
    "sourceFrame": 10,
    "sourceDurationFrames": 16,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "NavyTilt"
+    "technique": "NavyTilt",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "NavyTilt"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xw1792w8",
+   "id": "ntfmx9nxd6n370",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.433333,
@@ -105,15 +122,18 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 46,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xw17b2w9",
+   "id": "ntfmx9nxd6q371",
    "name": "Branch",
    "type": "notify",
    "time": 0.433333,
@@ -123,16 +143,19 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "NavyTilt",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xw17i2wc",
+   "id": "ntfmx9nxd6y374",
    "name": "LegKickedOut",
    "type": "notify",
    "time": 0.533333,
@@ -142,15 +165,18 @@
    "sourceFrame": 32,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Leg kicked out"
+    "label": "Leg kicked out",
+    "properties": {
+     "Label": "Leg kicked out"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw17k2wd",
+   "id": "ntfmx9nxd71375",
    "name": "WristFree",
    "type": "notify",
    "time": 0.7,
@@ -160,15 +186,18 @@
    "sourceFrame": 42,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Wrist free"
+    "label": "Wrist free",
+    "properties": {
+     "Label": "Wrist free"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xw17l2we",
+   "id": "ntfmx9nxd73376",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.1,
@@ -178,7 +207,7 @@
    "sourceFrame": 66,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Not in the branch",
     "entry": "Navy tilt Right Fail",
@@ -187,7 +216,18 @@
     "winnerRole": "opponent",
     "next": "",
     "endsOn": "TOP",
-    "technique": "NavyTilt"
+    "technique": "NavyTilt",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Navy tilt Right Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "TOP",
+     "Technique": "NavyTilt",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

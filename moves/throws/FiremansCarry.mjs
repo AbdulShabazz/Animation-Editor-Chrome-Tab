@@ -8,6 +8,8 @@ import { move, D } from '../../tools/dsl.mjs';
 import { state } from '../../tools/poses_base.mjs';
 import { TA, TB, PA, PB, air, mat, grip, LAND_B } from './poses.mjs';
 import { UNDER_REACH, nearGrip } from '../legs/poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { tieStartB } from '../_start.mjs';   // the start: B's hand on A's elbow lets go from rest (2026-12-04)
 
 const tri = b => grip(b, 1, 'upperarm_r', [6, 0, -10], { name: 'Left hand on the triceps' });
 const crotch = b => grip(b, 1, 'thigh_r', [-6, 6, -8], { name: 'Right arm through the crotch' });
@@ -39,20 +41,20 @@ const bF21 = { base: [76, 4], yaw: 181, pel: [0, 0, 56], pitch: 62, spine: 18, h
 const bFeet = { fL: [29, -12, 14], fR: [71, 26, 14] };
 const hang = { fL: [30, 13, -58], fR: [24, -13, -60] };
 
-export default move({
+export default liftToes(move({
   id: 'FiremansCarry', name: "Fireman's carry", side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
-  setup: [
+  setup: tieStartB([
     [0, TA, TB],
     // A changes level and runs the left hand up to the triceps, popping B's arm off his neck
     [4, mat({ ...a4, hL: TA.hL }, { fL: [-29, 12, 14], fR: [-71, -26, 14], hR: [0, -14, 72] }), null, { ease: 'out' }],
     // B feels the level change: hips back a little, left hand on the shoulder, arm pulling home
-    [6, null, mat({ ...b6, hL: grip(a4, 0, 'upperarm_r', [0, 0, 8], { name: 'Left hand posts on the shoulder' }) }, { ...bFeet, hR: [14, 20, 104] })],
+    [6, null, mat({ ...b6, hL: grip(a4, 0, 'upperarm_r', [0, 0, 8], { name: 'Left hand posts on the shoulder' }) }, { ...bFeet, hR: [14, 20, 104] }), { easeB: [0.3, 0, 0.75, 0.75] }],   // (start, 2026-12-04: from rest, a little quicker than the library start, so that A keeps his hand on B's elbow through the level change)
     // right knee to the mat between B's feet, head going outside the right hip
     [8, mat({ ...a8, hL: tri(b6) }, { fL: [-2, 34, 14, 20], fR: [-50, 0, 11, 8], hR: [30, 6, 52] }), null],
     // boundary: under the arm on a knee, right hand reaching through the legs; B's weight is still on his own feet
     [11, mat({ ...a11, hL: tri(b11), hR: crotch(b11) }, { fL: [16, 34, 14, 30], fR: [-32, 0, 11, 14] }),
          mat({ ...b11, hL: grip(a11, 0, 'spine_02', [-13, -6, 0], { name: 'Left hand on the back' }) }, { ...bFeet, hR: [22, 34, 84] }), { easeA: 'in' }],
-  ],
+  ]),
   success: [
     // A slides both knees under and turns across; B folds over the shoulders and his feet leave the mat
     [15, mat({ ...a15, hL: tri(b15), hR: crotch(b15) }, { fL: [16, -40, 11, 85], fR: [50, -44, 11, 85] }),
@@ -88,4 +90,4 @@ export default move({
     [37, FB2, FA2, { ease: 'out' }],
   ],
   marks: { success: [[19, 'Loaded'], [36, 'Impact']], defense: [[15, 'Sprawl'], [21, 'Front headlock']] },
-});
+}));

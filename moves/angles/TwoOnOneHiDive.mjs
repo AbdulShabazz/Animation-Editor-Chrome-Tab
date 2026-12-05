@@ -7,6 +7,7 @@ import { move, D, O } from '../../tools/dsl.mjs';
 import { NA, NB, SA, SB, SPRAWL_B, SPRAWLED_A } from '../../tools/poses_base.mjs';
 import { T2A, T2B } from '../../tools/poses_extra.mjs';
 import { G, feet, NEU_A, NEU_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const A0 = feet(T2A), B0 = feet(T2B), A1 = feet(SA), B1 = feet(SB);
 // SINGLE itself holds calf_l [3, 8, 8] and [4, -6, 2], and B's hands lie on spine_03 [-4, -14, 12] and [-4, 14, 12];
@@ -15,7 +16,7 @@ const KNEE_L = O('calf_l', [3, 8, 7.5], { name: 'Left hand behind the knee' }), 
 const BACK_L = O('spine_03', [-4, -14, 12.5], { name: 'Left hand on the back' }), BACK_R = O('spine_03', [-4, 14, 12.5], { name: 'Right hand on the back' });
 const WHIZ = O('spine_03', [8, -11, -4], { name: 'Whizzer: left arm over the right shoulder' });
 
-export default move({
+export default liftToes(move({
   id: 'TwoOnOneHiDive', name: 'Two-on-one to high dive', from: 'TWO_ON_ONE', to: 'SINGLE', failTo: 'NEUTRAL', actor: 'A',
   setup: [
     [0, T2A, T2B],
@@ -56,4 +57,4 @@ export default move({
     [41, NA, NB, { ease: 'out' }],
   ],
   marks: { success: [[13, 'Throw-by'], [17, 'Knee down']], defense: [[13, 'Sprawl'], [18, 'Whizzer']] },
-});
+}));

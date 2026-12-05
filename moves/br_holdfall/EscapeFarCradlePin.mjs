@@ -9,11 +9,12 @@ import { move } from '../../tools/dsl.mjs';
 import Base from '../br_esc_cradle/EscapeFarCradle.mjs';
 import { swap } from '../br_esc_cradle/poses.mjs';
 import { CRADLE_PIN_FAR } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [A0, B0] = swap(CRADLE_PIN_FAR);                                        // the pin with the roles exchanged: A held
 const LAST = Base.defense[Base.defense.length - 1];                     // the Fail's last key: the hold, replaced by the pin
 
-export default move({
+export default liftToes(move({
   ...Base,
   id: 'EscapeFarCradlePin', name: 'Escape from the far-cradle pin', from: 'CRADLE_PIN_FAR (A held)',
   share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
@@ -21,4 +22,4 @@ export default move({
   failTo: 'CRADLE_PIN_FAR (A held)',
   defense: [...Base.defense.slice(0, -1), [LAST[0], A0, B0, LAST[3]]],
   count: { bottom: 'A', down: 'auto', S: { criteria: [[0, 31.5]] }, F: { criteria: [[0, 68]] } },
-});
+}), { keep: [Base] });

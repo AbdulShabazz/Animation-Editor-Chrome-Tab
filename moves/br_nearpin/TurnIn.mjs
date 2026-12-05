@@ -10,6 +10,7 @@
 // shuffle on the base and the two-key settles; B's pause keys in the Fail).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NF_A, NF_B, DOWN_A, RIDE_B, M, step, ride, B_FL0, B_FR0, B_FL1, B_FR1, B_FL2, B_FR2, NECK, HIP, WAIST, NEAR_ARM } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const FAR_SH = O('upperarm_r', [-2, -2, -5], { name: 'Right forearm inside, hand on the far shoulder' });
 const E_IN = [-0.8, 0.55, -0.15];                                           // the elbow kept low beside the ribs
@@ -34,7 +35,7 @@ const A_HIP = M(NF_A, { base: [0, 10], yaw: 190, pel: [0, 0, 18], pitch: 86, twi
   kL: [-0.2, 0.2, 1], kR: [-0.2, 0.8, 0.6] }, { fL: A_FL, fR: A_FR });
 const B_PRIED = D(NF_B, { base: [-36, -64], pel: [0, 0, 32], pitch: 76, head: -22, hR: NEAR_HIP });
 
-export default move({
+export default liftToes(move({
   id: 'TurnIn', name: 'Turn in', side: 'R', from: 'NEARFALL (A bottom)', to: 'TOP (A bottom)', failTo: 'NEARFALL (A bottom)', actor: 'A',
   // A is the wrestler on the back. Success: criteria until A turns past 45 degrees over the elbow; Fail: walked flat
   // again, inside the criteria to the end
@@ -67,8 +68,9 @@ export default move({
     [34, M(DOWN_A, { base: [-4, 10], yaw: 204, pel: [0, 0, 36], pitch: 86, twist: 24, spine: 8, head: -14, hR: [38, -14, 9], eR: [-1, -0.3, 0.2], hL: [40, 26, 9], eL: [-0.8, 0.6, 0.2], ...KNEEL },
                    { fL: K_FL, fR: K_FR }), null],
     [37, null, ride(0.12, { base: [-36, -64], yaw: 96, pel: [0, 0, 53], pitch: 64, head: -30, hL: NEAR_ARM([-4, 0, -8]), hR: ON_BACK([2, 10, 17]), eR: [-0.4, -0.4, 1] }, { fL: SPRAWL.fL, fR: step(SPRAWL.fR, B_FR1) })],
-    // up on hands and knees facing into B; B covers and starts round behind
-    [40, M(DOWN_A, { base: [-23, 1.5], yaw: 206, pel: [0, 0, 43], pitch: 80, spine: 4, head: -28, ...KNEEL }, { fL: K_FL, fR: K_FR, hL: [-66, -46, 8], hR: [-84, -12, 8] }), null],
+    // up on hands and knees facing into B; B covers and starts round behind (the right hand posted 2 cm nearer: in reach of
+    // the female arm while A turns square, L10 2026-12-04)
+    [40, M(DOWN_A, { base: [-23, 1.5], yaw: 206, pel: [0, 0, 43], pitch: 80, spine: 4, head: -28, ...KNEEL }, { fL: K_FL, fR: K_FR, hL: [-66, -46, 8], hR: [-83, -10, 8] }), null],
     [43, null, ride(0.34, { pel: [0, 0, 51], pitch: 64, hL: ARM_R, hR: WAIST([-2, 12, 8]), eR: [-0.4, -0.4, 1] }, { fL: step(SPRAWL.fL, B_FL1), fR: B_FR1 })],
     [49, null, ride(0.56, { pel: [0, 0, 51], pitch: 65, hL: ARM_R, hR: WAIST([-4, 13, 4]) }, { fL: B_FL1, fR: B_FR1 })],
     [55, null, ride(0.78, { pel: [0, 0, 52], pitch: 64, fpR: -65, kR: [0.6, -0.4, -0.7], hL: ARM_R, hR: WAIST([-6, 13, -2]) }, { fL: step(B_FL1, B_FL2), fR: B_FR1 })],
@@ -95,4 +97,4 @@ export default move({
     [68, NF_A, NF_B, { ease: 'out' }],
   ],
   marks: { setup: [[8, 'Grip', 'event']], success: [[34, 'Break'], [40, 'Knees'], [61, 'Covered']], defense: [[23, 'Crossface'], [44, 'Exposure']] },
-});
+}));

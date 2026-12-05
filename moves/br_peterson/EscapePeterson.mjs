@@ -7,7 +7,8 @@
 // flattened, tries once more and is held (PETERSON_HOLD, A held).
 // Calmed 2026-12-03 (Success: one settle onto the base and the ride, no shuffle; Fail: the extra settle key is gone. The
 // setup, the exposure and the second bridge of the Fail stay: they set the count, see count; see CALM of tools/dsl.mjs).
-import { move } from '../../tools/dsl.mjs';
+import { move, rot180 } from '../../tools/dsl.mjs';
+import { PETERSON_ENTRY } from '../br_holdfall2/poses.mjs';
 import { W, O, onAt, bodyPt, A0, B0, BOT_A, RIDE_B, PETERSON_HELD, PHELD_A, PHELD_B } from './poses.mjs';
 
 const [HELD_A, HELD_B] = PETERSON_HELD;
@@ -78,7 +79,9 @@ export default move({
     [38, A_AGAIN, null, { easeA: 'out' }],
     [40, null, B_RIDE2],
     [47, A_SPENT, B_LIFT],
-    [62, HELD_A, HELD_B, { ease: 'out' }],
+    // the hold as the first rung of its ladder takes it (PETERSON_ENTRY with the roles exchanged), the grips seated afresh
+    // (G1, 2026-12-04: the Fail ended 5.6 cm from PetersonNearFall2 at the holder's trapping hand)
+    [62, rot180(PETERSON_ENTRY[1]), rot180(PETERSON_ENTRY[0]), { ease: 'out', reseat: true }],
   ],
   marks: { setup: [[12, 'Bridge', 'event']], success: [[24, 'Break'], [33, 'Escape'], [48, 'Base']], defense: [[24, 'Grip'], [31, 'Mat'], [47, 'Control']] },
 });

@@ -11,6 +11,8 @@ import { single } from '../../tools/dsl.mjs';
 import { TE_A, TE_AX, TE_B, TP_A, TP_B, bT, aT, step, TA_FL, TA_FL_POST, FACE, WRIST_SET, THIGH_SET } from './_tilt.mjs';
 
 const POST = { fL: TA_FL_POST };
+const REST = [0.42, 0, 0.75, 0.75];                                            // from rest, arriving at speed: the motion runs on through the key
+const FACE_IN = { ...FACE, blendIn: 1 };                                             // closes late: the hand travels on its keys (2026-12-04)
 // B down from the bridge, still turned on the near shoulder, until the arch gives out on 'Settle'
 const DOWN = bT(TE_B, { pel: [0, 0, 33], pitch: 106, twist: -163, spine: 6, head: 8, hR: [50, 30, 14], eR: [0, 1, 0.2] });
 
@@ -22,7 +24,7 @@ export default single({
     [0, TE_A, TE_B],
     // the free hand drives A's face away, the back arches against the lap; A turns the head from it and squeezes
     [3, aT(TE_AX, { head: -8, hyaw: 36 }, { fL: TA_FL }), null, { ease: 'out' }],
-    [4, null, bT(TE_B, { pel: [0, 0, 36], pitch: 80, twist: -146, spine: 8, head: 4, hyaw: 10, hR: FACE, eR: null }), { ease: 'out' }],
+    [4, null, bT(TE_B, { pel: [0, 0, 36], pitch: 80, twist: -146, spine: 8, head: 4, hyaw: 10, hR: FACE_IN, eR: null }), { ease: REST }],
     // A leans back and pulls the wrist across: B is tilted onto the back
     [8, aT(TE_AX, { pel: [0, 0, 18], pitch: 4, spine: 24, head: -12, hyaw: 30 }, { fL: TA_FL }), null],
     [9, null, bT(TE_B, { pel: [0, 0, 34], pitch: 90, twist: -156, spine: 8, head: 6, hR: FACE, eR: null })],

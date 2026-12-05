@@ -9,6 +9,8 @@
 import { move, O } from '../../tools/dsl.mjs';
 import { NA, NB, RA, RB } from '../../tools/poses_base.mjs';
 import { G, NEU_A, NEU_B, REAR_A, REAR_B, LOCK_L, LOCK_R, GRAB_L, GRAB_R } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { between } from '../_settle.mjs';   // settle keys at the ends of clips (2026-12-04)
 
 const AR0 = NEU_A.R, BR0 = NEU_B.R;
 const AL = NEU_A.L, AR2 = [-46, -50, 14];                            // A's lead foot stays on its mark; the right foot stepped outside
@@ -18,7 +20,7 @@ const TRI = O('upperarm_l', [-5, -4, -9], { name: 'Right hand hooks behind the t
 const HIP = O('thigh_l', [-8, -2, 4], { name: 'Left hand on the near hip' });
 const GUARD = { hL: [48, 14, 88], hR: [48, -14, 88] };                 // open hands in front of the chest
 
-export default move({
+export default liftToes(move({
   id: 'ArmDrag', name: 'Arm drag', side: 'R', from: 'NEUTRAL', to: 'REAR', failTo: 'NEUTRAL', actor: 'A',
   share: { frame: 16, mode: 'mid', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -65,8 +67,10 @@ export default move({
     [30, G({ base: [-64, -10], yaw: 4, pel: [0, 0, 72], ...GUARD, FL: AL, FR: AR0 }, NA), null],
     [31, null, G({ base: [67, 0], yaw: 184, pel: [0, 0, 72], ...GUARD, FL: BL, FR: BR0 }, NB)],
     [34, G({ base: [-68, -3], yaw: 1, pel: [0, 0, 73], FL: AL, FR: AR0 }, NA), null],
-    [35, null, G({ base: [69, 0], yaw: 181, pel: [0, 0, 73], FL: [48, -15, 20], FR: BR0 }, NB)],
+    // (2026-12-04: B's foot is half way down on 35, so that the step ends gently; it landed on the last frame at 1.6 to 2 cm
+    // per frame)
+    [35, null, between(G({ base: [69, 0], yaw: 181, pel: [0, 0, 73], FL: [48, -15, 20], FR: BR0 }, NB), NB, 0.45)],
     [38, NA, NB, { ease: 'out' }],
   ],
   marks: { setup: [[10, 'Wrist posted', 'event']], success: [[18, 'Drag'], [27, 'Behind']], defense: [[18, 'Follows the drag']] },
-});
+}));

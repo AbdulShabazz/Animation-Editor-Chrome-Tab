@@ -8,6 +8,7 @@
 import { move, O } from '../../tools/dsl.mjs';
 import { NA, NB } from '../../tools/poses_base.mjs';
 import { W, A0, B0, BOT_A, RIDE_B, FLAT_A, RIDE_FLAT_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const WAIST = O('spine_01', [-8, 13, -8]), ELBOW = O('upperarm_l', [-4, -2, -14]);
 const HIP_R = O('spine_01', [0, 14, -4], { name: 'Right hand on the far hip' }), HIP_L = O('thigh_l', [2, -6, 0], { name: 'Left hand on the near hip' });
@@ -56,7 +57,7 @@ const A_FLAT1 = W(A0, { base: [-22, 2], pel: [0, 0, 20], pitch: 88, twist: 6, sp
   kL: [0.1, 0.3, -1], kR: [0.1, -0.3, -1] });
 const B_FLAT1 = W(RIDE_FLAT_B, { base: [4, -18], pel: [0, 0, 40], pitch: 74 });
 
-export default move({
+export default liftToes(move({
   id: 'GranbyRoll', name: 'Granby roll', side: 'R', from: 'TOP (A bottom)', to: 'NEUTRAL', failTo: 'BROKEN (A bottom)', actor: 'A',
   setup: [
     [0, BOT_A, RIDE_B],
@@ -79,4 +80,4 @@ export default move({
     [36, FLAT_A, RIDE_FLAT_B, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[16, 'Over the shoulder'], [20, 'Legs overhead'], [29, 'Facing']], defense: [[17, 'Roll stalled'], [30, 'Flattened']] },
-});
+}));

@@ -18,7 +18,7 @@ const PEEL = O('hand_l', [2, 3, 3], { name: 'Right hand on the gripping hand' })
 const WAIST = O('spine_01', [-2, -6, 13], { name: 'Right arm over the hips' });
 const WAIST1 = O('spine_01', [-10, 13, -5], { name: 'Right arm around the waist' });
 const WAIST2 = O('spine_01', [-8, 13, -7], { name: 'Right arm around the waist' });
-const ARM = O('upperarm_l', [-4, -2, -13], { name: 'Left hand on the arm' });
+const ARM = O('upperarm_l', [-3, -2, -11], { name: 'Left hand on the arm' });   // 2 cm up the arm: in reach of the female arm as A comes up (L10, 2026-12-04)
 const CHEST = O('upperarm_r', [0, -6, 4], { name: 'Left hand on the top shoulder' });
 
 // ---- setup

@@ -192,11 +192,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_l",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -362,7 +362,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvjqf1n6",
+     "id": "ntfmx9nwx8a1xt",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -372,15 +372,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvjqo1n9",
+     "id": "ntfmx9nwx8h1xw",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -390,19 +393,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "FiremansCarryEntry"
+      "technique": "FiremansCarryEntry",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "FiremansCarryEntry"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvjqq1na",
+     "id": "ntfmx9nwx8j1xx",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -412,19 +422,26 @@
      "sourceFrame": 16,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "FiremansCarryEntry"
+      "technique": "FiremansCarryEntry",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "FiremansCarryEntry"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvjqs1nb",
+     "id": "ntfmx9nwx8l1xy",
      "name": "LevelChange",
      "type": "notify",
      "time": 0.333333,
@@ -434,15 +451,18 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Level change"
+      "label": "Level change",
+      "properties": {
+       "Label": "Level change"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvjqk1n7",
+     "id": "ntfmx9nwx8d1xu",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.666667,
@@ -452,15 +472,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 86,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvjqm1n8",
+     "id": "ntfmx9nwx8f1xv",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -470,16 +493,19 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "FiremansCarryEntry",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvjqu1nc",
+     "id": "ntfmx9nwx8n1xz",
      "name": "Sprawl",
      "type": "notify",
      "time": 0.866667,
@@ -489,15 +515,18 @@
      "sourceFrame": 52,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sprawl"
+      "label": "Sprawl",
+      "properties": {
+       "Label": "Sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvjqw1nd",
+     "id": "ntfmx9nwx8p1y0",
      "name": "Scrap",
      "type": "notify",
      "time": 1.266667,
@@ -507,15 +536,18 @@
      "sourceFrame": 76,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Scrap"
+      "label": "Scrap",
+      "properties": {
+       "Label": "Scrap"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvjqx1ne",
+     "id": "ntfmx9nwx8s1y1",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2,
@@ -525,7 +557,7 @@
      "sourceFrame": 120,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Greco Series",
       "entry": "Fireman's Carry Left Fail",
@@ -534,7 +566,18 @@
       "winnerRole": "opponent",
       "next": "Left Fireman's Scrap Series",
       "endsOn": "FIREMANS_SCRAP",
-      "technique": "FiremansCarryEntry"
+      "technique": "FiremansCarryEntry",
+      "properties": {
+       "Series": "Greco Series",
+       "Entry": "Fireman's Carry Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Left Fireman's Scrap Series",
+       "EndsOn": "FIREMANS_SCRAP",
+       "Technique": "FiremansCarryEntry",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -559,11 +602,20 @@
     }
    },
    "validation": {
-    "intersect": 4,
+    "intersect": 7,
+    "limit": 2,
     "mat": 5
    },
    "retimed": false,
-   "sourceSeconds": 2.1
+   "sourceSeconds": 2.1,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "ends in a hold on the legs: not in Greco-Roman"
+   }
   },
   "Male": {
    "files": {
@@ -665,11 +717,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_l",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -835,7 +887,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvr2b1os",
+     "id": "ntfmx9nx52i1rg",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -845,15 +897,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvr2k1ov",
+     "id": "ntfmx9nx52r1rj",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -863,19 +918,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 40,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "FiremansCarryEntry"
+      "technique": "FiremansCarryEntry",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "FiremansCarryEntry"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvr2m1ow",
+     "id": "ntfmx9nx52t1rk",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.266667,
@@ -885,19 +947,26 @@
      "sourceFrame": 16,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "FiremansCarryEntry"
+      "technique": "FiremansCarryEntry",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "FiremansCarryEntry"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvr2p1ox",
+     "id": "ntfmx9nx52w1rl",
      "name": "LevelChange",
      "type": "notify",
      "time": 0.333333,
@@ -907,15 +976,18 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Level change"
+      "label": "Level change",
+      "properties": {
+       "Label": "Level change"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvr2e1ot",
+     "id": "ntfmx9nx52l1rh",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.666667,
@@ -925,15 +997,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 86,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvr2h1ou",
+     "id": "ntfmx9nx52o1ri",
      "name": "Branch",
      "type": "notify",
      "time": 0.666667,
@@ -943,16 +1018,19 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "FiremansCarryEntry",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvr2s1oy",
+     "id": "ntfmx9nx52z1rm",
      "name": "Sprawl",
      "type": "notify",
      "time": 0.866667,
@@ -962,15 +1040,18 @@
      "sourceFrame": 52,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sprawl"
+      "label": "Sprawl",
+      "properties": {
+       "Label": "Sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvr2v1oz",
+     "id": "ntfmx9nx5311rn",
      "name": "Scrap",
      "type": "notify",
      "time": 1.266667,
@@ -980,15 +1061,18 @@
      "sourceFrame": 76,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Scrap"
+      "label": "Scrap",
+      "properties": {
+       "Label": "Scrap"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvr2x1p0",
+     "id": "ntfmx9nx5341ro",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2,
@@ -998,7 +1082,7 @@
      "sourceFrame": 120,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Greco Series",
       "entry": "Fireman's Carry Left Fail",
@@ -1007,7 +1091,18 @@
       "winnerRole": "opponent",
       "next": "Left Fireman's Scrap Series",
       "endsOn": "FIREMANS_SCRAP",
-      "technique": "FiremansCarryEntry"
+      "technique": "FiremansCarryEntry",
+      "properties": {
+       "Series": "Greco Series",
+       "Entry": "Fireman's Carry Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Left Fireman's Scrap Series",
+       "EndsOn": "FIREMANS_SCRAP",
+       "Technique": "FiremansCarryEntry",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1032,12 +1127,20 @@
     }
    },
    "validation": {
-    "mat": 6,
+    "intersect": 3,
     "limit": 2,
-    "intersect": 1
+    "mat": 6
    },
    "retimed": false,
-   "sourceSeconds": 2.1
+   "sourceSeconds": 2.1,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "ends in a hold on the legs: not in Greco-Roman"
+   }
   }
  }
 }

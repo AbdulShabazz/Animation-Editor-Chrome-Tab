@@ -9,6 +9,8 @@
 // Each clip carries what it shows as notify states named like gameplay tags (track Cues, see below), so the game reads the
 // cues of TODO.md 2.6 from the clips that play instead of measuring poses (Mr Shabazz, 2026-12-04).
 //   steps           the four steps of L_StepF/B/L/R for the right-lead and the square stance (the game's own clips serve the left lead)
+//   low steps       the same four steps in the three low stances (2026-12-04, TODO.md 2.6: "steps in the low stances"): the
+//                   left lead low, the right lead low and the square low, the hips at the low stance's height
 // B stands still on his mark and is not exported. No unnecessary movement (README conventions): calm: false keeps the
 // breath, which the key thinning would otherwise remove as too small.
 import { single, D, mirror, R } from '../../tools/dsl.mjs';
@@ -34,12 +36,21 @@ const loop = (id, name, p, at, tags, n = 30) => cue(id, name, [[0, p, NB], [n / 
 const mid = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
 const hop = (from, to) => D(from, { pel: [0, 0, (from.pel[2] + to.pel[2]) / 2 + 2], fL: [...mid(from.fL.slice(0, 2), to.fL.slice(0, 2), 0.5), 18], fR: [...mid(from.fR.slice(0, 2), to.fR.slice(0, 2), 0.5), 18] });
 // the stance it leaves until the feet leave the mat, the hop, the stance it lands in
-const change = (id, name, from, to, a, b) => cue(id, name, [[0, from, NB], [5, hop(from, to), null, { ease: 'out' }], [12, to, NB, { ease: 'in' }]], { from: posOf(a), to: posOf(b),
+// (2026-12-04: the feet land on 10, where the new stance's state begins, and the clip ends still; landing on 12, the last
+// frame, they were still coming down at 1.8 cm per frame)
+const change = (id, name, from, to, a, b) => cue(id, name, [[0, from, NB], [5, hop(from, to), null, { ease: 'out' }], [10, to, null, { ease: 'in' }], [12, to, NB]], { from: posOf(a), to: posOf(b),
   states: [[0, 2, stanceTags(a)[0], {}, 'A'], [2, 10, 'Cue.Motion.Switch', {}, 'A'], [10, 12, stanceTags(b)[0], {}, 'A'], [0, 12, 'Cue.Level.Upright', {}, 'A']] });
 
 // ---------------------------------------------------------------- hands, on the left-lead stance (the game layers them from spine_01)
 const GUARD_HIGH = D(NA, { hL: [44, 13, 124], hR: [44, -13, 124] }), GUARD_LOW = D(NA, { hL: [40, 15, 84], hR: [40, -15, 84] });
-const reach = (id, name, side, to, tag) => cue(id, name, [[0, NA, NB], [7, D(NA, { ['h' + side]: to }), null, { ease: 'out' }], [15, NA, NB, { ease: 'inout' }]], { states: whole(15, tag) });
+// (2026-12-04: the hand is back on 13 and the clip ends still; it came back on the last frame, 2.2 cm per frame on the
+// frames before)
+// (start, 2026-12-04: `via`, a place of the hand on frame 3. The straight way to the high reach takes the hand, 25 cm in
+// front of the shoulder, through the line on which the arm has no elbow direction (the line of the elbow's reference,
+// tools/dsl.mjs arms): the elbow flipped 60 cm in two frames, on frames 5 to 7 of the clip. With the key the hand passes
+// that line 12 cm on the outside and the elbow stays down and out.)
+const reach = (id, name, side, to, tag, via) => cue(id, name, [[0, NA, NB], ...(via ? [[3, D(NA, { ['h' + side]: via }), null, { ease: 'in' }]] : []),
+  [7, D(NA, { ['h' + side]: to }), null, { ease: 'out' }], [13, NA, null, { ease: 'inout' }], [15, NA, NB]], { states: whole(15, tag) });
 
 // ---------------------------------------------------------------- steps in place (L_StepF/B/L/R, 25 spec frames = 50 at 60 fps)
 // The first foot (the lead foot; the left in the square stance) lifts 4.4 cm and travels d, is planted and slides back;
@@ -77,8 +88,11 @@ export default [
   loop('HandsGuardLow', 'Neutral cue: hands guarding low, at the chest (loop, layered from the spine)', GUARD_LOW, 'CUE_HANDS_GUARD_LOW', ['Cue.Hands.GuardLow']),
   reach('HandsReachLowL', 'Neutral cue: the left hand reaches low, at chest height, and comes back', 'L', [74, 8, 104], 'Cue.Hands.ReachLow.Left'),
   reach('HandsReachLowR', 'Neutral cue: the right hand reaches low, at chest height, and comes back', 'R', [74, -8, 104], 'Cue.Hands.ReachLow.Right'),
-  reach('HandsReachHighL', 'Neutral cue: the left hand reaches high, toward the head, and comes back', 'L', [68, 6, 132], 'Cue.Hands.ReachHigh.Left'),
-  reach('HandsReachHighR', 'Neutral cue: the right hand reaches high, toward the head, and comes back', 'R', [68, -6, 132], 'Cue.Hands.ReachHigh.Right'),
+  reach('HandsReachHighL', 'Neutral cue: the left hand reaches high, toward the head, and comes back', 'L', [68, 6, 132], 'Cue.Hands.ReachHigh.Left', [54, 25, 111]),
+  reach('HandsReachHighR', 'Neutral cue: the right hand reaches high, toward the head, and comes back', 'R', [68, -6, 132], 'Cue.Hands.ReachHigh.Right', [54, -25, 111]),
   ...['F', 'B', 'L', 'R'].map(d => cue(`StepRightLead${d}`, `Neutral cue: a step ${DIRNAME[d]} in the right-lead stance (in place, like L_Step${d})`, steps(RIGHT_UP, 'R', d), { from: posOf('RightLeadUpright'), to: posOf('RightLeadUpright'), states: whole(25, ...stanceTags('RightLeadUpright'), MOTION_TAG[d]) })),
+  // the steps in the low stances (2026-12-04): the same cycle from the low stance loops, so a low step blends from and into them
+  ...[['LeftLeadLow', LEFT_LOW, 'L', 'the left-lead low'], ['RightLeadLow', RIGHT_LOW, 'R', 'the right-lead low'], ['SquareLow', SQ_LOW, 'L', 'the square low']].flatMap(([k, p, first, words]) =>
+    ['F', 'B', 'L', 'R'].map(d => cue(`Step${k}${d}`, `Neutral cue: a step ${DIRNAME[d]} in ${words} stance (in place, like L_Step${d})`, steps(p, first, d), { from: posOf(k), to: posOf(k), states: whole(25, ...stanceTags(k), MOTION_TAG[d]) }))),
   ...['F', 'B', 'L', 'R'].map(d => cue(`StepSquare${d}`, `Neutral cue: a step ${DIRNAME[d]} in the square stance (in place, like L_Step${d})`, steps(SQ_UP, 'L', d), { from: posOf('SquareUpright'), to: posOf('SquareUpright'), states: whole(25, ...stanceTags('SquareUpright'), MOTION_TAG[d]) })),
 ];

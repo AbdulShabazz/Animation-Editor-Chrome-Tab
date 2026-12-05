@@ -1,0 +1,288 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_NearFall4_Mirror",
+ "take": "",
+ "file": "T_NearFall4_Mirror.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 61,
+ "length": 1,
+ "skeleton": "SK_Male.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_NearFall4_Mirror_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_NearFall4_Mirror_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Windows",
+  "Count",
+  "Events",
+  "Flow"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9n1sze3tw",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.5,
+   "frame": 0,
+   "durationFrames": 30,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 30,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "continuation",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Settle",
+    "next": "",
+    "technique": "NearFall4",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "continuation",
+     "Closes": "Settle",
+     "Next": "",
+     "Technique": "NearFall4"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9n1szh3tx",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0,
+   "duration": 0.5,
+   "frame": 0,
+   "durationFrames": 30,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 30,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "continuation",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Settle",
+    "next": "",
+    "technique": "NearFall4",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "continuation",
+     "Closes": "Settle",
+     "Next": "",
+     "Technique": "NearFall4"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9n1szz3ty",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0,
+   "duration": 1,
+   "frame": 0,
+   "durationFrames": 60,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 60,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9n1t033tz",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 0,
+   "duration": 0.033333,
+   "frame": 0,
+   "durationFrames": 2,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 2,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "B",
+    "properties": {
+     "Count": "down",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9n1t093u1",
+   "name": "Heels",
+   "type": "notify",
+   "time": 0.133333,
+   "duration": 0,
+   "frame": 8,
+   "durationFrames": 0,
+   "sourceFrame": 8,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Heels",
+    "properties": {
+     "Label": "Heels"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1t0c3u2",
+   "name": "Bridge",
+   "type": "notify",
+   "time": 0.233333,
+   "duration": 0,
+   "frame": 14,
+   "durationFrames": 0,
+   "sourceFrame": 14,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Bridge",
+    "properties": {
+     "Label": "Bridge"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1t0f3u3",
+   "name": "Flattened",
+   "type": "notify",
+   "time": 0.366667,
+   "duration": 0,
+   "frame": 22,
+   "durationFrames": 0,
+   "sourceFrame": 22,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Flattened",
+    "properties": {
+     "Label": "Flattened"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1t063u0",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 0.483333,
+   "duration": 0.516667,
+   "frame": 29,
+   "durationFrames": 31,
+   "sourceFrame": 29,
+   "sourceDurationFrames": 31,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "B",
+    "properties": {
+     "Count": "down",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9n1t0i3u4",
+   "name": "Settle",
+   "type": "notify",
+   "time": 0.5,
+   "duration": 0,
+   "frame": 30,
+   "durationFrames": 0,
+   "sourceFrame": 30,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Settle",
+    "properties": {
+     "Label": "Settle"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1t0l3u5",
+   "name": "Outcome_Done",
+   "type": "notify",
+   "time": 0.9,
+   "duration": 0,
+   "frame": 54,
+   "durationFrames": 0,
+   "sourceFrame": 54,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Mirror images",
+    "entry": "Near Fall 4 Points (mirror image)",
+    "result": "Done",
+    "winner": "none",
+    "winnerRole": "none",
+    "next": "",
+    "endsOn": "NEARFALL",
+    "technique": "NearFall4",
+    "properties": {
+     "Series": "Mirror images",
+     "Entry": "Near Fall 4 Points (mirror image)",
+     "Result": "Done",
+     "Winner": "none",
+     "WinnerRole": "none",
+     "Next": "",
+     "EndsOn": "NEARFALL",
+     "Technique": "NearFall4",
+     "NotifyName": "Outcome_Done"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

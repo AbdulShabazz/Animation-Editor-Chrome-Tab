@@ -34,7 +34,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvdk4wn",
+   "id": "ntfmx9nwsrg10r",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -44,15 +44,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 40,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvdkawq",
+   "id": "ntfmx9nwsrn10u",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -62,19 +65,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 40,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "EscapeTiltPin"
+    "technique": "EscapeTiltPin",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "EscapeTiltPin"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvdlcws",
+   "id": "ntfmx9nwssh10w",
    "name": "NearFall_Criteria",
    "type": "state",
    "time": 0,
@@ -84,35 +94,45 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 7,
    "track": "Count",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
    "payload": {
     "count": "criteria",
-    "bottom": "A"
+    "bottom": "A",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "A",
+     "Scored": true
+    }
    },
    "char": null,
    "color": "#f0a030"
   },
   {
-   "id": "ntfmx7xvdlkwu",
+   "id": "ntfmx9nwssm10y",
    "name": "Shoulders_Down",
    "type": "state",
    "time": 0,
-   "duration": 0.016667,
+   "duration": 0.033333,
    "frame": 0,
-   "durationFrames": 1,
+   "durationFrames": 2,
    "sourceFrame": 0,
-   "sourceDurationFrames": 1,
+   "sourceDurationFrames": 2,
    "track": "Count",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
    "payload": {
     "count": "down",
-    "bottom": "A"
+    "bottom": "A",
+    "properties": {
+     "Count": "down",
+     "Bottom": "A",
+     "Scored": true
+    }
    },
    "char": null,
    "color": "#e05252"
   },
   {
-   "id": "ntfmx7xvdkcwr",
+   "id": "ntfmx9nwsrp10v",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.266667,
@@ -122,19 +142,26 @@
    "sourceFrame": 16,
    "sourceDurationFrames": 24,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "EscapeTiltPin"
+    "technique": "EscapeTiltPin",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "EscapeTiltPin"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvdlgwt",
+   "id": "ntfmx9nwssk10x",
    "name": "NearFall_Criteria",
    "type": "state",
    "time": 0.283333,
@@ -144,16 +171,21 @@
    "sourceFrame": 17,
    "sourceDurationFrames": 14,
    "track": "Count",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
    "payload": {
     "count": "criteria",
-    "bottom": "A"
+    "bottom": "A",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "A",
+     "Scored": true
+    }
    },
    "char": null,
    "color": "#f0a030"
   },
   {
-   "id": "ntfmx7xvdk6wo",
+   "id": "ntfmx9nwsri10s",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.666667,
@@ -163,15 +195,18 @@
    "sourceFrame": 40,
    "sourceDurationFrames": 112,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvdk8wp",
+   "id": "ntfmx9nwsrl10t",
    "name": "Branch",
    "type": "notify",
    "time": 0.666667,
@@ -181,16 +216,19 @@
    "sourceFrame": 40,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "EscapeTiltPin",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvdlowv",
+   "id": "ntfmx9nwssp10z",
    "name": "Break",
    "type": "notify",
    "time": 0.8,
@@ -200,15 +238,18 @@
    "sourceFrame": 48,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Break"
+    "label": "Break",
+    "properties": {
+     "Label": "Break"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvdlrww",
+   "id": "ntfmx9nwssr110",
    "name": "Post",
    "type": "notify",
    "time": 0.966667,
@@ -218,15 +259,18 @@
    "sourceFrame": 58,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Post"
+    "label": "Post",
+    "properties": {
+     "Label": "Post"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvdluwx",
+   "id": "ntfmx9nwsst111",
    "name": "Base",
    "type": "notify",
    "time": 1.433333,
@@ -236,15 +280,18 @@
    "sourceFrame": 86,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Base"
+    "label": "Base",
+    "properties": {
+     "Label": "Base"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvdlywy",
+   "id": "ntfmx9nwssv112",
    "name": "Escape",
    "type": "notify",
    "time": 1.9,
@@ -254,15 +301,18 @@
    "sourceFrame": 114,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Escape"
+    "label": "Escape",
+    "properties": {
+     "Label": "Escape"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvdm2wz",
+   "id": "ntfmx9nwssx113",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 2.433333,
@@ -272,7 +322,7 @@
    "sourceFrame": 146,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Left Tilt Series",
     "entry": "Escape Left Tilt Success",
@@ -281,7 +331,18 @@
     "winnerRole": "performer",
     "next": "Reversal Series",
     "endsOn": "TOP (A bottom)",
-    "technique": "EscapeTiltPin"
+    "technique": "EscapeTiltPin",
+    "properties": {
+     "Series": "Left Tilt Series",
+     "Entry": "Escape Left Tilt Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "Reversal Series",
+     "EndsOn": "TOP (A bottom)",
+     "Technique": "EscapeTiltPin",
+     "NotifyName": "Outcome_Success"
+    }
    },
    "char": null,
    "color": "#f59e0b"

@@ -7,6 +7,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { SA, SB, RA, RB, NA, NB } from '../../tools/poses_base.mjs';
 import { G, Oy, sched, beside } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const AFL = [-14, 14, 14], AFR = [-74, -20, 12];        // A: left foot up, right knee down
 const BFL = [12, -12, 14], BFR = [68, 26, 14];          // B: left leg captured, right leg back
@@ -20,7 +21,7 @@ const Bat = sched({ 13: { yaw: 180, base: [40, 4] }, 18: { yaw: 176, base: [34, 
   33: { yaw: 55, base: [20, 0] }, 38: { yaw: 18, base: [16, 0] }, 43: { yaw: 0, base: [14, 0] } });
 const Aat = (f, fw, l, rel) => { const b = Bat(f); return beside(b.base, b.yaw, fw, l, rel); };   // A placed in B's frame
 
-export default move({
+export default liftToes(move({
   id: 'RubberArm', name: 'Rubber arm (limp arm)', side: 'R', from: 'SINGLE', to: 'REAR', failTo: 'NEUTRAL', actor: 'A',
   setup: [
     [0, SA, SB],
@@ -71,4 +72,4 @@ export default move({
     [43, NA, NB, { ease: 'out' }],
   ],
   marks: { success: [[17, 'Arm out'], [32, 'Hands locked']], defense: [[16, 'Whizzer re-pummelled']] },
-});
+}));

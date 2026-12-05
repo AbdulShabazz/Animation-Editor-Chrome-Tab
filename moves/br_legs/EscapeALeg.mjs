@@ -11,6 +11,7 @@
 import { single, O, rot180 } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { V, LR_A, LR_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const keys = list => list.map(([f, u, r, opt]) => [f, u ? rot180(u) : null, r ? rot180(r) : null, ...(opt ? [opt] : [])]);
 
@@ -41,7 +42,7 @@ const R_SIDE = V(OA, { at: [-4, 18, 52], yaw: -12, pitch: 64, spine: 18, head: -
 // TOP turned for the clip, one object each so that the settle key and the last key are the same pose (a hold)
 const END_U = rot180(OB), END_R = rot180(OA);
 
-export default single({
+export default liftToes(single({
   id: 'EscapeALeg', name: 'Escape a leg', from: 'LEGS_RIDE (A bottom)', to: 'TOP (A bottom)', actor: 'A',
   keys: [
     ...keys([
@@ -64,4 +65,4 @@ export default single({
     [68, END_U, END_R, { ease: 'out' }],
   ],
   marks: [[14, 'Break', 'event'], [28, 'Knee under', 'event'], [38, 'Hook released', 'event'], [44, 'Base', 'event']],
-});
+}));

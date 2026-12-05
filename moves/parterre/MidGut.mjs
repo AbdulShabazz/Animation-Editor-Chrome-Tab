@@ -6,6 +6,7 @@
 // two-key reset after the lock is broken).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { GUT_A, GUT_B, LOCK_R, gutTurn, LEGS_BACK, LEGS_DRIVE } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const T = gutTurn();
 // setup: B answers the squeeze by flattening the chest, kicking the legs wide and posting the near hand
@@ -16,7 +17,7 @@ const B_ELBOW = D(T.set[1], { pel: [0, 0, 21], twist: 15, spine: -2, head: -10, 
 const B_DOWN = D(GUT_B, { base: [23, 3], pel: [0, 0, 14.5], twist: -10, spine: -14, head: -30, hyaw: -34,
   hR: [30, -26, 16], eR: [-0.7, -0.8, 0.7], hL: [70, 30, 8], fL: [-60, 54, 12], fR: [-72, -16, 12] });
 
-export default move({
+export default liftToes(move({
   id: 'MidGut', name: 'Mid gut wrench', side: 'R', from: 'GUT', to: 'GUT', failTo: 'GUT', actor: 'A',
   setup: [
     [0, GUT_A, GUT_B],
@@ -48,4 +49,4 @@ export default move({
     [38, GUT_A, GUT_B, { ease: 'out' }],
   ],
   marks: { success: [[16, 'Load'], [25, 'Exposure'], [37, 'Mat']], defense: [[15, 'Elbow in'], [21, 'Hips down'], [24, 'Lock broken']] },
-});
+}));

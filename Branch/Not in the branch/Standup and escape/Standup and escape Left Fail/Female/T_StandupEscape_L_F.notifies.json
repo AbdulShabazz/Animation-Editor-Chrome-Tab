@@ -29,11 +29,15 @@
   "Phases",
   "Windows",
   "Flow",
-  "Events"
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Events",
+  "Cues_Landing"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvwps2na",
+   "id": "ntfmx9nx9bt2vy",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +47,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 26,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvwpz2nd",
+   "id": "ntfmx9nx9c22w1",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +68,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 26,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "StandupEscape"
+    "technique": "StandupEscape",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "StandupEscape"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvwq12ne",
+   "id": "ntfmx9nx9c42w2",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -83,19 +97,26 @@
    "sourceFrame": 10,
    "sourceDurationFrames": 16,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "StandupEscape"
+    "technique": "StandupEscape",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "StandupEscape"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvwpu2nb",
+   "id": "ntfmx9nx9bv2vz",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.433333,
@@ -105,15 +126,18 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 58,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvwpx2nc",
+   "id": "ntfmx9nx9bz2w0",
    "name": "Branch",
    "type": "notify",
    "time": 0.433333,
@@ -123,16 +147,82 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "StandupEscape",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvwq32nf",
+   "id": "ntfmx9nx9cn2w3",
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0.65,
+   "duration": 0.383333,
+   "frame": 39,
+   "durationFrames": 23,
+   "sourceFrame": 39,
+   "sourceDurationFrames": 23,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.Standing",
+    "properties": {
+     "TagName": "Throw.Start.Standing"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx9cp2w4",
+   "name": "Throw.Lift.Full",
+   "type": "state",
+   "time": 0.65,
+   "duration": 0.316667,
+   "frame": 39,
+   "durationFrames": 19,
+   "sourceFrame": 39,
+   "sourceDurationFrames": 19,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.Full",
+    "properties": {
+     "TagName": "Throw.Lift.Full"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx9cr2w5",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.65,
+   "duration": 0.383333,
+   "frame": 39,
+   "durationFrames": 23,
+   "sourceFrame": 39,
+   "sourceDurationFrames": 23,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx9cv2w7",
    "name": "Lift",
    "type": "notify",
    "time": 0.8,
@@ -142,15 +232,39 @@
    "sourceFrame": 48,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Lift"
+    "label": "Lift",
+    "properties": {
+     "Label": "Lift"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvwq52ng",
+   "id": "ntfmx9nx9ct2w6",
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 1.033333,
+   "duration": 0.366667,
+   "frame": 62,
+   "durationFrames": 22,
+   "sourceFrame": 62,
+   "sourceDurationFrames": 22,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Prone",
+    "properties": {
+     "TagName": "Landing.Prone"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx9cy2w8",
    "name": "ReturnToTheMat",
    "type": "notify",
    "time": 1.033333,
@@ -160,15 +274,18 @@
    "sourceFrame": 62,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Return to the mat"
+    "label": "Return to the mat",
+    "properties": {
+     "Label": "Return to the mat"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvwq72nh",
+   "id": "ntfmx9nx9d02w9",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.3,
@@ -178,7 +295,7 @@
    "sourceFrame": 78,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Not in the branch",
     "entry": "Standup and escape Left Fail",
@@ -187,7 +304,18 @@
     "winnerRole": "opponent",
     "next": "",
     "endsOn": "TOP (A bottom)",
-    "technique": "StandupEscape"
+    "technique": "StandupEscape",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Standup and escape Left Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "TOP (A bottom)",
+     "Technique": "StandupEscape",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

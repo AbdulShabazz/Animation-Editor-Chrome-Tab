@@ -16,14 +16,19 @@ tabs and an automation API. Version 1.2 adds the following:
 - an FBX round trip that restores the editor data exactly;
 - a mat check in the validation, and one-click fixes of the validation report (Push apart, Lift) as tracks;
 - foot lock, which finds planted feet (and, on request, knees and hands) and pins them to the mat;
-- a floor anchor that moves and turns a wrestler on the mat (an editing aid that is never exported);
-- a chain drawer above the timeline that previews animations of the clip list one after another;
+- a floor anchor that moves and turns a wrestler on the mat (an editing aid that is never exported); a pin it releases
+  takes its new place only on the frames on which the drag moved the wrestler;
+- a chain drawer above the timeline that previews animations of the clip list one after another; its cards are stored
+  in the project and every change of them is one undo step;
 - a Script panel (key S): the clip as a Motion Script that is edited with completions and parameter hints and applied to
   the timeline as you type, with an exact round trip and kinematic checks (see
-  [Motion Script](#motion-script-the-script-panel-key-s));
+  [Motion Script](#motion-script-the-script-panel-key-s)); tracks and driver groups are statements, `stepTo` and the
+  movements come back as calls, comments and layout survive a change made elsewhere, and Ctrl+Z in the panel follows
+  the editor's history;
 - every joint of both wrestlers selectable (spine bones, neck, clavicles, shoulders, elbows, hips, knees, toes) and moved
   with a translate, rotate or combined gizmo that observes IK, FK and contacts, switched by two toggles in the lower-left
-  corner of the viewport (see [Joints and the transform gizmo](#joints-and-the-transform-gizmo)).
+  corner of the viewport; the Foot turns about three axes (see [Joints and the transform gizmo](#joints-and-the-transform-gizmo));
+- Quick Load of a project file at the rig scale of the character it names (see [Opening the editor](#opening-the-editor)).
 
 This folder also holds everything exported from and for the Unreal project `NCWChampionships`, including the
 wrestling animation set made with the editor (see [The branch library](#the-branch-library) and
@@ -50,7 +55,7 @@ language in `tools/MSCRIPT.md`, examples in `mscript_examples/`), the rig descri
 ## Opening the editor
 
 Double-click `MotionEditor.html`. The page runs from `file://` and needs no server and no installation. Keep the
-`editor/` folder next to it, because the page loads twenty-three script files from there. To get one self-contained
+`editor/` folder next to it, because the page loads twenty-five script files from there. To get one self-contained
 file, run `node editor-src/build.mjs --single`, which also writes `MotionEditor.single.html`.
 
 The editor is developed and tested in Chromium browsers. The headless suites drive Chrome; `tools/cdp.mjs` accepts
@@ -86,6 +91,23 @@ that wrestler, and so do Quick Load (the play button of the row or **+ Quick Loa
 a file of a connected folder, whichever wrestler is selected. The chain drawer reads its cards by the same rule. Any
 other file is read for the selected wrestler. A Motion Editor JSON (`.motion.json`) holds both wrestlers and replaces
 both. Each Quick Load is one undo step.
+
+**The rig scale of a project file.** Quick Load, **Open Copy**, **Insert** and the chain drawer convert the distances of
+a clip from the scale of the rig it was made on to the scale of the rig of the timeline (the rig scale is the height of
+the character over 170.8 cm: SK_Male 0.991, SK_Female 0.929, the mannequin 1). A clip saved with **Save timeline as
+clip** states its scale. A project file (`.motion.json`) states none, but names the model of each wrestler
+(`chars[i].model`: `"builtin"` or `{ "asset": "SK_Male.fbx" }`), and each wrestler is read at the scale of that model:
+
+| The model a wrestler of the file names | Read at |
+| --- | --- |
+| `"builtin"` (or no model) | 1, the mannequin |
+| A character loaded for a wrestler of the timeline | The scale of that rig, so a library project of SK_Male quick-loaded onto SK_Male keeps its distances exactly, as **Open** shows it (A at root.pos z -70) |
+| A character loaded before in this browser | The scale it had then (kept in localStorage `motion-editor.rigscales.v1`): a project of SK_Female quick-loaded onto SK_Male grows by 0.991 / 0.929 |
+| Any other character | 1, as before |
+
+A file that has the field `scale` keeps it. Until 2026-12-04 every project file was read at the scale of the
+mannequin, so a library project quick-loaded onto SK_Male stood about 0.6 cm closer to the centre (A at z -69.4). The
+project files themselves are unchanged; **Open** never scales.
 
 When a clip of one wrestler goes to the other wrestler (for example an FBX of B renamed without `_B`, read with A
 selected), it is turned into the place of the wrestler that receives it, so the two wrestlers never stand inside each
@@ -144,7 +166,8 @@ space of the drawer (it gets smaller), so the drawer covers neither the viewport
   appends a card and opens the drawer. One entry can give several cards.
 - **Cards.** Each card shows its number, name and length (a file of a connected folder shows its type until it has been
   read; with **Seam hints** on it is read in the background) and a × button. Drag a card to move it. **Clear** removes every card. A row of the clip list that has cards
-  shows their numbers on its corner.
+  shows their numbers on its corner. A card whose folder is not connected is greyed and reads **missing** (see
+  *Folder files* below).
 - **Pairs.** A card of one wrestler (an FBX imported for A or for B) acts as its Quick Load acts: it replaces that
   wrestler, and the other wrestler plays what the timeline holds. The A entry and the B entry of one clip on adjacent
   cards form one step and are shown as one card, marked **A + B**.
@@ -159,12 +182,57 @@ space of the drawer (it gets smaller), so the drawer covers neither the viewport
   list as an imported entry, which is kept after a reload like the other imported entries, so it can be quick-loaded
   and saved (**Save timeline as clip** or **Save**). A card of a folder file returns with the animation read from the
   file, so it no longer needs the folder. If the entry the card came from is still listed, nothing is added: that
-  entry is selected and a message says so. The card stays in the drawer.
+  entry is selected and a message says so. The card stays in the drawer. It belongs to the new entry and holds the
+  data of that entry from now on, so the card of a folder file no longer needs the folder either.
 
 Cards and entries are independent. Each card keeps its own copy of what it plays, taken when it is added: the clip
-data, or for a file of a connected folder its file handle. The × of a card removes only the card. The × of an entry
-(a saved clip, an imported file, a folder file, a hidden preset) leaves its cards in the drawer, and they still play.
-The cards belong to the tab and are not stored; a reload empties the drawer.
+data, or for a file of a connected folder what identifies the file (the name of the folder, the file name and the
+wrestler it is read for). The × of a card removes only the card. The × of an entry (a saved clip, an imported file, a
+folder file, a hidden preset) leaves its cards in the drawer, and they still play.
+
+**The cards are stored in the project**, as its top-level field `chain`. A project without cards has no such field,
+so its file is what it was before.
+
+```json
+"chain": {
+  "cards": [
+    { "name": "Sprawl", "kind": "preset", "clip": "9c41d2a07be35f18" },
+    { "name": "T_X_A", "kind": "folder", "file": "T_X_A.fbx", "folder": "Male", "wrestler": "A" }
+  ],
+  "clips": { "9c41d2a07be35f18": { "name": "Sprawl", "fps": 60, "length": 168, "chars": ["…"] } }
+}
+```
+
+- **What keeps them.** The cards survive a reload (the autosave of the tab), **Save** and **Open**, a dropped project
+  file, `api.setProject` and `api.project()`, the recovery snapshots and **Clone to new tab**, and they play
+  afterwards. After a reload the drawer starts collapsed; its handle shows the number of cards. The rows of the clip
+  list show the card numbers again: a card finds its entry by its data (or by its file).
+- **Clip data and its size.** Every distinct clip is stored once, under a hash of its JSON text (16 hex digits), and
+  the cards refer to it, so several cards of one entry share one clip. A clip is about 10 to 20 KB of JSON (a preset,
+  an FBX of the library, a fitted Unreal FBX). That size is part of the project wherever the project goes: the saved
+  file, the autosave, every recovery snapshot (compressed) and every undo step in memory (the stored history keeps
+  differences only). Twenty distinct clips add about 0.4 MB to each of these and about 3 ms to every edit.
+- **Folder files.** A card of a file of a connected folder stores no clip data (a file handle cannot be written into a
+  project file). After a reload, or in a project that is opened, its file is looked for in the connected folder of
+  that name. Until it is found the card is **missing**: greyed, with a tooltip that names the file and the folder to
+  connect, counted on the handle ("2 missing") and skipped by the preview with the message of a file that cannot be
+  read. Connect the folder again (the folder button, or **Reconnect** in the Animations panel) and the card plays
+  again. A folder is known by its name only.
+- **Undo.** Adding a card (a drop, Ctrl+click), moving it, removing it (×, the context menu), **Clear** and **Return to
+  Quick Load** are each one undo step, named **Chain: add card**, **Chain: move card**, **Chain: remove card**,
+  **Chain: clear** and **Chain: return to Quick Load**. Ctrl+Z and Ctrl+Y, the History list (which shows for example
+  "chain cards 2 → 3") and `api.undo()` take a step back and bring it back exactly. The steps go through the editor's
+  commit, so the autosave and the persistent history carry them. Like every edit, a change of the cards ends a draft
+  and makes a bake stale.
+- **Loading.** Quick Load, Open Copy and Insert change the timeline and leave the cards, so a chain can be built across
+  Quick Loads. A project that is opened (**Open**, a dropped project file, Quick Load of a **project** entry) brings
+  its own cards, which replace the cards of the drawer (a message says so, and undo brings them back); when it has
+  none, the cards of the drawer stay and become part of it. **New**, the restore of a
+  snapshot, undo, redo and `api.setProject` show exactly the cards of the project they bring (none after **New**).
+  Mirror and a timing change leave the cards as they are.
+- **Exports.** The FBX files (with their editor data), the GLB files, the baked JSON, the metadata, the CSV and the
+  notifies sidecar hold nothing of the cards. Only the project does: the file of **Save**, the project file of a
+  bundle, and `api.exportClip().project` (which has the field `chain` only when there are cards).
 
 How a card plays:
 
@@ -240,6 +308,7 @@ removes it.
 | | `motion-editor.ui.v1` | Interface settings. |
 | | `motion-editor.clips.v1`, `motion-editor.poses.v1` | The user clip library and the user pose library. |
 | | `motion-editor.clips.hidden.v1` | The built-in presets hidden in the clip list. |
+| | `motion-editor.rigscales.v1` | The rig scale of every character loaded in this browser, by file name, for the Quick Load of project files ([Opening the editor](#opening-the-editor)). |
 | | `motion-editor.chain.drawer.v1` | The open height of the chain drawer. |
 | | `motion-editor.chain.hints.v1` | The **Seam hints** switch of the chain drawer. |
 | | `motion-editor.clipboard.v1` | The shared clipboard: keys, markers, contacts and notifies. |
@@ -289,7 +358,8 @@ holds the Web Lock `motion-editor.tab.<id>`.
 | `editor/ext/fbx-roundtrip.js` | source | Bone translation curves, the editor data block in the FBX, exact restore and the residual fit; a clip of one wrestler read for the other wrestler is turned into its place. |
 | `editor/ext/mscript-core.js` | source | Motion Script: the schema of the language, the parser, compiler and decompiler, the kinematic checks and the completion, hint and tooltip queries (global `MScript`; `tools/mscript.mjs` loads the same file in Node). |
 | `editor/ext/mscript-poses.js` | generated | The named positions for `pose(NAME)` (`node tools/mscript.mjs poses`). |
-| `editor/ext/mscript.js` | source | The Script panel: the code editor, live decompile, apply as undo steps, the marks of errors, warnings and validation problems. |
+| `editor/ext/mscript-merge.js` | source | Motion Script: a change of the clip made elsewhere merged into the text of the panel, so its comments and layout stay (global `MScriptMerge`; also `node tools/mscript.mjs decompile --keep`). |
+| `editor/ext/mscript.js` | source | The Script panel: the code editor, live decompile, apply as undo steps, the marks of errors, warnings and validation problems, and its undo and redo in line with the history of the editor. |
 | `editor/ext/timing.js` | source | Clip timing: the timing control and panel, the rescale and retime of every time-bearing item, the export line of Bake & Export, exact FBX key times and the metadata duration. |
 | `editor/ext/jointgizmo.js` | source | Joints and the transform gizmo (global `MotionEditorJoints`): a handle on every joint, the joints in the SCENE tree, the IK/FK rules of a joint drag, the Translate / Rotate toggles and the combined gizmo, W / E and Shift+W / Shift+E. |
 | `editor/boot.js` | source | Calls `MotionEditor.start()`. |
@@ -970,11 +1040,63 @@ knees, elbows) and grips on the opponent. During a drag they are in one of two s
   from the facing. The rim of the anchor and the label turn red, each pinned limb shows a red ring and each mat pin a grey ring
   where it was, and a message gives the reason. On release every pin is stored where it is then: a mat pin at its
   new place on the mat (same height, turned with the wrestler), a grip with a new offset on the same bone of the
-  opponent. The opponent does not move.
+  opponent. The opponent does not move. For which frames a pin is stored there is described below.
 
 All pins are released together, so the result is either the planted limbs with the body moved over them, or the
-unchanged pose at another place; never a pose with one foot left behind. A pin has one place for its whole
-interval, so a pin stored at a new place is there on all its frames.
+unchanged pose at another place; never a pose with one foot left behind.
+
+**Where a released pin is stored.** A contact has one place for its whole interval, but a drag moves the wrestler
+only on the frames that its write to Root Travel reaches. A released pin therefore takes the new place on the frames
+on which the wrestler moved and keeps its old place on the others. On release the editor compares Root Travel before
+and after the write on every frame, as the solver gets it (base layer, tracks, drivers); a frame counts as moved when
+the position or the yaw changed by more than 0.001 cm or degrees.
+
+| What the drag wrote | Frames on which the wrestler moved | A released pin |
+| --- | --- | --- |
+| The rest value (Root Travel has no keys), or the only key of Root Travel | All | Takes the new place for its whole interval and stays one contact. |
+| A key on the playhead, with a key before it | From the frame after that key on | Is split at the playhead. The earlier part is the contact itself (id, name, settings, start, blend-in) with the old place, and ends on the frame before the playhead (a knee or elbow pin earlier, see below). The later part is a new contact (a new id from the id function of the core, the same name and settings) with the new place, or for a grip the new offset, from the playhead to the old end with the old blend-out. |
+| A key on the playhead, with a key after it | Up to the frame before that key | The part at the new place ends on the frame before that key, and a new contact (a new id) holds the old place from the key to the old end, with the old blend-out. |
+
+With keys on both sides of the playhead a pin has three parts; with keys after it only, the contact itself takes the
+new place from its start and one new contact holds the old place from the next key on. The parts follow each other in
+the contact list, in the order of time, where the contact was; the order towards every
+other contact is kept. The part at the new place ends at the next key because from that key on Root Travel puts the
+wrestler where it was, and there the old place is the one the limb can hold: a part that ran to the old end would show
+on those frames the problem that the split removes before the playhead. A drag on that key later moves the third part
+in the same way. Without a key after the playhead the wrestler stays where the drag put it, and the part at the new
+place runs to the old end.
+
+Between an unmoved frame and the playhead Root Travel leads from the old place to the new one, and the limb travels
+with the body instead of jumping:
+
+- **Hands and feet (mat pins and grips).** The earlier part holds up to the frame before the playhead, and the later
+  part has a blend-in that reaches back to the last unmoved frame (20 frames when the key before the playhead is 20
+  frames back, none when it is on the frame before). The solver applies the contacts of a limb in list order, each as
+  a blend towards its place by its weight, so on these frames the limb glides in a straight line from the old place to
+  the new one and is exactly there on the playhead. A third part blends in over the frames after the playhead in the
+  same way.
+- **Knees and elbows.** The solver takes the last contact of the list for a knee or an elbow, so two parts must not
+  act on one frame. The earlier part ends on the last unmoved frame and fades out with the blend-out of the contact,
+  and the later part fades in over as many frames (each over at most half of the way). Between them the joint is free.
+
+A playhead on the first frame of the interval, or before it in the blend-in, leaves no earlier part. On the last frame
+the part at the new place is that one frame, with the old blend-out. A pin that only blends in or out on the playhead
+is handled as if the playhead were on its first or last frame. When the wrestler did not move on that frame, such a
+pin keeps its place and is not re-pinned; its blend is shortened so that it ends (or begins) on the playhead, where the
+limb is then where the drag put it, and the label says "they keep their place". A contact that follows a split pin in
+this way does the work of its third part. This happens in a second drag inside the blend of an earlier split, where
+the limb stands between the places of two pins: the pin that holds there is then stored where the limb was, moved, so
+the pose on the playhead is again the one that the drag showed. With an active track that targets Root Travel the
+frames are read from the composite. Body Follow smoothing or lag reads Root Travel of the neighbouring frames, so the
+body leans towards the new key a few frames before the first moved frame; the pinned limbs stay where the contacts
+hold them.
+
+**Shift** stores every released pin for its whole interval instead, as one contact, whatever the drag wrote. The label
+under the anchor shows the choice during the drag: "2 pins released: they snap here on release, from frame 60 · Shift:
+all their frames", and with Shift down "..., on all their frames". The Shift key on release decides. The message on
+release says what was done, for example "Wrestler A: 2 contact pins re-pinned from frame 60 (Left foot pin 60–240,
+Right foot pin 60–240). The old places hold up to frame 40." The split is part of the undo step of the drag, and Esc
+or any other interruption leaves the contacts as they were.
 
 **Whole clip (Alt).** Alt at the press moves every key and the rest value of Root Travel of the wrestler (base
 layer and tracks; the keys of an additive track are differences, which are only turned) and every mat pin of the wrestler through the same move, on every
@@ -985,9 +1107,10 @@ drag.
 **Not exported.** The anchor is an editing aid like a gizmo. It is drawn in a group of its own in the viewport (not
 in a character), it adds no bone, node, mesh, primitive or field, and contact sheets do not show it. A saved project,
 the autosave, the FBX (with its editor block), the GLB, the metadata, `contacts.csv`, the notifies sidecar, the baked
-JSON, the bundle ZIP and `api.exportClip` hold only what the drag wrote: the Root Travel keys or rest values and the
-new places of the re-pinned contacts. `checks_anchor` compares every one of them with the same motion made without
-the anchor.
+JSON, the bundle ZIP and `api.exportClip` hold only what the drag wrote: the Root Travel keys or rest values, the
+new places of the re-pinned contacts and, where a pin was split, its parts, which are ordinary contacts (the shortened
+contact and one or two new ones with the fields of the first). `checks_anchor` compares every one of them with the
+same motion made without the anchor: Root Travel written by the root control, and the contacts set as data.
 
 Automation: `api.anchor` (see [Automation API](#automation-api)).
 
@@ -1145,10 +1268,11 @@ message. Automation: `api.pushApart(rangeIndex, { mover, channel, dryRun })` and
 
 A Motion Script is the clip as readable text: one time block per key frame (`delay(<ms>)`), simultaneous moves joined by
 `+`, values in each wrestler's own frame (forward, left, up in cm; angles in degrees), grips as `snapTo` / `release`,
-markers as `mark('Bridge')`, a key that equals a game position as `pose(NEARFALL)`, and a closing `extras({...})` with the
-data the statements do not show. Compiling the decompiled script gives back the same project, exactly. The language, its
-frames of reference, the standard movements and the round-trip guarantee are described in
-[`tools/MSCRIPT.md`](tools/MSCRIPT.md), which is generated from the schema of the language.
+markers as `mark('Bridge')`, a key that equals a game position as `pose(NEARFALL)`, tracks and driver groups as
+`A.track('Lift the hips')...` and `A.driver('Twist')...`, and a closing `extras({...})` with the data the statements do not
+show (the ids, by name, and the solved grip offsets). Compiling the decompiled script gives back the same project, exactly.
+The language, its frames of reference, the standard movements, tracks and driver groups, the ids and the round-trip
+guarantee are described in [`tools/MSCRIPT.md`](tools/MSCRIPT.md), which is generated from the schema of the language.
 
 ```js
 A.hand_r.snapTo(B.elbow_r)
@@ -1156,18 +1280,49 @@ A.hand_r.push(-12, -8, 8, { ease: 'inOut', ms: 800 }) + A.pelvis.push(0, -0.08, 
 delay(500)
 B.elbow_l.impulse(10, 9.5, -7.8, { settle: 300 })
 A.stance('mid') ; A.circle(30) ; A.duck(16) ; A.penetrationStep() + B.sprawl()
+A.track('Lift the hips', { mode: 'additive', weight: 80 }) ; A.track('Lift the hips').pelvis.to(0, 0, 4.5, { ease: 'inOut' })
+A.driver('Twist').rotator('Twist', { bone: 'pelvis', range: [-60, 60] })
+A.driver('Twist').assign('Twist', 'torso.rot', 'yaw', { scale: 0.6 }) ; A.driver('Twist').key('Twist', 40)
 ```
 
 **The panel.** **S** (or the **Script** button of the viewport bar) docks the panel at the right edge of the viewport
 column; the viewport gives up its width (drag the panel's left edge to resize it). It is a panel rather than a tenth tab,
 so the tabs and their digit keys stay as they are.
 
-- It shows the clip decompiled and writes it anew after every change made elsewhere (keys, undo and redo, Quick Load,
-  timing), keeping the scroll position and the caret line. **Absolute** / **Relative** switches between `to()` and
-  `push()`.
+- It shows the clip as a script and follows every change made elsewhere (keys, markers, undo and redo, Quick Load,
+  timing). The change is merged into the text that is there (`editor/ext/mscript-merge.js`): your comments, empty lines,
+  the order of the statements, `defaults({ ... })`, movement calls and the layout stay, and only the statements of the
+  change are rewritten. A term that changed is replaced in place, a new term joins the statement of its neighbours, a new
+  statement goes after the one before it, and a new time block between its neighbours. The comments the decompiler wrote
+  itself (the block headers, the first lines) follow the new values. The caret and the scroll position stay.
+  **Absolute** / **Relative** rewrites the statements (`to()` ↔ `push()`) the same way and keeps the rest.
+- The merged text is checked every time: it must compile, and to the project exactly (`MScript.canon`). When it does
+  not, because the text says the changed part in its own words (a movement call, a move with `{ ms }`, a `push()` in the
+  absolute script), the time blocks of the changed frames are written anew and the status line says "blocks rewritten";
+  when that does not pass either, the whole script is written anew and the comment lines at its top are kept. A clip of
+  another name (Quick Load, Open) is always written anew. A comment behind a statement goes with the statement when the
+  change deletes it; a change of data that only `extras(...)` shows (solved offsets, ids, the chain cards) rewrites
+  `extras(...)` and leaves every line above it alone.
+- Every state of the project keeps the text it had. Undo, redo and a click on a step of the History panel, from
+  anywhere in the editor, show that text to the character. The texts are held in memory (the last 240 states, found by
+  the canonical form of the project); nothing is written into the project, the library or an export, so a reload or
+  another tab starts from the decompiled clip. To keep a commented script, save it as a file:
+  `node tools/mscript.mjs decompile <clip>.motion.json --keep <old>.ms [--out <new>.ms]` merges a clip into a script
+  file by the same rules and says how much of the file it kept.
 - Typing recompiles 300 ms after the last key (Ctrl+Enter at once). A script without errors is applied as one undo step
   "Script" per burst of typing; while the script has an error the project is left as it is. New grips and mat pins are
-  captured from the solved pose; the others keep their solved offsets.
+  captured from the solved pose, and their solved offsets are added to `extras(...)`; the others keep their solved
+  offsets. An edit of comments or layout alone changes nothing in the project and adds no undo step. The completion
+  list stays closed inside a comment.
+- **Undo in the panel** (Ctrl+Z; Ctrl+Y or Ctrl+Shift+Z) is one line of steps with the editor's history, in this order:
+  (1) typing that is not applied yet (the script has an error, or the 300 ms have not passed) is taken back first, as a
+  whole, to the last applied text, and the project is not touched; (2) then the edits of comments and layout made on this
+  state of the project, one burst of typing at a time; (3) then the editor's steps, exactly as the arrows of the top bar
+  take them, each with the text it had. Redo mirrors it, and brings back typing that step (1) took away as long as
+  nothing was typed since. The caret returns to where the typing began (undo) or ended (redo). An undo made elsewhere
+  shows the newest text of the state it reaches, so no edit of a comment is lost by it. Typing that is not applied yet
+  stays in place when a change made elsewhere is merged around it; it is dropped when that change touches the same
+  place or when undo, redo or Quick Load replace the text.
 - The block at the playhead is highlighted; a click on a line number moves the playhead to that line's time.
 - Completion lists, parameter hints (the current parameter in bold, with its unit, standard value and description) and
   tooltips come from the schema; see [Keyboard](#keyboard) for the keys.
@@ -1180,21 +1335,123 @@ so the tabs and their digit keys stay as they are.
 pin), `snapTo` (200 ms blend) and `release` (100 ms), and the movements `dashTo`, `hopTo`, `duck`, `face`, `retreat`,
 `sidestep` / `shuffle`, `circle`, `stance`, `penetrationStep`, `sprawl`, `standUp` and `lunge` compile into ordinary keys and
 mat pins; their standard durations and sizes are part of the schema and change with `defaults({ ... })` or per call.
+The decompiler writes `stepTo` and the movements back as calls: it takes a candidate from the pattern of keys and mat
+pins (the pins named `Step: ...`, the key frames of the pelvis), compiles it in the state the script has at that point
+and keeps it only when the call gives exactly the keys and pins of the clip; anything else stays plain keys
+(`--no-calls`: all of it). `defaults()` comes back for a value that several calls share, otherwise each call names its
+own options; the body measures the calls were checked with are written into `extras.rigs`, and `compile` uses them.
 
 **Command line and tests.**
 
 ```
-node tools/mscript.mjs decompile <clip>.motion.json [--relative] [--out <file>.ms]
+node tools/mscript.mjs decompile <clip>.motion.json [--relative] [--no-calls] [--out <file>.ms]
 node tools/mscript.mjs compile <script>.ms [--out <file>.motion.json] [--check]
 node tools/mscript.mjs roundtrip <clip>.motion.json [...]
 node tools/mscript.mjs poses | docs        rewrite editor/ext/mscript-poses.js | tools/MSCRIPT.md
 node tools/tests/mscript_roundtrip.mjs [--all] [--no-editor]
 ```
 
-On 2026-12-01 all 1,627 projects of `Branch/` decompile and compile back to the identical project, in the absolute and the
+On 2026-12-04 all 1,765 projects of `Branch/` decompile and compile back to the identical project, in the absolute and the
 relative view (`mscript_roundtrip.mjs --all`); the solved poses of a sample of 10 are equal to 0.000 cm in the editor.
+Three things hold besides:
+
+- Tracks and driver groups are statements (a track's settings and keys, a group's primitives, assignments, script and
+  keys), so they are edited in the script like the base keys; `extras` keeps as data only a track or group that no
+  statement can write.
+- No id depends on the position of a statement. A marker, notify, track, group or primitive takes the id written on its
+  statement (`{ id }`, which the decompiler writes only where two of them have one name), else the id that `extras.ids`
+  keeps under its name, else an id made from its name; a contact takes its entry of `extras.contacts` by signature. Deleting,
+  inserting or moving a statement therefore changes no other id. Of two statements with one name and no `id`, the first in
+  the script keeps the stored id.
+- A script written by mscript 1.0 (ids listed by position, tracks and drivers as data in `extras`) compiles to the same
+  project as before.
+
 Examples are in `tools/mscript_examples/` (the first proposal in its own words, the same in the language's form, the
-movements, steps and pins).
+movements, steps and pins, tracks and driver groups, a library clip decompiled in both views, and in `legacy/` a script in
+the form of 1.0 with the project it stands for).
+
+**Kinematic limits.** The kinematic findings compare the targets the solver follows (hands, feet, pelvis, root) with
+human limits: the speed from one frame to the next and the acceleration over 50 ms, in the wrestler's own frame (the
+world, as long as the root is static, which it is in the whole library). Frames on which a grip or a mat pin holds the
+part are left out. The limits depend on the kind of clip:
+
+| Kind | Clips | Speed of the hand, foot, pelvis, root | Acceleration of the hand, foot, pelvis, root |
+| --- | --- | --- | --- |
+| `general` | Ordinary wrestling, standing and on the mat: ties, hand fighting, steps, rides, turns, escapes, holds. | 10, 10, 4, 4 m/s | 150, 150, 60, 60 m/s² |
+| `throw` | A wrestler is thrown, lifted and returned, taken down, or drops to the mat (a shot, a sprawl, a sit-out). | 15, 15, 7, 7 m/s | 300, 300, 150, 150 m/s² |
+
+The kind is, in this order: the option `kind` of `MScript.plausibility(project, map, { kind: 'throw' })`; the script's
+statement `limits('throw')` or `limits('general')`, which the project keeps as its field `limits` and the decompiler
+writes back; else it follows from the motion: `throw` when a pelvis target comes down by 25 % of the rest pelvis height
+or more during the clip (23 cm male, 22 cm female), else `general`. The Script panel needs no setting for it. Each
+finding names its limit and the kind, for example `B.pelvis moves at 8.1 m/s around frame 51, above the pelvis speed
+limit of 7.0 m/s (throw limits: B's hips come down 83 cm).`
+
+Measured on 2026-12-04 against the 1,765 projects of `Branch/` (883 male, 882 female; 1,168 `general`, 597 `throw`) with
+`node tools/mscript_limits.mjs`; the columns p95, p99 and max are those of the largest value of each clip:
+
+| Speed, m/s | Part | Projects | p95 | p99 | max | Old limit | Flagged before | New limit | Flagged now |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `general` | hand | 1168 | 7.0 | 12.2 | 14.3 | 6.0 | 118 (10.1 %) | 10.0 | 30 (2.6 %) |
+| `general` | foot | 1168 | 9.2 | 10.6 | 14.7 | 5.0 | 318 (27.2 %) | 10.0 | 18 (1.5 %) |
+| `general` | pelvis | 1168 | 3.1 | 3.5 | 4.2 | 3.0 | 65 (5.6 %) | 4.0 | 2 (0.2 %) |
+| `general` | root | 124 | 0.0 | 0.0 | 0.0 | 3.0 | 0 (0.0 %) | 4.0 | 0 (0.0 %) |
+| `throw` | hand | 597 | 14.6 | 19.8 | 21.0 | 6.0 | 251 (42.0 %) | 15.0 | 24 (4.0 %) |
+| `throw` | foot | 597 | 16.5 | 18.9 | 25.8 | 5.0 | 406 (68.0 %) | 15.0 | 45 (7.5 %) |
+| `throw` | pelvis | 597 | 8.2 | 11.5 | 12.6 | 3.0 | 320 (53.6 %) | 7.0 | 46 (7.7 %) |
+| `throw` | root | 43 | 0.0 | 0.2 | 0.2 | 3.0 | 0 (0.0 %) | 7.0 | 0 (0.0 %) |
+
+| Acceleration, m/s² | Part | Projects | p95 | p99 | max | Old limit | Flagged before | New limit | Flagged now |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `general` | hand | 1168 | 98 | 173 | 195 | 150 | 259 (22.2 %) | 150 | 18 (1.5 %) |
+| `general` | foot | 1168 | 135 | 190 | 254 | 150 | 358 (30.7 %) | 150 | 34 (2.9 %) |
+| `general` | pelvis | 1168 | 46 | 66 | 96 | 60 | 327 (28.0 %) | 60 | 20 (1.7 %) |
+| `general` | root | 124 | 0 | 0 | 0 | 60 | 0 (0.0 %) | 60 | 0 (0.0 %) |
+| `throw` | hand | 597 | 235 | 341 | 369 | 150 | 311 (52.1 %) | 300 | 20 (3.4 %) |
+| `throw` | foot | 597 | 254 | 312 | 599 | 150 | 428 (71.7 %) | 300 | 6 (1.0 %) |
+| `throw` | pelvis | 597 | 131 | 175 | 225 | 60 | 453 (75.9 %) | 150 | 28 (4.7 %) |
+| `throw` | root | 43 | 0 | 0 | 0 | 60 | 0 (0.0 %) | 150 | 0 (0.0 %) |
+
+The acceleration columns p95, p99 and max are over 50 ms; "Flagged before" counts the acceleration from one frame to
+the next, the measure until then, whose p95 is 239 / 310 / 113 m/s² (`general`: hand / foot / pelvis) and
+635 / 543 / 264 m/s² (`throw`).
+
+| Projects above a limit | Projects | Before: speed | Before: acceleration | Before: either | Now: speed | Now: acceleration | Now: either |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `general` | 1168 | 410 (35.1 %) | 534 (45.7 %) | 597 (51.1 %) | 44 (3.8 %) | 60 (5.1 %) | 80 (6.8 %) |
+| `throw` | 597 | 459 (76.9 %) | 497 (83.2 %) | 505 (84.6 %) | 83 (13.9 %) | 48 (8.0 %) | 83 (13.9 %) |
+| all | 1765 | 869 (49.2 %) | 1031 (58.4 %) | 1102 (62.4 %) | 127 (7.2 %) | 108 (6.1 %) | 163 (9.2 %) |
+
+- **Before:** one set for every clip (hand 6, foot 5, pelvis and root 3 m/s; 150 and 60 m/s² from one frame to the
+  next) flagged 62.4 % of the library, and 2.4 % of the game's own clips (`Game originals`, none now).
+- **The values are human figures**, each checked to lie at or above the 90th percentile of its kind. `general`: a hand
+  as fast as a punch and a foot as fast as a sprinter's (10 m/s), hips as fast as a hard shot (4 m/s), the acceleration
+  of a punch (150 m/s²) and of a sprint start (60 m/s²). `throw`: the whipping limbs of a thrown body (15 m/s), hips
+  that fall from a lift with the thrower's drive (7 m/s; a free fall from 1.5 m reaches 5.4 m/s), and a stop on the mat
+  within the 50 ms (300 and 150 m/s²).
+- **The measure.** The fast clips are fast over several frames (over 3 frames the speed is 0.93 of the one-frame speed,
+  median) and by the limb's own motion (0.92 of it relative to the pelvis), so the speed is measured as before; a jump
+  of one frame is still found (30 cm in a frame is 18 m/s). The acceleration from one frame to the next measured the
+  timing of the keys instead: 86 % of its peaks above the old limits sat on a key frame, where an ease starts or ends
+  and the velocity steps. Over 50 ms the old acceleration limits fit ordinary wrestling as they are, so their values
+  stay and the measure changed (`accelMs: 0` gives the one-frame measure back).
+- **What is still flagged** is 42 techniques (163 projects with their sides, mirror images and sexes). The 177 speed
+  findings are authored key distances: 18 to 142 cm (median 77) between two keys 4 to 8 frames apart, 11 of them 2
+  frames apart (the hips in Drive Opponent Fail of the Fireman's scrap, a foot in Reversal Fail and Knee Snatch Fail);
+  none is a one-frame jump or a moving root. They are the throws of the first set (Back-step throw: feet 25.8, hips
+  12.6 m/s; Headlock, Arm Throw, Hip Toss, Fireman's carry: a hand at 18 to 21, the feet at 18 to 19 m/s), Reverse Lift
+  Success (the hips fall 105 cm in 0.13 s; a free fall takes 0.46 s), the Greco scraps and the late cradles; under
+  `general` mostly a hand that starts a Near-Pin clip 37 to 78 cm from its grip (measured on the two frames before the
+  grip holds it) and the kicked feet of the cradle escapes. `node tools/mscript_limits.mjs --top 40` lists them. They
+  are retimed, or the limits are raised: the 99th percentiles (13 / 11 / 4 m/s `general`, 20 / 19 / 12 m/s `throw`)
+  would flag 1.5 % by speed, and are no human figures.
+
+**The designer judges the final values.** They are the constant `LIMITS` of `editor/ext/mscript-core.js`: `speed` and
+`accel` (the kind `general`, in cm/s and cm/s²), `kinds.throw`, `accelMs` and `drop`. One clip is set with
+`limits('throw')` in its script (`defaults()` sets durations and sizes, not limits). After a change of the constant run
+`node tools/mscript_limits.mjs` (the tables above with `--md`, the worst clips with `--top`, the breakdown by what
+`entry.json` records with `--by family|series|from|kind`, every measurement with `--json`), `node tools/mscript.mjs docs`
+and `node tools/tests/mscript_limits.mjs`.
 
 ### Joints and the transform gizmo
 
@@ -1233,15 +1490,50 @@ foot is *held* when an enabled grip or mat pin of it acts on the frame.
 | Spine 1–3, Neck, Clavicle | `fk.<bone>.rot`. These are trunk bones, turned before the limbs are solved, so hands and feet stay on their targets. | Not offered: the rotate gizmo shows, as for Chest and Head. |
 | Shoulder, IK | The whole arm turns about the shoulder: `hand_<s>.pos` and `hand_<s>.swivel` are set so that elbow and wrist are their start positions turned about the shoulder (the hand keeps its angle to the forearm). Hand held: `hand_<s>.swivel` only, the part of the turn about the shoulder–wrist line. | The clavicle turns (`fk.clavicle_<s>.rot`) so that the shoulder moves toward the pointer at the clavicle's length; in IK the hand stays on its target. |
 | Elbow, IK | Bends: the target turns about the elbow and the swivel keeps the elbow where it is (the upper arm does not move). Hand held: refused. | The shoulder stays; the elbow goes toward the pointer at the upper-arm length and the arm turns about the shoulder with it (target and swivel). Hand held: `hand_<s>.swivel` only; the elbow moves round the shoulder–wrist line toward the pointer. |
-| Hip, IK | As the shoulder, with `foot_<s>.pos`, `foot_<s>.swivel` and `foot_<s>.yaw`: the foot turns with the leg about the vertical and keeps its heel lift. Foot held: the swivel only. | The pelvis moves by the drag (`pelvis.pos`): both hips; the feet stay on their targets. |
-| Knee, IK | As the elbow (foot yaw as for the hip). | As the elbow. |
+| Hip, IK | As the shoulder, with `foot_<s>.pos` and `foot_<s>.swivel`. The foot is carried by the shin, about all three axes: `foot_<s>.yaw` takes the part of the turn about the vertical and `fk.foot_<s>.rot` the pitch and the roll, so the foot keeps the rotation it had to the shin; the heel lift keeps its value. Foot held: the swivel only, and the foot does not turn. | The pelvis moves by the drag (`pelvis.pos`): both hips; the feet stay on their targets. |
+| Knee, IK | As the elbow; the foot is carried by the shin as for the hip. Foot held: refused. | As the elbow; the foot is carried as for the hip. |
+| Foot, IK | All three axes, so that the foot bone turns by the turn of the ring: `foot_<s>.yaw` takes the turn about the vertical, `foot_<s>.roll` (the heel lift, about the ball) the pitch within its range of −30° to 90°, and `fk.foot_<s>.rot` the rest: the roll about the length of the foot and a pitch beyond that range. Foot held by a contact that keeps its yaw (a mat pin): `fk.foot_<s>.rot` alone, about the ankle, which stays on the pin. | The IK target (`foot_<s>.pos`), as in 1.0. |
 | Toes | `fk.ball_<s>.rot` | Not offered. |
 | Shoulder, Elbow, Hip, Knee of a limb in FK | `fk.<bone>.rot`. Hand or foot held: refused. | Elbow and knee: `fk.upperarm_<s>.rot` / `fk.thigh_<s>.rot` turns so that the joint goes toward the pointer (held: refused). Shoulder and hip: as in IK. |
 | Hand, Foot of a limb in FK | `fk.hand_<s>.rot` / `fk.foot_<s>.rot` (the wrist and foot channels do not act in pure FK). The handle of such a hand sits on the hand, not on its unused IK target. | The IK target, as before. |
-| Root, Pelvis, Chest, Head; Hand and Foot in IK | The controls of 1.0, unchanged (`root.yaw`, `pelvis.rot`, `torso.rot`, `head.rot`, the wrist, the foot yaw and heel lift). | Unchanged (`root.pos`, `pelvis.pos`, the hand and foot targets). |
+| Root, Pelvis, Chest, Head; Hand in IK | The controls of 1.0, unchanged (`root.yaw`, `pelvis.rot`, `torso.rot`, `head.rot`, the wrist). | Unchanged (`root.pos`, `pelvis.pos`, the hand target). |
 
 An elbow or knee held by a contact of its own refuses every drag of the shoulder, elbow, hip or knee of that limb. A
 refused drag writes nothing; a message says why, and the label of the joint says "refused" while the pointer is held.
+
+**The foot: three axes.** The solver gives the foot of a leg in IK the orientation Ry(yaw) · Rx(heel lift), whatever
+the shin does, and turns the heel lift about the ball of the foot. Two channels cannot hold a third axis, so the rest
+of a foot's rotation is stored in `fk.foot_<s>.rot`, the three-axis FK rotation of the foot bone
+([Three-axis FK and the IK/FK blend](#three-axis-fk-and-the-ikfk-blend)). The solver applies it to the solved foot,
+about the ankle; the toes are carried, and the ankle stays on its target.
+
+- This channel was chosen over new foot channels in the solver because it already exists: mirror, the clip library,
+  Quick Load, Insert, retiming, the FBX round trip, Motion Script and every exporter carry it, and the solver is
+  unchanged. A clip without `fk.foot_<s>.rot` solves, bakes and exports exactly as before, and the channel at
+  `[0, 0, 0]` changes nothing. Two things could have spoken against it and do not: the heel lift turns about the
+  ball and the FK rotation about the ankle, but the FK value is measured on the solved frame, so the foot bone ends
+  where the ring asks whichever channel takes which part; and a pin holds the yaw of a foot, but the FK rotation acts
+  on top of the pin and leaves the ankle on it.
+- A ring drag of the Foot. With B the orientation that yaw and heel lift give the foot at the press and q the turn of
+  the ring, the Euler angles (order Y, X, Z) of q · B give the new yaw (Y) and heel lift (X), as changes from the press;
+  the heel lift stops at its limits. The frame is then solved with these values and
+  e(v′) = e(v) · W₁⁻¹ q W₀ gives the new `fk.foot_<s>.rot` (W₀ the world rotation of the foot bone at the press, W₁ the
+  one solved now). The foot bone therefore ends at q · W₀ whatever limits the two stock channels. For a foot flat on
+  the mat the Y ring is the Foot Yaw alone and the X ring the Heel Lift alone, as in 1.0, and the Z ring is
+  `fk.foot_<s>.rot` alone. The heel lift turns about the ball, so a pitch moves the ankle and leaves the ball; the FK
+  rotation turns about the ankle.
+- A hip or knee turn (and a knee moved with the arrows). The foot yaw changes by the part of the turn about the
+  vertical (the twist of the turn about Y). The frame is solved, and `fk.foot_<s>.rot` is set by the same formula with
+  q the turn the shin made in the solve, so the foot keeps the rotation it had to the shin. If the knee cannot reach
+  its side with that yaw (the solver aims the knee by the foot yaw, and the knee swivel stops at ±120°), the yaw
+  follows the forward direction of the foot instead, the rule before the foot had its third axis.
+- `fk.foot_<s>.rot` is not written while the other channels of a drag hold the turn within 0.002°: a turn of a flat
+  foot about the vertical, or of a leg about the vertical, adds no FK channel.
+- The formula is exact in IK, in FK and in an IK ↔ FK blend, because the FK rotation of a bone is applied last and
+  about the bone's own axes. Of the two Euler triples of the result the one nearer to the value at the press is stored.
+- The **JOINT** section is shown for a selected Foot as well, and **FK BONES** shows the foot bone when a Foot is
+  selected (another bone can then be chosen). K with a Foot, or with a joint of its leg, also keys `fk.foot_<s>.rot`
+  when it holds data.
 
 How the values are found:
 
@@ -1254,8 +1546,10 @@ How the values are found:
   0.001 mm (two solves per pointer move, at most six). The elbow swivel wraps at ±180°; the knee swivel stops at ±120°.
 - Every drag follows the Auto Key rules of the editor: before anything is written, each channel of the drag is checked;
   with Auto Key on or a key on the frame the frame is keyed, without keys the rest value changes, and a channel that is
-  animated and has no key on the frame refuses the drag with a message (the foot yaw is then left as it is instead). One
-  drag is one undo step "Joint"; a press without a move writes nothing.
+  animated and has no key on the frame refuses the drag with a message. Three channels are left as they are instead:
+  the foot yaw and the `fk.foot_<s>.rot` of a hip or knee drag (the foot then turns about the vertical only, or not at
+  all), and the foot yaw and heel lift of a Foot drag (`fk.foot_<s>.rot` then takes their part; if that channel cannot
+  be written the Foot drag is refused). One drag is one undo step "Joint"; a press without a move writes nothing.
 
 **The gizmo: Translate and Rotate.** Two icon toggles float in the lower-left corner of the viewport: **Translate**
 (three arrows) and **Rotate** (three rings). ("Lower left panel" is read as this corner of the viewport, not the lower part
@@ -1356,6 +1650,8 @@ or a window marked `data-own-keys`, such as the script window (`EXT12.isTypingTa
 | Esc | Script panel | Close the completion list; then hide the parameter hint |
 | Tab | Script panel, no list open | Insert two spaces |
 | Ctrl+Enter | Script panel | Compile and apply now (otherwise 300 ms after the last key) |
+| Ctrl+Z | Script panel | Undo: first the typing that is not applied yet, then the edits of comments and layout of this state, then the editor's steps, each with the text it had ([the panel](#motion-script-the-script-panel-key-s)) |
+| Ctrl+Y, Ctrl+Shift+Z | Script panel | Redo, the mirror of Ctrl+Z |
 | Click on a line number | Script panel | Move the playhead to the time of that line |
 | Ctrl+Z | anywhere | Undo |
 | Ctrl+Shift+Z, Ctrl+Y | anywhere | Redo |
@@ -1419,7 +1715,7 @@ result directly. Bake, validate and export run on the UI thread.
 | Identity | `version` ("1.2.0"), `tab` (tab id) |
 | Project | `project()`, `await setProject(p, { frame })`, `applyClip(clip, { fps, resolve, take })` (Quick Load, then resolves `auto` contacts), `saveToLibrary(name)` |
 | Timing | `timing()`, `setTiming({ fps, frames, duration, keep, fit })`, `setFps(fps)`, `setFps(fps, { rescale: true })` |
-| Characters | `await loadCharacter(url, which = "both", name)`, `rigInfo(ci)` |
+| Characters | `await loadCharacter(url, which = "both", name)`, `rigInfo(ci)`; the global `MotionEditorClipList`: `sourceScale(clip, ci)` (the rig scale a clip of a project file is read at, from its `models`), `rememberRigs()` (the scales known in this browser, by file name) |
 | Solve and export | `probe(frame)` (world joint positions and problems), `validate({ step })`, `resolveContacts()`, `await exportClip({ step, fbx, glb, rootMotion, space, embed })`, `sheet({ frames, views, cellW, span, overlay, title, cols })` (PNG data URL; views `profile`, `profileR`, `top`, `end`, `endB`, `persp`) |
 | 1.1 tools | `mirror({ keepOriginal })`, `mirrorProject(p, { rename })`, `clone(name)`, `addMarker(f, name, kind)`, `markBoundary(f, name)`, `phases()` |
 | History | `history()`, `undo()`, `redo()`, `historyGoto(i)`, `await autosaves()`, `await restoreAutosave(id)`, `await checkpoint(reason)` |
@@ -1430,9 +1726,9 @@ result directly. Bake, validate and export run on the UI thread.
 | Tracks | `tracks.list`, `add`, `update`, `duplicate`, `remove`, `move`, `setActive`, `active`, `keyWeight`; `select`, `selection`, `selectionInfo`; `copy`, `cut`, `delete`, `deleteRange`, `clone`, `merge`, `overlay`, `pasteTrack`, `clipboard`, `clearClipboard`, `paste`; `keys.select`, `keys.selected`, `keys.move`, `keys.remove`; `layerValue`, `ownValue`, `channelKind`, `regionOf`, `state` |
 | Mat check and Push apart | `matCheck(frame)`, `pushApart(rangeIndex, { mover, channel, dryRun })` |
 | Foot lock | `footLock.detect(opts)`, `proposals()`, `check(id, on)`, `apply(ranges)`, `remove()`, `pins()`, `settings(patch)`, `clear()`, `stale()`, `isFootLock(contact)` |
-| Floor anchor | `anchor.move(ci, { dx, dz, dyaw, clip })`, `anchor.begin(ci, { kind, clip })`, `anchor.drag({ dx, dz, dyaw })`, `anchor.end()`, `anchor.cancel()`, `anchor.state()`, `anchor.info(ci)`, `anchor.show(on)`, `anchor.shown` |
+| Floor anchor | `anchor.move(ci, { dx, dz, dyaw, clip, repin })`, `anchor.begin(ci, { kind, clip, repin })`, `anchor.drag({ dx, dz, dyaw, repin })`, `anchor.end({ repin })`, `anchor.cancel()`, `anchor.state()`, `anchor.info(ci)`, `anchor.show(on)`, `anchor.shown` |
 | Script | `script.open(on)`, `close()`, `isOpen()`, `text()`, `setText(text, { apply })`, `render()`, `view(mode)`, `markers()`, `validate()`, `state()` (the Script panel; the language itself is the global `MScript`: `compile`, `decompile`, `canon`, `complete`, `signature`, `hover`, see `tools/MSCRIPT.md`) |
-| Chain | `chain.entries()`, `set(list)`, `add(list, at)`, `remove(card)`, `move(card, to)`, `clear()`, `loop(on)`, `drawer({ open, height })`, `await returnToList(card)`; `await preview({ from, loop, paused })`, `stop()`, `pause(on)`, `seek(seconds)`, `seek({ step, frame })`, `step(frames)`, `state()`, `shown()`; `seams()`, `await measure()`, `hints(on)`, `await seamView(card)`, `outline()` |
+| Chain | `chain.entries()`, `set(list)`, `add(list, at)`, `remove(card)`, `move(card, to)`, `clear()`, `loop(on)`, `drawer({ open, height })`, `await returnToList(card)`; `await preview({ from, loop, paused })`, `stop()`, `pause(on)`, `seek(seconds)`, `seek({ step, frame })`, `step(frames)`, `state()`, `shown()`; `seams()`, `await measure()`, `hints(on)`, `await seamView(card)`, `outline()`; `stored()` (the cards as the project holds them, each clip with its size in place of its data; `null` without cards). `set`, `add`, `remove`, `move`, `clear` and `returnToList` are each one undo step. The cards themselves are `api.project().chain`; `state().chain[]` also has `clip` (the key of its clip), `folder` and `missing`, and `state().cards[]` has `missing` |
 | Joints and gizmo | `joints.list(ci)`, `select(ci, joint)`, `selected()`, `rule(ci, joint, mode)`, `rotate(ci, joint, { axis, deg, quat, space })`, `translate(ci, joint, [dx, dy, dz])`, `lastDrag()`; `modes()`, `setModes({ translate, rotate })`, `toggle(mode)`, `gizmo()`, `gizmoPoint(mode, axis)`, `hit(x, y)`, `pick(x, y)`, `shown()`, `hover()` |
 
 The timing calls work as follows:
@@ -1470,10 +1766,18 @@ The foot-lock calls work as follows ([Foot lock](#foot-lock-tab-4)):
 
 `api.anchor` runs the code of a pointer drag of the [floor anchor](#floor-anchor). `move` is a whole drag: `begin`,
 one `drag` and `end`. `dx` and `dz` are cm on the mat (`dy` is read as `dz`), `dyaw` is degrees, and `clip: true`
-is the Alt drag. `kind` is `"move"`, `"turn"` or `"both"` (the default). `move` and `end` return `{ ok, cancelled,
-ci, frame, mode, dx, dz, dyaw, pivot, suspended, why, pins }`, where `suspended` tells that the pins were released
-and `pins` lists each pin with `repinned`; a refused drag returns `{ ok: false, error }`. `state()` describes the
-running drag and `info(ci)` the placement of the anchor (world and page coordinates).
+is the Alt drag. `kind` is `"move"`, `"turn"` or `"both"` (the default). `repin` is the choice that Shift makes for
+released pins: `"moved"` (the default: a pin keeps its old place on the frames on which the wrestler did not move) or
+`"interval"` (every released pin moves for its whole interval); it can be given at any of the calls, the last one
+counts, and another value is refused by `begin` and `move`. `move` and `end` return `{ ok, cancelled, ci, frame, mode,
+dx, dz, dyaw, pivot, suspended, why, repin, reach, added, pins }`, where `suspended` tells that the pins were
+released, `reach` is `{ from, to }`, the frames around the playhead on which the drag moved the wrestler (`null` at an
+end: every frame on that side moved; `reach` itself is `null` for `"interval"` and when no pin was released), and
+`added` counts the contacts that the split added. `pins` lists each pin as it was at the start of the drag (`index`,
+`id`, `name`, `type`, `eff`, `start`, `end`) with `repinned`, the frames `from` and `to` of its part at the new place,
+and `parts`, its contacts in the order of time as `{ id, start, end, place }` with `place` `"old"` or `"new"`. A
+refused drag returns `{ ok: false, error }`. `state()` describes the running drag (with `repin` and the `reach` that
+the label shows) and `info(ci)` the placement of the anchor (world and page coordinates).
 
 The chain calls work as follows. Cards count from 1, in the order of the drawer; a pair of A and B entries is one card.
 
@@ -1501,8 +1805,8 @@ The calls of `joints` act as the viewport does ([Joints and the transform gizmo]
 | --- | --- |
 | `joints.list(ci)` | Every selectable element of wrestler `ci` (default: the selected one): `{ joint, stock, bone, kind, side, label, owner, limb, modes, world, screen, shown }`; `screen` is the page position of its handle. |
 | `joints.select(ci, joint)`, `selected()` | Selects a joint (the inspector, FK BONES and the SCENE tree follow) or a control; returns `true` when it did. `selected()` returns `{ ci, joint, control, label }` (`joint` is `null` for a control). |
-| `joints.rule(ci, joint, mode)` | What a drag in `mode` (`"rotate"` or `"translate"`) does on this frame: `{ kind, writes, note, refused }`. `kind` is `stock`, `fk`, `orbit`, `twist`, `bend`, `swing`, `swivel`, `swing-fk`, `shoulder`, `hip` or `none`; `writes` lists the channels. |
-| `joints.rotate(ci, joint, { axis, deg, quat, space })`, `translate(ci, joint, [dx, dy, dz])` | Selects the element and runs the code of a gizmo drag (press, one move, release) for a world turn (`axis` and `deg`, or a quaternion `quat`; `space: "local"` takes the axis in the gizmo's own frame) or a world move in cm. Returns `lastDrag()`, or `{ ok: true, kind: "stock" }` for a control of 1.0, or `{ ok: false, error }`. |
+| `joints.rule(ci, joint, mode)` | What a drag in `mode` (`"rotate"` or `"translate"`) does on this frame: `{ kind, writes, note, refused, optional, brief }`. `kind` is `stock`, `fk`, `foot` (the rotation of a Foot in IK), `orbit`, `twist`, `bend`, `swing`, `swivel`, `swing-fk`, `shoulder`, `hip` or `none`; `writes` lists the channels, and `optional` those of them that are left as they are when the Auto Key rules do not let the drag write them (the others refuse the drag). `brief` is the note in a few words, shown beside the gizmo during the drag. |
+| `joints.rotate(ci, joint, { axis, deg, quat, space })`, `translate(ci, joint, [dx, dy, dz])` | Selects the element and runs the code of a gizmo drag (press, one move, release) for a world turn (`axis` and `deg`, or a quaternion `quat`; `space: "local"` takes the axis in the frame of the rotate gizmo) or a world move in cm. Returns `lastDrag()` (also for the rotation of a Foot, kind `foot`), or `{ ok: true, kind: "stock" }` for the other drags of a control of 1.0, or `{ ok: false, error }`. |
 | `joints.lastDrag()` | The last joint drag: `{ ok, refused, ci, joint, mode, kind, note, writes, input: { q, v }, committed }` (`q` the world turn, `v` the world move). |
 | `joints.modes()`, `setModes({ translate, rotate })`, `toggle(mode)` | The toggles; `setModes` with both off turns translate on, `toggle` of the only mode that is on switches to the other one. Each returns the modes. |
 | `joints.gizmo()` | `{ attached, mode, twin, combined, space, shown, twinShown, size, twinSize, center, world, quat, axis, enabled, gizmoMode, effective, bar, panel }`: the interactive gizmo (`mode`), the one drawn beside it in combined mode (`twin`), the centre on the page, the buttons of the viewport bar and the toggles (page positions). |
@@ -1583,7 +1887,7 @@ The metadata and CSV file names do not carry the clip name, so unzip each ZIP in
 | Script | Purpose |
 | --- | --- |
 | `tools/unreal_export_all.py` | Exports every Skeletal Mesh and Animation Sequence of the project to `Characters/` and `Existing/`. Needs `-AllowCommandletRendering -RenderOffscreen` (not `-nullrhi`). `node tools/branch.mjs game` then brings the clips of `Existing/` into `Branch/Game originals/` at 60 fps. |
-| `tools/unreal_import_wrestling.py` | Imports every clip of `Branch/manifest.json` (its list `clips`, which names every clip once) onto `SK_Male_Skeleton` / `SK_Female_Skeleton`. Root motion stays off. It adds sync markers on a "Markers" track (`Branch_<name>` for boundaries), `Phase_<name>` and `Contact_<effector>` curves, and the notifies (from the sidecar the manifest names, or the manifest itself) on `ME_<track>` tracks. Each sequence is sampled at the clip's `fps` (`custom_sample_rate`, for whole rates), and its frame count and play length ((frames − 1) / fps) are checked. It is a dry run by default; `WRESTLING_SAVE=1` keeps the assets. Further variables are `WRESTLING_DIR`, `WRESTLING_DEST` (with `{sex}`), `WRESTLING_FILTER` and `WRESTLING_LIMIT`. |
+| `tools/unreal_import_wrestling.py` | Imports the clips of `Branch/manifest.json` onto `SK_Male_Skeleton` / `SK_Female_Skeleton`: the lists `clips` (the library), `gameOriginals` (the game's own paired clips at 60 fps, with the position idles and their mirror images) and `solo` (the game's one-wrestler `L_` clips). A pair becomes `<clip>_A` and `<clip>_B`; a clip with one wrestler (`solo: true`, or no B file) becomes `<clip>`. Root motion stays off. It adds sync markers on a "Markers" track (`Branch_<name>` for boundaries), `Phase_<name>` and `Contact_<effector>` curves, and the notifies (from the sidecar the manifest names, or the manifest itself) on `ME_<track>` tracks, each with the Blueprint class its `class` path names and `payload.properties` set on the instance. Each sequence is sampled at the clip's `fps` (`custom_sample_rate`, for whole rates), and its frame count and play length ((frames − 1) / fps) are checked. It is a dry run by default; `WRESTLING_SAVE=1` keeps the assets. See the variables below. |
 | `tools/unreal_verify_wrestling.py` | Imports the sampled clips of `Branch/verify.json`, compares joint positions on three frames with the editor, and discards the assets. |
 
 `python3 tools/notifies_decode.py <file> [--json] [--char A] [--quiet]` reads a sidecar, a `motion_metadata.json`
@@ -1599,7 +1903,34 @@ The exit codes are 0 (valid), 1 (invalid) and 2 (unreadable).
 - notifies limited to one wrestler appear only on that wrestler's sequence;
 - the class is the one named in the class path, or the PlayMontage class;
 - `notify_name` holds the name where the class has that property, and the payload properties are set;
-- a second import does not duplicate the `ME_` tracks.
+- a second import does not duplicate the `ME_` tracks, the sync markers or the keys of the `Phase_` and `Contact_` curves.
+
+**Variables of `tools/unreal_import_wrestling.py`** (environment, all optional):
+
+| Variable | Meaning | Default |
+| --- | --- | --- |
+| `WRESTLING_DIR` | The folder that holds `manifest.json` | `Branch/` next to `tools/` |
+| `WRESTLING_DEST` | The content path; `{sex}` is replaced | `/Game/Characters/{sex}/Anims/Wrestling` |
+| `WRESTLING_SAVE` | `1` saves the imported assets | `0`: a dry run |
+| `WRESTLING_FILTER` | Only clips whose name contains this text | All |
+| `WRESTLING_LIMIT` | Stop after this many clips | No limit |
+| `WRESTLING_LISTS` | The manifest lists to import, comma-separated | `clips,gameOriginals,solo` |
+| `WRESTLING_SKIP_EXISTING` | `1` leaves a sequence that is already in the destination untouched, to resume a run | `0`: import again over it |
+| `WRESTLING_SKELETON` | The skeleton path; `{sex}` is replaced. A Skeletal Mesh gives its skeleton | `/Game/Characters/{sex}/SK_{sex}_Skeleton` |
+| `WRESTLING_SKELETON_MALE`, `WRESTLING_SKELETON_FEMALE` | The skeleton of one sex | |
+| `WRESTLING_RUN` | `1` runs `main()` whatever the module name is; `0` never runs it | Run when executed as a script |
+
+- **A second import is idempotent.** Before a sequence is annotated again, the `ME_` tracks, the sync markers of the
+  `Markers` track and the `Phase_` and `Contact_` curves of the earlier run are removed. Tracks, markers on other tracks
+  and curves made by hand stay.
+- **A dry run deletes only what it created:** the sequences that were not in the destination before the run, and a
+  destination folder that did not exist before it. (Before 2026-12-04 it deleted the whole destination folder.)
+- **A missing skeleton** fails the clips of that sex with a message, before any import.
+- **`main()` runs only when the file is run as a script** (`__name__ == "__main__"`: the commandlet, **Execute Python
+  Script**). Another tool can import the file, or execute its source, and call `import_fbx`, `annotate`,
+  `add_notifies` and `clip_notifies` itself. A launcher that executes the source under another module name sets
+  `WRESTLING_RUN=1` to run the import. The game's asset pipeline (`Tools/50_branch_assets.py`) executes the text
+  above the last `try:` / `main()` block, so that block stays last in the file, at column 0.
 
 ## Headless pipeline
 
@@ -1640,6 +1971,9 @@ node tools/branch.mjs bake <file.motion.json> --to "<Series>/<Move>" [--sex Male
 node tools/branch.mjs game [--from Existing] [--only <text>]
 node tools/branch.mjs mirror-idles [--only <POS>] [--sex Male|Female|both]   the mirror images of the position idles
 node tools/branch.mjs index                           rewrite INDEX.md, manifest.json and clips.csv
+node tools/branch.mjs stamp [--only <text>] [--dry-run]     write the notify classes into the clips on disk, no bake
+     [--outcome-class <path>] [--notify-classes <file.json>|none]     for export, game, mirror-idles and stamp
+node tools/legality_review.mjs [--only <Technique,...>] [--sex Male|Female|both]   measure the folkstyle conditions
 ```
 
 `export` builds every entry of `tools/branch_tree.mjs` from its source in `moves/`, as authored or mirrored, rescales
@@ -1667,7 +2001,8 @@ It publishes the `INTERNALS` (getters) and `WRITABLE` (setters as well) as `Moti
 
 **Feature modules.** `editor-src/patches/*.mjs` are applied in file-name order: `15-transport` (the play button),
 `16-cliplist` (`cliplist.js`: the remove buttons of the clip list, the list kept across a reload, and Import and
-Quick Load of a file named after a wrestler for that wrestler), `17-anchor`
+Quick Load of a file named after a wrestler for that wrestler; the file reader keeps the models of a project file and
+the conversion of a clip reads its distances at their scale), `17-anchor`
 (`anchor.js`: the floor anchor; one patch in each solver copy lets a solve request carry the contact pins that
 travel with a drag), `18-chain` (`chain.js`: the chain drawer above the timeline and its preview; Quick Load gets the
 option `dry`, which builds the project and stops before the selection, the playhead, the undo step and the message),
@@ -1716,28 +2051,53 @@ time do not share a browser.
 | `checks_tracks` | Tracks, active layer, lane, pose operations, selections and clipboards | 9431 | | 111 |
 | `checks_history` | History, persistence, autosave, snapshots, recovery | 9831 | `CHECKS_ONLY=<regexp>` | 88 |
 | `checks_drivers` | Drivers, primitives, assignments, scripts, trust, evaluation order | 9441 | `MOTION_ONLY=<regexp>`, `MOTION_DEBUG=1` | 121 |
-| `checks_notifies` | Notifies, sidecar, Unreal scripts (against a mock `unreal` module), FBX round trip | 9893 | `PYTHON` (default `python3`) | 127 |
+| `checks_notifies` | Notifies, sidecar, Unreal scripts (against a mock `unreal` module), FBX round trip; the library importer as a tool (the script guard and the game's way of loading it, the three manifest lists, one-wrestler records, skip-existing, skeleton overrides, a second import without doubled markers or curve keys, a dry run that deletes only what it created); the notify classes (`tools/notify_classes.mjs`, the import with and without the classes in the project); legality and response data (`tools/clip_meta.mjs`, and `Branch/manifest.json`) | 9893 | `PYTHON` (default `python3`) | 145 |
 | `checks_timing` | Clip timing: defaults, Keep duration and Keep frame numbers, Extend, cut and Retime, collisions, undo, errors, export at 25, 30 and 7 fps (FBX key times, metadata, sidecar), Bake & Export, Unreal sample rate (mock), the panel with real mouse and keyboard at 1680×1000 and 1440×900 | 9705 | `MOTION_ONLY=<regexp>`, `PYTHON` (default `python3`) | 89 |
 | `checks_cliplist` | Clip list: a remove button on every entry, saved clips, imported files, hidden presets kept after a reload, **Show hidden presets**, Quick Load afterwards; Import of two FBX files kept after a reload, a removal kept, a connected folder listed again after a reload, Reconnect and Forget (with the origin private file system in place of the folder picker) | 9465 | | 21 |
-| `checks_quickload` | Quick Load of the files of one wrestler, on SK_Male with the game idles NEUTRAL and TOP (male), both the 60 fps editor FBX and the `original 30 fps` Unreal FBX: the rule of the file name; `_B` then `_A` and `_A` then `_B` with A and with B selected, from Import and from a connected folder (origin private file system), with the play button and **+ Quick Load**: both wrestlers on every joint as in the pair project (pelvises, places), one undo step per Quick Load (undo and redo exact), the message; the chain drawer reads the same wrestlers; the pair project unchanged; a clip of one wrestler on the other wrestler turned into its place (restored, fitted with changed curves, an entry imported by an earlier version on Quick Load and Insert), a file without editor data keeping the place of the receiving wrestler; screenshots in `MOTION_WORK/quickload` | 9467 | | 87 |
+| `checks_quickload` | Quick Load of the files of one wrestler, on SK_Male with the game idles NEUTRAL and TOP (male), both the 60 fps editor FBX and the `original 30 fps` Unreal FBX: the rule of the file name; `_B` then `_A` and `_A` then `_B` with A and with B selected, from Import and from a connected folder (origin private file system), with the play button and **+ Quick Load**: both wrestlers on every joint as in the pair project (pelvises, places), one undo step per Quick Load (undo and redo exact), the message; the chain drawer reads the same wrestlers; the pair project unchanged; a clip of one wrestler on the other wrestler turned into its place (restored, fitted with changed curves, an entry imported by an earlier version on Quick Load and Insert), a file without editor data keeping the place of the receiving wrestler; the rig scale of a project file (a project of SK_Male on SK_Male as Open shows it, also by Insert, Open Copy and as a clip JSON; the mannequin, a wrestler of each, a stated `scale`, an unknown model, and a model loaded before: SK_Female on SK_Male); screenshots in `MOTION_WORK/quickload` | 9467 | | 99 |
 | `checks_dropload` | Drag and drop, on SK_Male with the game idles NEUTRAL and TOP (male): a real drag through Chrome (DevTools `Input.dispatchDragEvent` with the files on disk) shows the outline, and the drop of `S_NEUTRAL_A.fbx` + `S_NEUTRAL_B.fbx` loads both wrestlers on every joint as in the pair project as one undo step (undo and redo exact), lists both files for their wrestlers, selects the last, shows the Animations list and stores the list for a reload; drops on eight parts of the window (top bar, SCENE tree, clip list, viewport, chain drawer, timeline, inspector, status bar); the `original 30 fps` pair (fitted) named after the pair; a project file opened as **Open** opens it (its 60 fps, length and keys unchanged over a 30 fps timeline, unscaled on SK_Male, one undo step, undo exact), listed and selected as a stored **project** entry whose Quick Load opens it again, alone and with an FBX (only listed); a clip JSON quick-loaded; a second file for a wrestler only listed, a text file refused, a `.notifies.json` reported; an FBX without animation (SK_Female) and other files change nothing; a drag without files left alone; the outline going away; a drop during a drop refused; **Import** unchanged; no console errors; screenshot in `MOTION_WORK/dropload` | 9469 | | 24 |
-| `checks_anchor` | Floor anchor: placement, the Anchor button, contact sheets without it, the Auto Key rules, held pins (move and turn), released pins and their storage on release (move, turn, grips), Esc and interruptions, undo and redo, the whole clip (Alt), tracks, real mouse and keyboard (hover, drag of the disc and the ring, held then released pins, Esc, Ctrl, Alt, the other wrestler, orbit beside it), and that nothing of it is saved or exported (project, bundle files and ZIP, `api.exportClip`, compared with the same motion made without the anchor) | 9470 | `MOTION_ONLY=<regexp>` | 81 |
-| `checks_chain` | Chain drawer, with real mouse and keyboard: docked above the timeline without covering it; opened, resized, kept within its limits, collapsed (drag, click, double-click) and its height remembered; entries dragged onto the handle and between cards, Ctrl+click, cards moved, removed and cleared, Esc cancelling a drag; a preview of presets, an FBX pair for A and B (one card), folder files and an unreadable file (skipped); the card and frame shown at given times compared with Quick Load in the timeline; the end, Loop, Esc and Stop; the tab unchanged afterwards (project, frame, selection, tab, undo history, autosave, library, no storage writes); cards and entries independent both ways; the context menu and Return to Quick Load (a folder card, a removed saved clip and a pair card, no duplicate for a listed entry, kept after a reload); seam hints: clean seams without a badge, badges of cuts, the hint panel (open, close, words and suggestions), the seam view and its outline, the outline before a cut in time, the switch, the gaps against Quick Load of both cards, and nothing changed or stored but the switch | 9475 | | 100 |
+| `checks_anchor` | Floor anchor: placement, the Anchor button, contact sheets without it, the Auto Key rules, held pins (move and turn), released pins and their storage on release (move, turn, grips), the frames on which a released pin keeps its old place (the split at the playhead with its ids, settings and blends, a key before and after the playhead, the first and the last frame, pins that only blend out there, a turn, the rest value and the first key, a knee pin, a track, a second drag inside the blend of the first, the validation before and after, Shift and `repin`), Esc and interruptions, undo and redo, the whole clip (Alt), tracks, real mouse and keyboard (hover, drag of the disc and the ring, held then released pins, Esc, Ctrl, Alt, Shift, the other wrestler, orbit beside it), and that nothing of it is saved or exported (project, bundle files and ZIP, `api.exportClip`, compared with the same motion made without the anchor, a split included) | 9470 | `MOTION_ONLY=<regexp>` | 120 |
+| `checks_chain` | Chain drawer, with real mouse and keyboard: docked above the timeline without covering it; opened, resized, kept within its limits, collapsed (drag, click, double-click) and its height remembered; entries dragged onto the handle and between cards, Ctrl+click, cards moved, removed and cleared, Esc cancelling a drag; a preview of presets, an FBX pair for A and B (one card), folder files and an unreadable file (skipped); the card and frame shown at given times compared with Quick Load in the timeline; the end, Loop, Esc and Stop; the tab unchanged by the previews (project with its cards, frame, selection, tab, undo history, autosave, library, no storage writes); cards and entries independent both ways; the context menu and Return to Quick Load (a folder card, a removed saved clip and a pair card, no duplicate for a listed entry, kept after a reload); seam hints: clean seams without a badge, badges of cuts, the hint panel (open, close, words and suggestions), the seam view and its outline, the outline before a cut in time, the switch, the gaps against Quick Load of both cards, and nothing changed or stored but the switch; the cards in the project: `project.chain` with every distinct clip stored once, no field without cards, each change (drop, Ctrl+click, move, ×, Clear, menu, Return to Quick Load) one named undo step, undone and redone exactly with Ctrl+Z, Ctrl+Y, the History list and `api.undo()`, stored only by the autosave and the history; kept by a reload (with the undo history), Save and Open (the buttons of the top bar), a dropped project file (with and without cards of its own), Quick Load, `api.setProject`, a recovery snapshot, Clone and Clone to new tab, mirror and a timing change; New; a card of a folder file missing after a reload (greyed, tooltip, skipped) and playing again after Reconnect; a project that is set tidied; exports with and without cards the same but for `api.exportClip().project`; screenshots in `MOTION_WORK/chain` | 9475 | | 140 |
 | `checks_footlock` | Foot lock: a drifting foot on the mannequin (detection, list, timeline rows, Apply holds it within 0.5 cm), a kneeling knee and a posted hand, ranges cut around existing pins and no duplicate pins, one undo step with exact undo and redo, Remove, mirror, the section and the timeline bars with real mouse and keys, 30 fps, settings after a reload, Knee Tap on SK_Male; screenshots in `MOTION_WORK/footlock` | 9480 | `MOTION_ONLY=<regexp>` | 84 |
 | `checks_matcheck` | Mat check: knees and an elbow below the mat reported with the frames and depths worked out from `api.probe` and the body radii, the metadata, the viewport marks, the visible errors and the status bar, a clip without such poses (feet of a standing pose on the mat); Push apart on an intersection and Lift on a knee: the range cleared, one additive track with its keys and weight curve, one undo step, exact undo and redo; the report buttons with real mouse clicks; screenshots of the report and of the viewport before and after (in `MOTION_WORK/matcheck`) | 9485 | `MOTION_ONLY=<regexp>` | 24 |
 | `checks_windowlane` | WINDOWS lane on the library clips Knee Tap Left Success and Fail, with real mouse and keyboard at 1680×1000: the rows, their order and pixels, the replaced NOTIFIES row, cursors, click selection shared with the notify card, moving and resizing windows by dragging, adding with a double-click, sweet spots kept inside their windows, Esc and Ctrl+Z during a drag, Delete, undo and redo exact, the lane against `api.notifies()`, the cards, the sidecar and the export, an edit in the card, `api.windows`; screenshots in `MOTION_WORK/windowlane` | 9490 | | 46 |
-| `checks_jointgizmo` | Joints and the gizmo, with real mouse and keyboard at 1680×1000: every joint listed for both wrestlers and in the SCENE tree; a click on each of the 16 joints of A and of B (also while the other wrestler is selected), the joints of the other wrestler shown on hover, the Controls switch, a click in the SCENE tree (inspector title, FK BONES, one marked leaf), a stock handle as before; ring drags of the shoulder and the hip in IK (hand and foot orbit the joint within 0.05 cm, bone lengths exact, one undo step "Joint", the foot yaw), bends of the elbow and the knee (the joint stays); the elbow moved with a pinned hand (the hand within 0.5 cm, swivel only), a refused elbow turn and a swivel-only shoulder turn with the hand held; elbow, shoulder (clavicle), hip (pelvis) and knee moved; FK writes `fk.<bone>.rot` (shoulder, elbow, hip, knee, the Hand of an arm in FK) and FK BONES follows; each spine bone, the neck and the clavicles turned with hands and feet on their targets, Pelvis, Chest and Head as before, K on a joint; the toggles (lower-left corner, combined gizmo, the pointer choosing ring or arrow, real drags of both, never both off, localStorage, kept after a reload); W, E, Shift+W, Shift+E; undo and redo exact; Hand, Pelvis, Head, Foot and Root as before; the Auto Key rules; screenshots in `MOTION_WORK/jointgizmo` | 10600 | `MOTION_ONLY=<regexp>` | 84 |
-| `checks_mscript` | Script panel, with real mouse and keyboard at 1680×1000: S opens it on the decompiled clip and gives it the viewport's width; the block at the playhead and a click on a line number; typing applies one undo step "Script" and undo shows the clip again; an error on its line (status, underline, tooltip) leaves the project alone; completion with Tab, targets after `snapTo(`, Esc; parameter hints that follow the parameter, with units; a hover tooltip; a typed grip captured; the Relative view compiles to the same clip; live updates after an edit elsewhere, undo, timing and Quick Load; the kinematic checks (an unreachable push, a push too fast, a step with and without the weight shift, a lift of the only support, an impulse clamped at a joint limit), each on its line; screenshots in `MOTION_WORK/mscript` | 9495 | | 25 |
+| `checks_jointgizmo` | Joints and the gizmo, with real mouse and keyboard at 1680×1000: every joint listed for both wrestlers and in the SCENE tree; a click on each of the 16 joints of A and of B (also while the other wrestler is selected), the joints of the other wrestler shown on hover, the Controls switch, a click in the SCENE tree (inspector title, FK BONES, one marked leaf), a stock handle as before; ring drags of the shoulder and the hip in IK (hand and foot orbit the joint within 0.05 cm, bone lengths exact, one undo step "Joint", the foot yaw and the FK rotation of the foot), bends of the elbow and the knee (the joint stays); the elbow moved with a pinned hand (the hand within 0.5 cm, swivel only), a refused elbow turn and a swivel-only shoulder turn with the hand held; elbow, shoulder (clavicle), hip (pelvis) and knee moved; FK writes `fk.<bone>.rot` (shoulder, elbow, hip, knee, the Hand of an arm in FK) and FK BONES follows; each spine bone, the neck and the clavicles turned with hands and feet on their targets, Pelvis, Chest and Head as before, K on a joint; the toggles (lower-left corner, combined gizmo, the pointer choosing ring or arrow, real drags of both, never both off, localStorage, kept after a reload); W, E, Shift+W, Shift+E; undo and redo exact (also of a hip turn that carries the foot and of a Foot turn); Hand, Pelvis, Head and Root as before, the Foot with its yaw and heel lift as before and the rest of the turn in `fk.foot_<s>.rot`; the Auto Key rules; the foot: real drags of the X, Y and Z ring of a foot of A and of B (the foot bone turned by the turn of the pointer within 0.01°, about the axis of the ring), how the turn is stored (yaw alone, heel lift alone about the ball, `fk.foot_<s>.rot` alone about the ankle with the toes carried, a pitch beyond the range of the heel lift, an IK ↔ FK blend), the inspector (FOOT, FK BONES on the foot bone, JOINT) and `api.joints.rule`; the hip and the knee carrying the foot (real ring drags and turns about chosen axes: the foot keeps its rotation to the shin within 0.02°, ankle and toes on their places within 0.05 cm, no FK channel for a turn about the vertical, an IK ↔ FK blend, the knee moved with the arrows); a pinned foot (each ring: `fk.foot_<s>.rot` alone, the ankle on its pin; free again after the pin; the hip swivel-only and the knee refused as before); the Auto Key rules of the foot (keys on the frame, rest values, a refused Foot turn, channels left as they are); K with a Foot and with a knee; the preset exported to the same FBX text and solved to the same pose before and after gizmo turns of the feet, and `fk.foot_<s>.rot` at zero changing nothing; screenshots in `MOTION_WORK/jointgizmo` | 10600 | `MOTION_ONLY=<regexp>` | 125 |
+| `checks_mscript` | Script panel, with real mouse and keyboard at 1680×1000: S opens it on the decompiled clip and gives it the viewport's width; the block at the playhead and a click on a line number; typing applies one undo step "Script" and undo shows the clip again; an error on its line (status, underline, tooltip) leaves the project alone; completion with Tab, targets after `snapTo(`, Esc; parameter hints that follow the parameter, with units; a hover tooltip; a typed grip captured and its solved offset added to `extras`; the Relative view compiles to the same clip; live updates after an edit elsewhere, undo, timing and Quick Load; typed comments, an empty line and two statements that changed places survive a key moved elsewhere (one line of the script changes), a marker, a timing change, a change of data that only `extras` shows, and undo and redo made elsewhere (each text to the character, the merged text compiles to the project exactly); the fallbacks (a move with a duration whose key is changed elsewhere: its time blocks are written anew; Quick Load of another clip: the whole script; the step before shows the commented text again); Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z in the panel (an applied edit with its caret, edits of comments one by one and kept by an undo made elsewhere, a script with an error, a change made elsewhere while the script has an error, Ctrl+Z within the 300 ms, the view); the kinematic checks (an unreachable push, a push too fast, a step with and without the weight shift, a lift of the only support, an impulse clamped at a joint limit), each on its line; screenshots in `MOTION_WORK/mscript`. The merge itself is checked without a browser by `node tools/tests/mscript_merge.mjs` (38 checks: 17 kinds of change on a commented script, the fallbacks, the view, `decompile --keep`; `--all` runs the changes over every clip of `Branch/`: 28,861 merges on 2026-12-04, all exact and at the statement level) | 9495 | | 49 |
 
-`tools/tests/mscript_roundtrip.mjs` (not in `run_all`; port 10320) checks the round trip of the library: 110 projects
-(`--all`: every project) in both views, a project with tracks, foot-lock pins and a driver group, the solved poses of 10,
-three edits loaded and validated in the editor, and the examples with their contact sheets (`MOTION_WORK/mscript`).
+`tools/tests/mscript_roundtrip.mjs` (not in `run_all`; port 10320; 36 checks, of which the first 19 need no browser and
+are all that `--no-editor` runs) checks the round trip of the library: 110 projects (`--all`: every project) in both
+views. Without a browser it also checks scripts written by mscript 1.0 (`tools/mscript_examples/legacy/`); tracks and
+driver groups as statements (the example, nine edits through the statements, new statements, errors, 240 made-up
+projects with plain and odd tracks and groups, and project fields the editor does not know, among them a chain of 400
+cards); `stepTo` and every movement coming back as the call it was (54 scripts with the standard and with other
+options, `defaults()`, joined calls, grips and pins before them, a second rig, pins as the editor captures them, and 150
+made-up scripts); and ids that stay when statements are deleted, inserted, moved and reordered. In the editor it checks a
+project with tracks, foot-lock pins and the three driver presets (written as statements, edited through them and loaded
+again), the solved poses of 10, three edits loaded and validated, the examples with their contact sheets
+(`MOTION_WORK/mscript`), the movement library on two rigs, and two examples read back from the editor with captured pins.
 
 `MOTION_BROWSER`, `MOTION_PORT` and `MOTION_WORK` apply to every suite. The 1.1 issue baseline of `editor_checks_12`
 ("bake issues ... are those of 1.1") hashes the issues of the solver and leaves the `mat` issues of the mat check out;
 it still compares the whole lists of the worker and of the UI thread.
 
 ## Known limitations and open issues
+
+**Library data (2026-12-04)**
+
+- The notify classes are in the sidecars, the projects, `entry.json` and the manifest. The editor block inside the FBX
+  files still holds the notifies without a class, because `stamp` does not touch the FBX files. A clip that is exported
+  again gets them there too.
+- The legality review left questions for the designer (`_work/legality_review.md`): five head holds whose forearm lies
+  at the front of the neck, two throws that let go before the landing, a hand on the face in four clips, and the trips
+  and the snap-down double in Greco-Roman. Until they are answered the defaults of that file apply.
+- Legality is ruled for NCAA folkstyle from `TODO.md` 2.2. The UWW illegal holds were not reviewed: freestyle allows
+  every clip, and Greco-Roman excludes only what uses or holds the legs.
+- The response data (posture, supports, free limbs, side) are written by hand from the description of each spec, not
+  measured. The grips at the start and at the end are measured.
+- 18 files in `Branch/` are named by no `entry.json` and were left as they are: the sidecars and projects of
+  `T_EscapeTilt_*` in the four `Near-Pin/Escape ... Tilt ...` folders (those entries now play `T_NearPinEscapeTilt_*`),
+  and `Match Flow/Warmup/Male/T_Warmup_Mirror_Take_01.*`.
+- The Unreal calls of the import script were run against the mock only (`tools/tests/unreal_mock.py`).
 
 **Editing**
 
@@ -1765,14 +2125,30 @@ it still compares the whole lists of the worker and of the UI thread.
 - A clip of one wrestler loaded onto the other wrestler is turned about the origin of the mat, the centre of the pair in
   the library; in a timeline whose pair stands elsewhere it lands at the point opposite its own place. A driver
   primitive of such a clip that is anchored to the world (not to a bone) is not turned.
-- A project file (`.motion.json`) carries no rig scale. Quick Load of a library project onto SK_Male therefore scales
-  its distances as if it had been made on the built-in character (A at z -69.4 instead of -70, about 0.6 cm on every
-  position channel); **Open** keeps them as they are, and the FBX files of the library carry the scale of their rig.
+- A project file (`.motion.json`) carries no rig scale; Quick Load reads it at the scale of the model each wrestler
+  names (see [Opening the editor](#opening-the-editor)). A model that was never loaded in this browser is read at the
+  scale of the mannequin, as before; load that character once (Rig tab) and Quick Load the file again. An entry that
+  **Import** added before 2026-12-04 kept no models and is read as before; import the file again. A model is known by
+  its file name only, so two different characters saved under one file name share one remembered scale.
 
 **Joints and the gizmo**
 
-- The foot control has a yaw and a heel lift only. A leg turned about the hip turns the foot about the vertical with it
-  and keeps the heel lift; the foot does not pitch or roll with the shin, and a knee bend does not pitch it.
+- The foot has three axes in two kinds of channel: the yaw and the heel lift of 1.0, and `fk.foot_<s>.rot` for the
+  rest. The heel lift turns about the ball and the FK rotation about the ankle, so the pitch part of a ring drag of a
+  free foot moves the ankle (as the Heel Lift always did), and a pitch beyond the range of the heel lift continues
+  about the ankle. A pinned foot turns about the ankle only; its heel is raised about the ball with **Foot Roll /
+  Heel Lift** in the inspector. The FK rotation acts on top of a pin, so a pinned foot can be turned off the mat without a contact
+  problem (the pin holds the ankle), and the mat check does not see the toes.
+- Foot lock and the mat pins read and hold the foot yaw. The part of a foot's turn that `fk.foot_<s>.rot` holds is not
+  seen by the turn test of the foot lock (20°) and is not held by a pin: it plays on under the pin as keyed.
+- While the toes of a foot point within 5.7° of straight up or down, the foot yaw is not defined; a Foot drag keeps it
+  there and `fk.foot_<s>.rot` takes the turn.
+- A hip or knee turn that cannot keep the knee on its side with the foot yaw of the turn about the vertical falls back
+  to the earlier rule: the yaw follows the forward direction of the foot, which can change by a large amount when the
+  leg passes the vertical. The pose of the frame is as asked; between two keys on either side of such a turn the foot
+  can roll, because yaw and `fk.foot_<s>.rot` are interpolated separately.
+- A knee bend about an axis that is not the hinge of the knee turns the thigh about its own length (the solver keeps
+  the knee where it is); the foot follows the shin, which then has not turned by the turn of the ring.
 - With IK ↔ FK between 1 and 99 the IK rules apply to the targets; the limb on screen is a blend of the two poses, so it
   follows the drag only in part.
 - When Body Follow is driven by the limb that is dragged, moving its target moves the trunk as well, so the hand or foot
@@ -1791,14 +2167,25 @@ it still compares the whole lists of the worker and of the UI thread.
 
 **Chain drawer**
 
-- The cards are not stored: a reload empties the drawer (its height is kept). Return a card to Quick Load to keep its
-  animation.
+- The clip data of the cards is part of the project (about 10 to 20 KB for each distinct clip): it is in the saved
+  file, the autosave, every recovery snapshot and every undo step in memory, the solver receives it with the project,
+  and the Script panel shows it among the fields it does not know. **Clone to new tab** hands the project over through
+  the browser storage (about 5 MB), which a very long chain can exceed. A project that is saved with cards and then
+  baked into the library (`tools/branch.mjs bake`) keeps them in the library's project file; use **Clear** before
+  **Save** when that is not wanted.
+- A card of a folder file knows its folder by name only, because a file handle cannot be written into a project file
+  and the browser does not tell the path of a folder. Two folders of one name (the `Male` folders of two techniques)
+  cannot be told apart: the card plays the file of its name in the connected folder of that name. While no such folder
+  is connected the card is missing.
+- **Return to Quick Load** adds an entry to the clip list, which is not part of the undo history: undo takes back the
+  change of the card, and the entry stays in the list.
+- The cards are not mirrored by mirror and not retimed by a timing change: each card is a clip of its own. The
+  **Loop** switch and whether the drawer is open are not stored.
 - The preview cuts at every seam whose poses differ; it does not blend.
 - A card of one wrestler plays the timeline for the other wrestler, at the frame rate of the timeline, as Quick Load
   does; an edit of the timeline afterwards makes the measured seams of such a chain stale until the next preview.
 - The frames are solved on the UI thread when they are first shown, and the files of a connected folder are read (FBX
   files fitted) when the preview starts, so a long chain takes a moment to prepare.
-- The cards are not part of the undo history: × and Clear cannot be undone.
 - Seam hints are rules of thumb. The directions use the Root Travel yaw of each wrestler at the end of the earlier card,
   so they read oddly for a wrestler lying on the mat. Body parts are named from Unreal bone names; other bones keep their
   own names.
@@ -1845,10 +2232,27 @@ it still compares the whole lists of the worker and of the UI thread.
 
 **Floor anchor**
 
-- A re-pinned contact moves for its whole interval. On the frames of that interval where Root Travel did not move
-  with it (a key of the drag on one frame of an animated Root Travel), the contact can then show a problem. Alt
-  moves the whole clip consistently; to re-pin only from the playhead on, split the contact in the Contacts tab
-  first.
+- A released pin is split by the frames on which the drag moved the wrestler (see
+  [Floor anchor](#floor-anchor)), which adds one or two contacts per pin and drag: the contact list and the CONTACTS
+  rows of the timeline grow. Shift on release keeps one contact per pin; that contact then moves for its whole
+  interval and can show a problem on the frames on which Root Travel did not move with it.
+- Only the pins that act on the playhead are released and re-pinned. A contact of the wrestler that acts on other
+  frames keeps its place, also where the drag moved the wrestler: after a drag that changed the rest value or set the
+  first key of Root Travel (every frame moves), the mat pins of other intervals are where they were. Alt moves every
+  mat pin of the wrestler.
+- Between an unmoved frame and the playhead a hand or foot follows the blend of a contact (ease in and out), and Root
+  Travel follows its own curve between the keys. Where the wrestler stands still before and after, the two agree.
+  Otherwise the limb can lead or lag the body on those frames, and after a large move the validation can report there
+  a limb that cannot reach. A knee or elbow pin is free between its parts, and while it fades the validation can
+  report that the pin is missed.
+- A frame counts as moved from a change of 0.001 cm or degrees. An eased Root Travel curve is that close to the old
+  one a few frames before the next key, so the third part of a split can start a few frames before that key.
+- The pin switch of the inspector (CONTACT PINS) ends the contact under the playhead only: a later part of a split
+  pin stays.
+- With an active track that has keys on both sides of the playhead, an uncommitted Root Travel edit reaches the solver
+  as one key of the sampled composite, on the playhead only. Body Follow smoothing averages that key away in the
+  preview, so the pins can seem to hold although the stored key moves the wrestler out of their reach. This is so for
+  every live edit of Root Travel under tracks, not only for the anchor.
 - With Body Follow smoothing or lag (`follow.smooth`, `follow.lag`), the body follows the Root Travel of the
   neighbouring frames. A key that the anchor sets on one frame therefore bends the body towards the frames around
   it, in the preview as in the result; the pinned limbs land where the move puts them.
@@ -1886,8 +2290,7 @@ These issues were reported by the viewport audit and are not fixed:
 
 - a stale bounding sphere;
 - F skews the orthographic views;
-- the handle geometry leaks;
-- the foot gizmo stores two axes.
+- the handle geometry leaks.
 
 ## The branch library
 
@@ -1895,6 +2298,9 @@ These issues were reported by the viewport audit and are not fixed:
 with Anim Notifies. `tools/branch_tree.mjs` is the tree as data and names the source of every entry;
 `node tools/branch.mjs export` builds the folder from it. `Branch/INDEX.md` lists every entry with its clip, status,
 length, end position and winner. `Branch/WALKTHROUGH.md` shows how to load, create and export a clip by hand.
+`tools/notify_classes.mjs` names the Blueprint class of every notify, and `tools/clip_meta.mjs` holds the ruleset
+legality and the response data of the techniques (see [Anim Notifies of every clip](#anim-notifies-of-every-clip) and
+the section after it).
 
 | Folder | Contents |
 | --- | --- |
@@ -1988,11 +2394,14 @@ files of the set (with 726 `entry.json`, 726 sheets, 1,452 sidecars and 1,452 pr
 
 The entries from neutral are chosen from what the opponent shows, never at random (`TODO.md` 2.6, approved by
 Mr Shabazz). `Branch/Match Flow/Neutral cues/` holds what a wrestler can show (source
-`moves/br_neutral/NeutralCues.mjs`, 26 clips for both sexes):
+`moves/br_neutral/NeutralCues.mjs`, 38 clips for both sexes):
 - six stance loops: left lead, right lead or square, each upright or low;
 - six stance changes, each one hop;
 - six hand clips (guard high or low; a reach low or high with either hand), layered from the spine in the game;
-- the in-place steps of the right-lead and the square stance (the game's `L_StepF/B/L/R` serve the left lead).
+- the in-place steps of the right-lead and the square stance (the game's `L_StepF/B/L/R` serve the left lead);
+- since 2026-12-04 the same four steps in each of the three low stances (`N_StepLeftLeadLowF/B/L/R`,
+  `N_StepRightLeadLow…`, `N_StepSquareLow…`): the hips at the low stance's height, the same cycle and the same in-place
+  convention, states `Cue.Stance.*`, `Cue.Level.Low` and `Cue.Motion.*`.
 `Neutral (idle movement)` now plays `N_StanceLeftLeadUpright`, which is the NEUTRAL idle with one breath, and
 `NeutralIdleMovement` is under `Not in the branch`.
 
@@ -2037,11 +2446,14 @@ Leg Lace Fail needed `reseat` on their last key so that the end grips seat afres
 | `Windows` | `BranchWindow_A` (state, on A's sequence only) | Frame 0 to the boundary | The frames in which A's player or NPC can decide the branch |
 | `Windows` | `BranchWindow_B` (state, on B's sequence only) | 40 % of the setup to the boundary | The same for B. The game compares the two responses |
 | `Windows` | `BranchWindow_A`, `BranchWindow_B` of a continuation clip (states, one per sequence) | The frames of the spec's `window`; the rungs of the near-fall ladders open both on frame 0 and close them where the settle begins; the tie loops open them on 'LoopStart' (frame 0) and close them 0.1 s before the end | A clip without a boundary that goes on to another clip. Payload: `window: "continuation"`, `wrestler`, `role`, `closes` (the mark on the closing frame, `Settle`, or `Window end`), `next` (the clip that follows when nobody responds), `technique` |
-| `Count` | `NearFall_Criteria` (state, both sequences) | Where the wrestler on the bottom is inside the near-fall criteria: the source's frames, or measured (`criteria: 'auto'`: the chest at 45 degrees or less to the ceiling with the lower shoulder or the head within 25 cm of the mat, 24 cm female) | Near-fall points: the game adds up uninterrupted criteria time across clips. Payload: `count: "criteria"`, `bottom` (`A` or `B`, the wrestler on the back), and `scored: false` in a clip that leads into a ladder (the points start with the first rung) |
+| `Count` | `NearFall_Criteria` (state, both sequences) | Where the wrestler on the bottom is inside the near-fall criteria: the source's frames, or measured (`criteria: 'auto'`: not facing the mat, and both shoulders within 25 cm of the mat (24 cm female), or the lower shoulder on the mat with the line of the shoulders at 45 degrees or less, or the chest at 45 degrees or less with the head on the mat, or, since 2026-12-04, the back flat to the mat (the chest at 30 degrees or less from the ceiling) with the lower shoulder within 25 cm). Since 2026-12-04 also every clip with back exposure outside the ladders: a throw, trip or turn with a `Landing.*` state, and a clip that starts in a hold with a wrestler held on his back (scored) | Near-fall points: the game adds up uninterrupted criteria time across clips. Payload: `count: "criteria"`, `bottom` (`A` or `B`, the wrestler on the back), and `scored: false` in a clip that leads into a ladder (the points start with the first rung) |
 | `Count` | `Shoulders_Down` (state, both sequences) | Every frame on which both shoulders of the bottom wrestler are flat on the mat, measured on the baked clip of each sex (`down: 'auto'`: both shoulder joints at most 18 cm above the mat, 17 cm female, with the chest facing up, 60 degrees or less) | The fall: the game adds up contiguous down time across clips, and 1 s is a fall. No sequence other than a fall shows 1 s. Payload: `count: "down"`, `bottom` |
 | `Flow` | `Branch` | The boundary frame | The last frame that the Success and the Fail clip share |
 | `Flow` | `Outcome_Success`, `Outcome_Fail`, `Outcome_ScrapSuccess`, `Outcome_ScrapFail`, `Outcome_Scrap`, `Outcome_ScrapStalemate`, `Outcome_Done` | 6 frames before the last frame | The result. Payload: `series`, `entry`, `result`, `winner` (`A`, `B` or `none`), `winnerRole`, `next` (the parenthesis of the PNG), `endsOn`, `technique` |
+| `Flow` | `TurnPair180` (only in a clip whose end position is `<POS>_TURNED`) | The last frame | The clip ends on its position turned 180° about the pair origin (built with `rot180`: Back Heel Trip Success on `BROKEN_TURNED`, Head Chancery Drive Opponent Success on `NEARFALL_TURNED`, 2026-12-04). The game turns the pair 180° about the pair origin, as `RotOnSuccess` does to `PairYaw`, so the next clip, which starts on the base position, joins without a jump. Payload: `yaw: 180`, `pivot: "pair"`, `endsOn` (the base position, for example `NEARFALL`) |
 | `Events` | One per mark of the source, for example `Grip`, `LevelChange`, `Lift`, `Impact`, `Mat`, `Exposure`, `Control`, `Break`, `Whistle` | The frame of the event | Sound, effects, scoring |
+| `Cues_ThrowStart`, `Cues_ThrowLift`, `Cues_ThrowAmplitude`, `Cues_Landing` | `Throw.Start.Standing` / `.ParTerre`, `Throw.Lift.Full` / `.Partial` / `.None`, `Throw.Amplitude.Grand` / `.Short`, `Landing.Danger` / `.Prone` / `.Flank` / `.Chest` (states, on the sequence of the wrestler thrown) | From the lift (or the start of the fall or the turn) to the landing; the landing while it holds | The UWW points (Art. 35 to 38, `TODO.md` 2.2), with the game's control and back angle. Measured per rig (2026-12-04, see "UWW scoring states, tie cues and the new clips") |
+| `Cues_TieWeight`, `Cues_TieArm`, `Cues_Level`, `Cues_Stance` | `Cue.Tie.Weight.*`, `Cue.Tie.Arm.*`, `Cue.Level.*`, `Cue.Stance.*` (states, each wrestler on his own sequence) | The frames in the tie of the tie loops and the tie clips | The entries from the tie (`TODO.md` 2.6). 2026-12-04 |
 
 A clip without a branch (starting positions, match flow, hold clips) has the `Outcome` notify and its events only, unless
 its source gives `window` (a continuation clip, above) or `count`. A source file can set its own windows with
@@ -2052,7 +2464,88 @@ In the editor the windows appear
 in the WINDOWS rows of the timeline, where they can be moved and resized and an ideal frame can be marked as
 `SweetSpot_A` or `SweetSpot_B` (see [Response windows](#response-windows-windows-lane)); the library clips have no sweet
 spots yet. In Unreal the tracks arrive as
-`ME_Phases`, `ME_Windows`, `ME_Flow`, `ME_Events` and `ME_Count`; the payload stays in the sidecar and the manifest.
+`ME_Phases`, `ME_Windows`, `ME_Flow`, `ME_Events` and `ME_Count` (and `ME_Cues_<kind>` for the cue states: one track per kind of tag, `Cues_Stance` for `Cue.Stance.*`, `Cues_TieArm` for `Cue.Tie.Arm.*`, `Cues_ThrowLift` for `Throw.Lift.*`, `Cues_Landing` for `Landing.*`).
+
+**Notify classes (2026-12-04).** Every notify of the library names the Blueprint class of its kind and carries its
+payload a second time as `payload.properties`, the instance variables of that class. The import script creates the
+notify with the class and sets the properties, so the payload reaches the game. The classes are the game's, in
+`/Game/Anim/Notifies` (`Tools/src_notify.py`); the table is `tools/notify_classes.mjs`.
+
+| Kind | Notifies | Class | Properties |
+| --- | --- | --- | --- |
+| outcome | `Outcome_<Result>` | `BP_AN_Outcome` | `Series`, `Entry`, `Result`, `Winner`, `WinnerRole`, `Next`, `EndsOn`, `Technique`, `NotifyName` |
+| turn | `TurnPair180` | `BP_AN_TurnPair` | `Yaw` (number), `Pivot`, `EndsOn` |
+| event | Every other instant notify: `Branch` and the marks | `BP_AN_Event` | `Label` (the mark as written, for example "Grip broken") |
+| window | `BranchWindow_A`, `BranchWindow_B` | `BP_ANS_Window` | `Wrestler`, `Kind` (`branch` or `continuation`), `Closes`, `Next`, `Technique` |
+| count | `NearFall_Criteria`, `Shoulders_Down` | `BP_ANS_Count` | `Count` (`criteria` or `down`), `Bottom`, `Scored` (true or false) |
+| cue | States named like gameplay tags (`Cue.*`, `Throw.*`, `Landing.*`) | `BP_ANS_Cue` | `TagName` |
+| phase | `Phase_<Name>` | `BP_ANS_Phase` | `Phase` |
+
+- The class path has the form Unreal loads: `/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C`.
+- A property is a string unless the table says otherwise; a payload field that is missing gives an empty string.
+- `export`, `game` and `mirror-idles` write the class and the properties as they bake. `--outcome-class <path>` replaces
+  the class of the Outcome notifies, `--notify-classes <file.json>` other entries (`{ "<kind>": "<path>" | null, "dir":
+  "/Game/Other" }`), and `--notify-classes none` exports without classes.
+- `node tools/branch.mjs stamp` writes them into the clips that are already on disk, without baking: the sidecar, the
+  project (`<clip>.motion.json`) and `entry.json` of every entry, then the index. It writes only files that change, so
+  a second run writes nothing. The FBX files are not touched; the editor block inside them keeps the notifies as baked.
+- A notify that names another class keeps it. A state of no listed kind gets none.
+- Without the classes in the project the import still completes: the script warns for each class path and uses its
+  default classes.
+- The game's asset pipeline maps the same notifies to the same properties when it annotates its own sequences
+  (`map_notify` in `Tools/50_branch_assets.py`). On 2026-12-04 both gave the same class and properties for all 14,020
+  notifies of the manifest.
+
+### Ruleset legality and response data (2026-12-04)
+
+Two facts the game needs and a clip cannot show by itself are kept in `tools/clip_meta.mjs`, keyed by spec id, apart
+from the specs in `moves/`. `node tools/branch.mjs index` merges them into `entry.json` (`sexes.<Sex>.legal`,
+`sexes.<Sex>.response`) and into every record of `manifest.json` `clips` (`legal`, `response`); every export ends with
+the index. Nothing is baked. The records of `gameOriginals` and `solo` carry neither.
+
+**`legal`** (every clip): which rulesets allow the technique (`TODO.md` 2.2).
+
+| Field | Contents |
+| --- | --- |
+| `folk`, `free`, `greco` | true or false: NCAA folkstyle, UWW freestyle, UWW Greco-Roman. The Success and the Fail of a technique carry the same values |
+| `conditions` | The folkstyle conditions that apply: `noSlam`, `controlledTrip`, `headlockWithArm`, `noChoke`, `noHandsLocked`, `noCutBack`, `noBackTrip`, `handsOffFace` |
+| `checks` | For each condition: true (met), false (not met) or null (open) |
+| `why` | The reason for every false value and every condition |
+| `review` | A note where the ruling is the designer's to make |
+
+- Folkstyle has no par terre. Greco-Roman has no leg attacks, no holds on a leg, no leg rides, and nothing that starts
+  from a position only those reach; trips stay on by `TODO.md` 2.6, with a review note. Freestyle allows everything.
+- `noSlam`, `controlledTrip` and `headlockWithArm` are measured from the contacts of the technique's Success clip each
+  time the index is written. A throw is under control when a hand of the thrower holds the opponent on the frame of the
+  landing mark (`Impact`, `Mat`, `Landed`, `HipOnTheMat`, `HandsOnTheMat`). A check that fails sets `folk` to false.
+- The other conditions need the joints. `node tools/legality_review.mjs` measures them on the clips, and the rulings
+  are entered in `REVIEWED` of `tools/clip_meta.mjs`.
+- On 2026-12-04, of 253 techniques: 16 are par terre (off in folkstyle), 98 are off in Greco-Roman, and two throws
+  fail `noSlam` (the Back-step throw and the Whizzer hip-over), while 24 lifts, throws and trips pass. The review for the designer is `_work/legality_review.md`.
+
+**`response`** (the clips in which the wrestler underneath or held acts: 48 specs, 376 clips): what the move needs
+and how it ends (`TODO.md` 2.7). The names are those of the game's masks (`Tools/lib_meta.py`).
+
+| Field | Contents |
+| --- | --- |
+| `class`, `also` | The option it is offered under (`escape`, `reversal`, `sitout`, `bridge`, `turnin`, `turnout`), and further options its movement contains |
+| `route` | The technique in a few words |
+| `posture` | The posture it starts from, one or a list: `BellyDown`, `Base`, `Seated`, `SideLying`, `BackExposed`, `Bridging`, `Standing` |
+| `supports` | The mat supports it needs: `HandL`, `HandR`, `ElbowL`, `ElbowR`, `KneeL`, `KneeR`, `FootL`, `FootR`, `Head`, `Shoulders` |
+| `free` | The limbs and joints that must be free to move: `ArmL`, `ArmR`, `LegL`, `LegR`, `HipL`, `HipR`, `ShoulderL`, `ShoulderR`, `Neck` |
+| `side` | `In` (it turns toward the opponent), `Out` (away from him) or `None` |
+| `opponentSide` | Where the opponent is when it starts, seen from the performer: `L`, `R`, `Front`, `Behind`, `Above` |
+| `hold` | `compatible`: the restraint of the start position (`Waist`, `LegRide`, `FrontHead`, `RearStanding`, `SingleLeg`, `Chest`, `Cradle`, `Tilt`, `ArmBar`, `Peterson`); `clears`: the restraints a success removes; `requires`: what the opponent must be doing; `blockedBy`: restraints that rule it out |
+| `start` | `position` (the clip's `from`) and `contacts`: the grips on the first frame |
+| `end` | `position`, `posture` of the performer, `onTop` (`A`, `B` or null on the feet), `holdCleared` (false when the clip ends under the same restraint), `contacts` and `contactsFrom` |
+
+- The table is written for the clip as authored. A mirror image has left and right exchanged in `supports`, `free` and
+  `opponentSide`; `side` stays, because it is relative to the opponent.
+- A contact is `{ by, effector, on, bone, type }`: who holds, with which hand, whom, on which bone.
+- The grips at the end are those of the position the clip ends on, taken from the first frame of the clips that start
+  there (`contactsFrom: "position"`). A clip records its last grips some frames before its end, so its own last frame
+  is used only where no clip starts on that position (`contactsFrom: "clip"`).
+- The index names a spec that starts with the roles exchanged ("(A bottom)", "(A held)") and has no entry in the table.
 
 ### The near-fall ladder (Near-Pin, 2026-12-01)
 
@@ -2146,6 +2639,10 @@ Near-Pin, on the holds `ARMBAR_NEAR` and `ARMBAR_DOUBLE`, entered from Arm Bar S
 Double Arm Bar Success (Pin Series); their escapes are the Near Arm Bar and the Double Arm Bar Series. See "The arm-bar
 holds and their ladders".
 
+**The ladder of the spladle hold** (`moves/br_spladle/`, 2026-12-04). `Left / Right Spladle Near Fall 2 Points` (2.5 s),
+`… 3 Points`, `… 4 Points` (1.0 s each) and `… Fall` in Near-Pin, on the hold `SPLADLE`, entered from Spladle Success
+of the Left / Right Legs In Series; its escapes are the Spladle Series. See "The spladle and its ladder".
+
 **Clips that lead into a ladder.** Every clip whose `next` is Near-Pin or a hold's `Near Fall 2 Points` and that has
 no count of its own (the turns and throws into NEARFALL, the cradle and tilt turns, Peterson, Hip Over and Standing
 Peterson Success, the escapes back into a hold) gets measured count states on export: `Shoulders_Down` and
@@ -2218,7 +2715,9 @@ the arm bar:
   flat at the end, before 0.82 s and 0.93 s); in the double arm bar escape A turns a little away as the heels walk in,
   so a shoulder is off the mat by 0.20 s (before 0.45 s); and the female hand on the knee in the double scramble's
   Success moved 3 cm closer (it was 1.0 cm out of reach at 1.27 s).
-- **The Far Arm Bar Series stays unreached**: no technique ends in `ARMBAR_FAR`.
+- **The Far Arm Bar Series** has no ladder of its own: A hops over B to the near side and the near arm bar's ladder plays
+  out from there (the hop over, below). It is reached from the far arm bar turns (below, 2026-12-04), which end in
+  `ARMBAR_FAR`.
 
 Measured on the exported 60 fps projects, male and female (50 entries re-exported, among them 20 new ones; the index
 has 777 entries):
@@ -2238,6 +2737,194 @@ has 777 entries):
   bounces. The double scramble's Fail keeps its flagged rise (A's stand-up attempt, listed above).
 - No reach or contact findings at 60 fps in any of these clips. The rungs show the overlaps of the NEARFALL rungs (A's
   chest and head over B's torso as he drives across; female up to 16 cm, as in `NearFall2` to `4`).
+
+**The hop over: the Far Arm Bar Series** (2026-12-04, `moves/br_holdfall3/FarArmBarHopOver.mjs`). Mr Shabazz: "The Far Arm
+Bar Series can have Player A hop over to the near-side during the hold, and then play out the near arm bar series." In
+`ARMBAR_FAR` A lies across B from B's right side and the barred arm (B's right) is folded behind B's back on A's side. A hops
+over B's body to B's left side and keeps the bar; the barred arm, which stays where it is under the small of the back, is
+then on the side away from A, as in the near arm bar.
+- **What it shows** (2.07 s, male and female): as A comes off the knees onto the toes, B turns to his free side to take
+  the weight off the trapped arm ('Turn', 0.13 s): the right shoulder comes up and the knees fall to that side, the feet
+  where they are; A's right hand leaves the crotch for B's far hip. A drives the hips up and hops ('Hop', 0.43 s): the
+  chest stays on B's chest as the pivot, the hands post on B (the left on B's right shoulder, the right on the far hip),
+  and the legs, knees out and down, straddle B's fallen knees and swing over. A comes down on the toes on the near side
+  ('Land', 1.10 s); the right hand goes under the head and the left into the crotch, and he sinks onto the knees while
+  B's knees come back up. A drives the chest across the high shoulder ('Flattened', 1.57 s) and B is flat on both
+  shoulders from 1.65 s (female 1.67 s) to the end ('Settle', 1.73 s). One step for A (the hop, both feet together),
+  none for B, no bounce.
+- **The sides.** The hop takes A to B's other side, so a clip that starts on `ARMBAR_FAR` cannot end on `ARMBAR_NEAR`:
+  it ends on its mirror image, where the Left arm bar's ladder starts. The authored clip `T_FarArmBarHopOver_R` (starts on
+  `ARMBAR_FAR`, where the far escapes start) leads to `Left Arm Bar Near Fall 2 Points`; its mirror image
+  `T_FarArmBarHopOver_L` (starts on the mirror image of `ARMBAR_FAR`) ends exactly on `ARMBAR_NEAR` and leads to `Right Arm
+  Bar Near Fall 2 Points`. The Left ladder's escapes are the mirror images of the Near Arm Bar Series (`Mirror images`),
+  as for any Left ladder (TODO.md).
+- **Kind, windows, count.** A continuation clip like a rung (a `single`, no boundary, no Fail clip): `BranchWindow_A` and
+  `_B` from the first frame to 'Hop' (0.43 s; `closes: "Hop"`, `next` the first rung); a response by B in them leads to
+  the escapes of the Far Arm Bar Series, which start on `ARMBAR_FAR`. `Outcome_Done`, winner none. `NearFall_Criteria`
+  over the whole clip with `scored: false` (the points start with the first rung, as after a turn); `Shoulders_Down`
+  measured: the first frame and the last 0.42 s (female 0.40 s).
+- **The tree.** Far Arm Bar Series: `Far Arm Bar Hop Over` (the `_R` clip, next `Left Arm Bar Near Fall 2 Points`) and
+  `Far Arm Bar Hop Over (mirror image)` (`_L`, next `Right Arm Bar Near Fall 2 Points`), neither in the PNG; the escapes
+  are wired like those of the near and the double arm bar, except that Escape Far Arm Bar Fail, which ends back in the
+  far hold, leads to the hop over (it led to Near-Pin, which has no clip on `ARMBAR_FAR`), and Escape Far Arm Bar Success
+  now leads to Top / Down (the PNG and before: Reversal Series). For this the Fail of `EscapeFarArmBar` keeps A turned
+  toward the bar under B's chest until B flattens him at the end (0.23 s flat at the end, female 0.22 s; before about
+  1 s), and both far escapes carry measured count states (`bottom: 'A'`). Setup and Success are unchanged (the shared
+  key after the boundary moved B's catching hand by 0.03 cm).
+- **Measured** on the exported 60 fps projects, male and female: first and last frames of both clips on all joints
+  against `ARMBAR_NEAR` (and its mirror image) built from the poses, the first frames of both rungs 2 and of the four far
+  escape clips and their mirror images (roles exchanged): 0.000 cm (the probe's 0.1 cm). Seams hop over to rung 2 and
+  far escape Fail (and its mirror image) to the hop over: 0.000 cm. B inside the near-fall criteria on every frame (chest
+  at 16.2 degrees or less, male; 16.1 female). Longest contiguous `Shoulders_Down` across a seam: hop over to rung 2
+  0.43 s (female 0.42 s), escape Fail to the hop over 0.25 s (0.23 s). No reach or contact findings; the overlaps are
+  those of the holds (A's upper arm 10 to 12 cm into B's thigh at the crotch grip, female torsos up to 15 cm for 2
+  frames).
+- **In the game** (2026-12-04, late): the game's library tour measured 2.47 cm (A's barring hand) from the end of both
+  clips to the rung that follows. The library's seam is 0.000 cm; the game's asset solve (`Tools/branch_solve.py`) read
+  `to: 'ARMBAR_NEAR (mirror image)'` without the remark, so it solved the last frame on the wrong mirror image of the hold,
+  without the hold's grips. It now reads the remark as the game's data does (`Tools/lib_data.py`), and the solved seam is
+  0.000 cm too. Nothing here changed. Note for single-sex exports: `node tools/branch.mjs export --sex Male` writes
+  `entry.json` (and so `manifest.json`) with that sex only. The male Head Chancery Drive Opponent Success, exported
+  alone that evening, had dropped the female record; it was exported again with `--sex both` (motion and notifies of both
+  sexes unchanged, only the notify ids are new).
+- `INDEX.md` no longer prints the escape rows of the arm-bar holds, the cradle and the tilt pins in bold: `NEXT_POS` of
+  `tools/branch.mjs` lists those holds for Near-Pin.
+
+**The far arm bar turn** (2026-12-04, `moves/br_fararmbar/`). No technique ended in `ARMBAR_FAR`, so the Far Arm Bar
+Series could not be reached. Mr Shabazz chose option 1 of the open question (TODO.md): "Create a new far-side arm bar turn
+from both Folkstyle Top / Down and Par Terre", and added: "Create a series for both sides and both sexes in both styles, as
+is standard." A bars the far arm, the one DoubleArmBar bars second, and turns B toward the bar, over the far shoulder onto
+his own barred arm, so the arm ends folded behind B's back under A's chest: exactly `ARMBAR_FAR`.
+- **The specs.** `FarArmBar` starts on `TOP` (the referee's position, folkstyle Top / Down), `FarArmBarParTerre` on
+  `PARTERRE`; both are right-handed (`side: 'R'`), the Left clips are their mirror images. Their late versions
+  `FarArmBarLate` and `FarArmBarParTerreLate` follow `ArmBarLate`: the setup and the Success are imported, the Fail is a
+  late turn that B punishes by standing up. The tree plays the late versions, as for the arm bar and the double arm bar;
+  the base specs (Fail: B frees the arm and builds to the base, `TOP`) are under `Not in the branch`. The shared keys of
+  the follow-through are in `moves/br_fararmbar/poses.mjs`.
+- **What it shows** (Success 1.87 s, male and female). From `TOP`: A's right arm leaves the waist, reaches over B's back
+  and the far shoulder and hooks the far elbow, the left hand staying on the near arm; B sits back and lifts the head,
+  then the far hand comes off the mat as A pulls the elbow back and B sinks onto the far shoulder, the knees still under
+  him (the boundary, 0.53 s). From `PARTERRE`: A lets go of the hips and comes up off the knees onto B's left side in one
+  move (the right knee swings round behind B's feet, the left foot steps up beside the waist, the plants of the
+  referee's position), hooks the far elbow over the far shoulder and takes the near elbow; B stays flat, lifts the head
+  and pulls the elbows in, and the far elbow is pried off the mat (0.53 s). Then both clips go on alike: A pries the far
+  arm up behind B's back and drives across the shoulders ('Bar lifted', 0.67 s); without the far post B tips over the far
+  shoulder, toward the bar, onto the barred arm; A lets the elbow go to B's weight, puts the right hand over the top hip
+  and walks round to the head (the left foot, the right foot, then both feet together into the sprawl), the left arm
+  going round the head; B comes down flat on his back with the arm folded behind him ('Back', 1.43 s) and A settles
+  chest to chest from B's right side. Steps: A two (`TOP`) or three (`PARTERRE`, with the move off the knees), B one (the
+  legs through the roll); no bounce.
+- **The Fail** (late, 2.60 s): A starts to drive, but B clamps the far elbow to his ribs, rips it out of the hook and posts
+  the hand ('Arm free', 0.67 s), pushes back up to the base ('Base', 0.77 s; from `PARTERRE` the knees come under him on
+  the way) while A's right arm goes back round the waist, and goes on from the referee's position (0.93 s) into the
+  stand-up of `StandupEscape` with the roles exchanged, as `ArmBarLate`: 'Step up' 1.20 s, 'On the feet' 1.63 s, 'Grip
+  broken' 1.83 s, 'Cut away' 2.07 s, `NEUTRAL`. B takes three steps (the stand-up's), A two (three from `PARTERRE`). The
+  base specs' Fail (1.27 s) stops on the base: `TOP`.
+- **Windows and count.** The default windows (`BranchWindow_A` 0 to 0.53 s, `_B` 0.22 to 0.53 s). The Success carries
+  measured count states (`count: { bottom: 'B', S: { criteria: 'auto', down: 'auto', scored: false } }`; it leads to the
+  hop-over, not straight to a ladder, so it states them itself): `NearFall_Criteria` from 1.27 s to the end, not scored
+  (the points start with the first rung of the ladder the hop-over leads to), and `Shoulders_Down` the last 0.25 s
+  (female 0.20 s). `tools/uww_facts.mjs` measured the turn: `Throw.Start.ParTerre`, `Throw.Lift.None`,
+  `Throw.Amplitude.Short` at 0.98 s and `Landing.Danger` from 1.13 s (the other entries of `tools/uww_states.mjs` came
+  out unchanged). The Fail has no back exposure and no count states. Legal: the `TOP` turn in all three rulesets, the par
+  terre turn not in folkstyle (par terre is UWW only).
+- **The tree.** Pin Series: `Left Far Arm Bar Fail` / `Success` and `Right Far Arm Bar Fail` / `Success`
+  (`FarArmBarLate`); Par Terre Series: the same four entries (`FarArmBarParTerreLate`); none in the PNG. Fail leads to
+  Neutral. Right Success ends on `ARMBAR_FAR` and leads to `Far Arm Bar Hop Over` (the `_R` clip, then `Left Arm Bar Near
+  Fall 2 Points`); Left Success ends on its mirror image and leads to `Far Arm Bar Hop Over (mirror image)` (the `_L` clip,
+  then `Right Arm Bar Near Fall 2 Points`). For the Left side the Far Arm Bar Series has the escapes of the mirror image of
+  the hold as rows of its own: `Escape Far Arm Bar (mirror image) Fail` (next `Far Arm Bar Hop Over (mirror image)`),
+  `Success`, `Scrap Fail` and `Scrap Success` (Top / Down), the mirror images of `EscapeFarArmBar` and its scramble that
+  `Mirror images` already had; the authored rows and folders are unchanged. The index has 847 entries.
+- **Measured** on the exported 60 fps projects, male and female, all 46 joints of both wrestlers: first frames against
+  the game's `TOP` idle and `S_PARTERRE` (mirror idles for the Left clips), last frames against `ARMBAR_FAR` built from
+  the poses (its mirror image with the editor's mirror), and the idles of `TOP` and `NEUTRAL`: 64 comparisons, largest
+  0.32 cm (the `TOP` idle's head, the probe's 0.1 cm per axis; `ARMBAR_FAR` and `PARTERRE` 0.000 cm). Seams from every
+  Success (Right and Left, the four specs) into the hop-over and into the four far escape clips (roles exchanged; their
+  mirror images for Left): 80 seams, all 0.000 cm. Longest contiguous `Shoulders_Down` across these seams: 0.27 s into
+  the hop-over (female 0.22 s), 0.52 s into an escape (female 0.45 s). No reach or contact findings at 60 fps; the deepest
+  overlaps are those of the positions (A's right shin along B's left calf in `TOP`, up to 10.8 cm; A's upper arm at the
+  crotch grip in the hold, 10 cm) and A's right thigh over B's left thigh for one frame as he steps round (14.4 cm male,
+  13.4 cm female, par terre).
+
+### The spladle and its ladder (2026-12-04)
+
+Mr Shabazz rejected the earlier spladle (a counter to the single leg from `SINGLE (A held)`, outside the branch): "If
+Player A has a standing right leg hook, then the far left leg is the target. Player B should be standing with hands prone
+on the mat. Player A reaches across his back and grabs the leg ducking his head underneath with such force on Player B's
+back that he rolls forward ultimately stopped by Player A's body hitting the mat, ultimately a pinning position." He sent
+a photo of the end, and added: "You can just start the spladle from wherever you need to complete the animation."
+`moves/cradles/Spladle.mjs` is re-authored to that (the old spec and poses are kept outside the repository):
+
+- **Start: `SIDE_LEGS_RIDE`**, the position of the Left and Right Legs In Series. No position of the library has B up on
+  his feet with the hands on the mat and A standing with a leg hook (TD_STAND has B on his knees and is not reached by
+  the branch; REAR has B upright). The side legs ride already has the hook on (A's leg laced in B's right leg, from the
+  first frame), has B's far leg as the target, and is reached by the legs-in entries, so the spladle is a third turn of
+  those series. The Right clip hooks B's right leg and takes the far left one; the Left clip is its mirror image.
+- **Setup** (0 to 0.63 s): B posts both hands and comes up on the free foot, hips high, the laced leg held up (one step);
+  A comes up with him onto the right foot with the lace kept, the right hand over the back to the far hip. A reaches
+  across the back and wraps both arms round the far thigh (the knee is out of reach from the back), then ducks the head
+  down past the far hip with the chest on B's back: the boundary.
+- **Success** (2.00 s): A lifts the far thigh, so B's last foot leaves the mat before his hips turn past it ('Far knee',
+  0.80 s), and drives on the back; B tucks the head and rolls forward over the shoulders, the hands leaving the mat as
+  the hips pass over them ('Over', 0.97 s). A goes over with B's hips and hits the mat first on his right side in front of
+  them ('Mat', 1.33 s): the roll stops against his body, B's left shoulder still up; both settle into `SPLADLE` (1.63 s),
+  B's shoulders flat for the last 0.52 s (female 0.48 s), then the first rung.
+- **Fail** (2.00 s), the counter: B pulls the far knee down out of the arms and sits the hips down onto both knees
+  before A can lift ('Sit down', 0.80 s), pulling the laced leg out of the lace as it goes down ('Hook cleared', 1.03 s);
+  A kneels at B's right side with the arm round the waist ('Control', 1.40 s): `TOP_RIGHT_SIDE`, the referee's position
+  from the rider's side, which leads to Top / Down. Steps: Success A 2, B 1; Fail A 1, B 2; no bounces.
+- **The hold, `SPLADLE`** (`moves/cradles/poses.mjs`, redefined; the name is kept), compared with the photo: as there, A
+  lies on his side on the mat (the right, the chest half turned to the mat so his own shoulders are not exposed), curled
+  round B's hips, which rest against his belly; his arms hold B's far leg up near his head (the right arm under the
+  thigh, the left over the knee); his left leg keeps B's other leg laced along the mat. B is on his upper back with the
+  head away from A. Unlike the photo, B's far knee is pulled toward his own left shoulder (hip flexion) rather than split
+  wide, as the research notes on the technique ask. Both of B's shoulders are on the mat (15.0 cm) with the chest 23
+  degrees from the ceiling: inside the near-fall criteria, and flat for `Shoulders_Down`.
+- **The ladder** (`moves/br_spladle/`: `SpladleNearFall2` to `4`, `SpladleFall`; the keys are in `_spladle.mjs`), modelled
+  on the Peterson and the arm-bar ladders (lengths, windows, `count`, settles), right-handed with the Left entries as
+  mirror images. A rides the hold without a step in rungs 2 and 4; B makes one effort per rung and never gets out. Rung 2:
+  he curls up toward the held leg, drives it straight to tear the knee out of A's arms and bridges; A pulls the knee back
+  toward the shoulder. Rung 3: he turns toward the laced leg and kicks it straight; A's left leg goes with it and
+  re-tightens the lace. Rung 4: tiring, he pulls at A's wrist under his thigh and bridges once more; A squeezes the knee to
+  the shoulder. The fall: a last bridge collapses, the count, the release; A lets go, unlaces and kneels up, B lies flat
+  (`SPLADLE_FALL_END`).
+
+| Entry (Left / Right) | Clip | Seconds | `BranchWindow_A`, `_B` | `NearFall_Criteria` | `Shoulders_Down` (male; female) | Next | Events |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| … Spladle Near Fall 2 Points | `T_SpladleNearFall2_R` (`_L`) | 2.50 | 0 to 2.00 s | 0 to 2.50 s | 0 to 0.03 s; 1.90 s (1.92 s) to the end | … 3 Points | Turn, Kick, Bridge, Regrip, Settle |
+| … Spladle Near Fall 3 Points | `T_SpladleNearFall3_R` | 1.00 | 0 to 0.50 s | 0 to 1.00 s | 0 to 0.05 s; 0.43 s (0.45 s) to the end | … 4 Points | Turn, Kick, Regrip, Settle |
+| … Spladle Near Fall 4 Points | `T_SpladleNearFall4_R` | 1.00 | 0 to 0.50 s | 0 to 1.00 s | 0 to 0.03 s; 0.45 s (0.47 s) to the end | … Fall | Reach, Bridge, Flattened, Settle |
+| … Spladle Fall | `T_SpladleFall_R` | 2.60 | none | 0 to 1.60 s (the release) | 0 to 0.03 s; 0.47 s to the end | To_The_Starting_Line_Done | Turn, Bridge, Fall, Whistle (1.50 s), Release |
+
+- **The escapes** (Spladle Series, Left and Right, not in the PNG; `EscapeSpladle` and `EscapeSpladleScrap`) start on the
+  hold with the roles exchanged and are wired like those of the arm-bar holds (`escHold`): Escape Fail back to the
+  ladder (B keeps the leg and the lace and folds A back; flat only for the last 0.08 s, female 0.05 s), Escape Success
+  to Top / Down (A pulls the knee out and rolls back over his shoulder onto his knees, B follows onto the ride: `TOP
+  (A bottom)`), the scramble to Top / Down: Scrap Fail on `TOP (A bottom)`, Scrap Success on `TOP_TURNED` (the pair
+  turned half round, "Turned ends" in `tools/BRANCH_AUTHORING.md`: the hold lies 60 to 100 cm off the pair origin, and a
+  plain TOP would have B travel 137 cm through A). In the Escape Success and the Scrap Fail B covers about 120 cm round
+  A with three steps, for the same reason.
+- **The tree.** Left and Right Legs In Series: `… Legs-In Spladle Fail` (Top / Down) and `… Legs-In Spladle Success`
+  (`… Spladle Near Fall 2 Points`); Near-Pin: the eight rungs and falls; the Spladle Series: the eight escape rows. None
+  is in the PNG. The old spladle's `Not in the branch/Spladle` folder is gone. `NEXT_POS` lists `SPLADLE` for Near-Pin.
+
+Measured on the exported 60 fps projects (`node tools/branch.mjs export --spec Spladle,…`: 20 entries, 80 FBX, 0
+failed; the index has 795 entries), male and female, with the editor's probe on all joints of both wrestlers:
+- Starts and ends: 76 comparisons (the Spladle against the first frame of the side legs turns, `SPLADLE` and the
+  `TOP_RIGHT_SIDE` idle or their mirror images; rungs and falls against `SPLADLE`; the escapes against `SPLADLE` with the
+  roles exchanged and the game's TOP idle, exchanged or turned): largest 0.32 cm (the TOP idle), all others 0.000 cm.
+- Seams: Spladle Success to rung 2, rung to rung, rung 4 to the fall, every rung to the four escape clips (roles
+  exchanged) and Escape Fail to rungs 3, 4 and the fall, Right and Left: 76 seams, all 0.000 cm. Success and Fail of the
+  three moves are identical up to the boundary (0.000 cm).
+- Longest contiguous `Shoulders_Down` across a seam: 0.65 s male, 0.63 s female (rung 2's settle and the first 0.05 s of
+  rung 3); Spladle Success to rung 2 0.55 s (0.52 s); Escape Fail to a rung 0.13 s (0.10 s). In the fall the flat
+  shoulders start at 0.47 s, so the 1 s count completes 0.03 s before 'Whistle'.
+- In every rung and the fall up to the release B is inside the near-fall criteria on every frame: chest at 36.9 degrees
+  or less (female 32.4), shoulders at most 22.7 cm.
+- No reach or contact findings in any of the 40 clip records. The overlaps are the lace (A's left thigh 11 to 14 cm into
+  B's right thigh), A's head and arm against the far thigh as he ducks (up to 12.5 cm), and in the female Success A's
+  torso 15 cm into B's on one frame of the drive.
 
 ### Start and end positions: the game's idles (2026-12-01)
 
@@ -2262,7 +2949,8 @@ named. The fixes:
 - Names that missed the exchanged roles were corrected: Blast Double, Knee Drop Single, Low Single and Fireman's Carry
   Fail end on `FRONTHEAD (A bottom)`; Arm Spin (Arm Throw) Fail on `TOP (A bottom)`; Head and Arm (Headlock) Fail on
   `REAR (A held)`; Standing Peterson starts (and its Fail ends) on `REAR (A held)`; Spladle, Whizzer Hip-over and Arm
-  Whizzer start on `SINGLE (A held)` (Arm Whizzer said "(A defending)", which no tool reads as exchanged).
+  Whizzer start on `SINGLE (A held)` (Arm Whizzer said "(A defending)", which no tool reads as exchanged). (The Spladle
+  starts on `SIDE_LEGS_RIDE` since its re-authoring of 2026-12-04, see "The spladle and its ladder".)
 - Grips that kept the offset of an earlier key are seated afresh on the last key: a hair off the position's own on the
   key before the last (16 source files of the first pass), or `reseat: true` on the last key (`tools/dsl.mjs`; 37 source
   files of the second pass, and the whistle of the four Top / Down starts with the set in `moves/starts/_set.mjs`). Cross-Throat Success now ends
@@ -2362,6 +3050,214 @@ boundary, so Success and Fail stay identical up to it. The specs keep `calm: fal
 **Counts.** Reverse Lift Success leads to Near-Pin, so the export measures its `Count` states (`scored: false`) from
 the landing on. B lies flat on the last 18 frames (male) and 5 frames (female) at 60 fps; with the first frame of the
 ladder that is about 0.3 s and 0.1 s flat across the seam, well under the 1 s of a fall.
+
+### UWW scoring states, tie cues and the new clips (2026-12-04)
+
+The library track L4, L5, L7, L8 and L10 of `D:\crc_wav\NCWChampionships\IMPLEMENTATION_PLAN.md`. Every entry was
+exported again for both sexes (`node tools/branch.mjs export --sex both --tabs 4`, 827 entries, 3,308 FBX, 0 failed; every clip at 60 fps).
+
+**UWW scoring states (L4).** Every throw, lift and turn carries, on the sequence of the wrestler it is done to, the facts
+the UWW points need (`TODO.md` 2.2): `Throw.Start.Standing` / `.ParTerre`, `Throw.Lift.Full` / `.Partial` / `.None`,
+`Throw.Amplitude.Grand` / `.Short` (from the lift, or the start of the fall or the turn, to the landing) and
+`Landing.Danger` / `.Prone` / `.Flank` / `.Chest` (from the landing while it holds), one track per kind
+(`Cues_ThrowStart`, `Cues_ThrowLift`, `Cues_ThrowAmplitude`, `Cues_Landing`; class `BP_ANS_Cue`).
+- They are measured, not authored: `node tools/uww_facts.mjs` bakes every clip at 60 fps on both rigs, measures the
+  wrestler thrown frame by frame (the rules are at the top of the tool: off the mat, hips carried, the arc and the
+  inversion of a grand amplitude after UWW Art. 37, the back under 80 degrees for danger after Art. 35, the start
+  standing or par terre) and writes `tools/uww_states.mjs`; `tools/dsl.mjs` adds the states to the specs by id.
+- 99 clips of 88 specs carry them (male); each rig carries its own measurement (the female rig differs in class in four
+  clips: Snap-down double Success, Granby roll Fail, Switch Fail and Low single Success). Not measured: a clip whose
+  wrestler starts on the back (bridges, escapes from pins), the build-to-base clips, the match flow, the idles, the cues.
+- The table for the designer, with the reading each clip points to under Art. 38, is `_work/uww_facts.md`. The game
+  combines the states with control, the back angle over time (the `Count` states) and the mat boundary.
+
+**Count states outside the ladders (L5).** A clip with back exposure that does not lead into a ladder now gets measured
+`Count` states (`down: 'auto'`, `criteria: 'auto'`, scored) for the wrestler underneath, when its source has none: a
+throw, trip or turn with a `Landing.*` state (the Greco scraps among them), and a clip that starts in a hold with a
+wrestler held on his back (`HOLD_POS` in `tools/branch.mjs`). A clip whose measurement finds nothing gets none.
+- About 110 entries per sex gained them: the throws and turns outside the branch, the escapes from the cradle and
+  tilt holds, the late-turn Fails, the sit and roll, the Granby Fail. The Greco scraps that land on the side (Hip Toss,
+  Lateral Drop, Foot Sweep) and the Body Lock Inside Trip meet no criteria and carry none. No exported clip shows the
+  shoulders flat for 1 s outside a fall.
+- **Inside and Outside Trip Success.** Their `NearFall_Criteria` came out as two or three spans with gaps of 0.03 to
+  0.08 s: B rocks on his back after the landing (the chest 7 to 28 degrees from the ceiling) with the higher shoulder
+  just over 25 cm and the lower one 19 to 22 cm high, which none of the three rules took. The measurement now also takes
+  the back flat to the mat (the chest at 30 degrees or less from the ceiling) with the lower shoulder within 25 cm (24
+  cm female): one span each now, from 1.17 s for 0.97 s (Inside) and 1.03 s (Outside) on the male rig, the female within 0.02 s. The change affects only measured criteria (`criteria: 'auto'`), never the authored ones of the rungs.
+- Band data: not added. With the ladder (`TODO.md` 2.5) the rungs score by the criteria time the `Count` states carry,
+  which the game adds up across clips; a band in the window payload would repeat it, and a new property of
+  `BP_ANS_Window` would need the game's class and `map_notify` changed in step.
+
+**Tie cues (L7).** The tie loops and the tie clips of the tie series (Collar Tie, Elbow Tie, Inside Tie, Russian Two on
+One, Double Underhook, Pummeling and Wrist Tie Series: 13 specs) carry what each wrestler shows in the tie, on his own
+sequence (`TODO.md` 2.6): `Cue.Tie.Weight.Push` / `.Still` / `.Pull` (track `Cues_TieWeight`), `Cue.Tie.Arm.CollarHead`
+/ `.Underhook` / `.Extended` / `.Posting` / `.ElbowOut` / `.WristFree` (`Cues_TieArm`), `Cue.Level.Upright` / `.Low` and
+`Cue.Stance.Lead.Left` / `.Lead.Right` / `Cue.Stance.Square`.
+- `node tools/tie_cues.mjs` writes `tools/tie_states.mjs` and the table `_work/tie_cues.md`. The arm cues are authored
+  per clip in the tool (from the position on those frames: TIE is the collar and the head for both, OVER_UNDER an
+  underhook each, DOUBLE_UNDERHOOK and INSIDE_TIE put the outside wrestler's elbows out, B posts on A's head in the wrist
+  tie hold). Weight, level and stance are measured per rig on the frames in the tie: the hips toward or away from the
+  opponent faster than 0.15 m/s (dead band 0.05), the trunk at 35 degrees or more with the head at the opponent's chest or
+  lower (dead band 5 degrees), the lead foot along the line to the opponent with square within 15 cm (dead band 5 cm);
+  runs shorter than 0.1 s join the run before.
+- No clip shows `Cue.Tie.Arm.Extended` or `.WristFree` yet: they come from B's own tie cue clips, which do not exist (an
+  open item, like the neutral cues before 2026-12-03). The TIE idle (`S_TIE`, a game original) has no states; it shows
+  `CollarHead`, `Still`, `Upright` and the left lead for both.
+
+**New clips (L8).**
+- **Leg Sweep from Neutral** (`moves/br_sweep/LegSweepNeutral.mjs`, Greco Series, `Leg Sweep from Neutral Left / Right
+  Success` and `Fail`): B gives ground with one walking step back; A steps in deep, takes the collar and the elbow, and
+  sweeps the lead foot as it leaves the mat; B lands on the hip, posts and turns to his base (TOP, Top / Down). Fail: B
+  lifts the foot over the sweep and shoves the collar arm off (NEUTRAL). Three steps at most each, no bounce; it starts
+  and ends on the idles at 0.000 cm.
+- **Build to the base** (`moves/br_base/`, Near-Pin, `TODO.md` 2.3 step 4): the automatic transition after a near fall.
+  The holder lets the hold go and follows round behind the hips; the bottom wrestler lifts the near shoulder at once,
+  turns away over the far shoulder onto the stomach and builds to hands and knees in one rise; both end on TOP. One clip
+  per hold, starting exactly where its rungs end: `Build to Base` (NEARFALL), `Left / Right Peterson`, `Hip Over`, `Arm
+  Bar`, `Double Arm Bar` and `Tilt Build to Base`, `Far / Near Cradle Build to Base`. Every rung (2, 3 and 4) joins its
+  build-to-base at 0.05 cm or less and every build-to-base joins TOP at 0.05 cm or less, both rigs. No Success, no Fail;
+  the count states are measured (not scored). The spladle's (`_BuildToBaseSpladle.mjs`) is a draft: from frame 29 to 35
+  B is carried by the hands alone while the chest swings under the hips, and a sound back roll ends 45 cm off TOP.
+- **Low-stance steps**: `N_StepLeftLeadLow…`, `N_StepRightLeadLow…`, `N_StepSquareLow…` (F, B, L, R) in
+  `Match Flow/Neutral cues/` (above, "Neutral cues").
+
+**Polish (L10).**
+- Small validation findings fixed: Turn in Success, Escape Tilt (and its pin and Near-Pin versions), Side Legs Turn Same
+  Pin Success, Pinfall and Collar Tie Success (a grip offset or a blend each); 0 reach and 0 contact in these, both rigs.
+- Toes in the mat: `moves/_toes.mjs` (`liftToes`, used by 126 specs) raises the ankle of a foot pitched toes-down more
+  than 3 cm into the mat until the ball is 2.5 cm in on the male rig (on the female rig it then touches the mat), or turns
+  a kneeling foot up about the knee. It leaves alone every foot planted where a clip starts or ends (the game's idles
+  BROKEN, FRONTHEAD, NEARFALL, SINGLE and TOP have the toes 6 to 6.6 cm in themselves), keys taken from another spec, and
+  any raise that would move a knee, change a kept key or change a step count. 1,041 key feet in 110 specs; clips with a
+  mid-clip foot over 5 cm: 116 to 91 (male). `MOTION_TOES=off` builds the specs as before. Loading every spec takes about
+  9 s instead of 1.4 s.
+- The spladle rung bridges: B's chin is tucked (nod 30) so the head no longer dips 3.2 to 3.5 cm into the mat; the seams
+  stay exact.
+- What stays: the accepted clips (Back Heel Trip, Back-step, the lifts, Warm-up, Head Chancery Drive, the arm bars and
+  their ladders, the Far Arm Bar hop-over, the spladle) and the toes of the positions themselves; B's right foot 2 cm in
+  the spladle hold (`SPLADLE_HOLD_B`); the built-in presets on SK_Male (feet 5.9 cm under the mat: the pose library's foot
+  targets are the mannequin's 8 cm ankle, and the fix is a change to the editor's conversions and a rebuild of the bundle).
+
+**Seams the game measured (G1, 2026-12-04).** Four ends sat off the first frame of the clip that follows, in the source:
+Escape Peterson Fail (5.6 cm to `PetersonNearFall2`, roles exchanged), Navy Tilt Success (17.8 cm) and Cheap Tilt
+Success (1.5 cm) to `TiltNearFall2`, Wrist Tie Baseball Success (7.7 cm) to `WristTieHold`. Each now ends on the exact
+pose the next clip starts on with its grips seated afresh (`reseat: true`): 0.000 cm on both rigs and in the mirror
+images. Escape Spladle Fail (left) to `SpladleNearFall2` is 0.000 cm in the source; the 4.8 cm the game saw appears only
+after the MetaHuman solve.
+
+**Renames and removals.** The Whizzer hip-over spec is `WhizzerHipOver` (`moves/trips/WhizzerHipOver.mjs`, clips
+`T_WhizzerHipOver_{L,R}_{S,F}`), so its clips no longer differ from the Hip Over's `T_HipOver_*` by letter case only.
+36 files that no `entry.json` named were removed (the `T_EscapeTilt_*` FBX, sidecars and projects in the four
+`Near-Pin/Escape … Tilt …` folders and `Match Flow/Warmup/Male/T_Warmup_Mirror_Take_01.*`), with the old
+`Not in the branch/Whizzer hip-over` folder; they are in git history.
+
+### Settles at the ends of clips (2026-12-04)
+
+The game measured joints that still moved in the last 3 frames of many clips (52 of 1,735 male sequences over 5 cm,
+241 over 1.5 cm). Measured on the exported 60 fps projects with the editor's probe (pelvis, head, hands and feet, both
+wrestlers, both sexes): 142 of 1,616 clip records moved a joint more than 1.5 cm in one of the last 3 frames or more
+than 3 cm over them, 80 more than 5 cm. After: 8 records, all of them Winner Success and Winner Fail, which end walking
+off by design. On every joint (elbows and knees too): 168 before, 36 after (elbows only, 1.4 to 2.1 cm per frame, and
+Winner Success and Winner Fail).
+
+- **The cause in the clips that end on TIE.** TIE's left hand of A holds B's right elbow. `tools/dsl.mjs` places A's
+  hands before B's arms are known, so the keyed target of a grip of A on B's forearm or hand is off (46 cm for TIE's
+  elbow grip, 9 to 45 cm elsewhere). While the grip holds, that does not matter; while it blends in or out, the hand is
+  pulled toward the keyed place. A clip whose last key closed the elbow grip threw A's hand 9 to 13 cm and the elbow
+  (near the shoulder there) 30 to 44 cm in the last 3 frames. B's grips are placed after A's joints and are right.
+- **The settle** (`moves/_tietail.mjs`): A is in TIE 3 spec frames (0.1 s) before the end, the collar grip closed and the
+  left hand free on the elbow's place (`TA_TIED`); the last key closes the elbow grip with A's timing `hold`, so the grip
+  blends in on a hand that already rests there (`[n, TA_SEAT, TB, { ease: 'out', easeA: 'hold', reseat: true }]`; the grip
+  blends over 5 spec frames, which seats the female hand, 3 cm from the male place; over 6 or more the 60 fps check finds
+  it cannot be held). The Fails of Double Underhook, Head Chancery, Standing Cradle, Lateral Drop, Body Lock Inside Trip,
+  Two-on-One, Two-on-One Duck Under, Duck Under, Snap-Down to Front Headlock, Slide By, Hip Toss, Back-step and Hip Lock;
+  in the three throws B is in TIE on the same key, so that A's hand closes on an elbow that has stopped.
+- **Grips that hand over to the last key's grip on the same forearm** keep holding until it has taken over
+  (`blendOut: 60` on the grip before it): Front Headlock to Chancery Fail, Standing Peterson Fail, Pummel hold. Head and
+  Arm Fail uses the hold of TIE (A on REAR with the hands free on B's forearms 3 frames before the end).
+- **Other ends** that moved into the last frame: a step or a hop landing on it (Turk and Turk late Success, Cross-Throat
+  Fail, the six neutral stance changes, Arm Drag Fail), an ease `in` into the last frame (Escape Spladle Fail), a settle
+  key crowded into the last 2 to 6 frames (Out of Bounds, Escape Tilt Pin Fail, the Warm-up's B, the four neutral hand
+  reaches), and long settles that still moved on the last frames (Blast Double, Peek Out and Snap-Down Success; Lift Hold
+  and Reverse Lift Fail). The key before the last is now part of the way to the end (`between()` of
+  `moves/_settle.mjs`), or the landing or the arrival is a few frames earlier.
+- **Accepted clips: only the tail changed.** Back-step Fail (the re-tie after the hip block; the throw and the Success are
+  untouched), the Warm-up (B's pivot back ends 2 frames before the last frame; nothing else moves), Lift Hold and Reverse
+  Lift Fail (a settle key 3 frames before the end). The Head Chancery Drive needed nothing.
+
+Checked: every changed clip, both sexes, mirror images included, starts and ends on the same frames as before (the
+largest difference on all joints 0.1 cm, the probe's resolution), so every seam is unchanged; Success and Fail are
+identical up to the boundary (0.000 cm); durations, boundaries, marks and notifies are unchanged except the measured
+`Shoulders_Down` at the end of Escape Spladle Fail (0.18 s, was 0.08) and Escape Tilt Pin Fail (0.07 s, was 0.03); the
+step counts of `tools/steps.mjs` are unchanged; `uww_facts` and `tie_cues` measure the same states; no new reach or contact
+finding at 60 fps (reach 4 to 2, contact 2 to 2 in the changed clips). Left: Winner Success and Winner Fail (they end
+walking off); elbow swings of 3 to 5 cm in the last frames of Leg Sweep Fail (10.6 cm, female), Snatch Single Leg, Low
+Single, Leg Sweep, Suck Back, Knee Tap Success, Downblock Sprawl and Escape Far Cradle Pin Fail (the hands and feet are
+within the target); the re-tie reach of the TIE Fails is now 3 frames shorter, so in the three throws the hands move up to
+10 to 12 cm per frame about 0.2 s before the end (6 to 7 before), and the elbows of A and B still swing round in the reach
+(up to 30 cm per frame, as before).
+
+### Starts of clips (2026-12-04)
+
+The game measured 216 of 1,735 male sequences in which a joint moves more than 5 cm between frames 0 and 1 (the clip
+before ends settled, so in play this is a one-frame pop). Measured on the exported 60 fps projects with the editor's probe
+(pelvis, head, hands, feet, elbows and knees, both wrestlers, both sexes, mirror images included), every one of them is in
+the source: of the game's 214 sequences over 5 cm, all are over 2 cm in the source and 204 over 5 cm.
+
+- **The editor's first segment has no key before it**, so with the default timing a wrestler left frame 0 at the average
+  speed of his first segment ('out' at 1.72 times, 'snap' at 9 times). `tools/dsl.mjs` now starts every wrestler from rest
+  (`START`): when the first segment that moves would start faster than 1.5 cm per spec frame, its timing is replaced by one
+  that leaves frame 0 at rest and arrives as the written one did (linear becomes `[.42, 0, .75, .75]`, 'out' becomes
+  'inout'); keys that only repeat the pose of frame 0 are held still. Only the timing of that segment changes; its path and
+  every key stay. `start: false`, `start: { A: false }` or `{ B: false }` keeps a spec's written timing (Tilt's B, the arm
+  bars' B, one wrestler of Fireman's Carry and Arm Bar Near Fall 2, where the eased start shifted a grip or counted a heel
+  slide as a step).
+- **TIE**: A's grip on B's elbow had a keyed target 46 cm off (the cause found at the ends, `moves/_tietail.mjs`); clips
+  that let go of it at once threw the hand 22 cm and the elbow 50 cm between frames 0 and 1. A grip may now carry its keyed
+  place (`O(bone, off, { keyed })` of `tools/dsl.mjs`, a body-frame place per character set): `tieStartA` of
+  `moves/_start.mjs` writes the measured place of TIE's elbow grip on the first key (14 specs). B's grip on A's elbow was
+  held one frame longer and caught up later at 8 to 13 cm a frame: `tieStartB` lets it go on frame 0 over 2 spec frames
+  (19 specs). Frame 0 is unchanged in both.
+- **First beats too short for their travel** (B's hands framing or pushing within 2 or 3 spec frames on the ladders, the
+  escapes' first reach, a few steps and kicks): the key of that limb moved 1 to 3 spec frames later, a key on the way, or a
+  grip that closes as the hand arrives (`blendIn: 0` or `1`), marked `(start, 2026-12-04: ...)` on each key.
+
+In all, 91 specs were edited and the builder's rule alone changes 140 more; 724 entries were exported again, both sexes
+(`Head Chancery Drive` is unchanged and was not exported).
+
+| 60 fps, source | Male before | Male after | Female before | Female after |
+| --- | --- | --- | --- | --- |
+| Sequences with a joint over 5 cm between frames 0 and 1: pelvis, head, hands, feet | 210 | 0 | 204 | 0 |
+| The same with elbows and knees | 356 | 0 | 344 | 0 |
+| Records with a one-frame step over 5 cm in frames 0 to 3: pelvis, head, hands, feet | 216 | 4 | 196 | 4 |
+| The same over 10 cm, with elbows and knees | 176 | 38 | 152 | 44 |
+| Records over 1.5 cm in one of frames 0 to 3 or 3 cm over them: pelvis, head, hands, feet | 648 | 526 | 632 | 494 |
+
+The last row stays high because a beat that starts from rest still accelerates to its speed by frame 3 (1.5 to 5 cm a
+frame); nothing jumps between frames 0 and 1 any more (hands, feet, head and pelvis 2.7 cm at most).
+
+Checked: first and last frames of every clip unchanged (all joints, 0.1 cm), so every seam is unchanged; durations,
+boundaries and marks unchanged; Success and Fail identical up to the boundary (604 pairs, 0.000 cm); 0 new reach or contact
+findings at 60 fps; step counts unchanged except two that dropped (Pinfall, Build to Base Peterson), bounces unchanged;
+`uww_facts` and `tie_cues` measure the same states. The measured `Shoulders_Down` and `NearFall_Criteria` that start on
+frame 0 last 1 to 5 frames longer (276 clip records; the longest is Escape Far Arm Bar's, 17 frames). The changes reach
+past the first frames only as a lag of at most 3 frames along each wrestler's first segment (a 2.6 s walk-in in the Top /
+Down starts) and as grip offsets that moved 0.1 to 0.6 cm in some clips; the accepted clips change in their first 0.08 to
+0.53 s only. Where a first key moved, its mark stays on the old frame.
+
+Left:
+- **TIE elbows**: TIE holds the left hands on the elbows 12 cm in front of the shoulder, at the arm's shortest fold, so the
+  first few centimetres of hand travel turn the elbow up to 140 degrees about the line from shoulder to hand: 12 to 42 cm
+  in one frame on frames 2 and 3 in Snap-Down Double (and its scramble), Hip Lock, Lateral Drop (and its scramble), Head
+  Chancery, Snatch Single, Back-step, Fireman's Carry, Hip Toss (and its scramble) and Fireman's Carry Entry, while the
+  hands move 4 cm a frame or less. A cure needs the TIE grip further from the shoulder (the game's idle) or the hand routed
+  out first.
+- **Standup Escape**: A's hand 5.9 cm on frames 2 to 3; its setup is replayed in the middle of Arm Bar Late, Double Arm Bar
+  Late, Far Arm Bar Late and Far Arm Bar Par Terre Late, which would change with it.
+- **Later in the clips** (not the first frames): A's TIE elbow grip let go on a later key still pulls toward the keyed
+  estimate (Arm Spin, Hip Toss, Head and Arm, Fireman's Carry, Knee Snatch, Double Underhook, Body Lock Inside Trip, Snatch
+  Single, Hip Lock); elbow flips at grip releases after the first beat (Near Fall 3 at frame 20, Tilt Near Fall 3 at 21,
+  the cradle rungs at 12 to 17) and a knee in Build to Base Far Cradle at frame 16, as before.
 
 ### How the entries of the PNG were taken
 
@@ -2619,11 +3515,11 @@ notifies, the sidecar under `files.notifies`.
 | `angles` | SlideBy, DuckUnder, ArmDrag, TwoOnOneHiDive, TwoOnOneDuckUnder, SnapDownFrontHeadlock |
 | `legs` | KneeTap, HighSingle, LowSingle, SnatchSingle, SnatchSingleLeg, KneeDropSingle, BlastDouble, HighCrotch |
 | `throws` | Hiplock, HipToss, HeadAndArm, ArmSpin, LateralDrop, FiremansCarry |
-| `trips` | Backstep, LegSweep, Hipover, BackHeelTrip, SuckBack, StraightLift |
+| `trips` | Backstep, LegSweep, WhizzerHipOver, BackHeelTrip, SuckBack, StraightLift |
 | `parterre` | LowGutWrench, MidGut, HighGut, GutWrench, AnkleLace, ReverseLift; one-second: CoverHipsParTerre, ToGutHold, ToLegLace |
 | `tilts` | NavyTilt, Tilt, CheapTilt, CrossfaceTilt, ReverseTilt; one-second: CoverHipsFolk |
 | `pins` | ArmChopBreakdown, Turk, CrossThroatPinfall, ArmBar, DoubleArmBar, DoubleButcher |
-| `cradles` | NearsideCradle, FarsideCradle, StandingCradle, Spladle, StandingPeterson |
+| `cradles` | NearsideCradle, FarsideCradle, StandingCradle, Spladle (re-authored 2026-12-04: from the side legs ride, in the Legs In Series), StandingPeterson |
 | `escapes` | GranbyRoll, StandupEscape, Reversal (switch), SitOutTurn, SitThrough, SitRoll |
 | `counters` | PeekOut, ArmWhizzer, RubberArm, LowLegOutHighLegBack (hip heist), HighLegBack |
 | `starts` | one-second: Downblock, DownblockSprawl; StartNeutral, StartTopDown_BBottom_TopFromLeft, StartTopDown_BBottom_TopFromRight, StartTopDown_ABottom_TopFromLeft, StartTopDown_ABottom_TopFromRight |
@@ -2648,6 +3544,7 @@ Each source file in `moves/` starts with a comment that states its setup, follow
 | rubber arm | The limp arm out of a whizzer. |
 | arm whizzer | The overhook defense of a single leg. From the game's SINGLE position the held leg is the left one, so the authored clip is `L` and `R` is its mirror. |
 | standing takedown criteria | Position TD_STAND: the opponent on hands and knees, the attacker standing behind the hips with both hands on the waist. |
+| spladle | Since 2026-12-04, Mr Shabazz's description: from the side legs ride the opponent comes up on his hands and the free foot, the attacker keeps the leg hook standing, takes the far thigh across the back with the head ducked and rolls him forward over the shoulders into the pin (SPLADLE). Before, a counter to the single leg. |
 | top/down start, top from the right | The arms are the mirror image (left arm around the waist, right hand on the right elbow); the right arm cannot reach around the waist from the right side. |
 
 ### Positions added by the set
@@ -2662,7 +3559,7 @@ The game has eight positions. These clips end on (or start from) further positio
 | HIGH_SINGLE | `moves/legs/poses.mjs` | HighSingle, SnatchSingle |
 | PARTERRE, GUT, LACE, TD_STAND | `moves/parterre/poses.mjs` | par terre turns and one-second clips |
 | TILT_HOLD, TILT_HOLD_REV | `moves/tilts/poses.mjs` | the tilts |
-| CRADLE_HOLD, CRADLE_HOLD_FAR, SPLADLE_HOLD | `moves/cradles/poses.mjs` | cradles and spladle |
+| CRADLE_HOLD, CRADLE_HOLD_FAR, SPLADLE_HOLD | `moves/cradles/poses.mjs` | the cradles; the spladle (end; SPLADLE redefined 2026-12-04), its ladder and escapes (`moves/br_spladle/`) |
 | NEUTRAL_START, TOP_RIGHT_SIDE | `moves/starts/poses.mjs` | starting positions |
 
 Until 2026-12-01 the positions deviated from the game's own in these points; all are corrected (see "Start and end

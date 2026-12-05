@@ -7,6 +7,9 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB } from '../../tools/poses_base.mjs';
 import { PW, DW, cradleLock, CRADLE_HOLD_A, CRADLE_HOLD_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { TA_FREE, TA_TIED, TA_SEAT } from '../_tietail.mjs';   // the settle into TIE (2026-12-04)
+import { tieStart } from '../_start.mjs';   // the start: the hands on the elbows let go where they are held, from rest (2026-12-04)
 
 // feet in pair space
 const A_L = [-29, 12, 14], A_R = [-71, -26, 14], A_RIN = [-12, -27, 14], SQ_L = [11, 118, 12], SQ_R = [-15, 72, 12];
@@ -28,9 +31,9 @@ const B21 = PW({ base: [32, 4], yaw: 182, pel: [0, 0, 44], pitch: 10, spine: 60,
 const B26 = PW({ base: [26, 0], yaw: 184, pel: [0, 0, 24], pitch: -48, spine: 56, head: 24, kL: [0.5, 0, 1], fpL: -20, kR: [1, -0.2, 1] }, { hL: [44, -26, 32], hR: [44, 28, 30], fL: [-20, -8, 28], fR: [0, 16, 14] });
 const B31 = D(CRADLE_HOLD_B, { base: [18, -2], yaw: 8, pel: [0, 0, 26], pitch: 104, twist: 164, spine: 58, head: 26, hL: [58, -36, 12], hR: [62, 44, 10], fR: [-58, 30, 34], kR: [0, 0.4, 1] });
 
-export default move({
+export default liftToes(move({
   id: 'StandingCradle', name: 'Standing cradle', side: 'R', from: 'TIE', to: 'CRADLE', failTo: 'TIE', actor: 'A',
-  setup: [
+  setup: tieStart([
     // frame 0 is the tie itself; the grips that are given up first only fade faster
     [0, TIE_A, TIE_B],
     [1, TIE_A, TIE_B],
@@ -42,7 +45,7 @@ export default move({
         PW({ base: [47, 7], yaw: 180, pel: [0, 0, 68], pitch: 68, spine: 20, head: -34, ...bent, hL: B_FIGHT }, { hR: [-30, 6, 70], fL: B_L, fR: B_R })],
     // boundary: head wrapped under the chest, forearm behind the knee, hands not yet locked
     [12, PW({ base: [-40, -13], pel: [0, 0, 60], pitch: 56, spine: 24, head: -34, hyaw: 10, hL: WRAP, eL: [0, 1, 0.2], hR: SCOOP, ...stand, kL: [1, 0.6, 0] }, { fL: A_L, fR: A_RIN }), B12, { easeA: 'in' }],
-  ],
+  ]),
   success: [
     // hands locked, the knee is lifted to the face: B is on one foot
     [16, PW({ base: [-42, -8], yaw: -4, pel: [0, 0, 62], pitch: 34, spine: 18, head: -24, ...cradleLock(B16), ...stand, kL: [1, 0.6, 0] }, { fL: [-22, 30, 22], fR: A_RIN }), B16, { ease: 'out' }],
@@ -64,8 +67,11 @@ export default move({
     [21, PW({ base: [-44, -10], pel: [0, 0, 70], pitch: 40, spine: 22, head: -30, ...stand }, { hL: [-2, 16, 100], hR: [0, -20, 98], fL: A_L, fR: [-40, -28, 22] }),
          PW({ base: [60, 8], yaw: 180, pel: [0, 0, 76], pitch: 34, spine: 20, head: -30 }, { hL: [22, -10, 100], hR: [22, 22, 104], fL: [50, -16, 14], fR: [78, 28, 14] })],
     // both step back in and reach for the collar
-    [28, DW(TA, { base: [-50, -8], pel: [0, 0, 76], pitch: 36 }, { fL: A_L, fR: A_R }), DW(TB, { base: [50, 8], pel: [0, 0, 76], pitch: 36 }, { fL: [40, -14, 20], fR: B_R })],
-    [34, TA, TB, { ease: 'out', reseat: true }],
+    [28, DW(TA_FREE, { base: [-50, -8], pel: [0, 0, 76], pitch: 36 }, { fL: A_L, fR: A_R }), DW(TB, { base: [50, 8], pel: [0, 0, 76], pitch: 36 }, { fL: [40, -14, 20], fR: B_R })],
+    // A is in the tie a few frames early, the left hand on the place of the elbow grip; the last key closes the grips in
+    // place while A holds still and B settles (moves/_tietail.mjs, 2026-12-04)
+    [31, TA_TIED, null, { easeA: 'out' }],
+    [34, TA_SEAT, TB, { ease: 'out', easeA: 'hold', reseat: true }],
   ],
   marks: { success: [[16, 'Lock'], [26, 'Mat'], [31, 'Back']], defense: [[15, 'Leg kicked back']] },
-});
+}));

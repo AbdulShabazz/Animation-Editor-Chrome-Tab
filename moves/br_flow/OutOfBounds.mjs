@@ -61,6 +61,9 @@ const B = [
   }),                                                                                            // on the mark at 86
   [88, STAND_OUT_B],
 ];
+// B's last step lands in the end pose itself (2026-12-04: from the step's own pose the hands came round 8.5 cm and the
+// body turned 4 degrees in the last 2 frames)
+B[B.length - 2] = [B[B.length - 2][0], STAND_OUT_B, ...B[B.length - 2].slice(2)];
 
 export default single({
   id: 'OutOfBounds', name: 'Out of bounds on the feet: whistle, both walk back to the ends of the line',

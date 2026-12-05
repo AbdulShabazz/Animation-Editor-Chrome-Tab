@@ -7,8 +7,12 @@
 // whistle; the keys are in _armbar.mjs.
 import { single } from '../../tools/dsl.mjs';
 import { fall } from './_armbar.mjs';
+import { firstKey } from './poses.mjs';
 
-const { keys, marks, keep } = fall('near');
+// Start (2026-12-04, the starts of clips): B's first key, the free hand to A's hip (21 cm) and the near heel in, is played
+// on frame 3 instead of 2 and leaves the hold slowly ('in'): the hand moved 9 cm in one 60 fps frame, now 4. The mark
+// 'Turn' stays on frame 2.
+const { keys, marks, keep } = firstKey(fall('near'), 'B', { to: 3, ease: 'in', grips: { hR: { blendIn: 0 } } });
 
 export default single({
   id: 'ArmBarFall', name: 'Arm Bar Fall', side: 'R', from: 'ARMBAR_NEAR', to: 'FALL_END',

@@ -16,7 +16,8 @@ import { ARMBAR_NEAR, held, X, plant, mix, step, BASE_A, RIDE_B, O, HOLD_FL, HOL
 
 const [a0, b0] = held(ARMBAR_NEAR);
 export const A0 = plant(a0), B0 = plant(b0, false);
-const HIP = O('thigh_l', [-3, 6, -8], { name: 'Right hand pushing the hip away' });
+// (blendIn 1: the hand comes to the hip on its keys and the grip closes on arrival; the starts of clips, 2026-12-04)
+const HIP = O('thigh_l', [-3, 6, -8], { name: 'Right hand pushing the hip away', blendIn: 1 });
 const FAR_SH = O('upperarm_l', [0, -2, 9], { name: 'Left hand pinning the far shoulder' });
 
 // ---------------------------------------------------------------- setup: frame on the hip, bridge, the arm slides down
@@ -74,8 +75,10 @@ export default move({
   count: { bottom: 'A', down: 'auto', criteria: 'auto' },
   setup: [
     [0, a0, b0],
-    // the free hand finds the hip (the feet stay where the hold has them)
-    [4, A1, null, { ease: 'out' }],
+    // the free hand finds the hip (the feet stay where the hold has them). The timing leaves the hold more slowly than
+    // 'out' did and still arrives slowly: the hand has 26 cm to go and moved 6.4 cm in one 60 fps frame by frame 3 (the
+    // starts of clips, 2026-12-04)
+    [4, A1, null, { ease: [0.5, 0, 0.58, 1] }],
     // bridge: hips up, B is carried
     [10, A2, null, { ease: 'out' }],
     [11, null, B2, { ease: 'out' }],

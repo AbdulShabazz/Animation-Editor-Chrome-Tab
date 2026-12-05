@@ -12,6 +12,8 @@ import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, CLIMB_A, FALL_B2 } from '../../tools/poses_base.mjs';
 import { OU_A, OU_B } from '../ties/poses.mjs';
 import { W, toW, TOES, settleTop } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { tieStartA } from '../_start.mjs';   // the start: A's hand on B's elbow lets go where it is held (2026-12-04)
 
 const ta = toW(TA), tb = toW(TB);
 const AR0 = [-71, -26], BL0 = [29, -12];                 // tie feet that stay planted
@@ -30,9 +32,9 @@ const hipR = O('thigh_l', [-6, -4, 2], { name: 'Right hand pushes the hip' });
 const ouAR = O('spine_03', [8, -18, -1.5], { name: 'Right underhook' }), ouAL = O('lowerarm_r', [0, 0, 1.5], { name: 'Left overhook, hand on the elbow' });
 const ouBR = O('spine_03', [-8, 18, -1.5], { name: 'Right underhook' }), ouBL = O('lowerarm_r', [0, 0, 1.5], { name: 'Left overhook, hand on the elbow' });
 
-export default move({
+export default liftToes(move({
   id: 'SnapdownDouble', name: 'Snap-down double', from: 'TIE', to: 'TOP', failTo: 'OVER_UNDER', actor: 'A',
-  setup: [
+  setup: tieStartA([
     // frame 0 is the collar tie itself; the hands on the elbows let go as soon as the bodies move
     [0, D(TA, { hL: { ...TA.hL, extend: false, blendOut: 1 } }), D(TB, { hL: { ...TB.hL, extend: false, blendOut: 1 } })],
     // the lead foot steps out to the left while the collar is loaded
@@ -50,7 +52,7 @@ export default move({
     // boundary: the step has landed outside B's right foot, head outside the hip, arms closing around both thighs
     [18, W({ at: [-20, 28, 50], yaw: -5, pitch: 66, spine: 4, head: -52, wfL: AL2, wfR: [-62, -4], fpR: -45, hL: dblL, hR: dblR }),
          W({ at: [44, -5, 73], yaw: 180, pitch: 36, spine: 22, head: -26, wfL: BL0, wfR: BR1, hL: [46, 14, 82], hR: [46, -14, 80] })],
-  ],
+  ]),
   success: [
     // the hit: shoulder through the hip crease, B folds over the back
     [21, W({ at: [-8, 28, 50], yaw: -5, pitch: 66, spine: 6, head: -50, wfL: AL2, wfR: [-34, 10, 17], fpR: -30, hL: dblL, hR: dblR }), null, { ease: 'out' }],
@@ -95,4 +97,4 @@ export default move({
     success: [[21, 'Impact'], [29, 'Mat'], [50, 'Control']],
     defense: [[20, 'Sprawl'], [24, 'Grip'], [42, 'Break'], [48, 'Stalemate']],
   },
-});
+}));

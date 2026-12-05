@@ -1,0 +1,215 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_SuckBack_R_F",
+ "take": "",
+ "file": "T_SuckBack_R_F.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 75,
+ "length": 1.233333,
+ "skeleton": "SK_Female.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_SuckBack_R_F_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_SuckBack_R_F_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Flow",
+  "Events"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9iibni1h3",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.366667,
+   "frame": 0,
+   "durationFrames": 22,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 22,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9iibnp1h6",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.366667,
+   "frame": 0,
+   "durationFrames": 22,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 22,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "SuckBack",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SuckBack"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9iibnr1h7",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.15,
+   "duration": 0.216667,
+   "frame": 9,
+   "durationFrames": 13,
+   "sourceFrame": 9,
+   "sourceDurationFrames": 13,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "SuckBack",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "SuckBack"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9iibnk1h4",
+   "name": "Phase_Defense",
+   "type": "state",
+   "time": 0.366667,
+   "duration": 0.866667,
+   "frame": 22,
+   "durationFrames": 52,
+   "sourceFrame": 22,
+   "sourceDurationFrames": 52,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9iibnn1h5",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.366667,
+   "duration": 0,
+   "frame": 22,
+   "durationFrames": 0,
+   "sourceFrame": 22,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "technique": "SuckBack",
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx9iibnt1h8",
+   "name": "BaseForward",
+   "type": "notify",
+   "time": 0.466667,
+   "duration": 0,
+   "frame": 28,
+   "durationFrames": 0,
+   "sourceFrame": 28,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Base forward",
+    "properties": {
+     "Label": "Base forward"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9iibnw1h9",
+   "name": "Outcome_Fail",
+   "type": "notify",
+   "time": 1.133333,
+   "duration": 0,
+   "frame": 68,
+   "durationFrames": 0,
+   "sourceFrame": 68,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Suck Back Series",
+    "entry": "Suck Back Fail",
+    "result": "Fail",
+    "winner": "B",
+    "winnerRole": "opponent",
+    "next": "Mat Return Series",
+    "endsOn": "REAR",
+    "technique": "SuckBack",
+    "properties": {
+     "Series": "Suck Back Series",
+     "Entry": "Suck Back Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "Mat Return Series",
+     "EndsOn": "REAR",
+     "Technique": "SuckBack",
+     "NotifyName": "Outcome_Fail"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

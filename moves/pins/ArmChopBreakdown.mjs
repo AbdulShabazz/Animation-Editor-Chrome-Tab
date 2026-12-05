@@ -7,13 +7,14 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { OA, OB, KA, KB, BREAK_A, BREAK_B } from '../../tools/poses_base.mjs';
 import { M } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // mat points (pair space) of the planted limbs in the referee's position
 const A_FL = [7, 48, 14], A_FR = [-42, 25, 11];          // A: left foot flat, right knee down
 const CHOP = O('lowerarm_l', [-3, 2, 3], { name: 'Left hand in the crook of the near elbow' });
 const WAIST = OA.hR;
 
-export default move({
+export default liftToes(move({
   id: 'ArmChopBreakdown', name: 'Arm chop to a breakdown', side: 'R', from: 'TOP', to: 'BROKEN', failTo: 'TOP', actor: 'A',
   share: { frame: 12, mode: 'mid', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -52,4 +53,4 @@ export default move({
     [36, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[15, 'Chop'], [20, 'Chest down']], defense: [[15, 'Post']] },
-});
+}), { except: ['B'] });

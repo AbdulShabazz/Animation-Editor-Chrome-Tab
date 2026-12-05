@@ -29,12 +29,16 @@
   "Phases",
   "Windows",
   "Flow",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
   "Events",
-  "Count"
+  "Count",
+  "Cues_Landing"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvirs1dn",
+   "id": "ntfmx9nwwen1vh",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -44,15 +48,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 32,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvirz1dq",
+   "id": "ntfmx9nwwew1vk",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -62,19 +69,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 32,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "LateralDrop"
+    "technique": "LateralDrop",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "LateralDrop"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvis21dr",
+   "id": "ntfmx9nwwez1vl",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.216667,
@@ -84,19 +98,26 @@
    "sourceFrame": 13,
    "sourceDurationFrames": 19,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "LateralDrop"
+    "technique": "LateralDrop",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "LateralDrop"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvirv1do",
+   "id": "ntfmx9nwweq1vi",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.533333,
@@ -106,15 +127,18 @@
    "sourceFrame": 32,
    "sourceDurationFrames": 66,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvirx1dp",
+   "id": "ntfmx9nwweu1vj",
    "name": "Branch",
    "type": "notify",
    "time": 0.533333,
@@ -124,16 +148,82 @@
    "sourceFrame": 32,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "LateralDrop",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvit81dv",
+   "id": "ntfmx9nwwfw1vo",
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0.633333,
+   "duration": 0.383333,
+   "frame": 38,
+   "durationFrames": 23,
+   "sourceFrame": 38,
+   "sourceDurationFrames": 23,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.Standing",
+    "properties": {
+     "TagName": "Throw.Start.Standing"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwwg01vp",
+   "name": "Throw.Lift.Full",
+   "type": "state",
+   "time": 0.633333,
+   "duration": 0.383333,
+   "frame": 38,
+   "durationFrames": 23,
+   "sourceFrame": 38,
+   "sourceDurationFrames": 23,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.Full",
+    "properties": {
+     "TagName": "Throw.Lift.Full"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwwg31vq",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.633333,
+   "duration": 0.383333,
+   "frame": 38,
+   "durationFrames": 23,
+   "sourceFrame": 38,
+   "sourceDurationFrames": 23,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwwga1vs",
    "name": "Arch",
    "type": "notify",
    "time": 0.666667,
@@ -143,35 +233,64 @@
    "sourceFrame": 40,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Arch"
+    "label": "Arch",
+    "properties": {
+     "Label": "Arch"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvisx1ds",
+   "id": "ntfmx9nwwfq1vm",
    "name": "NearFall_Criteria",
    "type": "state",
    "time": 1.016667,
-   "duration": 0.066667,
+   "duration": 0.616667,
    "frame": 61,
-   "durationFrames": 4,
+   "durationFrames": 37,
    "sourceFrame": 61,
-   "sourceDurationFrames": 4,
+   "sourceDurationFrames": 37,
    "track": "Count",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
    "payload": {
     "count": "criteria",
     "bottom": "B",
-    "scored": false
+    "scored": false,
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "B",
+     "Scored": false
+    }
    },
    "char": null,
    "color": "#f0a030"
   },
   {
-   "id": "ntfmx7xvitb1dw",
+   "id": "ntfmx9nwwg71vr",
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 1.016667,
+   "duration": 0.616667,
+   "frame": 61,
+   "durationFrames": 37,
+   "sourceFrame": 61,
+   "sourceDurationFrames": 37,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Danger",
+    "properties": {
+     "TagName": "Landing.Danger"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwwgc1vt",
    "name": "Impact",
    "type": "notify",
    "time": 1.033333,
@@ -181,35 +300,18 @@
    "sourceFrame": 62,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Impact"
+    "label": "Impact",
+    "properties": {
+     "Label": "Impact"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvit01dt",
-   "name": "NearFall_Criteria",
-   "type": "state",
-   "time": 1.15,
-   "duration": 0.483333,
-   "frame": 69,
-   "durationFrames": 29,
-   "sourceFrame": 69,
-   "sourceDurationFrames": 29,
-   "track": "Count",
-   "class": "",
-   "payload": {
-    "count": "criteria",
-    "bottom": "B",
-    "scored": false
-   },
-   "char": null,
-   "color": "#f0a030"
-  },
-  {
-   "id": "ntfmx7xvit41du",
+   "id": "ntfmx9nwwft1vn",
    "name": "Shoulders_Down",
    "type": "state",
    "time": 1.266667,
@@ -219,16 +321,21 @@
    "sourceFrame": 76,
    "sourceDurationFrames": 22,
    "track": "Count",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
    "payload": {
     "count": "down",
-    "bottom": "B"
+    "bottom": "B",
+    "properties": {
+     "Count": "down",
+     "Bottom": "B",
+     "Scored": true
+    }
    },
    "char": null,
    "color": "#e05252"
   },
   {
-   "id": "ntfmx7xvite1dx",
+   "id": "ntfmx9nwwgf1vu",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 1.533333,
@@ -238,7 +345,7 @@
    "sourceFrame": 92,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Greco Series",
     "entry": "Lateral Drop Success",
@@ -247,7 +354,18 @@
     "winnerRole": "performer",
     "next": "Near-Pin",
     "endsOn": "NEARFALL",
-    "technique": "LateralDrop"
+    "technique": "LateralDrop",
+    "properties": {
+     "Series": "Greco Series",
+     "Entry": "Lateral Drop Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "Near-Pin",
+     "EndsOn": "NEARFALL",
+     "Technique": "LateralDrop",
+     "NotifyName": "Outcome_Success"
+    }
    },
    "char": null,
    "color": "#f59e0b"

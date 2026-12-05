@@ -29,11 +29,15 @@
   "Phases",
   "Windows",
   "Events",
-  "Flow"
+  "Flow",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvmys1c6",
+   "id": "ntfmx9nx12j1ip",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +47,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 20,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvmyy1c9",
+   "id": "ntfmx9nx12q1is",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +68,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 20,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "HighCrotch"
+    "technique": "HighCrotch",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "HighCrotch"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvmz21cb",
+   "id": "ntfmx9nx1401iy",
    "name": "ElbowPop",
    "type": "notify",
    "time": 0.1,
@@ -83,15 +97,18 @@
    "sourceFrame": 6,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Elbow pop"
+    "label": "Elbow pop",
+    "properties": {
+     "Label": "Elbow pop"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvmz01ca",
+   "id": "ntfmx9nx12t1it",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.133333,
@@ -101,19 +118,26 @@
    "sourceFrame": 8,
    "sourceDurationFrames": 12,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "HighCrotch"
+    "technique": "HighCrotch",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "HighCrotch"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvmyu1c7",
+   "id": "ntfmx9nx12l1iq",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.333333,
@@ -123,15 +147,18 @@
    "sourceFrame": 20,
    "sourceDurationFrames": 76,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvmyw1c8",
+   "id": "ntfmx9nx12o1ir",
    "name": "Branch",
    "type": "notify",
    "time": 0.333333,
@@ -141,16 +168,19 @@
    "sourceFrame": 20,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "HighCrotch",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvmz41cc",
+   "id": "ntfmx9nx1421iz",
    "name": "Locked",
    "type": "notify",
    "time": 0.433333,
@@ -160,15 +190,81 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Locked"
+    "label": "Locked",
+    "properties": {
+     "Label": "Locked"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvmz61cd",
+   "id": "ntfmx9nx13m1iu",
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0.7,
+   "duration": 0.316667,
+   "frame": 42,
+   "durationFrames": 19,
+   "sourceFrame": 42,
+   "sourceDurationFrames": 19,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.Standing",
+    "properties": {
+     "TagName": "Throw.Start.Standing"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx13q1iv",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.7,
+   "duration": 0.316667,
+   "frame": 42,
+   "durationFrames": 19,
+   "sourceFrame": 42,
+   "sourceDurationFrames": 19,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx13u1iw",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.7,
+   "duration": 0.316667,
+   "frame": 42,
+   "durationFrames": 19,
+   "sourceFrame": 42,
+   "sourceDurationFrames": 19,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx1451j0",
    "name": "Lift",
    "type": "notify",
    "time": 0.7,
@@ -178,15 +274,39 @@
    "sourceFrame": 42,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Lift"
+    "label": "Lift",
+    "properties": {
+     "Label": "Lift"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvmz81ce",
+   "id": "ntfmx9nx13x1ix",
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 1.016667,
+   "duration": 0.516667,
+   "frame": 61,
+   "durationFrames": 31,
+   "sourceFrame": 61,
+   "sourceDurationFrames": 31,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Prone",
+    "properties": {
+     "TagName": "Landing.Prone"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx1491j1",
    "name": "HandsOnTheMat",
    "type": "notify",
    "time": 1.033333,
@@ -196,15 +316,18 @@
    "sourceFrame": 62,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Hands on the mat"
+    "label": "Hands on the mat",
+    "properties": {
+     "Label": "Hands on the mat"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvmza1cf",
+   "id": "ntfmx9nx14d1j2",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 1.5,
@@ -214,7 +337,7 @@
    "sourceFrame": 90,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "High Crotch Series",
     "entry": "High Crotch Right Success",
@@ -223,7 +346,18 @@
     "winnerRole": "performer",
     "next": "Top / Down",
     "endsOn": "TOP",
-    "technique": "HighCrotch"
+    "technique": "HighCrotch",
+    "properties": {
+     "Series": "High Crotch Series",
+     "Entry": "High Crotch Right Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "Top / Down",
+     "EndsOn": "TOP",
+     "Technique": "HighCrotch",
+     "NotifyName": "Outcome_Success"
+    }
    },
    "char": null,
    "color": "#f59e0b"

@@ -8,6 +8,8 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, NA, NB, OA, OB } from '../../tools/poses_base.mjs';
 import { W, toW } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { tieStart } from '../_start.mjs';   // the start: the hands on the elbows let go where they are held, from rest (2026-12-04)
 
 const ta = toW(TA), tb = toW(TB), oa = toW(OA), ob = toW(OB);
 const AL0 = [-29, 12], AR0 = [-71, -26], BL0 = [29, -12], BR0 = [71, 26];        // tie feet
@@ -18,12 +20,12 @@ const whiz = O('upperarm_r', [-8, 6, -4], { name: 'Whizzer over the right arm' }
 const hipL = O('thigh_l', [-8, -2, 8], { name: 'Left hand on the near hip' });
 const onBack = O('spine_03', [-4, -8, 14], { name: 'Left arm over the back' });
 
-export default move({
+export default liftToes(move({
   id: 'HighCrotch', name: 'High crotch', side: 'R', from: 'TIE', to: 'TOP', failTo: 'NEUTRAL', actor: 'A',
-  setup: [
+  setup: tieStart([
     [0, TA, TB],
     // the collar hand drops inside to the elbow and pops it up; B's hand is knocked off the forearm and he stands taller
-    [3, W({ ...ta, hR: pop, whL: [-2, 8, 112] }), null, { ease: 'out' }],
+    [4, W({ ...ta, hR: pop, whL: [-2, 8, 112] }), null, { ease: 'out' }],   // (start, 2026-12-04: on frame 4, was 3, so that the hand reaches the elbow from rest)
     [5, null, W({ ...tb, at: [50, 8, 78], pitch: 32, spine: 20, head: -26, hL: [40, 28, 120] })],
     // level change under the lifted elbow, lead foot leaving for the step between B's feet
     [6, W({ at: [-36, -20, 64], yaw: 5, pitch: 48, spine: 14, head: -42, wfL: [-10, 0, 21], wfR: AR0, fpR: -15, hR: pop, hL: [38, 14, 66] }), null],
@@ -31,7 +33,7 @@ export default move({
     // boundary: head outside the left hip, right arm reaching behind the thigh, left hand going across to the far hip
     [10, W({ at: [-9, -30, 52], yaw: 5, pitch: 58, spine: 8, stw: 18, head: -44, hyaw: -14, wfL: AL, wfR: [-56, -32], fpR: -40, hR: crotch, hL: farHip }),
          W({ ...tb, at: [51, 8, 76], pitch: 36, spine: 22, head: -22, hL: onBack, hR: nearSh }), { easeA: 'in' }],
-  ],
+  ]),
   success: [
     // locked high in the crotch, shoulder under the thigh; trail foot steps up outside. B lays an arm over the back and sits his hips back
     [13, W({ at: [-7, -29, 50], yaw: 5, pitch: 58, spine: 8, stw: 20, head: -42, hyaw: -14, wfL: AL, wfR: [-26, -52, 22], fpR: -25, hR: crotch, hL: farHip }), null, { ease: 'out' }],
@@ -69,4 +71,4 @@ export default move({
     [37, NA, NB, { ease: 'out' }],
   ],
   marks: { setup: [[3, 'Elbow pop']], success: [[13, 'Locked'], [21, 'Lift'], [31, 'Hands on the mat']], defense: [[12, 'Whizzer'], [16, 'Sprawl']] },
-});
+}));

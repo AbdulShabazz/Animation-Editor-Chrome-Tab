@@ -28,12 +28,16 @@
  "tracks": [
   "Phases",
   "Windows",
+  "Cues_Level",
+  "Cues_Stance",
+  "Cues_TieArm",
+  "Cues_TieWeight",
   "Events",
   "Flow"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvi0l1kz",
+   "id": "ntfmx9nwvq81qp",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +47,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 30,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvi0u1l2",
+   "id": "ntfmx9nwvqf1qs",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +68,194 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 30,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "Pummeling"
+    "technique": "Pummeling",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "Pummeling"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvi0x1l3",
+   "id": "ntfmx9nwvql1qu",
+   "name": "Cue.Level.Upright",
+   "type": "state",
+   "time": 0,
+   "duration": 1.333333,
+   "frame": 0,
+   "durationFrames": 80,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 80,
+   "track": "Cues_Level",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Level.Upright",
+    "properties": {
+     "TagName": "Cue.Level.Upright"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvqo1qv",
+   "name": "Cue.Level.Upright",
+   "type": "state",
+   "time": 0,
+   "duration": 1.333333,
+   "frame": 0,
+   "durationFrames": 80,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 80,
+   "track": "Cues_Level",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Level.Upright",
+    "properties": {
+     "TagName": "Cue.Level.Upright"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvqq1qw",
+   "name": "Cue.Stance.Lead.Right",
+   "type": "state",
+   "time": 0,
+   "duration": 1.333333,
+   "frame": 0,
+   "durationFrames": 80,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 80,
+   "track": "Cues_Stance",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Stance.Lead.Right",
+    "properties": {
+     "TagName": "Cue.Stance.Lead.Right"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvqs1qx",
+   "name": "Cue.Stance.Lead.Right",
+   "type": "state",
+   "time": 0,
+   "duration": 1.333333,
+   "frame": 0,
+   "durationFrames": 80,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 80,
+   "track": "Cues_Stance",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Stance.Lead.Right",
+    "properties": {
+     "TagName": "Cue.Stance.Lead.Right"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvqu1qy",
+   "name": "Cue.Tie.Arm.CollarHead",
+   "type": "state",
+   "time": 0,
+   "duration": 0.266667,
+   "frame": 0,
+   "durationFrames": 16,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 16,
+   "track": "Cues_TieArm",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Arm.CollarHead",
+    "properties": {
+     "TagName": "Cue.Tie.Arm.CollarHead"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvqw1qz",
+   "name": "Cue.Tie.Arm.CollarHead",
+   "type": "state",
+   "time": 0,
+   "duration": 0.266667,
+   "frame": 0,
+   "durationFrames": 16,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 16,
+   "track": "Cues_TieArm",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Arm.CollarHead",
+    "properties": {
+     "TagName": "Cue.Tie.Arm.CollarHead"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvqy1r0",
+   "name": "Cue.Tie.Weight.Push",
+   "type": "state",
+   "time": 0,
+   "duration": 0.266667,
+   "frame": 0,
+   "durationFrames": 16,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 16,
+   "track": "Cues_TieWeight",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Weight.Push",
+    "properties": {
+     "TagName": "Cue.Tie.Weight.Push"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvr01r1",
+   "name": "Cue.Tie.Weight.Push",
+   "type": "state",
+   "time": 0,
+   "duration": 0.3,
+   "frame": 0,
+   "durationFrames": 18,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 18,
+   "track": "Cues_TieWeight",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Weight.Push",
+    "properties": {
+     "TagName": "Cue.Tie.Weight.Push"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvqi1qt",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.2,
@@ -83,19 +265,89 @@
    "sourceFrame": 12,
    "sourceDurationFrames": 18,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "Pummeling"
+    "technique": "Pummeling",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "Pummeling"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvi111l4",
+   "id": "ntfmx9nwvr21r2",
+   "name": "Cue.Tie.Arm.Underhook",
+   "type": "state",
+   "time": 0.266667,
+   "duration": 1.066667,
+   "frame": 16,
+   "durationFrames": 64,
+   "sourceFrame": 16,
+   "sourceDurationFrames": 64,
+   "track": "Cues_TieArm",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Arm.Underhook",
+    "properties": {
+     "TagName": "Cue.Tie.Arm.Underhook"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvr41r3",
+   "name": "Cue.Tie.Arm.Underhook",
+   "type": "state",
+   "time": 0.266667,
+   "duration": 0.233333,
+   "frame": 16,
+   "durationFrames": 14,
+   "sourceFrame": 16,
+   "sourceDurationFrames": 14,
+   "track": "Cues_TieArm",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Arm.Underhook",
+    "properties": {
+     "TagName": "Cue.Tie.Arm.Underhook"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvr71r4",
+   "name": "Cue.Tie.Weight.Still",
+   "type": "state",
+   "time": 0.266667,
+   "duration": 1.066667,
+   "frame": 16,
+   "durationFrames": 64,
+   "sourceFrame": 16,
+   "sourceDurationFrames": 64,
+   "track": "Cues_TieWeight",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Weight.Still",
+    "properties": {
+     "TagName": "Cue.Tie.Weight.Still"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvre1r8",
    "name": "OverUnder",
    "type": "notify",
    "time": 0.266667,
@@ -105,15 +357,39 @@
    "sourceFrame": 16,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Over-under"
+    "label": "Over-under",
+    "properties": {
+     "Label": "Over-under"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvi141l5",
+   "id": "ntfmx9nwvr91r5",
+   "name": "Cue.Tie.Weight.Still",
+   "type": "state",
+   "time": 0.3,
+   "duration": 0.466667,
+   "frame": 18,
+   "durationFrames": 28,
+   "sourceFrame": 18,
+   "sourceDurationFrames": 28,
+   "track": "Cues_TieWeight",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Weight.Still",
+    "properties": {
+     "TagName": "Cue.Tie.Weight.Still"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvrh1r9",
    "name": "Swim",
    "type": "notify",
    "time": 0.366667,
@@ -123,15 +399,18 @@
    "sourceFrame": 22,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Swim"
+    "label": "Swim",
+    "properties": {
+     "Label": "Swim"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvi0p1l0",
+   "id": "ntfmx9nwvqb1qq",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.5,
@@ -141,15 +420,18 @@
    "sourceFrame": 30,
    "sourceDurationFrames": 50,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvi0r1l1",
+   "id": "ntfmx9nwvqd1qr",
    "name": "Branch",
    "type": "notify",
    "time": 0.5,
@@ -159,16 +441,19 @@
    "sourceFrame": 30,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "Pummeling",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvi181l6",
+   "id": "ntfmx9nwvrj1ra",
    "name": "SwimElbowClamped",
    "type": "notify",
    "time": 0.633333,
@@ -178,15 +463,39 @@
    "sourceFrame": 38,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Swim, elbow clamped"
+    "label": "Swim, elbow clamped",
+    "properties": {
+     "Label": "Swim, elbow clamped"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvi1b1l7",
+   "id": "ntfmx9nwvrb1r6",
+   "name": "Cue.Tie.Weight.Pull",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 0.45,
+   "frame": 46,
+   "durationFrames": 27,
+   "sourceFrame": 46,
+   "sourceDurationFrames": 27,
+   "track": "Cues_TieWeight",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Weight.Pull",
+    "properties": {
+     "TagName": "Cue.Tie.Weight.Pull"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvrl1rb",
    "name": "Underhook",
    "type": "notify",
    "time": 1,
@@ -196,15 +505,39 @@
    "sourceFrame": 60,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Underhook"
+    "label": "Underhook",
+    "properties": {
+     "Label": "Underhook"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvi1e1l8",
+   "id": "ntfmx9nwvrc1r7",
+   "name": "Cue.Tie.Weight.Still",
+   "type": "state",
+   "time": 1.216667,
+   "duration": 0.116667,
+   "frame": 73,
+   "durationFrames": 7,
+   "sourceFrame": 73,
+   "sourceDurationFrames": 7,
+   "track": "Cues_TieWeight",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Weight.Still",
+    "properties": {
+     "TagName": "Cue.Tie.Weight.Still"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwvro1rc",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 1.233333,
@@ -214,7 +547,7 @@
    "sourceFrame": 74,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Pummeling Series",
     "entry": "Pummel Left Success",
@@ -223,7 +556,18 @@
     "winnerRole": "performer",
     "next": "",
     "endsOn": "UNDERHOOK",
-    "technique": "Pummeling"
+    "technique": "Pummeling",
+    "properties": {
+     "Series": "Pummeling Series",
+     "Entry": "Pummel Left Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "",
+     "EndsOn": "UNDERHOOK",
+     "Technique": "Pummeling",
+     "NotifyName": "Outcome_Success"
+    }
    },
    "char": null,
    "color": "#f59e0b"

@@ -10,7 +10,10 @@
 // bent, the elbow moved with a pinned hand, shoulder and hip moved, FK writes fk.<bone>.rot, trunk bones (each
 // spine bone, the neck, the clavicles) turn with the hands and feet on their targets, contacts refuse or limit a
 // drag; the Translate / Rotate toggles (combined gizmo, never both off, kept after a reload), W / E and Shift+W /
-// Shift+E, undo and redo exact, and the stock controls as before. Prints one PASS or FAIL line per check.
+// Shift+E, undo and redo exact, and the stock controls as before. The foot: ring drags about each of its three axes
+// (the foot bone turns by the turn of the pointer; yaw, heel lift and fk.<foot>.rot), a hip turn and a knee bend that
+// carry the foot with the shin, a pinned foot, the Auto Key rules, K, the inspector, and a clip without foot FK data
+// that solves and exports as before. Prints one PASS or FAIL line per check.
 import { Browser, WORK } from '../cdp.mjs';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -35,6 +38,13 @@ const qrot = (q, v) => {
 const qmul = (a, c) => [a[3] * c[0] + a[0] * c[3] + a[1] * c[2] - a[2] * c[1], a[3] * c[1] - a[0] * c[2] + a[1] * c[3] + a[2] * c[0], a[3] * c[2] + a[0] * c[1] - a[1] * c[0] + a[2] * c[3], a[3] * c[3] - a[0] * c[0] - a[1] * c[1] - a[2] * c[2]];
 const qangle = (a, c) => { const d = Math.abs(a[0] * c[0] + a[1] * c[1] + a[2] * c[2] + a[3] * c[3]); return 2 * Math.acos(Math.min(1, d)) * 180 / Math.PI; };
 const turnDeg = q => 2 * Math.acos(Math.min(1, Math.abs(q[3]))) * 180 / Math.PI;
+const qconj = q => [-q[0], -q[1], -q[2], q[3]];
+// the angle between two rotations in degrees, from the vector part of their difference: exact for small angles
+// (qangle has the 0.05 degree resolution of float32 quaternions)
+const qdiff = (a, c) => { const r = qmul(qconj(a), c); return 2 * Math.atan2(Math.hypot(r[0], r[1], r[2]), Math.abs(r[3])) * 180 / Math.PI; };
+const dot3 = (a, c) => a[0] * c[0] + a[1] * c[1] + a[2] * c[2];
+const cross3 = (a, c) => [a[1] * c[2] - a[2] * c[1], a[2] * c[0] - a[0] * c[2], a[0] * c[1] - a[1] * c[0]];
+const unit = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 
 // Helpers in the page (window.__j).
 function installHelpers() {
@@ -102,6 +112,16 @@ function installHelpers() {
   };
   t.fkSelect = () => { const s = [...document.querySelectorAll('.insp-body select')].find(x => [...x.options].some(o => o.value === 'pelvis')); return s ? s.value : null; };
   t.title = () => { const b = document.querySelector('.insp-head b'); return b ? b.textContent : ''; };
+  // the inspector: the titles of its sections, and the row with a label (its number fields and its text)
+  t.sections = () => [...document.querySelectorAll('.insp-body .sec .sec-head')].map(x => x.textContent.trim());
+  t.row = label => { const r = [...document.querySelectorAll('.insp-body .row')].find(x => { const l = x.querySelector('label'); return l && l.textContent === label; }); return r ? { inputs: [...r.querySelectorAll('input[type=text]')].map(i => i.value), text: r.textContent } : null; };
+  // FNV-1a over the FBX text of both wrestlers of an export of the project on screen (without the time stamp of the header)
+  t.exportHash = async () => {
+    const ex = await e.api.exportClip({ step: 1 }), names = Object.keys(ex.files).filter(n => /\.fbx$/i.test(n)).sort();
+    let h = 0x811c9dc5, n = 0;
+    for (const name of names) { const text = String(ex.files[name]).replace(/(\t(?:Year|Month|Day|Hour|Minute|Second|Millisecond): )\d+/g, '$1#'); n += text.length; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); } }
+    return { hash: (h >>> 0).toString(16), files: names, chars: n };
+  };
 }
 
 const H = 'window.__j', J = 'window.__editor.api.joints';
@@ -140,12 +160,13 @@ const group = async (name, fn) => {
 };
 const KINDS = ['spine_01', 'spine_02', 'spine_03', 'neck_01', 'clavicle_l', 'upperarm_l', 'lowerarm_l', 'clavicle_r', 'upperarm_r', 'lowerarm_r', 'thigh_l', 'calf_l', 'ball_l', 'thigh_r', 'calf_r', 'ball_r'];
 
-let p;
+let p, FIRST = null;
 async function open() {
   p = await b.newPage();
   await p.waitFor('window.__editor && window.__editor.api && window.__editor.api.joints && window.__editor.api.history && window.__editor.api.anchor');
   await p.call(installHelpers);
   await settle(p);
+  if (!FIRST) FIRST = await p.eval(`JSON.stringify(window.__editor.api.project())`);          // the project of a fresh editor (the preset Arm Drag)
   await p.eval(`window.__editor.api.anchor.show(false)`);
 }
 const setModes = (t, r) => p.eval(`${J}.setModes({translate:${t},rotate:${r}})`);
@@ -268,7 +289,8 @@ try {
   await group('rotate the hip in IK', async () => {
     const r = await orbitCheck(0, 'thigh_r', 'thigh_r', 'calf_r', 'foot_r', x => x.legL1, x => x.legL2, 'A right hip');
     const d = await p.eval(`${J}.lastDrag()`);
-    ok('A right hip: the foot target, the knee swivel and the foot yaw are written (the foot turns with the leg)', d && ['foot_r.pos', 'foot_r.swivel', 'foot_r.yaw'].every(k => k in d.writes), d ? Object.keys(d.writes).join(', ') : '');
+    ok('A right hip: the foot target, the knee swivel, the foot yaw and the FK rotation of the foot are written (the foot turns with the leg about all three axes)',
+      d && ['foot_r.pos', 'foot_r.swivel', 'foot_r.yaw', 'fk.foot_r.rot'].every(k => k in d.writes) && Object.keys(d.writes).length === 4, d ? Object.keys(d.writes).join(', ') : '');
     await orbitCheck(1, 'thigh_l', 'thigh_l', 'calf_l', 'foot_l', x => x.legL1, x => x.legL2, 'B left hip');
   });
 
@@ -534,7 +556,7 @@ try {
     await p.eval(`${H}.rest()`);
     await setModes(false, true);
     await p.eval(`${H}.view(0, [-150, 40, 120])`);
-    for (const [joint, mode] of [['upperarm_r', 'rotate'], ['calf_l', 'rotate'], ['spine_02', 'rotate']]) {
+    for (const [joint, mode] of [['upperarm_r', 'rotate'], ['calf_l', 'rotate'], ['spine_02', 'rotate'], ['thigh_r', 'rotate'], ['foot_l', 'rotate']]) {
       await select(0, joint); await settle(p);
       const before = await p.eval(`${H}.text()`), j0 = await p.eval(`${H}.joints(0)`);
       let res = null;
@@ -576,9 +598,15 @@ try {
     const hc = await p.eval(`${H}.channel(0, 'head.rot')`), d = await p.eval(`${J}.lastDrag()`), chans2 = await p.eval(`${H}.chans(0)`);
     ok('Head: a ring drag keys head.rot as before (the editor\'s own drag, no FK channel)', res.ok && hc.keys && hc.keys.length === 1 && !chans2.some(x => x.startsWith('fk.')), JSON.stringify(r2(hc.keys)));
     await select(0, 'foot_r'); await settle(p);
+    const fw0 = (await p.eval(`${H}.quats(0)`)).foot_r;
     res = await dragGizmo(p, 'rotate', 'Y', 25); if (!res.ok) res = await dragGizmo(p, 'rotate', 'X', 25);
     const fy = await p.eval(`${H}.channel(0, 'foot_r.yaw')`), fr = await p.eval(`${H}.channel(0, 'foot_r.roll')`), chans3 = await p.eval(`${H}.chans(0)`);
-    ok('Right Foot (IK): a ring drag keys the foot yaw and roll as before', res.ok && fy.keys && fr.keys && !chans3.some(x => x.startsWith('fk.')), chans3.join(', '));
+    const fd = await p.eval(`${J}.lastDrag()`), fw1 = (await p.eval(`${H}.quats(0)`)).foot_r, fq = fd && fd.input && fd.input.q;
+    // The heel of this foot is lifted 12°, so its rings are tilted and a ring drag is not a pure yaw or heel lift.
+    // Before the foot had its third axis the rest of the turn was dropped; now fk.foot_r.rot holds it.
+    ok('Right Foot (IK): a ring drag keys the foot yaw and the heel lift as before; what they cannot hold of the turn is in fk.foot_r.rot, and no other FK channel is written',
+      res.ok && fy.keys && fr.keys && fd.kind === 'foot' && chans3.filter(x => x.startsWith('fk.')).every(x => x === 'fk.foot_r.rot') && !!fq && qdiff(fw1, qmul(fq, fw0)) < 0.01,
+      `${chans3.join(', ')}; the foot bone is off the drag by ${fq ? qdiff(fw1, qmul(fq, fw0)).toFixed(4) : '-'}°`);
     // the root: only when Root Travel is shown, and it turns about Y only
     await p.eval(`MotionEditor.internals.T.rootTravel=true;MotionEditor.internals.Kn(0,'root')`); await settle(p);
     await setModes(true, true);
@@ -604,6 +632,334 @@ try {
     const ch = await p.eval(`${H}.channel(0, 'fk.spine_01.rot')`);
     ok('Auto Key off and no keys: the rest value of fk.spine_01.rot changes (no key)', r2x.ok && !ch.keys && Array.isArray(ch.base) && Math.abs(ch.base[0]) > 1, JSON.stringify(r2(ch)));
     await p.eval(`MotionEditor.internals.T.autoKey=true`);
+  });
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // The foot. Its yaw and heel lift are stock channels (foot_<s>.yaw, foot_<s>.roll); the third axis and whatever
+  // those two cannot hold is in fk.foot_<s>.rot. Wrestler A stands with the left foot flat (yaw 10°, heel lift 0°)
+  // and the right heel lifted (yaw -14°, heel lift 12°); B the same.
+  const AXES = { X: [1, 0, 0], Y: [0, 1, 0], Z: [0, 0, 1] };
+  const axisTurn = (axis, deg) => { const h = deg * Math.PI / 360, s = Math.sin(h); return [axis[0] * s, axis[1] * s, axis[2] * s, Math.cos(h)]; };
+  const wrap = a => ((a % 360) + 540) % 360 - 180;
+  // the angle of the rotation that Euler angles of the editor (an FK rotation) stand for
+  const eulerAngle = v => p.eval(`(()=>{const q=MotionEditor.internals.Ar(${JSON.stringify(v)});return 2*Math.atan2(Math.hypot(q[0],q[1],q[2]),Math.abs(q[3]))*180/Math.PI})()`);
+  // a view in which the ring of the axis can be taken, then a real drag of it
+  const ringDrag = async (ci, axis, px = 30) => {
+    for (const off of [[-150, 40, 120], [150, 40, 120], [-150, 120, 120], [150, 120, -120], [-60, 160, 160]]) {
+      await p.eval(`${H}.view(${ci}, ${JSON.stringify(off)})`); await sleep(60);
+      const res = await dragGizmo(p, 'rotate', axis, px);
+      if (res.ok) return res;
+    }
+    return { ok: false, error: `no screen point on the ${axis} ring` };
+  };
+  await group('rotate the foot about its three axes', async () => {
+    for (const [ci, foot, name] of [[0, 'foot_l', 'A left foot'], [1, 'foot_r', 'B right foot']]) {
+      for (const axis of ['X', 'Y', 'Z']) {
+        await p.eval(`${H}.rest()`);
+        await setModes(false, true);
+        await select(ci, foot); await settle(p);
+        const w0 = (await p.eval(`${H}.quats(${ci})`))[foot], s0 = await p.eval(`${H}.steps()`), g0 = await p.eval(`${J}.gizmo()`);
+        const res = await ringDrag(ci, axis, 30);
+        const d = await p.eval(`${J}.lastDrag()`), w1 = (await p.eval(`${H}.quats(${ci})`))[foot], s1 = await p.eval(`${H}.steps()`);
+        const q = res.ok && d && d.input && d.input.q, keys = d ? Object.keys(d.writes) : [];
+        const about = q ? Math.abs(dot3(unit(q.slice(0, 3)), qrot(g0.quat, AXES[axis]))) : 0, off = q ? qdiff(w1, qmul(q, w0)) : NaN;
+        ok(`${name}, ${axis} ring: a real drag turns the foot bone by the turn the pointer asks for (within 0.01°), about the axis of that ring; kind "foot", one undo step "Joint"`,
+          !!q && d.kind === 'foot' && d.committed && turnDeg(q) > 5 && off < 0.01 && about > 0.9999 && s1.index === s0.index + 1 && s1.reason === 'joint' && s1.label === 'Joint'
+          && keys.length > 0 && keys.every(k => [`${foot}.yaw`, `${foot}.roll`, `fk.${foot}.rot`].includes(k)),
+          q ? `turn ${r2(turnDeg(q))}°, off by ${off.toFixed(4)}°, writes ${keys.join(', ')}` : (res.error || JSON.stringify(d)));
+        if (ci === 0 && axis === 'Z') await shot(p, '10_foot_rolled');
+      }
+    }
+    // how the turn is stored: the flat left foot of A (yaw 10°, heel lift 0°, no FK rotation), turned about its own axes
+    await p.eval(`${H}.rest()`);
+    await p.eval(`${H}.view(0, [-150, 40, 120])`);
+    await select(0, 'foot_l'); await settle(p);
+    const turn = async spec => {
+      const j0 = await p.eval(`${H}.joints(0)`), w0 = (await p.eval(`${H}.quats(0)`)).foot_l;
+      const r = await p.eval(`${J}.rotate(0, 'foot_l', ${spec})`); await settle(p);
+      const j1 = await p.eval(`${H}.joints(0)`), w1 = (await p.eval(`${H}.quats(0)`)).foot_l, q = r.input && r.input.q;
+      return { r, q, j0, j1, off: q ? qdiff(w1, qmul(q, w0)) : NaN, yaw: r.writes && r.writes['foot_l.yaw'], roll: r.writes && r.writes['foot_l.roll'], fk: r.writes && r.writes['fk.foot_l.rot'] };
+    };
+    let t = await turn(`{axis:[0,1,0], deg:25, space:'local'}`);
+    ok('a turn of a flat foot about the vertical is the Foot Yaw alone (10° to 35°): the heel lift keeps its value, no FK channel is written and the ankle stays',
+      t.r.ok && t.r.kind === 'foot' && Math.abs(t.yaw - 35) < 1e-6 && Math.abs(t.roll) < 1e-6 && t.fk === undefined && (await p.eval(`${H}.chans(0)`)).join() === 'foot_l.roll,foot_l.yaw' && t.off < 0.01 && dist(t.j1.foot_l, t.j0.foot_l) < 1e-3,
+      `yaw ${r2(t.yaw)}, heel lift ${r2(t.roll)}, off by ${t.off.toFixed(4)}°, channels ${(await p.eval(`${H}.chans(0)`)).join(', ')}`);
+    t = await turn(`{axis:[1,0,0], deg:20, space:'local'}`);
+    ok('a pitch is the Heel Lift (0° to 20°), which turns about the ball: the ball of the foot stays (within 0.01 cm) and the ankle rises; the yaw keeps its value, no FK channel',
+      t.r.ok && Math.abs(t.roll - 20) < 1e-6 && Math.abs(t.yaw - 35) < 1e-6 && t.fk === undefined && dist(t.j1.ball_l, t.j0.ball_l) < 0.01 && t.j1.foot_l[1] - t.j0.foot_l[1] > 2 && t.off < 0.01,
+      `heel lift ${r2(t.roll)}, ball moved ${r2(dist(t.j1.ball_l, t.j0.ball_l))} cm, ankle up ${r2(t.j1.foot_l[1] - t.j0.foot_l[1])} cm, off by ${t.off.toFixed(4)}°`);
+    t = await turn(`{axis:[0,0,1], deg:20, space:'local'}`);
+    const rolled = t.fk ? await eulerAngle(t.fk) : 0, toes = t.q ? add(t.j0.foot_l, qrot(t.q, sub(t.j0.ball_l, t.j0.foot_l))) : null;
+    ok('a roll about the length of the foot, the third axis, is fk.foot_l.rot alone (a turn of 20°): yaw and heel lift keep their values; the foot turns about the ankle, which stays, and carries the toes',
+      t.r.ok && Math.abs(rolled - 20) < 1e-6 && Math.abs(t.yaw - 35) < 1e-6 && Math.abs(t.roll - 20) < 1e-6 && dist(t.j1.foot_l, t.j0.foot_l) < 1e-3 && dist(t.j1.ball_l, toes) < 0.01 && t.off < 0.01,
+      `fk.foot_l.rot ${JSON.stringify(r2(t.fk))} (${r2(rolled)}°), ankle moved ${r2(dist(t.j1.foot_l, t.j0.foot_l))} cm, toes off ${toes ? r2(dist(t.j1.ball_l, toes)) : '-'} cm, off by ${t.off.toFixed(4)}°`);
+    // the inspector follows: the FOOT section, the bone of FK BONES and the JOINT section
+    const yawRow = await p.eval(`${H}.row('Foot Yaw')`), rollRow = await p.eval(`${H}.row('Foot Roll / Heel Lift')`), rotRow = await p.eval(`${H}.row('Rotation')`), rotateRow = await p.eval(`${H}.row('Rotate')`);
+    const secs = await p.eval(`${H}.sections()`), fkBone = await p.eval(`${H}.fkSelect()`), shown = rotRow ? rotRow.inputs.map(parseFloat) : [];
+    ok('the inspector follows: FOOT shows Foot Yaw 35° and Heel Lift 20°, FK BONES shows foot_l with the rotation the drag wrote, and JOINT says what Rotate writes',
+      !!yawRow && parseFloat(yawRow.inputs[0]) === 35 && !!rollRow && parseFloat(rollRow.inputs[0]) === 20 && fkBone === 'foot_l' && shown.length === 3 && t.fk && shown.every((x, i) => Math.abs(x - t.fk[i]) < 0.51)
+      && secs.includes('FOOT') && secs.includes('FK BONES') && secs.includes('JOINT') && !!rotateRow && /Foot Yaw/.test(rotateRow.text) && /foot_l\.yaw, foot_l\.roll, fk\.foot_l\.rot/.test(rotateRow.text),
+      `yaw ${yawRow && yawRow.inputs[0]}, heel lift ${rollRow && rollRow.inputs[0]}, FK BONES ${fkBone} ${JSON.stringify(shown)}, sections ${secs.slice(0, 3).join(' / ')}`);
+    // another bone can be chosen in FK BONES while the Foot stays selected; selecting the Foot again follows it again
+    await p.eval(`EXT12.selectFkBone(0, 'spine_02')`); await sleep(120);
+    const kept = await p.eval(`${H}.fkSelect()`);
+    await select(0, 'hand_l'); await sleep(120); await select(0, 'foot_l'); await sleep(120);
+    const again = await p.eval(`${H}.fkSelect()`);
+    ok('another bone can be chosen in FK BONES while the Foot stays selected; selecting the Foot again shows its bone again', kept === 'spine_02' && again === 'foot_l', `${kept} then ${again}`);
+    // beyond the range of the heel lift
+    await p.eval(`${H}.rest()`);
+    await select(0, 'foot_l'); await settle(p);
+    t = await turn(`{axis:[1,0,0], deg:-50, space:'local'}`);
+    const over = t.fk ? await eulerAngle(t.fk) : 0;
+    ok('a pitch beyond the range of the heel lift (toes up by 50°): the heel lift stops at its limit of -30° and fk.foot_l.rot holds the other 20°; the foot bone turns by the 50° asked',
+      t.r.ok && Math.abs(t.roll + 30) < 1e-6 && Math.abs(over - 20) < 1e-6 && Math.abs(t.yaw - 10) < 1e-6 && t.off < 0.01, `heel lift ${r2(t.roll)}, fk.foot_l.rot ${JSON.stringify(r2(t.fk))} (${r2(over)}°), off by ${t.off.toFixed(4)}°`);
+    // an IK <-> FK blend of the leg: the FK rotation of a bone is applied last, so the foot still ends where the turn asks
+    await p.eval(`${H}.rest()`);
+    await p.eval(`(()=>{const c=window.__editor.app.project.chars[0];c.base['ikfk.leg_l']=50;MotionEditor.internals.$e('test')})()`);
+    await settle(p);
+    await select(0, 'foot_l'); await settle(p);
+    t = await turn(`{axis:[0.3,0.5,0.8], deg:30}`);
+    ok('with IK ↔ FK of the leg at 50 % a turn of the foot is still the rule "foot", and the foot bone turns by the turn asked (within 0.01°)',
+      t.r.ok && t.r.kind === 'foot' && t.r.committed && t.off < 0.01 && t.fk !== undefined, `off by ${t.off.toFixed(4)}°, writes ${Object.keys(t.r.writes || {}).join(', ')}`);
+    // the automation API names the rule
+    await p.eval(`${H}.rest()`);
+    const rule = await p.eval(`${J}.rule(0, 'foot_l', 'rotate')`), ruleT = await p.eval(`${J}.rule(0, 'foot_l', 'translate')`);
+    ok('api.joints.rule: a Foot in IK rotates by the rule "foot" (foot_l.yaw, foot_l.roll, fk.foot_l.rot; the first two optional) and moves as before (stock)',
+      rule.kind === 'foot' && JSON.stringify(rule.writes) === '["foot_l.yaw","foot_l.roll","fk.foot_l.rot"]' && JSON.stringify(rule.optional) === '["foot_l.yaw","foot_l.roll"]' && rule.refused === null && ruleT.kind === 'stock',
+      JSON.stringify(rule));
+  });
+
+  // ---------------------------------------------------------------------------------------------------------------
+  await group('the hip and the knee carry the foot', async () => {
+    // one drag of a joint of a leg: the rotations and positions before and after it
+    const carry = async (ci, joint, turn, prepare) => {
+      await p.eval(`${H}.rest()`);
+      if (prepare) { await p.eval(`(()=>{const c=window.__editor.app.project.chars[${ci}];${prepare};MotionEditor.internals.$e('test')})()`); await settle(p); }
+      await setModes(false, true);
+      await p.eval(`${H}.view(${ci}, [-150, 40, 120])`);
+      await select(ci, joint); await settle(p);
+      const s = joint.slice(-1), foot = `foot_${s}`, calf = `calf_${s}`, thigh = `thigh_${s}`, ball = `ball_${s}`;
+      const w0 = await p.eval(`${H}.quats(${ci})`), j0 = await p.eval(`${H}.joints(${ci})`);
+      let d = null, err = '';
+      if (turn) { d = await p.eval(`${J}.${turn.move ? 'translate' : 'rotate'}(${ci}, ${JSON.stringify(joint)}, ${JSON.stringify(turn.move || turn(j0))})`); await settle(p); }
+      else { let res = null; for (const axis of ['X', 'Z', 'Y']) { res = await dragGizmo(p, 'rotate', axis, 36); if (res.ok) break; } err = res.error || ''; d = await p.eval(`${J}.lastDrag()`); }
+      const w1 = await p.eval(`${H}.quats(${ci})`), j1 = await p.eval(`${H}.joints(${ci})`), q = d && d.input && d.input.q;
+      const pivot = joint.startsWith('thigh') ? j0[thigh] : j0[calf];
+      return { d, q, err, w0, w1, j0, j1, foot, calf, thigh, ball, writes: d && d.writes ? Object.keys(d.writes) : [],
+        rel: qdiff(qmul(qconj(w1[calf]), w1[foot]), qmul(qconj(w0[calf]), w0[foot])),          // how far the foot turned against the shin
+        footOff: q ? qdiff(w1[foot], qmul(q, w0[foot])) : NaN, shinOff: q ? qdiff(w1[calf], qmul(q, w0[calf])) : NaN,
+        want: n => add(pivot, qrot(q, sub(j0[n], pivot))), fk: d && d.writes ? d.writes[`fk.${foot}.rot`] : undefined };
+    };
+    let c = await carry(0, 'thigh_r');
+    ok('A right hip, a real ring drag: the foot is carried by the shin (it keeps its rotation to the shin within 0.02°) and turns by the drag with the whole leg (within 0.02°); the ankle and the toes are their start places turned about the hip (within 0.05 cm)',
+      !!c.q && c.d.kind === 'orbit' && c.d.committed && turnDeg(c.q) > 5 && c.rel < 0.02 && c.footOff < 0.02 && dist(c.j1[c.foot], c.want(c.foot)) < 0.05 && dist(c.j1[c.ball], c.want(c.ball)) < 0.05,
+      c.q ? `turn ${r2(turnDeg(c.q))}°, foot to shin ${c.rel.toFixed(4)}°, foot off the drag ${c.footOff.toFixed(4)}°, ankle ${r2(dist(c.j1[c.foot], c.want(c.foot)))} cm, toes ${r2(dist(c.j1[c.ball], c.want(c.ball)))} cm` : c.err);
+    const twistY = c.q ? 2 * Math.atan2(c.q[1], c.q[3]) * 180 / Math.PI : NaN;
+    ok('A right hip: the yaw takes the part of the turn about the vertical and fk.foot_r.rot the pitch and the roll (foot_r.pos, foot_r.swivel, foot_r.yaw, fk.foot_r.rot written)',
+      c.writes.join() === 'foot_r.pos,foot_r.swivel,foot_r.yaw,fk.foot_r.rot' && Math.abs(wrap(c.d.writes['foot_r.yaw'] + 14 - twistY)) < 1e-6 && (await eulerAngle(c.fk)) > 1,
+      `${c.writes.join(', ')}; yaw ${r2(c.d.writes && c.d.writes['foot_r.yaw'])} (twist about the vertical ${r2(twistY)}°), fk ${JSON.stringify(r2(c.fk))}`);
+    await shot(p, '11_hip_carries_foot');
+    c = await carry(0, 'thigh_l', () => ({ axis: [0, 1, 0], deg: 30 }));
+    ok('a hip turn about the vertical is held by the foot yaw alone (10° to 40°): no FK channel is written, and the foot keeps its rotation to the shin (within 0.02°)',
+      c.d.ok && c.d.kind === 'orbit' && Math.abs(c.d.writes['foot_l.yaw'] - 40) < 1e-6 && c.fk === undefined && !(await p.eval(`${H}.chans(0)`)).some(x => x.startsWith('fk.')) && c.rel < 0.02 && c.footOff < 0.02,
+      `${c.writes.join(', ')}; foot to shin ${c.rel.toFixed(4)}°`);
+    c = await carry(0, 'thigh_r', () => ({ axis: [1, 0, 0], deg: -40 }));
+    const lifted = c.fk ? await eulerAngle(c.fk) : 0;
+    ok('a hip turn of 40° about the side axis (the leg lifted forward): the foot pitches with the shin (within 0.02°), the ankle is on its place (within 0.05 cm); the yaw keeps its value and fk.foot_r.rot holds the 40°',
+      c.d.ok && c.d.kind === 'orbit' && c.rel < 0.02 && c.footOff < 0.02 && dist(c.j1[c.foot], c.want(c.foot)) < 0.05 && Math.abs(c.d.writes['foot_r.yaw'] + 14) < 1e-6 && Math.abs(lifted - 40) < 0.01,
+      `foot to shin ${c.rel.toFixed(4)}°, ankle ${r2(dist(c.j1[c.foot], c.want(c.foot)))} cm, yaw ${r2(c.d.writes && c.d.writes['foot_r.yaw'])}, fk ${JSON.stringify(r2(c.fk))} (${r2(lifted)}°)`);
+    c = await carry(1, 'calf_l');
+    ok('B left knee, a real ring drag (a bend): the foot is carried by the shin (it keeps its rotation to the shin within 0.02°); the ankle is its start place turned about the knee (within 0.05 cm) and the knee stays; fk.foot_l.rot is written',
+      !!c.q && c.d.kind === 'bend' && turnDeg(c.q) > 5 && c.rel < 0.02 && dist(c.j1[c.foot], c.want(c.foot)) < 0.05 && dist(c.j1[c.calf], c.j0[c.calf]) < 0.05 && c.writes.includes('fk.foot_l.rot'),
+      c.q ? `turn ${r2(turnDeg(c.q))}°, foot to shin ${c.rel.toFixed(4)}°, ankle ${r2(dist(c.j1[c.foot], c.want(c.foot)))} cm, writes ${c.writes.join(', ')}` : c.err);
+    // a bend about the hinge of the knee (the normal of the plane of the leg), toward the thigh
+    c = await carry(0, 'calf_r', j => {
+      const axis = unit(cross3(sub(j.calf_r, j.thigh_r), sub(j.foot_r, j.calf_r)));
+      const closer = deg => dist(add(j.calf_r, qrot(axisTurn(axis, deg), sub(j.foot_r, j.calf_r))), j.thigh_r);
+      return { axis, deg: closer(60) < closer(-60) ? 60 : -60 };
+    });
+    ok('a knee bend of 60° about its hinge: the shin and the foot turn by the bend (each within 0.02°), so the foot keeps its rotation to the shin; the ankle and the toes are their start places turned about the knee (within 0.05 cm)',
+      c.d.ok && c.d.kind === 'bend' && c.rel < 0.02 && c.shinOff < 0.02 && c.footOff < 0.02 && dist(c.j1[c.foot], c.want(c.foot)) < 0.05 && dist(c.j1[c.ball], c.want(c.ball)) < 0.05 && dist(c.j1[c.calf], c.j0[c.calf]) < 0.05,
+      `foot to shin ${c.rel.toFixed(4)}°, shin off the bend ${c.shinOff.toFixed(4)}°, ankle ${r2(dist(c.j1[c.foot], c.want(c.foot)))} cm, toes ${r2(dist(c.j1[c.ball], c.want(c.ball)))} cm`);
+    await shot(p, '12_knee_carries_foot');
+    // an IK <-> FK blend: the leg follows the drag only in part, and the foot goes with the shin as it turned
+    c = await carry(0, 'thigh_l', () => ({ axis: [1, 0, 0], deg: -30 }), `c.base['ikfk.leg_l']=50`);
+    ok('with IK ↔ FK of the leg at 50 % the shin follows a hip turn only in part (it is off the drag by more than 1°), and the foot still keeps its rotation to the shin (within 0.02°)',
+      c.d.ok && c.d.kind === 'orbit' && c.rel < 0.02 && c.shinOff > 1 && c.writes.includes('fk.foot_l.rot'), `foot to shin ${c.rel.toFixed(4)}°, shin off the drag ${c.shinOff.toFixed(2)}°`);
+    // the knee moved (translate): the leg turns about the hip and carries the foot the same way
+    const move = () => null; move.move = [0, 10, -8];
+    c = await carry(0, 'calf_l', move);
+    ok('the knee moved with the arrows (the leg turns about the hip): the foot is carried by the shin as well (within 0.02°)',
+      c.d.ok && c.d.kind === 'swing' && c.rel < 0.02 && c.writes.includes('fk.foot_l.rot') && dist(c.j1[c.calf], c.j0[c.calf]) > 1, `foot to shin ${c.rel.toFixed(4)}°, writes ${c.writes.join(', ')}`);
+  });
+
+  // ---------------------------------------------------------------------------------------------------------------
+  await group('a pinned foot', async () => {
+    await p.eval(`${H}.rest()`);
+    await p.eval(`${H}.pin(0, 'foot_l')`);
+    await setModes(false, true);
+    await select(0, 'foot_l'); await settle(p);
+    const rule = await p.eval(`${J}.rule(0, 'foot_l', 'rotate')`);
+    ok('the rule of a pinned foot: the pin keeps its place and its yaw, so a rotation writes fk.foot_l.rot alone (not the yaw, not the heel lift)',
+      rule.kind === 'foot' && JSON.stringify(rule.writes) === '["fk.foot_l.rot"]' && /held by “Left foot pin”/.test(rule.note) && rule.refused === null, JSON.stringify(rule));
+    for (const axis of ['X', 'Y', 'Z']) {
+      const w0 = (await p.eval(`${H}.quats(0)`)).foot_l, j0 = await p.eval(`${H}.joints(0)`), e0 = await p.eval(`${H}.eff(0)`);
+      const res = await ringDrag(0, axis, 30);
+      const d = await p.eval(`${J}.lastDrag()`), w1 = (await p.eval(`${H}.quats(0)`)).foot_l, j1 = await p.eval(`${H}.joints(0)`), e1 = await p.eval(`${H}.eff(0)`);
+      const q = res.ok && d && d.input && d.input.q, off = q ? qdiff(w1, qmul(q, w0)) : NaN, chans = await p.eval(`${H}.chans(0)`);
+      ok(`pinned foot, ${axis} ring: a real drag turns the foot bone by the drag (within 0.01°) about the ankle, which stays on its pin (within 0.01 cm); only fk.foot_l.rot is written`,
+        !!q && d.kind === 'foot' && d.committed && turnDeg(q) > 5 && off < 0.01 && dist(j1.foot_l, j0.foot_l) < 0.01 && dist(e1.foot_l, e0.foot_l) < 1e-6 && Object.keys(d.writes).join() === 'fk.foot_l.rot' && chans.join() === 'fk.foot_l.rot',
+        q ? `turn ${r2(turnDeg(q))}°, off by ${off.toFixed(4)}°, ankle moved ${r2(dist(j1.foot_l, j0.foot_l))} cm, channels ${chans.join(', ')}` : (res.error || JSON.stringify(d)));
+    }
+    await shot(p, '13_pinned_foot_turned');
+    // a pin that has ended (the frame after its interval and its blend out): the foot is free again
+    const end = await p.eval(`(()=>{const k=window.__editor.app.project.contacts[0];k.end=10;k.blendOut=0;MotionEditor.internals.$e('test');return k.end})()`);
+    await p.eval(`window.__goto(${end + 1})`); await settle(p);
+    const free = await p.eval(`${J}.rule(0, 'foot_l', 'rotate')`);
+    await p.eval(`window.__goto(0)`); await settle(p);
+    ok('after the end of the pin the foot is free again: the rule writes yaw, heel lift and fk.foot_l.rot', free.kind === 'foot' && JSON.stringify(free.writes) === '["foot_l.yaw","foot_l.roll","fk.foot_l.rot"]', JSON.stringify(free.writes));
+    await p.eval(`${H}.rest()`);
+    await p.eval(`${H}.pin(0, 'foot_l')`);
+    // the held-foot rules of the hip and the knee are as before: swivel only, and refused
+    await setModes(false, true);
+    await p.eval(`${H}.view(0, [-150, 40, 120])`);
+    await select(0, 'thigh_l'); await settle(p);
+    const j2 = await p.eval(`${H}.joints(0)`), w2 = (await p.eval(`${H}.quats(0)`)).foot_l;
+    let res = null, d2 = null, j3 = j2, w3 = w2;
+    for (const axis of ['X', 'Z', 'Y']) {                   // the ring whose turn has a part about the hip–ankle line
+      res = await dragGizmo(p, 'rotate', axis, 36);
+      d2 = await p.eval(`${J}.lastDrag()`); j3 = await p.eval(`${H}.joints(0)`); w3 = (await p.eval(`${H}.quats(0)`)).foot_l;
+      if (res.ok && dist(j3.calf_l, j2.calf_l) > 0.5) break;
+    }
+    ok('a ring drag of the hip while the foot is pinned only swivels the knee (kind twist, foot_l.swivel alone), as before: the foot stays on its pin (ankle within 0.5 cm) and does not turn (within 0.05°)',
+      res.ok && d2.kind === 'twist' && Object.keys(d2.writes).join() === 'foot_l.swivel' && dist(j3.foot_l, j2.foot_l) < 0.5 && qdiff(w3, w2) < 0.05 && dist(j3.calf_l, j2.calf_l) > 0.5,
+      `kind ${d2.kind}, writes ${Object.keys(d2.writes).join(', ')}, ankle ${r2(dist(j3.foot_l, j2.foot_l))} cm, foot turned ${qdiff(w3, w2).toFixed(4)}°, knee moved ${r2(dist(j3.calf_l, j2.calf_l))} cm`);
+    await p.eval(`${H}.clearToasts()`);
+    const t0 = await p.eval(`${H}.text()`), s0 = await p.eval(`${H}.steps()`);
+    const rk = await p.eval(`${J}.rotate(0, 'calf_l', {axis:[1,0,0], deg:25})`);
+    const t1 = await p.eval(`${H}.text()`), s1 = await p.eval(`${H}.steps()`), toasts = await p.eval(`${H}.toasts()`);
+    ok('a turn of the knee while the foot is pinned is refused with a message, as before; nothing changes and no undo step is added',
+      rk.ok === false && /held by “Left foot pin”/.test(rk.refused || '') && t1 === t0 && s1.index === s0.index && toasts.some(x => /cannot bend/.test(x)), `${rk.refused} | ${toasts.join(' / ')}`);
+  });
+
+  // ---------------------------------------------------------------------------------------------------------------
+  await group('Auto Key rules of the foot', async () => {
+    const edit = code => p.eval(`(()=>{const c=window.__editor.app.project.chars[0];${code};MotionEditor.internals.$e('test')})()`);
+    // Auto Key on (the default of these checks), the playhead on frame 12: the channels of the drag are keyed there
+    await p.eval(`${H}.rest()`);
+    await p.eval(`window.__goto(12)`); await settle(p);
+    await select(0, 'foot_l'); await settle(p);
+    let r = await p.eval(`${J}.rotate(0, 'foot_l', {axis:[0.3,0.5,0.8], deg:30})`); await settle(p);
+    let ch = { yaw: await p.eval(`${H}.channel(0, 'foot_l.yaw')`), roll: await p.eval(`${H}.channel(0, 'foot_l.roll')`), fk: await p.eval(`${H}.channel(0, 'fk.foot_l.rot')`) };
+    const keyed = c => !!c.keys && c.keys.length === 1 && c.keys[0][0] === 12;
+    ok('Auto Key on: a turn of the foot keys foot_l.yaw, foot_l.roll and fk.foot_l.rot on the frame (12); the rest values stay',
+      r.ok && r.committed && keyed(ch.yaw) && keyed(ch.roll) && keyed(ch.fk) && ch.yaw.base === 10 && ch.roll.base === 0 && ch.fk.base === undefined, JSON.stringify(r2(ch)));
+    // Auto Key off and no keys: the rest values change
+    await p.eval(`${H}.rest()`);
+    await p.eval(`MotionEditor.internals.T.autoKey=false`);
+    r = await p.eval(`${J}.rotate(0, 'foot_l', {axis:[0.3,0.5,0.8], deg:30})`); await settle(p);
+    ch = { yaw: await p.eval(`${H}.channel(0, 'foot_l.yaw')`), roll: await p.eval(`${H}.channel(0, 'foot_l.roll')`), fk: await p.eval(`${H}.channel(0, 'fk.foot_l.rot')`) };
+    ok('Auto Key off and no keys: the rest values of foot_l.yaw, foot_l.roll and fk.foot_l.rot change (no keys)',
+      r.ok && r.committed && !ch.yaw.keys && !ch.roll.keys && !ch.fk.keys && Math.abs(ch.yaw.base - 10) > 1 && Math.abs(ch.roll.base) > 1 && Array.isArray(ch.fk.base) && (await eulerAngle(ch.fk.base)) > 1, JSON.stringify(r2(ch)));
+    // fk.foot_l.rot animated (keys on 10 and 20), Auto Key off, the playhead on 0: the foot cannot follow the pointer, so the drag is refused
+    await p.eval(`${H}.rest()`);
+    await edit(`c.channels['fk.foot_l.rot']={keys:[{f:10,v:[0,0,0]},{f:20,v:[0,0,10]}]};MotionEditor.internals.T.autoKey=false`);
+    await settle(p);
+    let t0 = await p.eval(`${H}.text()`), s0 = await p.eval(`${H}.steps()`);
+    r = await p.eval(`${J}.rotate(0, 'foot_l', {axis:[0,0,1], deg:15, space:'local'})`);
+    let t1 = await p.eval(`${H}.text()`), s1 = await p.eval(`${H}.steps()`);
+    ok('Auto Key off and fk.foot_l.rot animated without a key on the frame: a turn of the foot is refused with a message that names the channel; nothing changes',
+      r.ok === false && /FK foot_l is animated but has no key on this frame/.test(r.refused || '') && t1 === t0 && s1.index === s0.index, r.refused);
+    // the hip in the same state: the leg turns, the FK rotation of the foot is left as it is (as the foot yaw is)
+    const fk0 = await p.eval(`${H}.channel(0, 'fk.foot_l.rot')`);
+    r = await p.eval(`${J}.rotate(0, 'thigh_l', {axis:[1,0,0], deg:-30})`); await settle(p);
+    const fk1 = await p.eval(`${H}.channel(0, 'fk.foot_l.rot')`);
+    ok('the hip in the same state is not refused: the leg turns (target, swivel, yaw) and fk.foot_l.rot is left as it is',
+      r.ok && r.kind === 'orbit' && r.committed && Object.keys(r.writes).join() === 'foot_l.pos,foot_l.swivel,foot_l.yaw' && JSON.stringify(fk1) === JSON.stringify(fk0), `${Object.keys(r.writes || {}).join(', ')} ${r.refused || ''}`);
+    // foot_r.yaw animated without a key on the frame, Auto Key off: the yaw is left and the FK rotation takes the turn
+    await p.eval(`${H}.rest()`);
+    await edit(`c.channels['foot_r.yaw']={keys:[{f:10,v:-14},{f:20,v:20}]};MotionEditor.internals.T.autoKey=false`);
+    await settle(p);
+    await select(0, 'foot_r'); await settle(p);
+    const y0 = await p.eval(`${H}.channel(0, 'foot_r.yaw')`), w0 = (await p.eval(`${H}.quats(0)`)).foot_r;
+    r = await p.eval(`${J}.rotate(0, 'foot_r', {axis:[0,1,0], deg:20})`); await settle(p);
+    const y1 = await p.eval(`${H}.channel(0, 'foot_r.yaw')`), w1 = (await p.eval(`${H}.quats(0)`)).foot_r, fkr = await p.eval(`${H}.channel(0, 'fk.foot_r.rot')`);
+    ok('Auto Key off and foot_r.yaw animated without a key on the frame: the drag is not refused; the yaw is left as it is and fk.foot_r.rot (its rest value) takes the turn, so the foot bone still turns by the drag (within 0.01°)',
+      r.ok && r.committed && !('foot_r.yaw' in r.writes) && JSON.stringify(y1) === JSON.stringify(y0) && !fkr.keys && Array.isArray(fkr.base) && Math.abs((await eulerAngle(fkr.base)) - 20) < 1e-6 && qdiff(w1, qmul(r.input.q, w0)) < 0.01,
+      `writes ${Object.keys(r.writes || {}).join(', ')}, fk.foot_r.rot ${JSON.stringify(r2(fkr))}, off by ${r.input ? qdiff(w1, qmul(r.input.q, w0)).toFixed(4) : '-'}°`);
+    await p.eval(`MotionEditor.internals.T.autoKey=true`);
+  });
+
+  // ---------------------------------------------------------------------------------------------------------------
+  await group('K and the foot', async () => {
+    const pressK = async () => {
+      await p.eval(`document.activeElement&&document.activeElement.blur()`);
+      const vr = await p.eval(`${H}.viewport()`);
+      await mouse(p, 'mouseMoved', [vr.x + vr.width - 30, vr.y + vr.height - 60]);
+      await keyEvt(p, 'k');
+      await settle(p);
+    };
+    const keysAt = async f => p.eval(`(()=>{const c=window.__editor.app.project.chars[0];return Object.keys(c.channels).filter(id=>c.channels[id].keys.some(k=>k.f===${f})).sort()})()`);
+    // a Foot without FK data: K keys the control as before
+    await p.eval(`${H}.rest()`);
+    await select(0, 'foot_r'); await settle(p);
+    let s0 = await p.eval(`${H}.steps()`);
+    await pressK();
+    let s1 = await p.eval(`${H}.steps()`), k = await keysAt(0);
+    ok('K with a Foot selected whose FK rotation holds no data keys the control as before (target, yaw, heel lift, knee swivel) and no FK channel, in one step "Key"',
+      s1.index === s0.index + 1 && s1.reason === 'key' && k.join() === 'foot_r.pos,foot_r.roll,foot_r.swivel,foot_r.yaw', `${JSON.stringify(s1)} ${k.join(', ')}`);
+    // a Foot rolled with the gizmo on frame 0: K on frame 10 keys the control and its FK rotation
+    await p.eval(`${H}.rest()`);
+    await select(0, 'foot_l'); await settle(p);
+    await p.eval(`${J}.rotate(0, 'foot_l', {axis:[0,0,1], deg:20, space:'local'})`); await settle(p);
+    await p.eval(`window.__goto(10)`); await settle(p);
+    s0 = await p.eval(`${H}.steps()`);
+    await pressK();
+    s1 = await p.eval(`${H}.steps()`); k = await keysAt(10);
+    const fk = await p.eval(`${H}.channel(0, 'fk.foot_l.rot')`);
+    ok('K with a Foot selected whose FK rotation holds data keys the control and fk.foot_l.rot (the value of the frame), in one step "Key"',
+      s1.index === s0.index + 1 && s1.reason === 'key' && k.join() === 'fk.foot_l.rot,foot_l.pos,foot_l.roll,foot_l.swivel,foot_l.yaw' && fk.keys.length === 2 && dist(fk.keys[1][1], fk.keys[0][1]) < 1e-9,
+      `${JSON.stringify(s1)} ${k.join(', ')}`);
+    // the Knee of that leg on frame 20: the control that owns it and the FK rotation of the foot, which the knee writes
+    await select(0, 'calf_l'); await settle(p);
+    await p.eval(`window.__goto(20)`); await settle(p);
+    s0 = await p.eval(`${H}.steps()`);
+    await pressK();
+    s1 = await p.eval(`${H}.steps()`); k = await keysAt(20);
+    ok('K with the Knee of that leg selected keys the Foot control and fk.foot_l.rot as well (a turn of the knee writes it), in one step "Key"',
+      s1.index === s0.index + 1 && s1.reason === 'key' && k.join() === 'fk.foot_l.rot,foot_l.pos,foot_l.roll,foot_l.swivel,foot_l.yaw', `${JSON.stringify(s1)} ${k.join(', ')}`);
+    await p.eval(`window.__goto(0)`); await settle(p);
+  });
+
+  // ---------------------------------------------------------------------------------------------------------------
+  await group('a clip without foot FK data', async () => {
+    // The third axis is stored in a channel that the solver already has (fk.<foot>.rot); nothing else is kept. The
+    // preset of a fresh editor (Arm Drag: 240 frames, eight contacts, a pinned left foot of A) has no such channel.
+    const load = async extra => { await p.eval(`(async()=>{const q=${FIRST};${extra || ''};MotionEditor.internals.T.autoKey=true;await window.__editor.api.setProject(q,{frame:0});MotionEditor.internals.Kn(0,'pelvis');await ${H}.settle()})()`); };
+    const poses = async () => { const out = []; for (const f of [0, 37, 120, 239]) { await p.eval(`window.__goto(${f})`); await settle(p); out.push(await p.eval(`JSON.stringify([${H}.joints(0),${H}.quats(0),${H}.joints(1),${H}.quats(1)])`)); } return out.join('|'); };
+    await load();
+    const none = await p.eval(`window.__editor.app.project.chars.every(c=>!Object.keys(c.channels).concat(Object.keys(c.base)).some(id=>id.startsWith('fk.')))`);
+    const h0 = await p.eval(`${H}.exportHash()`), pose0 = await poses();
+    // gizmo turns on it (both feet of A and a foot and a hip of B, all pinned on frame 0), then the same project again
+    await setModes(false, true);
+    await p.eval(`window.__goto(0)`); await settle(p);
+    const did = [];
+    for (const [ci, joint, spec] of [[0, 'foot_r', `{axis:[0,0,1], deg:25, space:'local'}`], [0, 'foot_l', `{axis:[0,0,1], deg:25, space:'local'}`], [1, 'foot_l', `{axis:[0.3,0.5,0.8], deg:30}`], [1, 'thigh_r', `{axis:[0,1,0], deg:-30}`]]) {
+      const r = await p.eval(`${J}.rotate(${ci}, ${JSON.stringify(joint)}, ${spec})`); await settle(p);
+      did.push(`${ci ? 'B' : 'A'} ${joint}: ${r.kind}${r.ok ? '' : ' refused'}`);
+    }
+    const wrote = (await p.eval(`${H}.chans(0)`)).concat(await p.eval(`${H}.chans(1)`));
+    const hMid = await p.eval(`${H}.exportHash()`);
+    await load();
+    const h1 = await p.eval(`${H}.exportHash()`), pose1 = await poses();
+    ok('the preset has no FK data; after gizmo turns of three feet and a hip, which write fk.foot_<s>.rot and change the export, the same project loaded again exports the same FBX text as before and shows the same pose on frames 0, 37, 120 and 239, bit for bit',
+      none && h0.files.join() === 'A.fbx,B.fbx' && h0.chars > 10000 && wrote.includes('fk.foot_r.rot') && wrote.includes('fk.foot_l.rot') && hMid.hash !== h0.hash && h1.hash === h0.hash && h1.chars === h0.chars && pose1 === pose0,
+      `${h0.hash} (${h0.chars} characters) / with the turns ${hMid.hash} / again ${h1.hash}; ${did.join(', ')}`);
+    // a channel that holds zeros is as good as none
+    await load(`q.chars.forEach(c=>{c.base['fk.foot_l.rot']=[0,0,0];c.channels['fk.foot_r.rot']={keys:[{f:0,v:[0,0,0]},{f:120,v:[0,0,0]}]}})`);
+    const poseZero = await poses();
+    ok('fk.foot_<s>.rot at [0, 0, 0] (a rest value, or keys) changes nothing: the pose on those frames is the same bit for bit', poseZero === pose0);
+    await p.eval(`${H}.rest()`);
   });
 
   const errs = p.console.filter(l => /\[(error|exception)\]/.test(l));

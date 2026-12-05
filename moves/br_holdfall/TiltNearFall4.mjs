@@ -5,17 +5,18 @@
 // Calmed 2026-12-03 (the second re-grip of the thigh in the settle and B's breathing key are taken out).
 import { single } from '../../tools/dsl.mjs';
 import { TP_A, TP_B, bT, aT, TA_FL_POST, THIGH, WRIST_SET, THIGH_SET } from './_tilt.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const POST = { fL: TA_FL_POST };
 
-export default single({
+export default liftToes(single({
   id: 'TiltNearFall4', name: 'Tilt Near Fall 4 Points', side: 'R', from: 'TILT_PIN', to: 'TILT_PIN',
   window: { A: [0, 15], B: [0, 15] },
   count: { criteria: [[0, 30]], down: 'auto' },
   keys: [
     [0, TP_A, TP_B],
-    // the free leg swings up, the hips start over the left shoulder
-    [2, null, bT(TP_B, { pel: [0, 0, 36], pitch: 110, twist: -190, spine: 0, head: 4, hyaw: -10, fL: [-50, -24, 40], kL: [0.2, -0.6, 0.8], hR: [52, 34, 12] }), { ease: 'out' }],
+    // the free leg swings up and over in one swing from rest, the hips over the left shoulder (2026-12-04: the key on frame 2
+    // that had the foot 33 cm up after 4 frames at 60 fps is taken out)
     [3, aT(TP_A, { pel: [0, 0, 22], pitch: 24, head: -18 }, POST), null, { ease: 'out' }],
     [6, null, bT(TP_B, { pel: [0, 0, 40], pitch: 114, twist: -196, spine: -2, head: 4, hyaw: -14, fL: [-36, -20, 58], kL: [0, -0.5, 1], hR: [50, 36, 10] }), { ease: 'out' }],
     // A sinks the chest and lifts the thigh: the roll stops
@@ -29,4 +30,4 @@ export default single({
     [30, TP_A, TP_B, { ease: 'out' }],
   ],
   marks: [[2, 'Kick', 'event'], [6, 'Roll', 'event'], [10, 'Flattened', 'event'], [15, 'Settle', 'event']],
-});
+}));

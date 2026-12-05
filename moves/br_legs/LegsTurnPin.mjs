@@ -19,6 +19,7 @@ import { move, D, O, rot180 } from '../../tools/dsl.mjs';
 import { KA, KB } from '../../tools/poses_base.mjs';
 import LegsTurn from './LegsTurn.mjs';
 import { W, V } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const RAD = Math.PI / 180;
 const rotv = ([x, y, z], a) => { const c = Math.cos(a * RAD), s = Math.sin(a * RAD); return [+(x * c - y * s).toFixed(1), +(x * s + y * c).toFixed(1), z]; };
@@ -97,7 +98,7 @@ const B_ON = V(KA, { at: [-2, 18, 39], pitch: 75, spine: 12, head: -36, hL: NB, 
 // BROKEN with the roles exchanged, one object each so that the settle key and the last key are the same pose (a hold)
 const END_A = rot180(KB), END_B = rot180(KA);
 
-export default move({
+export default liftToes(move({
   id: 'LegsTurnPin', name: 'Legs-in turn to the ride', side: 'R', from: 'LEGS_RIDE', to: 'BROKEN', failTo: 'BROKEN (A bottom)', actor: 'A',
   setup: LegsTurn.setup,
   success: [
@@ -133,4 +134,4 @@ export default move({
     [76, END_A, END_B, { ease: 'out' }],
   ],
   marks: { success: [[31, 'On the hip'], [46, 'Mat'], [50, 'Hooks out'], [58, 'Control']], defense: [[28, 'Hooks loose'], [36, 'Back door'], [52, 'Mat'], [62, 'Control']] },
-});
+}), { keep: [LegsTurn] });

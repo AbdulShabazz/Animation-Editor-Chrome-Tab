@@ -179,11 +179,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_l",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -585,11 +585,59 @@
      "easeInFrames": 10,
      "easeOutFrames": 8,
      "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on neck 01",
+     "curveName": "hand_l_Left_hand_on_neck_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "neck",
+     "startFrame": 106,
+     "endFrame": 108,
+     "startTime": 1.7667,
+     "endTime": 1.8,
+     "easeInFrames": 4,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on lowerarm r",
+     "curveName": "hand_r_Right_hand_on_lowerarm_r",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "lowerarm_l",
+     "startFrame": 106,
+     "endFrame": 108,
+     "startTime": 1.7667,
+     "endTime": 1.8,
+     "easeInFrames": 4,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on neck 01",
+     "curveName": "hand_l_Left_hand_on_neck_01",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_l",
+     "targetCharacter": "A",
+     "targetBone": "neck",
+     "startFrame": 106,
+     "endFrame": 108,
+     "startTime": 1.7667,
+     "endTime": 1.8,
+     "easeInFrames": 4,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw0f72u6",
+     "id": "ntfmx9nxc4s338",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -599,15 +647,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 32,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw0fe2u9",
+     "id": "ntfmx9nxc4z33b",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -617,19 +668,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 32,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "LateralDrop"
+      "technique": "LateralDrop",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LateralDrop"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw0fh2ua",
+     "id": "ntfmx9nxc5133c",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.216667,
@@ -639,19 +697,26 @@
      "sourceFrame": 13,
      "sourceDurationFrames": 19,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "LateralDrop"
+      "technique": "LateralDrop",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LateralDrop"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw0fa2u7",
+     "id": "ntfmx9nxc4u339",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.533333,
@@ -661,15 +726,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 80,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw0fc2u8",
+     "id": "ntfmx9nxc4x33a",
      "name": "Branch",
      "type": "notify",
      "time": 0.533333,
@@ -679,16 +747,19 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "LateralDrop",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw0fj2ub",
+     "id": "ntfmx9nxc5333d",
      "name": "Base",
      "type": "notify",
      "time": 0.666667,
@@ -698,15 +769,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Base"
+      "label": "Base",
+      "properties": {
+       "Label": "Base"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw0fm2uc",
+     "id": "ntfmx9nxc5633e",
      "name": "Stalled",
      "type": "notify",
      "time": 0.866667,
@@ -716,15 +790,18 @@
      "sourceFrame": 52,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Stalled"
+      "label": "Stalled",
+      "properties": {
+       "Label": "Stalled"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw0fr2ud",
+     "id": "ntfmx9nxc5833f",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.766667,
@@ -734,7 +811,7 @@
      "sourceFrame": 106,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Lateral drop Left Fail",
@@ -743,7 +820,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "TIE",
-      "technique": "LateralDrop"
+      "technique": "LateralDrop",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Lateral drop Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "TIE",
+       "Technique": "LateralDrop",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -768,10 +856,22 @@
     }
    },
    "validation": {
-    "intersect": 12
+    "intersect": 14
    },
    "retimed": false,
-   "sourceSeconds": 1.8667
+   "sourceSeconds": 1.8667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "noSlam"
+    ],
+    "checks": {
+     "noSlam": true
+    },
+    "why": "a lift or throw: under control only (NCAA 5.6.1, 5.6.3)"
+   }
   },
   "Male": {
    "files": {
@@ -867,11 +967,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_l",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -1273,11 +1373,59 @@
      "easeInFrames": 10,
      "easeOutFrames": 8,
      "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on neck 01",
+     "curveName": "hand_l_Left_hand_on_neck_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "neck",
+     "startFrame": 106,
+     "endFrame": 108,
+     "startTime": 1.7667,
+     "endTime": 1.8,
+     "easeInFrames": 4,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on lowerarm r",
+     "curveName": "hand_r_Right_hand_on_lowerarm_r",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "lowerarm_l",
+     "startFrame": 106,
+     "endFrame": 108,
+     "startTime": 1.7667,
+     "endTime": 1.8,
+     "easeInFrames": 4,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Left hand on neck 01",
+     "curveName": "hand_l_Left_hand_on_neck_01",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_l",
+     "targetCharacter": "A",
+     "targetBone": "neck",
+     "startFrame": 106,
+     "endFrame": 108,
+     "startTime": 1.7667,
+     "endTime": 1.8,
+     "easeInFrames": 4,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx7xwasw2nl",
+     "id": "ntfmx9nxmcq2w2",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -1287,15 +1435,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 32,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xwat32no",
+     "id": "ntfmx9nxmcx2w5",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -1305,19 +1456,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 32,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "LateralDrop"
+      "technique": "LateralDrop",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LateralDrop"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xwat52np",
+     "id": "ntfmx9nxmcz2w6",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.216667,
@@ -1327,19 +1485,26 @@
      "sourceFrame": 13,
      "sourceDurationFrames": 19,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "LateralDrop"
+      "technique": "LateralDrop",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LateralDrop"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xwasz2nm",
+     "id": "ntfmx9nxmct2w3",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.533333,
@@ -1349,15 +1514,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 80,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xwat12nn",
+     "id": "ntfmx9nxmcv2w4",
      "name": "Branch",
      "type": "notify",
      "time": 0.533333,
@@ -1367,16 +1535,19 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "LateralDrop",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xwat72nq",
+     "id": "ntfmx9nxmd12w7",
      "name": "Base",
      "type": "notify",
      "time": 0.666667,
@@ -1386,15 +1557,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Base"
+      "label": "Base",
+      "properties": {
+       "Label": "Base"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwat92nr",
+     "id": "ntfmx9nxmd32w8",
      "name": "Stalled",
      "type": "notify",
      "time": 0.866667,
@@ -1404,15 +1578,18 @@
      "sourceFrame": 52,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Stalled"
+      "label": "Stalled",
+      "properties": {
+       "Label": "Stalled"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwatb2ns",
+     "id": "ntfmx9nxmd52w9",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.766667,
@@ -1422,7 +1599,7 @@
      "sourceFrame": 106,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Lateral drop Left Fail",
@@ -1431,7 +1608,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "TIE",
-      "technique": "LateralDrop"
+      "technique": "LateralDrop",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Lateral drop Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "TIE",
+       "Technique": "LateralDrop",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1456,10 +1644,22 @@
     }
    },
    "validation": {
-    "intersect": 7
+    "intersect": 6
    },
    "retimed": false,
-   "sourceSeconds": 1.8667
+   "sourceSeconds": 1.8667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "noSlam"
+    ],
+    "checks": {
+     "noSlam": true
+    },
+    "why": "a lift or throw: under control only (NCAA 5.6.1, 5.6.3)"
+   }
   }
  }
 }

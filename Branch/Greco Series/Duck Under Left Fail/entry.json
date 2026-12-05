@@ -164,11 +164,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_l",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -396,6 +396,22 @@
      "holdsOrientation": false
     },
     {
+     "name": "Left hand on neck 01",
+     "curveName": "hand_l_Left_hand_on_neck_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "neck",
+     "startFrame": 72,
+     "endFrame": 74,
+     "startTime": 1.2,
+     "endTime": 1.2333,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
      "name": "Right hand on lowerarm r",
      "curveName": "hand_r_Right_hand_on_lowerarm_r",
      "type": "grip",
@@ -423,7 +439,7 @@
      "endFrame": 78,
      "startTime": 1.3,
      "endTime": 1.3,
-     "easeInFrames": 10,
+     "easeInFrames": 4,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -462,7 +478,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvlg61uv",
+     "id": "ntfmx9nwyi2226",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -472,15 +488,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvlgc1uy",
+     "id": "ntfmx9nwyid229",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -490,19 +509,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "DuckUnder"
+      "technique": "DuckUnder",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "DuckUnder"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvlge1uz",
+     "id": "ntfmx9nwyig22a",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.133333,
@@ -512,19 +538,26 @@
      "sourceFrame": 8,
      "sourceDurationFrames": 12,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "DuckUnder"
+      "technique": "DuckUnder",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "DuckUnder"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvlg81uw",
+     "id": "ntfmx9nwyi6227",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.333333,
@@ -534,15 +567,18 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 58,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvlga1ux",
+     "id": "ntfmx9nwyi9228",
      "name": "Branch",
      "type": "notify",
      "time": 0.333333,
@@ -552,16 +588,19 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "DuckUnder",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvlgg1v0",
+     "id": "ntfmx9nwyij22b",
      "name": "Whizzer",
      "type": "notify",
      "time": 0.433333,
@@ -571,15 +610,18 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Whizzer"
+      "label": "Whizzer",
+      "properties": {
+       "Label": "Whizzer"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvlgi1v1",
+     "id": "ntfmx9nwyim22c",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.2,
@@ -589,7 +631,7 @@
      "sourceFrame": 72,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Greco Series",
       "entry": "Duck Under Left Fail",
@@ -598,7 +640,18 @@
       "winnerRole": "opponent",
       "next": "Neutral",
       "endsOn": "TIE",
-      "technique": "DuckUnder"
+      "technique": "DuckUnder",
+      "properties": {
+       "Series": "Greco Series",
+       "Entry": "Duck Under Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Neutral",
+       "EndsOn": "TIE",
+       "Technique": "DuckUnder",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -623,10 +676,18 @@
     }
    },
    "validation": {
-    "intersect": 11
+    "intersect": 13
    },
    "retimed": false,
-   "sourceSeconds": 1.3
+   "sourceSeconds": 1.3,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
   },
   "Male": {
    "files": {
@@ -714,11 +775,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_l",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -946,6 +1007,22 @@
      "holdsOrientation": false
     },
     {
+     "name": "Left hand on neck 01",
+     "curveName": "hand_l_Left_hand_on_neck_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_l",
+     "targetCharacter": "B",
+     "targetBone": "neck",
+     "startFrame": 72,
+     "endFrame": 74,
+     "startTime": 1.2,
+     "endTime": 1.2333,
+     "easeInFrames": 6,
+     "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
      "name": "Right hand on lowerarm r",
      "curveName": "hand_r_Right_hand_on_lowerarm_r",
      "type": "grip",
@@ -973,7 +1050,7 @@
      "endFrame": 78,
      "startTime": 1.3,
      "endTime": 1.3,
-     "easeInFrames": 10,
+     "easeInFrames": 4,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -1012,7 +1089,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvsp21qb",
+     "id": "ntfmx9nx73d1wa",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -1022,15 +1099,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvsp71qe",
+     "id": "ntfmx9nx73k1wd",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -1040,19 +1120,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "DuckUnder"
+      "technique": "DuckUnder",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "DuckUnder"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvsp91qf",
+     "id": "ntfmx9nx73n1we",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.133333,
@@ -1062,19 +1149,26 @@
      "sourceFrame": 8,
      "sourceDurationFrames": 12,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "DuckUnder"
+      "technique": "DuckUnder",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "DuckUnder"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvsp31qc",
+     "id": "ntfmx9nx73f1wb",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.333333,
@@ -1084,15 +1178,18 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 58,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvsp51qd",
+     "id": "ntfmx9nx73i1wc",
      "name": "Branch",
      "type": "notify",
      "time": 0.333333,
@@ -1102,16 +1199,19 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "DuckUnder",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvspb1qg",
+     "id": "ntfmx9nx73q1wf",
      "name": "Whizzer",
      "type": "notify",
      "time": 0.433333,
@@ -1121,15 +1221,18 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Whizzer"
+      "label": "Whizzer",
+      "properties": {
+       "Label": "Whizzer"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvspc1qh",
+     "id": "ntfmx9nx73t1wg",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.2,
@@ -1139,7 +1242,7 @@
      "sourceFrame": 72,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Greco Series",
       "entry": "Duck Under Left Fail",
@@ -1148,7 +1251,18 @@
       "winnerRole": "opponent",
       "next": "Neutral",
       "endsOn": "TIE",
-      "technique": "DuckUnder"
+      "technique": "DuckUnder",
+      "properties": {
+       "Series": "Greco Series",
+       "Entry": "Duck Under Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Neutral",
+       "EndsOn": "TIE",
+       "Technique": "DuckUnder",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1176,7 +1290,15 @@
     "intersect": 5
    },
    "retimed": false,
-   "sourceSeconds": 1.3
+   "sourceSeconds": 1.3,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
   }
  }
 }

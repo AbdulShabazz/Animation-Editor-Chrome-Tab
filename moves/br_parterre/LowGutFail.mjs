@@ -11,6 +11,7 @@ import { single, D } from '../../tools/dsl.mjs';
 import { GUT_B, LOW_L, LOW_R, gutTurn } from '../parterre/poses.mjs';
 import Base from '../parterre/LowGutWrench.mjs';
 import { XT_A, XT_B, xtA, xtB, mat, kneeling } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const T = gutTurn({ L: LOW_L, R: LOW_R, up: -9 });
 const boundary = Base.setup[Base.setup.length - 1][0];
@@ -51,8 +52,8 @@ const b41 = mat({ base: [16, -26], yaw: -168, pel: [0, 0, 58], pitch: 56, spine:
 const a47 = xtA({ base: [-23, -1], yaw: 180, pel: [0, 0, 45], pitch: 84, head: -22 }, { hL: [-80, -22, 8], hR: [-80, 22, 8] });
 const b47 = xtB({ base: [9, -21], yaw: 168, pel: [0, 0, 55], pitch: 60, fpR: -60 }, { fR: [44, -27, 13] });
 
-export default single({
-  id: 'LowGutFail', name: 'Low gut wrench, fail', side: 'R', from: 'GUT', to: 'TOP (A bottom)',
+export default liftToes(single({
+  id: 'LowGutFail', name: 'Low gut wrench, fail', side: 'R', from: 'GUT', to: 'TOP (A bottom)',
   branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
     ...Base.setup,
@@ -74,4 +75,4 @@ export default single({
     [70, XT_A, XT_B, { ease: 'out', reseat: true }],
   ],
   marks: [[boundary, 'Defense', 'branch'], [21, 'Lock slips', 'event'], [25, 'Break', 'event'], [29, 'Mat', 'event'], [47, 'Control', 'event']],
-});
+}), { keep: [Base] });

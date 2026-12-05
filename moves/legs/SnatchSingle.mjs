@@ -7,14 +7,16 @@
 import { move, O } from '../../tools/dsl.mjs';
 import { TA, TB, NA, NB } from '../../tools/poses_base.mjs';
 import { W, toW, HSA, HSB, kneeR, kneeL, whiz, post } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { tieStartB } from '../_start.mjs';   // the start: B's hand on A's elbow lets go from rest (2026-12-04)
 
 const ta = toW(TA), tb = toW(TB);
 const AL = [-29, 12], AR0 = [-71, -26], AR = [-36, -36], BL = [29, -12], BR = [71, 26];      // tie feet; AR = after the outside step
 const shL = O('upperarm_l', [2, 2, 6], { name: 'Right hand on the shoulder' }), block = O('upperarm_r', [5, -2, -4], { name: 'Downblock on the right arm' });
 
-export default move({
+export default liftToes(move({
   id: 'SnatchSingle', name: 'Snatch single', side: 'R', from: 'TIE', to: 'HIGH_SINGLE', failTo: 'NEUTRAL', actor: 'A',
-  setup: [
+  setup: tieStartB([
     [0, TA, TB],
     // the collar hand is ripped down and back out of B's grip; the left hand keeps B's elbow up
     [3, W({ ...ta, at: [-51, -9, 75], pitch: 35, spine: 24, head: -28, hR: [28, -17, 96] }), null, { ease: 'out' }],
@@ -25,7 +27,7 @@ export default move({
     // boundary: outside foot down, head inside under the chest, both hands arriving behind the knee
     [10, W({ at: [-28, -26, 60], yaw: 16, pitch: 60, spine: 8, head: -48, hyaw: 6, wfL: AL, wfR: AR, fyR: -14, hR: kneeR, hL: kneeL }),
          W({ ...tb, at: [50, 8, 76], pitch: 36, spine: 22, head: -24, hR: shL, hL: O('upperarm_r', [2, -2, 6]) }), { easeA: 'in' }],
-  ],
+  ]),
   success: [
     // the knee is scooped off the mat before B can sprawl; B overhooks and posts
     [14, W({ at: [-28, -22, 68], yaw: 12, pitch: 46, spine: 16, head: -38, hyaw: 10, wfL: AL, wfR: AR, fyR: -14, hR: kneeR, hL: kneeL }), null, { ease: 'out' }],
@@ -55,4 +57,4 @@ export default move({
     [37, NA, NB, { ease: 'out' }],
   ],
   marks: { setup: [[3, 'Tie cleared']], success: [[14, 'Snatch'], [18, 'Leg lifted']], defense: [[12, 'Downblock'], [16, 'Leg free']] },
-});
+}));

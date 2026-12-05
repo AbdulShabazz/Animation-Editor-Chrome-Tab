@@ -23,6 +23,7 @@ const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.of
 import { KA, KB, PA, PB, BRIDGE_B } from '../../tools/poses_base.mjs';
 import { SL_A, SL_B } from '../br_legs/poses.mjs';
 import { V, M, mix, step, dir, KA_FL, KA_FR, PA_FL, PA_FR, W_FR, sideA, halfA, overA } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const FAR_ELBOW = O('lowerarm_l', [-2, 6, 0], { name: 'Right arm hooks under the far elbow' });
 const ARMPIT = O('upperarm_l', [-5, 8, 3], { name: 'Right hand slips back to the armpit' });
@@ -65,7 +66,7 @@ const A_POP = V(A0, { at: [8, -7, 41], yaw: 44, hR: ARMPIT, wfL: [-43, -10, 14],
 const A_COME = V(A_POP, { at: [5, 3, 43], yaw: 26, pitch: 76, hL: KA_L, hR: KA_R, wfL: [-45, 26, 28], wfyL: 10, wkL: [0.4, 0.6, -0.7], wfR: [-61, -4, 14], ...OUT_R });
 const A_SIDE = M(KA, { base: [1, 14], yaw: -4, pel: [0, 0, 42], pitch: 73, hL: KA_L, hR: KA_R }, { fL: KA_FL, fR: [-61, 10, 21] });
 
-export default move({
+export default liftToes(move({
   id: 'SideLegsTurnAway', name: 'Side legs ride: turn away from the legs', side: 'R', from: 'SIDE_LEGS_RIDE', to: 'NEARFALL', failTo: 'BROKEN', actor: 'A',
   share: { frame: 22, mode: 'avg' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -114,4 +115,4 @@ export default move({
     [62, KA, KB, { ease: 'out' }],
   ],
   marks: { success: [[24, 'Lift'], [32, 'Exposure'], [44, 'Legs out'], [55, 'Mat']], defense: [[25, 'Leg straight'], [28, 'Break'], [39, 'Control']] },
-});
+}));

@@ -193,11 +193,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_r",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -319,7 +319,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvfno1ds",
+     "id": "ntfmx9nwu1ezo",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -329,15 +329,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvfnw1dv",
+     "id": "ntfmx9nwu1pzr",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -347,19 +350,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "SnatchSingle"
+      "technique": "SnatchSingle",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "SnatchSingle"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvfo11dx",
+     "id": "ntfmx9nwu1vzt",
      "name": "TieCleared",
      "type": "notify",
      "time": 0.1,
@@ -369,15 +379,18 @@
      "sourceFrame": 6,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Tie cleared"
+      "label": "Tie cleared",
+      "properties": {
+       "Label": "Tie cleared"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvfnz1dw",
+     "id": "ntfmx9nwu1szs",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.133333,
@@ -387,19 +400,26 @@
      "sourceFrame": 8,
      "sourceDurationFrames": 12,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "SnatchSingle"
+      "technique": "SnatchSingle",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "SnatchSingle"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvfnq1dt",
+     "id": "ntfmx9nwu1izp",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.333333,
@@ -409,15 +429,18 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 50,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvfnt1du",
+     "id": "ntfmx9nwu1lzq",
      "name": "Branch",
      "type": "notify",
      "time": 0.333333,
@@ -427,16 +450,19 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "SnatchSingle",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvfo41dy",
+     "id": "ntfmx9nwu1yzu",
      "name": "Snatch",
      "type": "notify",
      "time": 0.466667,
@@ -446,15 +472,18 @@
      "sourceFrame": 28,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Snatch"
+      "label": "Snatch",
+      "properties": {
+       "Label": "Snatch"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvfo71dz",
+     "id": "ntfmx9nwu22zv",
      "name": "LegLifted",
      "type": "notify",
      "time": 0.6,
@@ -464,15 +493,18 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Leg lifted"
+      "label": "Leg lifted",
+      "properties": {
+       "Label": "Leg lifted"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvfo91e0",
+     "id": "ntfmx9nwu26zw",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.066667,
@@ -482,7 +514,7 @@
      "sourceFrame": 64,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Snatch Series",
       "entry": "Snatch Single Right Success",
@@ -491,7 +523,18 @@
       "winnerRole": "performer",
       "next": "Top / Down",
       "endsOn": "HIGH_SINGLE",
-      "technique": "SnatchSingle"
+      "technique": "SnatchSingle",
+      "properties": {
+       "Series": "Snatch Series",
+       "Entry": "Snatch Single Right Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Top / Down",
+       "EndsOn": "HIGH_SINGLE",
+       "Technique": "SnatchSingle",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -516,10 +559,22 @@
     }
    },
    "validation": {
-    "intersect": 2
+    "intersect": 3
    },
    "retimed": false,
-   "sourceSeconds": 1.1667
+   "sourceSeconds": 1.1667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noCutBack"
+    ],
+    "checks": {
+     "noCutBack": true
+    },
+    "why": "ends in a hold on the legs: not in Greco-Roman; no single-leg cut back (NCAA App. A 42)"
+   }
   },
   "Male": {
    "files": {
@@ -622,11 +677,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_r",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -748,7 +803,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvlo21c3",
+     "id": "ntfmx9nx0671gx",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -758,15 +813,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvlo71c6",
+     "id": "ntfmx9nx06f1h0",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -776,19 +834,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 20,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "SnatchSingle"
+      "technique": "SnatchSingle",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "SnatchSingle"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvloc1c8",
+     "id": "ntfmx9nx06l1h2",
      "name": "TieCleared",
      "type": "notify",
      "time": 0.1,
@@ -798,15 +863,18 @@
      "sourceFrame": 6,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Tie cleared"
+      "label": "Tie cleared",
+      "properties": {
+       "Label": "Tie cleared"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvlo91c7",
+     "id": "ntfmx9nx06i1h1",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.133333,
@@ -816,19 +884,26 @@
      "sourceFrame": 8,
      "sourceDurationFrames": 12,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "SnatchSingle"
+      "technique": "SnatchSingle",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "SnatchSingle"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvlo41c4",
+     "id": "ntfmx9nx0691gy",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.333333,
@@ -838,15 +913,18 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 50,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvlo51c5",
+     "id": "ntfmx9nx06c1gz",
      "name": "Branch",
      "type": "notify",
      "time": 0.333333,
@@ -856,16 +934,19 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "SnatchSingle",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvlod1c9",
+     "id": "ntfmx9nx06o1h3",
      "name": "Snatch",
      "type": "notify",
      "time": 0.466667,
@@ -875,15 +956,18 @@
      "sourceFrame": 28,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Snatch"
+      "label": "Snatch",
+      "properties": {
+       "Label": "Snatch"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvlof1ca",
+     "id": "ntfmx9nx06s1h4",
      "name": "LegLifted",
      "type": "notify",
      "time": 0.6,
@@ -893,15 +977,18 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Leg lifted"
+      "label": "Leg lifted",
+      "properties": {
+       "Label": "Leg lifted"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvloh1cb",
+     "id": "ntfmx9nx06w1h5",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.066667,
@@ -911,7 +998,7 @@
      "sourceFrame": 64,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Snatch Series",
       "entry": "Snatch Single Right Success",
@@ -920,7 +1007,18 @@
       "winnerRole": "performer",
       "next": "Top / Down",
       "endsOn": "HIGH_SINGLE",
-      "technique": "SnatchSingle"
+      "technique": "SnatchSingle",
+      "properties": {
+       "Series": "Snatch Series",
+       "Entry": "Snatch Single Right Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Top / Down",
+       "EndsOn": "HIGH_SINGLE",
+       "Technique": "SnatchSingle",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -948,7 +1046,19 @@
     "mat": 1
    },
    "retimed": false,
-   "sourceSeconds": 1.1667
+   "sourceSeconds": 1.1667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noCutBack"
+    ],
+    "checks": {
+     "noCutBack": true
+    },
+    "why": "ends in a hold on the legs: not in Greco-Roman; no single-leg cut back (NCAA App. A 42)"
+   }
   }
  }
 }

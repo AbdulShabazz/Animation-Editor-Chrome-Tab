@@ -12,9 +12,25 @@
 //    by Import and by Quick Load, Open Copy and Insert of a folder file, whichever wrestler is selected
 //    (MotionEditorClipList.wrestlerOf, the rule of the chain drawer). The panel read every file for the selected
 //    wrestler, so S_NEUTRAL_B.fbx loaded with Wrestler A selected put B's animation, with B's placement, onto A.
+// 4. The rig scale of a Motion Editor JSON that states none (a project file): its reader (Yp) keeps the model of each
+//    wrestler as the clip's `models` (MotionEditorClipList.modelsOf), and the conversion of a clip to the timeline (qw:
+//    Quick Load, Open Copy, Insert, the chain drawer) divides by the scale of that model (sourceScale) instead of 1. A
+//    library project of SK_Male Quick Loaded onto SK_Male therefore keeps its distances (before: 0.6 cm closer to the
+//    centre). A clip without `models` (FBX, presets, saved clips, api.applyClip) is converted as before.
 export default {
   extensions: ['editor/ext/cliplist.js'],
+  // T: the rigs of the timeline (T.rigs[ci].source, .rig.scale); Ue: the event "models".
+  internals: ['T', 'Ue'],
   patches: [
+    ['clip list: a project file keeps the model of each wrestler (the scale it was made at)',
+      'scale:o.scale||1,chars:o.chars.map(',
+      'scale:o.scale||1,...(window.MotionEditorClipList&&MotionEditorClipList.modelsOf(o)),chars:o.chars.map('],
+    ['clip list: a clip JSON with the characters of a project keeps their models',
+      'if(o.chars&&o.length)return[o];',
+      'if(o.chars&&o.length)return[Object.assign(o,window.MotionEditorClipList&&MotionEditorClipList.modelsOf(o))];'],
+    ['clip list: the distances of a clip with models are converted from the scale of its models',
+      'c=(Dt(a)?Dt(a).scale:1)/(r.scale||1)',
+      'c=(Dt(a)?Dt(a).scale:1)/(window.MotionEditorClipList&&r.models?MotionEditorClipList.sourceScale(r,a):r.scale||1)'],
     ['clip list: hidden presets are left out of the list',
       'var Wx=()=>[...yn.builtin,...yn.user,...yn.folder],',
       'var MEhp={key:"motion-editor.clips.hidden.v1",set:new Set((()=>{try{return JSON.parse(localStorage.getItem("motion-editor.clips.hidden.v1")||"[]")}catch{return[]}})()),save(){try{localStorage.setItem(this.key,JSON.stringify([...this.set]))}catch{}}},Wx=()=>[...yn.builtin.filter(c=>!MEhp.set.has(c.name)),...yn.user,...yn.folder],'],

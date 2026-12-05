@@ -9,6 +9,7 @@
 // from frame 55 (53 before), never for 1 s. The setup and the count stay; see CALM of tools/dsl.mjs).
 import { move } from '../../tools/dsl.mjs';
 import { W, O, A0, B0, BOT_A, RIDE_B, HIPOVER_HELD, HHELD_A, HHELD_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [HELD_A, HELD_B] = HIPOVER_HELD;
 const WAIST2 = O('spine_01', [-8, 13, -9], { name: 'Right arm around the waist' }), ELBOW2 = O('upperarm_l', [-4, -2, -13], { name: 'Left hand on the elbow' });
@@ -40,7 +41,7 @@ const A_SINK = W(A_STALL, { at: [22, 14, 20], spine: 0, head: 10 });   // the st
 const B_HEAVY = W(HHELD_B, { at: [-14, -32, 26], pitch: 64, head: -26 });
 const A_SPENT = W(HHELD_A, { at: [22, 14, 16], spine: 4, head: 14, legR: [[46, -8, 44], [66, -6, 20]] });
 
-export default move({
+export default liftToes(move({
   id: 'EscapeHipOver', name: 'Escape from the hip over hold', side: 'R', from: 'HIPOVER_HOLD (A held)', to: 'TOP (A bottom)', failTo: 'HIPOVER_HOLD (A held)', actor: 'A',
   share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   // A is the held wrestler on his back: criteria until he turns out of them (Success) or to the end (Fail); shoulders down measured
@@ -78,4 +79,4 @@ export default move({
     [62, HELD_A, HELD_B, { ease: 'out' }],
   ],
   marks: { setup: [[12, 'Bridge', 'event']], success: [[24, 'Break'], [33, 'Escape'], [48, 'Base']], defense: [[24, 'Grip'], [31, 'Control'], [55, 'Mat']] },
-});
+}), { except: ['B.R'] });

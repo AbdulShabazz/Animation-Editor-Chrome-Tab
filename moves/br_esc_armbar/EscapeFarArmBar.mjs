@@ -3,8 +3,10 @@
 // hips out, straightens the barred arm down along the side, pulls the elbow to the ribs and turns in toward the bar,
 // under B's chest, to the stomach; he draws the knees up and builds the base while B is carried up on the shoulder,
 // drops on the back and swings round to the hips.
-// Defense: B slips his head off the hand and drags the elbow back under with the right hand; A is flat on the back
-// again in the hold.
+// Defense: B slips his head off the hand and drags the elbow back under with the right hand; A stays turned toward the
+// bar under B's chest until B's weight flattens him at the end, flat on the back again in the hold (2026-12-04: the Fail
+// leads to the hop-over into the near arm bar's ladder, FarArmBarHopOver, so it ends with little flat time, as the near
+// and the double arm bar escapes do; see README.md, "The arm-bar holds and their ladders").
 // Calmed 2026-12-03: no settle of B before the bridge, no foot walk and no second bridge in the defense, one settle
 // into the base, the ride and the hold, without the head bobbing (see CALM of tools/dsl.mjs). Footwork: the top foot
 // plants once over the side and the straight bottom leg stays put until both knees come straight to their base spots;
@@ -14,7 +16,8 @@ import { ARMBAR_FAR, held, X, plant, mix, step, BASE_A, RIDE_B, O, HOLD_FL, HOLD
 
 const [a0, b0] = held(ARMBAR_FAR);
 export const A0 = plant(a0), B0 = plant(b0, false);
-const PUSH = O('head', [0, 7, -5], { name: 'Left hand pushing the face away', blendOut: 1 });
+// (blendIn 1: the hand comes across on its keys and the grip closes on arrival; the starts of clips, 2026-12-04)
+const PUSH = O('head', [0, 7, -5], { name: 'Left hand pushing the face away', blendIn: 1, blendOut: 1 });
 const CATCH = O('lowerarm_r', [0, -3, 3], { name: 'Right hand catching the elbow' });
 const SPR = { kL: [0.3, 0.6, -0.7], kR: [0.3, -0.6, -0.7] };
 
@@ -61,16 +64,23 @@ const D1b = X(B0, { at: [-34, -59, 32], yaw: 88, pitch: 79, head: -28, hyaw: 36,
 const D0a = X(A4, { at: [2, 7, 19], twist: 154, whL: [-30, 18, 46], weL: [-0.4, 1, -0.2] });
 const D1a = X(A4, { ...LEG, at: [2, 6, 18], twist: 160, head: -10, whR: [-10, -18, 8], weR: [0.2, -1, -0.2], whL: [-40, 44, 30], weL: [-0.4, 1, -0.2] });
 const D2b = X(B0, { at: [-37, -59, 32], yaw: 86, pitch: 79, head: -28, hyaw: 30, hR: CATCH });
-const D2a = X(A4, { ...LEG, at: [1, 3, 17], twist: 174, spine: -4, head: 2, whR: [-18, -10, 7], weR: [0.3, -1, -0.2], whL: [-56, 40, 20], weL: [-0.4, 1, -0.2] });
+const D2a = X(A4, { ...LEG, at: [1, 3, 17], twist: 165, spine: -4, head: 2, whR: [-18, -10, 7], weR: [0.3, -1, -0.2], whL: [-56, 40, 20], weL: [-0.4, 1, -0.2] });
+// still turned toward the bar under B's chest, the arm dragged back under; B's weight flattens him on the next key
+const D3a = X(A4, { ...LEG, at: [1, 2, 17], twist: 168, spine: -4, head: 4, whR: [-19, -10, 7], weR: [0.3, -1, -0.2], whL: [-56, 40, 20], weL: [-0.4, 1, -0.2] });
 // B's hand goes back to the crotch, a hair off the hold's own grip (the last key seats it afresh)
 const D4c = X(B0, { at: [-37, -62, 31], yaw: 88, pitch: 79, head: -26, hR: CROTCH(5) });
 
 export default move({
   id: 'EscapeFarArmBar', name: 'Escape far arm bar', from: 'ARMBAR_FAR (A held)', to: 'TOP (A bottom)', failTo: 'ARMBAR_FAR (A held)', actor: 'A',
+  // A is the held wrestler on his back (the hop-over into the near arm bar's ladder, 2026-12-04): measured on the export
+  count: { bottom: 'A', down: 'auto', criteria: 'auto' },
+  calm: { keep: [52] },   // the Fail's key still turned toward the bar before the settle (A is flattened only at the end)
   setup: [
     [0, a0, b0],
-    // the free hand comes across to B's face (the feet stay where the hold has them)
-    [4, A1, null, { ease: 'out' }],
+    // the free hand comes across to B's face (the feet stay where the hold has them). On frame 5, not 4: the hand has
+    // 41 cm to go (it moved 9.5 cm in one 60 fps frame by frame 3 and the elbow 18 cm on the next; the starts of clips,
+    // 2026-12-04)
+    [5, A1, null, { ease: 'out' }],
     // bridge into B: his head is pushed up
     [10, A2, null, { ease: 'out' }],
     [11, null, B2, { ease: 'out' }],
@@ -104,10 +114,11 @@ export default move({
     [25, null, D1b, { ease: 'out' }],
     [27, D1a, null],
     [31, null, D2b],
-    // A is flat on the back; both settle once into the hold
+    // A stays turned toward the bar against the pressure until B's weight flattens him; both settle once into the hold
     [33, D2a, null],
     [44, null, D4c, { ease: 'inout' }],
-    [48, a0, null, { ease: 'inout' }],
+    [52, D3a, null, { ease: 'inout' }],
+    [58, a0, null, { ease: 'in' }],
     [64, a0, b0, { ease: 'inout' }],
   ],
   marks: {

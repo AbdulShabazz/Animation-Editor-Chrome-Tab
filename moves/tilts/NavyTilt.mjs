@@ -7,13 +7,15 @@
 import { move, P, D, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { TH_A, TH_B, GRIP_WRIST, GRIP_THIGH, DW } from './poses.mjs';
+import { TILT_END } from '../br_holdfall/poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // navy ride: A low behind B's hips, ear on the near hip, right knee between B's legs
 const NV_A = DW(P({ base: [-44, 12], yaw: 12, pel: [0, 0, 41], pitch: 74, spine: 12, head: -36, hyaw: 30, hL: GRIP_WRIST, hR: GRIP_THIGH,
   fpL: -75, fpR: -75, kL: [1, 0.2, -0.8], kR: [1, -0.1, -0.8] }), { wfL: [-60, 32, 11], wfR: [-56, 2, 11] });
 const B_HELD = D(OB, { pel: [-3, 2, 42], roll: -6, spine: 4, head: -40, hyaw: -25, hL: [2, 24, 20], hR: [62, -32, 8], fR: [-38, -22, 11] });
 
-export default move({
+export default liftToes(move({
   id: 'NavyTilt', name: 'Navy tilt', side: 'R', from: 'TOP', to: 'TILT_HOLD', failTo: 'TOP', actor: 'A',
   setup: [
     [0, OA, OB],
@@ -38,7 +40,9 @@ export default move({
       fL: [-58, -8, 14], fR: [-50, -12, 44] })],
     // A sits back with the pull: the back is exposed in the tilt hold, which is held
     [30, TH_A, TH_B, { ease: 'out' }],
-    [44, TH_A, TH_B, { ease: 'out' }],
+    // the hold as the first rung of the tilt's ladder takes it (TILT_END: Tilt Success's hands and elbows), the grips seated
+    // afresh (G1, 2026-12-04: the end was off TiltNearFall2's first frame at A's forearms)
+    [44, TILT_END[0], TH_B, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B kicks the hooked leg straight back and posts the free hand out wide
@@ -54,4 +58,4 @@ export default move({
     [36, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[17, 'Sit back'], [30, 'Back exposed']], defense: [[16, 'Leg kicked out'], [21, 'Wrist free']] },
-});
+}));

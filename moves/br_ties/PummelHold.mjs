@@ -67,6 +67,11 @@ const plantR = list => list.map(([f, p], i) => [f, i ? DX(p, {}, { fR: FR0 }) : 
 const A = plantR([...FIRST, ...second(ANSWER)]);
 const B = plantR([...ANSWER, ...second(FIRST)]).map(([f, p]) => [f, asB(p)]);
 B[0][1] = OU_B; A[A.length - 1][1] = OU_A; B[B.length - 1][1] = OU_B;      // the last pose is the first pose
+// A's left hand on B's elbow (the run before the last key) fades out over 60 frames, so that OU_A's grip on the same elbow
+// takes over while it still holds (2026-12-04). tools/dsl.mjs keys A's grips on B's forearm 23 cm off (it places A's hands
+// before B's arms are known); while neither grip held fully, the hand went toward that place, 5 cm per frame before the
+// end of the loop.
+for (const k of A) if (k[0] > HALF && k[0] < A[A.length - 1][0] && k[1].hL && k[1].hL.on === 'lowerarm_r') k[1] = { ...k[1], hL: { ...k[1].hL, blendOut: 60 } };
 
 export default single({
   id: 'PummelHold', name: 'Pummel hold (loop)', from: 'OVER_UNDER', to: 'OVER_UNDER',

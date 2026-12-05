@@ -4,6 +4,7 @@
 import { single, D } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { PT_A, PT_B, place } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const HIP_L = PT_A.hL, HIP_R = PT_A.hR;
 // B turns toward A and steps the left foot up
@@ -25,12 +26,15 @@ const A_BEHIND = place({ yaw: -6, pitch: 72, spine: 20, head: -26, hyaw: 24, hL:
 const A_SETTLE = place({ yaw: -4, pitch: 73, spine: 20, head: -26, hyaw: 24, hL: HIP_L, hR: HIP_R, eL: [0, 1, -0.2], eR: [0, -1, -0.2],
   fLW: [-54, 50, 12], kLW: [1, 1, -1], fpL: -70, fyLW: 6, fRW: [-58, -30, 20], kRW: [1, -0.8, -0.2], fpR: -50, fyRW: -8 }, [40, 2, 41]);
 
-export default single({
+export default liftToes(single({
   id: 'CoverHipsParTerre', name: 'Covering the hips in the par terre down position', from: 'TOP', to: 'PARTERRE',
   keys: [
     [0, OA, OB],
-    [5, null, B_UP, { ease: 'out' }],
-    [6, A_DROP, null, { ease: 'in' }],
+    // (start, 2026-12-04: both start slower from rest and make it up by their keys; B's hand and foot left frame 0 at up
+    // to 9 cm a frame. The keys stay on their frames: with B up a frame later, the leg is knocked back faster and A's
+    // arms take the hips on another frame)
+    [5, null, B_UP, { ease: [0.55, 0, 0.65, 1] }],
+    [6, A_DROP, null, { ease: [0.5, 0, 1, 1] }],
     [11, null, B_SAG, { ease: 'in' }],
     [14, A_BEHIND, null],
     [19, null, B_FLAT, { ease: 'out' }],
@@ -39,4 +43,4 @@ export default single({
     [30, PT_A, PT_B, { ease: 'out', reseat: true }],
   ],
   marks: [[6, 'Chest on the hips', 'event'], [19, 'Flat', 'event']],
-});
+}));

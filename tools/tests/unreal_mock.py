@@ -19,7 +19,14 @@ Behaviour that follows the engine as Epic's Python API pages describe it (not ve
   the same process sees the notifies of the first run (re-import);
 - the length and frame rate of an imported sequence are read from TimeSpanStop and CustomFrameRate of the
   ASCII FBX; with use_default_sample_rate off and custom_sample_rate above 0 the sequence has that rate.
-  Each import records "import_options" with these two options as the script set them.
+  Each import records "import_options" with these two options as the script set them, and "import_skeleton"
+  with the path of the skeleton it was given;
+- a re-import keeps the sync markers and the float curves of the sequence (Unreal keeps custom curves unless the
+  import options delete them), so a script has to clear what it writes again;
+- EditorAssetLibrary.does_asset_exist takes a package path (/Game/Folder/Name) or an object path; delete_asset and
+  delete_directory remove the assets from the mock, as the engine removes them from the project;
+- load_asset returns a Skeleton for a path that contains "Skeleton", a SkeletalMesh (with its skeleton) for an
+  asset named SKM_<name>, and None for anything else that was not imported.
 """
 import atexit
 import json
@@ -43,6 +50,7 @@ def _dump():
     for p, a in ASSETS.items():
         if isinstance(a, AnimSequence):
             state[p] = {"length": a.length, "rate": a.rate, "props": a.props, "sync": a.sync, "curves": sorted(a.curves),
+                        "curve_keys": {k: len(v) for k, v in a.curves.items()},
                         "tracks": {t: [dict(e, props=e["obj"].props, obj=None) for e in ev] for t, ev in a.tracks.items()}}
     with open(path, "w", encoding="utf-8") as fh:
         json.dump({"calls": CALLS, "assets": state, "warnings": WARNINGS}, fh, indent=1, default=repr)
@@ -117,6 +125,15 @@ CLASSES = {
     "/Game/Notifies/BP_AN_Impact.BP_AN_Impact_C": Class("BP_AN_Impact_C", AnimNotify._class, props={"notify_name", "strength"}),
     "/Game/Notifies/BP_ANS_Window.BP_ANS_Window_C": Class("BP_ANS_Window_C", AnimNotifyState._class, props={"grip"}),
     "/Script/Engine.StaticMesh": Class("StaticMesh", Object._class),
+    # The Blueprint notify classes of the game with their variables (tools/notify_classes.mjs). Only BP_AN_Outcome
+    # declares NotifyName; the mock knows a variable by the name the Blueprint gives it.
+    "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C": Class("BP_AN_Outcome_C", AnimNotify._class, props={"Series", "Entry", "Result", "Winner", "WinnerRole", "Next", "EndsOn", "Technique", "NotifyName"}),
+    "/Game/Anim/Notifies/BP_AN_TurnPair.BP_AN_TurnPair_C": Class("BP_AN_TurnPair_C", AnimNotify._class, props={"Yaw", "Pivot", "EndsOn"}),
+    "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C": Class("BP_AN_Event_C", AnimNotify._class, props={"Label"}),
+    "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C": Class("BP_ANS_Window_C", AnimNotifyState._class, props={"Wrestler", "Kind", "Closes", "Next", "Technique"}),
+    "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C": Class("BP_ANS_Count_C", AnimNotifyState._class, props={"Count", "Bottom", "Scored"}),
+    "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C": Class("BP_ANS_Cue_C", AnimNotifyState._class, props={"TagName"}),
+    "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C": Class("BP_ANS_Phase_C", AnimNotifyState._class, props={"Phase"}),
 }
 
 
@@ -167,6 +184,11 @@ class _Notify:
 class Skeleton(Object):
     def __init__(self, path):
         self.path = path
+
+
+class SkeletalMesh(Object):
+    def __init__(self, path):
+        self.path, self.skeleton = path, Skeleton(path + "_Skeleton")
 
 
 class AnimSequence(Object):
@@ -241,6 +263,7 @@ class _AssetTools:
             opts = dict(data.props) if isinstance(data, _Props) else {}
             sample = {k: opts[k] for k in ("use_default_sample_rate", "custom_sample_rate") if k in opts}
             _rec("import_options", os.path.basename(t.filename), sample)
+            _rec("import_skeleton", os.path.basename(t.filename), getattr(getattr(t.options, "skeleton", None), "path", None))
             length, rate = _fbx_timing(t.filename)
             if sample.get("use_default_sample_rate") is False and (sample.get("custom_sample_rate") or 0) > 0:
                 rate = float(sample["custom_sample_rate"])
@@ -263,7 +286,15 @@ def load_asset(path):
         return ASSETS[path]
     if "Skeleton" in path:
         return ASSETS.setdefault(path, Skeleton(path))
+    if path.rsplit("/", 1)[-1].startswith("SKM_"):
+        return ASSETS.setdefault(path, SkeletalMesh(path))
     return None
+
+
+def _object_path(path):
+    """/Game/Folder/Name -> /Game/Folder/Name.Name (the key of ASSETS); an object path stays."""
+    name = path.rsplit("/", 1)[-1]
+    return path if "." in name else path + "." + name
 
 
 class EditorAssetLibrary:
@@ -273,8 +304,23 @@ class EditorAssetLibrary:
         return True
 
     @staticmethod
+    def does_asset_exist(path):
+        return isinstance(ASSETS.get(_object_path(path)), AnimSequence)
+
+    @staticmethod
+    def does_directory_exist(path):
+        return any(isinstance(a, AnimSequence) and p.startswith(path.rstrip("/") + "/") for p, a in ASSETS.items())
+
+    @staticmethod
+    def delete_asset(path):
+        _rec("delete_asset", path)
+        return ASSETS.pop(_object_path(path), None) is not None
+
+    @staticmethod
     def delete_directory(path):
         _rec("delete_directory", path)
+        for p in [p for p, a in ASSETS.items() if isinstance(a, AnimSequence) and p.startswith(path.rstrip("/") + "/")]:
+            del ASSETS[p]
         return True
 
     @staticmethod
@@ -346,6 +392,22 @@ class AnimationLibrary:
     def add_animation_sync_marker(seq, name, time, track):
         _rec("sync_marker", name, round(time, 6), track)
         seq.sync.append([name, round(time, 6), track])
+
+    @staticmethod
+    def remove_animation_sync_markers_by_track(seq, track):
+        n = len([m for m in seq.sync if m[2] == track])
+        _rec("remove_sync_markers_by_track", track, n)
+        seq.sync[:] = [m for m in seq.sync if m[2] != track]
+        return n
+
+    @staticmethod
+    def get_animation_curve_names(seq, kind):
+        return list(seq.curves)
+
+    @staticmethod
+    def remove_curve(seq, name, remove_name_from_skeleton=False):
+        _rec("remove_curve", name)
+        seq.curves.pop(name, None)
 
     @staticmethod
     def does_curve_exist(seq, name, kind):

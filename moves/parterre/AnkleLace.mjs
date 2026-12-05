@@ -8,6 +8,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { LACE_A, LACE_B, LACE_L, LACE_R, place, rollDir } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // B's ankles through the turn: the middle point M of the two crossed ankles and the turn of the lace about the long axis.
 // The left ankle starts on top and to the right of the right ankle; a turn to the right carries the top toward -y.
@@ -67,7 +68,7 @@ const A_CHASE = place({ yaw: 6, pitch: 66, spine: 20, head: -30, hL: O('thigh_l'
   fLP: [-6, 30, 14], kLW: [1, 0.4, 0.2], fpL: 0, fyLW: 20, fRP: [-38, -14, 12], kRW: [1, -0.1, -0.8], fpR: -70 }, [28, 10, 62]);
 const A_COVER = D(OA, { base: [-12, 18], yaw: -10, pel: [0, 0, 52], pitch: 60, fL: [2, 30, 14], fR: [-38, -4, 11] });
 
-export default move({
+export default liftToes(move({
   id: 'AnkleLace', name: 'Ankle lace', side: 'R', from: 'LACE', to: 'LACE', failTo: 'TOP', actor: 'A',
   share: { frame: 13, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -96,4 +97,4 @@ export default move({
     [36, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { setup: [[5, 'Ankles cinched']], success: [[16, 'Shoulder down'], [22, 'Exposure']], defense: [[15, 'Scissor'], [22, 'Knees']] },
-});
+}));

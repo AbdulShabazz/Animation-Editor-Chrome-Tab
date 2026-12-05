@@ -7,6 +7,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NA, NB, SA, SB, state } from '../../tools/poses_base.mjs';
 import { W, UNDER_POST, UNDER_REACH, nearGrip } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [FHA, FHB] = state('FRONTHEAD', true);
 const BR0 = [84, 17];
@@ -15,7 +16,7 @@ const whiz = O('upperarm_r', [-4, 2, -12], { name: 'Whizzer over the right arm' 
 const xface = O('head', [0, -9, -2], { name: 'Crossface' }), backL = O('spine_03', [-2, -10, 12], { name: 'Left hand on the back' });
 const kneeDown = { wfR: AR, fpR: -55, kR: [1, -0.05, -0.8] };
 
-export default move({
+export default liftToes(move({
   id: 'KneeDropSingle', name: 'Knee-drop single', side: 'R', from: 'NEUTRAL', to: 'SINGLE', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
   setup: [
     [0, NA, NB],
@@ -56,4 +57,4 @@ export default move({
     [34, FHA, FHB, { ease: 'out' }],
   ],
   marks: { setup: [[4, 'Stance switch']], success: [[15, 'Leg captured']], defense: [[14, 'Sprawl'], [18, 'Crossface']] },
-});
+}));

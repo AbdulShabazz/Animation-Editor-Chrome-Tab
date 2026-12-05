@@ -231,7 +231,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xv9lmxl",
+     "id": "ntfmx9nwp5z16a",
      "name": "KneeUnder",
      "type": "notify",
      "time": 0.333333,
@@ -241,15 +241,18 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Knee under"
+      "label": "Knee under",
+      "properties": {
+       "Label": "Knee under"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv9loxm",
+     "id": "ntfmx9nwp6216b",
      "name": "Break",
      "type": "notify",
      "time": 0.8,
@@ -259,15 +262,18 @@
      "sourceFrame": 48,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Break"
+      "label": "Break",
+      "properties": {
+       "Label": "Break"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv9lqxn",
+     "id": "ntfmx9nwp6416c",
      "name": "Base",
      "type": "notify",
      "time": 1.133333,
@@ -277,15 +283,18 @@
      "sourceFrame": 68,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Base"
+      "label": "Base",
+      "properties": {
+       "Label": "Base"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv9lsxo",
+     "id": "ntfmx9nwp6616d",
      "name": "Ride",
      "type": "notify",
      "time": 1.4,
@@ -295,15 +304,18 @@
      "sourceFrame": 84,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Ride"
+      "label": "Ride",
+      "properties": {
+       "Label": "Ride"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv9luxp",
+     "id": "ntfmx9nwp6816e",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.1,
@@ -313,7 +325,7 @@
      "sourceFrame": 126,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Left Legs In Series",
       "entry": "Escape a Leg Success",
@@ -322,7 +334,18 @@
       "winnerRole": "performer",
       "next": "Top / Down",
       "endsOn": "TOP (A bottom)",
-      "technique": "EscapeALegSide"
+      "technique": "EscapeALegSide",
+      "properties": {
+       "Series": "Left Legs In Series",
+       "Entry": "Escape a Leg Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Top / Down",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "EscapeALegSide",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -347,11 +370,88 @@
     }
    },
    "validation": {
-    "mat": 9,
-    "intersect": 9
+    "mat": 10,
+    "intersect": 8
    },
    "retimed": false,
-   "sourceSeconds": 2.2
+   "sourceSeconds": 2.2,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   },
+   "response": {
+    "class": "escape",
+    "also": [],
+    "route": "post the far hand, climb onto the free knee, stretch the figure-four open, build the base",
+    "posture": "BellyDown",
+    "supports": [
+     "HandR",
+     "KneeR"
+    ],
+    "free": [
+     "LegR",
+     "HipL",
+     "HipR"
+    ],
+    "side": "None",
+    "opponentSide": "Above",
+    "hold": {
+     "compatible": [
+      "LegRide"
+     ],
+     "requires": [],
+     "clears": [
+      "LegRide"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "SIDE_LEGS_RIDE (A bottom)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "TOP (A bottom)",
+     "posture": "Base",
+     "onTop": "B",
+     "holdCleared": true,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   },
   "Male": {
    "files": {
@@ -520,7 +620,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvelpyi",
+     "id": "ntfmx9nwtj4y1",
      "name": "KneeUnder",
      "type": "notify",
      "time": 0.333333,
@@ -530,15 +630,18 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Knee under"
+      "label": "Knee under",
+      "properties": {
+       "Label": "Knee under"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvelryj",
+     "id": "ntfmx9nwtj6y2",
      "name": "Break",
      "type": "notify",
      "time": 0.8,
@@ -548,15 +651,18 @@
      "sourceFrame": 48,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Break"
+      "label": "Break",
+      "properties": {
+       "Label": "Break"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xveltyk",
+     "id": "ntfmx9nwtj7y3",
      "name": "Base",
      "type": "notify",
      "time": 1.133333,
@@ -566,15 +672,18 @@
      "sourceFrame": 68,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Base"
+      "label": "Base",
+      "properties": {
+       "Label": "Base"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xveluyl",
+     "id": "ntfmx9nwtj9y4",
      "name": "Ride",
      "type": "notify",
      "time": 1.4,
@@ -584,15 +693,18 @@
      "sourceFrame": 84,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Ride"
+      "label": "Ride",
+      "properties": {
+       "Label": "Ride"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvelwym",
+     "id": "ntfmx9nwtjby5",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.1,
@@ -602,7 +714,7 @@
      "sourceFrame": 126,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Left Legs In Series",
       "entry": "Escape a Leg Success",
@@ -611,7 +723,18 @@
       "winnerRole": "performer",
       "next": "Top / Down",
       "endsOn": "TOP (A bottom)",
-      "technique": "EscapeALegSide"
+      "technique": "EscapeALegSide",
+      "properties": {
+       "Series": "Left Legs In Series",
+       "Entry": "Escape a Leg Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Top / Down",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "EscapeALegSide",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -640,7 +763,84 @@
     "intersect": 8
    },
    "retimed": false,
-   "sourceSeconds": 2.2
+   "sourceSeconds": 2.2,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   },
+   "response": {
+    "class": "escape",
+    "also": [],
+    "route": "post the far hand, climb onto the free knee, stretch the figure-four open, build the base",
+    "posture": "BellyDown",
+    "supports": [
+     "HandR",
+     "KneeR"
+    ],
+    "free": [
+     "LegR",
+     "HipL",
+     "HipR"
+    ],
+    "side": "None",
+    "opponentSide": "Above",
+    "hold": {
+     "compatible": [
+      "LegRide"
+     ],
+     "requires": [],
+     "clears": [
+      "LegRide"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "SIDE_LEGS_RIDE (A bottom)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "TOP (A bottom)",
+     "posture": "Base",
+     "onTop": "B",
+     "holdCleared": true,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   }
  }
 }

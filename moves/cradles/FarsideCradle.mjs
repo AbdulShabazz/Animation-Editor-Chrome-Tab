@@ -6,6 +6,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { PW, DW, jointOf, onAt, mid, plus, CRADLE_HOLD_FAR_A, CRADLE_HOLD_FAR_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // A's feet in pair space: the ride, up on the toes across B's back, and the square stance of the hold
 const RIDE_L = [7, 48, 14], RIDE_R = [-42, 25, 11], UP_L = [24, 78, 13], UP_R = [-8, 66, 13], SQ_L = [11, 118, 12], SQ_R = [-15, 72, 12];
@@ -32,7 +33,7 @@ const B26 = PW({ base: [10, 2], yaw: 26, pel: [0, 0, 31], pitch: 86, twist: -82,
   { hL: [62, -12, 9], hR: [48, -10, 34], fL: [0, -22, 10], fR: [20, -18, 50] });
 const B31 = D(CRADLE_HOLD_FAR_B, { base: [14, -2], yaw: 8, pel: [0, 0, 26], pitch: 104, twist: -150, spine: 60, head: 24, hL: [58, -40, 10], hR: [64, 38, 12], fL: [-60, -28, 34], kL: [0, -0.3, 1] });
 
-export default move({
+export default liftToes(move({
   id: 'FarsideCradle', name: 'Far-side cradle', side: 'R', from: 'TOP', to: 'CRADLE', failTo: 'TOP', actor: 'A',
   setup: [
     [0, OA, OB],
@@ -71,4 +72,4 @@ export default move({
     [35, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[16, 'Knee hooked'], [26, 'Lock'], [31, 'Back']], defense: [[15, 'Leg back']] },
-});
+}));

@@ -13,6 +13,7 @@ import Base from './Tilt.mjs';
 import Switch from '../escapes/Reversal.mjs';
 import { swapRoles } from '../starts/poses.mjs';
 import { DW } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [S17, A17] = Base.success[0];                        // the first keys of the follow-through, shared by the Fail:
 const [S18, , B18] = Base.success[1];                      // A steps through and sits (17), B is tipped toward him (18)
@@ -33,7 +34,7 @@ const A25 = DW(D(A17, { base: [-6, 24], yaw: -20, pel: [0, 0, 40], pitch: 70, sp
 const map = f => Math.round(30 + (f - 19) * 32 / 27);
 const tail = sw.filter(k => k[0] >= 19).map(([f, a, b, o]) => [map(f), a, b, o]);
 
-export default move({
+export default liftToes(move({
   ...Base,
   id: 'TiltLate', name: 'Two-on-one tilt, started late', failTo: 'TOP (A bottom)',
   defense: [
@@ -44,4 +45,4 @@ export default move({
     ...tail,
   ],
   marks: { success: Base.marks.success, defense: [[17, 'Step through'], [21, 'Switch'], [25, 'Arm over'], [30, 'Hips kicked away'], [38, 'Behind'], [47, 'Reversal']] },
-});
+}), { keep: [Base, Switch] });

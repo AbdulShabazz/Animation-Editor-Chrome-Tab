@@ -33,7 +33,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvsp21qb",
+   "id": "ntfmx9nx73d1wa",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +43,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 20,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvsp71qe",
+   "id": "ntfmx9nx73k1wd",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +64,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 20,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "DuckUnder"
+    "technique": "DuckUnder",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "DuckUnder"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvsp91qf",
+   "id": "ntfmx9nx73n1we",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.133333,
@@ -83,19 +93,26 @@
    "sourceFrame": 8,
    "sourceDurationFrames": 12,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "DuckUnder"
+    "technique": "DuckUnder",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "DuckUnder"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvsp31qc",
+   "id": "ntfmx9nx73f1wb",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.333333,
@@ -105,15 +122,18 @@
    "sourceFrame": 20,
    "sourceDurationFrames": 58,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvsp51qd",
+   "id": "ntfmx9nx73i1wc",
    "name": "Branch",
    "type": "notify",
    "time": 0.333333,
@@ -123,16 +143,19 @@
    "sourceFrame": 20,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "DuckUnder",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvspb1qg",
+   "id": "ntfmx9nx73q1wf",
    "name": "Whizzer",
    "type": "notify",
    "time": 0.433333,
@@ -142,15 +165,18 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Whizzer"
+    "label": "Whizzer",
+    "properties": {
+     "Label": "Whizzer"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvspc1qh",
+   "id": "ntfmx9nx73t1wg",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.2,
@@ -160,7 +186,7 @@
    "sourceFrame": 72,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Greco Series",
     "entry": "Duck Under Left Fail",
@@ -169,7 +195,18 @@
     "winnerRole": "opponent",
     "next": "Neutral",
     "endsOn": "TIE",
-    "technique": "DuckUnder"
+    "technique": "DuckUnder",
+    "properties": {
+     "Series": "Greco Series",
+     "Entry": "Duck Under Left Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "Neutral",
+     "EndsOn": "TIE",
+     "Technique": "DuckUnder",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

@@ -4,14 +4,12 @@
 // Count states: frames of this file (30 per second); A is the wrestler on the back.
 import { move } from '../../tools/dsl.mjs';
 import Base from '../br_esc_cradle/EscapeTiltScrap.mjs';
-import { swap } from '../br_esc_cradle/poses.mjs';
-import { TILT_PIN } from './poses.mjs';
+import { SETUP } from './EscapeTiltPin.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
-const [A0, B0] = swap(TILT_PIN);                                        // the pin with the roles exchanged: A held
-
-export default move({
+export default liftToes(move({
   ...Base,
   id: 'EscapeTiltPinScrap', name: 'Scramble out of the tilt pin', from: 'TILT_PIN (A held)',
-  setup: [[0, A0, B0], ...Base.setup.slice(1)],
+  setup: SETUP,
   count: { bottom: 'A', down: 'auto', S: { criteria: [[0, 3.5], [8.5, 15.5]] }, F: { criteria: [[0, 3.5], [8.5, 15.5]] } },
-});
+}), { keep: [Base, { setup: SETUP }] });

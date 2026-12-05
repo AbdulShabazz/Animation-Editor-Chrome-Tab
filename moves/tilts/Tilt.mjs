@@ -10,6 +10,7 @@
 import { move, P, D, O } from '../../tools/dsl.mjs';
 import { OA, OB, BREAK_A, BREAK_B } from '../../tools/poses_base.mjs';
 import { TH_A, TH_B, GRIP_WRIST, GRIP_THIGH, DW } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const GRIP_WRIST_R = O('hand_l', [-3, -3, 0], { name: 'Right hand on the near wrist (around the waist)' });
 // two-on-one from the side: chest on the back, both hands on the wrist under the belly
@@ -19,16 +20,22 @@ const T2_A = DW(P({ base: [-10, 19], yaw: -12, pel: [0, 0, 45], pitch: 73, spine
 const KNEES = { fL: OB.fL, fR: OB.fR };
 const T2_B = D(BREAK_B, { ...KNEES, pel: [0, 0, 34], pitch: 88, roll: -8, spine: 0, head: -30, hyaw: -25, hL: [18, 6, 16], hR: [60, -30, 8] });
 
-export default move({
+export default liftToes(move({
   id: 'Tilt', name: 'Two-on-one tilt', side: 'R', from: 'TOP', to: 'TILT_HOLD', failTo: 'TOP', actor: 'A',
+  start: { B: false },   // B keeps the written start: the wrist grip of A takes its offset on B's first frames, and the end of the Success must stay where it is (2026-12-04)
   setup: [
     [0, OA, OB],
     // chop and drive: B drops to the near elbow, posts the far hand and turns the head away
-    [4, DW(D(BREAK_A, { pel: [0, 0, 50], pitch: 68 }), { wfL: [-26, 49, 13], wfR: [-58, 20, 12] }), null, { ease: 'out' }],
+    // (start, 2026-12-04: A starts slower from rest and makes it up by this key; written 'out', his feet left frame 0
+    // at up to 7 cm a frame)
+    [4, DW(D(BREAK_A, { pel: [0, 0, 50], pitch: 68 }), { wfL: [-26, 49, 13], wfR: [-58, 20, 12] }), null, { ease: [0.55, 0, 0.65, 1] }],
     [6, null, D(BREAK_B, { ...KNEES, pel: [0, 0, 38], pitch: 87, roll: -8, head: -26, hyaw: -15, hL: [40, 18, 10], hR: [62, -28, 8] })],
     // both hands find the near wrist under the body
     [9, T2_A, null],
-    [10, null, T2_B],
+    // (start, 2026-12-04: B leaves frame 0 from rest. The key on frame 6 is thinned out, so this timing runs from frame 0;
+    // it meets the linear timing on frame 9 (0.9 of the way at 0.9 of the time), where A's wrist grip takes its offset,
+    // so the end of the Success stays where it is)
+    [10, null, T2_B, { ease: [0.3, 0, 0.6, 0.6279] }],
     // boundary: two-on-one locked; B lifts the hips and the head, trying to drag the elbow back in
     [13, D(T2_A, { pel: [0, 0, 46], pitch: 72, spine: 18 }), D(T2_B, { pel: [1, 0, 38], pitch: 86, head: -40, hyaw: -20, hL: [20, 7, 17], hR: [60, -32, 8] })],
   ],
@@ -58,4 +65,4 @@ export default move({
     [35, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[17, 'Step through'], [30, 'Back exposed']], defense: [[16, 'Elbow in'], [22, 'Base']] },
-});
+}));

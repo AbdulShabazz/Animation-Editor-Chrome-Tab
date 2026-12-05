@@ -29,11 +29,15 @@
   "Phases",
   "Windows",
   "Events",
-  "Flow"
+  "Flow",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xv5xano",
+   "id": "ntfmx9nwleosi",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +47,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 26,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xv5xhnr",
+   "id": "ntfmx9nwlexsl",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +68,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 26,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "HighGut"
+    "technique": "HighGut",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "HighGut"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xv5xjns",
+   "id": "ntfmx9nwlezsm",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -83,19 +97,26 @@
    "sourceFrame": 10,
    "sourceDurationFrames": 16,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "HighGut"
+    "technique": "HighGut",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "HighGut"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xv5xlnt",
+   "id": "ntfmx9nwlfpsr",
    "name": "LockAtTheChest",
    "type": "notify",
    "time": 0.2,
@@ -105,15 +126,18 @@
    "sourceFrame": 12,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Lock at the chest"
+    "label": "Lock at the chest",
+    "properties": {
+     "Label": "Lock at the chest"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xv5xcnp",
+   "id": "ntfmx9nwlersj",
    "name": "Phase_FollowThrough",
    "type": "state",
    "time": 0.433333,
@@ -123,15 +147,18 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 76,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "FollowThrough"
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xv5xenq",
+   "id": "ntfmx9nwleusk",
    "name": "Branch",
    "type": "notify",
    "time": 0.433333,
@@ -141,16 +168,19 @@
    "sourceFrame": 26,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "HighGut",
-    "label": "Follow-through"
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xv5xnnu",
+   "id": "ntfmx9nwlfrss",
    "name": "Load",
    "type": "notify",
    "time": 0.566667,
@@ -160,15 +190,102 @@
    "sourceFrame": 34,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Load"
+    "label": "Load",
+    "properties": {
+     "Label": "Load"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xv5xpnv",
+   "id": "ntfmx9nwlfesn",
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.633333,
+   "duration": 0.083333,
+   "frame": 38,
+   "durationFrames": 5,
+   "sourceFrame": 38,
+   "sourceDurationFrames": 5,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.ParTerre",
+    "properties": {
+     "TagName": "Throw.Start.ParTerre"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwlfhso",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.633333,
+   "duration": 0.083333,
+   "frame": 38,
+   "durationFrames": 5,
+   "sourceFrame": 38,
+   "sourceDurationFrames": 5,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwlfksp",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.633333,
+   "duration": 0.083333,
+   "frame": 38,
+   "durationFrames": 5,
+   "sourceFrame": 38,
+   "sourceDurationFrames": 5,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwlfmsq",
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 0.716667,
+   "duration": 0.383333,
+   "frame": 43,
+   "durationFrames": 23,
+   "sourceFrame": 43,
+   "sourceDurationFrames": 23,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Danger",
+    "properties": {
+     "TagName": "Landing.Danger"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nwlfust",
    "name": "Exposure",
    "type": "notify",
    "time": 0.866667,
@@ -178,15 +295,18 @@
    "sourceFrame": 52,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Exposure"
+    "label": "Exposure",
+    "properties": {
+     "Label": "Exposure"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xv5xsnw",
+   "id": "ntfmx9nwlfxsu",
    "name": "Mat",
    "type": "notify",
    "time": 1.266667,
@@ -196,15 +316,18 @@
    "sourceFrame": 76,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Mat"
+    "label": "Mat",
+    "properties": {
+     "Label": "Mat"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xv5xunx",
+   "id": "ntfmx9nwlfzsv",
    "name": "Outcome_Success",
    "type": "notify",
    "time": 1.6,
@@ -214,7 +337,7 @@
    "sourceFrame": 96,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Gut Wrench Series",
     "entry": "High Gut Right Success",
@@ -223,7 +346,18 @@
     "winnerRole": "performer",
     "next": "Top / Down",
     "endsOn": "GUT",
-    "technique": "HighGut"
+    "technique": "HighGut",
+    "properties": {
+     "Series": "Gut Wrench Series",
+     "Entry": "High Gut Right Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "Top / Down",
+     "EndsOn": "GUT",
+     "Technique": "HighGut",
+     "NotifyName": "Outcome_Success"
+    }
    },
    "char": null,
    "color": "#f59e0b"

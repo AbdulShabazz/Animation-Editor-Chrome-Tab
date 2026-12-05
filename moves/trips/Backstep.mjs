@@ -12,6 +12,8 @@ import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, PA, PB } from '../../tools/poses_base.mjs';
 import { W, toBody } from './poses.mjs';
 import { air } from '../throws/poses.mjs';
+import { TA_TIED, TA_SEAT } from '../_tietail.mjs';   // the settle into TIE (2026-12-04)
+import { tieStartA } from '../_start.mjs';   // the start: A's hand on B's elbow lets go where it is held (2026-12-04)
 
 const WRIST = O('hand_r', [0, 0, 2], { name: 'Left hand pulls the wrist' });
 const POST = O('upperarm_r', [10, -2, 0], { name: 'Left hand posts on the biceps', blendIn: 1 });
@@ -27,7 +29,7 @@ const B16 = W({ base: [54, 18], yaw: 170, pel: [0, 0, 86], pitch: 66, spine: 26,
 
 export default move({
   id: 'Backstep', name: 'Back-step throw', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'TIE', actor: 'A',
-  setup: [
+  setup: tieStartA([
     [0, TA, D(TB, { hL: { ...TB.hL, blendOut: 1, extend: false } })],     // TA / TB; B's hand on the elbow lets go at once
     // B postures up, posts on the biceps and steps the lead foot back to square the hips
     [4, null, W({ base: [52, 8], yaw: 180, pel: [0, 0, 79], pitch: 30, spine: 16, head: -26, hR: TB.hR, hL: POST },
@@ -44,7 +46,7 @@ export default move({
       { fL: [-28, 12, 16], fR: [20, 22, 14], fwL: 70, fwR: 150, eR: [1, -0.3, 0] }),
       W({ base: [52, 14], yaw: 168, pel: [0, 0, 76], pitch: 44, spine: 24, head: -8, hR: O('spine_03', [5, 22, -6]), hL: [30, 20, 70], fpR: -20 },
         { fL: [42, -14, 14], fR: [71, 26, 15] }), { easeA: 'in' }],
-  ],
+  ]),
   success: [
     // hips all the way in and under; B is on the toes, bent over A's back
     [16, A16, B16, { ease: 'out' }],
@@ -89,7 +91,10 @@ export default move({
       { fL: [-29, 12, 14], fR: [-50, -18, 22], fwL: 16, fwR: 10, hL: [-8, 26, 100] }),
       W({ base: [56, 8], yaw: 180, pel: [0, 0, 75], pitch: 33, spine: 20, head: -30, hR: O('neck_01', [-8, -2, 5]) },
         { fL: [40, -16, 20], fR: [71, 26, 14], hL: [10, -14, 100] })],
-    [36, TA, TB, { ease: 'out' }],
+    // A is in the tie a few frames early, the left hand on the place of the elbow grip; the last key closes the grips in
+    // place while A holds still and B settles (moves/_tietail.mjs, 2026-12-04)
+    [33, TA_TIED, null, { easeA: 'out' }],
+    [36, TA_SEAT, TB, { ease: 'out', easeA: 'hold', reseat: true }],
   ],
   marks: { success: [[16, 'Hips in'], [20, 'Over'], [26, 'Landed'], [35, 'Cover']], defense: [[15, 'Hip block']] },
 });

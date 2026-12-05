@@ -7,19 +7,24 @@
 import { single } from '../../tools/dsl.mjs';
 import { TP_A, TP_B, bT, aT, D, W, TA_FR, TA_FL_POST, FACE } from './_tilt.mjs';
 import { TILT_FALL_END } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [FE_A, FE_B] = TILT_FALL_END;
 const POST = { fL: TA_FL_POST };
+const REST = [0.42, 0, 0.75, 0.75];                                            // from rest, arriving at speed: the motion runs on through the key
+const FACE_IN = { ...FACE, blendIn: 1 };                                             // closes late: the hand travels on its keys
 
-export default single({
+export default liftToes(single({
   id: 'TiltFall', name: 'Tilt Fall', side: 'R', from: 'TILT_PIN', to: 'TILT_FALL_END',
   count: { criteria: [[0, 80]], down: 'auto' },
   keys: [
     [0, TP_A, TP_B],
-    // a last push at the face and a weak bridge
-    [3, null, bT(TP_B, { pel: [0, 0, 33], pitch: 104, twist: -156, spine: 8, head: 8, hyaw: 12, hR: FACE, eR: null }), { ease: 'out' }],
+    // a last push at the face and a weak bridge. 2026-12-04: the free hand lay 80 cm from A's face and was on it by frame 3,
+    // straight through its own shoulder (30 cm a frame at 60 fps, the elbow flipping). Now B turns by frame 4 with the hand
+    // lifted in front of the shoulder, and it reaches the face on 8, with the bridge
     [4, aT(TP_A, { pitch: 26, head: -14, hyaw: 34 }, POST), null, { ease: 'out' }],
-    [8, null, bT(TP_B, { pel: [0, 0, 36], pitch: 102, twist: -164, spine: -6, head: -8, hR: FACE, eR: null })],
+    [4, null, bT(TP_B, { pel: [0, 0, 33], pitch: 104, twist: -156, spine: 8, head: 8, hyaw: 12, hR: [55, 27, 52], eR: null }), { ease: REST }],
+    [8, null, bT(TP_B, { pel: [0, 0, 36], pitch: 102, twist: -164, spine: -6, head: -8, hR: FACE_IN, eR: null })],
     [10, aT(TP_A, { pitch: 31, head: -22 }, POST), null],
     [14, null, bT(TP_B, { pel: [0, 0, 33], pitch: 107, twist: -163, spine: 3, head: 5, hR: [52, 32, 14], eR: [0, 1, 0.2] })],
     // both shoulders flat: the count
@@ -38,4 +43,4 @@ export default single({
     [80, FE_A, FE_B, { ease: 'out' }],
   ],
   marks: [[3, 'Push', 'event'], [8, 'Bridge', 'event'], [15, 'Fall', 'event'], [45, 'Whistle', 'event'], [49, 'Release', 'event']],
-});
+}));

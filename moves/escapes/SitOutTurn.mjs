@@ -8,6 +8,7 @@
 import { move, O } from '../../tools/dsl.mjs';
 import { NA, NB } from '../../tools/poses_base.mjs';
 import { W, A0, B0, BOT_A, RIDE_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // ---- setup
 // knees come off the mat, weight on the hands and the balls of the feet
@@ -50,7 +51,7 @@ const A_TUCK = W(A0, { base: [-30, 6], pel: [0, 0, 30], pitch: 44, spine: 22, he
 const B_COVER = W(B0, { base: [8, -16], yaw: 170, pel: [0, 0, 56], pitch: 54, spine: 20, head: -34, hR: O('spine_01', [-8, 13, -8]), hL: O('upperarm_l', [-4, -2, -14]) });
 const A_REBASE = W(A0, { base: [-24, 2], pel: [0, 0, 40], pitch: 82, spine: 2, head: -22 });
 
-export default move({
+export default liftToes(move({
   id: 'SitOutTurn', name: 'Sit out, turn in', side: 'R', from: 'TOP (A bottom)', to: 'NEUTRAL', failTo: 'TOP (A bottom)', actor: 'A',
   share: { frame: 13, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -74,4 +75,4 @@ export default move({
     [38, BOT_A, RIDE_B, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[17, 'Hands stripped'], [23, 'Turn in'], [29, 'Facing']], defense: [[16, 'Arm chopped'], [22, 'Dragged back']] },
-});
+}));

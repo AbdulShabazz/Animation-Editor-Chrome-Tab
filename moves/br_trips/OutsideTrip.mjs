@@ -10,6 +10,7 @@
 // steps each).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { S, clA as a, clB as b, OU_A, OU_B, OU_FEET, LOCK_A, PA, PB, TOPX_A, TOPX_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const { AL: AL0, AR: AR0, BR: BR0 } = OU_FEET;
 export const AR1 = [-78, -12], AL2 = [-56, 20];    // A's feet after he has circled back to his left
@@ -30,7 +31,7 @@ const ARM = O('upperarm_l', [-4, -2, -13], { name: 'Left hand on the arm' });
 const BACK = O('spine_02', [8, -6, 12], { name: 'Left hand on the back' });
 const onBack = { pitch: 86, twist: 180, kL: [-0.2, -0.3, 1], kR: [-0.2, 0.3, 1] };
 
-export default move({
+export default liftToes(move({
   id: 'OutsideTrip', name: 'Outside trip', side: 'R', from: 'OVER_UNDER', to: 'NEARFALL', failTo: 'TOP (A bottom)', actor: 'A',
   setup: [
     [0, OU_A, OU_B],
@@ -101,4 +102,4 @@ export default move({
     success: [[31, 'Fall'], [35, 'Impact'], [45, 'Control']],
     defense: [[27, 'Break'], [43, 'Mat'], [53, 'Control']],
   },
-});
+}));

@@ -6,6 +6,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB } from '../../tools/poses_base.mjs';
 import { X, DX, DU_A, DU_B } from './poses.mjs';
+import { TA_TIED, TA_SEAT } from '../_tietail.mjs';   // the settle into TIE (2026-12-04)
 
 const AL = [-29, 12], AR = [-71, -26], AR1 = [-48, -28], BL = [29, -12], BR = [71, 26];
 const LAT_R = O('spine_03', [3, -17, -8], { name: 'Right hand under the arm, on the ribs' });
@@ -63,8 +64,10 @@ export default move({
     // A backs the arms out; both come up and reach for the collar again
     [31, DX(TA, { base: [-46, -8], pel: [0, 0, 72], pitch: 42, hR: [40, -10, 100], hL: [42, 28, 94] }, { fL: AL, fR: [-60, -27, 21] }),
          DX(TB, { base: [55, 8], pel: [0, 0, 72], pitch: 43, hR: [40, -10, 100], hL: [42, 28, 94] }, { fL: [34, -13, 20], fR: BR })],
-    [36, D(TA, { hR: [60, 14, 114], hL: [44, 17, 110] }), D(TB, { hR: [60, 14, 114], hL: [44, 17, 110] })],
-    [41, TA, TB, { ease: 'out' }],
+    // A is in the tie a few frames early, the left hand on the place of the elbow grip; the last key closes the grips in
+    // place while A holds still and B settles (moves/_tietail.mjs, 2026-12-04)
+    [36, TA_TIED, D(TB, { hR: [60, 14, 114], hL: [44, 17, 110] })],
+    [41, TA_SEAT, TB, { ease: 'out', easeA: 'hold' }],
   ],
   marks: { success: [[22, 'Hips in'], [25, 'Lift']], defense: [[18, 'Hips back'], [25, 'Overhooks']] },
 });

@@ -254,7 +254,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvu4e2dz",
+     "id": "ntfmx9nx6v02p4",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -264,15 +264,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvu4k2e2",
+     "id": "ntfmx9nx6v62p7",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -282,19 +285,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "PeekOut"
+      "technique": "PeekOut",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "PeekOut"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvu4m2e3",
+     "id": "ntfmx9nx6v92p8",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -304,19 +314,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "PeekOut"
+      "technique": "PeekOut",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "PeekOut"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvu4h2e0",
+     "id": "ntfmx9nx6v22p5",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -326,15 +343,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 48,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvu4i2e1",
+     "id": "ntfmx9nx6v42p6",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -344,16 +364,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "PeekOut",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvu4o2e4",
+     "id": "ntfmx9nx6vb2p9",
      "name": "Sprawl",
      "type": "notify",
      "time": 0.5,
@@ -363,15 +386,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sprawl"
+      "label": "Sprawl",
+      "properties": {
+       "Label": "Sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvu4q2e5",
+     "id": "ntfmx9nx6vd2pa",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.1,
@@ -381,7 +407,7 @@
      "sourceFrame": 66,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Peek out Left Fail",
@@ -390,7 +416,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "FRONTHEAD (A bottom)",
-      "technique": "PeekOut"
+      "technique": "PeekOut",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Peek out Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "FRONTHEAD (A bottom)",
+       "Technique": "PeekOut",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -416,10 +453,118 @@
    },
    "validation": {
     "intersect": 4,
-    "mat": 10
+    "mat": 11
    },
    "retimed": false,
-   "sourceSeconds": 1.2
+   "sourceSeconds": 1.2,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   },
+   "response": {
+    "class": "reversal",
+    "also": [],
+    "route": "peek out: post on the hips, pop the head out under the arm, go behind",
+    "posture": "Base",
+    "supports": [
+     "KneeL",
+     "KneeR",
+     "FootL",
+     "FootR"
+    ],
+    "free": [
+     "ArmL",
+     "ArmR",
+     "HipL",
+     "Neck"
+    ],
+    "side": "Out",
+    "opponentSide": "Front",
+    "hold": {
+     "compatible": [
+      "FrontHead"
+     ],
+     "requires": [],
+     "clears": [
+      "FrontHead"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "FRONTHEAD (A bottom)",
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_r",
+       "on": "B",
+       "bone": "calf_l",
+       "type": "grip"
+      },
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "calf_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "neck",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "FRONTHEAD (A bottom)",
+     "posture": "Base",
+     "onTop": "B",
+     "holdCleared": false,
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_r",
+       "on": "B",
+       "bone": "calf_l",
+       "type": "grip"
+      },
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "calf_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "neck",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   },
   "Male": {
    "files": {
@@ -597,7 +742,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw3432c8",
+     "id": "ntfmx9nxg112j5",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -607,15 +752,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw3492cb",
+     "id": "ntfmx9nxg172j8",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -625,19 +773,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "PeekOut"
+      "technique": "PeekOut",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "PeekOut"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw34b2cc",
+     "id": "ntfmx9nxg192j9",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -647,19 +802,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "PeekOut"
+      "technique": "PeekOut",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "PeekOut"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw3452c9",
+     "id": "ntfmx9nxg132j6",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -669,15 +831,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 48,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw3472ca",
+     "id": "ntfmx9nxg152j7",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -687,16 +852,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "PeekOut",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw34d2cd",
+     "id": "ntfmx9nxg1b2ja",
      "name": "Sprawl",
      "type": "notify",
      "time": 0.5,
@@ -706,15 +874,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sprawl"
+      "label": "Sprawl",
+      "properties": {
+       "Label": "Sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw34f2ce",
+     "id": "ntfmx9nxg1c2jb",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.1,
@@ -724,7 +895,7 @@
      "sourceFrame": 66,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Peek out Left Fail",
@@ -733,7 +904,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "FRONTHEAD (A bottom)",
-      "technique": "PeekOut"
+      "technique": "PeekOut",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Peek out Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "FRONTHEAD (A bottom)",
+       "Technique": "PeekOut",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -762,7 +944,115 @@
     "mat": 10
    },
    "retimed": false,
-   "sourceSeconds": 1.2
+   "sourceSeconds": 1.2,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   },
+   "response": {
+    "class": "reversal",
+    "also": [],
+    "route": "peek out: post on the hips, pop the head out under the arm, go behind",
+    "posture": "Base",
+    "supports": [
+     "KneeL",
+     "KneeR",
+     "FootL",
+     "FootR"
+    ],
+    "free": [
+     "ArmL",
+     "ArmR",
+     "HipL",
+     "Neck"
+    ],
+    "side": "Out",
+    "opponentSide": "Front",
+    "hold": {
+     "compatible": [
+      "FrontHead"
+     ],
+     "requires": [],
+     "clears": [
+      "FrontHead"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "FRONTHEAD (A bottom)",
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_r",
+       "on": "B",
+       "bone": "calf_l",
+       "type": "grip"
+      },
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "calf_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "neck",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "FRONTHEAD (A bottom)",
+     "posture": "Base",
+     "onTop": "B",
+     "holdCleared": false,
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_r",
+       "on": "B",
+       "bone": "calf_l",
+       "type": "grip"
+      },
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "calf_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "neck",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   }
  }
 }

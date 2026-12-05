@@ -5,8 +5,12 @@
 // Lengths, windows, count and settle as moves/br_holdfall2/PetersonNearFall4.mjs; the keys are in _armbar.mjs.
 import { single } from '../../tools/dsl.mjs';
 import { rung4 } from './_armbar.mjs';
+import { firstKey } from './poses.mjs';
 
-const { keys, marks, keep } = rung4('near');
+// Start (2026-12-04, the starts of clips): B's first key, the free hand to A's hip (20 cm) and the heels in, is played on
+// frame 3 instead of 2 and leaves the hold slowly ('in'): the hand moved 9 cm in one 60 fps frame, now 4. The mark 'Heels'
+// stays on frame 2.
+const { keys, marks, keep } = firstKey(rung4('near'), 'B', { to: 3, ease: 'in', grips: { hR: { blendIn: 0 } } });
 
 export default single({
   id: 'ArmBarNearFall4', name: 'Arm Bar Near Fall 4 Points', side: 'R', from: 'ARMBAR_NEAR', to: 'ARMBAR_NEAR',

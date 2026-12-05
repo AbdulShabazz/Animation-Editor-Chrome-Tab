@@ -2,22 +2,25 @@
 // hips in over the planted feet; B pushes on the hip and moves the post wider.
 // Follow-through ("Drive Opponent Success", near-pin; Mr Shabazz, 2026-12-04): A commits the half nelson around the head
 // and the underhook of the free arm: the right arm sinks round B's head and the left arm, which only hooked B's right arm,
-// digs under it and up onto the back. A comes up onto the feet and circles toward the underhook in three wide steps (left,
-// right, left), throwing the underhook deeper up B's back with each one (shoulder blade, spine, back of the neck). The circle
-// sweeps B round face down, flattened with the hips low and his head carried round under A's chest, until the head is past
-// A; then B rolls sideways onto his back over the left shoulder, about his own long axis, toward A with his back to A's
-// chest (A's hands come off him while he rolls). The underhook arm ends under the neck and A covers across the chest into
-// NEARFALL (one settle, B flattened at the end). 2026-12-04, fourth pass (Mr Shabazz: roll SIDEWAYS onto his back over the
-// left shoulder; not the far-shoulder roll with the chest to A, not a sit-out, not a forward roll).
+// digs under it and up onto the back. B rolls sideways onto his back over the left shoulder, about his own long axis, his
+// head staying where A holds it: the underhook lifts his right side, he tips onto the left shoulder (his chest toward A's
+// first side) and goes on to his back, the hips low throughout. A comes up onto the feet and circles round B's head with
+// him, throwing the underhook deeper up the back (shoulder blade, spine, neck): two wide steps (right, left), then both legs
+// swing round the head to B's far side, now B's right side, as B lands (A's hands are off him while he rolls). A covers
+// across the chest into NEARFALL turned 180 degrees about the pair origin (to: NEARFALL_TURNED, [rot180(PA), rot180(PB)];
+// one settle, B flattened at the end). The export adds the notify TurnPair180 on the last frame: the game turns the pair
+// there, so the near-fall ladder, which starts on NEARFALL, joins. 2026-12-04, fifth pass (Mr Shabazz: roll SIDEWAYS onto
+// his back over the left shoulder; not a far-shoulder roll after a sweep, not a sit-out, not a forward roll; "just add an
+// anim notify to reverse the animation").
 // Defense ("Drive Opponent Fail", stalemate): B kicks the left knee out, sits the hips back behind the knees and gets the
 // head up; A is carried up on the shoulder and cannot turn him, walks back round in front of the head and sprawls on it
 // while B reaches for the legs again (FRONTHEAD).
 // Calmed 2026-12-03 (in the defense no stretch forward and back by B and no last sprawl by A: one settle, then the hold;
 // see CALM of tools/dsl.mjs). 2026-12-04: the setup no longer walks A's feet in (the three steps of the circle are all of
 // A's steps in the Success: at most three per clip), so the defense starts from the chancery marks.
-import { move, D, O } from '../../tools/dsl.mjs';
+import { move, D, O, rot180 } from '../../tools/dsl.mjs';
 import { FA, FB, FB0, PA, PB } from '../../tools/poses_base.mjs';
-import { toQ, Q, V, up, out, KNEEL, FEET, CH_A, CH_B, cha, chb } from './poses.mjs';
+import { toQ, Q, V, up, KNEEL, FEET, CH_A, CH_B, cha, chb } from './poses.mjs';
 
 const fa = { ...toQ(FA), eRw: [-0.4, -0.7, -0.5] }, fb = toQ(FB), pa = toQ(PA), pb = toQ(PB);
 const HEAD = O('neck_01', [6, 5, -11.5], { name: 'Right arm cranks the head' });
@@ -25,32 +28,30 @@ const HIP = O('thigh_l', [8, -6, 0.5], { name: 'Right hand pushes on the hip' })
 const SHOULDER = O('upperarm_r', [4, 6, -7.5], { name: 'Left hand slips back to the shoulder' });
 // A's feet: the chancery marks (planted through the setup), then the three wide steps of the circle, left, right, left;
 // the last two land on NEARFALL's marks (PA's feet)
-const L0 = cha.fL, R0 = cha.fR, LA = [8, 94, 14], RB = [10, 120, 16], LC = [62, 120, 16];
-// coming up onto the feet, the right heel goes down about the ball of the foot (the ankle target of the toes on R0)
-const R0F = [-86, 62, 14];
+const L0 = cha.fL, R0 = cha.fR, RA = [-104, 6, 14], LB = [-112, 44, 14];
+// the end: NEARFALL turned 180 degrees about the pair origin (A on B's right side, now the -y side); its feet
+const PAT = rot180(PA), PBT = rot180(PB), pat = toQ(PAT), pbt = toQ(PBT), LC = [-62, -120, 16], RC = [-10, -120, 16];
 // the commit: the right arm sinks round the head, the left arm underhooks B's right arm, the hand up on the shoulder blade
 const HALF = O('neck_01', [4, 2, -7], { name: 'Right arm round the head (half nelson)' });
 // the underhook thrown deeper up B's back on every step: shoulder blade, spine, back of the neck
 const UH1 = O('spine_03', [-6, 12, 10], { name: 'Left arm underhooks the free arm' });
 const UH2 = O('spine_03', [-6, 4, 12], { name: 'Underhook deeper up the back' });
 const UH3 = O('neck_01', [-4, 2, 6], { name: 'Underhook up to the neck' });
-const LEG = O('thigh_r', [-12, -10, 6.5], { name: 'Right hand takes the near leg' }), NECK = O('neck_01', [6, -8, -1.5], { name: 'Left arm round the neck' });
+// the cover's grips, a hair off NEARFALL's (turned) so that the last key seats them afresh
+const LEGT = O('thigh_r', [12, 10, 6.5], { name: 'Right hand takes the near leg' }), NECKT = O('neck_01', [-6, 8, -1.5], { name: 'Left arm round the neck' });
 const stand = (x, y, yaw, z, pitch, o = {}) => V(cha, x, y, yaw, z, pitch, { ...FEET, kL: [0.5, 0.6, 0.2], kR: [0.5, -0.6, 0.2], eL: [0, 0.4, -1], spine: 8, head: -16, ...o });
-// B turned round face down with A's circle (yaw 180 -> 0, the head carried round under A's chest), then rolled sideways over
-// the left shoulder about his own long axis (twist 0 -> -180, left side down); l / r are the ankles as [forward, left, up] of
-// the turning body (yaw only), h the left hand and t the right hand (pair space)
-const turn = (x, y, yaw, z, twist, l, r, h, t, o = {}) => Q({ ...chb, base: [x, y], yaw, pel: [0, 0, z], pitch: 84, twist, eL: null, eR: null,
-  fL: out([x, y], yaw, l), fR: out([x, y], yaw, r), fyL: 186 - yaw, fyR: 186 - yaw, hL: h, hR: t, ...o });
-
+// B's log roll over the left shoulder: he keeps facing -x (yaw 180, his head where A holds it) and turns about his own long
+// axis, left side down (twist 0 -> -180), on to his back; the feet and hands are pair-space points
+const roll = (x, y, z, twist, o = {}) => Q({ ...chb, base: [x, y], yaw: 180, pel: [0, 0, z], pitch: 86, twist, eL: null, eR: null, fyL: 0, fyR: 0, ...o });
 // boundary: A's hips are in and loaded over the chancery marks, the hooked elbow is lifted; B's weight is on the left hand and the left knee
 const A18 = V(cha, -29, 42, -45, 46, 54, { hR: HEAD, shL: 14 });
 const B18 = V(chb, 40, -1, 180, 44, 77, { roll: -8, head: 0, hR: HIP, hL: [-8, -36, 8] });
 
 export default move({
-  id: 'ChanceryDrive', name: 'Head chancery, drive the opponent', side: 'R', from: 'CHANCERY', to: 'NEARFALL', failTo: 'FRONTHEAD', actor: 'A',
+  id: 'ChanceryDrive', name: 'Head chancery, drive the opponent', side: 'R', from: 'CHANCERY', to: 'NEARFALL_TURNED', failTo: 'FRONTHEAD', actor: 'A',
   share: { frame: 19, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   // the flat feet of the circle are pinned to the mat (the right heel down on its mark, the left foot after the first step)
-  footLock: { S: [['A', 'foot_r', 23, 32], ['A', 'foot_l', 31, 40]] },
+  footLock: { S: [['A', 'foot_r', 31, 42], ['A', 'foot_l', 39, 42]] },
   setup: [
     [0, CH_A, CH_B],
     // A squeezes and lifts the hooked elbow; B's right shoulder comes up and he pushes on the hip
@@ -64,30 +65,29 @@ export default move({
     [18, A18, B18, { easeA: 'in' }],
   ],
   success: [
-    // the half nelson around the head and the underhook of the free arm; A comes up onto the feet and drives
-    [23, stand(-28, 45, -48, 54, 70, { fL: L0, fR: R0F, fpL: -40, hR: HALF, hL: UH1, shL: 6 }), null, { ease: 'out' }],
-    // B's head is pulled down and round with A's circle, the underhook lifts his right shoulder
-    [24, null, V(chb, 40, -2, 174, 44, 80, { roll: -10, head: 8, hR: HIP, hL: [-8, -36, 8] })],
-    // step 1: the left foot leads out round toward the underhook; B is swept round face down, his head under A's chest
-    [27, stand(-22, 50, -54, 56, 74, { fL: up(L0, LA, 24), fR: R0F, fpL: -20, hR: HALF, hL: UH1 }), null],
-    [31, stand(-22, 56, -60, 56, 76, { fL: LA, fR: R0F, hR: HALF, hL: UH2 }), null],
-    [32, null, turn(34, -8, 140, 34, -6, [-66, 14, 13], [-66, -14, 13], [-24, -14, 8], [8, 22, 10], { pitch: 86, fpL: -70, fpR: -70, kL: [0.2, 0.2, -1], kR: [0.2, -0.2, -1], spine: 16, head: 8 })],
-    // step 2: the right foot comes round; B is flattened on his belly, the hips low, and swept on round
-    [35, stand(-6, 64, -68, 51, 76, { fL: LA, fR: up(R0F, RB, 26), fpR: -30, hR: HALF, hL: UH2 }), null],
-    [39, stand(6, 68, -75, 46, 78, { fL: LA, fR: RB, fpR: -65, hR: HALF, hL: UH3 }), null],
-    [40, null, turn(22, -18, 90, 24, -8, [-72, 10, 14], [-72, -10, 14], [6, 62, 10], [40, 20, 12], { pitch: 88, spine: 6, head: 6, eL: [0.3, 0, 1], eR: [0.3, 0, 1], fpL: -70, fpR: -70, kL: [0, 0.6, 0.3], kR: [0, -0.6, 0.3] })],
-    // step 3: the left foot steps round again and A lets the head go; B, face down with the head come round past A, rolls
-    // sideways over the left shoulder toward A, his back to A's chest, on to his back (A's hands are free while he rolls)
-    [43, stand(16, 70, -80, 47, 76, { fL: up(LA, LC, 24), fR: RB, fpL: -30, fpR: -65, hR: [12, 10, 34], hL: UH3 }), null],
-    [46, null, turn(10, -14, 30, 22, -45, [-54, -8, 16], [-56, -18, 22], [80, 42, 12], [40, -20, 30], { pitch: 88, spine: 6, head: 4, eL: [0.2, 0.3, 1], fpL: -40, fpR: -40, kL: [0.4, -0.5, 0.3], kR: [0.4, -0.5, 0.4] })],
-    [47, stand(26, 70, -85, 47, 76, { fL: LC, fR: RB, fpL: -65, fpR: -65, hR: [14, 8, 30], hL: [44, 18, 34] }), null],
-    [50, null, turn(6, -8, 14, 23, -115, [-40, -14, 22], [-42, 10, 24], [86, 18, 18], [50, -30, 30], { pitch: 87, spine: 0, head: 4, eL: [0.2, 0, 1], fpL: -10, fpR: -10, kL: [0.3, -0.3, 0.9], kR: [0.3, 0.2, 0.9] })],
+    // the half nelson around the head and the underhook of the free arm; A comes up onto the feet and drives the head down
+    [23, stand(-28, 45, -48, 54, 70, { fL: L0, fR: R0, fpL: -40, fpR: -40, hR: HALF, hL: UH1, shL: 6 }), null, { ease: 'out' }],
+    // B's head goes down, the underhook lifts his right shoulder and he starts over toward the left shoulder
+    [24, null, V(chb, 40, -2, 180, 44, 80, { roll: -14, head: 10, hR: HIP, hL: [-8, -36, 8] })],
+    // step 1: the right foot steps round toward B's head; B tips onto the left shoulder
+    [27, stand(-40, 42, -38, 56, 72, { fL: L0, fR: up(R0, RA, 24), fpL: -40, fpR: -30, hR: HALF, hL: UH1 }), null],
+    [31, stand(-56, 34, -24, 56, 74, { fL: L0, fR: RA, fpL: -40, hR: HALF, hL: UH2 }), null],
+    [32, null, roll(32, -8, 40, -40, { ...KNEEL, kL: [1, -0.5, 0], spine: 18, head: 8, hL: [-4, -30, 8], hR: [10, 20, 30] })],
+    // step 2: the left foot steps round; B is over on the left side, the head under A's chest
+    [35, stand(-62, 26, -10, 56, 76, { fL: up(L0, LB, 26), fR: RA, fpL: -30, hR: HALF, hL: UH2 }), null],
+    [39, stand(-66, 14, 4, 54, 76, { fL: LB, fR: RA, hR: HALF, hL: UH3 }), null],
+    [40, null, roll(20, -14, 28, -90, { spine: 10, head: 10, fL: [64, -14, 14], fR: [60, -8, 32], fpL: -20, fpR: -20, kL: [0.4, -0.7, 0.2], kR: [0.4, -0.7, 0.4], eL: [0.2, -0.3, 1], hL: [-34, -26, 10], hR: [-10, 20, 40] })],
+    // A lets go and swings both legs round B's head to the far side while B rolls on to his back (no grips while he rolls)
+    [43, stand(-68, 6, 26, 48, 80, { fL: LB, fR: RA, kL: [0.3, 0.6, -0.3], kR: [0.3, -0.6, -0.3], hR: [-26, -20, 30], hL: [-46, 26, 14] }), null],
+    [46, null, roll(8, -8, 22, -145, { spine: 4, head: 6, fL: [48, -12, 22], fR: [50, 10, 28], kL: [0, -0.3, 1], kR: [0, -0.2, 1], eL: [0.2, 0.3, 1], hL: [-50, 34, 20], hR: [-40, -30, 30] })],
+    [47, stand(-58, -34, 58, 43, 80, { fL: [-100, -62, 16], fR: [-74, -94, 16], fpL: -60, fpR: -60, kL: [0.3, 0.6, -0.5], kR: [0.3, -0.6, -0.5], hR: [-22, -30, 22], hL: [-44, 28, 16] }), null],
+    [51, Q({ ...pat, base: [-44, -56], yaw: 84, pel: [0, 0, 38], pitch: 78, fL: LC, fR: RC, hR: [-14, -8, 24], hL: [-52, 22, 16] }), null],
     // B comes down on his back with the right shoulder still a little off the mat; A covers across the chest and the grips
     // close again
-    [53, null, Q({ ...pb, base: [3, -3], yaw: 6, pel: [0, 0, 18], twist: -163, head: 8, hL: [54, -38, 26], hR: [52, 36, 30] }), { ease: 'out' }],
-    [55, Q({ ...pa, base: [34, 64], yaw: -88, pel: [0, 0, 36], pitch: 76, hR: LEG, hL: NECK }), null, { ease: 'out' }],
-    // one settle into NEARFALL (B flattened), then the hold
-    [74, PA, PB, { ease: 'out', reseat: true }],
+    [53, null, Q({ ...pbt, base: [2, -2], pel: [0, 0, 18], twist: -165, head: 8 }), { ease: 'out' }],
+    [55, Q({ ...pat, base: [-34, -64], yaw: 92, pel: [0, 0, 36], pitch: 76, hR: LEGT, hL: NECKT }), null, { ease: 'out' }],
+    // one settle into NEARFALL turned 180 degrees (B flattened), then the hold; the game turns the pair at the seam
+    [74, PAT, PBT, { ease: 'out', reseat: true }],
   ],
   defense: [
     // B kicks the left knee out wide and sits the hips back behind the knees

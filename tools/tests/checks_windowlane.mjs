@@ -35,7 +35,7 @@ function installHelpers() {
   t.list = () => api.windows.list();
   t.win = (char, i = 0) => t.list().filter(x => x.kind === 'window' && x.char === char)[i] || null;
   t.spot = (char, i = 0) => t.list().filter(x => x.kind === 'spot' && x.char === char)[i] || null;
-  t.rowLabels = () => { tl.buildRows(); return tl.rows.slice(0, 7).map(r => `${r.lane ? r.lane.id : r.type}:${r.label}`); };
+  t.rowLabels = () => { tl.buildRows(); return tl.rows.map(r => `${r.lane ? r.lane.id : r.type}:${r.label}`); };
   // The page point of frame f on the WINDOWS row of wrestler ci (dx, dy: pixels from there).
   t.pt = (ci, f, dx = 0, dy = 0) => {
     const r = tl.cv.getBoundingClientRect(), row = api.windows.rows().find(x => x.ci === ci);
@@ -127,8 +127,10 @@ try {
   await p.eval(`window.__editor.api.setProject(${JSON.stringify(proj)})`);
   await sleep(500);
   const labels = await p.eval('window.__t.rowLabels()');
+  // the NOTIFIES rows of the clip's tracks (since 2026-12-04 a throw also has the Cues_* tracks of its UWW states), then WINDOWS
+  const tracks = [...new Set(proj.notifies.map(n => n.track))].filter(t => t !== 'Windows').sort().map(t => 'notifies:' + t);
   ok('the WINDOWS rows follow the NOTIFIES rows, and the plain row of the track Windows is replaced',
-    same(labels.slice(0, 6), ['notifies:Events', 'notifies:Flow', 'notifies:Phases', 'windows:Wrestler A', 'windows:Wrestler B', 'char:WRESTLER A']), labels.join(', '));
+    same(labels.slice(0, tracks.length + 3), [...tracks, 'windows:Wrestler A', 'windows:Wrestler B', 'char:WRESTLER A']) && !labels.includes('notifies:Windows'), labels.slice(0, tracks.length + 3).join(', '));
   let s = await st(p);
   const lib = s.list.map(x => [x.kind, x.char, x.ci, x.name, x.f, x.dur]);
   ok('the windows of the clip are listed on the row of their wrestler', same(lib, fileWin.map(n => ['window', n.char, n.char === 'A' ? 0 : 1, n.name, n.f, n.dur])) && same(lib.map(x => x[4] + '-' + (x[4] + x[5])), ['0-20', '8-20']), JSON.stringify(lib));

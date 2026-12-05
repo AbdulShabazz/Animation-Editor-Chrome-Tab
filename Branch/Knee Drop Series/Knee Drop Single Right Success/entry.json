@@ -316,7 +316,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xv4scjg",
+     "id": "ntfmx9nwkcwq8",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -326,15 +326,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv4smjj",
+     "id": "ntfmx9nwkd3qb",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -344,19 +347,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "KneeDropSingle"
+      "technique": "KneeDropSingle",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeDropSingle"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv4srjl",
+     "id": "ntfmx9nwkd8qd",
      "name": "StanceSwitch",
      "type": "notify",
      "time": 0.133333,
@@ -366,15 +376,18 @@
      "sourceFrame": 8,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Stance switch"
+      "label": "Stance switch",
+      "properties": {
+       "Label": "Stance switch"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv4spjk",
+     "id": "ntfmx9nwkd6qc",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -384,19 +397,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "KneeDropSingle"
+      "technique": "KneeDropSingle",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeDropSingle"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv4sgjh",
+     "id": "ntfmx9nwkczq9",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.4,
@@ -406,15 +426,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 48,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv4sjji",
+     "id": "ntfmx9nwkd1qa",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -424,16 +447,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "KneeDropSingle",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xv4stjm",
+     "id": "ntfmx9nwkdbqe",
      "name": "LegCaptured",
      "type": "notify",
      "time": 0.5,
@@ -443,15 +469,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Leg captured"
+      "label": "Leg captured",
+      "properties": {
+       "Label": "Leg captured"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv4svjn",
+     "id": "ntfmx9nwkdeqf",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.1,
@@ -461,7 +490,7 @@
      "sourceFrame": 66,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Knee Drop Series",
       "entry": "Knee Drop Single Right Success",
@@ -470,7 +499,18 @@
       "winnerRole": "performer",
       "next": "Top / Down",
       "endsOn": "SINGLE",
-      "technique": "KneeDropSingle"
+      "technique": "KneeDropSingle",
+      "properties": {
+       "Series": "Knee Drop Series",
+       "Entry": "Knee Drop Single Right Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Top / Down",
+       "EndsOn": "SINGLE",
+       "Technique": "KneeDropSingle",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -495,10 +535,22 @@
     }
    },
    "validation": {
-    "mat": 4
+    "mat": 3
    },
    "retimed": false,
-   "sourceSeconds": 1.2
+   "sourceSeconds": 1.2,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noCutBack"
+    ],
+    "checks": {
+     "noCutBack": true
+    },
+    "why": "ends in a hold on the legs: not in Greco-Roman; no single-leg cut back (NCAA App. A 42)"
+   }
   },
   "Male": {
    "files": {
@@ -731,7 +783,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xv7uvlq",
+     "id": "ntfmx9nwo39l9",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -741,15 +793,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv7v2lt",
+     "id": "ntfmx9nwo3elc",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -759,19 +814,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "KneeDropSingle"
+      "technique": "KneeDropSingle",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeDropSingle"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv7valv",
+     "id": "ntfmx9nwo3jle",
      "name": "StanceSwitch",
      "type": "notify",
      "time": 0.133333,
@@ -781,15 +843,18 @@
      "sourceFrame": 8,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Stance switch"
+      "label": "Stance switch",
+      "properties": {
+       "Label": "Stance switch"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv7v7lu",
+     "id": "ntfmx9nwo3gld",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -799,19 +864,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "KneeDropSingle"
+      "technique": "KneeDropSingle",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeDropSingle"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xv7uxlr",
+     "id": "ntfmx9nwo3bla",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.4,
@@ -821,15 +893,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 48,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xv7uzls",
+     "id": "ntfmx9nwo3dlb",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -839,16 +914,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "KneeDropSingle",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xv7vdlw",
+     "id": "ntfmx9nwo3llf",
      "name": "LegCaptured",
      "type": "notify",
      "time": 0.5,
@@ -858,15 +936,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Leg captured"
+      "label": "Leg captured",
+      "properties": {
+       "Label": "Leg captured"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xv7vglx",
+     "id": "ntfmx9nwo3nlg",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.1,
@@ -876,7 +957,7 @@
      "sourceFrame": 66,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Knee Drop Series",
       "entry": "Knee Drop Single Right Success",
@@ -885,7 +966,18 @@
       "winnerRole": "performer",
       "next": "Top / Down",
       "endsOn": "SINGLE",
-      "technique": "KneeDropSingle"
+      "technique": "KneeDropSingle",
+      "properties": {
+       "Series": "Knee Drop Series",
+       "Entry": "Knee Drop Single Right Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Top / Down",
+       "EndsOn": "SINGLE",
+       "Technique": "KneeDropSingle",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -913,7 +1005,19 @@
     "mat": 3
    },
    "retimed": false,
-   "sourceSeconds": 1.2
+   "sourceSeconds": 1.2,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noCutBack"
+    ],
+    "checks": {
+     "noCutBack": true
+    },
+    "why": "ends in a hold on the legs: not in Greco-Roman; no single-leg cut back (NCAA App. A 42)"
+   }
   }
  }
 }

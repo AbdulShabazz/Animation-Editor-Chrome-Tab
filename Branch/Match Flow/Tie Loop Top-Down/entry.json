@@ -261,7 +261,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xuv6wt",
+     "id": "ntfmx9a9nt2o",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -271,20 +271,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 144,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "A",
       "role": "performer",
       "closes": "Window end",
       "next": "Top / Down",
-      "technique": "StalemateLoopTopDown"
+      "technique": "StalemateLoopTopDown",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "continuation",
+       "Closes": "Window end",
+       "Next": "Top / Down",
+       "Technique": "StalemateLoopTopDown"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xuv6zu",
+     "id": "ntfmx9a9nt6p",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0,
@@ -294,20 +301,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 144,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Window end",
       "next": "Top / Down",
-      "technique": "StalemateLoopTopDown"
+      "technique": "StalemateLoopTopDown",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "continuation",
+       "Closes": "Window end",
+       "Next": "Top / Down",
+       "Technique": "StalemateLoopTopDown"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xuv71v",
+     "id": "ntfmx9a9nt9q",
      "name": "LoopStart",
      "type": "notify",
      "time": 0,
@@ -317,15 +331,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "LoopStart"
+      "label": "LoopStart",
+      "properties": {
+       "Label": "LoopStart"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuv73w",
+     "id": "ntfmx9a9ntbr",
      "name": "HandFight",
      "type": "notify",
      "time": 0.533333,
@@ -335,15 +352,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hand fight"
+      "label": "Hand fight",
+      "properties": {
+       "Label": "Hand fight"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuv75x",
+     "id": "ntfmx9a9ntes",
      "name": "Feint",
      "type": "notify",
      "time": 1.2,
@@ -353,15 +373,18 @@
      "sourceFrame": 72,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Feint"
+      "label": "Feint",
+      "properties": {
+       "Label": "Feint"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuv77y",
+     "id": "ntfmx9a9ntgt",
      "name": "Reset",
      "type": "notify",
      "time": 1.566667,
@@ -371,15 +394,18 @@
      "sourceFrame": 94,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Reset"
+      "label": "Reset",
+      "properties": {
+       "Label": "Reset"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuv79z",
+     "id": "ntfmx9a9ntju",
      "name": "Outcome_Done",
      "type": "notify",
      "time": 2.4,
@@ -389,7 +415,7 @@
      "sourceFrame": 144,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Match Flow",
       "entry": "Tie Loop Top-Down",
@@ -398,7 +424,18 @@
       "winnerRole": "none",
       "next": "Top / Down",
       "endsOn": "TOP",
-      "technique": "StalemateLoopTopDown"
+      "technique": "StalemateLoopTopDown",
+      "properties": {
+       "Series": "Match Flow",
+       "Entry": "Tie Loop Top-Down",
+       "Result": "Done",
+       "Winner": "none",
+       "WinnerRole": "none",
+       "Next": "Top / Down",
+       "EndsOn": "TOP",
+       "Technique": "StalemateLoopTopDown",
+       "NotifyName": "Outcome_Done"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -427,7 +464,15 @@
     "mat": 3
    },
    "retimed": false,
-   "sourceSeconds": 2.5
+   "sourceSeconds": 2.5,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
   },
   "Male": {
    "files": {
@@ -612,7 +657,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xuvyg1p",
+     "id": "ntfmx9a9on71p",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -622,20 +667,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 144,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "A",
       "role": "performer",
       "closes": "Window end",
       "next": "Top / Down",
-      "technique": "StalemateLoopTopDown"
+      "technique": "StalemateLoopTopDown",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "continuation",
+       "Closes": "Window end",
+       "Next": "Top / Down",
+       "Technique": "StalemateLoopTopDown"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xuvyj1q",
+     "id": "ntfmx9a9onb1q",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0,
@@ -645,20 +697,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 144,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Window end",
       "next": "Top / Down",
-      "technique": "StalemateLoopTopDown"
+      "technique": "StalemateLoopTopDown",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "continuation",
+       "Closes": "Window end",
+       "Next": "Top / Down",
+       "Technique": "StalemateLoopTopDown"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xuvym1r",
+     "id": "ntfmx9a9onf1r",
      "name": "LoopStart",
      "type": "notify",
      "time": 0,
@@ -668,15 +727,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "LoopStart"
+      "label": "LoopStart",
+      "properties": {
+       "Label": "LoopStart"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuvyo1s",
+     "id": "ntfmx9a9oni1s",
      "name": "HandFight",
      "type": "notify",
      "time": 0.533333,
@@ -686,15 +748,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hand fight"
+      "label": "Hand fight",
+      "properties": {
+       "Label": "Hand fight"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuvyr1t",
+     "id": "ntfmx9a9onk1t",
      "name": "Feint",
      "type": "notify",
      "time": 1.2,
@@ -704,15 +769,18 @@
      "sourceFrame": 72,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Feint"
+      "label": "Feint",
+      "properties": {
+       "Label": "Feint"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuvyt1u",
+     "id": "ntfmx9a9onp1u",
      "name": "Reset",
      "type": "notify",
      "time": 1.566667,
@@ -722,15 +790,18 @@
      "sourceFrame": 94,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Reset"
+      "label": "Reset",
+      "properties": {
+       "Label": "Reset"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuvyw1v",
+     "id": "ntfmx9a9onu1v",
      "name": "Outcome_Done",
      "type": "notify",
      "time": 2.4,
@@ -740,7 +811,7 @@
      "sourceFrame": 144,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Match Flow",
       "entry": "Tie Loop Top-Down",
@@ -749,7 +820,18 @@
       "winnerRole": "none",
       "next": "Top / Down",
       "endsOn": "TOP",
-      "technique": "StalemateLoopTopDown"
+      "technique": "StalemateLoopTopDown",
+      "properties": {
+       "Series": "Match Flow",
+       "Entry": "Tie Loop Top-Down",
+       "Result": "Done",
+       "Winner": "none",
+       "WinnerRole": "none",
+       "Next": "Top / Down",
+       "EndsOn": "TOP",
+       "Technique": "StalemateLoopTopDown",
+       "NotifyName": "Outcome_Done"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -778,7 +860,15 @@
     "mat": 3
    },
    "retimed": false,
-   "sourceSeconds": 2.5
+   "sourceSeconds": 2.5,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
   }
  }
 }

@@ -52,7 +52,7 @@
    "name": "Shoulders_Down",
    "type": "state",
    "time": 0,
-   "duration": 0.016667,
+   "duration": 0.05,
    "track": "Count"
   },
   {
@@ -345,7 +345,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw6gu39c",
+     "id": "ntfmx9nxgy93jb",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -355,15 +355,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw6h039f",
+     "id": "ntfmx9nxgyg3je",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -373,19 +376,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "EscapeNearCradlePin"
+      "technique": "EscapeNearCradlePin",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "EscapeNearCradlePin"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw6i339h",
+     "id": "ntfmx9nxgzh3jg",
      "name": "NearFall_Criteria",
      "type": "state",
      "time": 0,
@@ -395,35 +405,45 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 65,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "criteria",
-      "bottom": "A"
+      "bottom": "A",
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "A",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#f0a030"
     },
     {
-     "id": "ntfmx7xw6i639i",
+     "id": "ntfmx9nxgzk3jh",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0,
-     "duration": 0.016667,
+     "duration": 0.05,
      "frame": 0,
-     "durationFrames": 1,
+     "durationFrames": 3,
      "sourceFrame": 0,
-     "sourceDurationFrames": 1,
+     "sourceDurationFrames": 3,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "A"
+      "bottom": "A",
+      "properties": {
+       "Count": "down",
+       "Bottom": "A",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xw6h239g",
+     "id": "ntfmx9nxgyi3jf",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.3,
@@ -433,19 +453,26 @@
      "sourceFrame": 18,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "EscapeNearCradlePin"
+      "technique": "EscapeNearCradlePin",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "EscapeNearCradlePin"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw6gw39d",
+     "id": "ntfmx9nxgyc3jc",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.733333,
@@ -455,15 +482,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 116,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw6gy39e",
+     "id": "ntfmx9nxgye3jd",
      "name": "Branch",
      "type": "notify",
      "time": 0.733333,
@@ -473,16 +503,19 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "EscapeNearCradlePin",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw6i939j",
+     "id": "ntfmx9nxgzm3ji",
      "name": "Break",
      "type": "notify",
      "time": 0.866667,
@@ -492,15 +525,18 @@
      "sourceFrame": 52,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Break"
+      "label": "Break",
+      "properties": {
+       "Label": "Break"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw6ib39k",
+     "id": "ntfmx9nxgzp3jj",
      "name": "HipsTurned",
      "type": "notify",
      "time": 1.2,
@@ -510,15 +546,18 @@
      "sourceFrame": 72,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hips turned"
+      "label": "Hips turned",
+      "properties": {
+       "Label": "Hips turned"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw6id39l",
+     "id": "ntfmx9nxgzr3jk",
      "name": "Base",
      "type": "notify",
      "time": 1.8,
@@ -528,15 +567,18 @@
      "sourceFrame": 108,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Base"
+      "label": "Base",
+      "properties": {
+       "Label": "Base"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw6ie39m",
+     "id": "ntfmx9nxgzu3jl",
      "name": "Escape",
      "type": "notify",
      "time": 2.033333,
@@ -546,15 +588,18 @@
      "sourceFrame": 122,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Escape"
+      "label": "Escape",
+      "properties": {
+       "Label": "Escape"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw6ig39n",
+     "id": "ntfmx9nxgzw3jm",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.566667,
@@ -564,7 +609,7 @@
      "sourceFrame": 154,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Mirror images",
       "entry": "Escape from the near-cradle pin (mirror image) Success",
@@ -573,7 +618,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "TOP (A bottom)",
-      "technique": "EscapeNearCradlePin"
+      "technique": "EscapeNearCradlePin",
+      "properties": {
+       "Series": "Mirror images",
+       "Entry": "Escape from the near-cradle pin (mirror image) Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "EscapeNearCradlePin",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -599,10 +655,100 @@
    },
    "validation": {
     "intersect": 5,
-    "mat": 7
+    "mat": 8
    },
    "retimed": false,
-   "sourceSeconds": 2.6667
+   "sourceSeconds": 2.6667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   },
+   "response": {
+    "class": "escape",
+    "also": [
+     "bridge",
+     "turnout"
+    ],
+    "route": "bridge, hand on the lock, scoot away, kick the trapped leg straight, turn away over the far shoulder",
+    "posture": "BackExposed",
+    "supports": [
+     "FootL",
+     "Head",
+     "Shoulders"
+    ],
+    "free": [
+     "ArmR",
+     "LegR",
+     "HipL",
+     "HipR",
+     "ShoulderR"
+    ],
+    "side": "Out",
+    "opponentSide": "L",
+    "hold": {
+     "compatible": [
+      "Cradle"
+     ],
+     "requires": [],
+     "clears": [
+      "Cradle"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "CRADLE_PIN (A held)",
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "upperarm_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "neck",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "calf_r",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "TOP (A bottom)",
+     "posture": "Base",
+     "onTop": "B",
+     "holdCleared": true,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   },
   "Male": {
    "files": {
@@ -836,7 +982,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xwgsx340",
+     "id": "ntfmx9nxrj03a0",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -846,15 +992,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xwgt3343",
+     "id": "ntfmx9nxrj73a3",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -864,19 +1013,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "EscapeNearCradlePin"
+      "technique": "EscapeNearCradlePin",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "EscapeNearCradlePin"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xwgu0345",
+     "id": "ntfmx9nxrk33a5",
      "name": "NearFall_Criteria",
      "type": "state",
      "time": 0,
@@ -886,35 +1042,45 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 65,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "criteria",
-      "bottom": "A"
+      "bottom": "A",
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "A",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#f0a030"
     },
     {
-     "id": "ntfmx7xwgu2346",
+     "id": "ntfmx9nxrk63a6",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0,
-     "duration": 0.016667,
+     "duration": 0.05,
      "frame": 0,
-     "durationFrames": 1,
+     "durationFrames": 3,
      "sourceFrame": 0,
-     "sourceDurationFrames": 1,
+     "sourceDurationFrames": 3,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "A"
+      "bottom": "A",
+      "properties": {
+       "Count": "down",
+       "Bottom": "A",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xwgt5344",
+     "id": "ntfmx9nxrj93a4",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.3,
@@ -924,19 +1090,26 @@
      "sourceFrame": 18,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "EscapeNearCradlePin"
+      "technique": "EscapeNearCradlePin",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "EscapeNearCradlePin"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xwgsz341",
+     "id": "ntfmx9nxrj33a1",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.733333,
@@ -946,15 +1119,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 116,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xwgt1342",
+     "id": "ntfmx9nxrj53a2",
      "name": "Branch",
      "type": "notify",
      "time": 0.733333,
@@ -964,16 +1140,19 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "EscapeNearCradlePin",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xwgu5347",
+     "id": "ntfmx9nxrk83a7",
      "name": "Break",
      "type": "notify",
      "time": 0.866667,
@@ -983,15 +1162,18 @@
      "sourceFrame": 52,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Break"
+      "label": "Break",
+      "properties": {
+       "Label": "Break"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwgu6348",
+     "id": "ntfmx9nxrka3a8",
      "name": "HipsTurned",
      "type": "notify",
      "time": 1.2,
@@ -1001,15 +1183,18 @@
      "sourceFrame": 72,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hips turned"
+      "label": "Hips turned",
+      "properties": {
+       "Label": "Hips turned"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwgu8349",
+     "id": "ntfmx9nxrkc3a9",
      "name": "Base",
      "type": "notify",
      "time": 1.8,
@@ -1019,15 +1204,18 @@
      "sourceFrame": 108,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Base"
+      "label": "Base",
+      "properties": {
+       "Label": "Base"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwgua34a",
+     "id": "ntfmx9nxrke3aa",
      "name": "Escape",
      "type": "notify",
      "time": 2.033333,
@@ -1037,15 +1225,18 @@
      "sourceFrame": 122,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Escape"
+      "label": "Escape",
+      "properties": {
+       "Label": "Escape"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwgud34b",
+     "id": "ntfmx9nxrkg3ab",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.566667,
@@ -1055,7 +1246,7 @@
      "sourceFrame": 154,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Mirror images",
       "entry": "Escape from the near-cradle pin (mirror image) Success",
@@ -1064,7 +1255,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "TOP (A bottom)",
-      "technique": "EscapeNearCradlePin"
+      "technique": "EscapeNearCradlePin",
+      "properties": {
+       "Series": "Mirror images",
+       "Entry": "Escape from the near-cradle pin (mirror image) Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "EscapeNearCradlePin",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1093,7 +1295,97 @@
     "mat": 7
    },
    "retimed": false,
-   "sourceSeconds": 2.6667
+   "sourceSeconds": 2.6667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   },
+   "response": {
+    "class": "escape",
+    "also": [
+     "bridge",
+     "turnout"
+    ],
+    "route": "bridge, hand on the lock, scoot away, kick the trapped leg straight, turn away over the far shoulder",
+    "posture": "BackExposed",
+    "supports": [
+     "FootL",
+     "Head",
+     "Shoulders"
+    ],
+    "free": [
+     "ArmR",
+     "LegR",
+     "HipL",
+     "HipR",
+     "ShoulderR"
+    ],
+    "side": "Out",
+    "opponentSide": "L",
+    "hold": {
+     "compatible": [
+      "Cradle"
+     ],
+     "requires": [],
+     "clears": [
+      "Cradle"
+     ],
+     "blockedBy": []
+    },
+    "start": {
+     "position": "CRADLE_PIN (A held)",
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "upperarm_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "neck",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "calf_r",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "TOP (A bottom)",
+     "posture": "Base",
+     "onTop": "B",
+     "holdCleared": true,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   }
  }
 }

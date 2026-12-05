@@ -20,6 +20,7 @@ import { PA, PB, BRIDGE_B } from '../../tools/poses_base.mjs';
 import { B_T60, B_T90, B_T135 } from '../pins/poses.mjs';
 import { LR_A, LR_B } from '../br_legs/poses.mjs';
 import { V, M, mix, step, KA_FL, PA_FL, PA_FR, W_FL, W_FR, sideA, halfA, overA, HIP, T25 } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const BAR = O('lowerarm_l', [0, -2, 3], { name: 'Left arm barring the near elbow' });
 const ELBOW = O('lowerarm_l', [3, 4, 1], { name: 'Left hand outside the near elbow' });
@@ -55,7 +56,7 @@ const A_SLIP = V(A0, { at: [11, 6, 44], yaw: -3, pitch: 76, head: -34, hL: UPPER
 const B_PUSH = V(LR_B, { at: [23, 0, 21], pitch: 84, spine: -14, head: -30, hyaw: 0, whL: [76, 25, 8], whR: [76, -26, 8] });
 const A_SINK = V(LR_A, { at: [11, 2, 37], pitch: 86, head: -34, hyaw: -10, hL: wristL, hR: wristR, wfL: [-45, 39, 23], wfR: [-45, -39, 23] });
 
-export default move({
+export default liftToes(move({
   id: 'LegsInBarArm', name: 'Legs-in bar arm', side: 'R', from: 'LEGS_RIDE', to: 'NEARFALL', failTo: 'LEGS_RIDE', actor: 'A',
   share: { frame: 24, mode: 'avg', ease: 'inout' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -109,4 +110,4 @@ export default move({
     [66, LR_A, LR_B, { ease: 'out' }],
   ],
   marks: { success: [[26, 'Lift'], [35, 'Legs out'], [50, 'Exposure'], [60, 'Mat']], defense: [[26, 'Elbow clamped'], [31, 'Post'], [36, 'Break'], [44, 'Control']] },
-});
+}));

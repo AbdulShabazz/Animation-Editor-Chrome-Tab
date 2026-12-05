@@ -8,6 +8,7 @@ import { move, O } from '../../tools/dsl.mjs';
 import { NA, NB } from '../../tools/poses_base.mjs';
 import { SGX_A, SGX_B, G } from './poses.mjs';
 import { nearGrip } from '../legs/poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const AFL = [-12, 12, 14], AFR = [-68, -26, 14];        // A's feet at the start: left leg captured, right leg back
 const BFL = [14, -14, 14], BFR = [74, 20, 12];          // B's feet at the start: left foot up, right knee down
@@ -16,7 +17,7 @@ const HEAD = O('head', [3, 0, 9], { name: 'Hand on the head' });
 const BACK_R = SGX_A.hR, BACK_L = SGX_A.hL, KNEE_L = SGX_B.hL, KNEE_R = SGX_B.hR;
 const EW = [-0.4, 0.9, 0.1];                             // whizzer elbow: out and back, over the arm
 
-export default move({
+export default liftToes(move({
   id: 'ArmWhizzer', name: 'Arm whizzer', side: 'L', from: 'SINGLE (A held)', to: 'NEUTRAL', failTo: 'SINGLE (A held)', actor: 'A',
   setup: [
     [0, SGX_A, SGX_B],
@@ -54,4 +55,4 @@ export default move({
     [35, SGX_A, SGX_B, { ease: 'out' }],
   ],
   marks: { success: [[17, 'Leg kicked free'], [18, 'Head down']], defense: [[16, 'Limp arm'], [18, 'Whizzer lost']] },
-});
+}));

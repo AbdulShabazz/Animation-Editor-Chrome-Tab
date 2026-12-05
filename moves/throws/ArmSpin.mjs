@@ -12,6 +12,8 @@ const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.of
 import { state } from '../../tools/poses_base.mjs';
 import { TA, TB, PA, PB, air, mat, grip, LAND_B } from './poses.mjs';
 import { nearGrip } from '../legs/poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { tieStartB } from '../_start.mjs';   // the start: B's hand on A's elbow lets go from rest (2026-12-04)
 
 const FOREARM = TA.hL;
 const WRIST = O('hand_r', [0, 0, 2], { name: 'Left hand on the wrist' });
@@ -40,10 +42,10 @@ const bF21 = { base: [40, 10], yaw: 186, pel: [0, 0, 58], pitch: 58, spine: 18, 
 
 const aFeet12 = { fL: [14, -6, 14, 180], fR: [18, 26, 14, 165] };
 
-export default move({
+export default liftToes(move({
   id: 'ArmSpin', name: 'Arm spin', side: 'R', from: 'TIE', to: 'NEARFALL', failTo: 'TOP (A bottom)', actor: 'A',
   share: { frame: 14, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
-  setup: [
+  setup: tieStartB([
     [0, TA, TB],
     // A lets go of the neck and takes the collar-tie arm in both hands: right on the wrist, left under the elbow
     [4, D(TA, { ...a4, hL: FOREARM, hR: O('hand_r', [0, 0, -2], { name: 'Right hand on the wrist', blendOut: 1 }), fL: [15, 20, 14], fR: [-27, -18, 14] }), null, { ease: 'out' }],
@@ -55,7 +57,7 @@ export default move({
     // boundary: back to B, level dropped, the arm is over the right shoulder; B's hips are still behind him
     [12, mat({ ...a12, hL: WRIST, hR: arm(b12, { blendIn: 1 }) }, aFeet12),
          mat({ ...b12, hL: grip(a12, 0, 'spine_02', [-13, 8, 0], { name: 'Left hand on the back' }), hR: grip(a12, 0, 'spine_03', [13, -4, -2], { name: 'Right arm pulled over the shoulder' }), eR: [1, 0, 0.8] }, { fL: [40, 2, 14], fR: [78, 40, 14] }), { easeA: 'in' }],
-  ],
+  ]),
   success: [
     // A bows and pulls the arm down across his chest; B comes onto the shoulder and his feet leave the mat
     [16, mat({ ...a16, hL: WRIST, hR: arm(b16) }, { fL: [36, 8, 14, 215], fR: [14, 28, 14, 200] }),
@@ -85,4 +87,4 @@ export default move({
     [37, OB2, OA2, { ease: 'out' }],
   ],
   marks: { success: [[16, 'Loaded'], [25, 'Impact']], defense: [[16, 'Hips back'], [21, 'Hands and knees']] },
-});
+}));

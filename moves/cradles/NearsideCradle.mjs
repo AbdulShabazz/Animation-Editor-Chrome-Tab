@@ -6,6 +6,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { PW, DW, jointOf, onAt, mid, plus, CRADLE_HOLD_A, CRADLE_HOLD_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // A's feet in pair space: the ride, and the square stance A drives from (the same feet as in the hold)
 const RIDE_R = [-42, 25, 11], SQ_L = [11, 118, 12], SQ_R = [-15, 72, 12];
@@ -30,7 +31,7 @@ const B26 = PW({ base: [20, -4], yaw: -22, pel: [0, 0, 30], pitch: 88, twist: 88
   { hL: [50, 14, 30], hR: [70, 24, 9], fL: [20, 24, 40], fR: [14, 22, 10] });
 const B31 = D(CRADLE_HOLD_B, { base: [18, -4], yaw: -4, pel: [0, 0, 26], pitch: 106, twist: 142, spine: 60, head: 26, hL: [58, -36, 12], hR: [62, 44, 10], fR: [-58, 30, 34], kR: [0, 0.4, 1] });
 
-export default move({
+export default liftToes(move({
   id: 'NearsideCradle', name: 'Near-side cradle', side: 'R', from: 'TOP', to: 'CRADLE', failTo: 'TOP', actor: 'A',
   share: { frame: 13, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -70,4 +71,4 @@ export default move({
     [34, OA, OB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[20, 'Lock'], [31, 'Back']], defense: [[15, 'Leg kicked free']] },
-});
+}));

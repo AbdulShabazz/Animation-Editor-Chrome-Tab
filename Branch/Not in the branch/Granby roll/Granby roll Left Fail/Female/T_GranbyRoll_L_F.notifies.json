@@ -28,12 +28,17 @@
  "tracks": [
   "Phases",
   "Windows",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Count",
   "Flow",
+  "Cues_Landing",
   "Events"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvw7g2j2",
+   "id": "ntfmx9nx8dy2ui",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +48,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 24,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvw7l2j5",
+   "id": "ntfmx9nx8e32ul",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +69,89 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 24,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "GranbyRoll"
+    "technique": "GranbyRoll",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "GranbyRoll"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvw7n2j6",
+   "id": "ntfmx9nx8ej2uo",
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.15,
+   "duration": 0.166667,
+   "frame": 9,
+   "durationFrames": 10,
+   "sourceFrame": 9,
+   "sourceDurationFrames": 10,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.ParTerre",
+    "properties": {
+     "TagName": "Throw.Start.ParTerre"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx8ek2up",
+   "name": "Throw.Lift.Partial",
+   "type": "state",
+   "time": 0.15,
+   "duration": 0.166667,
+   "frame": 9,
+   "durationFrames": 10,
+   "sourceFrame": 9,
+   "sourceDurationFrames": 10,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.Partial",
+    "properties": {
+     "TagName": "Throw.Lift.Partial"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx8em2uq",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.15,
+   "duration": 0.166667,
+   "frame": 9,
+   "durationFrames": 10,
+   "sourceFrame": 9,
+   "sourceDurationFrames": 10,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx8e52um",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -83,19 +161,50 @@
    "sourceFrame": 10,
    "sourceDurationFrames": 14,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "GranbyRoll"
+    "technique": "GranbyRoll",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "GranbyRoll"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvw7i2j3",
+   "id": "ntfmx9nx8eg2un",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 0.366667,
+   "duration": 0.366667,
+   "frame": 22,
+   "durationFrames": 22,
+   "sourceFrame": 22,
+   "sourceDurationFrames": 22,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "A",
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "A",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9nx8e02uj",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.4,
@@ -105,15 +214,18 @@
    "sourceFrame": 24,
    "sourceDurationFrames": 48,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvw7k2j4",
+   "id": "ntfmx9nx8e22uk",
    "name": "Branch",
    "type": "notify",
    "time": 0.4,
@@ -123,16 +235,40 @@
    "sourceFrame": 24,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "GranbyRoll",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvw7p2j7",
+   "id": "ntfmx9nx8eo2ur",
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 0.483333,
+   "duration": 0.183333,
+   "frame": 29,
+   "durationFrames": 11,
+   "sourceFrame": 29,
+   "sourceDurationFrames": 11,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Danger",
+    "properties": {
+     "TagName": "Landing.Danger"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx8eq2us",
    "name": "RollStalled",
    "type": "notify",
    "time": 0.566667,
@@ -142,15 +278,18 @@
    "sourceFrame": 34,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Roll stalled"
+    "label": "Roll stalled",
+    "properties": {
+     "Label": "Roll stalled"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvw7r2j8",
+   "id": "ntfmx9nx8es2ut",
    "name": "Flattened",
    "type": "notify",
    "time": 1,
@@ -160,15 +299,18 @@
    "sourceFrame": 60,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Flattened"
+    "label": "Flattened",
+    "properties": {
+     "Label": "Flattened"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvw7s2j9",
+   "id": "ntfmx9nx8eu2uu",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.1,
@@ -178,7 +320,7 @@
    "sourceFrame": 66,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Not in the branch",
     "entry": "Granby roll Left Fail",
@@ -187,7 +329,18 @@
     "winnerRole": "opponent",
     "next": "",
     "endsOn": "BROKEN (A bottom)",
-    "technique": "GranbyRoll"
+    "technique": "GranbyRoll",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Granby roll Left Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "BROKEN (A bottom)",
+     "Technique": "GranbyRoll",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

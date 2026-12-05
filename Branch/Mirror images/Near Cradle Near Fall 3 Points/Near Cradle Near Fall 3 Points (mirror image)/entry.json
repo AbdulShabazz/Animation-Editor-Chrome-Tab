@@ -52,7 +52,7 @@
    "name": "Shoulders_Down",
    "type": "state",
    "time": 0,
-   "duration": 0.016667,
+   "duration": 0.05,
    "track": "Count"
   },
   {
@@ -216,22 +216,6 @@
      "holdsOrientation": false
     },
     {
-     "name": "Right hand framing on the head",
-     "curveName": "hand_r_Right_hand_framing_on_the_head",
-     "type": "grip",
-     "character": "B",
-     "effector": "hand_r",
-     "targetCharacter": "A",
-     "targetBone": "head",
-     "startFrame": 6,
-     "endFrame": 12,
-     "startTime": 0.1,
-     "endTime": 0.2,
-     "easeInFrames": 4,
-     "easeOutFrames": 4,
-     "holdsOrientation": false
-    },
-    {
      "name": "Left hand driving the shoulder up and away",
      "curveName": "hand_l_Left_hand_driving_the_shoulder_up_and_away",
      "type": "grip",
@@ -245,6 +229,22 @@
      "endTime": 0.3333,
      "easeInFrames": 4,
      "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand framing on the head",
+     "curveName": "hand_r_Right_hand_framing_on_the_head",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "head",
+     "startFrame": 12,
+     "endFrame": 14,
+     "startTime": 0.2,
+     "endTime": 0.2333,
+     "easeInFrames": 4,
+     "easeOutFrames": 2,
      "holdsOrientation": false
     },
     {
@@ -362,7 +362,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw78b38s",
+     "id": "ntfmx9nxhny3lm",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -372,20 +372,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "A",
       "role": "performer",
       "closes": "Settle",
       "next": "",
-      "technique": "NearCradleNearFall3"
+      "technique": "NearCradleNearFall3",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "continuation",
+       "Closes": "Settle",
+       "Next": "",
+       "Technique": "NearCradleNearFall3"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw78e38t",
+     "id": "ntfmx9nxhnz3ln",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0,
@@ -395,20 +402,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Settle",
       "next": "",
-      "technique": "NearCradleNearFall3"
+      "technique": "NearCradleNearFall3",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "continuation",
+       "Closes": "Settle",
+       "Next": "",
+       "Technique": "NearCradleNearFall3"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw78t38u",
+     "id": "ntfmx9nxhob3lo",
      "name": "NearFall_Criteria",
      "type": "state",
      "time": 0,
@@ -418,35 +432,45 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 60,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "criteria",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#f0a030"
     },
     {
-     "id": "ntfmx7xw78w38v",
+     "id": "ntfmx9nxhoe3lp",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0,
-     "duration": 0.016667,
+     "duration": 0.05,
      "frame": 0,
-     "durationFrames": 1,
+     "durationFrames": 3,
      "sourceFrame": 0,
-     "sourceDurationFrames": 1,
+     "sourceDurationFrames": 3,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "down",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xw79138x",
+     "id": "ntfmx9nxhoi3lr",
      "name": "Frame",
      "type": "notify",
      "time": 0.1,
@@ -456,15 +480,18 @@
      "sourceFrame": 6,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Frame"
+      "label": "Frame",
+      "properties": {
+       "Label": "Frame"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw79438y",
+     "id": "ntfmx9nxhok3ls",
      "name": "Shrimp",
      "type": "notify",
      "time": 0.2,
@@ -474,15 +501,18 @@
      "sourceFrame": 12,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Shrimp"
+      "label": "Shrimp",
+      "properties": {
+       "Label": "Shrimp"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw79738z",
+     "id": "ntfmx9nxhon3lt",
      "name": "Regrip",
      "type": "notify",
      "time": 0.366667,
@@ -492,15 +522,18 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Regrip"
+      "label": "Regrip",
+      "properties": {
+       "Label": "Regrip"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw78z38w",
+     "id": "ntfmx9nxhog3lq",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0.5,
@@ -510,16 +543,21 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 30,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "down",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xw799390",
+     "id": "ntfmx9nxhop3lu",
      "name": "Settle",
      "type": "notify",
      "time": 0.5,
@@ -529,15 +567,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Settle"
+      "label": "Settle",
+      "properties": {
+       "Label": "Settle"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw79c391",
+     "id": "ntfmx9nxhor3lv",
      "name": "Outcome_Done",
      "type": "notify",
      "time": 0.9,
@@ -547,7 +588,7 @@
      "sourceFrame": 54,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Mirror images",
       "entry": "Near Cradle Near Fall 3 Points (mirror image)",
@@ -556,7 +597,18 @@
       "winnerRole": "none",
       "next": "",
       "endsOn": "CRADLE_PIN",
-      "technique": "NearCradleNearFall3"
+      "technique": "NearCradleNearFall3",
+      "properties": {
+       "Series": "Mirror images",
+       "Entry": "Near Cradle Near Fall 3 Points (mirror image)",
+       "Result": "Done",
+       "Winner": "none",
+       "WinnerRole": "none",
+       "Next": "",
+       "EndsOn": "CRADLE_PIN",
+       "Technique": "NearCradleNearFall3",
+       "NotifyName": "Outcome_Done"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -585,7 +637,15 @@
     "mat": 2
    },
    "retimed": false,
-   "sourceSeconds": 1
+   "sourceSeconds": 1,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   }
   },
   "Male": {
    "files": {
@@ -704,22 +764,6 @@
      "holdsOrientation": false
     },
     {
-     "name": "Right hand framing on the head",
-     "curveName": "hand_r_Right_hand_framing_on_the_head",
-     "type": "grip",
-     "character": "B",
-     "effector": "hand_r",
-     "targetCharacter": "A",
-     "targetBone": "head",
-     "startFrame": 6,
-     "endFrame": 12,
-     "startTime": 0.1,
-     "endTime": 0.2,
-     "easeInFrames": 4,
-     "easeOutFrames": 4,
-     "holdsOrientation": false
-    },
-    {
      "name": "Left hand driving the shoulder up and away",
      "curveName": "hand_l_Left_hand_driving_the_shoulder_up_and_away",
      "type": "grip",
@@ -733,6 +777,22 @@
      "endTime": 0.3333,
      "easeInFrames": 4,
      "easeOutFrames": 8,
+     "holdsOrientation": false
+    },
+    {
+     "name": "Right hand framing on the head",
+     "curveName": "hand_r_Right_hand_framing_on_the_head",
+     "type": "grip",
+     "character": "B",
+     "effector": "hand_r",
+     "targetCharacter": "A",
+     "targetBone": "head",
+     "startFrame": 12,
+     "endFrame": 14,
+     "startTime": 0.2,
+     "endTime": 0.2333,
+     "easeInFrames": 4,
+     "easeOutFrames": 2,
      "holdsOrientation": false
     },
     {
@@ -850,7 +910,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xwhi735q",
+     "id": "ntfmx9nxs763ak",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -860,20 +920,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "A",
       "role": "performer",
       "closes": "Settle",
       "next": "",
-      "technique": "NearCradleNearFall3"
+      "technique": "NearCradleNearFall3",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "continuation",
+       "Closes": "Settle",
+       "Next": "",
+       "Technique": "NearCradleNearFall3"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xwhi935r",
+     "id": "ntfmx9nxs793al",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0,
@@ -883,20 +950,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Settle",
       "next": "",
-      "technique": "NearCradleNearFall3"
+      "technique": "NearCradleNearFall3",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "continuation",
+       "Closes": "Settle",
+       "Next": "",
+       "Technique": "NearCradleNearFall3"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xwhin35s",
+     "id": "ntfmx9nxs7q3am",
      "name": "NearFall_Criteria",
      "type": "state",
      "time": 0,
@@ -906,35 +980,45 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 60,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "criteria",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#f0a030"
     },
     {
-     "id": "ntfmx7xwhiq35t",
+     "id": "ntfmx9nxs7t3an",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0,
-     "duration": 0.016667,
+     "duration": 0.05,
      "frame": 0,
-     "durationFrames": 1,
+     "durationFrames": 3,
      "sourceFrame": 0,
-     "sourceDurationFrames": 1,
+     "sourceDurationFrames": 3,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "down",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xwhiu35v",
+     "id": "ntfmx9nxs7x3ap",
      "name": "Frame",
      "type": "notify",
      "time": 0.1,
@@ -944,15 +1028,18 @@
      "sourceFrame": 6,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Frame"
+      "label": "Frame",
+      "properties": {
+       "Label": "Frame"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwhiw35w",
+     "id": "ntfmx9nxs7y3aq",
      "name": "Shrimp",
      "type": "notify",
      "time": 0.2,
@@ -962,15 +1049,18 @@
      "sourceFrame": 12,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Shrimp"
+      "label": "Shrimp",
+      "properties": {
+       "Label": "Shrimp"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwhiy35x",
+     "id": "ntfmx9nxs803ar",
      "name": "Regrip",
      "type": "notify",
      "time": 0.366667,
@@ -980,15 +1070,18 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Regrip"
+      "label": "Regrip",
+      "properties": {
+       "Label": "Regrip"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwhis35u",
+     "id": "ntfmx9nxs7v3ao",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0.5,
@@ -998,16 +1091,21 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 30,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "down",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx7xwhj035y",
+     "id": "ntfmx9nxs823as",
      "name": "Settle",
      "type": "notify",
      "time": 0.5,
@@ -1017,15 +1115,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Settle"
+      "label": "Settle",
+      "properties": {
+       "Label": "Settle"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwhj135z",
+     "id": "ntfmx9nxs843at",
      "name": "Outcome_Done",
      "type": "notify",
      "time": 0.9,
@@ -1035,7 +1136,7 @@
      "sourceFrame": 54,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Mirror images",
       "entry": "Near Cradle Near Fall 3 Points (mirror image)",
@@ -1044,7 +1145,18 @@
       "winnerRole": "none",
       "next": "",
       "endsOn": "CRADLE_PIN",
-      "technique": "NearCradleNearFall3"
+      "technique": "NearCradleNearFall3",
+      "properties": {
+       "Series": "Mirror images",
+       "Entry": "Near Cradle Near Fall 3 Points (mirror image)",
+       "Result": "Done",
+       "Winner": "none",
+       "WinnerRole": "none",
+       "Next": "",
+       "EndsOn": "CRADLE_PIN",
+       "Technique": "NearCradleNearFall3",
+       "NotifyName": "Outcome_Done"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1073,7 +1185,15 @@
     "mat": 2
    },
    "retimed": false,
-   "sourceSeconds": 1
+   "sourceSeconds": 1,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "starts from a position that a leg attack or a hold on the legs reaches: not in Greco-Roman"
+   }
   }
  }
 }

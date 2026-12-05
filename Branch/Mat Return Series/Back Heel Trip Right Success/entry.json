@@ -42,6 +42,27 @@
    "track": "Windows"
   },
   {
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0,
+   "duration": 0.716667,
+   "track": "Cues_ThrowStart"
+  },
+  {
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0,
+   "duration": 0.716667,
+   "track": "Cues_ThrowLift"
+  },
+  {
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0,
+   "duration": 0.716667,
+   "track": "Cues_ThrowAmplitude"
+  },
+  {
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.166667,
@@ -77,6 +98,13 @@
    "track": "Events"
   },
   {
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 0.716667,
+   "duration": 0.516667,
+   "track": "Cues_Landing"
+  },
+  {
    "name": "HandsOnTheMat",
    "type": "notify",
    "time": 0.8,
@@ -87,6 +115,13 @@
    "name": "Outcome_Success",
    "type": "notify",
    "time": 1.366667,
+   "duration": 0,
+   "track": "Flow"
+  },
+  {
+   "name": "TurnPair180",
+   "type": "notify",
+   "time": 1.466667,
    "duration": 0,
    "track": "Flow"
   }
@@ -363,7 +398,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx8up1171j",
+     "id": "ntfmx9nwd6t3n",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -373,15 +408,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx8up11g1m",
+     "id": "ntfmx9nwd733q",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -391,19 +429,89 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "BackHeelTrip"
+      "technique": "BackHeelTrip",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "BackHeelTrip"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx8up11k1n",
+     "id": "ntfmx9nwd7u3s",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 0,
+     "duration": 0.716667,
+     "frame": 0,
+     "durationFrames": 43,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 43,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwd7y3t",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0,
+     "duration": 0.716667,
+     "frame": 0,
+     "durationFrames": 43,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 43,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwd803u",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0,
+     "duration": 0.716667,
+     "frame": 0,
+     "durationFrames": 43,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 43,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwd753r",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -413,19 +521,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "BackHeelTrip"
+      "technique": "BackHeelTrip",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "BackHeelTrip"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx8up11a1k",
+     "id": "ntfmx9nwd6w3o",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.4,
@@ -435,15 +550,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 64,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx8up11d1l",
+     "id": "ntfmx9nwd6z3p",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -453,16 +571,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "BackHeelTrip",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx8up11m1o",
+     "id": "ntfmx9nwd853w",
      "name": "HeelBlocked",
      "type": "notify",
      "time": 0.533333,
@@ -472,15 +593,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Heel blocked"
+      "label": "Heel blocked",
+      "properties": {
+       "Label": "Heel blocked"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8up11p1p",
+     "id": "ntfmx9nwd883x",
      "name": "Spin",
      "type": "notify",
      "time": 0.666667,
@@ -490,15 +614,39 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Spin"
+      "label": "Spin",
+      "properties": {
+       "Label": "Spin"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8up11s1q",
+     "id": "ntfmx9nwd833v",
+     "name": "Landing.Prone",
+     "type": "state",
+     "time": 0.716667,
+     "duration": 0.516667,
+     "frame": 43,
+     "durationFrames": 31,
+     "sourceFrame": 43,
+     "sourceDurationFrames": 31,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Prone",
+      "properties": {
+       "TagName": "Landing.Prone"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwd8a3y",
      "name": "HandsOnTheMat",
      "type": "notify",
      "time": 0.8,
@@ -508,15 +656,18 @@
      "sourceFrame": 48,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hands on the mat"
+      "label": "Hands on the mat",
+      "properties": {
+       "Label": "Hands on the mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8up11w1r",
+     "id": "ntfmx9nwd8d3z",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.366667,
@@ -526,7 +677,7 @@
      "sourceFrame": 82,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Mat Return Series",
       "entry": "Back Heel Trip Right Success",
@@ -535,10 +686,46 @@
       "winnerRole": "performer",
       "next": "Top / Down",
       "endsOn": "BROKEN_TURNED",
-      "technique": "BackHeelTrip"
+      "technique": "BackHeelTrip",
+      "properties": {
+       "Series": "Mat Return Series",
+       "Entry": "Back Heel Trip Right Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Top / Down",
+       "EndsOn": "BROKEN_TURNED",
+       "Technique": "BackHeelTrip",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
+    },
+    {
+     "id": "ntfmx9nwd8f40",
+     "name": "TurnPair180",
+     "type": "notify",
+     "time": 1.466667,
+     "duration": 0,
+     "frame": 88,
+     "durationFrames": 0,
+     "sourceFrame": 88,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "/Game/Anim/Notifies/BP_AN_TurnPair.BP_AN_TurnPair_C",
+     "payload": {
+      "yaw": 180,
+      "pivot": "pair",
+      "endsOn": "BROKEN",
+      "properties": {
+       "Yaw": 180,
+       "Pivot": "pair",
+       "EndsOn": "BROKEN"
+      }
+     },
+     "char": null,
+     "color": "#e0c050"
     }
    ],
    "start": {
@@ -565,7 +752,20 @@
     "mat": 7
    },
    "retimed": false,
-   "sourceSeconds": 1.4667
+   "sourceSeconds": 1.4667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "controlledTrip"
+    ],
+    "checks": {
+     "controlledTrip": true
+    },
+    "why": "a trip: controlled only (NCAA 5.3)",
+    "review": "UWW Greco-Roman forbids tripping and the active use of the legs; TODO.md 2.6 lists the body lock inside trip and the foot sweep as legal in all three rulesets, so the trips stay on until the designer rules"
+   }
   },
   "Male": {
    "files": {
@@ -838,7 +1038,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx8up17l18",
+     "id": "ntfmx9nwe2h4d",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -848,15 +1048,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx8up17s1b",
+     "id": "ntfmx9nwe2p4g",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -866,19 +1069,89 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "BackHeelTrip"
+      "technique": "BackHeelTrip",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "BackHeelTrip"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx8up17u1c",
+     "id": "ntfmx9nwe3l4i",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 0,
+     "duration": 0.716667,
+     "frame": 0,
+     "durationFrames": 43,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 43,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwe3p4j",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0,
+     "duration": 0.716667,
+     "frame": 0,
+     "durationFrames": 43,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 43,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwe3t4k",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0,
+     "duration": 0.716667,
+     "frame": 0,
+     "durationFrames": 43,
+     "sourceFrame": 0,
+     "sourceDurationFrames": 43,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwe2r4h",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -888,19 +1161,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "BackHeelTrip"
+      "technique": "BackHeelTrip",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "BackHeelTrip"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx8up17n19",
+     "id": "ntfmx9nwe2k4e",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.4,
@@ -910,15 +1190,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 64,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx8up17q1a",
+     "id": "ntfmx9nwe2m4f",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -928,16 +1211,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "BackHeelTrip",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx8up17x1d",
+     "id": "ntfmx9nwe3z4m",
      "name": "HeelBlocked",
      "type": "notify",
      "time": 0.533333,
@@ -947,15 +1233,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Heel blocked"
+      "label": "Heel blocked",
+      "properties": {
+       "Label": "Heel blocked"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8up17z1e",
+     "id": "ntfmx9nwe414n",
      "name": "Spin",
      "type": "notify",
      "time": 0.666667,
@@ -965,15 +1254,39 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Spin"
+      "label": "Spin",
+      "properties": {
+       "Label": "Spin"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8up1811f",
+     "id": "ntfmx9nwe3w4l",
+     "name": "Landing.Prone",
+     "type": "state",
+     "time": 0.716667,
+     "duration": 0.516667,
+     "frame": 43,
+     "durationFrames": 31,
+     "sourceFrame": 43,
+     "sourceDurationFrames": 31,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Prone",
+      "properties": {
+       "TagName": "Landing.Prone"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwe434o",
      "name": "HandsOnTheMat",
      "type": "notify",
      "time": 0.8,
@@ -983,15 +1296,18 @@
      "sourceFrame": 48,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Hands on the mat"
+      "label": "Hands on the mat",
+      "properties": {
+       "Label": "Hands on the mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8up1831g",
+     "id": "ntfmx9nwe454p",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.366667,
@@ -1001,7 +1317,7 @@
      "sourceFrame": 82,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Mat Return Series",
       "entry": "Back Heel Trip Right Success",
@@ -1010,10 +1326,46 @@
       "winnerRole": "performer",
       "next": "Top / Down",
       "endsOn": "BROKEN_TURNED",
-      "technique": "BackHeelTrip"
+      "technique": "BackHeelTrip",
+      "properties": {
+       "Series": "Mat Return Series",
+       "Entry": "Back Heel Trip Right Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Top / Down",
+       "EndsOn": "BROKEN_TURNED",
+       "Technique": "BackHeelTrip",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
+    },
+    {
+     "id": "ntfmx9nwe484q",
+     "name": "TurnPair180",
+     "type": "notify",
+     "time": 1.466667,
+     "duration": 0,
+     "frame": 88,
+     "durationFrames": 0,
+     "sourceFrame": 88,
+     "sourceDurationFrames": 0,
+     "track": "Flow",
+     "class": "/Game/Anim/Notifies/BP_AN_TurnPair.BP_AN_TurnPair_C",
+     "payload": {
+      "yaw": 180,
+      "pivot": "pair",
+      "endsOn": "BROKEN",
+      "properties": {
+       "Yaw": 180,
+       "Pivot": "pair",
+       "EndsOn": "BROKEN"
+      }
+     },
+     "char": null,
+     "color": "#e0c050"
     }
    ],
    "start": {
@@ -1040,7 +1392,20 @@
     "mat": 7
    },
    "retimed": false,
-   "sourceSeconds": 1.4667
+   "sourceSeconds": 1.4667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "controlledTrip"
+    ],
+    "checks": {
+     "controlledTrip": true
+    },
+    "why": "a trip: controlled only (NCAA 5.3)",
+    "review": "UWW Greco-Roman forbids tripping and the active use of the legs; TODO.md 2.6 lists the body lock inside trip and the foot sweep as legal in all three rulesets, so the trips stay on until the designer rules"
+   }
   }
  }
 }

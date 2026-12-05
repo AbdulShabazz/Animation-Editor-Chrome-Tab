@@ -10,12 +10,13 @@ import { TA, TB } from '../../tools/poses_base.mjs';
 import Base from '../trips/LegSweep.mjs';
 import { W } from '../trips/poses.mjs';
 import { coverToTop } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const BOUNDARY = Base.setup[Base.setup.length - 1][0];                             // frame 12
 const AL = [-36, 32, 14];                                                          // A's planted left foot
 const waistL = O('spine_01', [12, 8, 2], { name: 'Left arm around the waist' }), waistR = O('spine_01', [12, -10, 0], { name: 'Right arm around the waist' });
 
-export default single({
+export default liftToes(single({
   id: 'LegSweepScrap', name: 'Foot sweep scrap', side: 'R', from: 'TIE', to: 'TOP', actor: 'A',
   branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
@@ -49,4 +50,4 @@ export default single({
     ...coverToTop(46),
   ],
   marks: [[BOUNDARY, 'Scrap', 'branch'], [15, 'Sweep', 'event'], [22, 'Mat', 'event'], [32, 'Control', 'event']],
-});
+}), { keep: [Base] });

@@ -49,6 +49,27 @@
    "track": "Windows"
   },
   {
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.583333,
+   "duration": 0.383333,
+   "track": "Cues_ThrowStart"
+  },
+  {
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.583333,
+   "duration": 0.383333,
+   "track": "Cues_ThrowLift"
+  },
+  {
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.583333,
+   "duration": 0.383333,
+   "track": "Cues_ThrowAmplitude"
+  },
+  {
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.6,
@@ -68,6 +89,13 @@
    "time": 0.7,
    "duration": 0,
    "track": "Events"
+  },
+  {
+   "name": "Landing.Flank",
+   "type": "state",
+   "time": 0.966667,
+   "duration": 0.366667,
+   "track": "Cues_Landing"
   },
   {
    "name": "Mat",
@@ -408,7 +436,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvng820u",
+     "id": "ntfmx9nx0yo29a",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -418,15 +446,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 36,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvnge20x",
+     "id": "ntfmx9nx0yv29d",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -436,19 +467,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 36,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "ChanceryNoLockStalemate"
+      "technique": "ChanceryNoLockStalemate",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ChanceryNoLockStalemate"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvngg20y",
+     "id": "ntfmx9nx0yw29e",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.233333,
@@ -458,19 +496,89 @@
      "sourceFrame": 14,
      "sourceDurationFrames": 22,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "ChanceryNoLockStalemate"
+      "technique": "ChanceryNoLockStalemate",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ChanceryNoLockStalemate"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvngb20v",
+     "id": "ntfmx9nx0zo29f",
+     "name": "Throw.Start.ParTerre",
+     "type": "state",
+     "time": 0.583333,
+     "duration": 0.383333,
+     "frame": 35,
+     "durationFrames": 23,
+     "sourceFrame": 35,
+     "sourceDurationFrames": 23,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.ParTerre",
+      "properties": {
+       "TagName": "Throw.Start.ParTerre"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx0zr29g",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0.583333,
+     "duration": 0.383333,
+     "frame": 35,
+     "durationFrames": 23,
+     "sourceFrame": 35,
+     "sourceDurationFrames": 23,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx0zt29h",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.583333,
+     "duration": 0.383333,
+     "frame": 35,
+     "durationFrames": 23,
+     "sourceFrame": 35,
+     "sourceDurationFrames": 23,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx0yr29b",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.6,
@@ -480,15 +588,18 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 108,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvngc20w",
+     "id": "ntfmx9nx0yt29c",
      "name": "Branch",
      "type": "notify",
      "time": 0.6,
@@ -498,16 +609,19 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "ChanceryNoLockStalemate",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvngi20z",
+     "id": "ntfmx9nx0zx29j",
      "name": "Drive",
      "type": "notify",
      "time": 0.7,
@@ -517,15 +631,39 @@
      "sourceFrame": 42,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Drive"
+      "label": "Drive",
+      "properties": {
+       "Label": "Drive"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvngk210",
+     "id": "ntfmx9nx0zv29i",
+     "name": "Landing.Flank",
+     "type": "state",
+     "time": 0.966667,
+     "duration": 0.366667,
+     "frame": 58,
+     "durationFrames": 22,
+     "sourceFrame": 58,
+     "sourceDurationFrames": 22,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Flank",
+      "properties": {
+       "TagName": "Landing.Flank"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx0zz29k",
      "name": "Mat",
      "type": "notify",
      "time": 1.033333,
@@ -535,15 +673,18 @@
      "sourceFrame": 62,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Mat"
+      "label": "Mat",
+      "properties": {
+       "Label": "Mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvngm211",
+     "id": "ntfmx9nx10129l",
      "name": "Escape",
      "type": "notify",
      "time": 1.366667,
@@ -553,15 +694,18 @@
      "sourceFrame": 82,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Escape"
+      "label": "Escape",
+      "properties": {
+       "Label": "Escape"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvngo212",
+     "id": "ntfmx9nx10329m",
      "name": "Control",
      "type": "notify",
      "time": 1.633333,
@@ -571,15 +715,18 @@
      "sourceFrame": 98,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvngq213",
+     "id": "ntfmx9nx10529n",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2.3,
@@ -589,7 +736,7 @@
      "sourceFrame": 138,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Left Head Chancery Scrap Series",
       "entry": "Stalemate Fail",
@@ -598,7 +745,18 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "TOP (A bottom)",
-      "technique": "ChanceryNoLockStalemate"
+      "technique": "ChanceryNoLockStalemate",
+      "properties": {
+       "Series": "Left Head Chancery Scrap Series",
+       "Entry": "Stalemate Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Top / Down",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "ChanceryNoLockStalemate",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -627,7 +785,21 @@
     "intersect": 8
    },
    "retimed": false,
-   "sourceSeconds": 2.4
+   "sourceSeconds": 2.4,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "headlockWithArm",
+     "noChoke"
+    ],
+    "checks": {
+     "headlockWithArm": true,
+     "noChoke": true
+    },
+    "why": "a headlock: with the arm only (NCAA 5.6.1); no pressure on the throat (NCAA 5.6.1)"
+   }
   },
   "Male": {
    "files": {
@@ -938,7 +1110,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvvi11wl",
+     "id": "ntfmx9nx9ge23q",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -948,15 +1120,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 36,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvvia1wo",
+     "id": "ntfmx9nx9gk23t",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -966,19 +1141,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 36,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "ChanceryNoLockStalemate"
+      "technique": "ChanceryNoLockStalemate",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ChanceryNoLockStalemate"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvvid1wp",
+     "id": "ntfmx9nx9gl23u",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.233333,
@@ -988,19 +1170,89 @@
      "sourceFrame": 14,
      "sourceDurationFrames": 22,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "ChanceryNoLockStalemate"
+      "technique": "ChanceryNoLockStalemate",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ChanceryNoLockStalemate"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvvi41wm",
+     "id": "ntfmx9nx9hc23v",
+     "name": "Throw.Start.ParTerre",
+     "type": "state",
+     "time": 0.583333,
+     "duration": 0.383333,
+     "frame": 35,
+     "durationFrames": 23,
+     "sourceFrame": 35,
+     "sourceDurationFrames": 23,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.ParTerre",
+      "properties": {
+       "TagName": "Throw.Start.ParTerre"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx9he23w",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0.583333,
+     "duration": 0.383333,
+     "frame": 35,
+     "durationFrames": 23,
+     "sourceFrame": 35,
+     "sourceDurationFrames": 23,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx9hg23x",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.583333,
+     "duration": 0.383333,
+     "frame": 35,
+     "durationFrames": 23,
+     "sourceFrame": 35,
+     "sourceDurationFrames": 23,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx9gg23r",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.6,
@@ -1010,15 +1262,18 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 108,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvvi71wn",
+     "id": "ntfmx9nx9gi23s",
      "name": "Branch",
      "type": "notify",
      "time": 0.6,
@@ -1028,16 +1283,19 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "ChanceryNoLockStalemate",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvvig1wq",
+     "id": "ntfmx9nx9hk23z",
      "name": "Drive",
      "type": "notify",
      "time": 0.7,
@@ -1047,15 +1305,39 @@
      "sourceFrame": 42,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Drive"
+      "label": "Drive",
+      "properties": {
+       "Label": "Drive"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvvij1wr",
+     "id": "ntfmx9nx9hi23y",
+     "name": "Landing.Flank",
+     "type": "state",
+     "time": 0.966667,
+     "duration": 0.366667,
+     "frame": 58,
+     "durationFrames": 22,
+     "sourceFrame": 58,
+     "sourceDurationFrames": 22,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Flank",
+      "properties": {
+       "TagName": "Landing.Flank"
+      }
+     },
+     "char": "A",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx9hm240",
      "name": "Mat",
      "type": "notify",
      "time": 1.033333,
@@ -1065,15 +1347,18 @@
      "sourceFrame": 62,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Mat"
+      "label": "Mat",
+      "properties": {
+       "Label": "Mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvvim1ws",
+     "id": "ntfmx9nx9ho241",
      "name": "Escape",
      "type": "notify",
      "time": 1.366667,
@@ -1083,15 +1368,18 @@
      "sourceFrame": 82,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Escape"
+      "label": "Escape",
+      "properties": {
+       "Label": "Escape"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvvip1wt",
+     "id": "ntfmx9nx9hq242",
      "name": "Control",
      "type": "notify",
      "time": 1.633333,
@@ -1101,15 +1389,18 @@
      "sourceFrame": 98,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvvis1wu",
+     "id": "ntfmx9nx9hs243",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2.3,
@@ -1119,7 +1410,7 @@
      "sourceFrame": 138,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Left Head Chancery Scrap Series",
       "entry": "Stalemate Fail",
@@ -1128,7 +1419,18 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "TOP (A bottom)",
-      "technique": "ChanceryNoLockStalemate"
+      "technique": "ChanceryNoLockStalemate",
+      "properties": {
+       "Series": "Left Head Chancery Scrap Series",
+       "Entry": "Stalemate Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Top / Down",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "ChanceryNoLockStalemate",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1157,7 +1459,21 @@
     "intersect": 6
    },
    "retimed": false,
-   "sourceSeconds": 2.4
+   "sourceSeconds": 2.4,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "headlockWithArm",
+     "noChoke"
+    ],
+    "checks": {
+     "headlockWithArm": true,
+     "noChoke": true
+    },
+    "why": "a headlock: with the arm only (NCAA 5.6.1); no pressure on the throat (NCAA 5.6.1)"
+   }
   }
  }
 }

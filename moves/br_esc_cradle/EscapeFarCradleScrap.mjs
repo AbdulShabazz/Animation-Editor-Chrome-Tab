@@ -9,6 +9,7 @@
 import { move } from '../../tools/dsl.mjs';
 import Base from './EscapeFarCradle.mjs';
 import { X, plant, O, FAR_HELD, BOT_A, RIDE_B, TOP_A, DOWN_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [, A_LOAD, B_HANG] = Base.setup[Base.setup.length - 1];
 const A_END = plant(BOT_A), B_END = plant(RIDE_B), A_TOP = plant(TOP_A), B_DOWN = plant(DOWN_B);
@@ -74,7 +75,7 @@ const B_PULL = X(B_END, { at: [7, -20, 52], pitch: 65, hR: B_WAIST3, hL: B_ARM }
 const A_HOLD = X(A_END, { at: [-21, 0, 45], pitch: 85, head: -26 });
 const B_HEAVY = X(B_END, { at: [6, -20, 55], pitch: 60, hR: B_WAIST3, hL: B_ARM });
 
-export default move({
+export default liftToes(move({
   id: 'EscapeFarCradleScrap', name: 'Scramble out of the far-side cradle', from: 'CRADLE_HOLD_FAR (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
   setup: [...Base.setup],
   success: [
@@ -112,4 +113,4 @@ export default move({
     [78, BOT_A, RIDE_B, { ease: 'out' }],
   ],
   marks: { success: [[24, 'Break'], [38, 'Leg free'], [50, 'Behind'], [57, 'Control']], defense: [[24, 'Break'], [39, 'Hips turned']] },
-});
+}), { keep: [Base], except: ['B.L'] });

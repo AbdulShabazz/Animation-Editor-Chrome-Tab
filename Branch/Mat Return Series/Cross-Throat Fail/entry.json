@@ -316,7 +316,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xuxr52u",
+     "id": "ntfmx9nwcfc3h",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -326,15 +326,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xuxre2x",
+     "id": "ntfmx9nwcfk3k",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -344,19 +347,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "CrossThroatPinfall"
+      "technique": "CrossThroatPinfall",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "CrossThroatPinfall"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xuxri2y",
+     "id": "ntfmx9nwcfm3l",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -366,19 +376,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 16,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "CrossThroatPinfall"
+      "technique": "CrossThroatPinfall",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "CrossThroatPinfall"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xuxr82v",
+     "id": "ntfmx9nwcfe3i",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.433333,
@@ -388,15 +405,18 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 54,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xuxrc2w",
+     "id": "ntfmx9nwcfh3j",
      "name": "Branch",
      "type": "notify",
      "time": 0.433333,
@@ -406,16 +426,19 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "CrossThroatPinfall",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xuxrk2z",
+     "id": "ntfmx9nwcfp3m",
      "name": "ChinTucked",
      "type": "notify",
      "time": 0.6,
@@ -425,15 +448,18 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Chin tucked"
+      "label": "Chin tucked",
+      "properties": {
+       "Label": "Chin tucked"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuxro30",
+     "id": "ntfmx9nwcfr3n",
      "name": "Bridge",
      "type": "notify",
      "time": 0.733333,
@@ -443,15 +469,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Bridge"
+      "label": "Bridge",
+      "properties": {
+       "Label": "Bridge"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuxrq31",
+     "id": "ntfmx9nwcft3o",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.233333,
@@ -461,7 +490,7 @@
      "sourceFrame": 74,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Mat Return Series",
       "entry": "Cross-Throat Fail",
@@ -470,7 +499,18 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "BROKEN",
-      "technique": "CrossThroatPinfall"
+      "technique": "CrossThroatPinfall",
+      "properties": {
+       "Series": "Mat Return Series",
+       "Entry": "Cross-Throat Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Top / Down",
+       "EndsOn": "BROKEN",
+       "Technique": "CrossThroatPinfall",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -495,11 +535,23 @@
     }
    },
    "validation": {
-    "intersect": 8,
-    "mat": 22
+    "intersect": 9,
+    "mat": 23
    },
    "retimed": false,
-   "sourceSeconds": 1.3333
+   "sourceSeconds": 1.3333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "noChoke"
+    ],
+    "checks": {
+     "noChoke": null
+    },
+    "why": "no pressure on the throat (NCAA 5.6.1)"
+   }
   },
   "Male": {
    "files": {
@@ -732,7 +784,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xuyhx2o",
+     "id": "ntfmx9nwdas2k",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -742,15 +794,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xuyi42r",
+     "id": "ntfmx9nwdb12n",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -760,19 +815,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "CrossThroatPinfall"
+      "technique": "CrossThroatPinfall",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "CrossThroatPinfall"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xuyi62s",
+     "id": "ntfmx9nwdb52o",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -782,19 +844,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 16,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "CrossThroatPinfall"
+      "technique": "CrossThroatPinfall",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "CrossThroatPinfall"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xuyhz2p",
+     "id": "ntfmx9nwdav2l",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.433333,
@@ -804,15 +873,18 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 54,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xuyi12q",
+     "id": "ntfmx9nwday2m",
      "name": "Branch",
      "type": "notify",
      "time": 0.433333,
@@ -822,16 +894,19 @@
      "sourceFrame": 26,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "CrossThroatPinfall",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xuyi82t",
+     "id": "ntfmx9nwdb82p",
      "name": "ChinTucked",
      "type": "notify",
      "time": 0.6,
@@ -841,15 +916,18 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Chin tucked"
+      "label": "Chin tucked",
+      "properties": {
+       "Label": "Chin tucked"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuyib2u",
+     "id": "ntfmx9nwdbb2q",
      "name": "Bridge",
      "type": "notify",
      "time": 0.733333,
@@ -859,15 +937,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Bridge"
+      "label": "Bridge",
+      "properties": {
+       "Label": "Bridge"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xuyie2v",
+     "id": "ntfmx9nwdbd2r",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.233333,
@@ -877,7 +958,7 @@
      "sourceFrame": 74,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Mat Return Series",
       "entry": "Cross-Throat Fail",
@@ -886,7 +967,18 @@
       "winnerRole": "opponent",
       "next": "Top / Down",
       "endsOn": "BROKEN",
-      "technique": "CrossThroatPinfall"
+      "technique": "CrossThroatPinfall",
+      "properties": {
+       "Series": "Mat Return Series",
+       "Entry": "Cross-Throat Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Top / Down",
+       "EndsOn": "BROKEN",
+       "Technique": "CrossThroatPinfall",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -911,11 +1003,23 @@
     }
    },
    "validation": {
-    "intersect": 8,
-    "mat": 18
+    "intersect": 9,
+    "mat": 17
    },
    "retimed": false,
-   "sourceSeconds": 1.3333
+   "sourceSeconds": 1.3333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "noChoke"
+    ],
+    "checks": {
+     "noChoke": null
+    },
+    "why": "no pressure on the throat (NCAA 5.6.1)"
+   }
   }
  }
 }

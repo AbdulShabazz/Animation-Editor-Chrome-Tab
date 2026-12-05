@@ -18,6 +18,7 @@ import { move, O, rot180 } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { SL_A, SL_B } from '../br_legs/poses.mjs';
 import { V, K, under } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // ---- rider's grips on the way to the ordinary ride
 const BACK = O('spine_02', [0, -5, 9], { name: 'Right hand on the back' });
@@ -89,7 +90,7 @@ const defense = [
 // same pose (a hold)
 const TOP_A = rot180(OB), TOP_B = rot180(OA), RIDE_A = rot180(SL_B), RIDE_B = rot180(SL_A);
 
-export default move({
+export default liftToes(move({
   id: 'EscapeSideLegs', name: 'Escape the side legs ride', side: 'R', from: 'SIDE_LEGS_RIDE (A bottom)', to: 'TOP (A bottom)', failTo: 'SIDE_LEGS_RIDE (A bottom)', actor: 'A',
   share: { frame: 21, mode: 'hold', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: under(setup),
@@ -97,4 +98,4 @@ export default move({
   success: [...under(success), [46, TOP_A, null, { ease: 'inout' }], [50, null, TOP_B, { ease: 'inout' }], [64, TOP_A, TOP_B, { ease: 'out' }]],
   defense: [...under(defense), [38, null, RIDE_B, { ease: 'inout' }], [40, RIDE_A, null, { ease: 'inout' }], [66, RIDE_A, RIDE_B, { ease: 'out' }]],
   marks: { success: [[23, 'Break'], [33, 'Knees under'], [39, 'Base']], defense: [[23, 'Lock'], [29, 'Arm pulled'], [40, 'Mat']] },
-});
+}), { except: ['B.R'] });

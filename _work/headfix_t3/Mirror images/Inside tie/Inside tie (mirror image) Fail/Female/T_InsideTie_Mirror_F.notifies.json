@@ -1,0 +1,408 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_InsideTie_Mirror_F",
+ "take": "",
+ "file": "T_InsideTie_Mirror_F.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 73,
+ "length": 1.2,
+ "skeleton": "SK_Female.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_InsideTie_Mirror_F_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Female.fbx",
+   "fbx": "T_InsideTie_Mirror_F_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Events",
+  "Flow",
+  "Cues_Level",
+  "Cues_Stance",
+  "Cues_TieArm",
+  "Cues_TieWeight"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9n1umz41q",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.4,
+   "frame": 0,
+   "durationFrames": 24,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 24,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9n1un641t",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.4,
+   "frame": 0,
+   "durationFrames": 24,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 24,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "InsideTie",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "InsideTie"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9n1un941u",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.166667,
+   "duration": 0.233333,
+   "frame": 10,
+   "durationFrames": 14,
+   "sourceFrame": 10,
+   "sourceDurationFrames": 14,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "InsideTie",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "InsideTie"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9n1unv422",
+   "name": "Inside",
+   "type": "notify",
+   "time": 0.266667,
+   "duration": 0,
+   "frame": 16,
+   "durationFrames": 0,
+   "sourceFrame": 16,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Inside",
+    "properties": {
+     "Label": "Inside"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1un141r",
+   "name": "Phase_Defense",
+   "type": "state",
+   "time": 0.4,
+   "duration": 0.8,
+   "frame": 24,
+   "durationFrames": 48,
+   "sourceFrame": 24,
+   "sourceDurationFrames": 48,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9n1un441s",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.4,
+   "duration": 0,
+   "frame": 24,
+   "durationFrames": 0,
+   "sourceFrame": 24,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "technique": "InsideTie",
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx9n1unx423",
+   "name": "BRightHandInside",
+   "type": "notify",
+   "time": 0.633333,
+   "duration": 0,
+   "frame": 38,
+   "durationFrames": 0,
+   "sourceFrame": 38,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "B left hand inside",
+    "properties": {
+     "Label": "B left hand inside"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1unb41v",
+   "name": "Cue.Level.Upright",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 0.433333,
+   "frame": 46,
+   "durationFrames": 26,
+   "sourceFrame": 46,
+   "sourceDurationFrames": 26,
+   "track": "Cues_Level",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Level.Upright",
+    "properties": {
+     "TagName": "Cue.Level.Upright"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1une41w",
+   "name": "Cue.Level.Upright",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 0.433333,
+   "frame": 46,
+   "durationFrames": 26,
+   "sourceFrame": 46,
+   "sourceDurationFrames": 26,
+   "track": "Cues_Level",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Level.Upright",
+    "properties": {
+     "TagName": "Cue.Level.Upright"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1unh41x",
+   "name": "Cue.Stance.Lead.Right",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 0.433333,
+   "frame": 46,
+   "durationFrames": 26,
+   "sourceFrame": 46,
+   "sourceDurationFrames": 26,
+   "track": "Cues_Stance",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Stance.Lead.Right",
+    "properties": {
+     "TagName": "Cue.Stance.Lead.Right"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1unl41y",
+   "name": "Cue.Stance.Lead.Right",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 0.433333,
+   "frame": 46,
+   "durationFrames": 26,
+   "sourceFrame": 46,
+   "sourceDurationFrames": 26,
+   "track": "Cues_Stance",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Stance.Lead.Right",
+    "properties": {
+     "TagName": "Cue.Stance.Lead.Right"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1unn41z",
+   "name": "Cue.Tie.Arm.ElbowOut",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 0.433333,
+   "frame": 46,
+   "durationFrames": 26,
+   "sourceFrame": 46,
+   "sourceDurationFrames": 26,
+   "track": "Cues_TieArm",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Arm.ElbowOut",
+    "properties": {
+     "TagName": "Cue.Tie.Arm.ElbowOut"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1unq420",
+   "name": "Cue.Tie.Weight.Still",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 0.433333,
+   "frame": 46,
+   "durationFrames": 26,
+   "sourceFrame": 46,
+   "sourceDurationFrames": 26,
+   "track": "Cues_TieWeight",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Weight.Still",
+    "properties": {
+     "TagName": "Cue.Tie.Weight.Still"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1unt421",
+   "name": "Cue.Tie.Weight.Still",
+   "type": "state",
+   "time": 0.766667,
+   "duration": 0.433333,
+   "frame": 46,
+   "durationFrames": 26,
+   "sourceFrame": 46,
+   "sourceDurationFrames": 26,
+   "track": "Cues_TieWeight",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Cue.Tie.Weight.Still",
+    "properties": {
+     "TagName": "Cue.Tie.Weight.Still"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1uo0424",
+   "name": "BBothInside",
+   "type": "notify",
+   "time": 0.766667,
+   "duration": 0,
+   "frame": 46,
+   "durationFrames": 0,
+   "sourceFrame": 46,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "B both inside",
+    "properties": {
+     "Label": "B both inside"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1uo4425",
+   "name": "Outcome_Fail",
+   "type": "notify",
+   "time": 1.1,
+   "duration": 0,
+   "frame": 66,
+   "durationFrames": 0,
+   "sourceFrame": 66,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Mirror images",
+    "entry": "Inside tie (mirror image) Fail",
+    "result": "Fail",
+    "winner": "B",
+    "winnerRole": "opponent",
+    "next": "",
+    "endsOn": "OUTSIDE_TIE",
+    "technique": "InsideTie",
+    "properties": {
+     "Series": "Mirror images",
+     "Entry": "Inside tie (mirror image) Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "",
+     "EndsOn": "OUTSIDE_TIE",
+     "Technique": "InsideTie",
+     "NotifyName": "Outcome_Fail"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

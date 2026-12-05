@@ -177,9 +177,9 @@
      "targetCharacter": "B",
      "targetBone": "neck",
      "startFrame": 0,
-     "endFrame": 8,
+     "endFrame": 10,
      "startTime": 0,
-     "endTime": 0.1333,
+     "endTime": 0.1667,
      "easeInFrames": 0,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -224,11 +224,11 @@
      "effector": "hand_l",
      "targetCharacter": "B",
      "targetBone": "upperarm_r",
-     "startFrame": 8,
+     "startFrame": 10,
      "endFrame": 36,
-     "startTime": 0.1333,
+     "startTime": 0.1667,
      "endTime": 0.6,
-     "easeInFrames": 6,
+     "easeInFrames": 2,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -260,7 +260,7 @@
      "endFrame": 18,
      "startTime": 0.2667,
      "endTime": 0.3,
-     "easeInFrames": 6,
+     "easeInFrames": 4,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -327,11 +327,28 @@
      "easeInFrames": 4,
      "easeOutFrames": 8,
      "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on neck 01",
+     "curveName": "hand_r_Right_hand_on_neck_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "neck",
+     "startFrame": 66,
+     "endFrame": 76,
+     "startTime": 1.1,
+     "endTime": 1.2667,
+     "easeInFrames": 8,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw0o02s1",
+     "id": "ntfmx9nxceh34p",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -341,15 +358,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw0o62s4",
+     "id": "ntfmx9nxcep34s",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -359,19 +379,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "HeadChancery"
+      "technique": "HeadChancery",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HeadChancery"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw0o92s6",
+     "id": "ntfmx9nxceu34u",
      "name": "Snap",
      "type": "notify",
      "time": 0.133333,
@@ -381,15 +408,18 @@
      "sourceFrame": 8,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Snap"
+      "label": "Snap",
+      "properties": {
+       "Label": "Snap"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw0o82s5",
+     "id": "ntfmx9nxcer34t",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -399,19 +429,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "HeadChancery"
+      "technique": "HeadChancery",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HeadChancery"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw0o22s2",
+     "id": "ntfmx9nxcek34q",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -421,15 +458,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 52,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw0o42s3",
+     "id": "ntfmx9nxcen34r",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -439,16 +479,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "HeadChancery",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw0ob2s7",
+     "id": "ntfmx9nxcew34v",
      "name": "Posture",
      "type": "notify",
      "time": 0.5,
@@ -458,15 +501,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Posture"
+      "label": "Posture",
+      "properties": {
+       "Label": "Posture"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw0od2s8",
+     "id": "ntfmx9nxcez34w",
      "name": "HeadFree",
      "type": "notify",
      "time": 0.733333,
@@ -476,15 +522,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Head free"
+      "label": "Head free",
+      "properties": {
+       "Label": "Head free"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw0of2s9",
+     "id": "ntfmx9nxcf234x",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.166667,
@@ -494,7 +543,7 @@
      "sourceFrame": 70,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Head chancery Right Fail",
@@ -503,7 +552,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "TIE",
-      "technique": "HeadChancery"
+      "technique": "HeadChancery",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Head chancery Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "TIE",
+       "Technique": "HeadChancery",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -528,10 +588,24 @@
     }
    },
    "validation": {
-    "intersect": 18
+    "intersect": 12
    },
    "retimed": false,
-   "sourceSeconds": 1.2667
+   "sourceSeconds": 1.2667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "headlockWithArm",
+     "noChoke"
+    ],
+    "checks": {
+     "headlockWithArm": true,
+     "noChoke": null
+    },
+    "why": "a headlock: with the arm only (NCAA 5.6.1); no pressure on the throat (NCAA 5.6.1)"
+   }
   },
   "Male": {
    "files": {
@@ -618,9 +692,9 @@
      "targetCharacter": "B",
      "targetBone": "neck",
      "startFrame": 0,
-     "endFrame": 8,
+     "endFrame": 10,
      "startTime": 0,
-     "endTime": 0.1333,
+     "endTime": 0.1667,
      "easeInFrames": 0,
      "easeOutFrames": 8,
      "holdsOrientation": false
@@ -665,11 +739,11 @@
      "effector": "hand_l",
      "targetCharacter": "B",
      "targetBone": "upperarm_r",
-     "startFrame": 8,
+     "startFrame": 10,
      "endFrame": 36,
-     "startTime": 0.1333,
+     "startTime": 0.1667,
      "endTime": 0.6,
-     "easeInFrames": 6,
+     "easeInFrames": 2,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -701,7 +775,7 @@
      "endFrame": 18,
      "startTime": 0.2667,
      "endTime": 0.3,
-     "easeInFrames": 6,
+     "easeInFrames": 4,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -768,11 +842,28 @@
      "easeInFrames": 4,
      "easeOutFrames": 8,
      "holdsOrientation": false
+    },
+    {
+     "name": "Right hand on neck 01",
+     "curveName": "hand_r_Right_hand_on_neck_01",
+     "type": "grip",
+     "character": "A",
+     "effector": "hand_r",
+     "targetCharacter": "B",
+     "targetBone": "neck",
+     "startFrame": 66,
+     "endFrame": 76,
+     "startTime": 1.1,
+     "endTime": 1.2667,
+     "easeInFrames": 8,
+     "easeOutFrames": 8,
+     "holdsOrientation": false,
+     "clamped": true
     }
    ],
    "notifies": [
     {
-     "id": "ntfmx7xwb5x2s9",
+     "id": "ntfmx9nxmkm2wt",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -782,15 +873,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xwb622sc",
+     "id": "ntfmx9nxmks2ww",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -800,19 +894,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "HeadChancery"
+      "technique": "HeadChancery",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HeadChancery"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xwb662se",
+     "id": "ntfmx9nxmkv2wy",
      "name": "Snap",
      "type": "notify",
      "time": 0.133333,
@@ -822,15 +923,18 @@
      "sourceFrame": 8,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Snap"
+      "label": "Snap",
+      "properties": {
+       "Label": "Snap"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwb642sd",
+     "id": "ntfmx9nxmkt2wx",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -840,19 +944,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "HeadChancery"
+      "technique": "HeadChancery",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HeadChancery"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xwb5z2sa",
+     "id": "ntfmx9nxmko2wu",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -862,15 +973,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 52,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xwb612sb",
+     "id": "ntfmx9nxmkq2wv",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -880,16 +994,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "HeadChancery",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xwb682sf",
+     "id": "ntfmx9nxmkx2wz",
      "name": "Posture",
      "type": "notify",
      "time": 0.5,
@@ -899,15 +1016,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Posture"
+      "label": "Posture",
+      "properties": {
+       "Label": "Posture"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwb6a2sg",
+     "id": "ntfmx9nxmkz2x0",
      "name": "HeadFree",
      "type": "notify",
      "time": 0.733333,
@@ -917,15 +1037,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Head free"
+      "label": "Head free",
+      "properties": {
+       "Label": "Head free"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwb6c2sh",
+     "id": "ntfmx9nxml12x1",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.166667,
@@ -935,7 +1058,7 @@
      "sourceFrame": 70,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Head chancery Right Fail",
@@ -944,7 +1067,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "TIE",
-      "technique": "HeadChancery"
+      "technique": "HeadChancery",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Head chancery Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "TIE",
+       "Technique": "HeadChancery",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -969,10 +1103,24 @@
     }
    },
    "validation": {
-    "intersect": 10
+    "intersect": 8
    },
    "retimed": false,
-   "sourceSeconds": 1.2667
+   "sourceSeconds": 1.2667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "headlockWithArm",
+     "noChoke"
+    ],
+    "checks": {
+     "headlockWithArm": true,
+     "noChoke": null
+    },
+    "why": "a headlock: with the arm only (NCAA 5.6.1); no pressure on the throat (NCAA 5.6.1)"
+   }
   }
  }
 }

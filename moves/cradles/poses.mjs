@@ -1,5 +1,7 @@
 // Shared poses of the cradle family. Same conventions as tools/poses_base.mjs (pair space, cm at 178 cm, right-handed).
 import { P, D, O, loadRig, util } from '../../tools/dsl.mjs';
+import { SL_A, SL_B } from '../br_legs/poses.mjs';
+import { W, onAt as onAtP, thighPt, joints } from '../br_peterson/poses.mjs';
 
 const RAD = Math.PI / 180;
 /** A point given in pair space [x, y, z] -> the [f, l, u] of a pose with this base and yaw. */
@@ -39,19 +41,28 @@ export const CRADLE_HOLD_FAR_A = D(CRADLE_HOLD_A, { hR: O('calf_r', [4, 0, -6], 
 export const CRADLE_HOLD_FAR_B = D(CRADLE_HOLD_B, { fR: [27, 2, 72], kR: [0.9, -0.15, 0.3], fpR: -20, fL: [-40, -18, 14], kL: [-0.2, -0.1, 1], fpL: 0 });
 export const CRADLE_HOLD_FAR = [CRADLE_HOLD_FAR_A, CRADLE_HOLD_FAR_B];
 
-// ---------------------------------------------------------------- SPLADLE (the hold of the spladle)
-// B is on the upper back with the head toward +x and the hips rolled up into A's lap, legs split: the left leg is hugged
-// to A's chest, the right leg is laced by A's left leg and stretched out along the mat. A sits behind B's hips, leaning back.
-export const SPLADLE_HOLD_B = PW({ base: [-28, 2], yaw: 180, pel: [0, 0, 44], pitch: 205, spine: 50, head: 30, fyL: 0, fyR: 0, kL: [0.2, 0.6, 0.6], kR: [0, -1, 0.3], fpL: -30, fpR: -30 },
-  { hL: [24, -34, 9], hR: [22, 36, 9], fL: [-86, -38, 72], fR: [-60, 68, 14] });
-/** A's two arms around B's left leg (B posed as `b`): the right arm hooked under the knee, the left hand on the thigh. */
-export const legHug = (b, dR = [0, 0, 0], dL = [0, 0, 0]) => {
-  const k = jointOf(b, 'calf_l'), h = jointOf(b, 'thigh_l');
-  return { hR: onAt(b, 'calf_l', plus(plus(k, [-2, -7, -3]), dR), { name: 'Right arm under the far knee' }),
-    hL: onAt(b, 'thigh_l', plus(plus(mid(k, h, 0.15), [-2, 8, 3]), dL), { name: 'Left hand on the far thigh' }) };
-};
-export const SPLADLE_HOLD_A = PW({ base: [-60, 0], yaw: 0, pel: [0, 0, 22], pitch: -14, spine: 30, head: -4, ...legHug(SPLADLE_HOLD_B),
-  kL: [0.3, 0.4, 1], kR: [0.6, -0.5, 1], fpL: -20 }, { fL: [-36, 50, 28], fR: [-26, -36, 14] });
+// ---------------------------------------------------------------- SPLADLE (the hold of the spladle; redefined 2026-12-04)
+// Mr Shabazz's photo of the end. The spladle starts on SIDE_LEGS_RIDE (moves/br_legs/poses.mjs): A rides across B's back
+// from B's right side with the left leg laced in B's right leg; B comes up on the hands and the free foot, A takes the far
+// leg and B rolls forward over the head. Written in pair space with W() of moves/br_peterson/poses.mjs.
+// B is on the upper back with the head toward -x (where his hands were), both shoulders on the mat (15.0 cm, the chest
+// 23 degrees from the ceiling: inside the near-fall criteria) and the hips up against A's belly; the far (left) knee is
+// pulled up toward his left shoulder, the near (right) leg is laced by A's left leg and stretched out along the mat.
+// A lies on his right side, curled round B's hips in front of them (twisted 60 degrees: the chest half toward the mat, so
+// his own shoulders are not exposed): the head under the raised knee, the right arm under the far thigh, the left arm over
+// the knee, the left leg laced over B's right leg, the right leg along the mat.
+const SB_JOINTS = (p) => joints(p, 1);
+export const SPLADLE_HOLD_B = W(SL_B, { at: [80, 0, 32], pitch: 248, twist: 0, roll: 0, spine: 4, head: 14, hyaw: 0,
+  whL: [40, 46, 9], weL: [-0.2, 1, 0.3], whR: [36, -46, 9], weR: [-0.2, -1, 0.3],
+  legL: [[70, 32, 56], [92, 44, 78]], fpL: 0, legR: [[104, -30, 26], [126, -50, 16]], fpR: 20, wfyR: 0 });
+const SH_KNEE = SB_JOINTS(SPLADLE_HOLD_B).calf_l;
+/** A's left arm over the far knee, as the hold has it. */
+export const SPLADLE_KNEE = onAtP(SPLADLE_HOLD_B, 'calf_l', [SH_KNEE[0] + 3, SH_KNEE[1] + 2, SH_KNEE[2] + 7], { name: 'Left arm over the far knee' });
+/** A's right arm under the far thigh, as the hold has it. */
+export const SPLADLE_THIGH = onAtP(SPLADLE_HOLD_B, 'thigh_l', thighPt(SPLADLE_HOLD_B, 'l', 0.65, 0, [2, 0, -8]), { name: 'Right arm under the far thigh' });
+export const SPLADLE_HOLD_A = W(SL_A, { at: [115, -20, 24], yaw: 112, pitch: 78, twist: 60, spine: 22, head: -14, hyaw: 10,
+  hL: SPLADLE_KNEE, hR: SPLADLE_THIGH,
+  legR: [[126, -52, 14], [110, -86, 17]], fpR: -30, legL: [[102, -48, 36], [121, -47, 19]], fpL: -20 });
 export const SPLADLE_HOLD = [SPLADLE_HOLD_A, SPLADLE_HOLD_B];
 
 /** Locked hands of a cradle: both wrists at one point between B's neck and the cradled knee (B posed as `b` on that key),

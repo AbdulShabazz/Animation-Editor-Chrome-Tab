@@ -173,7 +173,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvp2a1u3",
+     "id": "ntfmx9nx2bc2dr",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -183,15 +183,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvp2j1u6",
+     "id": "ntfmx9nx2bm2du",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -201,19 +204,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "ArmDrag"
+      "technique": "ArmDrag",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmDrag"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvp2m1u7",
+     "id": "ntfmx9nx2bp2dv",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.2,
@@ -223,19 +233,26 @@
      "sourceFrame": 12,
      "sourceDurationFrames": 18,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "ArmDrag"
+      "technique": "ArmDrag",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmDrag"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvp2o1u8",
+     "id": "ntfmx9nx2bs2dw",
      "name": "WristPosted",
      "type": "notify",
      "time": 0.333333,
@@ -245,15 +262,18 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Wrist posted"
+      "label": "Wrist posted",
+      "properties": {
+       "Label": "Wrist posted"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvp2d1u4",
+     "id": "ntfmx9nx2bf2ds",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.5,
@@ -263,15 +283,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 46,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvp2g1u5",
+     "id": "ntfmx9nx2bj2dt",
      "name": "Branch",
      "type": "notify",
      "time": 0.5,
@@ -281,16 +304,19 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "ArmDrag",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvp2r1u9",
+     "id": "ntfmx9nx2bv2dx",
      "name": "FollowsTheDrag",
      "type": "notify",
      "time": 0.6,
@@ -300,15 +326,18 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Follows the drag"
+      "label": "Follows the drag",
+      "properties": {
+       "Label": "Follows the drag"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvp2u1ua",
+     "id": "ntfmx9nx2by2dy",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.166667,
@@ -318,7 +347,7 @@
      "sourceFrame": 70,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Arm drag Left Fail",
@@ -327,7 +356,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "NEUTRAL",
-      "technique": "ArmDrag"
+      "technique": "ArmDrag",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Arm drag Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "NEUTRAL",
+       "Technique": "ArmDrag",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -356,7 +396,15 @@
     "intersect": 1
    },
    "retimed": false,
-   "sourceSeconds": 1.2667
+   "sourceSeconds": 1.2667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
   },
   "Male": {
    "files": {
@@ -446,7 +494,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvxcw20y",
+     "id": "ntfmx9nxayz27p",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -456,15 +504,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvxd1211",
+     "id": "ntfmx9nxaz427s",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -474,19 +525,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "ArmDrag"
+      "technique": "ArmDrag",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmDrag"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvxd3212",
+     "id": "ntfmx9nxaz627t",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.2,
@@ -496,19 +554,26 @@
      "sourceFrame": 12,
      "sourceDurationFrames": 18,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "ArmDrag"
+      "technique": "ArmDrag",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmDrag"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvxd5213",
+     "id": "ntfmx9nxaz827u",
      "name": "WristPosted",
      "type": "notify",
      "time": 0.333333,
@@ -518,15 +583,18 @@
      "sourceFrame": 20,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Wrist posted"
+      "label": "Wrist posted",
+      "properties": {
+       "Label": "Wrist posted"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvxcy20z",
+     "id": "ntfmx9nxaz127q",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.5,
@@ -536,15 +604,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 46,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvxcz210",
+     "id": "ntfmx9nxaz227r",
      "name": "Branch",
      "type": "notify",
      "time": 0.5,
@@ -554,16 +625,19 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "ArmDrag",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvxd7214",
+     "id": "ntfmx9nxaz927v",
      "name": "FollowsTheDrag",
      "type": "notify",
      "time": 0.6,
@@ -573,15 +647,18 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Follows the drag"
+      "label": "Follows the drag",
+      "properties": {
+       "Label": "Follows the drag"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvxd8215",
+     "id": "ntfmx9nxazb27w",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.166667,
@@ -591,7 +668,7 @@
      "sourceFrame": 70,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Arm drag Left Fail",
@@ -600,7 +677,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "NEUTRAL",
-      "technique": "ArmDrag"
+      "technique": "ArmDrag",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Arm drag Left Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "NEUTRAL",
+       "Technique": "ArmDrag",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -629,7 +717,15 @@
     "intersect": 1
    },
    "retimed": false,
-   "sourceSeconds": 1.2667
+   "sourceSeconds": 1.2667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
   }
  }
 }

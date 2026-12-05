@@ -12,6 +12,7 @@
 import { move, O } from '../../tools/dsl.mjs';
 import Base, { AL2, BR1, dblL } from './SnapdownDouble.mjs';
 import { W, Oy, KNEES, TOES, POSTED, settleTop } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const knR = O('calf_r', [5, -4, 8], { name: 'Right hand behind the right knee' });
 const knL = O('calf_r', [3, 6, 2], { name: 'Left hand locked behind the knee' });
@@ -29,7 +30,7 @@ const hipL = Oy('thigh_l', [0, 4, 8], 325, { name: 'Left hand on the near hip' }
 const farHip = Oy('spine_01', [0, -11, 8], -45, { name: 'Right arm around the far hip' });
 const nearArm = Oy('upperarm_l', [4, 2, -12], -90, { name: 'Left hand on the near arm' });
 
-export default move({
+export default liftToes(move({
   id: 'SnapdownDoubleScrap', name: 'Snap-down double scrap', from: 'TIE', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
   setup: [
     ...Base.setup,
@@ -89,4 +90,4 @@ export default move({
     success: [[34, 'Lift'], [48, 'Mat'], [60, 'Control']],
     defense: [[29, 'Limp leg'], [37, 'Mat'], [42, 'Spin'], [64, 'Control']],
   },
-});
+}), { keep: [Base] });

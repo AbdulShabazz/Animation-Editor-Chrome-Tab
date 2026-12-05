@@ -7,11 +7,12 @@
 import { single } from '../../tools/dsl.mjs';
 import Base, { BLOCK, BR1, AL2, aBoundary } from './OutsideTrip.mjs';
 import { clA as a, clB as b, OU_A, OU_B, OU_FEET } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const { AL: AL0, AR: AR0, BL: BL0, BR: BR0 } = OU_FEET;
 const outside = { wkR: [0.4, -0.7, 0.5] };
 
-export default single({
+export default liftToes(single({
   id: 'OutsideTripScrap', name: 'Outside trip, scrap', side: 'R', from: 'OVER_UNDER', to: 'OVER_UNDER', actor: 'A',
   branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
@@ -31,4 +32,4 @@ export default single({
     [72, OU_A, OU_B, { ease: 'out' }],
   ],
   marks: [[24, 'Scrap', 'branch'], [27, 'Drive', 'event'], [33, 'Post', 'event'], [42, 'Break', 'event'], [54, 'Stalemate', 'event']],
-});
+}), { keep: [Base] });

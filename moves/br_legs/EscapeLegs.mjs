@@ -14,6 +14,7 @@
 import { move, O, rot180 } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { V, LR_A, LR_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const keys = list => list.map(([f, u, r, opt]) => [f, u ? rot180(u) : null, r ? rot180(r) : null, ...(opt ? [opt] : [])]);
 
@@ -59,7 +60,7 @@ const U_STRETCHED = V(LR_B, { at: [22, 0, 14], spine: -10, head: -4, hyaw: 26, w
 // the end positions turned for the clip, one object each so that the settle key and the last key are the same pose (a hold)
 const TOP_U = rot180(OB), TOP_R = rot180(OA), RIDE_U = rot180(LR_B), RIDE_R = rot180(LR_A);
 
-export default move({
+export default liftToes(move({
   id: 'EscapeLegs', name: 'Escape legs', from: 'LEGS_RIDE (A bottom)', to: 'TOP (A bottom)', failTo: 'LEGS_RIDE (A bottom)', actor: 'A',
   share: { frame: 19, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   calm: { keep: [36] },                // keeps the boot of the Fail: A stretched flat under the rider's head
@@ -100,4 +101,4 @@ export default move({
     [62, RIDE_U, RIDE_R, { ease: 'out' }],
   ],
   marks: { success: [[22, 'Break'], [34, 'Knees under'], [41, 'Base']], defense: [[23, 'Hooks follow'], [30, 'Hooks sunk'], [36, 'Flattened']] },
-});
+}));

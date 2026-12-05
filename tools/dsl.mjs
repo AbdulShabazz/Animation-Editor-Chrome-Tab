@@ -11,6 +11,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { UWW_STATES } from './uww_states.mjs';
+import { TIE_STATES } from './tie_states.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const R = 70;
@@ -85,6 +87,9 @@ export const D = (p, o = {}) => ({ ...p, ...o });
  * Hand target on the opponent: bone name and an offset in pair space (fwd, left, up), cm. Held as a grip.
  * opt.bySex: { Female: [fwd, left, up] } gives one character set its own offset (in the same 178 cm units); the grip
  * key and every other character set use `off` (2026-12-01, for FB0: the female arm is proportionally shorter).
+ * opt.keyed: the keyed hand target of the key, a place in the wrestler's body frame, written instead of the estimate of
+ * the grip's place (see arms; 2026-12-04, moves/_start.mjs). opt.blendIn, opt.blendOut, opt.extend, opt.name: see the grips
+ * in buildClip.
  */
 export const O = (bone, off = [0, 0, 0], opt = {}) => ({ on: bone, off, ...opt });
 const mapSex = (by, f) => Object.fromEntries(Object.entries(by).map(([s, o]) => [s, f(o)]));
@@ -99,7 +104,8 @@ const flipSide = n => n.replace(/_(l|r)$/, (m, s) => "_" + (s === "l" ? "r" : "l
 /** Left-right mirror image of a pose (same wrestler, same place along x; everything across y is reflected). */
 export function mirror(p) {
   const v = a => (a ? [a[0], -a[1], ...a.slice(2)] : a);
-  const hand = h => (h && h.on ? { ...h, on: flipSide(h.on), off: v(h.off), ...(h.bySex ? { bySex: mapSex(h.bySex, v) } : {}) } : v(h));
+  const hand = h => (h && h.on ? { ...h, on: flipSide(h.on), off: v(h.off), ...(h.bySex ? { bySex: mapSex(h.bySex, v) } : {}),
+    ...(h.keyed ? { keyed: Array.isArray(h.keyed) ? v(h.keyed) : mapSex(h.keyed, v) } : {}) } : v(h));
   const pole = e => (typeof e === "number" || (e && typeof e === "object" && !Array.isArray(e)) ? e : v(e));
   return {
     ...p, base: v(p.base), yaw: -p.yaw, pel: v(p.pel), twist: -p.twist, roll: -p.roll, stw: -p.stw, sbend: -p.sbend, hyaw: -p.hyaw, htilt: -p.htilt,
@@ -187,6 +193,12 @@ function arms(s, other) {
       T = add(anchor, wOff);
       grip = { bone: ATTACH[h.on], ref, wOff, key: `${h.on}|${h.off.join(',')}`, name: h.name, blendIn: h.blendIn, blendOut: h.blendOut, extend: h.extend };
       if (!grip.bone) throw new Error(`O('${h.on}'): unknown bone. Use one of ${Object.keys(ATTACH).join(', ')}`);
+      // h.keyed (2026-12-04): the keyed hand target written for this key instead of the estimate above, a place in the
+      // wrestler's body frame like a free hand (per character set: { Male: [...], Female: [...] }). The grip itself is
+      // unchanged; the keyed target shows only while the grip blends in or out. This pass places A's hands before it knows
+      // B's arms, so the estimate of a grip of A on B's forearm or hand lies 9 to 46 cm off; a grip that lets go of such a
+      // bone on the first frames of a clip pulls the hand toward that place (moves/_start.mjs).
+      if (h.keyed) T = s.W(Array.isArray(h.keyed) ? h.keyed : (h.keyed[rig.sex] || h.keyed.Male));
     } else {
       T = s.W(h);
       // p.reach: the fraction of the arm's length at which a free hand target is stopped (default 0.985), a number or per
@@ -329,6 +341,42 @@ function calmSteps(ch, full, kept, local, o) {
   }
 }
 
+// ------------------------------------------------------------------ start from rest (2026-12-04)
+// A clip starts where the clip before it ended, and that one ends settled (README, "Settles at the ends of clips"). The
+// editor's first segment has no key before it, so with the default timing it leaves frame 0 at the average speed of the
+// segment ('out' at 1.72 times, 'snap' at 9 times): the game measured 216 of 1,735 male sequences with a joint 5 cm or
+// more apart between frames 0 and 1. The builder gives each wrestler's first segment (frame 0 to his first key that calm
+// kept) a timing that leaves frame 0 at rest and arrives at that key as the written timing does, whenever the written one
+// would start faster than START.speed (cm per spec frame, any joint, the chord of the segment times the start slope of
+// its timing). Linear becomes [.42, 0, .75, .75] (it arrives at the linear speed), 'out' becomes 'inout', and a bezier
+// keeps its second control point with the first one moved onto the time axis. Keys that only repeat the pose of frame 0
+// (a held start) are held still ('hold') and the first segment that moves is the one eased. The timing changes only; the
+// path, the keys and every other segment stay. spec.start: false keeps the written timing; { speed } tunes the trigger;
+// { A: false } or { B: false } keeps one wrestler's timing.
+export const START = { speed: 1.5 };
+const START_LIN = [0.42, 0, 0.75, 0.75];
+const startSlope = e => (e == null || e === 'linear' ? 1 : e === 'hold' || e === 'step' ? 0
+  : (b => (b[0] > 1e-6 ? Math.abs(b[1] / b[0]) : b[1] > 1e-6 ? 0 : b[2] > 1e-6 ? Math.abs(b[3] / b[2]) : 1))(Array.isArray(e) ? e : EASE[e]));
+const restStart = e => (e == null || e === 'linear' ? START_LIN : e === 'out' ? 'inout'
+  : (b => [Math.max(b[0], 0.42), 0, b[2], b[3]])(Array.isArray(e) ? e : EASE[e]));
+function startFromRest(tr, o) {
+  if (tr.length < 2) return null;
+  // keys that repeat the pose of frame 0 (a held start) stay still ('hold'); the first segment that moves starts from rest
+  const same = (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b);
+  let i = 1;
+  while (i < tr.length && same(tr[i].p, tr[0].p)) i++;
+  if (i >= tr.length) return null;
+  const k0 = tr[i - 1], k1 = tr[i], h = k1.f - k0.f, k = k0.s.k || 1, slope = startSlope(k1.ease);
+  if (!(h > 0) || slope === 0) return null;
+  let v = 0, who = '';
+  for (const id in k0.s.j) { const d = k1.s.j[id] ? len(sub(k1.s.j[id], k0.s.j[id])) / k / h * slope : 0; if (d > v) { v = d; who = id; } }
+  if (v <= o.speed) return null;
+  const was = k1.ease;
+  for (let j = 1; j < i; j++) tr[j].ease = 'hold';
+  k1.ease = restStart(k1.ease);
+  return { f: k1.f, held: i > 1 ? tr[i - 1].f : 0, was, now: k1.ease, speed: +v.toFixed(2), joint: who };
+}
+
 // ------------------------------------------------------------------ clip builder
 /**
  * Builds one editor clip.
@@ -337,7 +385,7 @@ function calmSteps(ch, full, kept, local, o) {
  *   marks  [[frame, name, kind?], ...]   kind: 'marker' | 'branch' | 'event'
  * `ease` names the timing of the motion that ARRIVES at the key: linear (default), in, out, inout, snap, anticipate, hold.
  */
-export function buildClip({ name, keys, marks = [], sex = 'Male', length, calm, protect = [] }) {
+export function buildClip({ name, keys, marks = [], sex = 'Male', length, calm, protect = [], start }) {
   const rig = loadRig(sex), track = [[], []];
   let last = -1;
   for (const [f, a, b, opt = {}] of keys) {
@@ -372,6 +420,9 @@ export function buildClip({ name, keys, marks = [], sex = 'Male', length, calm, 
     calmOpt = o;
     for (let pass = 0; pass < 2; pass++) for (const ci of [0, 1]) for (const key of track[ci]) arms(key.s, pass ? jointsAt(track[1 - ci], key.f) : null);
   }
+  // start from rest (2026-12-04, see START): the timing of each wrestler's first segment
+  const started = [null, null];
+  if (start !== false) { const so = { ...START, ...(start || {}) }; for (const ci of [0, 1]) if (so['AB'[ci]] !== false) started[ci] = startFromRest(track[ci], so); }
 
   const total = length ?? Math.max(track[0][track[0].length - 1].f, track[1][track[1].length - 1].f);
   const chars = [], contacts = [], warnings = [];
@@ -454,10 +505,12 @@ export function buildClip({ name, keys, marks = [], sex = 'Male', length, calm, 
   contacts.sort((a, b) => a.start - b.start);
   // a grip keyed on a single frame is held one frame longer, unless it was written with { extend: false }
   contacts.forEach((c, i) => { c.id = `c${i}`; if (c.start === c.end && c.end < total && !c._noExtend) c.end = Math.min(total, c.end + 1); delete c._noExtend; });
-  return {
+  const clip = {
     name, fps: FPS, length: total, scale: rig.scale, indexContacts: true, chars, contacts,
     markers: marks.map(([f, n, kind = 'marker']) => ({ f, name: n, kind })), warnings,
   };
+  Object.defineProperty(clip, 'started', { value: started, enumerable: false });   // what startFromRest changed, per wrestler
+  return clip;
 }
 
 function easeValue(e, t) {
@@ -478,9 +531,28 @@ function easeValue(e, t) {
  *   defense  keys after the boundary: the opponent stops the technique
  * Frames are absolute in all three lists. Returns the spec; build with buildMove().
  */
-export const move = spec => ({ kind: 'move', ...spec });
+export const move = spec => branchStates({ kind: 'move', ...spec });
 /** A single clip without branches (positional clips, starting positions). */
-export const single = spec => ({ kind: 'single', ...spec });
+export const single = spec => branchStates({ kind: 'single', ...spec });
+
+// ------------------------------------------------------------------ states per branch (2026-12-04)
+// spec.states: notify states named like gameplay tags (tools/BRANCH_AUTHORING.md, "States for the game"), either a list
+// [[first, last, name, payload?, wrestler?], ...] for every clip of the spec, or per branch: { all: [...], S: [...],
+// F: [...], C: [...] } (S the Success clip of a move, F its Fail clip, C a single). Two generated tables add to them by
+// spec id: the measured UWW scoring facts of tools/uww_states.mjs (Throw.* and Landing.*, written by tools/uww_facts.mjs)
+// and the tie cues of tools/tie_states.mjs (Cue.Tie.*, Cue.Level.*, Cue.Stance.*, written by tools/tie_cues.mjs).
+// tools/branch.mjs reads the states of each clip with statesOf(spec, tag).
+/** The states of one clip of a spec: tag 'S', 'F' or 'C'; sex 'Male' or 'Female' (the generated tables are measured per rig). */
+export function statesOf(spec, tag, sex = 'Male') {
+  const st = spec.states;
+  const out = !st ? [] : Array.isArray(st) ? [...st] : [...(st.all || []), ...(st[tag] || [])];
+  for (const g of spec.genStates || []) out.push(...((sex === 'Female' && g.Female && g.Female[tag]) || g[tag] || []));
+  return out;
+}
+function branchStates(spec) {
+  const gen = [UWW_STATES[spec.id], TIE_STATES[spec.id]].filter(Boolean);
+  return gen.length ? { ...spec, genStates: gen } : spec;
+}
 
 export function clipNames(spec, mirrored = false) {
   const side = spec.side ? (mirrored ? (spec.side === 'L' ? 'R' : 'L') : spec.side) : (mirrored ? 'Mirror' : '');
@@ -493,7 +565,7 @@ export function buildMove(spec, sex = 'Male') {
   if (spec.kind === 'single') {
     // a scramble keeps the boundary of the move it branches off, so that its frames up to there stay the move's
     const protect = [...((spec.calm && spec.calm.keep) || []), ...(spec.branchOf ? [spec.branchOf.setup[spec.branchOf.setup.length - 1][0]] : [])];
-    const out = { C: buildClip({ name: names.C, keys: spec.keys, marks: spec.marks || [], sex, length: spec.length, calm: spec.calm, protect }) };
+    const out = { C: buildClip({ name: names.C, keys: spec.keys, marks: spec.marks || [], sex, length: spec.length, calm: spec.calm, protect, start: spec.start }) };
     Object.defineProperty(out, 'shared', { value: spec.branchOf && spec.share !== false ? shareWithBase(out.C, spec.branchOf, sex) : null, enumerable: false });
     return out;
   }
@@ -504,7 +576,7 @@ export function buildMove(spec, sex = 'Male') {
   for (const [n, list] of [['success', success], ['defense', defense]]) if (list[0][0] <= b) throw new Error(`${spec.id}: ${n} keys must come after the boundary frame ${b}`);
   const m = spec.marks || {};
   const mk = (branch, label) => buildClip({
-    name: names[branch === success ? 'S' : 'F'], sex, keys: [...setup, ...branch], calm: spec.calm, protect: (spec.calm && spec.calm.keep) || [],
+    name: names[branch === success ? 'S' : 'F'], sex, keys: [...setup, ...branch], calm: spec.calm, protect: (spec.calm && spec.calm.keep) || [], start: spec.start,
     marks: [[b, label, 'branch'], ...(m.setup || []), ...((branch === success ? m.success : m.defense) || []).map(x => [x[0], x[1], x[2] || 'event'])],
   });
   const out = { S: mk(success, 'Follow-through'), F: mk(defense, 'Defense') };

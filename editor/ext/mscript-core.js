@@ -1,10 +1,11 @@
 /* =====================================================================================
-   Motion Script (mscript) 1.0: the language core
+   Motion Script (mscript) 1.1: the language core
    -------------------------------------------------------------------------------------
    A readable script for the clips of the Motion Editor, both ways:
 
      decompile(project)  -> script text: one time block per key frame (ms at the clip's fps),
-                            simultaneous moves joined by "+", values in each wrestler's own frame
+                            simultaneous moves joined by "+", values in each wrestler's own frame;
+                            tracks and driver groups as statements, stepTo and the movements as calls
      compile(text)       -> project (file version 2); compile(decompile(p)) equals p after
                             canonicalisation (canon(), the order of object keys)
 
@@ -20,7 +21,7 @@
    ===================================================================================== */
 var MScript = (() => {
   "use strict";
-  const VERSION = "1.0";
+  const VERSION = "1.1";
 
   // ================================================================== helpers
   const isObj = v => !!v && typeof v === "object" && !Array.isArray(v);
@@ -182,11 +183,23 @@ var MScript = (() => {
     lungeDrop: [15, "cm", "How far lunge drops the hips."],
   };
   const MIN_MS = { push: 33, to: 33, impulse: 120, snapTo: 50, release: 33, stepTo: 150, dashTo: 80, hopTo: 200, duck: 120, face: 100, retreat: 150, sidestep: 120, shuffle: 120, circle: 200, stance: 150, penetrationStep: 200, sprawl: 150, standUp: 250, lunge: 150 };
-  // Human limits of the plausibility check: speed in cm/s, acceleration in cm/s² (of the targets the solver follows).
+  // Human limits of the plausibility check, per kind of clip: speed in cm/s (from one frame to the next) and
+  // acceleration in cm/s² (over accelMs) of the targets the solver follows. speed / accel are those of the kind
+  // "general"; a clip in which a pelvis target comes down by `drop` of the rest pelvis height or more is a "throw"
+  // unless the script says limits('...'). Set on 2026-12-04 against the library (node tools/mscript_limits.mjs; the
+  // table is in README.md, "Kinematic limits"): the designer judges the values.
   const LIMITS = {
-    speed: { hand: 600, foot: 500, pelvis: 300, root: 300 },
+    speed: { hand: 1000, foot: 1000, pelvis: 400, root: 400 },
     accel: { hand: 15000, foot: 15000, pelvis: 6000, root: 6000 },
+    accelMs: 50,
+    drop: 0.25,
+    kinds: {
+      general: { doc: "Ordinary wrestling, standing and on the mat: ties, hand fighting, steps, rides, turns, escapes, holds." },
+      throw: { speed: { hand: 1500, foot: 1500, pelvis: 700, root: 700 }, accel: { hand: 30000, foot: 30000, pelvis: 15000, root: 15000 },
+        doc: "A wrestler is thrown, lifted and returned, taken down, or drops to the mat (a shot, a sprawl, a sit-out)." },
+    },
   };
+  LIMITS.kinds.general.speed = LIMITS.speed; LIMITS.kinds.general.accel = LIMITS.accel;
   const EASES = { linear: null, in: [0.42, 0, 1, 1], out: [0, 0, 0.58, 1], inOut: [0.42, 0, 0.58, 1], snap: [0.1, 0.9, 0.2, 1], anticipate: [0.5, -0.35, 0.7, 1], hold: "step" };
   const EASE_ALIASES = { inout: "inOut", "in-out": "inOut", easeInOut: "inOut", EaseInOut: "inOut", EaseIn: "in", EaseOut: "out", easeIn: "in", easeOut: "out", step: "hold", Linear: "linear" };
   const POSITIONS = ["NEUTRAL", "TIE", "SINGLE", "FRONTHEAD", "TOP", "BROKEN", "NEARFALL", "REAR"];
@@ -213,11 +226,11 @@ var MScript = (() => {
     offset: { type: "vec", unit: "cm", doc: "Where the hand holds, from the target joint (forward, left, up) in the gripping wrestler's frame.", def: "[0, 0, 0]", example: "{ offset: [2, 0, 4] }" },
     wOff: { type: "vec", unit: "cm", doc: "The same offset in the editor's world axes [x = A's left, y = up, z = A's forward] (written when the wrestler's root yaw is not a multiple of 90).", example: "{ wOff: [0, 3, 2] }" },
     ref: { type: "string", doc: "Joint of the target the offset is measured from (default: the joint named by the target).", example: "{ ref: 'neck_01' }" },
-    at: { type: "vec", unit: "cm", doc: "Point on the mat (forward, left, up) in the wrestler's own frame. Default: where the limb is.", example: "{ at: [20, 18, 14] }" },
-    pos: { type: "vec", unit: "cm", doc: "Mat point in the editor's world axes (written when the wrestler's frame cannot express it exactly).", example: "{ pos: [17, 13.9, -84] }" },
+    at: { type: "vec", unit: "cm", doc: "A point (forward, left, up) in the wrestler's own frame: where a mat pin holds the limb (default: where the limb is), or where a primitive without a bone sits.", example: "{ at: [20, 18, 14] }" },
+    pos: { type: "vec", unit: "cm", doc: "The same point in the editor's world axes (written when the wrestler's frame cannot express it exactly); for a primitive anchored to a bone, its offset in the axes of that bone.", example: "{ pos: [17, 13.9, -84] }" },
     blend: { type: "array", unit: "ms", doc: "[in, out]: keyframe form of snapTo, as the decompiler writes it. The contact is fully on at the cursor; it blends in over the 'in' ms before and out over the 'out' ms after its release. The line takes no time.", example: "{ blend: [67, 133] }" },
     orient: { type: "boolean", doc: "Hold the orientation of the limb too.", example: "{ orient: true }" },
-    enabled: { type: "boolean", doc: "false keeps the contact but switches it off.", def: true, example: "{ enabled: false }" },
+    enabled: { type: "boolean", doc: "false keeps the contact, track or driver group but switches it off.", def: true, example: "{ enabled: false }" },
     auto: { type: "boolean", doc: "The editor captures the offset and orientation from the solved pose on the first frame (resolveContacts).", def: true, example: "{ auto: false }" },
     endFrame: { type: "number", unit: "frame", doc: "Absolute last frame of the contact, for a contact that ends before it starts or without release().", example: "{ endFrame: 40 }" },
     lift: { type: "number", unit: "cm", doc: "Height of the limb at the middle of the step.", def: "8 (foot), 4 (knee), 6 (hand)", std: "liftFoot", example: "{ lift: 10 }" },
@@ -249,6 +262,26 @@ var MScript = (() => {
     back: { type: "number", unit: "cm", doc: "How far the feet go back.", std: "sprawlBack", example: "{ back: 60 }" },
     sink: { type: "number", unit: "cm", doc: "How far the hips drop.", std: "lungeDrop", example: "{ sink: 12 }" },
     level: { type: "string", doc: "Stance level to stand up into.", values: ["high", "mid", "low"], def: "mid", example: "{ level: 'high' }" },
+    id: { type: "string", doc: "Id of the marker, notify, contact, track, driver group or primitive. The decompiler writes it only where the name alone would not tell two of them apart; the other ids are in extras.ids, by name.", example: "{ id: 'ntfmx90fk24r' }" },
+    mode: { type: "string", doc: "How a track acts on the layers below it: 'override' (its value replaces them, by its weight) or 'additive' (its value is added, times its weight).", def: "override", values: ["override", "additive"], example: "{ mode: 'additive' }" },
+    weight: { type: "number", unit: "%", doc: "Weight of a track or of a LookAt, 0 to 100.", def: 100, example: "{ weight: 80 }" },
+    targets: { type: "array", doc: "Channel ids a track receives edits for in the editor (default: the channels the script keys in it).", example: "{ targets: ['pelvis.pos', 'hand_r.pos'] }" },
+    mute: { type: "boolean", doc: "A muted track does not act.", def: false, example: "{ mute: true }" },
+    solo: { type: "boolean", doc: "While a track of a wrestler is soloed, only its soloed tracks act.", def: false, example: "{ solo: true }" },
+    locked: { type: "boolean", doc: "The editor refuses edits of a locked track.", def: false, example: "{ locked: true }" },
+    note: { type: "string", doc: "A note kept with the track.", example: "{ note: 'for the left clip only' }" },
+    scriptEnabled: { type: "boolean", doc: "false keeps the script of a driver group but does not run it.", def: true, example: "{ scriptEnabled: false }" },
+    ranges: { type: "array", unit: "frames", doc: "Frame ranges on which a driver group acts, [[from, to], ...] (to null: to the end). Default: every frame.", example: "{ ranges: [[0, 19], [69, null]] }" },
+    bone: { type: "string", doc: "Bone a primitive is anchored to and follows (default: none, it sits in the world).", example: "{ bone: 'spine_03' }" },
+    rot: { type: "vec", unit: "°", doc: "Orientation of a primitive (pitch, yaw, roll), in the world or in the axes of its bone.", def: "[0, 0, 0]", example: "{ rot: [0, 180, 0] }" },
+    size: { type: "number", unit: "cm", doc: "Size of a primitive in the viewport.", def: 20, example: "{ size: 30 }" },
+    axis: { type: "string", doc: "Axis of a primitive: the axis a rotator turns about, a slider moves along, or the normal of a plane.", def: "y (rotator), x (slider), z (plane)", values: ["x", "y", "z"], example: "{ axis: 'y' }" },
+    range: { type: "array", doc: "Range of a primitive's value: [min, max] (degrees for a rotator, cm for a slider), [[min, max], [min, max]] for the u and v of a plane.", def: "±180 (rotator), ±50 (slider, plane)", example: "{ range: [-90, 90] }" },
+    value: { type: "number", doc: "Rest value of a primitive (what it has without keys); [u, v] for a plane.", def: 0, example: "{ value: 15 }" },
+    scale: { type: "number", doc: "Factor of an assignment: channel = add + scale × value.", def: 1, example: "{ scale: 0.5 }" },
+    add: { type: "number", doc: "Offset of an assignment: channel = add + scale × value.", def: 0, example: "{ add: 10 }" },
+    from: { type: "string", doc: "Which value of the primitive an assignment reads: 'value', or 'u' or 'v' of a plane.", def: "value", values: ["value", "u", "v"], example: "{ from: 'u' }" },
+    target: { type: "string", doc: "Rotation channel a LookAt writes (default: the channel of the bone: head.rot, torso.rot for spine_03, pelvis.rot, else fk.<bone>.rot).", example: "{ target: 'fk.neck_01.rot' }" },
   };
   const KEY_OPTS = ["ease", "leave", "ms", "raw"];
   const P_STD = (std, extra = {}) => ({ std, ...extra });
@@ -259,7 +292,7 @@ var MScript = (() => {
     impulse: { params: VEC, options: ["settle", "rise", "damping", "ease"], kind: "impulse", doc: "A damped spring: the effector is displaced by the vector, overshoots back and settles at rest. Clamped to the joint limits.", example: "B.elbow_l.impulse(10, 9.5, -7.8, { settle: 300 })" },
     rot: { params: ROT, options: KEY_OPTS, kind: "set", doc: "Key the rotation (degrees: pitch, yaw, roll).", example: "A.torso.rot(25, 0, 0)" },
     rotBy: { params: ROT, options: KEY_OPTS, kind: "add", doc: "Key a rotation change from the previous key (degrees). Clamped to the joint limits.", example: "A.head.rotBy(-10, 0, 0)" },
-    snapTo: { params: [P("target", "target", "B.elbow_r (a joint of the opponent) or Mat (a mat pin).")], options: ["ms", "name", "offset", "ref", "at", "blend", "orient", "enabled", "auto", "endFrame", "wOff", "pos", "raw", "drop"], kind: "snap", std: "snapMs",
+    snapTo: { params: [P("target", "target", "B.elbow_r (a joint of the opponent) or Mat (a mat pin).")], options: ["ms", "name", "offset", "ref", "at", "blend", "orient", "enabled", "auto", "endFrame", "wOff", "pos", "id", "raw", "drop"], kind: "snap", std: "snapMs",
       doc: "Grip a joint of the opponent, or pin the limb to the mat. Blends in from the cursor over ms (standard 200 ms); the line lasts that long. With blend: [in, out] it is a keyframe (fully on at the cursor).", example: "A.hand_r.snapTo(B.elbow_r)" },
     release: { params: [P("target", "target", "Optional: which open contact of this effector to end (its target).", { optional: true })], options: ["ms"], kind: "release", std: "releaseMs",
       doc: "End the latest open grip or mat pin of the effector at the cursor; it blends out over ms (standard 100 ms) and the line lasts that long.", example: "A.hand_r.release()" },
@@ -377,18 +410,58 @@ var MScript = (() => {
     lunge: { params: [P("forward", "number", "Where the lead foot is planted, forward (own frame).", { unit: "cm" }), P("left", "number", "To the left (own frame).", { unit: "cm" })], options: ["ms", "sink", "lead"], kind: "macro",
       doc: "One big step with the lead foot; the hips follow 60 % of the way and drop.", example: "A.lunge(40, 0)", std: ["lungeMs", "lungeDrop"] },
   };
+  // A track (a layer of one wrestler) and a driver group are named by A.track('...') and A.driver('...'); what follows
+  // the call writes into them.
+  WMETHODS.track = { params: [P("name", "string", "Name of the track (its id, where two tracks of the wrestler have one name).")], options: ["mode", "weight", "targets", "color", "enabled", "mute", "solo", "locked", "note", "id", "raw", "drop"], kind: "track",
+    doc: "A track of the wrestler: a layer over the base keys (project.tracks), made by its first statement. Alone it sets the track's settings; followed by a part and a move it keys the track at the cursor.", example: "A.track('Lift the hips', { mode: 'additive', weight: 80 })" };
+  WMETHODS.driver = { params: [P("name", "string", "Name of the driver group (its id, where two groups of the wrestler have one name).")], options: ["enabled", "scriptEnabled", "ranges", "id", "raw", "drop"], kind: "driver",
+    doc: "A driver group of the wrestler (project.drivers.groups), made by its first statement: primitives dragged in the viewport, assignments from their values to channels, and a script. Alone it sets the group's settings; followed by rotator, slider, plane, assign, lookAt, script or key it writes into the group.", example: "A.driver('Spine twist', { enabled: false })" };
+  // What a track takes besides the parts of its wrestler (A.track('Lift').pelvis.to(...)).
+  const TMETHODS = {
+    weight: { params: [P("value", "number", "The weight curve of the track.", { unit: "%" })], options: KEY_OPTS, kind: "set", doc: "Key the weight curve of the track (0 to 100; it multiplies the track's weight). Without a value: hold.", example: "A.track('Lift the hips').weight(0)" },
+    weightBy: { params: [P("delta", "number", "The weight curve of the track.", { unit: "%" })], options: KEY_OPTS, kind: "add", doc: "Key a change of the weight curve of the track from its previous key.", example: "A.track('Lift the hips').weightBy(50)" },
+    hold: { ...WMETHODS.hold, doc: "Key each named channel of the track with the value it has (a hold).", example: "A.track('Lift the hips').hold(pelvis.to, hand_r.to)" },
+    channel: { ...WMETHODS.channel, doc: "Set properties of a channel of the track (the path type: interp 'linear').", example: "A.track('Lift the hips').channel('pelvis.pos', { interp: 'linear' })" },
+  };
+  const PRIM = (what, example) => ({ params: [P("name", "string", "Name of the primitive (its id, where two primitives of the group have one name).")], options: ["bone", "at", "pos", "rot", "size", "axis", "range", "value", "id", "raw", "drop"], kind: "prim",
+    doc: `A primitive of the group: ${what}. It sits in the world (at) or on a bone (bone, pos); key() keys its value.`, example });
+  const PRIM_NAME = P("primitive", "string", "Name of the primitive.");
+  // Statements of a driver group (A.driver('Spine twist').rotator(...)).
+  const DMETHODS = {
+    rotator: PRIM("a ring with a handle, whose value is an angle about its axis in degrees", "A.driver('Spine twist').rotator('Twist', { bone: 'pelvis', pos: [0, 14, 0], range: [-60, 60] })"),
+    slider: PRIM("a rail with a knob, whose value is a distance along its axis in cm", "A.driver('Reach').slider('Lift', { at: [45, 0, 140], range: [0, 30] })"),
+    plane: PRIM("a square with a puck, whose value is two coordinates u and v in cm", "A.driver('LookAt').plane('Look target', { at: [70, 0, 160], range: [[-60, 60], [-45, 45]] })"),
+    assign: { params: [PRIM_NAME, P("channel", "channelId", "Channel that is driven, for example 'head.rot' or 'fk.spine_01.rot'."), P("component", "component", "Which number of the channel: forward, left, up (a position), pitch, yaw, roll (a rotation), x, y, z (an FK channel); none for a channel of one number.", { optional: true })],
+      options: ["scale", "add", "from", "raw", "drop"], kind: "assign", doc: "Drive a channel from the value of a primitive: channel = add + scale × value. Several assignments on one primitive move bones together.", example: "A.driver('Spine twist').assign('Twist', 'fk.spine_01.rot', 'y', { scale: 0.2 })" },
+    lookAt: { params: [PRIM_NAME, P("bone", "string", "Bone whose forward axis is aimed at the handle: the head, the neck or a limb bone.")], options: ["weight", "target", "raw", "drop"], kind: "lookAt",
+      doc: "Aim a bone at the handle of a primitive (yaw within 90 degrees, pitch within 70).", example: "A.driver('LookAt').lookAt('Look target', 'head')" },
+    script: { params: [P("text", "string", "JavaScript that runs once per frame (README, Drivers). A string between backticks may span lines.")], options: [], kind: "script",
+      doc: "The script of the group. The editor runs it only when its text is trusted in the tab (Drivers tab, Trust scripts in this project).", example: "A.driver('Lag').script(`$head.yaw = clamp($prim.Turn.value, -80, 80);`)" },
+    key: { params: [PRIM_NAME, P("value", "number", "Its value at the cursor: degrees, cm, or u and v of a plane.")], options: KEY_OPTS, kind: "set", variadic: true,
+      doc: "Key the value of a primitive at the cursor. Without a value: hold.", example: "A.driver('Lag').key('Turn', 60, { ease: 'inOut' })" },
+    keyBy: { params: [PRIM_NAME, P("delta", "number", "The change of its value: degrees, cm, or u and v of a plane.")], options: KEY_OPTS, kind: "add", variadic: true,
+      doc: "Key a change of the value of a primitive from its previous key.", example: "A.driver('Lag').keyBy('Turn', -15)" },
+    channel: { params: [PRIM_NAME, P("props", "object", "Channel properties: { interp: 'linear' }.")], options: [], kind: "channel", doc: "Set properties of the key channel of a primitive (the path type: interp 'linear').", example: "A.driver('Lag').channel('Turn', { interp: 'linear' })" },
+  };
+  const TRACK_COLORS = ["#38bdf8", "#f472b6", "#a3e635", "#fbbf24", "#c084fc", "#fb923c", "#2dd4bf", "#f87171"];      // the editor's (core-1.2.js)
+  const PRIM_RANGE = { rotator: [-180, 180], slider: [-50, 50], plane: [[-50, 50], [-50, 50]] }, PRIM_AXIS = { rotator: "y", slider: "x", plane: "z" };
+  // names of the three numbers of a channel, in the order the editor stores them
+  const COMPONENTS = { pos: ["left", "up", "forward"], rot: ["pitch", "yaw", "roll"], vec: ["x", "y", "z"] };
+  const lookTarget = bone => ({ head: "head.rot", spine_03: "torso.rot", pelvis: "pelvis.rot" }[bone] || `fk.${bone}.rot`);
+  const knownChannel = chId => !!CONTROLS[chId] || /^fk\..+\.(rot|pos)$/.test(chId) || /^ikfk\./.test(chId);
   // Global functions.
   const GLOBALS = {
     clip: { params: [P("name", "string", "Name of the clip.")], options: ["fps", "rig", "take", "start"], doc: "The clip's name, frame rate, character set and take. Write it first.", example: "clip('T_ArmDrag_R_S', { fps: 60, rig: 'Male' })" },
     defaults: { params: [P("values", "object", "Standard durations and sizes, for example { snapMs: 250 }.")], options: Object.keys(STD), doc: "Change the standard durations and sizes for the rest of the script.", example: "defaults({ snapMs: 200, releaseMs: 100, stepMs: 300 })" },
+    limits: { params: [P("kind", "string", "Kind of clip: 'general' or 'throw'.")], options: [], doc: "The limits of the kinematic checks for this clip: 'general' (ordinary wrestling) or 'throw' (a wrestler is thrown, lifted, taken down or drops to the mat). Without it the kind follows from the motion (see Kinematic limits).", example: "limits('throw')" },
     delay: { params: [P("ms", "number", "How long.", { unit: "ms" })], options: [], doc: "Advance the time cursor. Each key falls on the frame nearest to the cursor (frame = round(ms × fps / 1000)).", example: "delay(500)" },
     wait: { params: [P("ms", "number", "How long.", { unit: "ms" })], options: [], doc: "The same as delay.", example: "wait(250)" },
     at: { params: [P("ms", "number", "Time from the start of the clip.", { unit: "ms" })], options: [], doc: "Set the time cursor.", example: "at(1200)" },
     atFrame: { params: [P("frame", "number", "Frame number.", { unit: "frame" })], options: [], doc: "Set the time cursor to an exact frame (used for fractional frames).", example: "atFrame(48)" },
     end: { params: [], options: [], doc: "The clip ends at the cursor (its last frame).", example: "end()" },
-    mark: { params: [P("name", "string", "Name of the marker.")], options: ["kind", "raw", "drop"], doc: "A frame marker at the cursor (an event by default; kind 'branch' is a branch boundary).", example: "mark('Bridge')" },
-    notify: { params: [P("name", "string", "Name of the Anim Notify.")], options: ["track", "ms", "frames", "char", "payload", "color", "class", "raw", "drop"], doc: "An Anim Notify at the cursor; with ms (or frames) a notify state of that length.", example: "notify('Grip', { track: 'Events', payload: { label: 'Grip' } })" },
-    extras: { params: [P("data", "object", "Data that the statements do not show.")], options: [], doc: "Data of the clip that the statements do not show (ids, solved grip offsets, tracks, drivers, wrestler settings). The decompiler writes it last; keep it to keep the clip exact.", example: "extras({ ... })" },
+    mark: { params: [P("name", "string", "Name of the marker.")], options: ["kind", "id", "raw", "drop"], doc: "A frame marker at the cursor (an event by default; kind 'branch' is a branch boundary).", example: "mark('Bridge')" },
+    notify: { params: [P("name", "string", "Name of the Anim Notify.")], options: ["track", "ms", "frames", "char", "payload", "color", "class", "id", "raw", "drop"], doc: "An Anim Notify at the cursor; with ms (or frames) a notify state of that length.", example: "notify('Grip', { track: 'Events', payload: { label: 'Grip' } })" },
+    extras: { params: [P("data", "object", "Data that the statements do not show.")], options: [], doc: "Data of the clip that the statements do not show (ids, solved grip offsets, wrestler settings, the body measures of the movements, fields the editor does not know). The decompiler writes it last; keep it to keep the clip exact.", example: "extras({ ... })" },
   };
   const GLOBAL_ALIAS = { Delay: "delay", Wait: "wait", Mark: "mark", End: "end" };
   const WRESTLER_ALIAS = { A: "A", B: "B", Player_A: "A", Player_B: "B", PlayerA: "A", PlayerB: "B" };
@@ -398,7 +471,7 @@ var MScript = (() => {
     Mat: "The mat: snapTo(Mat) pins a foot, knee or hand where it is (or at { at: [f, l, u] }).",
   };
   for (const n of POSITIONS) CONSTANTS[n] = `Position ${n}: ${POSITION_DOC[n]}`;
-  const SCHEMA = { version: VERSION, STD, MIN_MS, LIMITS, EASES, POSITIONS, OPTIONS, METHODS, EFFECTORS, WMETHODS, GLOBALS, JOINTS, CONSTANTS };
+  const SCHEMA = { version: VERSION, STD, MIN_MS, LIMITS, EASES, POSITIONS, OPTIONS, METHODS, EFFECTORS, WMETHODS, TMETHODS, DMETHODS, GLOBALS, JOINTS, CONSTANTS };
 
   // ================================================================== tokenizer and parser
   const PUNCT = "()[]{}.,:;+-*/=";
@@ -608,7 +681,7 @@ var MScript = (() => {
     const S = {
       name: base ? base.name : "Untitled", fps: base && base.fps ? base.fps : 60, take: base ? base.take || "" : "", rig: rigOfProject(base), start: "NEUTRAL", length: null,
       cursor: 0, exact: null, std: Object.fromEntries(Object.entries(STD).map(([k, v]) => [k, v[0]])),
-      chars: {}, order: [], contacts: [], open: [], markers: [], notifies: [], extras: null, vars: {},
+      chars: {}, order: [], contacts: [], open: [], markers: [], notifies: [], tracks: [], groups: [], decls: 0, extras: null, vars: {},
       map: [], blocks: [], seeded: new Set(), sawClip: false, curStmt: null, rigs: opts.rigs || {},
     };
     const charIds = () => S.order;
@@ -626,7 +699,8 @@ var MScript = (() => {
       if (leave !== undefined) k.leave = leave;
       if (raw) k.raw = clone(raw);
       ch.keys.set(f, k);
-      S.map.push({ kind: "key", char: id, ch: chId, f, src: k.src });
+      const lay = S.chars[id].layer;
+      S.map.push(lay ? { kind: "layerKey", char: lay.char, layer: lay.name, ch: chId, f, src: k.src } : { kind: "key", char: id, ch: chId, f, src: k.src });
       return k;
     }
     // the keys of a channel as the editor would store them (eases moved onto the earlier key)
@@ -677,6 +751,8 @@ var MScript = (() => {
     // the value of a channel at the cursor, for a hold or a relative move (seeds the wrestler when nothing is keyed)
     function current(id, chId, f, node, without) {
       let v = valueAt(id, chId, f, without);
+      const lay = S.chars[id] && S.chars[id].layer;        // a track or a driver group: its neutral value, never a position
+      if (lay) return v !== null ? v : lay.rest(chId);
       if (v === null) { seed(id, node); v = valueAt(id, chId, f); }
       if (v === null) v = clone(CONTROLS[chId] ? CONTROLS[chId][1] : 0);
       return v;
@@ -797,7 +873,7 @@ var MScript = (() => {
         const from = durF ? current(id, chId, f0, node) : pk ? pk.v : current(id, chId, fKey, node);
         const d = toValue(chId, vals);
         v = Array.isArray(from) ? from.map((x, i) => dadd(x, d[i])) : dadd(from, d);
-        v = clampTo(chId, v, node);
+        if (!S.chars[id].layer) v = clampTo(chId, v, node);
       }
       if (durF > 0) {
         const c = S.chars[id] && S.chars[id].ch[chId];
@@ -867,7 +943,7 @@ var MScript = (() => {
       for (const k of ["orient", "enabled", "auto"]) if (options[k] !== undefined) c[k] = options[k];
       if (options.raw) Object.assign(c, clone(options.raw));
       for (const k of options.drop || []) delete c[k];
-      const rec = { c, id, eff: effId, effName, target: tgt, keyframe, src: S.curStmt, closed: false };
+      const rec = { c, id, eff: effId, effName, target: tgt, keyframe, src: S.curStmt, closed: false, inlineId: options.id, noId: (options.drop || []).includes("id") };
       if (options.endFrame !== undefined) { c.end = num(options.endFrame, "endFrame", node); rec.closed = true; }
       else S.open.push(rec);
       S.contacts.push(rec);
@@ -885,7 +961,7 @@ var MScript = (() => {
       }
       if (i < 0) throw new CompileError(`${id}.${effName} has no open grip or mat pin to release.`, node);
       const r = S.open.splice(i, 1)[0];
-      r.closed = true; r.relSrc = S.curStmt;
+      r.closed = true; r.relSrc = r.closeSrc = S.curStmt;
       if (r.keyframe && options.ms === undefined) { r.c.end = f0; return 0; }
       const ms = options.ms !== undefined ? options.ms : S.std.releaseMs, bf = durationOf(ms, "ms", optNodeOf(optNode, "ms", node), "release");
       r.c.end = f0; r.c.blendOut = bf;
@@ -895,7 +971,7 @@ var MScript = (() => {
     function unpin(id, effId, f) {
       for (let i = S.open.length - 1; i >= 0; i--) {
         const r = S.open[i];
-        if (r.id === id && r.eff === effId && r.c.type === "pin") { r.c.end = Math.max(r.c.start, f); r.closed = true; S.open.splice(i, 1); }
+        if (r.id === id && r.eff === effId && r.c.type === "pin") { r.c.end = Math.max(r.c.start, f); r.closed = true; r.closeSrc = S.curStmt; S.open.splice(i, 1); }
       }
     }
     const pinned = (id, effId) => S.open.some(r => r.id === id && r.eff === effId && r.c.type === "pin");
@@ -1254,6 +1330,12 @@ var MScript = (() => {
           for (const [k, v] of Object.entries(vals)) { if (!(k in STD)) throw new CompileError(`defaults() has no value ${k}.` + suggest(k, Object.keys(STD)), node); S.std[k] = num(v, k, node); }
           return 0;
         }
+        case "limits": {
+          if (!knownKind(args[0])) throw new CompileError(`limits() takes the kind of clip: ${Object.keys(LIMITS.kinds).map(k => "'" + k + "'").join(" or ")}.`, node);
+          S.limits = args[0];
+          S.map.push({ kind: "limits", name: args[0], src: S.curStmt });
+          return 0;
+        }
         case "delay": case "wait": { const ms = num(args[0], "delay", node); if (ms < 0) throw new CompileError("A delay cannot be negative; use at() to go back.", node); if (S.exact !== null) { S.cursor = framesToMs(S.exact, S.fps); S.exact = null; } S.cursor = dadd(S.cursor, ms); return 0; }
         case "at": { const ms = num(args[0], "at", node); if (ms < 0) throw new CompileError("Time cannot be negative.", node); S.cursor = ms; S.exact = null; return 0; }
         case "atFrame": { const f = num(args[0], "atFrame", node); if (f < 0) throw new CompileError("A frame cannot be negative.", node); S.exact = f; S.cursor = framesToMs(f, S.fps); return 0; }
@@ -1264,7 +1346,7 @@ var MScript = (() => {
           if (!["event", "marker", "branch"].includes(m.kind)) warn(optNodeOf(optNode, "kind", node), `Unknown marker kind ${m.kind}.`);
           if (options.raw) Object.assign(m, clone(options.raw));
           for (const k of options.drop || []) delete m[k];
-          S.markers.push({ m, src: S.curStmt });
+          S.markers.push({ m, src: S.curStmt, id: options.id, noId: (options.drop || []).includes("id") });
           S.map.push({ kind: "marker", f: m.f, src: S.curStmt });
           return 0;
         }
@@ -1276,15 +1358,135 @@ var MScript = (() => {
           if (options.char !== undefined) n.char = options.char;
           if (options.raw) Object.assign(n, clone(options.raw));
           for (const k of options.drop || []) delete n[k];
-          S.notifies.push({ n, src: S.curStmt });
+          S.notifies.push({ n, src: S.curStmt, id: options.id, noId: (options.drop || []).includes("id") });
           S.map.push({ kind: "notify", f: n.f, src: S.curStmt });
           return 0;
         }
         default: throw new CompileError(`Unknown function ${name}.`, node);
       }
     }
+    // ---- tracks and driver groups
+    // A track or a group keeps its keys as a wrestler does, under a name of its own that no wrestler has, so putKey,
+    // keyMove and the eases work on it unchanged; its channels start from a neutral value.
+    const optType = (v, type, name, node) => {
+      const n = x => typeof x === "number" && Number.isFinite(x);
+      const ok = type === "array" ? Array.isArray(v) : type === "vec3" ? Array.isArray(v) && v.length === 3 && v.every(n) : type === "number" ? n(v) : typeof v === type;
+      if (!ok) throw new CompileError(`${name} must be ${type === "vec3" ? "three numbers" : type === "array" ? "a list" : "a " + type}.`, node);
+      return v;
+    };
+    function declare(rec, options, types, node, optNode) {
+      for (const [k, v] of Object.entries(options)) {
+        const at = optNodeOf(optNode, k, node);
+        if (k === "id") { if (typeof v !== "string" && typeof v !== "number") throw new CompileError("id must be a string.", at); rec.id = v; }
+        else if (k === "raw") { if (!isObj(v)) throw new CompileError("raw must be an object.", at); rec.raw = { ...(rec.raw || {}), ...clone(v) }; }
+        else if (k === "drop") { optType(v, "array", "drop", at); rec.drop = [...new Set([...(rec.drop || []), ...v])]; }
+        else { if (types[k]) optType(v, types[k], k, at); rec.opts[k] = clone(v); }
+      }
+    }
+    // the record of `list` that a statement names: by its id, else by its name ({ id } of another one: a second with that name)
+    function named(list, key, options) {
+      let r = list.find(x => x.id !== undefined && x.id === key);
+      if (!r && options.id !== undefined) r = list.find(x => x.name === key && x.id === options.id) || list.find(x => x.name === key && x.id === undefined);
+      else if (!r) r = list.find(x => x.name === key);
+      return r || null;
+    }
+    const TRACK_TYPES = { mode: "string", weight: "number", targets: "array", color: "string", enabled: "boolean", mute: "boolean", solo: "boolean", locked: "boolean", note: "string" };
+    function trackOf(id, key, options, node, optNode) {
+      let t = named(S.tracks.filter(x => x.char === id), key, options);
+      if (options.mode !== undefined && !["override", "additive"].includes(options.mode)) throw new CompileError("mode is 'override' or 'additive'.", optNodeOf(optNode, "mode", node));
+      if (!t) {
+        t = { char: id, name: key, opts: {}, store: `${id}/track/${S.tracks.length}`, src: S.curStmt };
+        t.rest = chId => (chId === "track.weight" ? 100 : t.opts.mode !== "additive" && CONTROLS[chId] ? clone(CONTROLS[chId][1]) : ["num", "enum"].includes(typeOf(chId)) ? 0 : [0, 0, 0]);
+        S.chars[t.store] = { id: t.store, ch: {}, props: {}, layer: t };
+        S.tracks.push(t);
+        S.map.push({ kind: "track", char: id, name: key, src: S.curStmt });
+      }
+      declare(t, options, TRACK_TYPES, node, optNode);
+      return t;
+    }
+    const GROUP_TYPES = { enabled: "boolean", scriptEnabled: "boolean", ranges: "array" };
+    function groupOf(id, key, options, node, optNode) {
+      let g = named(S.groups.filter(x => x.char === id), key, options);
+      if (!g) {
+        g = { char: id, name: key, opts: {}, prims: [], store: `${id}/driver/${S.groups.length}`, src: S.curStmt };
+        g.rest = chId => { const q = g.prims[+chId.slice(1)]; return q && q.opts.value !== undefined ? clone(q.opts.value) : q && q.type === "plane" ? [0, 0] : 0; };
+        S.chars[g.store] = { id: g.store, ch: {}, props: {}, layer: g };
+        S.groups.push(g);
+        S.map.push({ kind: "driver", char: id, name: key, src: S.curStmt });
+      }
+      declare(g, options, GROUP_TYPES, node, optNode);
+      return g;
+    }
+    const PRIM_TYPES = { bone: "string", at: "vec3", pos: "vec3", rot: "vec3", size: "number", axis: "string", range: "array" };
+    // what follows A.driver('name'): rotator, slider, plane, assign, lookAt, script, key, keyBy, channel
+    function runDriver(id, g, rest, term) {
+      if (!rest.length) { S.decls++; return 0; }
+      const m = rest[0], call = rest[1];
+      if (m.k !== "name" || !DMETHODS[m.v]) throw new CompileError(`A driver group has no ${m.k === "name" ? m.v : "such statement"}. Its statements: ${Object.keys(DMETHODS).join(", ")}.` + (m.k === "name" ? suggest(m.v, Object.keys(DMETHODS)) : ""), m);
+      if (!call || call.k !== "call" || rest.length !== 2) throw new CompileError(`${m.v} is a statement of a driver group: write ${m.v}(...).`, m);
+      const def = DMETHODS[m.v], { args, options, optNode } = argsOf(call, def, `driver.${m.v}()`);
+      const isNum = x => typeof x === "number" && Number.isFinite(x);
+      if (m.v === "script") {
+        if (typeof args[0] !== "string") throw new CompileError("script() needs the text of the script.", call);
+        g.script = args[0]; S.decls++;
+        return 0;
+      }
+      if (typeof args[0] !== "string" || !args[0]) throw new CompileError(`${m.v}() needs the name of the primitive.`, call);
+      if (def.kind === "prim") {
+        let q = named(g.prims, args[0], options);
+        if (q && q.type !== m.v) throw new CompileError(`${args[0]} is a ${q.type} of this group already.`, call);
+        if (!q) { q = { name: args[0], type: m.v, opts: {}, assign: [], src: S.curStmt }; g.prims.push(q); }
+        if (options.axis !== undefined && !["x", "y", "z"].includes(options.axis)) throw new CompileError("axis is 'x', 'y' or 'z'.", optNodeOf(optNode, "axis", term));
+        if (options.value !== undefined && !(m.v === "plane" ? Array.isArray(options.value) && options.value.length === 2 && options.value.every(isNum) : isNum(options.value)))
+          throw new CompileError(m.v === "plane" ? "The value of a plane is [u, v]." : `The value of a ${m.v} is a number.`, optNodeOf(optNode, "value", term));
+        declare(q, options, PRIM_TYPES, term, optNode);
+        if (q.opts.at !== undefined) {
+          if (q.opts.bone !== undefined) throw new CompileError("A primitive on a bone takes pos (its offset in the axes of the bone), not at.", optNodeOf(optNode, "at", term));
+          const w = ownPointToWorld(id, q.opts.at);
+          if (!w) throw new CompileError("This wrestler's root yaw is not a multiple of 90 degrees: give the place as pos (world axes).", optNodeOf(optNode, "at", term));
+          q.opts.pos = w; delete q.opts.at;
+        }
+        S.decls++;
+        return 0;
+      }
+      const q = named(g.prims, args[0], {});
+      if (!q) throw new CompileError(`This group has no primitive ${args[0]}: make it first with rotator, slider or plane.` + suggest(args[0], g.prims.map(x => x.name)), call.args[0] || call);
+      const qi = g.prims.indexOf(q), rawDrop = a => { if (options.raw) Object.assign(a, clone(options.raw)); for (const d of options.drop || []) delete a[d]; return a; };
+      switch (m.v) {
+        case "assign": {
+          const target = args[1];
+          if (typeof target !== "string" || !target) throw new CompileError("assign() needs the channel that is driven, for example 'head.rot'.", call.args[1] || call);
+          let comp = args[2] === undefined ? null : args[2];
+          if (typeof comp === "string") {
+            const names = COMPONENTS[typeOf(target)] || [], i = names.indexOf(comp);
+            if (i < 0) throw new CompileError(names.length ? `${target} has no ${comp}: its numbers are ${names.join(", ")}.` + suggest(comp, names) : `${target} is one number: leave the component out.`, call.args[2] || call);
+            comp = i;
+          } else if (comp !== null && !isNum(comp)) throw new CompileError("The component is a name (forward, left, up, pitch, yaw, roll, x, y, z) or a number.", call.args[2] || call);
+          const a = { target, component: comp, scale: options.scale !== undefined ? num(options.scale, "scale", term) : 1, offset: options.add !== undefined ? num(options.add, "add", term) : 0, from: options.from !== undefined ? options.from : "value" };
+          if (!["value", "u", "v"].includes(a.from)) throw new CompileError("from is 'value', 'u' or 'v'.", optNodeOf(optNode, "from", term));
+          q.assign.push(rawDrop(a)); S.decls++;
+          return 0;
+        }
+        case "lookAt": {
+          const bone = args[1];
+          if (typeof bone !== "string" || !bone) throw new CompileError("lookAt() needs the bone that is aimed, for example 'head'.", call.args[1] || call);
+          const w = options.weight !== undefined ? num(options.weight, "weight", term) : 100;
+          q.assign.push(rawDrop({ target: options.target !== undefined ? options.target : lookTarget(bone), component: null, scale: w / 100, offset: 0, from: "value", kind: "lookAt", bone })); S.decls++;
+          return 0;
+        }
+        case "key": case "keyBy": {
+          const vals = args.slice(1), n = q.type === "plane" ? 2 : 1;
+          if (vals.length && (vals.length !== n || !vals.every(isNum))) throw new CompileError(q.type === "plane" ? "A plane is keyed with u and v." : `A ${q.type} is keyed with one number.`, call);
+          return keyMove(g.store, "#" + qi, def.kind, vals, options, term, optNode);
+        }
+        default: {                                     // channel
+          const ch = chanOf(g.store, "#" + qi); ch.props = { ...(ch.props || {}), ...(isObj(args[1]) ? args[1] : {}) }; S.decls++;
+          return 0;
+        }
+      }
+    }
     function runTerm(term) {
-      const segs = chainOf(term);
+      let segs = chainOf(term);
       if (!segs.length || segs[0].k !== "name") throw new CompileError("A statement starts with a wrestler (A, B) or a function (delay, mark, ...).", term);
       const head = segs[0].v;
       // global functions
@@ -1301,6 +1503,23 @@ var MScript = (() => {
       if (S.order.length && !S.order.includes(id) && S.extras0 && S.extras0.chars && !S.extras0.chars[id]) throw new CompileError(`This clip has no wrestler ${id}.`, segs[0]);
       ensureChar(id);
       if (segs.length < 2) throw new CompileError(`${head} alone does nothing: write ${head}.<part>.<move>(...) or ${head}.pose(...).`, term);
+      // a track or a driver group of the wrestler: sid is where the keys go (the wrestler itself, or the track)
+      let sid = id, layer = null;
+      if (segs[1].k === "name" && (segs[1].v === "track" || segs[1].v === "driver") && segs[2] && segs[2].k === "call") {
+        const what = segs[1].v, { args, options, optNode } = argsOf(segs[2], WMETHODS[what], `${id}.${what}()`);
+        if (typeof args[0] !== "string" || !args[0]) throw new CompileError(`${what}() needs the name of the ${what === "track" ? "track" : "driver group"}.`, segs[2]);
+        if (what === "driver") return runDriver(id, groupOf(id, args[0], options, segs[2], optNode), segs.slice(3), term);
+        layer = trackOf(id, args[0], options, segs[2], optNode); sid = layer.store;
+        if (segs.length === 3) { S.decls++; return 0; }
+        segs = [segs[0], ...segs.slice(3)];
+        const m = segs[1];
+        if (m.k === "name" && (m.v === "weight" || m.v === "weightBy")) {
+          if (!segs[2] || segs[2].k !== "call" || segs.length !== 3) throw new CompileError(`${m.v} is a move: write ${m.v}(...).`, m);
+          const def = TMETHODS[m.v], r = argsOf(segs[2], def, `track.${m.v}()`);
+          if (r.args.length && typeof r.args[0] !== "number") throw new CompileError("The weight curve is keyed with a number (0 to 100).", segs[2]);
+          return keyMove(sid, "track.weight", def.kind, r.args, r.options, term, r.optNode);
+        }
+      }
       const s1 = segs[1];
       // wrestler methods
       if (s1.k === "name" && s1.v === "hold" && segs[2] && segs[2].k === "call" && segs.length === 3) {
@@ -1316,11 +1535,12 @@ var MScript = (() => {
           const chId = effName ? EFFECTORS[effName].methods[ch[1].v] : null;
           if (!effName || typeof chId !== "string" || !chId.includes(".") || METHODS[ch[1].v].kind !== "set")
             throw new CompileError("hold() takes moves such as torso.rot, hand_l.to or elbow_r.swivel." + (ch[0] && ch[0].k === "name" && !EFF_ALIAS[ch[0].v] ? suggest(ch[0].v, Object.keys(EFFECTORS)) : ""), n);
-          keyMove(id, chId, "set", [], options, n, optNode);
+          keyMove(sid, chId, "set", [], options, n, optNode);
         }
         return 0;
       }
       if (s1.k === "name" && WMETHODS[s1.v] && segs[2] && segs[2].k === "call" && segs.length === 3) {
+        if (layer && s1.v !== "channel") throw new CompileError(`Only keys go into a track: ${s1.v}() belongs to the wrestler itself.`, s1);
         const def = WMETHODS[s1.v], { args, options, optNode } = argsOf(segs[2], def, `${id}.${s1.v}()`);
         if (s1.v === "pose") {
           const p = args[0];
@@ -1332,7 +1552,7 @@ var MScript = (() => {
         }
         if (s1.v === "channel") {
           if (typeof args[0] !== "string") throw new CompileError("channel() needs a channel id.", segs[2]);
-          const ch = chanOf(id, args[0]); ch.props = { ...(ch.props || {}), ...(args[1] || {}) }; return 0;
+          const ch = chanOf(sid, args[0]); ch.props = { ...(ch.props || {}), ...(args[1] || {}) }; if (layer) S.decls++; return 0;
         }
         return macro(id, s1.v, args, options, term, optNode);
       }
@@ -1356,6 +1576,7 @@ var MScript = (() => {
       }
       const ms = segs[k];
       if (!ms || ms.k !== "name") throw new CompileError(`Expected a move after ${head}.${s1.v}: ${effName ? Object.keys(EFFECTORS[effName].methods).join(", ") : Object.keys(chOverride).join(", ")}.`, segs[k - 1]);
+      if (layer && (ms.v === "snap_to" || ms.v === "invoke_force_vector")) throw new CompileError("Only keys go into a track (to, push, rot, ...).", ms);
       // dialect
       if (effName && (ms.v === "snap_to" || ms.v === "snapTo") && segs.length > k + 1 && segs[segs.length - 1].k === "name") {
         const w = segs[k + 1], j = segs[k + 2];
@@ -1378,17 +1599,18 @@ var MScript = (() => {
         const chId = chOverride[method];
         if (!chId) throw new CompileError(`No move ${method} here. Moves: ${Object.keys(chOverride).join(", ")}.`, ms);
         const def = METHODS[method], { args, options, optNode } = argsOf(call, def, method + "()");
-        return keyMove(id, chId, def.kind, args, options, term, optNode);
+        return keyMove(sid, chId, def.kind, args, options, term, optNode);
       }
       const ed = EFFECTORS[effName];
       if (!(method in ed.methods)) throw new CompileError(`${effName} has no move ${method}. Moves: ${Object.keys(ed.methods).join(", ")}.` + suggest(method, Object.keys(ed.methods)), ms);
       const def = METHODS[method], { args, options, optNode } = argsOf(call, def, `${effName}.${method}()`);
+      if (layer && def.kind !== "set" && def.kind !== "add") throw new CompileError(`Only keys go into a track (to, push, rot, ...): ${method} belongs to the wrestler itself.`, ms);
       switch (def.kind) {
         case "snap": return snap(id, effName, args[0], options, term, optNode);
         case "release": return release(id, effName, args[0], options, term, optNode);
         case "step": return stepTo(id, effName, args, options, term, optNode);
         case "impulse": return impulse(id, effName, args, options, term, optNode);
-        default: return pushMove(id, effName, method, args, options, term, optNode);
+        default: return pushMove(sid, effName, method, args, options, term, optNode);
       }
     }
     function pushMove(id, effName, method, args, options, node, optNode) {
@@ -1445,6 +1667,9 @@ var MScript = (() => {
     else if (base && Array.isArray(base.chars)) for (const c of base.chars) ensureChar(c.id);
     else { ensureChar("A"); ensureChar("B"); }
     if (S.extras0 && isObj(S.extras0.base)) for (const [cid, b] of Object.entries(S.extras0.base)) if (S.chars[cid]) S.chars[cid].base = b;
+    // the body measures the movements of a decompiled script were made with (extras.rigs) come before opts.rigs, so
+    // its stepTo, duck, ... give the same keys whatever character the compiler is told about
+    if (S.extras0 && isObj(S.extras0.rigs)) S.rigs = S.extras0.rigs;
 
     // ---- the main pass
     for (const st of parsed.stmts) {
@@ -1456,14 +1681,16 @@ var MScript = (() => {
           S.vars[st.name] = evalArg(st.value);
           continue;
         }
-        const f0 = frameNow();
+        const f0 = frameNow(), decls0 = S.decls;
         let dur = 0;
         for (const term of st.terms) {
           S.curStmt = { ...src, term: where(term.s, term.e) };
           dur = Math.max(dur, runTerm(term) || 0);
         }
         const head0 = st.terms.length === 1 ? (chainOf(st.terms[0])[0] || {}).v : null;
-        const isTime = ["delay", "wait", "Delay", "Wait", "at", "atFrame", "clip", "defaults", "extras", "end"].includes(head0);
+        // statements that are not part of a time block: the cursor, the clip's settings, and what only makes or
+        // sets a track, a driver group, a primitive, an assignment or a script
+        const isTime = ["delay", "wait", "Delay", "Wait", "at", "atFrame", "clip", "defaults", "limits", "extras", "end"].includes(head0) || S.decls - decls0 === st.terms.length;
         if (!isTime) S.blocks.push({ f: f0, line: src.line, endLine: src.endLine });
         else if (["delay", "wait", "Delay", "Wait", "at", "atFrame"].includes(head0)) S.blocks.push({ f: frameNow(), line: src.line, endLine: src.endLine, time: true });
         if (dur > 0) { if (S.exact !== null) { S.cursor = framesToMs(S.exact, S.fps); S.exact = null; } S.cursor = dadd(S.cursor, framesToMs(dur, S.fps)); }
@@ -1477,7 +1704,7 @@ var MScript = (() => {
     // ---- the project
     const ex = S.extras || {};
     const { project, fresh } = finish(S, ex, keysOf, base, warnings, where);
-    return { ok: true, errors, warnings, project, fresh, map: S.map, blocks: S.blocks, fps: S.fps };
+    return { ok: true, errors, warnings, project, fresh, map: S.map, blocks: S.blocks, fps: S.fps, ...(opts._state ? { state: S } : {}) };
   }
   function contactName(effName, tgt) {
     const W = effName.endsWith("_l") ? "Left" : "Right", part = effName.split("_")[0];
@@ -1528,30 +1755,128 @@ var MScript = (() => {
       if (!("follow" in out)) out.follow = clone(CHAR_META.A.follow);
       return out;
     });
-    // contacts
+    // ---- ids. No id depends on the position of a statement: an item takes the id written on its own statement
+    //      ({ id }), else the id extras.ids keeps under its name, else an id made from the clip's name and its own
+    //      name. (A script written by mscript 1.0 lists the ids of markers and notifies by position; that still reads.)
     const ids = isObj(ex.ids) ? ex.ids : {};
+    // list: [{ name, id, noId, src, table, tag }] in the order of the statements; an item's own table (the names of
+    // one wrestler or one group) and tag stand in for the common ones
+    const idsFor = (list, table, prefix, tag, what) => {
+      const out = new Array(list.length), seen = new Set(), claimed = new Set(), count = new Map();
+      const tableOf = x => (x.table !== undefined ? x.table : table), keyOf = x => (x.tag !== undefined ? x.tag : tag) + "/" + x.name;
+      list.forEach((x, i) => {
+        if (x.noId || x.id === undefined) return;
+        if (seen.has(x.id) && x.src) warnings.push({ ...x.src, msg: `Two ${what} have the id ${JSON.stringify(x.id)}: change or remove one of them.`, kind: "warning" });
+        seen.add(x.id); out[i] = x.id;
+      });
+      list.forEach((x, i) => {
+        if (x.noId || out[i] !== undefined) return;
+        const t = tableOf(x);
+        if (Array.isArray(t)) { if (t[i] !== undefined) out[i] = t[i]; }
+        else if (ownKey(t, x.name) && !claimed.has(keyOf(x))) { claimed.add(keyOf(x)); out[i] = t[x.name]; }
+        if (out[i] !== undefined) seen.add(out[i]);
+      });
+      list.forEach((x, i) => {
+        if (x.noId || out[i] !== undefined) return;
+        let k = count.get(keyOf(x)) || 0, id;
+        do { id = prefix + hashId(S.name + "/" + keyOf(x) + (k ? "#" + k : "")); k++; } while (seen.has(id));
+        count.set(keyOf(x), k); seen.add(id); out[i] = id;
+      });
+      return out;
+    };
+    // contacts: the solved offsets and the id of extras.contacts go to the contact with the same signature; of several
+    // with one signature, to the one whose statement names the id; a pin made by a movement or stepTo takes the entry
+    // that was captured at the same place (`at`), so an edited step is captured anew
     const solved = Array.isArray(ex.contacts) ? ex.contacts.map(x => ({ ...x, used: false })) : [];
-    const freshSet = new Set();
+    const freshSet = new Set(), entryOf = new Map(), named = new Set(), seenC = new Set();
+    for (const e of solved) if (e.id !== undefined && !entryOf.has(e.id)) entryOf.set(e.id, e);
+    for (const r of S.contacts) if (r.inlineId !== undefined && entryOf.has(r.inlineId)) named.add(entryOf.get(r.inlineId));
+    const sigs = S.contacts.map(r => contactSig(r.c));
+    const free = (x, sig) => !!x && !x.used && !named.has(x) && x.sig === sig;
     const contacts = S.contacts.map((r, i) => {
-      const c = r.c;
-      const sig = contactSig(c);
-      let hit = solved[i] && !solved[i].used && solved[i].sig === sig ? solved[i] : solved.find(x => !x.used && x.sig === sig);
-      if (!hit) freshSet.add(c);
+      const c = r.c, sig = sigs[i];
+      let hit = null, keep = true;
+      if (r.inlineId !== undefined) {
+        const e = entryOf.get(r.inlineId);
+        if (e) { if (!e.used) { hit = e; keep = e.sig === sig; } }
+        else if (!seenC.has(r.inlineId) && !r.noId) c.id = r.inlineId;
+      } else if (r.auto) hit = solved.find(x => free(x, sig) && x.at !== undefined && same(x.at, c.pos)) || null;
+      else hit = (free(solved[i], sig) && solved[i].at === undefined ? solved[i] : solved.find(x => free(x, sig) && x.at === undefined)) || null;
       if (hit) {
         hit.used = true;
-        if (hit.id !== undefined) c.id = hit.id;
-        if (hit.off !== undefined) c.off = clone(hit.off);
-        if (hit.rot !== undefined) c.rot = clone(hit.rot);
-        if (hit.pos !== undefined && c.type === "pin" && c.auto) c.pos = clone(hit.pos);
-        if (hit.yaw !== undefined) c.yaw = hit.yaw;
+        if (hit.id !== undefined && !r.noId) c.id = hit.id;
+        if (keep) {
+          if (hit.off !== undefined) c.off = clone(hit.off);
+          if (hit.rot !== undefined) c.rot = clone(hit.rot);
+          if (hit.pos !== undefined && c.type === "pin" && c.auto) c.pos = clone(hit.pos);
+          if (hit.yaw !== undefined) c.yaw = hit.yaw;
+        }
       }
-      if (c.id === undefined) c.id = (c.type === "pin" ? "pin" : "grip") + "ms" + hashId(S.name + i + sig);
+      if (!hit || !keep) freshSet.add(c);
+      if (c.id !== undefined) seenC.add(c.id);
       return c;
+    });
+    const made = new Map();
+    S.contacts.forEach((r, i) => {
+      const c = r.c;
+      if (c.id !== undefined || r.noId) return;
+      const key = sigs[i] + (r.auto ? JSON.stringify(c.pos) : "");
+      let k = made.get(key) || 0, id;
+      do { id = (c.type === "pin" ? "pin" : "grip") + "ms" + hashId(S.name + "/" + key + (k ? "#" + k : "")); k++; } while (seenC.has(id));
+      made.set(key, k); seenC.add(id); c.id = id;
     });
     const order = isObj(ex.order) ? ex.order : {};
     const reorder = (list, perm) => (Array.isArray(perm) && perm.length === list.length ? perm.map(i => list[i]) : list);
-    const markers = S.markers.map((x, i) => { const m = x.m; const id = Array.isArray(ids.markers) ? ids.markers[i] : undefined; return id !== undefined ? { id, ...m } : { id: "mms" + hashId(S.name + "m" + i + m.name), ...m }; });
-    const notifies = S.notifies.map((x, i) => { const n = x.n; const id = Array.isArray(ids.notifies) ? ids.notifies[i] : undefined; return id !== undefined ? { id, ...n } : { id: "ntfms" + hashId(S.name + "n" + i + n.name), ...n }; });
+    const mIds = idsFor(S.markers.map(x => ({ name: String(x.m.name), id: x.id, noId: x.noId, src: x.src })), ids.markers, "mms", "m", "markers");
+    const markers = S.markers.map((x, i) => (x.noId ? { ...x.m } : { id: mIds[i], ...x.m }));
+    const nIds = idsFor(S.notifies.map(x => ({ name: String(x.n.name), id: x.id, noId: x.noId, src: x.src })), ids.notifies, "ntfms", "n", "notifies");
+    const notifies = S.notifies.map((x, i) => (x.noId ? { ...x.n } : { id: nIds[i], ...x.n }));
+    // ---- tracks and driver groups that statements made; those extras holds as data come first (order: see reorder)
+    const noId = rec => (rec.drop || []).includes("id"), sub = (o, k) => (ownKey(o, k) && isObj(o[k]) ? o[k] : null);
+    const pick = (o, k, d) => (o[k] !== undefined ? clone(o[k]) : d);
+    const rawDrop = (out, rec) => { if (rec.raw) Object.assign(out, clone(rec.raw)); for (const k of rec.drop || []) delete out[k]; return out; };
+    const channelsOf = store => {
+      const out = {};
+      for (const [chId, ch] of Object.entries(S.chars[store].ch)) { if (!ch.keys.size && !ch.props) continue; out[chId] = { keys: keysOf(ch) }; if (ch.props) Object.assign(out[chId], clone(ch.props)); }
+      return out;
+    };
+    const exTracks = Array.isArray(ex.tracks) ? clone(ex.tracks) : [];
+    const tIds = idsFor(S.tracks.map(t => ({ name: t.name, id: t.id, noId: noId(t), src: t.src, table: sub(ids.tracks, t.char) || {}, tag: "trk/" + t.char })), null, "trkms", "trk", "tracks");
+    const tracksMade = S.tracks.map((t, i) => {
+      const o = t.opts, channels = channelsOf(t.store);
+      const out = { id: tIds[i], name: t.name, char: t.char, enabled: pick(o, "enabled", true), mute: pick(o, "mute", false), solo: pick(o, "solo", false), locked: pick(o, "locked", false),
+        mode: o.mode === "additive" ? "additive" : "override", weight: o.weight !== undefined ? o.weight / 100 : 1,
+        targets: o.targets !== undefined ? clone(o.targets) : Object.keys(channels).filter(c => c !== "track.weight").sort(targetOrder), channels,
+        color: o.color !== undefined ? o.color : TRACK_COLORS[(exTracks.length + i) % TRACK_COLORS.length] };
+      if (o.note !== undefined) out.note = o.note;
+      if (noId(t)) delete out.id;
+      return rawDrop(out, t);
+    });
+    const tracks = reorder(exTracks.concat(tracksMade), order.tracks);
+    const gIds = idsFor(S.groups.map(g => ({ name: g.name, id: g.id, noId: noId(g), src: g.src, table: sub(ids.drivers, g.char) || {}, tag: "drv/" + g.char })), null, "drvms", "drv", "driver groups");
+    const groupsMade = S.groups.map((g, i) => {
+      const o = g.opts, names = g.id === undefined ? sub(sub(ids.prims, g.char), g.name) || {} : {};
+      const pIds = idsFor(g.prims.map(q => ({ name: q.name, id: q.id, noId: noId(q), src: q.src })), names, "prmms", `prm/${g.char}/${g.name}`, "primitives");
+      const primitives = g.prims.map((q, k) => {
+        const po = q.opts, anchor = { pos: po.pos !== undefined ? clone(po.pos) : [0, 0, 0] };
+        const out = { id: pIds[k], name: q.name, type: q.type, anchor: po.bone !== undefined ? { bone: po.bone, ...anchor } : anchor, orient: pick(po, "rot", [0, 0, 0]), size: pick(po, "size", 20),
+          axis: pick(po, "axis", PRIM_AXIS[q.type]), range: pick(po, "range", clone(PRIM_RANGE[q.type])), value: pick(po, "value", q.type === "plane" ? [0, 0] : 0), assign: q.assign.map(a => ({ ...a })) };
+        if (noId(q)) delete out.id;
+        return rawDrop(out, q);
+      });
+      const channels = {};
+      for (const [chId, ch] of Object.entries(channelsOf(g.store))) channels["prim." + pIds[+chId.slice(1)]] = ch;
+      const out = { id: gIds[i], name: g.name, enabled: pick(o, "enabled", true), char: g.char, script: g.script !== undefined ? g.script : "", scriptEnabled: pick(o, "scriptEnabled", true), trusted: false, primitives, channels };
+      if (o.ranges !== undefined) out.frames = clone(o.ranges);
+      if (noId(g)) delete out.id;
+      return rawDrop(out, g);
+    });
+    let drivers;
+    if (ex.drivers !== undefined && !isObj(ex.drivers)) drivers = clone(ex.drivers);
+    else {
+      drivers = isObj(ex.drivers) ? clone(ex.drivers) : { groups: [] };
+      if (groupsMade.length) drivers.groups = reorder((Array.isArray(drivers.groups) ? drivers.groups : []).concat(groupsMade), order.groups);
+    }
     let length = S.length;
     if (length === null) {
       length = 0;
@@ -1564,16 +1889,24 @@ var MScript = (() => {
     const project = {
       app: ex.app !== undefined ? ex.app : "MotionEditor", version: ex.version !== undefined ? ex.version : 2, name: S.name, take: S.take, fps: S.fps, length,
       chars, contacts: reorder(contacts, order.contacts), markers: reorder(markers, order.markers),
-      tracks: Array.isArray(ex.tracks) ? clone(ex.tracks) : [], notifies: reorder(notifies, order.notifies),
-      drivers: ex.drivers !== undefined ? clone(ex.drivers) : { groups: [] },
+      tracks, notifies: reorder(notifies, order.notifies), drivers,
     };
+    if (S.limits) project.limits = S.limits;
     if (isObj(ex.top)) for (const [k, v] of Object.entries(ex.top)) { if (v === null) delete project[k]; else project[k] = clone(v); }
     if (Array.isArray(ex.drop)) for (const k of ex.drop) delete project[k];
+    // contacts of a kind the statements do not write go back to their places
+    if (Array.isArray(ex.unsupported)) {
+      project.contacts = project.contacts.slice();
+      for (const u of ex.unsupported.filter(u => isObj(u) && Number.isInteger(u.at) && u.at >= 0 && "contact" in u).sort((a, b) => a.at - b.at)) project.contacts.splice(Math.min(u.at, project.contacts.length), 0, clone(u.contact));
+    }
     const fresh = [];
     project.contacts.forEach((c, i) => { if (freshSet.has(c)) fresh.push(i); });
-    project.contacts = project.contacts.map(c => ({ ...c }));
+    project.contacts = project.contacts.map(c => (isObj(c) ? { ...c } : c));
     return { project, fresh };
   }
+  const ownKey = (o, k) => isObj(o) && Object.prototype.hasOwnProperty.call(o, k);
+  // the order of a track's targets when the script does not list them: the editor's order of controls, then by name
+  const targetOrder = (a, b) => chanRank(a) - chanRank(b) || (a < b ? -1 : a > b ? 1 : 0);
   const contactSig = c => (c.type === "grip" ? `${c.char}.${c.eff}>${c.tChar}.${c.tBone}|${c.ref}|${JSON.stringify(c.wOff)}` : `${c.char}.${c.eff}>Mat|${c.auto ? "auto" : JSON.stringify(c.pos)}`);
   function hashId(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 
@@ -1582,6 +1915,9 @@ var MScript = (() => {
     "foot_l.pos", "foot_l.yaw", "foot_l.roll", "foot_l.swivel", "foot_r.pos", "foot_r.yaw", "foot_r.roll", "foot_r.swivel"];
   const vfmt = v => (Array.isArray(v) ? v.map(fmt).join(", ") : fmt(v));
   const sfmt = s => "'" + String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, "\\n") + "'";
+  // a text of several lines between backticks (the script of a driver group): the line breaks stay line breaks
+  const tfmt = s => (/[\n\r\u0000-\u0008\u000b\u000c\u000e-\u001f\u2028\u2029]/.test(s)
+    ? "`" + String(s).replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/[\r\u0000-\u0008\u000b\u000c\u000e-\u001f\u2028\u2029]/g, c => (c === "\r" ? "\\r" : "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"))) + "`" : sfmt(s));
   function jfmt(v, ind = "") {                     // a value as a script literal (single-quoted strings, bare keys)
     // undefined is written as JSON writes it: null inside an array, left out inside an object (built-in presets
     // and projects made in this tab can hold it; a saved file never does)
@@ -1618,14 +1954,276 @@ var MScript = (() => {
     }
     return best;
   }
+  // ================================================================== recognising stepTo and the movements
+  // decompile() writes a call where the clip has the keys and mat pins of one. A candidate comes from the pattern (the
+  // pins named "Step: ...", the key frames of the pelvis and the pose that follows: movementFinder). It is then compiled
+  // in the state the script has at that point and kept only when every key it writes and every pin it makes or ends is
+  // in the clip exactly (macroBlock in decompileOnce). The finished script is compiled once more and compared with the
+  // clip, so a call that is written gives the clip's keys; whatever fails any of this is written as plain keys.
+  const BODY_CH = ["pelvis.pos", "pelvis.rot", "torso.rot", "head.rot", "foot_l.pos", "foot_r.pos", "foot_l.yaw", "foot_r.yaw", "foot_l.roll", "foot_r.roll", "hand_l.pos", "hand_r.pos"];
+  const LEVELS = { high: [84, 20, 22], mid: [72, 30, 25], low: [60, 40, 20] };
+  const isStepPin = c => isObj(c) && c.type === "pin" && c.auto === true && c.blendOut === 3 && typeof c.start === "number" && typeof c.eff === "string"
+    && c.name === `Step: ${c.eff.endsWith("_l") ? "Left" : "Right"} ${c.eff.split("_")[0]}`;
+  /** The roundest duration in ms that is `fr` frames at fps: one of `prefer` (the standard), else a multiple of 100, 50, 20, 10, 5 or 1. */
+  function niceMs(fr, fps, prefer = []) {
+    for (const x of prefer) if (msToFrames(x, fps) === fr) return x;
+    const exact = fr * 1000 / fps;
+    for (const step of [100, 50, 20, 10, 5, 1]) {
+      let best = null;
+      for (let x = Math.max(0, Math.floor((fr - 0.5) * 1000 / fps / step) * step); x <= (fr + 0.5) * 1000 / fps + step; x += step)
+        if (msToFrames(x, fps) === fr && (best === null || Math.abs(x - exact) < Math.abs(best - exact))) best = x;
+      if (best !== null) return best;
+    }
+    return null;
+  }
+  /** The roundest duration in ms in [lo, hi] for which ok() holds (the one nearest the middle), else null. */
+  function niceMsIn(lo, hi, ok) {
+    const mid = (lo + hi) / 2;
+    for (const step of [100, 50, 20, 10, 5, 1]) {
+      let best = null;
+      for (let x = Math.max(0, Math.floor(lo / step) * step); x <= hi + step; x += step) if (ok(x) && (best === null || Math.abs(x - mid) < Math.abs(best - mid))) best = x;
+      if (best !== null) return best;
+    }
+    return null;
+  }
+  /** A round number in [lo, hi] for which ok() holds, else null. */
+  function niceIn(lo, hi, ok) {
+    for (const step of [100, 50, 10, 5, 1, 0.5, 0.1])
+      for (let x = Math.ceil(lo / step) * step, n = 0; x <= hi && n < 400; x += step, n++) { const y = +x.toFixed(1); if (y >= lo && y <= hi && ok(y)) return y; }
+    return null;
+  }
+  // whether a value is the standard in force (durations: the same frames)
+  const stdSame = (sk, v, std, fps) => (sk === "circleMs" ? msToFrames(v / 2, fps) === msToFrames(std[sk] / 2, fps) : STD[sk][1] === "ms" ? msToFrames(v, fps) === msToFrames(std[sk], fps) : v === std[sk]);
+  // a call as text: an option that is the standard in force is left out, and so is a last argument that is
+  function renderCall(c, std, fps) {
+    const args = c.args.map(a => (Array.isArray(a) ? a : [a]));
+    while (args.length && args[args.length - 1][1] && stdSame(args[args.length - 1][1], args[args.length - 1][0], std, fps)) args.pop();
+    const parts = args.map(([v]) => (isObj(v) ? v.ref : typeof v === "string" ? sfmt(v) : fmt(v))), o = {};
+    for (const [k, v, sk] of c.opts) if (!sk || !stdSame(sk, v, std, fps)) o[k] = v;
+    if (Object.keys(o).length) parts.push(jfmt(o));
+    return `${c.subject}.${c.name}(${parts.join(", ")})`;
+  }
+  // The clip cannot tell defaults({ stepMs: 320 }) from { ms: 320 } on the calls. defaults() is written where it makes
+  // the script shorter: for a value that so many calls share that naming it once saves options (two more calls than use
+  // the standard that is in force); otherwise each call names its own.
+  function hoistStandards(calls, std, fps) {
+    const votes = new Map(), out = { ...std };
+    calls.forEach(c => { for (const [, v, sk] of c.opts) { if (!sk) continue; if (!votes.has(sk)) votes.set(sk, new Map()); votes.get(sk).set(v, (votes.get(sk).get(v) || 0) + 1); } });
+    for (const [sk, m] of votes) {
+      let best = null, same = 0;
+      for (const [v, count] of m) { if (stdSame(sk, v, std, fps)) same += count; else if (!best || count > best.count) best = { v, count }; }
+      if (best && best.count > same + 1) out[sk] = best.v;
+    }
+    return out;
+  }
+  function movementFinder(p, rigs) {
+    const fps = p.fps, F = ms => msToFrames(ms, fps), chars = (p.chars || []).filter(c => isObj(c) && WRESTLER_ALIAS[c.id] === c.id), idx = {};
+    for (const c of chars) { idx[c.id] = {}; for (const [ch, d] of Object.entries(c.channels || {})) { const keys = (d && Array.isArray(d.keys) && d.keys) || []; idx[c.id][ch] = { keys, at: new Map(keys.map((k, i) => [k.f, i])) }; } }
+    const keyAt = (id, ch, f) => { const d = idx[id][ch], i = d ? d.at.get(f) : undefined; return i === undefined ? null : d.keys[i]; };
+    // the number of keys of a channel on or before a frame (the keys are in the order of time)
+    const upTo = (keys, f) => { let lo = 0, hi = keys.length; while (lo < hi) { const m = (lo + hi) >> 1; if (keys[m].f <= f) lo = m + 1; else hi = m; } return lo; };
+    const valAt = (id, ch, f) => { const d = idx[id][ch], n = d ? upTo(d.keys, f) : 0; return n ? d.keys[n - 1].v : null; };
+    const nextF = (id, ch, f) => { const d = idx[id][ch], n = d ? upTo(d.keys, f) : 0; return d && n < d.keys.length ? d.keys[n].f : null; };
+    const num = x => typeof x === "number" && Number.isFinite(x), vec3 = v => Array.isArray(v) && v.length === 3 && v.every(num);
+    const near = (a, b) => Math.abs(a - b) <= 0.0011, nearV = (a, b) => a.every((x, i) => near(x, b[i]));
+    const own = fromEditor;
+    // the body as the compiler reads it on a frame (bodyAt): the last key of each channel, in the wrestler's own frame
+    function body(id, f) {
+      const v = {};
+      for (const ch of BODY_CH) { v[ch] = valAt(id, ch, f); if (!(/\.(pos|rot)$/.test(ch) ? vec3(v[ch]) : num(v[ch]))) return null; }
+      const rig = { ...RIG, ...((rigs || {})[id] || {}) }, rp = own(rig.restPelvis), pel = own(v["pelvis.pos"]);
+      return { rp, kk: rp[2] / RIG.restPelvis[1], pel, pelAbs: [pel[0] + rp[0], pel[1] + rp[1], pel[2] + rp[2]], rot: v["pelvis.rot"], torso: v["torso.rot"], head: v["head.rot"],
+        foot: { l: own(v["foot_l.pos"]), r: own(v["foot_r.pos"]) }, fyaw: { l: v["foot_l.yaw"], r: v["foot_r.yaw"] }, hand: { l: own(v["hand_l.pos"]), r: own(v["hand_r.pos"]) } };
+    }
+    const onMat = (b, sd) => b.foot[sd][2] <= RIG.ankle + 6;
+    /**
+     * The calls that the keys and pins of wrestler `id` from frame f0 on could be, the likeliest first.
+     *   env.pins      the step pins of the wrestler that no call has made yet: [{ i, c }]
+     *   env.pinned    eff => a mat pin holds that limb when the call starts
+     *   env.force     standards the script sets already (circleStep, which no option names)
+     * Each is { char, subject, name, args, opts, hold, force }: an arg is a value, { ref } or [value, standard] (left
+     * out when it is the standard); opts are [name, value, standard]; hold names the channels keyed where it starts.
+     */
+    function propose(id, f0, env) {
+      const out = [], b = idx[id] ? body(id, f0) : null;
+      if (!b) return out;
+      const other = (chars.find(c => c.id !== id) || {}).id, pins = env.pins.filter(x => x.c.start >= f0);
+      const pin = (eff, f, blendIn) => pins.find(x => x.c.eff === eff && x.c.start === f && x.c.blendIn === blendIn) || null;
+      const hasBody = BODY_CH.every(ch => keyAt(id, ch, f0));
+      const call = (name, args, opts, extra = {}) => {
+        const os = opts.filter(Boolean);
+        if (os.some(o => o[1] === null || o[1] === undefined || (typeof o[1] === "number" && !Number.isFinite(o[1]))) || args.some(a => typeof a === "number" && !Number.isFinite(a))) return;
+        out.push({ char: id, subject: id, name, args, opts: os, hold: "body", ...extra });
+      };
+      const T_ = (fr, sk) => niceMs(fr, fps, [STD[sk][0]]);
+      const fwd = [Math.cos(b.rot[1] * RAD), Math.sin(b.rot[1] * RAD)], lft = [-fwd[1], fwd[0]];
+      const leadOf = dir => { const dl = sd => (b.foot[sd][0] - b.pelAbs[0]) * dir[0] + (b.foot[sd][1] - b.pelAbs[1]) * dir[1]; return dl("l") >= dl("r") ? "l" : "r"; };
+      const planted = sd => !onMat(b, sd) || env.pinned(`foot_${sd}`) || !!pin(`foot_${sd}`, f0, 0);
+      const faces = (dy, opts) => { if (other) call("face", [{ ref: other }], opts); call("face", [r3(b.rot[1] + dy)], opts); };
+      // ---- the pose on the next key of the pelvis rotation: sprawl, standUp, stance, duck, penetrationStep, lunge, face
+      const f1 = hasBody ? nextF(id, "pelvis.rot", f0) : null;
+      const k1 = f1 === null ? null : { r: keyAt(id, "pelvis.rot", f1), t: keyAt(id, "torso.rot", f1), h: keyAt(id, "head.rot", f1), p: keyAt(id, "pelvis.pos", f1) };
+      if (k1 && k1.t && k1.h && k1.p && vec3(k1.r.v) && vec3(k1.t.v) && vec3(k1.h.v) && vec3(k1.p.v)) {
+        const T = f1 - f0, r1 = k1.r.v, t1 = k1.t.v, h1 = k1.h.v, p1 = own(k1.p.v), dr = r1.map((x, i) => x - b.rot[i]), dt = t1.map((x, i) => x - b.torso[i]);
+        const moved = Math.hypot(p1[0] - b.pel[0], p1[1] - b.pel[1]);
+        if (nearV(r1, [78, b.rot[1], 0]) && nearV(t1, [6, 0, 0]) && nearV(h1, [-45, 0, 0]) && pin("foot_l", f1, 2) && pin("foot_r", f1, 2))
+          call("sprawl", [], [["ms", T_(T, "sprawlMs"), "sprawlMs"], ["back", r3(moved / 0.45), "sprawlBack"]]);
+        for (const [lv, L] of Object.entries(LEVELS)) {
+          if (!(nearV(r1, [L[1], b.rot[1], 0]) && nearV(t1, [L[2], 0, 0]) && nearV(h1, [-35, 0, 0]) && near(p1[2], L[0] * b.kk - b.rp[2]))) continue;
+          if (pin("foot_l", f0 + Math.round(T * 0.35), 2) && pin("foot_r", f0 + Math.round(T * 0.7), 2)) call("standUp", [], [["ms", T_(T, "standUpMs"), "standUpMs"], lv === "mid" ? null : ["level", lv]]);
+          else if (planted("l") && planted("r") && near(moved, 0)) call("stance", [lv], [["ms", T_(T, "stanceMs"), "stanceMs"]]);
+        }
+        if (nearV(dr, [8, 0, 0]) && nearV(dt, [-4, 0, 0]) && near(p1[0] - b.pel[0], -3) && near(p1[1], b.pel[1]) && planted("l") && planted("r")) {
+          const d = idx[id]["pelvis.pos"], e = d.keys[d.at.get(f1) - 1].e, en = e === undefined ? null : easeName(e);
+          if (en === null || typeof en === "string") call("duck", [[r3(b.pel[2] - p1[2]), "duckDepth"]], [["ms", T_(T, "duckMs"), "duckMs"], en ? ["ease", en] : null]);
+        }
+        const fs = f0 + Math.round(T * 0.6), sd = ["l", "r"].find(s => pin(`foot_${s}`, fs, 2) && keyAt(id, `foot_${s}.pos`, fs) && vec3(keyAt(id, `foot_${s}.pos`, fs).v));
+        const to = sd ? own(keyAt(id, `foot_${sd}.pos`, fs).v) : null;
+        if (to && nearV(dr, [8, 0, 0]) && nearV(dt, [-8, 0, 0]))
+          call("penetrationStep", [], [["ms", T_(T, "penMs"), "penMs"], ["distance", r3(Math.hypot(to[0] - b.foot[sd][0], to[1] - b.foot[sd][1])), "penDistance"],
+            b.pel[2] - p1[2] > 0.0005 ? ["depth", r3(72 - (p1[2] + b.rp[2]) / b.kk), "penDepth"] : null, sd === leadOf(fwd) ? null : ["lead", sd]]);
+        if (to && nearV(dr, [5, 0, 0]) && nearV(dt, [15, 0, 0]))
+          call("lunge", [to[0], to[1]], [["ms", T_(T, "lungeMs"), "lungeMs"], ["sink", r3(b.pel[2] - p1[2]), "lungeDrop"], sd === leadOf([to[0] - b.pelAbs[0], to[1] - b.pelAbs[1]]) ? null : ["lead", sd]]);
+      }
+      // ---- face, a pivot on the feet: the pelvis and both feet turn by one angle
+      const kr1 = f1 === null ? null : keyAt(id, "pelvis.rot", f1), dy1 = kr1 && vec3(kr1.v) ? kr1.v[1] - b.rot[1] : 0;
+      if (Math.abs(dy1) >= 0.5 && Math.abs(dy1) <= 45.001 && near(kr1.v[0], b.rot[0]) && near(kr1.v[2], b.rot[2])) {
+        const yl = keyAt(id, "foot_l.yaw", f1), yr = keyAt(id, "foot_r.yaw", f1);
+        if (yl && yr && near(yl.v - b.fyaw.l, dy1) && near(yr.v - b.fyaw.r, dy1) && ["l", "r"].every(s => !onMat(b, s) || pin(`foot_${s}`, f1, 2)))
+          faces(dy1, F(Math.max(MIN_MS.face, Math.abs(dy1) / 90 * STD.faceMs[0])) === f1 - f0 ? [] : [["ms", niceMs(f1 - f0, fps)]]);
+      }
+      if (hasBody) {
+        // ---- hopTo: both feet land on one frame, their pins blend in over one frame
+        const hl = pins.find(x => x.c.eff === "foot_l" && x.c.blendIn === 1 && x.c.start > f0), fl = hl ? hl.c.start : 0, T = fl - f0, kl = hl ? keyAt(id, "pelvis.pos", fl) : null;
+        if (hl && pin("foot_r", fl, 1) && kl && vec3(kl.v) && nextF(id, "pelvis.pos", f0) === f0 + Math.round(T * 0.25)) {
+          const e = own(kl.v), kf = keyAt(id, "foot_l.pos", f0 + Math.round(T * 0.65));
+          call("hopTo", [r3(e[0] + b.rp[0]), r3(e[1] + b.rp[1])], [["ms", T_(T, "hopMs"), "hopMs"], kf && vec3(kf.v) ? ["clearance", r3(own(kf.v)[2] - b.foot.l[2]), "hopClear"] : null]);
+        }
+        // ---- steps in pairs, the lead foot and then the other, each pinned where it lands: dashTo, retreat, sidestep, circle, face
+        const first = pins.find(x => /^foot_[lr]$/.test(x.c.eff) && x.c.blendIn === 2 && x.c.start > f0), stepF = first ? first.c.start - f0 : 0;
+        const lead = first ? first.c.eff.slice(-1) : "l", trail = lead === "l" ? "r" : "l", at = j => f0 + j * stepF, mid = Math.round((2 * f0 + stepF) / 2);
+        if (first && nextF(id, "pelvis.pos", f0) === at(1) && nextF(id, `foot_${lead}.pos`, f0) === (mid > f0 && mid < at(1) ? mid : at(1))) {
+          let n = 0;
+          while (pin(`foot_${n % 2 ? trail : lead}`, at(n + 1), 2) && keyAt(id, "pelvis.pos", at(n + 1))) n++;
+          // where every body channel is keyed after a pair of steps another call may begin: this one ends there
+          const tries = [];
+          for (let k = 1; 2 * k <= n; k++) if (BODY_CH.every(ch => keyAt(id, ch, at(2 * k)))) { tries.push(k); break; }
+          for (let k = n >> 1; k >= 1; k--) if (!tries.includes(k)) tries.push(k);
+          const kf = keyAt(id, `foot_${lead}.pos`, at(1)), km = mid > f0 && mid < at(1) ? keyAt(id, `foot_${lead}.pos`, mid) : null, kt = keyAt(id, "torso.rot", at(1));
+          const lift = kf && km && vec3(kf.v) && vec3(km.v) ? own(km.v)[2] - Math.max(b.foot[lead][2], own(kf.v)[2]) : NaN;
+          const lean = kt && vec3(kt.v) ? r3(kt.v[0] - b.torso[0]) : 0;
+          for (const pairs of tries) {
+            const kr = keyAt(id, "pelvis.rot", at(2 * pairs)), kp = keyAt(id, "pelvis.pos", at(2 * pairs));
+            if (!kr || !kp || !vec3(kr.v) || !vec3(kp.v)) continue;
+            const dy = kr.v[1] - b.rot[1], e = own(kp.v), d = [e[0] - b.pel[0], e[1] - b.pel[1]], dist = Math.hypot(d[0], d[1]);
+            if (Math.abs(dy) > 1e-9 && dist < 0.002) {                      // a turn on the spot
+              if (pairs !== Math.max(1, Math.ceil(Math.abs(dy) / 90)) || lead !== (dy > 0 ? "l" : "r")) continue;
+              const Td = F(Math.max(MIN_MS.face, Math.abs(dy) / 90 * STD.faceMs[0]));
+              const fits = x => Math.max(2, Math.round(F(x) / (2 * pairs))) === stepF;         // the turn's time is shared out over its steps
+              faces(dy, Math.max(2, Math.round(Td / (2 * pairs))) === stepF ? [] : [["ms", niceMsIn((stepF - 1) * 2 * pairs * 1000 / fps, (stepF + 1) * 2 * pairs * 1000 / fps, fits)]]);
+            } else if (Math.abs(dy) > 1e-9) {                                // around the opponent
+              const deg = r3(-dy), cs = env.force.circleStep !== undefined ? env.force.circleStep : STD.circleStep[0], need = x => Math.max(1, Math.ceil(Math.abs(deg) / x)) === pairs;
+              const half = niceMs(stepF, fps, [STD.circleMs[0] / 2]);
+              let ok = need(cs), force = null;
+              if (!ok && env.force.circleStep === undefined) { const x = niceIn(Math.abs(deg) / pairs, pairs > 1 ? Math.abs(deg) / (pairs - 1) - 0.05 : 360, need); if (x !== null) { force = { circleStep: x }; ok = true; } }
+              if (ok && half !== null && other && lead === (deg >= 0 ? "l" : "r")) call("circle", [deg], [["stepMs", 2 * half, "circleMs"]], force ? { force } : {});
+            } else if (dist > 0.002 && near(lift, 10)) {                     // a dash
+              const tf = r3(e[0] + b.rp[0]), tl = r3(e[1] + b.rp[1]), dir = [tf - b.pelAbs[0], tl - b.pelAbs[1]], dc = Math.hypot(dir[0], dir[1]);
+              if (lead !== leadOf(dir)) continue;
+              // the number of steps follows from the step length, their time from the length and the speed: the
+              // standards when they give these steps, else another length, else another speed, else both
+              const p0 = x => Math.max(1, Math.ceil(dc / (2 * x))) === pairs, s0 = (len, x) => Math.max(2, F(len / x * 1000)) === stepF, L0 = STD.dashStep[0], V0 = STD.dashSpeed[0];
+              const lenLo = dc / (2 * pairs), lenHi = pairs > 1 ? dc / (2 * (pairs - 1)) - 0.05 : 400, speedFor = len => niceIn(len * fps / (stepF + 0.5) + 0.05, len * fps / Math.max(0.5, stepF - 0.5), x => s0(len, x));
+              let len = null, speed = null;
+              if (p0(L0) && s0(L0, V0)) { len = L0; speed = V0; }
+              else if ((len = niceIn(lenLo, lenHi, x => p0(x) && s0(x, V0))) !== null) speed = V0;
+              else if (p0(L0) && (speed = speedFor(L0)) !== null) len = L0;
+              else if ((len = niceIn(lenLo, lenHi, p0)) !== null) speed = speedFor(len);
+              call("dashTo", [tf, tl], [["speed", speed, "dashSpeed"], ["stepLen", len, "dashStep"], lean === 12 ? null : ["lean", lean]]);
+            } else if (dist > 0.002 && (near(lift, 6) || near(lift, 4))) {   // back, or to the side
+              const back = near(lift, 6), along = back ? -(d[0] * fwd[0] + d[1] * fwd[1]) : d[0] * lft[0] + d[1] * lft[1], s = along >= 0 ? 1 : -1, dd = r3(dist);
+              if ((back && along <= 0) || lead !== leadOf(back ? [-fwd[0], -fwd[1]] : [lft[0] * s, lft[1] * s])) continue;
+              const sk = back ? "retreat" : "sidestep";
+              call(sk, back ? [dd] : [dd, s > 0 ? "left" : "right"], [["stepMs", T_(stepF, sk + "Ms"), sk + "Ms"], Math.max(1, Math.ceil(dd / STD[sk + "Step"][0])) === pairs ? null : ["steps", pairs]]);
+            }
+          }
+        }
+      }
+      // ---- stepTo: a pin that blends in over two frames where the limb, keyed here, is planted
+      for (const P of pins) {
+        if (P.c.blendIn !== 2 || P.c.start <= f0) continue;
+        const [part, s] = P.c.eff.split("_"), chId = part === "hand" ? `hand_${s}.pos` : `foot_${s}.pos`, f2 = P.c.start, k2 = keyAt(id, chId, f2);
+        if (!["foot", "knee", "hand"].includes(part) || !k2 || !vec3(k2.v) || !keyAt(id, chId, f0)) continue;
+        const from = part === "hand" ? b.hand[s] : b.foot[s], to = own(k2.v), stdLift = part === "hand" ? "liftHand" : part === "knee" ? "liftKnee" : "liftFoot";
+        const args = part === "knee" ? [r3(to[0] - b.foot[s][0] + (b.foot[s][0] + b.pelAbs[0]) / 2), r3(to[1] - b.foot[s][1] + (b.foot[s][1] + b.pelAbs[1]) / 2)] : [to[0], to[1]];
+        const mk = (fa, shF) => {
+          const fm = Math.round((fa + f2) / 2), km = fm > fa && fm < f2 ? keyAt(id, chId, fm) : null;
+          const opts = [["ms", T_(f2 - fa, "stepMs"), "stepMs"], km && vec3(km.v) ? ["lift", r3(own(km.v)[2] - Math.max(from[2], to[2])), stdLift] : null];
+          if (shF) opts.push(part === "foot" ? null : ["shift", true], ["shiftMs", T_(shF, "shiftMs"), "shiftMs"]); else if (part === "foot") opts.push(["shift", false]);
+          call("stepTo", args, opts, { subject: `${id}.${P.c.eff}`, hold: shF ? "body" : [chId] });
+        };
+        const nf = nextF(id, chId, f0), fa = hasBody ? nextF(id, "pelvis.pos", f0) : null, fm0 = Math.round((f0 + f2) / 2);
+        // with the weight shift: the pelvis and the limb are keyed when the weight is over the other foot, the pelvis again when it is back
+        if (fa !== null && fa < f2 && nf === fa && keyAt(id, "pelvis.pos", f2 + (fa - f0)) && keyAt(id, `foot_${s}.roll`, fa)) mk(fa, fa - f0);
+        if (nf === (fm0 > f0 && fm0 < f2 ? fm0 : f2)) mk(f0, 0);
+      }
+      return out;
+    }
+    return { propose, idx, chars };
+  }
+  // whether the clip has anything a movement could have made (cheap: no script is compiled)
+  function mayHaveMovements(p, finder) {
+    const contacts = Array.isArray(p.contacts) ? p.contacts : [];
+    for (const c of finder.chars) {
+      const pins = contacts.map((x, i) => ({ c: x, i })).filter(x => isStepPin(x.c) && x.c.char === c.id), frames = new Set();
+      for (const ch of BODY_CH) for (const k of finder.idx[c.id][ch] ? finder.idx[c.id][ch].keys : []) frames.add(k.f);
+      for (const f of frames) {
+        const env = { pins, force: {}, pinned: eff => contacts.some(x => isObj(x) && x.type === "pin" && x.char === c.id && x.eff === eff && x.start <= f) };
+        if (finder.propose(c.id, f, env).length) return true;
+      }
+    }
+    return false;
+  }
+  /**
+   * The script with stepTo and the movements written as calls, or null when the clip has none that compiles back to
+   * exactly its keys and pins. The body measures the calls were checked with (opts.rigs, else the male rig) are
+   * written into extras.rigs, and compile() takes them from there.
+   */
+  function decompileCalls(p, opts) {
+    const poses = opts.poses === false ? null : opts.poses || (typeof MScriptPoses !== "undefined" ? MScriptPoses : null);
+    const given = isObj(opts.rigs) && Object.keys(opts.rigs).length ? [opts.rigs, {}] : [{}], want = canon(p);
+    for (const g of given) {
+      const rigs = {};
+      for (const c of p.chars || []) if (isObj(c)) rigs[c.id] = { ...RIG, ...(isObj(g[c.id]) ? g[c.id] : {}) };
+      const finder = movementFinder(p, rigs);
+      if (!mayHaveMovements(p, finder)) continue;
+      const M = { rigs, finder, poses, consumed: new Set(), madePins: new Set(), relDone: new Set(), calls: [], callLines: new Map(), force: {}, trials: 0 };
+      const r = decompileOnce(p, opts, M);
+      if (!M.calls.length) continue;
+      for (const v of r.versions) {                       // the standards gathered in defaults(), then every call with its own options
+        const c = compile(v.text, { poses });
+        if (c.ok && canon(c.project) === want) return { text: v.text, blocks: v.blocks, calls: M.calls.length, trials: M.trials };
+      }
+    }
+    return null;
+  }
   /**
    * Decompiles a project into a script.
    *   opts.relative   push()/rotBy()/... deltas from the previous key instead of absolute values
    *   opts.poses      the table of named positions (default MScriptPoses); false: no pose()
    *   opts.source     a line naming where the project came from (a comment)
-   * Returns { text, blocks: [{ f, line, endLine }] }.
+   *   opts.calls      false: stepTo and the movements stay plain keys and pins (they are recognised by default)
+   *   opts.rigs       { A: rig, B: rig } as for compile(): the body measures the movements are checked with first
+   * Returns { text, blocks: [{ f, line, endLine }], calls } (calls: the number of movements written as calls).
    */
   function decompile(p, opts = {}) {
+    let failed;
+    if (opts.calls !== false) { try { const r = decompileCalls(p, opts); if (r) return r; } catch (err) { failed = err; } }
+    const r = decompileOnce(p, opts, null).versions[0];
+    return failed ? { ...r, calls: 0, callsError: String(failed && failed.message) } : { ...r, calls: 0 };
+  }
+  // One pass of the decompiler. M is null (plain keys and pins), or the state of the movements pass (decompileCalls).
+  function decompileOnce(p, opts, M) {
     const poses = opts.poses === false ? null : opts.poses || (typeof MScriptPoses !== "undefined" ? MScriptPoses : null);
     const fps = p.fps, rig = rigOfProject(p), L = [], blocks = [];
     const line = s => { L.push(s); return L.length; };
@@ -1638,6 +2236,8 @@ var MScript = (() => {
     if (rig !== "Male" || true) clipOpts.rig = rig;
     if (p.take) clipOpts.take = p.take;
     line(`clip(${sfmt(name)}, ${jfmt(clipOpts)})`);
+    if (knownKind(p.limits)) line(`limits(${sfmt(p.limits)})`);
+    if (M) { M.defIdx = L.length; L.push(null); }          // the place of defaults({ ... }), filled when the calls need it
     const ex = {};
     // wrestlers
     const chars = p.chars || [];
@@ -1671,49 +2271,320 @@ var MScript = (() => {
     }
     // events by frame
     const at = new Map();
-    const slot = f => { if (!at.has(f)) at.set(f, { keys: {}, rel: [], snaps: [], marks: [], notes: [], end: false }); return at.get(f); };
+    const slot = f => { if (!at.has(f)) at.set(f, { keys: {}, rel: [], snaps: [], marks: [], notes: [], layers: new Map(), prims: [], end: false }); return at.get(f); };
+    // ---- tracks and driver groups: statements where they can say everything; else the data stays in extras
+    const isNum = x => typeof x === "number" && Number.isFinite(x), isVec = (v, n) => Array.isArray(v) && v.length === n && v.every(isNum);
+    const countOf = (list, key) => { const n = new Map(); for (const x of list) { const k = key(x); n.set(k, (n.get(k) || 0) + 1); } return n; };
+    const wrestler = id => WRESTLER_ALIAS[id] === id && chars.some(c => c.id === id);
+    // keys a statement can write: frames that rise from 0, values of the channel's kind
+    const keyable = (ch, okValue) => isObj(ch) && Array.isArray(ch.keys) && ch.keys.every((k, i) => isObj(k) && isNum(k.f) && k.f >= 0 && (i === 0 || k.f > ch.keys[i - 1].f) && okValue(k.v));
+    const valueOf = chId => (chId === "track.weight" ? isNum : knownChannel(chId) ? (["num", "enum"].includes(typeOf(chId)) ? isNum : v => isVec(v, 3)) : v => isNum(v) || (Array.isArray(v) && v.length > 1 && v.every(isNum)));
+    const pctOf = w => { if (!isNum(w)) return null; const q = +(w * 100).toPrecision(15); return q / 100 === w ? q : null; };
+    // how statements name the records of a list: by name, or by id where two have one name (null: neither tells them apart)
+    const handlesOf = list => {
+      const names = countOf(list, x => x.name), idsN = countOf(list.filter(x => x.id !== undefined), x => x.id);
+      return list.map(x => {
+        if (names.get(x.name) === 1 && !idsN.has(x.name)) return x.id === undefined ? { ref: x.name } : x.name === "__proto__" ? { ref: x.name, inline: true } : { ref: x.name, map: true };
+        return typeof x.id === "string" && x.id !== "" && idsN.get(x.id) === 1 && !names.has(x.id) ? { ref: x.id, inline: true } : null;
+      });
+    };
+    // what the options do not cover: fields written as they are (raw) and fields the compiler would add (drop)
+    const restOf = (o, actual, built, skip, hasId = true) => {
+      const raw = {}, drop = [];
+      for (const k of Object.keys(actual)) if (!skip.includes(k) && actual[k] !== undefined && canon(actual[k]) !== canon(built[k])) raw[k] = actual[k];
+      for (const k of Object.keys(built)) if (actual[k] === undefined) drop.push(k);
+      if (hasId && actual.id === undefined) drop.push("id");
+      if (Object.keys(raw).length) o.raw = raw;
+      if (drop.length) o.drop = drop;
+      return Object.keys(o).length ? ", " + jfmt(o) : "";
+    };
+    const idTo = (h, o, id, table, name) => { if (h.inline) o.id = id; else if (h.map) table[name] = id; };
+    const idMaps = { markers: {}, notifies: {}, tracks: {}, drivers: {}, prims: {} };
+    const pTracks = Array.isArray(p.tracks) ? p.tracks : [], pGroups = isObj(p.drivers) && Array.isArray(p.drivers.groups) ? p.drivers.groups : [];
+    const layers = [], groups = [];              // those written as statements: { t, index, h, subject } and { g, index, h, subject, hs }
+    {
+      const okT = pTracks.map(t => isObj(t) && typeof t.name === "string" && t.name !== "" && wrestler(t.char) && isObj(t.channels) && Object.entries(t.channels).every(([id, ch]) => keyable(ch, valueOf(id))));
+      const okQ = q => isObj(q) && typeof q.name === "string" && q.name !== "" && ownKey(PRIM_RANGE, q.type) && Array.isArray(q.assign)
+        && q.assign.every(a => isObj(a) && (a.kind === "lookAt" ? typeof a.bone === "string" && a.bone !== "" : typeof a.target === "string" && a.target !== ""));
+      const planOf = g => {                     // the handles of the primitives; null when statements cannot say the group
+        if (!isObj(g) || typeof g.name !== "string" || g.name === "" || !wrestler(g.char) || !Array.isArray(g.primitives) || !g.primitives.every(okQ) || !isObj(g.channels)) return null;
+        const hs = handlesOf(g.primitives), byCh = new Map();
+        if (hs.some(h => !h)) return null;
+        g.primitives.forEach((q, k) => { if (typeof q.id === "string") byCh.set("prim." + q.id, byCh.has("prim." + q.id) ? -1 : k); });
+        for (const [id, ch] of Object.entries(g.channels)) {
+          const k = byCh.get(id);
+          if (k === undefined || k < 0 || !keyable(ch, g.primitives[k].type === "plane" ? v => isVec(v, 2) : isNum)) return null;
+        }
+        return { hs, byCh };
+      };
+      const plans = pGroups.map(planOf);
+      for (const c of chars) {
+        const mine = pTracks.map((t, i) => ({ t, i })).filter(x => okT[x.i] && x.t.char === c.id), hs = handlesOf(mine.map(x => x.t));
+        mine.forEach((x, k) => { if (hs[k]) layers.push({ t: x.t, index: x.i, h: hs[k], subject: `${c.id}.track(${sfmt(hs[k].ref)})` }); });
+        const mineG = pGroups.map((g, i) => ({ g, i })).filter(x => plans[x.i] && x.g.char === c.id), hg = handlesOf(mineG.map(x => x.g));
+        mineG.forEach((x, k) => { if (hg[k]) groups.push({ g: x.g, index: x.i, h: hg[k], subject: `${c.id}.driver(${sfmt(hg[k].ref)})`, ...plans[x.i] }); });
+      }
+      layers.sort((a, b) => a.index - b.index); groups.sort((a, b) => a.index - b.index);
+    }
+    const trackStmt = ({ t, h }, j) => {
+      const o = {}, flags = { enabled: true, mute: false, solo: false, locked: false };
+      if (t.mode === "additive") o.mode = "additive";
+      const pct = pctOf(t.weight), natural = Object.keys(t.channels).filter(c => c !== "track.weight").sort(targetOrder);
+      if (pct !== null && pct !== 100) o.weight = pct;
+      if (Array.isArray(t.targets) && !same(t.targets, natural)) o.targets = t.targets;
+      for (const [k, d] of Object.entries(flags)) if (typeof t[k] === "boolean" && t[k] !== d) o[k] = t[k];
+      const defColor = TRACK_COLORS[(pTracks.length - layers.length + j) % TRACK_COLORS.length];
+      if (typeof t.color === "string" && t.color !== defColor) o.color = t.color;
+      if (typeof t.note === "string") o.note = t.note;
+      idTo(h, o, t.id, idMaps.tracks[t.char] = idMaps.tracks[t.char] || {}, t.name);
+      const built = { name: t.name, char: t.char, mode: o.mode || "override", weight: o.weight !== undefined ? o.weight / 100 : 1, targets: o.targets || natural, color: o.color !== undefined ? o.color : defColor };
+      for (const [k, d] of Object.entries(flags)) built[k] = o[k] !== undefined ? o[k] : d;
+      if (o.note !== undefined) built.note = o.note;
+      return `${t.char}.track(${sfmt(t.name)}${restOf(o, t, built, ["id", "channels"])})`;
+    };
+    const channelStmts = (subject, ref, ch) => { const { keys, ...props } = ch; return Object.keys(props).length || !keys.length ? [`${subject}.channel(${ref}, ${jfmt(props)})`] : []; };
+    const groupStmts = ({ g, h, subject, hs, byCh }) => {
+      const out = [], o = {};
+      if (g.enabled === false) o.enabled = false;
+      if (g.scriptEnabled === false) o.scriptEnabled = false;
+      if (Array.isArray(g.frames)) o.ranges = g.frames;
+      idTo(h, o, g.id, idMaps.drivers[g.char] = idMaps.drivers[g.char] || {}, g.name);
+      const built = { name: g.name, enabled: o.enabled !== false, char: g.char, script: typeof g.script === "string" ? g.script : "", scriptEnabled: o.scriptEnabled !== false, trusted: false };
+      if (o.ranges) built.frames = o.ranges;
+      const more = restOf(o, g, built, ["id", "primitives", "channels"]), script = typeof g.script === "string" && g.script !== "";
+      if (more || (!g.primitives.length && !script)) out.push(`${g.char}.driver(${sfmt(g.name)}${more})`);
+      g.primitives.forEach((q, k) => {
+        const hq = hs[k], po = {}, a = isObj(q.anchor) ? q.anchor : {}, plane = q.type === "plane", ref = sfmt(hq.ref);
+        let anchor = { pos: [0, 0, 0] };
+        if (isVec(a.pos, 3) && Object.keys(a).every(x => x === "pos" || (x === "bone" && typeof a.bone === "string"))) {
+          anchor = { ...a };
+          const own = a.bone === undefined ? worldPointToOwnExact(g.char, a.pos) : null;
+          if (a.bone !== undefined) po.bone = a.bone;
+          if (!same(a.pos, [0, 0, 0])) { if (own) po.at = own; else po.pos = a.pos; }
+        }
+        if (isVec(q.orient, 3) && !same(q.orient, [0, 0, 0])) po.rot = q.orient;
+        if (isNum(q.size) && q.size !== 20) po.size = q.size;
+        if (["x", "y", "z"].includes(q.axis) && q.axis !== PRIM_AXIS[q.type]) po.axis = q.axis;
+        if (Array.isArray(q.range) && !same(q.range, PRIM_RANGE[q.type])) po.range = q.range;
+        if ((plane ? isVec(q.value, 2) : isNum(q.value)) && !same(q.value, plane ? [0, 0] : 0)) po.value = q.value;
+        // extras.ids.prims lists the primitives of a group under the group's name, so only for a group without an id of its own
+        const table = h.inline || g.name === "__proto__" ? null : ((idMaps.prims[g.char] = idMaps.prims[g.char] || {})[g.name] = idMaps.prims[g.char][g.name] || {});
+        if (hq.inline || (hq.map && !table)) po.id = q.id; else if (hq.map) table[q.name] = q.id;
+        const builtQ = { name: q.name, type: q.type, anchor, orient: po.rot || [0, 0, 0], size: po.size !== undefined ? po.size : 20, axis: po.axis || PRIM_AXIS[q.type], range: po.range || PRIM_RANGE[q.type], value: po.value !== undefined ? po.value : plane ? [0, 0] : 0 };
+        out.push(`${subject}.${q.type}(${sfmt(q.name)}${restOf(po, q, builtQ, ["id", "assign"])})`);
+        for (const as of q.assign) {
+          const oa = {};
+          if (as.kind === "lookAt") {
+            const w = pctOf(as.scale);
+            if (w !== null && w !== 100) oa.weight = w;
+            if (typeof as.target === "string" && as.target !== lookTarget(as.bone)) oa.target = as.target;
+            const b = { target: oa.target || lookTarget(as.bone), component: null, scale: oa.weight !== undefined ? oa.weight / 100 : 1, offset: 0, from: "value", kind: "lookAt", bone: as.bone };
+            out.push(`${subject}.lookAt(${ref}, ${sfmt(as.bone)}${restOf(oa, as, b, [], false)})`);
+          } else {
+            const names = COMPONENTS[typeOf(as.target)] || [], c = as.component;
+            const comp = Number.isInteger(c) && names[c] ? sfmt(names[c]) : isNum(c) ? fmt(c) : null;
+            if (isNum(as.scale) && as.scale !== 1) oa.scale = as.scale;
+            if (isNum(as.offset) && as.offset !== 0) oa.add = as.offset;
+            if (["u", "v"].includes(as.from)) oa.from = as.from;
+            const b = { target: as.target, component: comp === null ? null : c, scale: oa.scale !== undefined ? oa.scale : 1, offset: oa.add !== undefined ? oa.add : 0, from: oa.from || "value" };
+            out.push(`${subject}.assign(${ref}, ${sfmt(as.target)}${comp === null ? "" : ", " + comp}${restOf(oa, as, b, [], false)})`);
+          }
+        }
+        const ch = typeof q.id === "string" && byCh.get("prim." + q.id) === k ? g.channels["prim." + q.id] : null;
+        if (ch) {
+          out.push(...channelStmts(subject, ref, ch));
+          ch.keys.forEach((key, i) => slot(key.f).prims.push({ subject, ref, k: key, i, keys: ch.keys }));
+        }
+      });
+      if (script) out.push(`${subject}.script(${tfmt(g.script)})`);
+      return out;
+    };
+    layers.forEach((lay, j) => {
+      line(trackStmt(lay, j));
+      for (const [chId, ch] of Object.entries(lay.t.channels)) {
+        for (const l of channelStmts(lay.subject, sfmt(chId), ch)) line(l);
+        ch.keys.forEach((k, i) => { const m = slot(k.f).layers; if (!m.has(j)) m.set(j, []); m.get(j).push({ chId, k, i, keys: ch.keys }); });
+      }
+    });
+    for (const gr of groups) for (const l of groupStmts(gr)) line(l);
+    // a key of a primitive of a driver group
+    const primStmt = ({ subject, ref, k, i, keys }) => {
+      const o = {};
+      if (i > 0 && keys[i - 1].e !== undefined) o.ease = easeName(keys[i - 1].e);
+      if (i === keys.length - 1 && k.e !== undefined) o.leave = easeName(k.e);
+      const raw = {};
+      for (const f of Object.keys(k)) if (!["f", "v", "e"].includes(f)) raw[f] = k[f];
+      if (Object.keys(raw).length) o.raw = raw;
+      const optS = Object.keys(o).length ? ", " + jfmt(o) : "", prev = i > 0 ? keys[i - 1].v : undefined;
+      if (i > 0 && same(prev, k.v) && sameNum(prev, k.v)) return `${subject}.key(${ref}${optS})`;
+      if (opts.relative && i > 0 && Array.isArray(k.v) === Array.isArray(prev)) { const d = vsub(k.v, prev); if (sameNum(vadd(prev, d), k.v)) return `${subject}.keyBy(${ref}, ${vfmt(d)}${optS})`; }
+      return `${subject}.key(${ref}, ${vfmt(k.v)}${optS})`;
+    };
     for (const c of chars) for (const [chId, ch] of Object.entries(c.channels || {})) (ch.keys || []).forEach((k, i) => { const s = slot(k.f); (s.keys[c.id] = s.keys[c.id] || []).push({ chId, k, i, keys: ch.keys }); });
     (p.markers || []).forEach((m, i) => slot(m.f).marks.push({ m, i }));
     (p.notifies || []).forEach((n, i) => slot(n.f).notes.push({ n, i }));
     const contacts = p.contacts || [];
     const exContacts = [], rawContacts = [];
     contacts.forEach((c, i) => {
-      if (!(c.type === "grip" || c.type === "pin") || typeof c.start !== "number" || typeof c.end !== "number") { rawContacts.push(i); return; }
+      if (!isObj(c) || !(c.type === "grip" || c.type === "pin") || typeof c.start !== "number" || typeof c.end !== "number") { rawContacts.push(i); return; }
       slot(c.start).snaps.push({ c, i });
       if (c.end >= c.start) slot(c.end).rel.push({ c, i });
     });
     slot(p.length).end = true;
     const frames = [...at.keys()].sort((a, b) => a - b);
+    // what tells two items apart: the names of markers and notifies, the signatures and ids of contacts
+    const markNames = countOf(p.markers || [], m => String(m.name)), noteNames = countOf(p.notifies || [], n => String(n.name));
+    const supported = contacts.filter((c, i) => !rawContacts.includes(i));
+    const sigCount = countOf(supported, contactSig), idCount = countOf(supported.filter(c => c.id !== undefined), c => c.id);
     // simulation of the open contacts for release()
     const open = [], endFramed = new Set();
     let cursorMs = 0, first = true;
     const prevByCh = {};
     const contactOrder = [], markerOrder = [], notifyOrder = [];
-    for (const f of frames) {
-      const s = at.get(f);
-      const head = `${fmt(ms(f))} ms · f${fmt(f)}`;
-      if (Number.isInteger(f) && Math.round(ms(f) * fps / 1000) === f && (first || ms(f) >= cursorMs)) {
+    const STD0 = Object.fromEntries(Object.entries(STD).map(([k, v]) => [k, v[0]]));
+    const stdNow = dec => ({ ...STD0, ...(M ? M.force : {}), ...(dec && dec.force ? dec.force : {}) });
+    const defaultsLine = std => { const d = Object.fromEntries(Object.entries(std).filter(([k, v]) => v !== STD0[k])); return Object.keys(d).length ? `defaults(${jfmt(d)})` : null; };
+    if (M) {
+      // what a trial script needs besides the statements: the wrestlers, their roots and the body measures
+      M.trialExtras = `extras(${jfmt({ chars: ex.chars, base: ex.base, rigs: M.rigs })})`;
+      M.stepPins = id => contacts.map((c, i) => ({ c, i })).filter(x => isStepPin(x.c) && x.c.char === id && !rawContacts.includes(x.i) && !M.madePins.has(x.i));
+    }
+    for (const f of frames) { if (M) macroBlock(f, at.get(f)); else emitBlock(f, at.get(f), null); }
+    // One time block. In the movements pass `dec` names the calls of the block and what they take over: the holds
+    // where they start (holds), the step pins that begin here (skipSnap) and the releases that are due here (skipRel).
+    function emitBlock(f, s, dec) {
+      const lists = chars.map(c => { const list = s.keys[c.id]; return list && M ? list.filter(it => !M.consumed.has(`${c.id}|${it.chId}|${f}`) && !(dec && dec.holds.has(`${c.id}|${it.chId}`))) : list; });
+      const snaps = M ? s.snaps.filter(x => !M.madePins.has(x.i) && !(dec && dec.skipSnap.has(x.i))) : s.snaps;
+      const rel = M ? s.rel.filter(x => !M.relDone.has(x.i) && !(dec && dec.skipRel.has(x.i))) : s.rel;
+      const calls = dec ? dec.calls : [];
+      if (M) L[M.defIdx] = defaultsLine(stdNow(dec));
+      // a frame of which the calls said everything has no block
+      if (M && !calls.length && !s.end && !s.marks.length && !s.notes.length && !snaps.length && !s.layers.size && !s.prims.length && !lists.some(l => l && l.length) && !rel.some(x => x.c.start < x.c.end && open.some(o => o.i === x.i))) return;
+      const head = `${fmt(ms(f))} ms · f${fmt(f)}`, whole = Number.isInteger(f) && Math.round(ms(f) * fps / 1000) === f;
+      if (whole && (first || ms(f) >= cursorMs)) {
         const d = ms(f) - cursorMs;
-        if (first && d === 0) line(`// ---- ${head}`);
+        if (d === 0 && (first || M)) line(`// ---- ${head}`);          // (after a call the cursor may be on the frame already)
         else line(`delay(${fmt(d)}) // ---- ${head}`);
-        cursorMs = ms(f);
-      } else { line(`atFrame(${fmt(f)}) // ---- ${head}`); cursorMs = ms(f); }
+      } else line(`${M && whole ? `at(${fmt(ms(f))})` : `atFrame(${fmt(f)})`} // ---- ${head}`);      // a call has taken the cursor past this frame
+      cursorMs = ms(f);
       first = false;
       const startLine = L.length + 1;
       // releases of contacts that began earlier
-      for (const { c, i } of s.rel) if (c.start < c.end || (c.start === c.end && false)) emitRelease(c, i);
+      for (const { c, i } of rel) if (c.start < c.end) emitRelease(c, i);
       for (const { m, i } of s.marks) { line(markStmt(m)); markerOrder.push(i); }
       for (const { n, i } of s.notes) { line(notifyStmt(n)); notifyOrder.push(i); }
-      for (const c of chars) {
-        const list = s.keys[c.id];
-        if (!list) continue;
-        const parts = movesOf(c, list);
-        emitGroup(parts);
-      }
-      for (const { c, i } of s.snaps) { line(snapStmt(c, i)); if (!endFramed.has(i)) open.push({ c, i }); contactOrder.push(i); }
-      for (const { c, i } of s.rel) if (c.start === c.end) emitRelease(c, i);
+      chars.forEach((c, ci) => { if (lists[ci] && lists[ci].length) emitGroup(movesOf(c, lists[ci])); });
+      // the keys of the tracks and of the primitives of the driver groups on this frame
+      for (const j of [...s.layers.keys()].sort((a, b) => a - b)) emitGroup(movesOf({ id: layers[j].subject }, s.layers.get(j), true));
+      if (s.prims.length) emitGroup(s.prims.map(primStmt));
+      for (const { c, i } of snaps) { line(snapStmt(c, i)); if (!endFramed.has(i)) open.push({ c, i }); contactOrder.push(i); }
+      // A contact that ends on the frame it begins is released at once. In the movements pass it stays open, as a grip
+      // or a pin without release() does, so that a later duck() or stepTo() finds the foot pinned and the hand holding.
+      if (!M) for (const { c, i } of rel) if (c.start === c.end) emitRelease(c, i);
       if (s.end) line("end()");
+      if (calls.length) line(calls.map(c => renderCall(c, stdNow(dec), fps)).join(" + "));
       blocks.push({ f, line: startLine, endLine: L.length });
+    }
+    // ---- the movements pass: the calls that begin on a frame
+    function macroBlock(f, s) {
+      const z = { L: L.length, open: open.slice(), endFramed: new Set(endFramed), co: contactOrder.length, mo: markerOrder.length, no: notifyOrder.length, cursorMs, first, blocks: blocks.length };
+      const restore = () => {
+        L.length = z.L; open.length = 0; open.push(...z.open); endFramed.clear(); for (const x of z.endFramed) endFramed.add(x);
+        contactOrder.length = z.co; markerOrder.length = z.mo; notifyOrder.length = z.no; cursorMs = z.cursorMs; first = z.first; blocks.length = z.blocks;
+        L[M.defIdx] = defaultsLine(stdNow(null));
+      };
+      let dec = { calls: [], holds: new Set(), skipSnap: new Set(), skipRel: new Set(), made: [], closed: [], keys: [], force: {}, cursor: null };
+      // a key the call's own hold gives: the value of the key before it, arriving and leaving without a timing
+      const isHold = it => it.i > 0 && same(it.keys[it.i - 1].v, it.k.v) && sameNum(it.keys[it.i - 1].v, it.k.v) && it.keys[it.i - 1].e === undefined
+        && Object.keys(it.k).every(x => x === "f" || x === "v" || x === "e") && !(it.i === it.keys.length - 1 && it.k.e !== undefined);
+      // Compiles the script as it stands with the candidate as its last call, and compares what that call did with the clip.
+      const verify = (cand, d2, skipSnap, skipRel) => {
+        const text = L.filter(x => x !== null).join("\n"), start = text.length - renderCall(cand, stdNow(d2), fps).length;
+        M.trials++;
+        const r = compile(text + "\n" + M.trialExtras, { poses: M.poses, _state: true });
+        if (!r.ok) return { ok: false };
+        const S = r.state, mine = src => !!src && !!src.term && src.term.s === start, keys = new Set();
+        for (const m of S.map) if (m.kind === "key" && mine(m.src)) keys.add(`${m.char}|${m.ch}|${m.f}`);
+        if (!keys.size) return { ok: false };
+        // Every key it wrote is a key of the clip: the value, the timing that arrives at it, nothing else on it. A key
+        // after its first frame may differ (a later statement keyed that channel on that frame again): it stays a
+        // statement of its block, which follows the call; of the keys after the first frame at most a third may.
+        let later = 0, differ = 0;
+        for (const id of [...keys]) {
+          const [char, ch, fr] = id.split("|"), k = S.chars[char].ch[ch].keys.get(+fr), d = M.finder.idx[char] && M.finder.idx[char][ch], i = d ? d.at.get(+fr) : undefined;
+          if (i === undefined) return { ok: false };
+          const pk = d.keys[i], arrive = k.arrive === undefined ? null : k.arrive;
+          if (+fr > f) later++;
+          if (same(pk.v, k.v) && !Object.keys(pk).some(x => x !== "f" && x !== "v" && x !== "e") && !(i > 0 && !same(d.keys[i - 1].e === undefined ? null : d.keys[i - 1].e, arrive)) && !(i === d.keys.length - 1 && pk.e !== undefined)) continue;
+          if (+fr <= f) return { ok: false };
+          differ++; keys.delete(id);
+        }
+        if (differ * 3 > later) return { ok: false };
+        // the pins it made: each is a pin of the clip that no statement has made yet
+        const idxOf = contactOrder.concat(d2.made.map(m => m.i)), created = S.contacts.filter(rec => mine(rec.src)), n0 = S.contacts.length - created.length;
+        if (n0 !== idxOf.length) return { ok: false };
+        const used = new Set(idxOf), made = [];
+        for (const rec of created) {
+          const c = rec.c, i = contacts.findIndex((pc, j) => !used.has(j) && !rawContacts.includes(j) && pc.type === "pin" && pc.char === c.char && pc.eff === c.eff && pc.start === c.start
+            && Object.keys(c).every(x => x === "end" || x === "pos" || x === "id" || same(pc[x], c[x])) && Object.keys(pc).every(x => x === "id" || x === "yaw" || x in c) && Array.isArray(pc.pos)
+            && (rec.closed ? pc.end === c.end : pc.end >= pc.start));
+          if (i < 0) return { ok: false };
+          used.add(i); made.push({ i, at: c.pos, closed: !!rec.closed });
+        }
+        // the pins it ended: each on the frame the clip ends it
+        const closed = [];
+        for (let j = 0; j < n0; j++) {
+          const rec = S.contacts[j];
+          if (!mine(rec.closeSrc)) continue;
+          const i = idxOf[j], earlier = d2.made.find(m => m.i === i);
+          if (contacts[i].end !== rec.c.end || !(earlier || open.some(o => o.i === i))) return { ok: false };
+          closed.push(i);
+        }
+        // what was left to it and it did not do is said by statements before it: try once more with those
+        const snapOK = new Set([...skipSnap].filter(i => made.some(m => m.i === i))), relOK = new Set([...skipRel].filter(i => closed.includes(i)));
+        if (snapOK.size !== skipSnap.size || relOK.size !== skipRel.size) return { ok: false, retry: true, snapOK, relOK };
+        return { ok: true, keys: [...keys], made, closed, cursor: S.cursor };
+      };
+      const tryCall = cand => {
+        const mine = x => x.c.char === cand.char && x.c.type === "pin";
+        let skipSnap = new Set(s.snaps.filter(x => mine(x) && isStepPin(x.c) && !M.madePins.has(x.i) && !dec.skipSnap.has(x.i) && !dec.made.some(m => m.i === x.i)).map(x => x.i));
+        let skipRel = new Set(s.rel.filter(x => mine(x) && x.c.start < x.c.end && !M.relDone.has(x.i) && !dec.skipRel.has(x.i) && open.some(o => o.i === x.i)).map(x => x.i));
+        const held = new Set(dec.holds), H = cand.hold === "body" ? BODY_CH : cand.hold;
+        for (const it of s.keys[cand.char] || []) if (H.includes(it.chId) && isHold(it)) held.add(`${cand.char}|${it.chId}`);
+        for (let round = 0; round < 2; round++) {
+          const d2 = { ...dec, calls: dec.calls.concat([cand]), holds: held, skipSnap: new Set([...dec.skipSnap, ...skipSnap]), skipRel: new Set([...dec.skipRel, ...skipRel]), force: { ...dec.force, ...(cand.force || {}) } };
+          restore(); emitBlock(f, s, d2);
+          const v = verify(cand, d2, skipSnap, skipRel);
+          restore();
+          if (v.ok) return { ...d2, made: dec.made.concat(v.made), closed: dec.closed.concat(v.closed), keys: dec.keys.concat(v.keys), cursor: v.cursor };
+          if (!v.retry) return null;
+          skipSnap = v.snapOK; skipRel = v.relOK;
+        }
+        return null;
+      };
+      for (const c of M.finder.chars) {
+        const env = { pins: M.stepPins(c.id).filter(x => !dec.made.some(m => m.i === x.i)), force: { ...M.force, ...dec.force },
+          pinned: eff => open.some(o => o.c.char === c.id && o.c.eff === eff && o.c.type === "pin") || s.snaps.some(x => x.c.type === "pin" && x.c.char === c.id && x.c.eff === eff && !isStepPin(x.c)) };
+        for (const cand of M.finder.propose(c.id, f, env)) { const got = tryCall(cand); if (got) { dec = got; break; } }
+      }
+      restore();
+      emitBlock(f, s, dec);
+      if (!dec.calls.length) return;
+      // the calls are in the script: what they made is no statement's any more
+      M.callLines.set(L.length - 1, dec.calls);
+      M.calls.push(...dec.calls);
+      Object.assign(M.force, dec.force);
+      for (const k of dec.keys) M.consumed.add(k);
+      for (const m of dec.made) {
+        const pc = contacts[m.i], sx = { sig: contactSig(pc), at: m.at };
+        if (pc.id !== undefined) sx.id = pc.id;
+        if (!same(pc.pos, m.at)) sx.pos = pc.pos;
+        if (pc.yaw !== undefined) sx.yaw = pc.yaw;
+        exContacts[m.i] = sx; contactOrder.push(m.i); M.madePins.add(m.i);
+        if (m.closed) M.relDone.add(m.i); else open.push({ c: pc, i: m.i });
+      }
+      for (const i of dec.closed) { M.relDone.add(i); const k = open.findIndex(o => o.i === i); if (k >= 0) open.splice(k, 1); }
+      cursorMs = dec.cursor;
     }
     function emitRelease(c, i) {
       if (endFramed.has(i)) return;
@@ -1763,11 +2634,14 @@ var MScript = (() => {
       }
       o.blend = [ms(c.blendIn || 0), ms(c.blendOut || 0)];
       if (needsEndFrame(c, i)) { o.endFrame = c.end; endFramed.add(i); }
+      // two contacts with one signature (the same grip taken twice): each statement names its id
+      if (c.id !== undefined && sigCount.get(contactSig(c)) > 1 && idCount.get(c.id) === 1) o.id = c.id;
       // the contact the compiler would make from these options; the differences go into raw and drop
       const built = buildContactLike(c, o);
       const raw = {}, drop = [];
       for (const k of Object.keys(c)) { if (k === "id" || k === "off" || k === "rot" || (k === "pos" && c.auto) || (k === "yaw" && c.type === "pin" && c.auto)) continue; if (!same(c[k], built[k])) raw[k] = c[k]; }
       for (const k of Object.keys(built)) if (!(k in c)) drop.push(k);
+      if (c.id === undefined) drop.push("id");
       if (Object.keys(raw).length) o.raw = raw;
       if (drop.length) o.drop = drop;
       const sx = { sig: contactSig(c) };
@@ -1809,11 +2683,19 @@ var MScript = (() => {
       const back = ownToWorldDir(id, own).map((x, i) => dadd(x, pos[i]));
       return back.every((x, i) => x === w[i]) ? own : null;
     }
+    // the id of a marker or notify: under its name in extras.ids; on the statement when the name is not enough
+    function idOf(x, names, table, o, drop) {
+      const n = String(x.name);
+      if (x.id === undefined) drop.push("id");
+      else if (names.get(n) === 1 && n !== "__proto__") table[n] = x.id;
+      else o.id = x.id;
+    }
     function markStmt(m) {
       const o = {};
       if (m.kind !== "event") o.kind = m.kind;
-      const built = { f: m.f, name: m.name, kind: m.kind !== undefined ? m.kind : "event" };
+      const built = { f: m.f, name: String(m.name), kind: m.kind !== undefined ? m.kind : "event" };
       const raw = {}, drop = [];
+      idOf(m, markNames, idMaps.markers, o, drop);
       for (const k of Object.keys(m)) if (k !== "id" && !same(m[k], built[k])) raw[k] = m[k];
       for (const k of Object.keys(built)) if (!(k in m)) drop.push(k);
       if (Object.keys(raw).length) o.raw = raw;
@@ -1832,6 +2714,8 @@ var MScript = (() => {
       const built = { f: n.f, dur: o.frames !== undefined ? o.frames : o.ms !== undefined ? Math.round(o.ms * fps / 1000) : 0, name: n.name, track: o.track !== undefined ? o.track : "Notifies", class: o.class !== undefined ? o.class : "", payload: o.payload !== undefined ? o.payload : {}, color: o.color !== undefined ? o.color : defColor };
       if (o.char !== undefined) built.char = o.char;
       const raw = {}, drop = [];
+      built.name = String(n.name);
+      idOf(n, noteNames, idMaps.notifies, o, drop);
       for (const k of Object.keys(n)) if (k !== "id" && !same(n[k], built[k])) raw[k] = n[k];
       for (const k of Object.keys(built)) if (!(k in n)) drop.push(k);
       if (Object.keys(raw).length) o.raw = raw;
@@ -1839,13 +2723,13 @@ var MScript = (() => {
       return `notify(${sfmt(n.name)}${Object.keys(o).length ? ", " + jfmt(o) : ""})`;
     }
     // the moves of one wrestler on one frame
-    function movesOf(c, list) {
+    function movesOf(c, list, lay = false) {          // lay: the keys of a track (c.id is then A.track('name'))
       const out = [];
       const byId = {};
       for (const it of list) byId[it.chId] = it;
       // a named position?
       let pose = null;
-      if (poses && POSE_IDS.every(id => byId[id])) {
+      if (poses && !lay && POSE_IDS.every(id => byId[id])) {
         const vals = {};
         for (const id of POSE_IDS) vals[id] = byId[id].k.v;
         const m = poseMatch(vals, poses, rig, c.id);
@@ -1871,7 +2755,7 @@ var MScript = (() => {
       const holds = new Map();                 // the holds, grouped by their options, go last in one hold(...)
       for (const chId of ids) {
         if (pose && pose.has(chId)) continue;
-        const st = moveStmt(c, byId[chId]);
+        const st = moveStmt(c, byId[chId], lay);
         if (st.hold) { const k = st.opt; if (!holds.has(k)) holds.set(k, []); holds.get(k).push(st.ref); }
         else out.push(st.text);
       }
@@ -1879,7 +2763,7 @@ var MScript = (() => {
       return out;
     }
     function easeOut(e) { return easeName(e); }
-    function moveStmt(c, it) {
+    function moveStmt(c, it, lay = false) {
       const { chId, k, i, keys } = it;
       const o = {};
       if (i > 0 && keys[i - 1].e !== undefined) o.ease = easeOut(keys[i - 1].e);
@@ -1889,7 +2773,7 @@ var MScript = (() => {
       if (Object.keys(raw).length) o.raw = raw;
       const optS = Object.keys(o).length ? ", " + jfmt(o) : "";
       const optOnly = Object.keys(o).length ? jfmt(o) : "";
-      const [subject, method] = subjectOf(c.id, chId);
+      const [subject, method] = lay && chId === "track.weight" ? [c.id, "weight"] : subjectOf(c.id, chId);
       const prev = i > 0 ? keys[i - 1].v : undefined;
       const T = text => ({ text });
       // a hold: the same value as the key before (the value the channel has)
@@ -1900,7 +2784,7 @@ var MScript = (() => {
       }
       if (opts.relative && i > 0 && typeof k.v === typeof prev && Array.isArray(k.v) === Array.isArray(prev) && (!Array.isArray(k.v) || k.v.length === prev.length) && typeOf(chId) !== "enum") {
         const d = vsub(k.v, prev), back = vadd(prev, d);
-        if (sameNum(back, k.v) && withinLimits(chId, k.v)) {
+        if (sameNum(back, k.v) && (lay || withinLimits(chId, k.v))) {
           const dv = typeOf(chId) === "pos" ? fromEditor(d) : d;
           return T(`${subject}.${relOf(method)}(${vfmt(dv)}${optS})`);
         }
@@ -1928,41 +2812,65 @@ var MScript = (() => {
       lines.push(cur);
       for (const l of lines) line(l);
     }
-    // tracks, drivers, ids and solved offsets
-    if (Array.isArray(p.tracks) && p.tracks.length) ex.tracks = p.tracks;
-    if (p.drivers !== undefined && !same(p.drivers, { groups: [] })) ex.drivers = p.drivers;
+    // the tracks and driver groups that stay data (the others are statements), ids and solved offsets
+    const isPerm = (order, n) => order.length === n && order.some((x, i) => x !== i);
+    const ord = {};
+    // extras holds the data ones first; `made` are the places of those the statements make
+    const placed = (n, made) => { const data = [...Array(n).keys()].filter(i => !made.includes(i)), created = data.concat(made); return { data, perm: created.some((x, i) => x !== i) ? [...Array(n).keys()].map(k => created.indexOf(k)) : null }; };
+    const pt = placed(pTracks.length, layers.map(x => x.index));
+    if (pt.data.length) ex.tracks = pt.data.map(i => pTracks[i]);
+    if (pt.perm) ord.tracks = pt.perm;
+    if (p.drivers !== undefined) {
+      const pg = placed(pGroups.length, groups.map(x => x.index));
+      if (!groups.length) { if (!same(p.drivers, { groups: [] })) ex.drivers = p.drivers; }
+      else {
+        if (pg.data.length || Object.keys(p.drivers).some(k => k !== "groups")) ex.drivers = { ...p.drivers, groups: pg.data.map(i => pGroups[i]) };
+        if (pg.perm) ord.groups = pg.perm;
+      }
+    }
     if (p.app !== "MotionEditor") ex.app = p.app;
     if (p.version !== 2) ex.version = p.version;
     const ids = {};
-    if ((p.markers || []).length) ids.markers = markerOrder.map(i => p.markers[i].id);
-    if ((p.notifies || []).length) ids.notifies = notifyOrder.map(i => p.notifies[i].id);
+    const filled = o => (isObj(o) ? Object.keys(o).some(k => filled(o[k])) : o !== undefined);
+    for (const k of Object.keys(idMaps)) if (filled(idMaps[k])) { const prune = o => (isObj(o) ? Object.fromEntries(Object.entries(o).filter(([, v]) => filled(v)).map(([n, v]) => [n, prune(v)])) : o); ids[k] = prune(idMaps[k]); }
     if (Object.keys(ids).length) ex.ids = ids;
     if (contactOrder.length) ex.contacts = contactOrder.map(i => exContacts[i]);
-    const isPerm = (order, n) => order.length === n && order.some((x, i) => x !== i);
-    const ord = {};
-    if (isPerm(contactOrder, contacts.length)) ord.contacts = invPerm(contactOrder);
+    if (M && M.calls.length) ex.rigs = M.rigs;       // the body measures the calls were checked with
+    // the order of the contacts among those the statements make (the others go back to their places, see unsupported)
+    const madeOrder = contactOrder.slice().sort((a, b) => a - b).map(orig => contactOrder.indexOf(orig));
+    if (madeOrder.some((x, i) => x !== i)) ord.contacts = madeOrder;
     if (isPerm(markerOrder, (p.markers || []).length)) ord.markers = invPerm(markerOrder);
     if (isPerm(notifyOrder, (p.notifies || []).length)) ord.notifies = invPerm(notifyOrder);
     if (Object.keys(ord).length) ex.order = ord;
     const std = new Set(["app", "version", "name", "take", "fps", "length", "chars", "contacts", "markers", "tracks", "notifies", "drivers"]);
+    if (knownKind(p.limits)) std.add("limits");
     const top = {};
     for (const k of Object.keys(p)) if (!std.has(k)) top[k] = p[k];
     if (Object.keys(top).length) ex.top = top;
     const dropTop = ["tracks", "notifies", "drivers", "markers", "contacts", "take"].filter(k => !(k in p));
     if (dropTop.length) ex.drop = dropTop;
-    if (rawContacts.length) ex.unsupported = rawContacts.map(i => contacts[i]);
+    if (rawContacts.length) ex.unsupported = rawContacts.map(i => ({ at: i, contact: contacts[i] }));
     if (Object.keys(ex).length) {
       line("");
       line("// ---- data the statements above do not show (ids, solved grip offsets, settings); keep it to keep the clip exact");
       line("extras({");
-      for (const [k, v] of Object.entries(ex)) {
+      // fields of the project that the editor does not know (extras.top) go last, on one line
+      const rank = k => { const i = ["chars", "base", "rigs", "ids", "contacts", "order", "tracks", "drivers", "app", "version", "drop", "unsupported"].indexOf(k); return k === "top" ? 99 : i < 0 ? 50 : i; };
+      for (const [k, v] of Object.entries(ex).sort((a, b) => rank(a[0]) - rank(b[0]))) {
         if (Array.isArray(v) && v.length > 1) { line(`  ${k}: [`); for (const x of v) line(`    ${jfmt(x)},`); line("  ],"); }
         else if (isObj(v) && Object.keys(v).length > 1 && k !== "top") { line(`  ${k}: {`); for (const [kk, vv] of Object.entries(v)) line(`    ${/^[A-Za-z_$][\w$]*$/.test(kk) ? kk : sfmt(kk)}: ${jfmt(vv)},`); line("  },"); }
         else line(`  ${k}: ${jfmt(v)},`);
       }
       line("})");
     }
-    return { text: L.join("\n") + "\n", blocks };
+    // the text and its blocks (the line of defaults() is there only when it says something)
+    const version = () => { const gone = M && L[M.defIdx] === null ? M.defIdx + 1 : 0, ln = n => (gone && n > gone ? n - 1 : n); return { text: L.filter(x => x !== null).join("\n") + "\n", blocks: blocks.map(b => ({ ...b, line: ln(b.line), endLine: ln(b.endLine) })) }; };
+    if (!M || !M.calls.length) return { versions: [version()] };
+    // the calls once more: with the standards gathered in defaults(), and (should that not compile to the clip) as they
+    // were checked, every call with its own options
+    const write = std => { for (const [li, calls] of M.callLines) L[li] = calls.map(c => renderCall(c, std, fps)).join(" + "); L[M.defIdx] = defaultsLine(std); return version(); };
+    const checked = write(stdNow(null)), gathered = write(hoistStandards(M.calls, stdNow(null), fps));
+    return { versions: gathered.text === checked.text ? [checked] : [gathered, checked] };
   }
   const invPerm = order => { const inv = []; order.forEach((orig, created) => { inv[orig] = created; }); return inv; };
   const CH_RANK = ["root.pos", "root.yaw", "pelvis.pos", "pelvis.rot", "torso.rot", "head.rot", "hand_l.pos", "hand_l.swivel", "hand_l.shrug", "hand_l.wrist", "hand_r.pos", "hand_r.swivel", "hand_r.shrug", "hand_r.wrist",
@@ -1997,30 +2905,88 @@ var MScript = (() => {
   }
 
   // ================================================================== plausibility checks
+  const knownKind = k => typeof k === "string" && Object.prototype.hasOwnProperty.call(LIMITS.kinds, k);
+  /** The limits of a kind of clip, { speed, accel } in cm/s and cm/s² per part; those of "general" for any other name. */
+  const kindLimits = kind => { const k = LIMITS.kinds[knownKind(kind) ? kind : "general"]; return { speed: k.speed, accel: k.accel }; };
+  /** The largest fall of a pelvis target during the clip: { char, cm, part (of the rest pelvis height), f }. */
+  function pelvisDrop(project, opts = {}) {
+    let best = { char: null, cm: 0, part: 0, f: 0 };
+    for (const c of (project && project.chars) || []) {
+      const ch = c.channels && c.channels["pelvis.pos"];
+      if (!ch || !ch.keys || ch.keys.length < 2) continue;
+      const rest = ({ ...RIG, ...((opts.rigs || {})[c.id] || {}) }).restPelvis[1];
+      if (!(rest > 0)) continue;
+      let top = -Infinity;
+      for (let f = Math.ceil(ch.keys[0].f); f <= ch.keys[ch.keys.length - 1].f; f++) {
+        const y = evalChannel(ch, null, f, "vec3")[1];
+        if (y > top) top = y;
+        else if ((top - y) / rest > best.part) best = { char: c.id, cm: top - y, part: (top - y) / rest, f };
+      }
+    }
+    return best;
+  }
   /**
-   * Speed and acceleration of the targets the solver follows (hands, feet, pelvis, root) on every frame, against
-   * LIMITS. A hand held by a grip is left out while the grip is on. Each finding names the key that ends the
-   * segment, so it can be shown on the line that wrote it (map from compile()).
+   * The kind of clip whose limits apply, { kind, from, drop }. In this order: opts.kind ("option"); the script's
+   * limits('...') in the map from compile() ("script"); the project's `limits` ("project"); else it follows from the
+   * motion ("motion"): "throw" when a pelvis target comes down by LIMITS.drop of the rest pelvis height or more (a
+   * throw, a lift and return, a takedown, a drop to the mat), else "general".
+   */
+  function limitKind(project, map, opts = {}) {
+    if (opts.kind !== undefined && opts.kind !== null && opts.kind !== "auto") {
+      if (!knownKind(opts.kind)) throw new Error(`plausibility: unknown kind ${JSON.stringify(opts.kind)} (the kinds are ${Object.keys(LIMITS.kinds).join(", ")}).`);
+      return { kind: opts.kind, from: "option" };
+    }
+    let said = null;
+    for (const m of map || []) if (m.kind === "limits" && knownKind(m.name)) said = m.name;
+    if (said) return { kind: said, from: "script" };
+    if (project && knownKind(project.limits)) return { kind: project.limits, from: "project" };
+    const drop = pelvisDrop(project, opts);
+    return { kind: drop.part >= LIMITS.drop ? "throw" : "general", from: "motion", drop };
+  }
+  /**
+   * The peaks of one position target, { char, ch, part, v, vf, a, af, ms }: v is the largest speed from one frame to the
+   * next (cm/s, at frame vf), a the largest acceleration over LIMITS.accelMs before and after a frame (cm/s², at
+   * frame af; ms is that time in whole frames, at least one). Frames on which a contact holds the part are left out.
+   */
+  function peakOf(project, c, chId) {
+    const ch = c.channels && c.channels[chId];
+    if (!ch || !ch.keys || ch.keys.length < 2) return null;
+    const eff = chId.split(".")[0], fps = project.fps || 60, dt = 1 / fps, w = Math.max(1, Math.round(LIMITS.accelMs * fps / 1000));
+    const holds = (project.contacts || []).filter(k => k.char === c.id && k.eff === eff && k.enabled !== false);
+    const f0 = Math.ceil(ch.keys[0].f), f1 = Math.floor(ch.keys[ch.keys.length - 1].f), P = [], H = [];
+    for (let f = f0; f <= f1; f++) { P.push(evalChannel(ch, null, f, "vec3")); H.push(holds.some(k => f >= k.start - (k.blendIn || 0) && f <= k.end + (k.blendOut || 0))); }
+    const r = { char: c.id, ch: chId, part: eff.replace(/_[lr]$/, ""), v: 0, vf: f0, a: 0, af: f0, ms: w * 1000 / fps };
+    for (let i = 0, free = 0; i < P.length; i++) {
+      free = H[i] ? 0 : free + 1;                     // the frames without a hold that end at i
+      if (free >= 2) { const a = P[i - 1], b = P[i], v = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / dt; if (v > r.v) { r.v = v; r.vf = f0 + i - 1; } }
+      if (free >= 2 * w + 1) { const a = P[i - 2 * w], m = P[i - w], b = P[i], acc = Math.hypot(b[0] - 2 * m[0] + a[0], b[1] - 2 * m[1] + a[1], b[2] - 2 * m[2] + a[2]) / (w * dt * w * dt); if (acc > r.a) { r.a = acc; r.af = f0 + i - w; } }
+    }
+    return r;
+  }
+  const POS_TARGETS = ["pelvis.pos", "hand_l.pos", "hand_r.pos", "foot_l.pos", "foot_r.pos", "root.pos"];
+  /** The peaks of every position target of a project (see peakOf). */
+  function kinematics(project) {
+    const out = [];
+    for (const c of (project && project.chars) || []) for (const chId of POS_TARGETS) { const r = peakOf(project, c, chId); if (r) out.push(r); }
+    return out;
+  }
+  /**
+   * Speed and acceleration of the targets the solver follows (hands, feet, pelvis, root), in the wrestler's own
+   * frame, against the limits of the clip's kind (LIMITS.kinds; see limitKind). A hand held by a grip is left out
+   * while the grip is on. Each finding names its limit and the kind, and the key that ends the segment, so it can be
+   * shown on the line that wrote it (map from compile()). opts: { rigs, kind }. The result also carries .kind and
+   * .kindFrom; plausibility.kindOf, .limitsOf, .peaks and .drop are the helpers above.
    */
   function plausibility(project, map, opts = {}) {
-    const out = [], fps = project.fps, dt = 1 / fps;
+    const out = [], K = limitKind(project, map, opts), lim = kindLimits(K.kind);
+    const why = `${K.kind} limits` + (K.from === "motion" && K.kind === "throw" ? `: ${K.drop.char}'s hips come down ${K.drop.cm.toFixed(0)} cm` : "");
     for (const c of project.chars || []) {
-      for (const chId of ["pelvis.pos", "hand_l.pos", "hand_r.pos", "foot_l.pos", "foot_r.pos", "root.pos"]) {
+      for (const chId of POS_TARGETS) {
         const ch = c.channels && c.channels[chId];
         if (!ch || !ch.keys || ch.keys.length < 2) continue;
-        const part = chId.split(".")[0].replace(/_[lr]$/, ""), vmax = LIMITS.speed[part], amax = LIMITS.accel[part];
+        const part = chId.split(".")[0].replace(/_[lr]$/, ""), vmax = lim.speed[part], amax = lim.accel[part];
         const held = f => (project.contacts || []).some(k => k.char === c.id && k.eff === chId.split(".")[0] && k.enabled !== false && f >= k.start - (k.blendIn || 0) && f <= k.end + (k.blendOut || 0));
-        const k0 = ch.keys[0].f, k1 = ch.keys[ch.keys.length - 1].f;
-        const P = f => evalChannel(ch, null, f, "vec3");
-        let prevV = null, worstV = null, worstA = null;
-        for (let f = Math.ceil(k0); f + 1 <= k1; f++) {
-          const a = P(f), b = P(f + 1), v = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / dt;
-          const vel = [(b[0] - a[0]) / dt, (b[1] - a[1]) / dt, (b[2] - a[2]) / dt];
-          if (held(f) || held(f + 1)) { prevV = null; continue; }
-          if (v > vmax * 1.0001 && (!worstV || v > worstV.v)) worstV = { v, f };
-          if (prevV) { const acc = Math.hypot(...vel.map((x, i) => x - prevV[i])) / dt; if (acc > amax && (!worstA || acc > worstA.a)) worstA = { a: acc, f }; }
-          prevV = vel;
-        }
+        const pk = peakOf(project, c, chId);
         const keyAfter = f => { const k = ch.keys.find(x => x.f > f) || ch.keys[ch.keys.length - 1]; return k.f; };
         // reach: a hand or foot target farther from the pelvis than the limb and its root offset can reach (a sound
         // bound: the editor's validation measures the exact reach from the solved shoulder or hip)
@@ -2037,12 +3003,15 @@ var MScript = (() => {
           }
           if (worst) out.push({ char: c.id, ch: chId, f: worst.f, keyF: worst.f, type: "reach", msg: `${c.id}.${chId.split(".")[0]} is ${worst.d.toFixed(0)} cm beyond the reach of the ${part === "hand" ? "arm" : "leg"} on frame ${worst.f}.` });
         }
-        if (worstV) out.push({ char: c.id, ch: chId, f: worstV.f, keyF: keyAfter(worstV.f), type: "speed", msg: `${c.id}.${chId.split(".")[0]} moves at ${(worstV.v / 100).toFixed(1)} m/s around frame ${worstV.f}, above the human limit of ${(vmax / 100).toFixed(1)} m/s.` });
-        if (worstA) out.push({ char: c.id, ch: chId, f: worstA.f, keyF: keyAfter(worstA.f), type: "accel", msg: `${c.id}.${chId.split(".")[0]} accelerates at ${(worstA.a / 100).toFixed(0)} m/s² around frame ${worstA.f}, above the limit of ${(amax / 100).toFixed(0)} m/s².` });
+        if (pk.v > vmax * 1.0001) out.push({ char: c.id, ch: chId, f: pk.vf, keyF: keyAfter(pk.vf), type: "speed", value: pk.v, limit: vmax, kind: K.kind, msg: `${c.id}.${chId.split(".")[0]} moves at ${(pk.v / 100).toFixed(1)} m/s around frame ${pk.vf}, above the ${part} speed limit of ${(vmax / 100).toFixed(1)} m/s (${why}).` });
+        if (pk.a > amax) out.push({ char: c.id, ch: chId, f: pk.af, keyF: keyAfter(pk.af), type: "accel", value: pk.a, limit: amax, kind: K.kind, msg: `${c.id}.${chId.split(".")[0]} accelerates at ${(pk.a / 100).toFixed(0)} m/s² around frame ${pk.af}, above the ${part} acceleration limit of ${(amax / 100).toFixed(0)} m/s² over ${Math.round(pk.ms)} ms (${why}).` });
       }
     }
-    return map ? out.map(x => ({ ...x, src: lineOfKey(map, x.char, x.ch, x.keyF) })) : out;
+    const res = map ? out.map(x => ({ ...x, src: lineOfKey(map, x.char, x.ch, x.keyF) })) : out;
+    res.kind = K.kind; res.kindFrom = K.from;
+    return res;
   }
+  Object.assign(plausibility, { kindOf: limitKind, limitsOf: kindLimits, peaks: kinematics, drop: pelvisDrop });
   function lineOfKey(map, char, chId, f) {
     let best = null;
     for (const m of map) if (m.kind === "key" && m.char === char && m.ch === chId && m.f >= f && (!best || m.f < best.f)) best = m;
@@ -2106,6 +3075,17 @@ var MScript = (() => {
     if (!rest.length) return { kind: "wrestler", id };
     const s1 = rest[0];
     if (s1.k !== "name") return { kind: "unknown" };
+    // what follows A.track('name') or A.driver('name'): the track's own moves and the wrestler's parts, or the group's statements
+    if ((s1.v === "track" || s1.v === "driver") && rest[1] && rest[1].k === "call") {
+      const r2 = rest.slice(2);
+      if (!r2.length) return { kind: s1.v === "track" ? "layer" : "group", id };
+      const m = r2[0];
+      if (m.k !== "name") return { kind: "unknown" };
+      if (s1.v === "driver") return ownKey(DMETHODS, m.v) && r2.length <= 2 ? { kind: "dmethod", id, name: m.v, def: DMETHODS[m.v] } : { kind: "unknown" };
+      if (ownKey(TMETHODS, m.v)) return r2.length <= 2 ? { kind: "tmethod", id, name: m.v, def: TMETHODS[m.v] } : { kind: "unknown" };
+      const r = resolveChain([h, ...r2]);
+      return r.kind === "wmethod" ? { kind: "unknown" } : { ...r, layer: true };
+    }
     if (WMETHODS[s1.v]) return { kind: "wmethod", id, name: s1.v, def: WMETHODS[s1.v] };
     if (s1.v === "fk") { if (rest.length === 1) return { kind: "fk", id }; if (rest.length === 2) return { kind: "fkbone", id, bone: rest[1].v }; const m = rest[2]; return m && METHODS[m.v] ? { kind: "method", id, eff: "fk", name: m.v, def: METHODS[m.v] } : { kind: "unknown" }; }
     if (s1.v === "ikfk") { if (rest.length === 1) return { kind: "ikfk", id }; if (rest.length === 2) return { kind: "ikfklimb", id, limb: rest[1].v }; const m = rest[2]; return m && METHODS[m.v] ? { kind: "method", id, eff: "ikfk", name: m.v, def: METHODS[m.v] } : { kind: "unknown" }; }
@@ -2138,7 +3118,17 @@ var MScript = (() => {
         for (const [n, d] of Object.entries(WMETHODS)) add(n, "method", sigLabel(n, d), d.doc + (d.std ? ` Standard: ${stdText(d)}.` : ""), n + "(");
         break;
       case "effector":
-        for (const n of Object.keys(EFFECTORS[res.eff].methods)) { const d = METHODS[n]; add(n, "method", sigLabel(n, d), d.doc + (d.std ? ` Standard: ${stdText(d)}.` : ""), n + "("); }
+        for (const n of Object.keys(EFFECTORS[res.eff].methods)) { const d = METHODS[n]; if (res.layer && d.kind !== "set" && d.kind !== "add") continue; add(n, "method", sigLabel(n, d), d.doc + (d.std ? ` Standard: ${stdText(d)}.` : ""), n + "("); }
+        break;
+      case "layer":                              // after A.track('name').
+        for (const [n, d] of Object.entries(TMETHODS)) add(n, "method", sigLabel(n, d), d.doc, n + "(");
+        for (const [n, d] of Object.entries(EFFECTORS)) if (Object.keys(d.methods).some(m => METHODS[m].kind === "set" || METHODS[m].kind === "add")) add(n, "effector", `track: ${n}`, d.doc);
+        add("fk", "effector", "track: fk.<bone>", "FK offsets of any bone: rot(pitch, yaw, roll) and pos(x, y, z).");
+        add("ikfk", "effector", "track: ikfk.<limb>", "The IK/FK blend of a limb: arm_l, arm_r, leg_l, leg_r.");
+        add("ch", "effector", "track: ch('<channel id>')", "Any channel by its id: set(value), setBy(delta).", "ch('')");
+        break;
+      case "group":                              // after A.driver('name').
+        for (const [n, d] of Object.entries(DMETHODS)) add(n, "method", sigLabel(n, d), d.doc, n + "(");
         break;
       case "fk": for (const b of ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "head", "clavicle_l", "clavicle_r", "upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r", "hand_l", "hand_r", "thigh_l", "thigh_r", "calf_l", "calf_r", "foot_l", "foot_r", "ball_l", "ball_r"]) add(b, "effector", `fk.${b}`, `FK offsets of the bone ${b}.`); break;
       case "fkbone": for (const n of ["rot", "rotBy", "pos", "posBy"]) add(n, "method", sigLabel(n, METHODS[n]), METHODS[n].doc, n + "("); break;
@@ -2243,6 +3233,8 @@ var MScript = (() => {
           else if (p && p.type === "facing") { res = { kind: "values" }; ctx.values = []; return { from, to: off, items: [{ label: "B", kind: "value", detail: "the opponent", doc: "Face the opponent.", insert: "B" }, { label: "A", kind: "value", detail: "the opponent", doc: "Face the opponent.", insert: "A" }].filter(x => x.label.startsWith(word)) }; }
           else if (p && p.type === "level") { res = { kind: "values" }; ctx.values = ["high", "mid", "low"]; }
           else if (p && p.type === "side") { res = { kind: "values" }; ctx.values = ["left", "right"]; }
+          else if (p && p.type === "channelId") { res = { kind: "values" }; ctx.values = Object.keys(CONTROLS).concat(["fk.spine_01.rot", "fk.spine_02.rot", "fk.spine_03.rot", "fk.neck_01.rot"]); }
+          else if (p && p.type === "component") { res = { kind: "values" }; ctx.values = [...COMPONENTS.pos, ...COMPONENTS.rot, ...COMPONENTS.vec]; }
           else if (!p && (callee.def.options || []).length) { res = { kind: "none" }; }
           else res = { kind: "none" };
         } else res = { kind: "none" };
@@ -2310,7 +3302,9 @@ var MScript = (() => {
     switch (res.kind) {
       case "wrestler": return out(`wrestler ${res.id}`, CONSTANTS[res.id], `${res.id}.hand_r.to(42, -16, 92)`);
       case "effector": return out(`${res.id}.${res.eff}`, EFFECTORS[res.eff].doc, `${res.id}.${res.eff}.${Object.keys(EFFECTORS[res.eff].methods)[0]}(...)`);
-      case "method": case "wmethod": case "global": {
+      case "layer": return out(`${res.id}.track(...)`, WMETHODS.track.doc, WMETHODS.track.example);
+      case "group": return out(`${res.id}.driver(...)`, WMETHODS.driver.doc, WMETHODS.driver.example);
+      case "method": case "wmethod": case "global": case "tmethod": case "dmethod": {
         const d = res.def, ch = res.eff && EFFECTORS[res.eff] ? EFFECTORS[res.eff].methods[res.name] : null;
         return out(sigLabel(res.name, d), d.doc + (typeof ch === "string" && ch.includes(".") ? ` Channel: ${ch}.` : "") + (d.std ? ` Standard: ${stdText(d)}.` : "") + (MIN_MS[res.name] ? ` Shortest: ${MIN_MS[res.name]} ms.` : ""), d.example);
       }
@@ -2398,6 +3392,23 @@ var MScript = (() => {
     l("| --- | --- | --- | --- | --- |");
     for (const [n, d] of Object.entries(WMETHODS)) l(`| \`${n}\` | ${(d.params || []).map(p => `${p.name}${p.unit ? " (" + p.unit + ")" : ""}${p.optional ? ", optional" : ""}`).join(", ") || "none"} | ${(d.options || []).map(o => "`" + o + "`").join(", ")} | ${esc(d.doc)}${d.std ? " Standard: " + stdText(d) + "." : ""}${MIN_MS[n] ? " Shortest: " + MIN_MS[n] + " ms." : ""} | \`${esc(d.example)}\` |`);
     l("");
+    const rows = table => { for (const [n, d] of Object.entries(table)) l(`| \`${n}\` | ${(d.params || []).map(p => `${p.name}${p.unit ? " (" + p.unit + ")" : ""}${p.optional ? ", optional" : ""}${d.variadic && p === d.params[d.params.length - 1] ? ", ..." : ""}`).join(", ") || "none"} | ${(d.options || []).map(o => "`" + o + "`").join(", ")} | ${esc(d.doc)} | \`${esc(d.example)}\` |`); };
+    l("## Moves of a track");
+    l("");
+    l("After `A.track('name')` come the parts of the wrestler with their key moves (`to`, `push`, `rot`, `rotBy`, `swivel`, ..., `fk.<bone>`, `ikfk.<limb>`, `ch('<id>')`), and:");
+    l("");
+    l("| Move | Parameters | Options | What it does | Example |");
+    l("| --- | --- | --- | --- | --- |");
+    rows(TMETHODS);
+    l("");
+    l("## Statements of a driver group");
+    l("");
+    l("After `A.driver('name')`:");
+    l("");
+    l("| Statement | Parameters | Options | What it does | Example |");
+    l("| --- | --- | --- | --- | --- |");
+    rows(DMETHODS);
+    l("");
     l("## Options");
     l("");
     l("| Option | Type | Unit | Default | What it does | Example |");
@@ -2422,11 +3433,30 @@ var MScript = (() => {
     l("");
     l("| Check | Limit |");
     l("| --- | --- |");
-    for (const [p, v] of Object.entries(LIMITS.speed)) l(`| Speed of the ${p} target | ${(v / 100).toFixed(1)} m/s |`);
-    for (const [p, v] of Object.entries(LIMITS.accel)) l(`| Acceleration of the ${p} target | ${(v / 100).toFixed(0)} m/s² |`);
+    const perKind = f => Object.entries(LIMITS.kinds).map(([k, d]) => `${f(d)} (\`${k}\`)`).join(", ");
+    for (const p of Object.keys(LIMITS.speed)) l(`| Speed of the ${p} target | ${perKind(d => (d.speed[p] / 100).toFixed(1) + " m/s")}; see Kinematic limits |`);
+    for (const p of Object.keys(LIMITS.accel)) l(`| Acceleration of the ${p} target | ${perKind(d => (d.accel[p] / 100).toFixed(0) + " m/s²")} |`);
     for (const [n, v] of Object.entries(MIN_MS)) l(`| Shortest \`${n}\` | ${v} ms |`);
     l("| Reach (every hand and foot key, and the movements) | a hand target farther from the pelvis than its shoulder offset + arm length (99.5 cm male), a foot farther than its hip offset + leg length (85 cm); the editor's validation measures the exact reach |");
     l("| Joint limits (push, impulse, *By) | swivel ±180°, knee swivel ±120°, shrug -30 to 45°, heel lift -30 to 90°, foot yaw ±180°, fingers 0 to 100 %, torso lean -35 to 85°, turn ±65°, side ±40°, head nod ±60°, turn ±80°, tilt ±45°, wrist flex ±80°, deviation ±35°, twist ±95° |");
+    l("");
+    l("## Kinematic limits");
+    l("");
+    l(`The speed of a target is measured from one frame to the next, its acceleration over ${LIMITS.accelMs} ms before and after a frame (a step of the velocity at a key counts over that time). Both are taken on the targets the solver follows, in the wrestler's own frame; the root, which the library keeps static, has its own limit. Frames on which a grip or a mat pin holds the part are left out. The limits depend on the kind of clip:`);
+    l("");
+    l("| Kind | Clips | Speed of the hand, foot, pelvis, root | Acceleration of the hand, foot, pelvis, root |");
+    l("| --- | --- | --- | --- |");
+    for (const [k, d] of Object.entries(LIMITS.kinds)) l(`| \`${k}\` | ${esc(d.doc)} | ${Object.keys(LIMITS.speed).map(p => (d.speed[p] / 100).toFixed(1)).join(", ")} m/s | ${Object.keys(LIMITS.accel).map(p => (d.accel[p] / 100).toFixed(0)).join(", ")} m/s² |`);
+    l("");
+    l("The kind of a clip is, in this order:");
+    l("");
+    l("1. the option `kind` of `plausibility(project, map, { kind: 'throw' })`;");
+    l("2. the script's `limits('throw')` or `limits('general')`, which the project keeps as its field `limits` and the decompiler writes back;");
+    l(`3. else it follows from the motion: \`throw\` when a pelvis target comes down by ${Math.round(LIMITS.drop * 100)} % of the rest pelvis height or more during the clip (${(LIMITS.drop * RIG.restPelvis[1]).toFixed(0)} cm for the male rig), else \`general\`.`);
+    l("");
+    l("Each finding names its limit and the kind: `B.pelvis moves at 8.1 m/s around frame 51, above the pelvis speed limit of 7.0 m/s (throw limits: B's hips come down 83 cm).`");
+    l("");
+    l("The values are human figures: for `general` a hand as fast as a punch, a foot as fast as a sprinter's and hips as fast as a hard shot, with the acceleration of a punch and of a sprint start; for `throw` the whipping limbs of a thrown body, hips that fall from a lift with the thrower's drive, and a stop on the mat within " + LIMITS.accelMs + " ms. They were set on 2026-12-04 and checked against the library (`node tools/mscript_limits.mjs`; the measurement is in `README.md`, \"Kinematic limits\"). The designer judges them: change the constant `LIMITS` of `editor/ext/mscript-core.js` (`speed`, `accel`, `kinds`, `accelMs`, `drop`), run the tool again and regenerate this file.");
     l("");
     return L.join("\n") + "\n";
   }
@@ -2514,8 +3544,77 @@ has at the cursor:
 - hands that do not hold a grip are carried with the body;
 - durations and sizes are the standards (\`defaults()\`), each overridable per call.
 
-The decompiler writes movements as the plain keys they made: it does not recognise them, because their keys share channels
-with whatever else moves at the same time.
+**The decompiler writes these calls back.** It takes a candidate from the pattern of the clip (the mat pins named
+\`Step: ...\`, the key frames of the pelvis and the pose that follows), compiles it in the state the script has at that point,
+and keeps it only when every key the call writes and every pin it makes or ends is in the clip exactly. The finished script
+is compiled once more and compared with the clip. Whatever fails is written as plain keys and pins
+(\`decompile --no-calls\` and \`decompile(p, { calls: false })\` write everything so).
+
+- A call is found by the keys it made. When a later statement keyed one of its channels again on a frame of the call, that
+  key stays a statement after the call; a call most of whose keys were changed, or one written before a key of an earlier
+  time (\`at()\` back), comes back as plain keys. A call that does nothing (\`face(B)\` by a wrestler who faces B) leaves
+  nothing to find.
+- The clip cannot tell \`defaults({ stepMs: 320 })\` from \`{ ms: 320 }\` on a call. \`defaults()\` is written where it makes
+  the script shorter (a value that several calls share); otherwise each call names its own. A duration comes back as the
+  roundest ms that gives the same frames (at 60 fps, 309 to 324 ms are 19 frames: 320 is written).
+- \`shuffle\` comes back as \`sidestep\`. An option that changes nothing (\`ease\` of \`stepTo\`, \`dashTo\` and \`stance\`) is
+  not written, and of several option sets that give the same steps (\`speed\` and \`stepLen\` of \`dashTo\`) the one nearest
+  the standards is.
+- The movements depend on the body measures (rest pelvis, limb lengths) that \`compile(text, { rigs })\` is given. The
+  decompiler writes the measures it checked the calls with into \`extras.rigs\`, and \`compile\` takes them from there, so
+  the script gives the same keys in the panel, on the command line and in a test.
+- In a script with such calls, a grip or mat pin that ends on the frame it begins is written without \`release()\`: it
+  stays open, as after a \`snapTo\` that is never released, so a following \`duck()\` or \`stepTo()\` finds the hand holding
+  and the foot pinned.
+`],
+    ["Tracks and driver groups", `
+**Tracks.** \`A.track('Lift the hips', { mode: 'additive', weight: 80 })\` makes a track of A or sets its settings
+(\`project.tracks\`, in the order of their first statements). After \`A.track('name')\` come the wrestler's parts with their
+key moves, in the wrestler's own frame as for the base keys, and \`weight()\` for the weight curve:
+
+\`\`\`js
+A.track('Lift the hips', { mode: 'additive', weight: 80 })
+delay(167)
+A.track('Lift the hips').pelvis.to(0, 0, 0) + A.track('Lift the hips').weight(0)
+delay(333)
+A.track('Lift the hips').pelvis.to(1.25, 0, 4.5, { ease: 'inOut' }) + A.track('Lift the hips').weight(100)
+\`\`\`
+
+- The keys stand in the time blocks, so an inserted \`delay\` moves them with the rest of the clip. \`push\`, \`rotBy\`, ... are
+  changes from the track's own previous key and are not clamped (an additive track holds offsets, not joint values).
+- The option \`weight\` (0 to 100) is the track's weight, the move \`weight()\` its weight curve; \`mode\`, \`targets\`,
+  \`color\`, \`enabled\`, \`mute\`, \`solo\`, \`locked\` and \`note\` are its other settings. Without \`targets\` the track targets
+  the channels the script keys in it.
+- \`snapTo\`, \`stepTo\`, \`impulse\`, \`pose\` and the movements belong to the wrestler, not to a track.
+
+**Driver groups.** \`A.driver('Spine twist')\` names a driver group of A (\`project.drivers.groups\`, in the order of their
+first statements); what follows the call writes into the group:
+
+\`\`\`js
+A.driver('Spine twist').rotator('Twist', { bone: 'pelvis', pos: [0, 14, 0], range: [-60, 60] })
+A.driver('Spine twist').assign('Twist', 'fk.spine_01.rot', 'y', { scale: 0.2 })
+B.driver('LookAt').plane('Look target', { at: [70, 0, 160], range: [[-60, 60], [-45, 45]] })
+B.driver('LookAt').lookAt('Look target', 'head')
+A.driver('Lag').rotator('Turn', { bone: 'spine_03', range: [-90, 90] })
+A.driver('Lag').script(\`$head.yaw = clamp($prim.Turn.value, -80, 80);\`)
+delay(500)
+A.driver('Lag').key('Turn', 60, { ease: 'inOut' })
+\`\`\`
+
+- \`rotator\`, \`slider\` and \`plane\` make the primitives. A primitive sits at a point of the wrestler's frame (\`at\`) or on
+  a bone (\`bone\`, with \`pos\` in the axes of that bone).
+- \`assign(primitive, channel, component, { scale, add })\` is \`channel = add + scale × value\`. The component of a position
+  is \`forward\`, \`left\` or \`up\`, of a rotation \`pitch\`, \`yaw\` or \`roll\`, of an FK channel \`x\`, \`y\` or \`z\`.
+  \`lookAt(primitive, bone)\` aims a bone at the handle.
+- \`script(text)\` holds the group's JavaScript; a string between backticks spans lines. A script that arrives this way is
+  data: the editor runs it only when its text is trusted in the tab (Drivers tab, **Trust scripts in this project**).
+- \`key(primitive, value)\` keys the primitive at the cursor (\`key('Look target', 10, -5)\` for the u and v of a plane),
+  \`keyBy\` a change from its previous key.
+
+A track, a group or a primitive is named by its name. Where two of one wrestler (two primitives of one group) have the same
+name, the decompiler writes \`{ id }\` on the statement that makes each and names it by that id afterwards. A field that no
+option covers is written in \`raw\`. A track or group whose data no statement can write (a key without a frame, the keys of
+a primitive that does not exist) stays as data in \`extras.tracks\` or \`extras.drivers\`.
 `],
     ["The Script panel", `
 **S** (or the **Script** button of the viewport bar) opens a panel docked at the right edge of the viewport column; the viewport
@@ -2542,9 +3641,9 @@ this browser).
 `],
     ["Command line", `
 \`\`\`
-node tools/mscript.mjs decompile <clip>.motion.json [--relative] [--out <file>.ms] [--no-poses]
+node tools/mscript.mjs decompile <clip>.motion.json [--relative] [--out <file>.ms] [--no-poses] [--no-calls]
 node tools/mscript.mjs compile <script>.ms [--out <file>.motion.json] [--base <project>] [--check [--sex Male|Female]]
-node tools/mscript.mjs roundtrip <clip>.motion.json [...] [--relative]
+node tools/mscript.mjs roundtrip <clip>.motion.json [...] [--relative] [--no-calls]
 node tools/mscript.mjs poses        rewrite editor/ext/mscript-poses.js from tools/poses_base.mjs
 node tools/mscript.mjs docs         rewrite this file from the schema
 \`\`\`
@@ -2566,16 +3665,33 @@ library) and \`tools/tests/checks_mscript.mjs\` (the panel).
 `],
     ["The round trip", `
 \`compile(decompile(p))\` equals \`p\` after canonicalisation (the order of object keys; numbers as JSON writes them): every key with
-its value and ease, the channel properties, the base values, every contact, marker, notify, track and driver, fps, length and
-name. What the statements do not show goes into the closing \`extras({...})\`: wrestler settings (when they differ from the
-library's), base values that differ from the inferred ones (the first key of each channel, the standard root placement), ids,
-the solved grip offsets, tracks and drivers (as data), the order of lists that is not the order of time, and fields of
-contacts, markers and notifies that the options do not cover (\`raw\`, \`drop\`). Limits:
+its value and ease, the channel properties, the base values, every contact, marker, notify, track and driver group, fps,
+length and name. What the statements do not show goes into the closing \`extras({...})\`: wrestler settings (when they differ
+from the library's), base values that differ from the inferred ones (the first key of each channel, the standard root
+placement), the ids (by name), the solved grip offsets, the body measures of the movements (\`rigs\`), the order of lists
+that is not the order of the statements, and on its last line the fields of the project that the editor does not know
+(\`top\`). Fields of a contact, marker, notify, track, group or primitive that the options do not cover are written on its
+statement (\`raw\`, \`drop\`).
 
-- tracks and drivers are kept as data in \`extras\`, not as statements;
-- \`pose(NAME)\` and the movements depend on \`tools/poses_base.mjs\` (through the generated table) and on the standards when
-  the script is compiled: a script that names a position follows a later change of that position;
-- an edit that removes a contact or a notify shifts the ids that \`extras\` gives the later ones (ids are only names);
+**Ids.** No id depends on the position of a statement, so deleting, inserting or moving a statement changes no other id.
+
+- A marker, notify, track, driver group or primitive takes the id written on its own statement (\`{ id: '...' }\`), else
+  the id that \`extras.ids\` keeps under its name, else an id made from the clip's name and its own name. The decompiler
+  writes \`{ id }\` only where two items have one name.
+- A contact takes the id and the solved offsets of the entry of \`extras.contacts\` with its signature (who holds what,
+  where). Two contacts with one signature (the same grip taken twice) each name their id. A pin that \`stepTo\` or a
+  movement made takes the entry that was captured at the same place (\`at\`), so a step that the script moves is captured
+  anew by the editor.
+- A statement with a new name gets a new id, and so does a renamed one. Of two statements with one name and no \`id\`, the
+  first in the script keeps the stored id: write a new one after the old one, or give it its own \`id\`.
+- A script written by mscript 1.0 (the ids of markers and notifies listed by position, tracks and drivers as data in
+  \`extras\`) compiles to the same project as it did.
+
+Limits:
+
+- \`pose(NAME)\` depends on \`tools/poses_base.mjs\` (through the generated table) when the script is compiled: a script that
+  names a position follows a later change of that position. The movements depend on the standards of the language in the
+  same way;
 - comments and the layout of a script are not kept in the project: the panel writes the script anew after a change made
   elsewhere (timeline, undo).
 `],

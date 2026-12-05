@@ -1,0 +1,416 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_FiremansScrapDrive_R_S",
+ "take": "",
+ "file": "T_FiremansScrapDrive_R_S.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 165,
+ "length": 2.733333,
+ "skeleton": "SK_Male.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_FiremansScrapDrive_R_S_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_FiremansScrapDrive_R_S_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Events",
+  "Flow",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing",
+  "Count"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9n1k582ff",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.833333,
+   "frame": 0,
+   "durationFrames": 50,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 50,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9n1k5g2fi",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.833333,
+   "frame": 0,
+   "durationFrames": 50,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 50,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "FiremansScrapDrive",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "FiremansScrapDrive"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9n1k5i2fj",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.333333,
+   "duration": 0.5,
+   "frame": 20,
+   "durationFrames": 30,
+   "sourceFrame": 20,
+   "sourceDurationFrames": 30,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "FiremansScrapDrive",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "FiremansScrapDrive"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9n1k6v2fq",
+   "name": "Drive",
+   "type": "notify",
+   "time": 0.5,
+   "duration": 0,
+   "frame": 30,
+   "durationFrames": 0,
+   "sourceFrame": 30,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Drive",
+    "properties": {
+     "Label": "Drive"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1k5a2fg",
+   "name": "Phase_FollowThrough",
+   "type": "state",
+   "time": 0.833333,
+   "duration": 1.9,
+   "frame": 50,
+   "durationFrames": 114,
+   "sourceFrame": 50,
+   "sourceDurationFrames": 114,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9n1k5d2fh",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.833333,
+   "duration": 0,
+   "frame": 50,
+   "durationFrames": 0,
+   "sourceFrame": 50,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "technique": "FiremansScrapDrive",
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx9n1k6k2fm",
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.883333,
+   "duration": 0.8,
+   "frame": 53,
+   "durationFrames": 48,
+   "sourceFrame": 53,
+   "sourceDurationFrames": 48,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.ParTerre",
+    "properties": {
+     "TagName": "Throw.Start.ParTerre"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1k6n2fn",
+   "name": "Throw.Lift.Full",
+   "type": "state",
+   "time": 0.883333,
+   "duration": 0.8,
+   "frame": 53,
+   "durationFrames": 48,
+   "sourceFrame": 53,
+   "sourceDurationFrames": 48,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.Full",
+    "properties": {
+     "TagName": "Throw.Lift.Full"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1k6q2fo",
+   "name": "Throw.Amplitude.Grand",
+   "type": "state",
+   "time": 0.883333,
+   "duration": 0.8,
+   "frame": 53,
+   "durationFrames": 48,
+   "sourceFrame": 53,
+   "sourceDurationFrames": 48,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Grand",
+    "properties": {
+     "TagName": "Throw.Amplitude.Grand"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1k6y2fr",
+   "name": "Lift",
+   "type": "notify",
+   "time": 1,
+   "duration": 0,
+   "frame": 60,
+   "durationFrames": 0,
+   "sourceFrame": 60,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Lift",
+    "properties": {
+     "Label": "Lift"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1k702fs",
+   "name": "Exposure",
+   "type": "notify",
+   "time": 1.6,
+   "duration": 0,
+   "frame": 96,
+   "durationFrames": 0,
+   "sourceFrame": 96,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Exposure",
+    "properties": {
+     "Label": "Exposure"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1k6s2fp",
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 1.683333,
+   "duration": 1.05,
+   "frame": 101,
+   "durationFrames": 63,
+   "sourceFrame": 101,
+   "sourceDurationFrames": 63,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Danger",
+    "properties": {
+     "TagName": "Landing.Danger"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9n1k6e2fk",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.7,
+   "duration": 1.033333,
+   "frame": 102,
+   "durationFrames": 62,
+   "sourceFrame": 102,
+   "sourceDurationFrames": 62,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false,
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "B",
+     "Scored": false
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9n1k732ft",
+   "name": "Impact",
+   "type": "notify",
+   "time": 1.733333,
+   "duration": 0,
+   "frame": 104,
+   "durationFrames": 0,
+   "sourceFrame": 104,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Impact",
+    "properties": {
+     "Label": "Impact"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9n1k6h2fl",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 2,
+   "duration": 0.733333,
+   "frame": 120,
+   "durationFrames": 44,
+   "sourceFrame": 120,
+   "sourceDurationFrames": 44,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "B",
+    "properties": {
+     "Count": "down",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9n1k772fu",
+   "name": "Outcome_Success",
+   "type": "notify",
+   "time": 2.633333,
+   "duration": 0,
+   "frame": 158,
+   "durationFrames": 0,
+   "sourceFrame": 158,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Right Fireman's Scrap Series",
+    "entry": "Drive Opponent Success",
+    "result": "Success",
+    "winner": "A",
+    "winnerRole": "performer",
+    "next": "Near-Pin",
+    "endsOn": "NEARFALL",
+    "technique": "FiremansScrapDrive",
+    "properties": {
+     "Series": "Right Fireman's Scrap Series",
+     "Entry": "Drive Opponent Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "Near-Pin",
+     "EndsOn": "NEARFALL",
+     "Technique": "FiremansScrapDrive",
+     "NotifyName": "Outcome_Success"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

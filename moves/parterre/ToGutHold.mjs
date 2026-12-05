@@ -4,6 +4,7 @@
 // Calmed 2026-12-03 (no second settle key: from the lock both settle once into the gut hold).
 import { single, D, O } from '../../tools/dsl.mjs';
 import { TD_A, TD_B, GUT_A, GUT_B, LOCK_L, LOCK_R, SIDE, ride, place, LEGS_BACK } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // B crawls forward away from the hands
 const B_CRAWL = D(TD_B, { base: [27, 0], pel: [0, 0, 45], pitch: 86, spine: -2, head: -26, hyaw: -16, hL: [62, 22, 8], hR: [58, -24, 8], fL: [-40, 16, 11], fR: [-38, -16, 11] });
@@ -22,7 +23,7 @@ const A_DRIVE = ride(B_SAG, SIDE, { nudge: [-2, -2, 8], spine: 20, head: -16, hy
 // the right hand finds the left under the belly: lock
 const A_LOCK = ride(B_FLAT, SIDE, { nudge: [0, 0, 3], spine: 20, head: -14, hyaw: 30, hL: LOCK_L, hR: LOCK_R, eLB: [1, -0.2, 0.6], eRB: [-1, 0, 0.8], fpL: -70, fpR: -70, ...LEGS_BACK });
 
-export default single({
+export default liftToes(single({
   id: 'ToGutHold', name: 'Standing takedown criteria to the gut hold', from: 'TD_STAND', to: 'GUT',
   keys: [
     [0, TD_A, TD_B],
@@ -35,4 +36,4 @@ export default single({
     [30, GUT_A, GUT_B, { ease: 'out' }],
   ],
   marks: [[19, 'Lock', 'event']],
-});
+}));

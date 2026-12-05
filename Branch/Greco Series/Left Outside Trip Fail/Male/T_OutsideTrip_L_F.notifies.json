@@ -29,11 +29,15 @@
   "Phases",
   "Windows",
   "Events",
-  "Flow"
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Flow",
+  "Cues_Landing"
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvrk31na",
+   "id": "ntfmx9nx5pb1tb",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +47,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 48,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvrk91nd",
+   "id": "ntfmx9nx5pg1te",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +68,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 48,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "OutsideTrip"
+    "technique": "OutsideTrip",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "OutsideTrip"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvrkd1nf",
+   "id": "ntfmx9nx5qf1tk",
    "name": "Pull",
    "type": "notify",
    "time": 0.3,
@@ -83,15 +97,18 @@
    "sourceFrame": 18,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Pull"
+    "label": "Pull",
+    "properties": {
+     "Label": "Pull"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvrkb1ne",
+   "id": "ntfmx9nx5pi1tf",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.316667,
@@ -101,19 +118,89 @@
    "sourceFrame": 19,
    "sourceDurationFrames": 29,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "OutsideTrip"
+    "technique": "OutsideTrip",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "OutsideTrip"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvrk51nb",
+   "id": "ntfmx9nx5q61tg",
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0.4,
+   "duration": 1,
+   "frame": 24,
+   "durationFrames": 60,
+   "sourceFrame": 24,
+   "sourceDurationFrames": 60,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.Standing",
+    "properties": {
+     "TagName": "Throw.Start.Standing"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx5q91th",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.4,
+   "duration": 1,
+   "frame": 24,
+   "durationFrames": 60,
+   "sourceFrame": 24,
+   "sourceDurationFrames": 60,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx5qb1ti",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.4,
+   "duration": 1,
+   "frame": 24,
+   "durationFrames": 60,
+   "sourceFrame": 24,
+   "sourceDurationFrames": 60,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx5pd1tc",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.8,
@@ -123,15 +210,18 @@
    "sourceFrame": 48,
    "sourceDurationFrames": 84,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvrk71nc",
+   "id": "ntfmx9nx5pe1td",
    "name": "Branch",
    "type": "notify",
    "time": 0.8,
@@ -141,16 +231,19 @@
    "sourceFrame": 48,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "OutsideTrip",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvrkf1ng",
+   "id": "ntfmx9nx5qh1tl",
    "name": "Break",
    "type": "notify",
    "time": 0.9,
@@ -160,15 +253,39 @@
    "sourceFrame": 54,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Break"
+    "label": "Break",
+    "properties": {
+     "Label": "Break"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvrkh1nh",
+   "id": "ntfmx9nx5qd1tj",
+   "name": "Landing.Prone",
+   "type": "state",
+   "time": 1.4,
+   "duration": 0.516667,
+   "frame": 84,
+   "durationFrames": 31,
+   "sourceFrame": 84,
+   "sourceDurationFrames": 31,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Prone",
+    "properties": {
+     "TagName": "Landing.Prone"
+    }
+   },
+   "char": "A",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9nx5qi1tm",
    "name": "Mat",
    "type": "notify",
    "time": 1.433333,
@@ -178,15 +295,18 @@
    "sourceFrame": 86,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Mat"
+    "label": "Mat",
+    "properties": {
+     "Label": "Mat"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvrkj1ni",
+   "id": "ntfmx9nx5qk1tn",
    "name": "Control",
    "type": "notify",
    "time": 1.766667,
@@ -196,15 +316,18 @@
    "sourceFrame": 106,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Control"
+    "label": "Control",
+    "properties": {
+     "Label": "Control"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvrkl1nj",
+   "id": "ntfmx9nx5qm1to",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 2.1,
@@ -214,7 +337,7 @@
    "sourceFrame": 126,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Greco Series",
     "entry": "Left Outside Trip Fail",
@@ -223,7 +346,18 @@
     "winnerRole": "opponent",
     "next": "Top / Down",
     "endsOn": "TOP (A bottom)",
-    "technique": "OutsideTrip"
+    "technique": "OutsideTrip",
+    "properties": {
+     "Series": "Greco Series",
+     "Entry": "Left Outside Trip Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "Top / Down",
+     "EndsOn": "TOP (A bottom)",
+     "Technique": "OutsideTrip",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

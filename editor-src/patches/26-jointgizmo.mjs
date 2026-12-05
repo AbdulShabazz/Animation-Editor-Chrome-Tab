@@ -13,7 +13,13 @@
 //   - the title of the inspector names the selected joint instead of the control that owns it.
 //
 // Io (K, and the key button of the inspector) is made writable: with a joint selected it keys the control
-// that owns the joint and the joint's FK rotation. Without the extension every patched place behaves as before.
+// that owns the joint and the joint's FK rotation, and with a Foot or a joint of its leg also the FK rotation of
+// the foot bone when it holds data (the third axis of the foot). Without the extension every patched place
+// behaves as before.
+//
+// The rotation of a Foot about three axes needs no core patch: the extension takes the rotate drag of the stock
+// Foot control on the viewport instance (dragStart), and stores what the foot yaw and the heel lift cannot hold
+// in the existing channel fk.<foot>.rot.
 export default {
   extensions: ['editor/ext/jointgizmo.js'],
   // Kn select; Vn / Cm / l_ / ms / Fn live write, value write, write mode, live value; Co / Ro mark an edit,

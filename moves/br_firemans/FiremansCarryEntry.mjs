@@ -9,6 +9,8 @@
 import { move } from '../../tools/dsl.mjs';
 import { TA, TB } from '../../tools/poses_base.mjs';
 import { mat, grip, kn, knees, carry, tri, crotch, fmA, FM_A, FM_B, FM_ARM, fsA, fsB, FS_A, FS_B, FS_HOLD, FS_STUFF, FS_WHIZ, FS_FEET } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { tieStart } from '../_start.mjs';   // the start: the hands on the elbows let go where they are held, from rest (2026-12-04)
 
 const AL0 = [-29, 12], AR0 = [-71, -26], BL0 = [29, -12], BR0 = [71, 26];       // tie feet
 const bFeet = { fL: BL0, fR: BR0 };
@@ -61,10 +63,10 @@ const b23 = mat({ base: [60, 6], yaw: 183, pel: [0, 0, 70], pitch: 48, spine: 18
 const a26 = kn({ ...fsA, base: [2, 20], yaw: 8, pel: [0, 0, 42], pitch: 72, spine: 10, head: -10, ...FS_HOLD }, KN);
 const b26 = mat({ ...fsB, base: [75, 5], pel: [0, 0, 56], pitch: 55, head: -32, ...FS_STUFF }, FS_FEET);
 
-export default move({
+export default liftToes(move({
   id: 'FiremansCarryEntry', name: "Fireman's carry entry", side: 'R', from: 'TIE', to: 'FIREMANS', failTo: 'FIREMANS_SCRAP', actor: 'A',
   share: { frame: 21, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
-  setup: [
+  setup: tieStart([
     [0, TA, TB],
     [4, a4, null, { ease: 'out' }],
     [10, a10, null, { ease: 'out' }],
@@ -73,7 +75,7 @@ export default move({
     [16, a16, null],
     [17, null, b17],
     [20, a20, b20, { easeA: 'in' }],
-  ],
+  ]),
   success: [
     [25, a25, b25],
     [30, kn(a30o), b30, { ease: 'out' }],
@@ -90,4 +92,4 @@ export default move({
     [63, FS_A, FS_B, { ease: 'out' }],
   ],
   marks: { setup: [[10, 'Level change']], success: [[30, 'Lift'], [36, 'Control']], defense: [[26, 'Sprawl'], [38, 'Scrap']] },
-});
+}));

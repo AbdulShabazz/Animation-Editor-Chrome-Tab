@@ -7,6 +7,7 @@
 import { move, D, O, mirror } from '../../tools/dsl.mjs';
 import { KA, KB } from '../../tools/poses_base.mjs';
 import { TH_A_REV, TH_B_REV, GRIP_WRIST_REV, GRIP_THIGH_REV, DW, SIT_A, LAP_A, ROLL_B2 } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const FAR_ARM = O('upperarm_r', [-4, -6, 8]);                                   // the ride's right hand, over the far shoulder
 const HIP_LIFT = O('thigh_l', [0, 6, -6], { name: 'Left hand under the near hip' });
@@ -15,18 +16,20 @@ const REV = { hL: GRIP_THIGH_REV, hR: GRIP_WRIST_REV };
 const OVER_A = DW(D(KA, { base: [4, 2], yaw: 6, pel: [0, 0, 37], pitch: 78, spine: 12, head: -36, hyaw: 20, hL: HIP_LIFT, hR: FAR_ARM, kR: [0.4, -0.8, -0.6] }),
   { wfL: [-44, 44, 12], wfR: [-48, -36, 12] });
 
-export default move({
+export default liftToes(move({
   id: 'ReverseTilt', name: 'Reverse tilt', side: 'R', from: 'BROKEN', to: 'TILT_HOLD_REV', failTo: 'BROKEN', actor: 'A',
   share: { frame: 14, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, KA, KB],
     // the fake: A sits back toward his own side and hauls the far shoulder up
-    [3, DW(D(KA, { base: [-4, 25], pel: [0, 0, 42], pitch: 64, spine: 14, head: -36, kR: [0.8, 0.3, -0.8] }), { wfL: [-46, 64, 12], wfR: [-60, 33, 12] }), null, { ease: 'out' }],
+    // (start, 2026-12-04: on frame 4, a frame later than first written: A's head left frame 0 at up to 6 cm a frame)
+    [4, DW(D(KA, { base: [-4, 25], pel: [0, 0, 42], pitch: 64, spine: 14, head: -36, kR: [0.8, 0.3, -0.8] }), { wfL: [-46, 64, 12], wfR: [-60, 33, 12] }), null, { ease: 'out' }],
     [5, null, D(KB, { pel: [0, 2, 21], twist: -25, spine: -4, head: -24, hyaw: 25, hL: [58, 32, 9], hR: [50, -24, 18] })],
     // B slams the far shoulder back down, reaches wide and kicks the far leg out: the near side goes light
     [8, null, D(KB, { pel: [0, -3, 15], twist: 9, head: -18, hyaw: -20, hL: [52, 22, 10], hR: [58, -40, 9], fR: [-72, -28, 12] }), { ease: 'out' }],
     // A goes with it: chest across the back, left hand under the near hip, right leg lifting over B's legs
-    [9, DW(D(KA, { base: [2, 9], yaw: -2, pel: [0, 0, 39], pitch: 76, hL: HIP_LIFT, hR: FAR_ARM }), { wfL: [-46, 52, 12], wfR: [-56, 2, 26] }), null],
+    // (blendIn 5: the hand takes the hip over the same frames as before the fake moved to frame 4)
+    [9, DW(D(KA, { base: [2, 9], yaw: -2, pel: [0, 0, 39], pitch: 76, hL: { ...HIP_LIFT, blendIn: 5 }, hR: FAR_ARM }), { wfL: [-46, 52, 12], wfR: [-56, 2, 26] }), null],
     // boundary: A straddles the hips with the near hip in hand; B feels the lift and spreads
     [13, OVER_A, D(KB, { pel: [0, -2, 17], twist: 12, head: -22, hyaw: -25, hL: [50, 22, 10], hR: [56, -38, 9], fR: [-72, -28, 12] })],
   ],
@@ -53,4 +56,4 @@ export default move({
     [33, KA, KB, { ease: 'out' }],
   ],
   marks: { setup: [[3, 'Fake'], [9, 'Reverse']], success: [[17, 'Roll under'], [30, 'Back exposed']], defense: [[16, 'Flat and wide']] },
-});
+}));

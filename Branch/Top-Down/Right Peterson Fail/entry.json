@@ -205,11 +205,11 @@
      "effector": "hand_r",
      "targetCharacter": "B",
      "targetBone": "hand_r",
-     "startFrame": 10,
+     "startFrame": 12,
      "endFrame": 44,
-     "startTime": 0.1667,
+     "startTime": 0.2,
      "endTime": 0.7333,
-     "easeInFrames": 8,
+     "easeInFrames": 2,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -360,7 +360,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvbs5yz",
+     "id": "ntfmx9nwr90tp",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -370,15 +370,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvbsgz2",
+     "id": "ntfmx9nwr99ts",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -388,19 +391,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "Peterson"
+      "technique": "Peterson",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "Peterson"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvbsnz4",
+     "id": "ntfmx9nwr9gtu",
      "name": "Grip",
      "type": "notify",
      "time": 0.166667,
@@ -410,15 +420,18 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Grip"
+      "label": "Grip",
+      "properties": {
+       "Label": "Grip"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvbsjz3",
+     "id": "ntfmx9nwr9ctt",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.3,
@@ -428,19 +441,26 @@
      "sourceFrame": 18,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "Peterson"
+      "technique": "Peterson",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "Peterson"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvbs8z0",
+     "id": "ntfmx9nwr93tq",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.733333,
@@ -450,15 +470,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 88,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvbscz1",
+     "id": "ntfmx9nwr97tr",
      "name": "Branch",
      "type": "notify",
      "time": 0.733333,
@@ -468,16 +491,19 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "Peterson",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvbsrz5",
+     "id": "ntfmx9nwr9jtv",
      "name": "Break",
      "type": "notify",
      "time": 0.833333,
@@ -487,15 +513,18 @@
      "sourceFrame": 50,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Break"
+      "label": "Break",
+      "properties": {
+       "Label": "Break"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvbsuz6",
+     "id": "ntfmx9nwr9ntw",
      "name": "Sprawl",
      "type": "notify",
      "time": 1.033333,
@@ -505,15 +534,18 @@
      "sourceFrame": 62,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sprawl"
+      "label": "Sprawl",
+      "properties": {
+       "Label": "Sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvbsxz7",
+     "id": "ntfmx9nwr9ptx",
      "name": "Base",
      "type": "notify",
      "time": 1.6,
@@ -523,15 +555,18 @@
      "sourceFrame": 96,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Base"
+      "label": "Base",
+      "properties": {
+       "Label": "Base"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvbt2z8",
+     "id": "ntfmx9nwr9sty",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2.1,
@@ -541,7 +576,7 @@
      "sourceFrame": 126,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Top / Down",
       "entry": "Right Peterson Fail",
@@ -550,7 +585,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "TOP (A bottom)",
-      "technique": "Peterson"
+      "technique": "Peterson",
+      "properties": {
+       "Series": "Top / Down",
+       "Entry": "Right Peterson Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "Peterson",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -576,10 +622,95 @@
    },
    "validation": {
     "intersect": 8,
-    "mat": 10
+    "mat": 13
    },
    "retimed": false,
-   "sourceSeconds": 2.2
+   "sourceSeconds": 2.2,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "ends in a hold on the legs: not in Greco-Roman"
+   },
+   "response": {
+    "class": "reversal",
+    "also": [
+     "sitout"
+    ],
+    "route": "Peterson roll: trap the wrist at the waist, sit through under the chest, lift the thigh and roll the opponent over",
+    "posture": "Base",
+    "supports": [
+     "HandL",
+     "KneeL",
+     "FootR"
+    ],
+    "free": [
+     "ArmL",
+     "ArmR",
+     "LegR",
+     "HipR"
+    ],
+    "side": "In",
+    "opponentSide": "L",
+    "hold": {
+     "compatible": [
+      "Waist"
+     ],
+     "requires": [
+      "an arm around the waist"
+     ],
+     "clears": [
+      "Waist"
+     ],
+     "blockedBy": [
+      "LegRide"
+     ]
+    },
+    "start": {
+     "position": "TOP (A bottom)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "TOP (A bottom)",
+     "posture": "Base",
+     "onTop": "B",
+     "holdCleared": false,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   },
   "Male": {
    "files": {
@@ -687,11 +818,11 @@
      "effector": "hand_r",
      "targetCharacter": "B",
      "targetBone": "hand_r",
-     "startFrame": 10,
+     "startFrame": 12,
      "endFrame": 44,
-     "startTime": 0.1667,
+     "startTime": 0.2,
      "endTime": 0.7333,
-     "easeInFrames": 8,
+     "easeInFrames": 2,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -842,7 +973,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvhy9147",
+     "id": "ntfmx9nwwh2185",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -852,15 +983,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvhyf14a",
+     "id": "ntfmx9nwwh9188",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -870,19 +1004,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "Peterson"
+      "technique": "Peterson",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "Peterson"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvhyj14c",
+     "id": "ntfmx9nwwhd18a",
      "name": "Grip",
      "type": "notify",
      "time": 0.166667,
@@ -892,15 +1033,18 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Grip"
+      "label": "Grip",
+      "properties": {
+       "Label": "Grip"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvhyh14b",
+     "id": "ntfmx9nwwhb189",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.3,
@@ -910,19 +1054,26 @@
      "sourceFrame": 18,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "Peterson"
+      "technique": "Peterson",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "Peterson"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvhyb148",
+     "id": "ntfmx9nwwh5186",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.733333,
@@ -932,15 +1083,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 88,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvhye149",
+     "id": "ntfmx9nwwh7187",
      "name": "Branch",
      "type": "notify",
      "time": 0.733333,
@@ -950,16 +1104,19 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "Peterson",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvhyl14d",
+     "id": "ntfmx9nwwhf18b",
      "name": "Break",
      "type": "notify",
      "time": 0.833333,
@@ -969,15 +1126,18 @@
      "sourceFrame": 50,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Break"
+      "label": "Break",
+      "properties": {
+       "Label": "Break"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvhyn14e",
+     "id": "ntfmx9nwwhh18c",
      "name": "Sprawl",
      "type": "notify",
      "time": 1.033333,
@@ -987,15 +1147,18 @@
      "sourceFrame": 62,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sprawl"
+      "label": "Sprawl",
+      "properties": {
+       "Label": "Sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvhyp14f",
+     "id": "ntfmx9nwwhk18d",
      "name": "Base",
      "type": "notify",
      "time": 1.6,
@@ -1005,15 +1168,18 @@
      "sourceFrame": 96,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Base"
+      "label": "Base",
+      "properties": {
+       "Label": "Base"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvhyq14g",
+     "id": "ntfmx9nwwhn18e",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 2.1,
@@ -1023,7 +1189,7 @@
      "sourceFrame": 126,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Top / Down",
       "entry": "Right Peterson Fail",
@@ -1032,7 +1198,18 @@
       "winnerRole": "opponent",
       "next": "",
       "endsOn": "TOP (A bottom)",
-      "technique": "Peterson"
+      "technique": "Peterson",
+      "properties": {
+       "Series": "Top / Down",
+       "Entry": "Right Peterson Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "",
+       "EndsOn": "TOP (A bottom)",
+       "Technique": "Peterson",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1061,7 +1238,92 @@
     "mat": 10
    },
    "retimed": false,
-   "sourceSeconds": 2.2
+   "sourceSeconds": 2.2,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "ends in a hold on the legs: not in Greco-Roman"
+   },
+   "response": {
+    "class": "reversal",
+    "also": [
+     "sitout"
+    ],
+    "route": "Peterson roll: trap the wrist at the waist, sit through under the chest, lift the thigh and roll the opponent over",
+    "posture": "Base",
+    "supports": [
+     "HandL",
+     "KneeL",
+     "FootR"
+    ],
+    "free": [
+     "ArmL",
+     "ArmR",
+     "LegR",
+     "HipR"
+    ],
+    "side": "In",
+    "opponentSide": "L",
+    "hold": {
+     "compatible": [
+      "Waist"
+     ],
+     "requires": [
+      "an arm around the waist"
+     ],
+     "clears": [
+      "Waist"
+     ],
+     "blockedBy": [
+      "LegRide"
+     ]
+    },
+    "start": {
+     "position": "TOP (A bottom)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "TOP (A bottom)",
+     "posture": "Base",
+     "onTop": "B",
+     "holdCleared": false,
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "upperarm_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   }
  }
 }

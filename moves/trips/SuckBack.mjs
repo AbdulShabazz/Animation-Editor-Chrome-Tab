@@ -6,6 +6,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { RA, RB, OA, OB } from '../../tools/poses_base.mjs';
 import { W } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const LOCK = { hL: RA.hL, hR: RA.hR };                 // the body lock, held until B is on the mat
 const FIGHT = { hL: RB.hL, hR: RB.hR };                // B's hands on the locking arms
@@ -13,7 +14,7 @@ const PEEL = { hL: O('hand_l', [1, 2, 3], { name: 'Left hand peels the lock' }),
 const AL = [-1.6, 30.4, 14], AR = [-41.5, -5.6, 14];   // A's feet in the rear stance (pair space)
 const BL = [30, 20, 14], BR = [4, -20, 14];            // B's feet
 
-export default move({
+export default liftToes(move({
   id: 'SuckBack', name: 'Suck-back', side: 'R', from: 'REAR', to: 'TOP', failTo: 'REAR', actor: 'A',
   share: { frame: 12, mode: 'mid', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -74,4 +75,4 @@ export default move({
     [37, RA, RB, { ease: 'out' }],
   ],
   marks: { success: [[15, 'Hips sag'], [23, 'Hip on the mat']], defense: [[14, 'Base forward']] },
-});
+}));

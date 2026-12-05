@@ -5,8 +5,11 @@
 // Lengths, windows, count and settle as moves/br_holdfall2/PetersonNearFall3.mjs; the keys are in _armbar.mjs.
 import { single } from '../../tools/dsl.mjs';
 import { rung3 } from './_armbar.mjs';
+import { firstKey } from './poses.mjs';
 
-const { keys, marks, keep } = rung3('double');
+// Start (2026-12-04, the starts of clips): B's first key leaves the hold slowly ('in' instead of 'out'), so that A's arm
+// round the head, which follows B's neck, does not start with a step (the elbow moved 2.2 cm from frame 0 to 1 at 60 fps).
+const { keys, marks, keep } = firstKey(rung3('double'), 'B', { ease: 'in' });
 
 export default single({
   id: 'DoubleArmBarNearFall3', name: 'Double Arm Bar Near Fall 3 Points', side: 'R', from: 'ARMBAR_DOUBLE', to: 'ARMBAR_DOUBLE',

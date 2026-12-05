@@ -8,10 +8,11 @@
 import { move, O } from '../../tools/dsl.mjs';
 import { NA, NB } from '../../tools/poses_base.mjs';
 import { W, HSA, HSB, kneeR, kneeL, whiz, post } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const AL = [-54, 17], AR = [-84, -17], BL = [54, -17], BR = [84, 17];          // stance feet
 
-export default move({
+export default liftToes(move({
   id: 'HighSingle', name: 'High single', side: 'R', from: 'NEUTRAL', to: 'HIGH_SINGLE', failTo: 'NEUTRAL', actor: 'A',
   setup: [
     [0, NA, NB],
@@ -56,4 +57,4 @@ export default move({
     [39, NA, NB, { ease: 'out' }],
   ],
   marks: { success: [[16, 'Hands locked'], [24, 'Leg lifted']], defense: [[15, 'Sprawl'], [20, 'Head down']] },
-});
+}));

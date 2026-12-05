@@ -8,13 +8,14 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NA, NB, OA, OB } from '../../tools/poses_base.mjs';
 import { W, kneeR, kneeL, whiz, post } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const AL0 = [-54, 17], AR0 = [-84, -17], BL0 = [54, -17], BR0 = [84, 17];        // stance feet
 const AL = [-24, 9], AR = [-12, -46];                                             // A after the step in and the outside step
 const wrist = O('hand_l', [-2, -2, 2], { name: 'Right hand on the wrist', blendOut: 1 }), shove = O('head', [-3, 7, 5], { name: 'Right hand shoving the head' });
 const lift = { fpL: -30, kL: [1, 0, 0.6], eL: [0, 1, 0.8] };
 
-export default move({
+export default liftToes(move({
   id: 'SnatchSingleLeg', name: 'Snatch single leg, run the pipe', side: 'R', from: 'NEUTRAL', to: 'TOP', failTo: 'NEUTRAL', actor: 'A',
   share: { frame: 15, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -77,4 +78,4 @@ export default move({
     [49, NA, NB, { ease: 'out' }],
   ],
   marks: { setup: [[7, 'Wrist drag']], success: [[17, 'Snatch'], [34, 'Run the pipe'], [42, 'Mat']], defense: [[18, 'Whizzer'], [29, 'Kicks free']] },
-});
+}));

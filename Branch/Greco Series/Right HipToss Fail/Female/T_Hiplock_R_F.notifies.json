@@ -33,7 +33,7 @@
  ],
  "notifies": [
   {
-   "id": "ntfmx7xvjbu1oj",
+   "id": "ntfmx9nwx281ag",
    "name": "Phase_Setup",
    "type": "state",
    "time": 0,
@@ -43,15 +43,18 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 30,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Setup"
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvjc01om",
+   "id": "ntfmx9nwx2i1aj",
    "name": "BranchWindow_A",
    "type": "state",
    "time": 0,
@@ -61,19 +64,26 @@
    "sourceFrame": 0,
    "sourceDurationFrames": 30,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "A",
     "role": "performer",
     "closes": "Branch",
-    "technique": "Hiplock"
+    "technique": "Hiplock",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "Hiplock"
+    }
    },
    "char": "A",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvjc31on",
+   "id": "ntfmx9nwx2k1ak",
    "name": "BranchWindow_B",
    "type": "state",
    "time": 0.2,
@@ -83,19 +93,26 @@
    "sourceFrame": 12,
    "sourceDurationFrames": 18,
    "track": "Windows",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
    "payload": {
     "window": "branch",
     "wrestler": "B",
     "role": "opponent",
     "closes": "Branch",
-    "technique": "Hiplock"
+    "technique": "Hiplock",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "Hiplock"
+    }
    },
    "char": "B",
    "color": "#e06c9f"
   },
   {
-   "id": "ntfmx7xvjbw1ok",
+   "id": "ntfmx9nwx2c1ah",
    "name": "Phase_Defense",
    "type": "state",
    "time": 0.5,
@@ -105,15 +122,18 @@
    "sourceFrame": 30,
    "sourceDurationFrames": 52,
    "track": "Phases",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
    "payload": {
-    "phase": "Defense"
+    "phase": "Defense",
+    "properties": {
+     "Phase": "Defense"
+    }
    },
    "char": null,
    "color": "#5fb878"
   },
   {
-   "id": "ntfmx7xvjby1ol",
+   "id": "ntfmx9nwx2g1ai",
    "name": "Branch",
    "type": "notify",
    "time": 0.5,
@@ -123,16 +143,19 @@
    "sourceFrame": 30,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
     "technique": "Hiplock",
-    "label": "Defense"
+    "label": "Defense",
+    "properties": {
+     "Label": "Defense"
+    }
    },
    "char": null,
    "color": "#f59e0b"
   },
   {
-   "id": "ntfmx7xvjc51oo",
+   "id": "ntfmx9nwx2n1al",
    "name": "HipsDown",
    "type": "notify",
    "time": 0.633333,
@@ -142,15 +165,18 @@
    "sourceFrame": 38,
    "sourceDurationFrames": 0,
    "track": "Events",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
    "payload": {
-    "label": "Hips down"
+    "label": "Hips down",
+    "properties": {
+     "Label": "Hips down"
+    }
    },
    "char": null,
    "color": "#4db6e6"
   },
   {
-   "id": "ntfmx7xvjc71op",
+   "id": "ntfmx9nwx2p1am",
    "name": "Outcome_Fail",
    "type": "notify",
    "time": 1.266667,
@@ -160,7 +186,7 @@
    "sourceFrame": 76,
    "sourceDurationFrames": 0,
    "track": "Flow",
-   "class": "",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
    "payload": {
     "series": "Greco Series",
     "entry": "Right HipToss Fail",
@@ -169,7 +195,18 @@
     "winnerRole": "opponent",
     "next": "Top / Down",
     "endsOn": "TIE",
-    "technique": "Hiplock"
+    "technique": "Hiplock",
+    "properties": {
+     "Series": "Greco Series",
+     "Entry": "Right HipToss Fail",
+     "Result": "Fail",
+     "Winner": "B",
+     "WinnerRole": "opponent",
+     "Next": "Top / Down",
+     "EndsOn": "TIE",
+     "Technique": "Hiplock",
+     "NotifyName": "Outcome_Fail"
+    }
    },
    "char": null,
    "color": "#f59e0b"

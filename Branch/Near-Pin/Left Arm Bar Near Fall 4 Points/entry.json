@@ -52,7 +52,7 @@
    "name": "Shoulders_Down",
    "type": "state",
    "time": 0,
-   "duration": 0.016667,
+   "duration": 0.05,
    "track": "Count"
   },
   {
@@ -191,11 +191,11 @@
      "effector": "hand_l",
      "targetCharacter": "A",
      "targetBone": "pelvis",
-     "startFrame": 4,
+     "startFrame": 6,
      "endFrame": 22,
-     "startTime": 0.0667,
+     "startTime": 0.1,
      "endTime": 0.3667,
-     "easeInFrames": 2,
+     "easeInFrames": 0,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -250,7 +250,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx8wk7xgi",
+     "id": "ntfmx9nwes19e",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -260,20 +260,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "A",
       "role": "performer",
       "closes": "Settle",
       "next": "Left Arm Bar Fall",
-      "technique": "ArmBarNearFall4"
+      "technique": "ArmBarNearFall4",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "continuation",
+       "Closes": "Settle",
+       "Next": "Left Arm Bar Fall",
+       "Technique": "ArmBarNearFall4"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx8wk7xmj",
+     "id": "ntfmx9nwes49f",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0,
@@ -283,20 +290,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Settle",
       "next": "Left Arm Bar Fall",
-      "technique": "ArmBarNearFall4"
+      "technique": "ArmBarNearFall4",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "continuation",
+       "Closes": "Settle",
+       "Next": "Left Arm Bar Fall",
+       "Technique": "ArmBarNearFall4"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx8wk7yek",
+     "id": "ntfmx9nwesi9g",
      "name": "NearFall_Criteria",
      "type": "state",
      "time": 0,
@@ -306,35 +320,45 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 60,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "criteria",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#f0a030"
     },
     {
-     "id": "ntfmx8wk7ypl",
+     "id": "ntfmx9nwesl9h",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0,
-     "duration": 0.016667,
+     "duration": 0.05,
      "frame": 0,
-     "durationFrames": 1,
+     "durationFrames": 3,
      "sourceFrame": 0,
-     "sourceDurationFrames": 1,
+     "sourceDurationFrames": 3,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "down",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx8wk7yvn",
+     "id": "ntfmx9nwesr9j",
      "name": "Heels",
      "type": "notify",
      "time": 0.066667,
@@ -344,15 +368,18 @@
      "sourceFrame": 4,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Heels"
+      "label": "Heels",
+      "properties": {
+       "Label": "Heels"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8wk7yyo",
+     "id": "ntfmx9nwesv9k",
      "name": "Bridge",
      "type": "notify",
      "time": 0.233333,
@@ -362,15 +389,18 @@
      "sourceFrame": 14,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Bridge"
+      "label": "Bridge",
+      "properties": {
+       "Label": "Bridge"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8wk7z1p",
+     "id": "ntfmx9nwesy9l",
      "name": "Flattened",
      "type": "notify",
      "time": 0.366667,
@@ -380,15 +410,18 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Flattened"
+      "label": "Flattened",
+      "properties": {
+       "Label": "Flattened"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8wk7ysm",
+     "id": "ntfmx9nwesn9i",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0.5,
@@ -398,16 +431,21 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 30,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "down",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx8wk7z4q",
+     "id": "ntfmx9nwet09m",
      "name": "Settle",
      "type": "notify",
      "time": 0.5,
@@ -417,15 +455,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Settle"
+      "label": "Settle",
+      "properties": {
+       "Label": "Settle"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8wk7z8r",
+     "id": "ntfmx9nwet29n",
      "name": "Outcome_Done",
      "type": "notify",
      "time": 0.9,
@@ -435,7 +476,7 @@
      "sourceFrame": 54,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Near-Pin",
       "entry": "Left Arm Bar Near Fall 4 Points",
@@ -444,7 +485,18 @@
       "winnerRole": "none",
       "next": "Left Arm Bar Fall",
       "endsOn": "ARMBAR_NEAR",
-      "technique": "ArmBarNearFall4"
+      "technique": "ArmBarNearFall4",
+      "properties": {
+       "Series": "Near-Pin",
+       "Entry": "Left Arm Bar Near Fall 4 Points",
+       "Result": "Done",
+       "Winner": "none",
+       "WinnerRole": "none",
+       "Next": "Left Arm Bar Fall",
+       "EndsOn": "ARMBAR_NEAR",
+       "Technique": "ArmBarNearFall4",
+       "NotifyName": "Outcome_Done"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -473,7 +525,15 @@
     "mat": 4
    },
    "retimed": false,
-   "sourceSeconds": 1
+   "sourceSeconds": 1,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
   },
   "Male": {
    "files": {
@@ -567,11 +627,11 @@
      "effector": "hand_l",
      "targetCharacter": "A",
      "targetBone": "pelvis",
-     "startFrame": 4,
+     "startFrame": 6,
      "endFrame": 22,
-     "startTime": 0.0667,
+     "startTime": 0.1,
      "endTime": 0.3667,
-     "easeInFrames": 2,
+     "easeInFrames": 0,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -626,7 +686,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx8wk7xpi",
+     "id": "ntfmx9nwgiz9l",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -636,20 +696,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "A",
       "role": "performer",
       "closes": "Settle",
       "next": "Left Arm Bar Fall",
-      "technique": "ArmBarNearFall4"
+      "technique": "ArmBarNearFall4",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "continuation",
+       "Closes": "Settle",
+       "Next": "Left Arm Bar Fall",
+       "Technique": "ArmBarNearFall4"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx8wk7xuj",
+     "id": "ntfmx9nwgj29m",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0,
@@ -659,20 +726,27 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 30,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "continuation",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Settle",
       "next": "Left Arm Bar Fall",
-      "technique": "ArmBarNearFall4"
+      "technique": "ArmBarNearFall4",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "continuation",
+       "Closes": "Settle",
+       "Next": "Left Arm Bar Fall",
+       "Technique": "ArmBarNearFall4"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx8wk7ylk",
+     "id": "ntfmx9nwgjk9n",
      "name": "NearFall_Criteria",
      "type": "state",
      "time": 0,
@@ -682,35 +756,45 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 60,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "criteria",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#f0a030"
     },
     {
-     "id": "ntfmx8wk7ywl",
+     "id": "ntfmx9nwgjn9o",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0,
-     "duration": 0.083333,
+     "duration": 0.116667,
      "frame": 0,
-     "durationFrames": 5,
+     "durationFrames": 7,
      "sourceFrame": 0,
-     "sourceDurationFrames": 5,
+     "sourceDurationFrames": 7,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "down",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx8wk7z5n",
+     "id": "ntfmx9nwgjt9q",
      "name": "Heels",
      "type": "notify",
      "time": 0.066667,
@@ -720,15 +804,18 @@
      "sourceFrame": 4,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Heels"
+      "label": "Heels",
+      "properties": {
+       "Label": "Heels"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8wk7z9o",
+     "id": "ntfmx9nwgjw9r",
      "name": "Bridge",
      "type": "notify",
      "time": 0.233333,
@@ -738,15 +825,18 @@
      "sourceFrame": 14,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Bridge"
+      "label": "Bridge",
+      "properties": {
+       "Label": "Bridge"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8wk7zdp",
+     "id": "ntfmx9nwgjz9s",
      "name": "Flattened",
      "type": "notify",
      "time": 0.366667,
@@ -756,15 +846,18 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Flattened"
+      "label": "Flattened",
+      "properties": {
+       "Label": "Flattened"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8wk7z1m",
+     "id": "ntfmx9nwgjq9p",
      "name": "Shoulders_Down",
      "type": "state",
      "time": 0.483333,
@@ -774,16 +867,21 @@
      "sourceFrame": 29,
      "sourceDurationFrames": 31,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "down",
-      "bottom": "B"
+      "bottom": "B",
+      "properties": {
+       "Count": "down",
+       "Bottom": "B",
+       "Scored": true
+      }
      },
      "char": null,
      "color": "#e05252"
     },
     {
-     "id": "ntfmx8wk7zhq",
+     "id": "ntfmx9nwgk19t",
      "name": "Settle",
      "type": "notify",
      "time": 0.5,
@@ -793,15 +891,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Settle"
+      "label": "Settle",
+      "properties": {
+       "Label": "Settle"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx8wk7zlr",
+     "id": "ntfmx9nwgk59u",
      "name": "Outcome_Done",
      "type": "notify",
      "time": 0.9,
@@ -811,7 +912,7 @@
      "sourceFrame": 54,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Near-Pin",
       "entry": "Left Arm Bar Near Fall 4 Points",
@@ -820,7 +921,18 @@
       "winnerRole": "none",
       "next": "Left Arm Bar Fall",
       "endsOn": "ARMBAR_NEAR",
-      "technique": "ArmBarNearFall4"
+      "technique": "ArmBarNearFall4",
+      "properties": {
+       "Series": "Near-Pin",
+       "Entry": "Left Arm Bar Near Fall 4 Points",
+       "Result": "Done",
+       "Winner": "none",
+       "WinnerRole": "none",
+       "Next": "Left Arm Bar Fall",
+       "EndsOn": "ARMBAR_NEAR",
+       "Technique": "ArmBarNearFall4",
+       "NotifyName": "Outcome_Done"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -849,7 +961,15 @@
     "mat": 3
    },
    "retimed": false,
-   "sourceSeconds": 1
+   "sourceSeconds": 1,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
   }
  }
 }

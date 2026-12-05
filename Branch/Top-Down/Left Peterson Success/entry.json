@@ -77,6 +77,34 @@
    "track": "Events"
   },
   {
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 1,
+   "duration": 0.116667,
+   "track": "Cues_ThrowStart"
+  },
+  {
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 1,
+   "duration": 0.116667,
+   "track": "Cues_ThrowLift"
+  },
+  {
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 1,
+   "duration": 0.116667,
+   "track": "Cues_ThrowAmplitude"
+  },
+  {
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 1.116667,
+   "duration": 1.416667,
+   "track": "Cues_Landing"
+  },
+  {
    "name": "Exposure",
    "type": "notify",
    "time": 1.133333,
@@ -87,14 +115,7 @@
    "name": "NearFall_Criteria",
    "type": "state",
    "time": 1.2,
-   "duration": 0.033333,
-   "track": "Count"
-  },
-  {
-   "name": "NearFall_Criteria",
-   "type": "state",
-   "time": 1.333333,
-   "duration": 1.2,
+   "duration": 1.333333,
    "track": "Count"
   },
   {
@@ -219,11 +240,11 @@
      "effector": "hand_l",
      "targetCharacter": "B",
      "targetBone": "hand_l",
-     "startFrame": 10,
+     "startFrame": 12,
      "endFrame": 152,
-     "startTime": 0.1667,
+     "startTime": 0.2,
      "endTime": 2.5333,
-     "easeInFrames": 8,
+     "easeInFrames": 2,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -390,7 +411,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvbpq13f",
+     "id": "ntfmx9nwr7s1cf",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -400,15 +421,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvbq113i",
+     "id": "ntfmx9nwr831ci",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -418,19 +442,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "Peterson"
+      "technique": "Peterson",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "Peterson"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvbrb13m",
+     "id": "ntfmx9nwr9r1cp",
      "name": "Grip",
      "type": "notify",
      "time": 0.166667,
@@ -440,15 +471,18 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Grip"
+      "label": "Grip",
+      "properties": {
+       "Label": "Grip"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvbq413j",
+     "id": "ntfmx9nwr861cj",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.3,
@@ -458,19 +492,26 @@
      "sourceFrame": 18,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "Peterson"
+      "technique": "Peterson",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "Peterson"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvbpu13g",
+     "id": "ntfmx9nwr7v1cg",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.733333,
@@ -480,15 +521,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 108,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvbpy13h",
+     "id": "ntfmx9nwr7z1ch",
      "name": "Branch",
      "type": "notify",
      "time": 0.733333,
@@ -498,16 +542,19 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "Peterson",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvbrf13n",
+     "id": "ntfmx9nwr9u1cq",
      "name": "Lift",
      "type": "notify",
      "time": 0.866667,
@@ -517,15 +564,102 @@
      "sourceFrame": 52,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Lift"
+      "label": "Lift",
+      "properties": {
+       "Label": "Lift"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvbrk13o",
+     "id": "ntfmx9nwr9d1cl",
+     "name": "Throw.Start.ParTerre",
+     "type": "state",
+     "time": 1,
+     "duration": 0.116667,
+     "frame": 60,
+     "durationFrames": 7,
+     "sourceFrame": 60,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.ParTerre",
+      "properties": {
+       "TagName": "Throw.Start.ParTerre"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwr9h1cm",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 1,
+     "duration": 0.116667,
+     "frame": 60,
+     "durationFrames": 7,
+     "sourceFrame": 60,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwr9k1cn",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 1,
+     "duration": 0.116667,
+     "frame": 60,
+     "durationFrames": 7,
+     "sourceFrame": 60,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwr9o1co",
+     "name": "Landing.Danger",
+     "type": "state",
+     "time": 1.116667,
+     "duration": 1.416667,
+     "frame": 67,
+     "durationFrames": 85,
+     "sourceFrame": 67,
+     "sourceDurationFrames": 85,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Danger",
+      "properties": {
+       "TagName": "Landing.Danger"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwr9y1cr",
      "name": "Exposure",
      "type": "notify",
      "time": 1.133333,
@@ -535,55 +669,43 @@
      "sourceFrame": 68,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Exposure"
+      "label": "Exposure",
+      "properties": {
+       "Label": "Exposure"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvbr413k",
+     "id": "ntfmx9nwr9a1ck",
      "name": "NearFall_Criteria",
      "type": "state",
      "time": 1.2,
-     "duration": 0.033333,
+     "duration": 1.333333,
      "frame": 72,
-     "durationFrames": 2,
+     "durationFrames": 80,
      "sourceFrame": 72,
-     "sourceDurationFrames": 2,
+     "sourceDurationFrames": 80,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "criteria",
       "bottom": "B",
-      "scored": false
+      "scored": false,
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "B",
+       "Scored": false
+      }
      },
      "char": null,
      "color": "#f0a030"
     },
     {
-     "id": "ntfmx7xvbr813l",
-     "name": "NearFall_Criteria",
-     "type": "state",
-     "time": 1.333333,
-     "duration": 1.2,
-     "frame": 80,
-     "durationFrames": 72,
-     "sourceFrame": 80,
-     "sourceDurationFrames": 72,
-     "track": "Count",
-     "class": "",
-     "payload": {
-      "count": "criteria",
-      "bottom": "B",
-      "scored": false
-     },
-     "char": null,
-     "color": "#f0a030"
-    },
-    {
-     "id": "ntfmx7xvbro13p",
+     "id": "ntfmx9nwra11cs",
      "name": "Control",
      "type": "notify",
      "time": 1.433333,
@@ -593,15 +715,18 @@
      "sourceFrame": 86,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvbrs13q",
+     "id": "ntfmx9nwra41ct",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.433333,
@@ -611,7 +736,7 @@
      "sourceFrame": 146,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Top / Down",
       "entry": "Left Peterson Success",
@@ -620,7 +745,18 @@
       "winnerRole": "performer",
       "next": "Left Peterson Near Fall 2 Points",
       "endsOn": "PETERSON_HOLD",
-      "technique": "Peterson"
+      "technique": "Peterson",
+      "properties": {
+       "Series": "Top / Down",
+       "Entry": "Left Peterson Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Left Peterson Near Fall 2 Points",
+       "EndsOn": "PETERSON_HOLD",
+       "Technique": "Peterson",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -650,7 +786,99 @@
     "limit": 1
    },
    "retimed": false,
-   "sourceSeconds": 2.5333
+   "sourceSeconds": 2.5333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "ends in a hold on the legs: not in Greco-Roman"
+   },
+   "response": {
+    "class": "reversal",
+    "also": [
+     "sitout"
+    ],
+    "route": "Peterson roll: trap the wrist at the waist, sit through under the chest, lift the thigh and roll the opponent over",
+    "posture": "Base",
+    "supports": [
+     "HandR",
+     "KneeR",
+     "FootL"
+    ],
+    "free": [
+     "ArmL",
+     "ArmR",
+     "LegL",
+     "HipL"
+    ],
+    "side": "In",
+    "opponentSide": "R",
+    "hold": {
+     "compatible": [
+      "Waist"
+     ],
+     "requires": [
+      "an arm around the waist"
+     ],
+     "clears": [
+      "Waist"
+     ],
+     "blockedBy": [
+      "LegRide"
+     ]
+    },
+    "start": {
+     "position": "TOP (A bottom)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "PETERSON_HOLD",
+     "posture": "Seated",
+     "onTop": "A",
+     "holdCleared": true,
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_r",
+       "on": "B",
+       "bone": "thigh_r",
+       "type": "grip"
+      },
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "hand_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   },
   "Male": {
    "files": {
@@ -758,11 +986,11 @@
      "effector": "hand_l",
      "targetCharacter": "B",
      "targetBone": "hand_l",
-     "startFrame": 10,
+     "startFrame": 12,
      "endFrame": 152,
-     "startTime": 0.1667,
+     "startTime": 0.2,
      "endTime": 2.5333,
-     "easeInFrames": 8,
+     "easeInFrames": 2,
      "easeOutFrames": 8,
      "holdsOrientation": false
     },
@@ -929,7 +1157,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvhws11p",
+     "id": "ntfmx9nwwdz14z",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -939,15 +1167,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvhwx11s",
+     "id": "ntfmx9nwwe7152",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -957,19 +1188,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 44,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "Peterson"
+      "technique": "Peterson",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "Peterson"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvhxv11w",
+     "id": "ntfmx9nwwfr159",
      "name": "Grip",
      "type": "notify",
      "time": 0.166667,
@@ -979,15 +1217,18 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Grip"
+      "label": "Grip",
+      "properties": {
+       "Label": "Grip"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvhwz11t",
+     "id": "ntfmx9nwwea153",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.3,
@@ -997,19 +1238,26 @@
      "sourceFrame": 18,
      "sourceDurationFrames": 26,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "Peterson"
+      "technique": "Peterson",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "Peterson"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvhwu11q",
+     "id": "ntfmx9nwwe2150",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.733333,
@@ -1019,15 +1267,18 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 108,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvhwv11r",
+     "id": "ntfmx9nwwe4151",
      "name": "Branch",
      "type": "notify",
      "time": 0.733333,
@@ -1037,16 +1288,19 @@
      "sourceFrame": 44,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "Peterson",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvhxx11x",
+     "id": "ntfmx9nwwft15a",
      "name": "Lift",
      "type": "notify",
      "time": 0.866667,
@@ -1056,15 +1310,102 @@
      "sourceFrame": 52,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Lift"
+      "label": "Lift",
+      "properties": {
+       "Label": "Lift"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvhxz11y",
+     "id": "ntfmx9nwwfg155",
+     "name": "Throw.Start.ParTerre",
+     "type": "state",
+     "time": 1,
+     "duration": 0.116667,
+     "frame": 60,
+     "durationFrames": 7,
+     "sourceFrame": 60,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.ParTerre",
+      "properties": {
+       "TagName": "Throw.Start.ParTerre"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwwfj156",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 1,
+     "duration": 0.116667,
+     "frame": 60,
+     "durationFrames": 7,
+     "sourceFrame": 60,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwwfl157",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 1,
+     "duration": 0.116667,
+     "frame": 60,
+     "durationFrames": 7,
+     "sourceFrame": 60,
+     "sourceDurationFrames": 7,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwwfo158",
+     "name": "Landing.Danger",
+     "type": "state",
+     "time": 1.116667,
+     "duration": 1.416667,
+     "frame": 67,
+     "durationFrames": 85,
+     "sourceFrame": 67,
+     "sourceDurationFrames": 85,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Danger",
+      "properties": {
+       "TagName": "Landing.Danger"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwwfw15b",
      "name": "Exposure",
      "type": "notify",
      "time": 1.133333,
@@ -1074,55 +1415,43 @@
      "sourceFrame": 68,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Exposure"
+      "label": "Exposure",
+      "properties": {
+       "Label": "Exposure"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvhxq11u",
+     "id": "ntfmx9nwwfc154",
      "name": "NearFall_Criteria",
      "type": "state",
      "time": 1.2,
-     "duration": 0.083333,
+     "duration": 1.333333,
      "frame": 72,
-     "durationFrames": 5,
+     "durationFrames": 80,
      "sourceFrame": 72,
-     "sourceDurationFrames": 5,
+     "sourceDurationFrames": 80,
      "track": "Count",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
      "payload": {
       "count": "criteria",
       "bottom": "B",
-      "scored": false
+      "scored": false,
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "B",
+       "Scored": false
+      }
      },
      "char": null,
      "color": "#f0a030"
     },
     {
-     "id": "ntfmx7xvhxt11v",
-     "name": "NearFall_Criteria",
-     "type": "state",
-     "time": 1.316667,
-     "duration": 1.216667,
-     "frame": 79,
-     "durationFrames": 73,
-     "sourceFrame": 79,
-     "sourceDurationFrames": 73,
-     "track": "Count",
-     "class": "",
-     "payload": {
-      "count": "criteria",
-      "bottom": "B",
-      "scored": false
-     },
-     "char": null,
-     "color": "#f0a030"
-    },
-    {
-     "id": "ntfmx7xvhy111z",
+     "id": "ntfmx9nwwfz15c",
      "name": "Control",
      "type": "notify",
      "time": 1.433333,
@@ -1132,15 +1461,18 @@
      "sourceFrame": 86,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvhy3120",
+     "id": "ntfmx9nwwg315d",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.433333,
@@ -1150,7 +1482,7 @@
      "sourceFrame": 146,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Top / Down",
       "entry": "Left Peterson Success",
@@ -1159,7 +1491,18 @@
       "winnerRole": "performer",
       "next": "Left Peterson Near Fall 2 Points",
       "endsOn": "PETERSON_HOLD",
-      "technique": "Peterson"
+      "technique": "Peterson",
+      "properties": {
+       "Series": "Top / Down",
+       "Entry": "Left Peterson Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Left Peterson Near Fall 2 Points",
+       "EndsOn": "PETERSON_HOLD",
+       "Technique": "Peterson",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1189,7 +1532,99 @@
     "limit": 1
    },
    "retimed": false,
-   "sourceSeconds": 2.5333
+   "sourceSeconds": 2.5333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [],
+    "checks": {},
+    "why": "ends in a hold on the legs: not in Greco-Roman"
+   },
+   "response": {
+    "class": "reversal",
+    "also": [
+     "sitout"
+    ],
+    "route": "Peterson roll: trap the wrist at the waist, sit through under the chest, lift the thigh and roll the opponent over",
+    "posture": "Base",
+    "supports": [
+     "HandR",
+     "KneeR",
+     "FootL"
+    ],
+    "free": [
+     "ArmL",
+     "ArmR",
+     "LegL",
+     "HipL"
+    ],
+    "side": "In",
+    "opponentSide": "R",
+    "hold": {
+     "compatible": [
+      "Waist"
+     ],
+     "requires": [
+      "an arm around the waist"
+     ],
+     "clears": [
+      "Waist"
+     ],
+     "blockedBy": [
+      "LegRide"
+     ]
+    },
+    "start": {
+     "position": "TOP (A bottom)",
+     "contacts": [
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_l",
+       "on": "A",
+       "bone": "pelvis",
+       "type": "grip"
+      }
+     ]
+    },
+    "end": {
+     "position": "PETERSON_HOLD",
+     "posture": "Seated",
+     "onTop": "A",
+     "holdCleared": true,
+     "contacts": [
+      {
+       "by": "A",
+       "effector": "hand_r",
+       "on": "B",
+       "bone": "thigh_r",
+       "type": "grip"
+      },
+      {
+       "by": "A",
+       "effector": "hand_l",
+       "on": "B",
+       "bone": "hand_l",
+       "type": "grip"
+      },
+      {
+       "by": "B",
+       "effector": "hand_r",
+       "on": "A",
+       "bone": "upperarm_r",
+       "type": "grip"
+      }
+     ],
+     "contactsFrom": "position"
+    }
+   }
   }
  }
 }

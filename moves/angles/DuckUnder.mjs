@@ -5,6 +5,9 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { TA, TB, RA, RB } from '../../tools/poses_base.mjs';
 import { G, TIE_A, TIE_B, REAR_A, REAR_B, BICEPS_A, BICEPS_B, COLLAR_A, COLLAR_B, LOCK_L, LOCK_R, GRAB_L, GRAB_R } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { TA_TIED, TA_SEAT } from '../_tietail.mjs';   // the settle into TIE (2026-12-04)
+import { tieStart } from '../_start.mjs';   // the start: the hands on the elbows let go where they are held, from rest (2026-12-04)
 
 const AL = TIE_A.L, AR = TIE_A.R, BL = TIE_B.L, BR = TIE_B.R;
 const LIFT = O('lowerarm_l', [-1, 0, -4], { name: 'Right hand lifts the left elbow' });
@@ -12,9 +15,9 @@ const HIP = O('thigh_l', [-8, -2, 4], { name: 'Left hand on the near hip' });
 const WHIZ = O('spine_03', [8, -11, -4], { name: 'Whizzer: left arm over the right shoulder' });
 const AR2 = [-42, -42, 14];                       // A's right foot stepped up outside B's lead foot
 
-export default move({
+export default liftToes(move({
   id: 'DuckUnder', name: 'Duck-under', side: 'R', from: 'TIE', to: 'REAR', failTo: 'TIE', actor: 'A',
-  setup: [
+  setup: tieStart([
     [0, TA, TB],
     // A snaps down on the collar; B braces and pulls the head and chest back up, elbows riding high
     [3, D(TA, { pel: [-5, 0, 75], pitch: 41, spine: 26, head: -28, hL: BICEPS_A }), null, { ease: 'inout' }],
@@ -23,7 +26,7 @@ export default move({
     // boundary: the right hand is under the elbow and driving it up, the level has dropped, the right foot is coming up outside
     [10, G({ base: [-44, -17], yaw: 4, pel: [0, 0, 63], pitch: 48, spine: 22, head: -34, hyaw: 6, hL: BICEPS_A, hR: LIFT, FL: AL, FR: [-60, -36, 20], fpR: -20 }, TA),
          D(TB, { pel: [-3, 0, 79], pitch: 31, spine: 18, head: -36, hyaw: 10, hL: O('upperarm_r', [6, 4, 10]), eL: [0.3, 0.6, 0.8], hR: O('upperarm_l', [0, 2, 8]) })],
-  ],
+  ]),
   success: [
     // the head goes under the armpit and out the back; B stamps the elbow down too late and it lands on A's back
     [13, G({ base: [-32, -25], yaw: 8, pel: [0, 0, 58], pitch: 52, spine: 20, head: -24, hyaw: 14, hL: HIP, hR: O('upperarm_l', [10, -4, -8], { name: 'Right hand behind the left shoulder' }), FL: AL, FR: AR2 }, TA),
@@ -52,7 +55,10 @@ export default move({
          G({ base: [52, 7], yaw: 178, pel: [-5, 0, 71], pitch: 44, spine: 24, head: -28, hyaw: 8, HL: [20, -20, 84], HR: [16, 16, 90], FL: [48, -18, 14], YL: 196, FR: BR }, TB)],
     [32, G({ base: [-52, -9], yaw: 1, pel: [0, 0, 75], pitch: 38, hL: BICEPS_A, hR: COLLAR_A, FL: AL, FR: AR }, TA),
          G({ base: [52, 8], yaw: 180, pel: [0, 0, 75], pitch: 38, hL: BICEPS_B, hR: COLLAR_B, FL: [38, -15, 20], YL: 192, FR: BR }, TB)],
-    [39, TA, TB, { ease: 'out' }],
+    // A is in the tie a few frames early, the left hand on the place of the elbow grip; the last key closes the grips in
+    // place while A holds still and B settles (moves/_tietail.mjs, 2026-12-04)
+    [36, TA_TIED, null, { easeA: 'out' }],
+    [39, TA_SEAT, TB, { ease: 'out', easeA: 'hold', reseat: true }],
   ],
   marks: { success: [[13, 'Head under'], [22, 'Behind']], defense: [[13, 'Whizzer']] },
-});
+}));

@@ -7,6 +7,7 @@
 import { move, P, D, O } from '../../tools/dsl.mjs';
 import { OA, OB, PA, PB } from '../../tools/poses_base.mjs';
 import { DW } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const GRIP_HEAD = O('neck_01', [4, 3, 7], { name: 'Left hand on the back of the head' });
 const CROSSFACE = O('head', [3, -9, -2], { name: 'Crossface: left forearm across the face, hand to the far shoulder' });
@@ -19,13 +20,15 @@ const STUFF_B = D(OB, { pel: [2, 0, 47], pitch: 95, spine: 14, head: 16, hyaw: -
 // B crossfaced: head turned away and cranked back, far hand posted wide
 const XF_B = D(OB, { pel: [0, -2, 45], pitch: 86, roll: 4, spine: 4, stw: -10, head: -34, hyaw: -48, htilt: -10, hL: [60, 20, 8], hR: [60, -34, 8] });
 
-export default move({
+export default liftToes(move({
   id: 'CrossfaceTilt', name: 'Stuff head to crossface tilt', side: 'R', from: 'TOP', to: 'NEARFALL', failTo: 'TOP', actor: 'A',
   share: { frame: 17, mode: 'avg', ease: 'out' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, OA, OB],
     // left hand to the back of the head; A starts to swing the hips out to the side; B bulls the neck
-    [4, DW(D(OA, { base: [14, 36], yaw: -40, pel: [0, 0, 54], pitch: 62, spine: 22, head: -32, hL: GRIP_HEAD, hR: WAIST, fpL: -20 }), { wfL: [30, 72, 20], wfR: [-20, 50, 11] }), null, { ease: 'out' }],
+    // (start, 2026-12-04: the swing starts from rest and runs on through this key into the next; written 'out', A's
+    // feet left frame 0 at 7 cm a frame and stopped here)
+    [4, DW(D(OA, { base: [14, 36], yaw: -40, pel: [0, 0, 54], pitch: 62, spine: 22, head: -32, hL: GRIP_HEAD, hR: WAIST, fpL: -20 }), { wfL: [30, 72, 20], wfR: [-20, 50, 11] }), null, { ease: [0.42, 0, 0.75, 0.75] }],
     [5, null, D(OB, { pel: [1, 0, 46], pitch: 87, spine: 2, head: -40 })],
     // head stuffed to the mat; the right hand drops to the near leg
     [8, D(XF_A, { base: [28, 54], yaw: -64, pel: [0, 0, 50], pitch: 64, hL: GRIP_HEAD, eL: null }), null],
@@ -65,4 +68,4 @@ export default move({
     [39, OA, OB, { ease: 'out' }],
   ],
   marks: { setup: [[9, 'Head stuffed'], [13, 'Crossface']], success: [[19, 'Pull'], [32, 'Back exposed']], defense: [[18, 'Head turned in'], [23, 'Hand peeled']] },
-});
+}));

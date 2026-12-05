@@ -15,14 +15,22 @@
 //     part that belongs to the timeline (selection, playhead, undo step, autosave, message). The extension calls it
 //     on a copy of the project, so a step of the chain is exactly what Quick Load makes.
 //
+// The cards are stored in the project (project.chain) and every change of them is one undo step. That needs no patch:
+// the extension writes the cards into T.project and calls the commit of the core ($e), and it wraps the function that
+// sets a project (La) to tidy the cards of a project that is loaded and to keep the cards of the drawer when an opened
+// project brings none. Both are published by the foundation already (editor-src/build.mjs, INTERNALS and WRITABLE);
+// they are listed below to keep the module complete on its own.
+//
 // Without the extension every patched place behaves as before.
 export default {
   extensions: ['editor/ext/chain.js'],
 
   // To / Eo: solver state of a project and the pose on a frame; Mm / wm: size of a pose buffer and the pose
   // written into it (the format the viewport reads); Yp: reads an animation file (a file of a connected
-  // folder); uo: Quick Load; an: value of a channel on a frame; Fu: stop the playback of the timeline.
-  internals: ['T', 'I', 'Ie', 'Ut', 'at', 'Ue', 'Ze', 'To', 'Eo', 'Mm', 'wm', 'Yp', 'uo', 'an', 'Fu', 'ya'],
+  // folder); uo: Quick Load; an: value of a channel on a frame; Fu: stop the playback of the timeline; $e: commit (one
+  // undo step); La: set the project (wrapped).
+  internals: ['T', 'I', 'Ie', 'Ut', 'at', 'Ue', 'Ze', 'To', 'Eo', 'Mm', 'wm', 'Yp', 'uo', 'an', 'Fu', 'ya', '$e', 'La'],
+  writable: ['La'],
 
   patches: [
     ['chain: Ctrl+click on a row of the clip list appends a card; a press can drag the entry onto the drawer',

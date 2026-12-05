@@ -48,11 +48,11 @@ PASS a failing group contributes nothing; the other groups run  head [5,10,0]
 PASS $bone.world is a point of the previous solve  number 3
 PASS one message per error (no repeat on the next pass)  2 then 2
 PASS a runaway loop is stopped by the time budget  TimeBudgetError: the script used more than 200 ms for one pass over the frames
-PASS the editor stays responsive and other groups run  809 ms for both runaway groups
+PASS the editor stays responsive and other groups run  810 ms for both runaway groups
 PASS a script written here runs
 PASS a script that came with an opened project does not run  Not run: this script came with the project, a clip or another tab. Read it, then tick “Trust scripts in this project”.
 PASS the user is told once  warn: The script of driver group “Imported” is not run until you trust it: Drivers tab (9), “Trust scripts in this project”.
-PASS "Trust scripts in this project" runs it  Ran on 241 frames in 0.1 ms.
+PASS "Trust scripts in this project" runs it  Ran on 241 frames in 0.2 ms.
 PASS trust is not stored in the project
 PASS Duplicate of an untrusted group: both stay untrusted (and after undo)  {"count":2,"after":["untrusted","untrusted"],"head":-0.6833224826388888,"box":false,"undone":["untrusted"],"headUndone":-0.6833224826388888,"viaApi":"untrusted"}
 PASS a script given to api.drivers.addGroup is not trusted by it  untrusted
@@ -61,10 +61,10 @@ PASS its syntax error is located without running it (line 3)  SyntaxError: the s
 PASS a trusted text that escapes the wrapper is a syntax error and runs nothing  SyntaxError: the script closes more blocks or brackets than it opens @3
 PASS Ctrl+S on an edit of an untrusted script keeps the text and does not trust it  untrusted; warn: The script of driver group “Imported” is not run until you trust it: Drivers tab (9), “Trust scripts in this project”. | warn: The text is kept. It is an edit of a script that is not trusted, so it runs only after “Trust scripts in this project”.
 PASS after a reload the script is not run until trusted  Not run: this script came with the project, a clip or another tab. Read it, then tick “Trust scripts in this project”.
-PASS the cache survives the reload  -5.836120316863625 / -5.836120316863625 drvmx8wyesz1c motion-editor.project.v1,motion-editor.driver.drvmx8wyesz1c.currentRot,motion-editor.drivers.ui.v1,motion-editor.ui.v1
-PASS api.trustScripts(true) runs it  Ran on 241 frames in 0.7 ms.; head 57.37
-PASS a script trusted in this tab still runs after a reload of the tab  Ran on 241 frames in 0.4 ms (result kept: nothing it reads has changed).
-PASS ticking "Trust scripts in this project" also trusts the earlier texts in the undo history  ok: Ran on 241 frames in 0.3 ms.
+PASS the cache survives the reload  -5.836120316863625 / -5.836120316863625 drvmx9tu7cr1c motion-editor.project.v1,motion-editor.driver.drvmx9tu7cr1c.currentRot,motion-editor.rigscales.v1,motion-editor.drivers.ui.v1,motion-editor.ui.v1
+PASS api.trustScripts(true) runs it  Ran on 241 frames in 0.9 ms.; head 57.37
+PASS a script trusted in this tab still runs after a reload of the tab  Ran on 241 frames in 0.2 ms (result kept: nothing it reads has changed).
+PASS ticking "Trust scripts in this project" also trusts the earlier texts in the undo history  ok: Ran on 241 frames in 0.2 ms.
 PASS an unrelated edit and an undo give the same motion and leave the stored keys alone  yaw 5.00 / 5.00 / 5.00; stored 1 / 1
 PASS Run stores the end state once and shows the pass from it; later compiles repeat it  yaw 5.00 -> 10.00 -> 10.00; stored 1 -> 2
 PASS an edit of the last key solves the frames after the third key from the end, not the whole clip  97 of 241 frames solved (follow hand_r,none)
@@ -79,7 +79,7 @@ PASS an export without an untrusted script names it and warns  ["From file"] | w
 PASS api.sheet hides the primitives (same PNG as with the layer out of the scene)  48946 bytes; layer drawn in 0 of 1 renders
 PASS without the wrapper the same sheet shows them (the check above can fail)
 PASS Insert: every primitive of both groups is drawn (the copies keep their primitive ids)  2 groups, 2 primitives, 2 drawn
-PASS Insert: a drag previews and keys the dragged group only  drafts drvmx8wyqm31t|prmmx8wyqm31u; keys 60:20 10 / none
+PASS Insert: a drag previews and keys the dragged group only  drafts drvmx9tuj9k1t|prmmx9tuj9k1u; keys 60:20 10 / none
 PASS Insert: frames before the insert point keep the motion of the timeline (tracks and driver groups)  worst 8.881784197001252e-16
 PASS Insert: the inserted group acts on the inserted frames only, the timeline group not on them  [[30,511]] / [[0,29],[512,null]]
 PASS Insert: inside the inserted frames the clip group drives and the timeline layers do not act  head mid 7.00 20.00 0.00, after 15.00 30.00 0.00; torso composite 7.82 base 7.82
@@ -110,7 +110,7 @@ PASS the group switch turns the group off and on again (one undo step each)  [{"
 PASS Edit script… opens the script window
 PASS line numbers follow the text  3 lines
 PASS unsaved changes are marked and not yet in the project  $head.yaw = v * 0.5;
-PASS Ctrl+Enter keeps the text (one undo step) and runs it  Ran on 964 frames in 1.5 ms.
+PASS Ctrl+Enter keeps the text (one undo step) and runs it  Ran on 964 frames in 0.8 ms.
 PASS the console shows the lines of the last pass  f 0 0 | f 60 0 | f 120 0
 PASS an error marks its line (gutter, highlight, banner)  Error at line 2:1 on frame 0: ReferenceError: undefinedName is not definedGo to line
 PASS syntax errors show while typing  Syntax error at line 4: SyntaxError: Unexpected strict mode reserved wordGo to line

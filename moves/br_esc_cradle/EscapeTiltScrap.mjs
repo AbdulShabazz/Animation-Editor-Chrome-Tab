@@ -9,6 +9,7 @@
 import { move } from '../../tools/dsl.mjs';
 import Base from './EscapeTilt.mjs';
 import { X, plant, O, TILT_HELD, BOT_A, RIDE_B, TOP_A, DOWN_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [, A_LOAD, B_HANG] = Base.setup[Base.setup.length - 1];
 const A_END = plant(BOT_A), B_END = plant(RIDE_B), A_TOP = plant(TOP_A), B_DOWN = plant(DOWN_B);
@@ -79,7 +80,7 @@ const B_RIDE2 = X(B_END, { at: [6, -20, 52], pitch: 64, hR: B_WAIST2, hL: B_ARM 
 const A_SET = X(A_END, { at: [-23, 0, 45], pitch: 85, head: -26 });
 const B_SET = X(B_END, { at: [6, -20, 55], pitch: 61, hR: B_WAIST2, hL: B_ARM });
 
-export default move({
+export default liftToes(move({
   id: 'EscapeTiltScrap', name: 'Scramble out of the tilt', side: 'R', from: 'TILT_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
   // A is the held wrestler: the near-fall criteria and the flat shoulders are measured on the export (2026-12-01)
   count: { bottom: 'A', down: 'auto', criteria: 'auto' },
@@ -116,4 +117,4 @@ export default move({
     [76, BOT_A, RIDE_B, { ease: 'out' }],
   ],
   marks: { success: [[24, 'Break'], [38, 'Leg free'], [50, 'Behind'], [57, 'Control']], defense: [[24, 'Break'], [39, 'Covered'], [50, 'Base']] },
-});
+}), { keep: [Base] });

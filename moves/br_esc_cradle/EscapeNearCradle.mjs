@@ -8,6 +8,7 @@
 // The setup and the Fail stay as written: br_holdfall's Escape*Pin wrappers reuse them, and their near-fall timing rests on the bridges.)
 import { move } from '../../tools/dsl.mjs';
 import { X, plant, O, NEAR_HELD, BOT_A, RIDE_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const A0 = plant(NEAR_HELD[0]), B0 = plant(NEAR_HELD[1]);
 const A_END = plant(BOT_A), B_END = plant(RIDE_B);
@@ -76,7 +77,7 @@ const B_ABSORB = X(B0, { at: [-21, -59, 42], pitch: 63, spine: 19, head: -30, wf
 const A_SPENT = X(A0, { at: [-16, 4, 26], pitch: 118, twist: 166, spine: 63, head: 30, hyaw: 14, hR: ON_HOOK, wfR: [28, -10, 14] });
 const B_HOLD = X(B0, { spine: 21, head: -34 });
 
-export default move({
+export default liftToes(move({
   id: 'EscapeNearCradle', name: 'Escape from the near-side cradle', from: 'CRADLE_HOLD (A held)', to: 'TOP (A bottom)', failTo: 'CRADLE_HOLD (A held)', actor: 'A',
   share: { frame: 24, mode: 'avg' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration, then the fewest validation findings, in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -122,4 +123,4 @@ export default move({
     [70, NEAR_HELD[0], NEAR_HELD[1], { ease: 'out' }],
   ],
   marks: { success: [[26, 'Break'], [36, 'Hips turned'], [54, 'Base'], [61, 'Escape']], defense: [[25, 'Kick'], [31, 'Clamp'], [38, 'Exposure']] },
-});
+}));

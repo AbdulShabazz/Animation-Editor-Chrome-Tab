@@ -7,6 +7,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { KA, KB, PA, PB, PIN_A, PIN_B, BRIDGE_A } from '../../tools/poses_base.mjs';
 import { M, mix, step, KA_FL, KA_FR, PA_FL, PA_FR, LEGS } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // the wrist rides round the jaw line as the chest turns (pair-space offsets from the neck)
 const THROAT = off => O('neck_01', off, { name: 'Right forearm under the jaw line' });
@@ -27,7 +28,7 @@ const WIDE = { fL: [-73, 28, 12], fR: [-73, -28, 12] };
 // B at the boundary: chin tucked, near elbow in, far hand on the wrist under the jaw, legs spread
 const B0 = D(KB, { twist: 4, spine: -8, head: 8, hyaw: -8, hL: [42, 24, 10], eL: [-1, 0.4, 0.2], hR: [60, -13, 10], eR: [-0.5, -1, 0.8], ...WIDE });
 
-export default move({
+export default liftToes(move({
   id: 'CrossThroatPinfall', name: 'Cross throat to pinfall', side: 'R', from: 'BROKEN', to: 'NEARFALL', failTo: 'BROKEN', actor: 'A',
   setup: [
     [0, KA, KB],
@@ -80,8 +81,10 @@ export default move({
     // A drops the weight back on the hips and slides down to the ride
     [31, M(mix(A0, KA, 0.4), { pel: [0, 0, 40], hL: KA.hL, hR: KA.hR, eR: null }, { fL: C_FL, fR: step(C_FR, KA_FR, 7) }), null],
     [33, null, D(KB, { pel: [0, 0, 19], head: -8, hL: [58, 30, 9], hR: [60, -30, 9], fL: [-72, 22, 12], fR: [-70, -24, 12] })],
-    [35, M(mix(A0, KA, 0.75), { hL: KA.hL, hR: KA.hR, eR: null }, { fL: step(C_FL, KA_FL, 7), fR: KA_FR }), null],
+    // (2026-12-04: the left foot is planted on 35 and the right knee points as on the last key; the foot landed on the last
+    // frame and the knee swung 5 cm in the last 3)
+    [35, M(mix(A0, KA, 0.75), { hL: KA.hL, hR: KA.hR, eR: null, kR: KA.kR }, { fL: KA_FL, fR: KA_FR }), null],
     [40, KA, KB, { ease: 'out', reseat: true }],
   ],
   marks: { success: [[17, 'Lever'], [41, 'Back'], [48, 'Fall']], defense: [[18, 'Chin tucked'], [22, 'Bridge']] },
-});
+}));

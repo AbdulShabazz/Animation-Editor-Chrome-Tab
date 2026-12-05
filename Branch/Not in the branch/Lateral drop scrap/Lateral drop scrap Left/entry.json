@@ -63,11 +63,39 @@
    "track": "Flow"
   },
   {
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0.666667,
+   "duration": 0.25,
+   "track": "Cues_ThrowStart"
+  },
+  {
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.666667,
+   "duration": 0.25,
+   "track": "Cues_ThrowLift"
+  },
+  {
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.666667,
+   "duration": 0.25,
+   "track": "Cues_ThrowAmplitude"
+  },
+  {
    "name": "Lift",
    "type": "notify",
    "time": 0.666667,
    "duration": 0,
    "track": "Events"
+  },
+  {
+   "name": "Landing.Flank",
+   "type": "state",
+   "time": 0.916667,
+   "duration": 0.2,
+   "track": "Cues_Landing"
   },
   {
    "name": "Mat",
@@ -193,11 +221,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_l",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -747,7 +775,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvqzd26x",
+     "id": "ntfmx9nx4oc2ko",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -757,15 +785,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 32,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvqzk270",
+     "id": "ntfmx9nx4om2kr",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -775,19 +806,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 32,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "LateralDropScrap"
+      "technique": "LateralDropScrap",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LateralDropScrap"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvqzn271",
+     "id": "ntfmx9nx4op2ks",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.216667,
@@ -797,19 +835,26 @@
      "sourceFrame": 13,
      "sourceDurationFrames": 19,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "LateralDropScrap"
+      "technique": "LateralDropScrap",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LateralDropScrap"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvqzf26y",
+     "id": "ntfmx9nx4og2kp",
      "name": "Phase_Scrap",
      "type": "state",
      "time": 0.533333,
@@ -819,15 +864,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 128,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Scrap"
+      "phase": "Scrap",
+      "properties": {
+       "Phase": "Scrap"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvqzi26z",
+     "id": "ntfmx9nx4oj2kq",
      "name": "Branch",
      "type": "notify",
      "time": 0.533333,
@@ -837,16 +885,82 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "LateralDropScrap",
-      "label": "Scrap"
+      "label": "Scrap",
+      "properties": {
+       "Label": "Scrap"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvqzp272",
+     "id": "ntfmx9nx4q62kt",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 0.666667,
+     "duration": 0.25,
+     "frame": 40,
+     "durationFrames": 15,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 15,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx4qa2ku",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0.666667,
+     "duration": 0.25,
+     "frame": 40,
+     "durationFrames": 15,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 15,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx4qc2kv",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.666667,
+     "duration": 0.25,
+     "frame": 40,
+     "durationFrames": 15,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 15,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx4qi2kx",
      "name": "Lift",
      "type": "notify",
      "time": 0.666667,
@@ -856,15 +970,39 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Lift"
+      "label": "Lift",
+      "properties": {
+       "Label": "Lift"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvqzs273",
+     "id": "ntfmx9nx4qf2kw",
+     "name": "Landing.Flank",
+     "type": "state",
+     "time": 0.916667,
+     "duration": 0.2,
+     "frame": 55,
+     "durationFrames": 12,
+     "sourceFrame": 55,
+     "sourceDurationFrames": 12,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Flank",
+      "properties": {
+       "TagName": "Landing.Flank"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx4ql2ky",
      "name": "Mat",
      "type": "notify",
      "time": 0.933333,
@@ -874,15 +1012,18 @@
      "sourceFrame": 56,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Mat"
+      "label": "Mat",
+      "properties": {
+       "Label": "Mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvqzv274",
+     "id": "ntfmx9nx4qo2kz",
      "name": "Control",
      "type": "notify",
      "time": 1.433333,
@@ -892,15 +1033,18 @@
      "sourceFrame": 86,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvqzx275",
+     "id": "ntfmx9nx4qr2l0",
      "name": "Outcome_Done",
      "type": "notify",
      "time": 2.566667,
@@ -910,7 +1054,7 @@
      "sourceFrame": 154,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Lateral drop scrap Left",
@@ -919,7 +1063,18 @@
       "winnerRole": "none",
       "next": "",
       "endsOn": "TOP",
-      "technique": "LateralDropScrap"
+      "technique": "LateralDropScrap",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Lateral drop scrap Left",
+       "Result": "Done",
+       "Winner": "none",
+       "WinnerRole": "none",
+       "Next": "",
+       "EndsOn": "TOP",
+       "Technique": "LateralDropScrap",
+       "NotifyName": "Outcome_Done"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -944,13 +1099,25 @@
     }
    },
    "validation": {
-    "intersect": 20,
+    "intersect": 22,
     "mat": 12,
     "limit": 2,
     "contact": 1
    },
    "retimed": false,
-   "sourceSeconds": 2.6667
+   "sourceSeconds": 2.6667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "noSlam"
+    ],
+    "checks": {
+     "noSlam": true
+    },
+    "why": "a lift or throw: under control only (NCAA 5.6.1, 5.6.3)"
+   }
   },
   "Male": {
    "files": {
@@ -1053,11 +1220,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_l",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -1607,7 +1774,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvztc28p",
+     "id": "ntfmx9nxdgq2ea",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -1617,15 +1784,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 32,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvztm28s",
+     "id": "ntfmx9nxdgy2ed",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -1635,19 +1805,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 32,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "LateralDropScrap"
+      "technique": "LateralDropScrap",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LateralDropScrap"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvztq28t",
+     "id": "ntfmx9nxdh12ee",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.216667,
@@ -1657,19 +1834,26 @@
      "sourceFrame": 13,
      "sourceDurationFrames": 19,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "LateralDropScrap"
+      "technique": "LateralDropScrap",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "LateralDropScrap"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvztg28q",
+     "id": "ntfmx9nxdgt2eb",
      "name": "Phase_Scrap",
      "type": "state",
      "time": 0.533333,
@@ -1679,15 +1863,18 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 128,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Scrap"
+      "phase": "Scrap",
+      "properties": {
+       "Phase": "Scrap"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvzti28r",
+     "id": "ntfmx9nxdgw2ec",
      "name": "Branch",
      "type": "notify",
      "time": 0.533333,
@@ -1697,16 +1884,82 @@
      "sourceFrame": 32,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "LateralDropScrap",
-      "label": "Scrap"
+      "label": "Scrap",
+      "properties": {
+       "Label": "Scrap"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvztu28u",
+     "id": "ntfmx9nxdi92ef",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 0.666667,
+     "duration": 0.25,
+     "frame": 40,
+     "durationFrames": 15,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 15,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxdic2eg",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 0.666667,
+     "duration": 0.25,
+     "frame": 40,
+     "durationFrames": 15,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 15,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxdie2eh",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 0.666667,
+     "duration": 0.25,
+     "frame": 40,
+     "durationFrames": 15,
+     "sourceFrame": 40,
+     "sourceDurationFrames": 15,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxdij2ej",
      "name": "Lift",
      "type": "notify",
      "time": 0.666667,
@@ -1716,15 +1969,39 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Lift"
+      "label": "Lift",
+      "properties": {
+       "Label": "Lift"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvzty28v",
+     "id": "ntfmx9nxdih2ei",
+     "name": "Landing.Flank",
+     "type": "state",
+     "time": 0.916667,
+     "duration": 0.2,
+     "frame": 55,
+     "durationFrames": 12,
+     "sourceFrame": 55,
+     "sourceDurationFrames": 12,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Flank",
+      "properties": {
+       "TagName": "Landing.Flank"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxdil2ek",
      "name": "Mat",
      "type": "notify",
      "time": 0.933333,
@@ -1734,15 +2011,18 @@
      "sourceFrame": 56,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Mat"
+      "label": "Mat",
+      "properties": {
+       "Label": "Mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvzu128w",
+     "id": "ntfmx9nxdio2el",
      "name": "Control",
      "type": "notify",
      "time": 1.433333,
@@ -1752,15 +2032,18 @@
      "sourceFrame": 86,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvzu528x",
+     "id": "ntfmx9nxdiq2em",
      "name": "Outcome_Done",
      "type": "notify",
      "time": 2.566667,
@@ -1770,7 +2053,7 @@
      "sourceFrame": 154,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Lateral drop scrap Left",
@@ -1779,7 +2062,18 @@
       "winnerRole": "none",
       "next": "",
       "endsOn": "TOP",
-      "technique": "LateralDropScrap"
+      "technique": "LateralDropScrap",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Lateral drop scrap Left",
+       "Result": "Done",
+       "Winner": "none",
+       "WinnerRole": "none",
+       "Next": "",
+       "EndsOn": "TOP",
+       "Technique": "LateralDropScrap",
+       "NotifyName": "Outcome_Done"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1804,12 +2098,24 @@
     }
    },
    "validation": {
-    "intersect": 19,
-    "mat": 12,
+    "intersect": 18,
+    "mat": 11,
     "limit": 2
    },
    "retimed": false,
-   "sourceSeconds": 2.6667
+   "sourceSeconds": 2.6667,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [
+     "noSlam"
+    ],
+    "checks": {
+     "noSlam": true
+    },
+    "why": "a lift or throw: under control only (NCAA 5.6.1, 5.6.3)"
+   }
   }
  }
 }

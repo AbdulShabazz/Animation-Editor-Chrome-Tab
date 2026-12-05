@@ -12,6 +12,7 @@
 import { move, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { W, V, SR_A, SR_B, LR_A, LR_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // ---- grips
 const onWristR = SR_B.hR;
@@ -72,7 +73,7 @@ const A_SWING = V(A_UP, { at: [6, 5, 54], yaw: -4, roll: -10, pitch: 70, spine: 
 const A_OFF = V(A_UP, { at: [-4, 15, 55], yaw: -10, roll: -4, pitch: 62, spine: 16, head: -34, hL: armL, hR: hipR, wfL: [-30, 46, 13], wfR: [-42, 2, 20], fpR: -50, wkR: [0.8, -0.3, -0.5] });
 const A_SIDE = V(OA, { at: [-4, 18, 52], yaw: -12, pitch: 64, spine: 18, head: -36, hL: elbow, hR: waist, wfL: [-8, 50, 22], wfyL: 6, wfR: [-40, 36, 11], wnR: [-8, 30, 9] });
 
-export default move({
+export default liftToes(move({
   id: 'LegsInEntry', name: 'Legs-in entry', from: 'SITOUT_REAR', to: 'LEGS_RIDE', failTo: 'TOP', actor: 'A',
   share: { frame: 24, mode: 'avg', ease: 'inout' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -114,4 +115,4 @@ export default move({
     [70, OA, OB, { ease: 'out' }],
   ],
   marks: { success: [[40, 'Mat'], [46, 'Right leg in'], [58, 'Left leg in'], [65, 'Control']], defense: [[30, 'Turn in'], [40, 'Leg thrown'], [45, 'Base'], [60, 'Control']] },
-});
+}), { except: ['B.L'] });

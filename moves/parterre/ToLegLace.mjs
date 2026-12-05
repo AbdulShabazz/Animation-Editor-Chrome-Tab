@@ -4,6 +4,7 @@
 // pushes up on the hands and tries to pull the knees in.
 import { single, D, O } from '../../tools/dsl.mjs';
 import { TD_A, TD_B, LACE_A, LACE_B, LACE_L, LACE_R, place } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // B drives forward off the knees
 const B_CRAWL = D(TD_B, { base: [31, 0], pel: [0, 0, 41], pitch: 82, spine: 0, head: -24, hL: [64, 24, 8], hR: [62, -24, 8], fL: [-45, 16, 11], fR: [-45, -16, 11], kL: [1, 0.3, -0.8], kR: [1, -0.3, -0.8] });
@@ -23,7 +24,7 @@ const A_WRAP = place({ yaw: 0, pitch: 72, spine: 18, head: -32, hL: LACE_L, hR: 
   fLW: [-72, 34, 12], kLW: [1, 1, -0.8], fRW: [-72, -34, 12], kRW: [1, -1, -0.8], fpL: -70, fpR: -70 }, [5, 0, 39]);
 const A_SINK = D(LACE_A, { pel: [0, 0, 29], pitch: 75, head: -32 });
 
-export default single({
+export default liftToes(single({
   id: 'ToLegLace', name: 'Standing takedown criteria to the leg lace hold', from: 'TD_STAND', to: 'LACE',
   keys: [
     [0, TD_A, TD_B],
@@ -38,4 +39,4 @@ export default single({
     [30, LACE_A, LACE_B, { ease: 'out' }],
   ],
   marks: [[19, 'Lock', 'event']],
-});
+}));

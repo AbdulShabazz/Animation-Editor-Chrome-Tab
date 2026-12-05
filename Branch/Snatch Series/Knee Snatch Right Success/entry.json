@@ -77,6 +77,34 @@
    "track": "Events"
   },
   {
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 1.1,
+   "duration": 0.416667,
+   "track": "Cues_ThrowStart"
+  },
+  {
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 1.1,
+   "duration": 0.416667,
+   "track": "Cues_ThrowLift"
+  },
+  {
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 1.1,
+   "duration": 0.416667,
+   "track": "Cues_ThrowAmplitude"
+  },
+  {
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 1.516667,
+   "duration": 0.25,
+   "track": "Cues_Landing"
+  },
+  {
    "name": "Mat",
    "type": "notify",
    "time": 1.6,
@@ -206,11 +234,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_r",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -440,7 +468,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvg5d1cv",
+     "id": "ntfmx9nwu4i10j",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -450,15 +478,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 36,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvg5o1cy",
+     "id": "ntfmx9nwu4q10m",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -468,19 +499,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 36,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "KneeSnatch"
+      "technique": "KneeSnatch",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeSnatch"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvg5r1cz",
+     "id": "ntfmx9nwu4s10n",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.233333,
@@ -490,19 +528,26 @@
      "sourceFrame": 14,
      "sourceDurationFrames": 22,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "KneeSnatch"
+      "technique": "KneeSnatch",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeSnatch"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvg5g1cw",
+     "id": "ntfmx9nwu4l10k",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.6,
@@ -512,15 +557,18 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 114,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvg5k1cx",
+     "id": "ntfmx9nwu4n10l",
      "name": "Branch",
      "type": "notify",
      "time": 0.6,
@@ -530,16 +578,19 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "KneeSnatch",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvg5v1d0",
+     "id": "ntfmx9nwu5y10s",
      "name": "Grip",
      "type": "notify",
      "time": 0.7,
@@ -549,15 +600,18 @@
      "sourceFrame": 42,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Grip"
+      "label": "Grip",
+      "properties": {
+       "Label": "Grip"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvg5z1d1",
+     "id": "ntfmx9nwu6110t",
      "name": "Lift",
      "type": "notify",
      "time": 0.866667,
@@ -567,15 +621,102 @@
      "sourceFrame": 52,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Lift"
+      "label": "Lift",
+      "properties": {
+       "Label": "Lift"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvg641d2",
+     "id": "ntfmx9nwu5m10o",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 1.1,
+     "duration": 0.416667,
+     "frame": 66,
+     "durationFrames": 25,
+     "sourceFrame": 66,
+     "sourceDurationFrames": 25,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwu5q10p",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 1.1,
+     "duration": 0.416667,
+     "frame": 66,
+     "durationFrames": 25,
+     "sourceFrame": 66,
+     "sourceDurationFrames": 25,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwu5t10q",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 1.1,
+     "duration": 0.416667,
+     "frame": 66,
+     "durationFrames": 25,
+     "sourceFrame": 66,
+     "sourceDurationFrames": 25,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwu5v10r",
+     "name": "Landing.Danger",
+     "type": "state",
+     "time": 1.516667,
+     "duration": 0.25,
+     "frame": 91,
+     "durationFrames": 15,
+     "sourceFrame": 91,
+     "sourceDurationFrames": 15,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Danger",
+      "properties": {
+       "TagName": "Landing.Danger"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nwu6410u",
      "name": "Mat",
      "type": "notify",
      "time": 1.6,
@@ -585,15 +726,18 @@
      "sourceFrame": 96,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Mat"
+      "label": "Mat",
+      "properties": {
+       "Label": "Mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvg671d3",
+     "id": "ntfmx9nwu6710v",
      "name": "Control",
      "type": "notify",
      "time": 2.066667,
@@ -603,15 +747,18 @@
      "sourceFrame": 124,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvg691d4",
+     "id": "ntfmx9nwu6a10w",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.4,
@@ -621,7 +768,7 @@
      "sourceFrame": 144,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Snatch Series",
       "entry": "Knee Snatch Right Success",
@@ -630,7 +777,18 @@
       "winnerRole": "performer",
       "next": "Top / Down",
       "endsOn": "TOP",
-      "technique": "KneeSnatch"
+      "technique": "KneeSnatch",
+      "properties": {
+       "Series": "Snatch Series",
+       "Entry": "Knee Snatch Right Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Top / Down",
+       "EndsOn": "TOP",
+       "Technique": "KneeSnatch",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -659,7 +817,21 @@
     "mat": 5
    },
    "retimed": false,
-   "sourceSeconds": 2.5
+   "sourceSeconds": 2.5,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noSlam",
+     "noCutBack"
+    ],
+    "checks": {
+     "noSlam": true,
+     "noCutBack": true
+    },
+    "why": "leg attack: not in Greco-Roman; a lift or throw: under control only (NCAA 5.6.1, 5.6.3); no single-leg cut back (NCAA App. A 42)"
+   }
   },
   "Male": {
    "files": {
@@ -768,11 +940,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_r",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -1002,7 +1174,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvm0y1cy",
+     "id": "ntfmx9nx0gi1hs",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -1012,15 +1184,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 36,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvm161d1",
+     "id": "ntfmx9nx0gy1hv",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -1030,19 +1205,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 36,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "KneeSnatch"
+      "technique": "KneeSnatch",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeSnatch"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvm181d2",
+     "id": "ntfmx9nx0h21hw",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.233333,
@@ -1052,19 +1234,26 @@
      "sourceFrame": 14,
      "sourceDurationFrames": 22,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "KneeSnatch"
+      "technique": "KneeSnatch",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "KneeSnatch"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvm111cz",
+     "id": "ntfmx9nx0gm1ht",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.6,
@@ -1074,15 +1263,18 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 114,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvm131d0",
+     "id": "ntfmx9nx0gs1hu",
      "name": "Branch",
      "type": "notify",
      "time": 0.6,
@@ -1092,16 +1284,19 @@
      "sourceFrame": 36,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "KneeSnatch",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvm1b1d3",
+     "id": "ntfmx9nx0im1i1",
      "name": "Grip",
      "type": "notify",
      "time": 0.7,
@@ -1111,15 +1306,18 @@
      "sourceFrame": 42,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Grip"
+      "label": "Grip",
+      "properties": {
+       "Label": "Grip"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvm1e1d4",
+     "id": "ntfmx9nx0ip1i2",
      "name": "Lift",
      "type": "notify",
      "time": 0.866667,
@@ -1129,15 +1327,102 @@
      "sourceFrame": 52,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Lift"
+      "label": "Lift",
+      "properties": {
+       "Label": "Lift"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvm1h1d5",
+     "id": "ntfmx9nx0i71hx",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 1.116667,
+     "duration": 0.4,
+     "frame": 67,
+     "durationFrames": 24,
+     "sourceFrame": 67,
+     "sourceDurationFrames": 24,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx0ib1hy",
+     "name": "Throw.Lift.None",
+     "type": "state",
+     "time": 1.116667,
+     "duration": 0.4,
+     "frame": 67,
+     "durationFrames": 24,
+     "sourceFrame": 67,
+     "sourceDurationFrames": 24,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.None",
+      "properties": {
+       "TagName": "Throw.Lift.None"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx0if1hz",
+     "name": "Throw.Amplitude.Short",
+     "type": "state",
+     "time": 1.116667,
+     "duration": 0.4,
+     "frame": 67,
+     "durationFrames": 24,
+     "sourceFrame": 67,
+     "sourceDurationFrames": 24,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Short",
+      "properties": {
+       "TagName": "Throw.Amplitude.Short"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx0ik1i0",
+     "name": "Landing.Danger",
+     "type": "state",
+     "time": 1.516667,
+     "duration": 0.266667,
+     "frame": 91,
+     "durationFrames": 16,
+     "sourceFrame": 91,
+     "sourceDurationFrames": 16,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Danger",
+      "properties": {
+       "TagName": "Landing.Danger"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nx0ir1i3",
      "name": "Mat",
      "type": "notify",
      "time": 1.6,
@@ -1147,15 +1432,18 @@
      "sourceFrame": 96,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Mat"
+      "label": "Mat",
+      "properties": {
+       "Label": "Mat"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvm1j1d6",
+     "id": "ntfmx9nx0iu1i4",
      "name": "Control",
      "type": "notify",
      "time": 2.066667,
@@ -1165,15 +1453,18 @@
      "sourceFrame": 124,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Control"
+      "label": "Control",
+      "properties": {
+       "Label": "Control"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvm1l1d7",
+     "id": "ntfmx9nx0iw1i5",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 2.4,
@@ -1183,7 +1474,7 @@
      "sourceFrame": 144,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Snatch Series",
       "entry": "Knee Snatch Right Success",
@@ -1192,7 +1483,18 @@
       "winnerRole": "performer",
       "next": "Top / Down",
       "endsOn": "TOP",
-      "technique": "KneeSnatch"
+      "technique": "KneeSnatch",
+      "properties": {
+       "Series": "Snatch Series",
+       "Entry": "Knee Snatch Right Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "Top / Down",
+       "EndsOn": "TOP",
+       "Technique": "KneeSnatch",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1221,7 +1523,21 @@
     "mat": 6
    },
    "retimed": false,
-   "sourceSeconds": 2.5
+   "sourceSeconds": 2.5,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noSlam",
+     "noCutBack"
+    ],
+    "checks": {
+     "noSlam": true,
+     "noCutBack": true
+    },
+    "why": "leg attack: not in Greco-Roman; a lift or throw: under control only (NCAA 5.6.1, 5.6.3); no single-leg cut back (NCAA App. A 42)"
+   }
   }
  }
 }

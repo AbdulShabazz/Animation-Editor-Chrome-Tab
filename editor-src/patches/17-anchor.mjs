@@ -3,7 +3,11 @@
 //
 // The anchor is an editing aid only. It keeps no data in the project and draws into a group of its own in
 // the viewport, so nothing of it reaches a saved project or an export; a drag only changes Root Travel
-// (root.pos, root.yaw) and the contact pins that had to move with the wrestler.
+// (root.pos, root.yaw) and the contact pins that had to move with the wrestler. Such a pin keeps its old place
+// on the frames on which the drag did not move the wrestler: the release splits it there into contacts that
+// follow each other in project.contacts (new ids from Na, the id function of the core). How the parts blend
+// into each other rests on the way both copies of the solver apply the contacts of a limb, which the guards
+// at the end of this file check.
 //
 // The extension does its work through MotionEditor.internals (the write path of the store, the UI-thread
 // solver) and on the viewport instance (capture-phase pointer handling, a wrapper of onRendered). One string
@@ -19,8 +23,9 @@ const PATCHED = (project, msg) => `(p=>${msg}.cpatch?{...p,contacts:(p.contacts|
 export default {
   extensions: ['editor/ext/anchor.js'],
   // h_: channel overrides of one frame; l_ / Cm: write mode and value write (the Auto Key rules); Fn: layer value;
-  // To / Eo: solver state and solve of one frame on the UI thread; lc: weight of a contact on a frame.
-  internals: ['T', 'ya', 'nf', 'h_', 'To', 'Eo', 'lc', 'l_', 'Cm', 'Fn', 'Im', 'Pm', 'Ro', 'Co', '$e', 'Ze', 'Ue', 'at', 'I', 'Ie', 'Kn', 'ft', 'Tn', 'ct'],
+  // To / Eo: solver state and solve of one frame on the UI thread; lc: weight of a contact on a frame;
+  // an: value of a channel on a frame (Root Travel before and after the write); Na: a new contact id.
+  internals: ['T', 'ya', 'nf', 'h_', 'To', 'Eo', 'lc', 'an', 'Na', 'l_', 'Cm', 'Fn', 'Im', 'Pm', 'Ro', 'Co', '$e', 'Ze', 'Ue', 'at', 'I', 'Ie', 'Kn', 'ft', 'Tn', 'ct'],
   writable: [],
 
   patches: [
@@ -49,6 +54,15 @@ export default {
     'M=It(E.pos[L],ct(E.D[L],y.off||zM)),y.orient!==!1&&y.rot&&(w=ft(E.D[L],y.rot))',   // a grip: offset and orientation in the space of the held bone
     'y.eff.startsWith("foot")&&y.yaw!==void 0&&y.orient!==!1&&(S.yawW=VM(S.yawW,y.yaw,b))',   // a foot pin holds a world yaw
     'vp-bar',
+    // The parts of a split pin (UI-thread copy of the solver; the worker copy is below):
+    'function lc(r,e){if(e<r.start-(r.blendIn||0)||e>r.end+(r.blendOut||0))return 0;',   // the blends lie outside start..end
+    'for(let y of r.contacts){if(r.byId[y.char]!==e)continue;let b=lc(y,t);if(b<=0)continue;',   // the contacts of a wrestler in list order
+    'S&&(S.T=rc(S.T,M,b),S.w=Math.max(S.w,b),S.anchor=M,S.contact=y,',       // hand, foot: each contact blends the target towards its place by its weight
+    'if(y.eff.startsWith("elbow")||y.eff.startsWith("knee")){p[y.eff]={pos:M,w:b,k:y};continue}',   // knee, elbow: the last contact replaces the others
   ],
-  workerNeeds: ['c=t.overrides&&t.overrides.length?vt(Yt(yt,t.overrides,t.frame),Mt):et,'],
+  workerNeeds: ['c=t.overrides&&t.overrides.length?vt(Yt(yt,t.overrides,t.frame),Mt):et,',
+    'function oo(t,o){if(o<t.start-(t.blendIn||0)||o>t.end+(t.blendOut||0))return 0;',
+    'for(let a of t.contacts){if(t.byId[a.char]!==o)continue;let i=oo(a,e);if(i<=0)continue;',
+    'x&&(x.T=nt(x.T,v,i),x.w=Math.max(x.w,i),x.anchor=v,x.contact=a,',
+    'if(a.eff.startsWith("elbow")||a.eff.startsWith("knee")){g[a.eff]={pos:v,w:i,k:a};continue}'],
 };

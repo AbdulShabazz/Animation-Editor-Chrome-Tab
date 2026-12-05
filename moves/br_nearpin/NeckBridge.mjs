@@ -10,6 +10,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NF_A, NF_B, DOWN_A, RIDE_B, BR_B, TURN_A, M, step, LEGS, ride, A_HEELS, KNEES,
   B_FL0, B_FR0, B_FL1, B_FR1, B_FL2, B_FR2, NECK, HIP, WAIST, NEAR_ARM } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const ARMPIT = O('upperarm_l', [4, -20, -9], { name: 'Right hand under the armpit' });
 const JAW = O('neck_01', [-2, 8, -8], { name: 'Left hand on the jaw' });
@@ -27,7 +28,7 @@ const A_ARCH = D(NF_A, { pel: [0, 0, 45], pitch: 90, twist: 174, spine: -30, hea
 // B carried on the arch: on the toes, hips high, chest still across
 const B_UP = D(BR_B, { pel: [-4, 0, 43], pitch: 70, head: -30, hL: NECK([-4, 6, 8]) });
 
-export default move({
+export default liftToes(move({
   id: 'NeckBridge', name: 'Neck bridge', from: 'NEARFALL (A bottom)', to: 'TOP (A bottom)', failTo: 'NEARFALL (A bottom)', actor: 'A',
   // A is the wrestler on the back. Success: criteria until A turns through past 45 degrees; Fail: the bridge is ridden out
   // and A stays inside the criteria to the end
@@ -90,4 +91,4 @@ export default move({
     [72, NF_A, NF_B, { ease: 'out' }],
   ],
   marks: { success: [[24, 'Bridge'], [40, 'Break'], [61, 'Base']], defense: [[24, 'Bridge'], [30, 'Ride'], [51, 'Exposure']] },
-});
+}));

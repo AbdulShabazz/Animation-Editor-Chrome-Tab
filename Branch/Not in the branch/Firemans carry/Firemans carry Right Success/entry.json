@@ -63,6 +63,27 @@
    "track": "Flow"
   },
   {
+   "name": "Throw.Start.Standing",
+   "type": "state",
+   "time": 0.483333,
+   "duration": 0.683333,
+   "track": "Cues_ThrowStart"
+  },
+  {
+   "name": "Throw.Lift.Full",
+   "type": "state",
+   "time": 0.483333,
+   "duration": 0.683333,
+   "track": "Cues_ThrowLift"
+  },
+  {
+   "name": "Throw.Amplitude.Grand",
+   "type": "state",
+   "time": 0.483333,
+   "duration": 0.683333,
+   "track": "Cues_ThrowAmplitude"
+  },
+  {
    "name": "Loaded",
    "type": "notify",
    "time": 0.633333,
@@ -70,11 +91,32 @@
    "track": "Events"
   },
   {
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 1.166667,
+   "duration": 0.633333,
+   "track": "Cues_Landing"
+  },
+  {
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.183333,
+   "duration": 0.616667,
+   "track": "Count"
+  },
+  {
    "name": "Impact",
    "type": "notify",
    "time": 1.2,
    "duration": 0,
    "track": "Events"
+  },
+  {
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 1.383333,
+   "duration": 0.416667,
+   "track": "Count"
   },
   {
    "name": "Outcome_Success",
@@ -178,11 +220,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_r",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -492,7 +534,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw05g2qk",
+     "id": "ntfmx9nxc7i322",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -502,15 +544,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 22,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw05q2qn",
+     "id": "ntfmx9nxc7q325",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -520,19 +565,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 22,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "FiremansCarry"
+      "technique": "FiremansCarry",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "FiremansCarry"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw05u2qo",
+     "id": "ntfmx9nxc7t326",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.15,
@@ -542,19 +594,26 @@
      "sourceFrame": 9,
      "sourceDurationFrames": 13,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "FiremansCarry"
+      "technique": "FiremansCarry",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "FiremansCarry"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw05i2ql",
+     "id": "ntfmx9nxc7l323",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.366667,
@@ -564,15 +623,18 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 86,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw05m2qm",
+     "id": "ntfmx9nxc7n324",
      "name": "Branch",
      "type": "notify",
      "time": 0.366667,
@@ -582,16 +644,82 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "FiremansCarry",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw05x2qp",
+     "id": "ntfmx9nxc8u329",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 0.483333,
+     "duration": 0.683333,
+     "frame": 29,
+     "durationFrames": 41,
+     "sourceFrame": 29,
+     "sourceDurationFrames": 41,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxc8w32a",
+     "name": "Throw.Lift.Full",
+     "type": "state",
+     "time": 0.483333,
+     "duration": 0.683333,
+     "frame": 29,
+     "durationFrames": 41,
+     "sourceFrame": 29,
+     "sourceDurationFrames": 41,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.Full",
+      "properties": {
+       "TagName": "Throw.Lift.Full"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxc8z32b",
+     "name": "Throw.Amplitude.Grand",
+     "type": "state",
+     "time": 0.483333,
+     "duration": 0.683333,
+     "frame": 29,
+     "durationFrames": 41,
+     "sourceFrame": 29,
+     "sourceDurationFrames": 41,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Grand",
+      "properties": {
+       "TagName": "Throw.Amplitude.Grand"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxc9432d",
      "name": "Loaded",
      "type": "notify",
      "time": 0.633333,
@@ -601,15 +729,63 @@
      "sourceFrame": 38,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Loaded"
+      "label": "Loaded",
+      "properties": {
+       "Label": "Loaded"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw05z2qq",
+     "id": "ntfmx9nxc9132c",
+     "name": "Landing.Danger",
+     "type": "state",
+     "time": 1.166667,
+     "duration": 0.633333,
+     "frame": 70,
+     "durationFrames": 38,
+     "sourceFrame": 70,
+     "sourceDurationFrames": 38,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Danger",
+      "properties": {
+       "TagName": "Landing.Danger"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxc8o327",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.183333,
+     "duration": 0.616667,
+     "frame": 71,
+     "durationFrames": 37,
+     "sourceFrame": 71,
+     "sourceDurationFrames": 37,
+     "track": "Count",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "B",
+       "Scored": true
+      }
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx9nxc9732e",
      "name": "Impact",
      "type": "notify",
      "time": 1.2,
@@ -619,15 +795,42 @@
      "sourceFrame": 72,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Impact"
+      "label": "Impact",
+      "properties": {
+       "Label": "Impact"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw0612qr",
+     "id": "ntfmx9nxc8r328",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 1.383333,
+     "duration": 0.416667,
+     "frame": 83,
+     "durationFrames": 25,
+     "sourceFrame": 83,
+     "sourceDurationFrames": 25,
+     "track": "Count",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+     "payload": {
+      "count": "down",
+      "bottom": "B",
+      "properties": {
+       "Count": "down",
+       "Bottom": "B",
+       "Scored": true
+      }
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx9nxc9932f",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.7,
@@ -637,7 +840,7 @@
      "sourceFrame": 102,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Fireman's carry Right Success",
@@ -646,7 +849,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "NEARFALL",
-      "technique": "FiremansCarry"
+      "technique": "FiremansCarry",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Fireman's carry Right Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "NEARFALL",
+       "Technique": "FiremansCarry",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -672,11 +886,23 @@
    },
    "validation": {
     "intersect": 13,
-    "mat": 2,
-    "limit": 1
+    "limit": 1,
+    "mat": 2
    },
    "retimed": false,
-   "sourceSeconds": 1.8
+   "sourceSeconds": 1.8,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noSlam"
+    ],
+    "checks": {
+     "noSlam": true
+    },
+    "why": "the arm goes between the legs (fireman's carry): not in Greco-Roman; a lift or throw: under control only (NCAA 5.6.1, 5.6.3)"
+   }
   },
   "Male": {
    "files": {
@@ -771,11 +997,11 @@
      "targetCharacter": "A",
      "targetBone": "lowerarm_r",
      "startFrame": 0,
-     "endFrame": 2,
+     "endFrame": 0,
      "startTime": 0,
-     "endTime": 0.0333,
+     "endTime": 0,
      "easeInFrames": 0,
-     "easeOutFrames": 8,
+     "easeOutFrames": 4,
      "holdsOrientation": false
     },
     {
@@ -1085,7 +1311,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xwaj62me",
+     "id": "ntfmx9nxm532vu",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -1095,15 +1321,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 22,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xwajg2mh",
+     "id": "ntfmx9nxm592vx",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -1113,19 +1342,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 22,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "FiremansCarry"
+      "technique": "FiremansCarry",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "FiremansCarry"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xwajj2mi",
+     "id": "ntfmx9nxm5b2vy",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.15,
@@ -1135,19 +1371,26 @@
      "sourceFrame": 9,
      "sourceDurationFrames": 13,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "FiremansCarry"
+      "technique": "FiremansCarry",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "FiremansCarry"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xwaja2mf",
+     "id": "ntfmx9nxm552vv",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.366667,
@@ -1157,15 +1400,18 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 86,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xwajd2mg",
+     "id": "ntfmx9nxm572vw",
      "name": "Branch",
      "type": "notify",
      "time": 0.366667,
@@ -1175,16 +1421,82 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "FiremansCarry",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xwajl2mj",
+     "id": "ntfmx9nxm632w1",
+     "name": "Throw.Start.Standing",
+     "type": "state",
+     "time": 0.483333,
+     "duration": 0.683333,
+     "frame": 29,
+     "durationFrames": 41,
+     "sourceFrame": 29,
+     "sourceDurationFrames": 41,
+     "track": "Cues_ThrowStart",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Start.Standing",
+      "properties": {
+       "TagName": "Throw.Start.Standing"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxm652w2",
+     "name": "Throw.Lift.Full",
+     "type": "state",
+     "time": 0.483333,
+     "duration": 0.683333,
+     "frame": 29,
+     "durationFrames": 41,
+     "sourceFrame": 29,
+     "sourceDurationFrames": 41,
+     "track": "Cues_ThrowLift",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Lift.Full",
+      "properties": {
+       "TagName": "Throw.Lift.Full"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxm672w3",
+     "name": "Throw.Amplitude.Grand",
+     "type": "state",
+     "time": 0.483333,
+     "duration": 0.683333,
+     "frame": 29,
+     "durationFrames": 41,
+     "sourceFrame": 29,
+     "sourceDurationFrames": 41,
+     "track": "Cues_ThrowAmplitude",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Throw.Amplitude.Grand",
+      "properties": {
+       "TagName": "Throw.Amplitude.Grand"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxm6d2w5",
      "name": "Loaded",
      "type": "notify",
      "time": 0.633333,
@@ -1194,15 +1506,63 @@
      "sourceFrame": 38,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Loaded"
+      "label": "Loaded",
+      "properties": {
+       "Label": "Loaded"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwajo2mk",
+     "id": "ntfmx9nxm6a2w4",
+     "name": "Landing.Danger",
+     "type": "state",
+     "time": 1.166667,
+     "duration": 0.633333,
+     "frame": 70,
+     "durationFrames": 38,
+     "sourceFrame": 70,
+     "sourceDurationFrames": 38,
+     "track": "Cues_Landing",
+     "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+     "payload": {
+      "tag": "Landing.Danger",
+      "properties": {
+       "TagName": "Landing.Danger"
+      }
+     },
+     "char": "B",
+     "color": "#9b7fe0"
+    },
+    {
+     "id": "ntfmx9nxm5y2vz",
+     "name": "NearFall_Criteria",
+     "type": "state",
+     "time": 1.183333,
+     "duration": 0.616667,
+     "frame": 71,
+     "durationFrames": 37,
+     "sourceFrame": 71,
+     "sourceDurationFrames": 37,
+     "track": "Count",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+     "payload": {
+      "count": "criteria",
+      "bottom": "B",
+      "properties": {
+       "Count": "criteria",
+       "Bottom": "B",
+       "Scored": true
+      }
+     },
+     "char": null,
+     "color": "#f0a030"
+    },
+    {
+     "id": "ntfmx9nxm6g2w6",
      "name": "Impact",
      "type": "notify",
      "time": 1.2,
@@ -1212,15 +1572,42 @@
      "sourceFrame": 72,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Impact"
+      "label": "Impact",
+      "properties": {
+       "Label": "Impact"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xwajq2ml",
+     "id": "ntfmx9nxm612w0",
+     "name": "Shoulders_Down",
+     "type": "state",
+     "time": 1.35,
+     "duration": 0.45,
+     "frame": 81,
+     "durationFrames": 27,
+     "sourceFrame": 81,
+     "sourceDurationFrames": 27,
+     "track": "Count",
+     "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+     "payload": {
+      "count": "down",
+      "bottom": "B",
+      "properties": {
+       "Count": "down",
+       "Bottom": "B",
+       "Scored": true
+      }
+     },
+     "char": null,
+     "color": "#e05252"
+    },
+    {
+     "id": "ntfmx9nxm6k2w7",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.7,
@@ -1230,7 +1617,7 @@
      "sourceFrame": 102,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Fireman's carry Right Success",
@@ -1239,7 +1626,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "NEARFALL",
-      "technique": "FiremansCarry"
+      "technique": "FiremansCarry",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Fireman's carry Right Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "NEARFALL",
+       "Technique": "FiremansCarry",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -1264,12 +1662,24 @@
     }
    },
    "validation": {
-    "intersect": 12,
+    "intersect": 13,
     "mat": 2,
     "limit": 1
    },
    "retimed": false,
-   "sourceSeconds": 1.8
+   "sourceSeconds": 1.8,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noSlam"
+    ],
+    "checks": {
+     "noSlam": true
+    },
+    "why": "the arm goes between the legs (fireman's carry): not in Greco-Roman; a lift or throw: under control only (NCAA 5.6.1, 5.6.3)"
+   }
   }
  }
 }

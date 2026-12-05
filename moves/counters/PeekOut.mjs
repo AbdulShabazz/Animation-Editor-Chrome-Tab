@@ -9,6 +9,8 @@ import { move, D, O } from '../../tools/dsl.mjs';
 import { OA, OB } from '../../tools/poses_base.mjs';
 import { FHX_A, FHX_B, KNEES, G, beside, Oy, sched } from './poses.mjs';
 import { UNDER_REACH } from '../legs/poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
+import { between } from '../_settle.mjs';   // settle keys at the ends of clips (2026-12-04)
 
 const BFL = [98, -26, 13], BFR = [104, 26, 13];          // B's sprawled feet, planted through the setup
 const AFL = [-86, 15, 11], AFR = [-86, -15, 11];         // A's feet at the start
@@ -23,7 +25,7 @@ const Ak = (f, rel, over = {}) => { const b = Bat(f); return D(KNEES, { ...besid
 const ELBOW = f => Oy('upperarm_l', [4, 2, -14], Bat(f).yaw, { name: 'Left hand on the elbow' });
 const WAIST = f => Oy('spine_01', [8, -13, -8], Bat(f).yaw, { name: 'Right arm around the waist' });
 
-export default move({
+export default liftToes(move({
   id: 'PeekOut', name: 'Peek out', side: 'R', from: 'FRONTHEAD (A bottom)', to: 'TOP', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
   setup: [
     [0, FHX_A, FHX_B],
@@ -50,8 +52,10 @@ export default move({
     [34, null, Bk(34, OB, { head: -26, hyaw: 15 })],
     [39, Ak(39, [-14, 38, 315], { pel: [0, 0, 53], pitch: 60, spine: 18, head: -34, hR: WAIST(39), hL: ELBOW(39), eR: [0.4, -0.5, 0.8], fL: [-8, 28, 20], fpL: -30 }), null],
     [40, null, Bk(40, OB)],
-    [44, D(OA, { ...beside(Bat(44).base, Bat(44).yaw, -22, 28, 336), hR: WAIST(44), hL: ELBOW(44), eR: [0.3, -0.7, 0.6] }), null],
-    [45, null, Bk(45, OB)],
+    // (2026-12-04: both keys are 40 % of the way into TOP, so that the turn ends gently; B's head and hands still moved
+    // 1.5 cm per frame on the last frames)
+    [44, between(D(OA, { ...beside(Bat(44).base, Bat(44).yaw, -22, 28, 336), hR: WAIST(44), hL: ELBOW(44), eR: [0.3, -0.7, 0.6] }), OA, 0.4), null],
+    [45, null, between(Bk(45, OB), OB, 0.4)],
     [50, OA, OB, { ease: 'out' }],
   ],
   defense: [
@@ -67,4 +71,4 @@ export default move({
     [36, FHX_A, FHX_B, { ease: 'out' }],
   ],
   marks: { success: [[16, 'Head out'], [33, 'Behind']], defense: [[15, 'Sprawl']] },
-});
+}));

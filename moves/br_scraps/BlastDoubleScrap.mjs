@@ -10,6 +10,7 @@
 import { move, O } from '../../tools/dsl.mjs';
 import Base from '../legs/BlastDouble.mjs';
 import { W, Oy, KNEES, TOES, POSTED, settleTop } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const AL = [-12, 36], BR = [54, 7];                      // BlastDouble: A's lead foot after the penetration step, B's right foot
 const dblL = Base.setup[Base.setup.length - 1][1].hL;    // 'Left arm around the right thigh' (the same grip is carried on)
@@ -45,7 +46,7 @@ const hipL = Oy('thigh_l', [0, 4, 8], 312, { name: 'Left hand on the near hip' }
 const farHip = Oy('spine_01', [0, -11, 8], -45, { name: 'Right arm around the far hip' });
 const nearArm = Oy('upperarm_l', [4, 2, -12], -90, { name: 'Left hand on the near arm' });
 
-export default move({
+export default liftToes(move({
   id: 'BlastDoubleScrap', name: 'Blast double scrap', from: 'NEUTRAL', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
   setup: SETUP,
   success: [
@@ -92,4 +93,4 @@ export default move({
     success: [[33, 'Step up'], [44, 'Go behind'], [65, 'Control']],
     defense: [[28, 'Limp leg'], [38, 'Spin'], [63, 'Control']],
   },
-});
+}), { keep: [Base] });

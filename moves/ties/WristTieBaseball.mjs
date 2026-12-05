@@ -38,7 +38,7 @@ export default move({
     // the arm is straight, the shoulder is down and B is on the lead foot; both settle into the tie (one key each) and hold it
     [23, WT_A, null, { ease: 'inout' }],
     [25, null, WT_B, { ease: 'inout' }],
-    [38, WT_A, WT_B, { ease: 'out' }],
+    [38, WT_A, WT_B, { ease: 'out', reseat: true }],     // the grips seated afresh: WristTieHold starts on WRIST_TIE (G1, 2026-12-04)
   ],
   defense: [
     // B turns the wrist out against the thumbs and rips the elbow up and back

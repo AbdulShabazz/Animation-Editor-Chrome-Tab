@@ -1,0 +1,374 @@
+{
+ "format": "motion-editor.notifies",
+ "version": 1,
+ "generator": "Motion Editor 1.2.0",
+ "clip": "T_FarArmBarParTerre_R_S",
+ "take": "",
+ "file": "T_FarArmBarParTerre_R_S.notifies.json",
+ "fps": 60,
+ "sourceFps": 60,
+ "step": 1,
+ "frames": 113,
+ "length": 1.866667,
+ "skeleton": "SK_Male.fbx",
+ "characters": [
+  {
+   "id": "A",
+   "name": "Wrestler A",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_FarArmBarParTerre_R_S_A.fbx"
+  },
+  {
+   "id": "B",
+   "name": "Wrestler B",
+   "skeleton": "SK_Male.fbx",
+   "fbx": "T_FarArmBarParTerre_R_S_B.fbx"
+  }
+ ],
+ "tracks": [
+  "Phases",
+  "Windows",
+  "Flow",
+  "Events",
+  "Cues_ThrowStart",
+  "Cues_ThrowLift",
+  "Cues_ThrowAmplitude",
+  "Cues_Landing",
+  "Count"
+ ],
+ "notifies": [
+  {
+   "id": "ntfmx9i41np27y",
+   "name": "Phase_Setup",
+   "type": "state",
+   "time": 0,
+   "duration": 0.533333,
+   "frame": 0,
+   "durationFrames": 32,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 32,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "Setup",
+    "properties": {
+     "Phase": "Setup"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9i41nx281",
+   "name": "BranchWindow_A",
+   "type": "state",
+   "time": 0,
+   "duration": 0.533333,
+   "frame": 0,
+   "durationFrames": 32,
+   "sourceFrame": 0,
+   "sourceDurationFrames": 32,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "A",
+    "role": "performer",
+    "closes": "Branch",
+    "technique": "FarArmBarParTerre",
+    "properties": {
+     "Wrestler": "A",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "FarArmBarParTerre"
+    }
+   },
+   "char": "A",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9i41o0282",
+   "name": "BranchWindow_B",
+   "type": "state",
+   "time": 0.216667,
+   "duration": 0.316667,
+   "frame": 13,
+   "durationFrames": 19,
+   "sourceFrame": 13,
+   "sourceDurationFrames": 19,
+   "track": "Windows",
+   "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
+   "payload": {
+    "window": "branch",
+    "wrestler": "B",
+    "role": "opponent",
+    "closes": "Branch",
+    "technique": "FarArmBarParTerre",
+    "properties": {
+     "Wrestler": "B",
+     "Kind": "branch",
+     "Closes": "Branch",
+     "Next": "",
+     "Technique": "FarArmBarParTerre"
+    }
+   },
+   "char": "B",
+   "color": "#e06c9f"
+  },
+  {
+   "id": "ntfmx9i41ns27z",
+   "name": "Phase_FollowThrough",
+   "type": "state",
+   "time": 0.533333,
+   "duration": 1.333333,
+   "frame": 32,
+   "durationFrames": 80,
+   "sourceFrame": 32,
+   "sourceDurationFrames": 80,
+   "track": "Phases",
+   "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
+   "payload": {
+    "phase": "FollowThrough",
+    "properties": {
+     "Phase": "FollowThrough"
+    }
+   },
+   "char": null,
+   "color": "#5fb878"
+  },
+  {
+   "id": "ntfmx9i41nu280",
+   "name": "Branch",
+   "type": "notify",
+   "time": 0.533333,
+   "duration": 0,
+   "frame": 32,
+   "durationFrames": 0,
+   "sourceFrame": 32,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "technique": "FarArmBarParTerre",
+    "label": "Follow-through",
+    "properties": {
+     "Label": "Follow-through"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  },
+  {
+   "id": "ntfmx9i41p0289",
+   "name": "BarLifted",
+   "type": "notify",
+   "time": 0.666667,
+   "duration": 0,
+   "frame": 40,
+   "durationFrames": 0,
+   "sourceFrame": 40,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Bar lifted",
+    "properties": {
+     "Label": "Bar lifted"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9i41on285",
+   "name": "Throw.Start.ParTerre",
+   "type": "state",
+   "time": 0.983333,
+   "duration": 0.15,
+   "frame": 59,
+   "durationFrames": 9,
+   "sourceFrame": 59,
+   "sourceDurationFrames": 9,
+   "track": "Cues_ThrowStart",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Start.ParTerre",
+    "properties": {
+     "TagName": "Throw.Start.ParTerre"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9i41oq286",
+   "name": "Throw.Lift.None",
+   "type": "state",
+   "time": 0.983333,
+   "duration": 0.15,
+   "frame": 59,
+   "durationFrames": 9,
+   "sourceFrame": 59,
+   "sourceDurationFrames": 9,
+   "track": "Cues_ThrowLift",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Lift.None",
+    "properties": {
+     "TagName": "Throw.Lift.None"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9i41ot287",
+   "name": "Throw.Amplitude.Short",
+   "type": "state",
+   "time": 0.983333,
+   "duration": 0.15,
+   "frame": 59,
+   "durationFrames": 9,
+   "sourceFrame": 59,
+   "sourceDurationFrames": 9,
+   "track": "Cues_ThrowAmplitude",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Throw.Amplitude.Short",
+    "properties": {
+     "TagName": "Throw.Amplitude.Short"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9i41ox288",
+   "name": "Landing.Danger",
+   "type": "state",
+   "time": 1.133333,
+   "duration": 0.733333,
+   "frame": 68,
+   "durationFrames": 44,
+   "sourceFrame": 68,
+   "sourceDurationFrames": 44,
+   "track": "Cues_Landing",
+   "class": "/Game/Anim/Notifies/BP_ANS_Cue.BP_ANS_Cue_C",
+   "payload": {
+    "tag": "Landing.Danger",
+    "properties": {
+     "TagName": "Landing.Danger"
+    }
+   },
+   "char": "B",
+   "color": "#9b7fe0"
+  },
+  {
+   "id": "ntfmx9i41oh283",
+   "name": "NearFall_Criteria",
+   "type": "state",
+   "time": 1.266667,
+   "duration": 0.6,
+   "frame": 76,
+   "durationFrames": 36,
+   "sourceFrame": 76,
+   "sourceDurationFrames": 36,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "criteria",
+    "bottom": "B",
+    "scored": false,
+    "properties": {
+     "Count": "criteria",
+     "Bottom": "B",
+     "Scored": false
+    }
+   },
+   "char": null,
+   "color": "#f0a030"
+  },
+  {
+   "id": "ntfmx9i41p428a",
+   "name": "Back",
+   "type": "notify",
+   "time": 1.433333,
+   "duration": 0,
+   "frame": 86,
+   "durationFrames": 0,
+   "sourceFrame": 86,
+   "sourceDurationFrames": 0,
+   "track": "Events",
+   "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
+   "payload": {
+    "label": "Back",
+    "properties": {
+     "Label": "Back"
+    }
+   },
+   "char": null,
+   "color": "#4db6e6"
+  },
+  {
+   "id": "ntfmx9i41ok284",
+   "name": "Shoulders_Down",
+   "type": "state",
+   "time": 1.616667,
+   "duration": 0.25,
+   "frame": 97,
+   "durationFrames": 15,
+   "sourceFrame": 97,
+   "sourceDurationFrames": 15,
+   "track": "Count",
+   "class": "/Game/Anim/Notifies/BP_ANS_Count.BP_ANS_Count_C",
+   "payload": {
+    "count": "down",
+    "bottom": "B",
+    "properties": {
+     "Count": "down",
+     "Bottom": "B",
+     "Scored": true
+    }
+   },
+   "char": null,
+   "color": "#e05252"
+  },
+  {
+   "id": "ntfmx9i41p628b",
+   "name": "Outcome_Success",
+   "type": "notify",
+   "time": 1.766667,
+   "duration": 0,
+   "frame": 106,
+   "durationFrames": 0,
+   "sourceFrame": 106,
+   "sourceDurationFrames": 0,
+   "track": "Flow",
+   "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
+   "payload": {
+    "series": "Not in the branch",
+    "entry": "Far arm bar from par terre Right Success",
+    "result": "Success",
+    "winner": "A",
+    "winnerRole": "performer",
+    "next": "",
+    "endsOn": "ARMBAR_FAR",
+    "technique": "FarArmBarParTerre",
+    "properties": {
+     "Series": "Not in the branch",
+     "Entry": "Far arm bar from par terre Right Success",
+     "Result": "Success",
+     "Winner": "A",
+     "WinnerRole": "performer",
+     "Next": "",
+     "EndsOn": "ARMBAR_FAR",
+     "Technique": "FarArmBarParTerre",
+     "NotifyName": "Outcome_Success"
+    }
+   },
+   "char": null,
+   "color": "#f59e0b"
+  }
+ ]
+}

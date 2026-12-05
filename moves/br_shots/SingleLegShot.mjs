@@ -13,6 +13,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NA, NB, OA, OB } from '../../tools/poses_base.mjs';
 import { W, kneeR, kneeL, whiz, post, backL, backR, hipL, hipR, lift, turnSide, COVER_A, COVER_B, AL0, AR0, BL0, BR0 } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const AL = [2, 2];                                                   // A's lead foot after the penetration step
 const OAL = [7.08, 47.66], OAR = [-41.9, 24.83, 11];                 // A's feet in TOP (OA), pair space
@@ -21,7 +22,7 @@ const BLOCK = O('upperarm_l', [5, -3, 4], { name: 'Right forearm blocks the shou
 const NECK = O('neck_01', [-2, -6, 8], { name: 'Left hand on the back of the neck' });
 const sprawl = { wfL: [108, -26, 13], fpL: -42, kL: [0.3, 0.4, -0.7], wfR: [112, 24, 13], fpR: -42, kR: [0.3, -0.4, -0.7] };
 
-export default move({
+export default liftToes(move({
   id: 'SingleLegShot', name: 'Single-leg shot', side: 'R', from: 'NEUTRAL', to: 'TOP', failTo: 'NEUTRAL', actor: 'A',
   setup: [
     [0, NA, NB],
@@ -92,4 +93,4 @@ export default move({
     success: [[23, 'Grip'], [56, 'Mat'], [70, 'Control']],
     defense: [[22, 'Downblock'], [30, 'Sprawl'], [42, 'Break']],
   },
-});
+}));

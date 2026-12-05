@@ -13,6 +13,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NA, NB, OA, OB } from '../../tools/poses_base.mjs';
 import { W, hipL, hipR, turnSide, COVER_A, COVER_B, AL0, AR0, BL0, BR0 } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const AL = [12, 30];                                                  // A's lead foot after the penetration step
 const OAL = [7.08, 47.66], OAR = [-41.9, 24.83, 11];                  // A's feet in TOP (OA), pair space
@@ -23,7 +24,7 @@ const blockR = O('upperarm_l', [5, -3, 4], { name: 'Right hand blocks the left s
 const kneesA = { wfL: [-70, 34, 11], fpL: -75, kL: [1, 0.2, -0.8], wfR: [-72, 8, 11], fpR: -75, kR: [1, -0.2, -0.8] };    // flattened: both knees on the mat
 const sprawl = { wfL: [106, -24, 13], fpL: -45, kL: [0.3, 0.4, -0.7], wfR: [110, 28, 13], fpR: -45, kR: [0.3, -0.4, -0.7] };
 
-export default move({
+export default liftToes(move({
   id: 'DoubleLegShot', name: 'Double-leg shot', from: 'NEUTRAL', to: 'TOP', failTo: 'NEUTRAL', actor: 'A',
   setup: [
     [0, NA, NB],
@@ -87,4 +88,4 @@ export default move({
     success: [[25, 'Impact'], [43, 'Mat'], [62, 'Control']],
     defense: [[24, 'Downblock'], [32, 'Sprawl'], [44, 'Break']],
   },
-});
+}), { except: ['B.L'] });

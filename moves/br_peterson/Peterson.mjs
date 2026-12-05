@@ -11,6 +11,7 @@
 // the last frame stays the one br_holdfall2 starts from (PETERSON_ENTRY).
 import { move } from '../../tools/dsl.mjs';
 import { W, O, onAt, bodyPt, thighPt, A0, B0, BOT_A, RIDE_B, PH_A, PH_B, TRAP } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const BACK = O('spine_03', [6, -10, 8], { name: 'Left hand on the back' });
 const WAIST2 = O('spine_01', [-8, 13, -9], { name: 'Right arm around the waist' }), ELBOW2 = O('upperarm_l', [-4, -2, -13], { name: 'Left hand on the elbow' });
@@ -21,6 +22,11 @@ const waist = (a, p, name = 'Right arm trapped at the waist') => onAt(a, 'spine_
 
 // ---- setup: wrist, outside foot, sit through
 const A_TRAP = W(A0, { at: [-21, -3, 47], head: -22, hR: TRAP });
+// The key of the grip (the starts of clips, 2026-12-04). The hand has 59 cm to go to the wrist. tools/dsl.mjs places A's
+// hands before it knows B's arms, so its keyed place for this grip lay 15 cm from the wrist and the grip pulled the hand
+// over while it blended in (14 cm in one 60 fps frame). The grip of this key carries the place where the editor holds it
+// (A's body frame, measured on both character sets) and closes on arrival (blendIn 1): the hand comes in on its keys.
+const A_TRAP0 = { ...A_TRAP, hR: { ...TRAP, keyed: { Male: [16.1, -13, 41.6], Female: [16.3, -13, 40.2] }, blendIn: 1 } };
 const B_DRIVE = W(B0, { at: [3, -20, 54], pitch: 62, spine: 22, head: -36 });
 const A_POST = W(A_TRAP, { at: [-18, -1, 48], yaw: 182, pitch: 82, spine: 2, head: -16, whL: [-72, -24, 8], wfR: [-22, 30, 14], fpR: 0, wfyR: 185, wnR: [-46, 28, 42] });
 const B_FOLLOW = W(B_DRIVE, { at: [4, -21, 53], yaw: 166, pitch: 64, head: -30 });
@@ -63,13 +69,15 @@ const A_PRESSED = W(A_MISS, { at: [-17, 4, 24], yaw: 188, pitch: 80, twist: 30, 
 const A_BELLY = W(A_PRESSED, { at: [-19, 1, 36], yaw: 182, pitch: 86, twist: 8, spine: 2, head: -22, whL: [-76, -22, 8], whR: [-74, 24, 8], fpR: -75, wfyR: 168, legR: [[-34, 30, 8], [2, 22, 11]], fpL: -75, wfyL: 192, legL: [[-34, -29, 8], [2, -22, 11]] });
 const B_COVER = W(B_SPRAWL, { at: [14, -21, 46], yaw: 170, pitch: 70, spine: 18, head: -34, hR: WAIST2, hL: ELBOW2, fpL: -20, wfyL: 191, legL: [[-12, -48, 34], [20, -52, 14]], fpR: -75, wfyR: 154, legR: [[18, -16, 7], [54, -23, 11]] });
 
-export default move({
+export default liftToes(move({
   id: 'Peterson', name: 'Peterson roll', side: 'R', from: 'TOP (A bottom)', to: 'PETERSON_HOLD', failTo: 'TOP (A bottom)', actor: 'A',
   share: { frame: 23, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   calm: { keep: [66] },   // A's key on frame 66 stays: B's left hand takes A's shoulder there (the last frame is PETERSON_ENTRY of br_holdfall2)
   setup: [
     [0, BOT_A, RIDE_B],
-    [5, A_TRAP, null, { ease: 'out' }],
+    // on frame 6, not 5, so that the hand has time for its way (the mark 'Grip' stays on 5), and leaving the mat more
+    // slowly than 'out' does: the straight arm unlocks at the elbow first
+    [6, A_TRAP0, null, { ease: [0.5, 0, 0.58, 1] }],
     [11, A_POST, null],
     [13, null, B_FOLLOW],
     [17, A_DROP, null],
@@ -98,4 +106,4 @@ export default move({
     [66, BOT_A, RIDE_B, { ease: 'out' }],
   ],
   marks: { setup: [[5, 'Grip', 'event']], success: [[26, 'Lift'], [34, 'Exposure'], [43, 'Control']], defense: [[25, 'Break'], [31, 'Sprawl'], [48, 'Base']] },
-});
+}));

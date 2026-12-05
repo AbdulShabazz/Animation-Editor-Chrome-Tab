@@ -17,6 +17,7 @@ const ENDRUN = p => ({ ...p, ...(p.hL && p.hL.on === 'neck_01' && String(p.hL.of
 import { state, PA, PB } from '../../tools/poses_base.mjs';
 import { mat, kn, knees, carry, dumpKeys, fmA, fsA, fsB, FS_A, FS_B, FS_HOLD, FS_STUFF, FS_FEET, FS_ARM, FS_LEG, FM_ARM } from './poses.mjs';
 import { UNDER_REACH, nearGrip } from '../legs/poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [FB2, FA2] = state('FRONTHEAD', true);            // A on hands and knees, B over him with the front headlock
 const toes = { fpL: -45, fpR: -45 };
@@ -66,7 +67,7 @@ const b50 = nearGrip(mat({ ...FA2, base: [65, 2], yaw: 182, pel: [0, 0, 59], pit
 const a58 = mat({ ...FB2, base: [-42, -1], yaw: 3, ...UNDER_REACH }, { fL: [-85, 16, 11], fR: [-85, -14, 11] });
 const b58 = nearGrip(mat({ ...FA2, base: [66, 0], pel: [0, 0, 60], pitch: 64 }, bFeet));
 
-export default move({
+export default liftToes(move({
   id: 'FiremansScrapDrive', name: "Fireman's scrap drive", side: 'R', from: 'FIREMANS_SCRAP', to: 'NEARFALL', failTo: 'FRONTHEAD (A bottom)', actor: 'A',
   share: { frame: 27, mode: 'avg' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
@@ -96,4 +97,4 @@ export default move({
     [66, FB2, FA2, { ease: 'out' }],
   ],
   marks: { setup: [[15, 'Drive']], success: [[30, 'Lift'], [48, 'Exposure'], [52, 'Impact']], defense: [[28, 'Sprawl'], [35, 'Break'], [58, 'Stalemate']] },
-});
+}));

@@ -11,6 +11,7 @@
 import { move } from '../../tools/dsl.mjs';
 import Base, { A_PEEL, B_HANG } from './EscapePeterson.mjs';
 import { W, O, onAt, bodyPt, TOP_A, TOP_B, state } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [OA, OB] = state('TOP');
 const A_WAIST = O('spine_01', [8, -13, -9], { name: 'Right arm around the waist' }), A_ELBOW = O('upperarm_l', [4, 2, -13], { name: 'Left hand on the elbow' });
@@ -33,7 +34,7 @@ const B_BROKEN = W(B_TUCK, { at: [28, -6, 45], pitch: 94, spine: 6, head: -24, w
 const A_COVER = W(TOP_A, { at: [-2, 19, 50], yaw: -8, pitch: 54, head: -30, hR: A_WAIST, whL: [62, 24, 46], legR: [[-8, 8, 8], [-42, 20, 11]] });
 const B_BASE = W(TOP_B, { at: [25, -2, 45], pitch: 90, head: -20 });
 
-export default move({
+export default liftToes(move({
   id: 'NearPinEscapePeterson', name: 'Near-pin escape from the Peterson hold', side: 'R', from: 'PETERSON_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
   share: { frame: 22, mode: 'hold' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: Base.setup,
@@ -54,4 +55,4 @@ export default move({
   ],
   defense: Base.success,
   marks: { setup: Base.marks.setup, success: [[23, 'Slip'], [29, 'Turn in'], [38, 'Control']], defense: Base.marks.success },
-});
+}), { keep: [Base] });

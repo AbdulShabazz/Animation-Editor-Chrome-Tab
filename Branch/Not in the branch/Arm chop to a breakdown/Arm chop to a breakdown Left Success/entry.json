@@ -252,7 +252,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvylf2ph",
+     "id": "ntfmx9nxamx2zn",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -262,15 +262,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 22,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvyll2pk",
+     "id": "ntfmx9nxan32zq",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -280,19 +283,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 22,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "ArmChopBreakdown"
+      "technique": "ArmChopBreakdown",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmChopBreakdown"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvyln2pl",
+     "id": "ntfmx9nxan52zr",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.15,
@@ -302,19 +312,26 @@
      "sourceFrame": 9,
      "sourceDurationFrames": 13,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "ArmChopBreakdown"
+      "technique": "ArmChopBreakdown",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmChopBreakdown"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvyli2pi",
+     "id": "ntfmx9nxamz2zo",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.366667,
@@ -324,15 +341,18 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 58,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvylj2pj",
+     "id": "ntfmx9nxan12zp",
      "name": "Branch",
      "type": "notify",
      "time": 0.366667,
@@ -342,16 +362,19 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "ArmChopBreakdown",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvylp2pm",
+     "id": "ntfmx9nxan72zs",
      "name": "Chop",
      "type": "notify",
      "time": 0.5,
@@ -361,15 +384,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Chop"
+      "label": "Chop",
+      "properties": {
+       "Label": "Chop"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvyls2pn",
+     "id": "ntfmx9nxan92zt",
      "name": "ChestDown",
      "type": "notify",
      "time": 0.666667,
@@ -379,15 +405,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Chest down"
+      "label": "Chest down",
+      "properties": {
+       "Label": "Chest down"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvylv2po",
+     "id": "ntfmx9nxane2zu",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.233333,
@@ -397,7 +426,7 @@
      "sourceFrame": 74,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Arm chop to a breakdown Left Success",
@@ -406,7 +435,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "BROKEN",
-      "technique": "ArmChopBreakdown"
+      "technique": "ArmChopBreakdown",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Arm chop to a breakdown Left Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "BROKEN",
+       "Technique": "ArmChopBreakdown",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -431,11 +471,19 @@
     }
    },
    "validation": {
-    "intersect": 10,
-    "mat": 9
+    "intersect": 7,
+    "mat": 10
    },
    "retimed": false,
-   "sourceSeconds": 1.3333
+   "sourceSeconds": 1.3333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
   },
   "Male": {
    "files": {
@@ -604,7 +652,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xw8k72lq",
+     "id": "ntfmx9nxkiw2r5",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -614,15 +662,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 22,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw8ke2lt",
+     "id": "ntfmx9nxkj22r8",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -632,19 +683,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 22,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "ArmChopBreakdown"
+      "technique": "ArmChopBreakdown",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmChopBreakdown"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw8kh2lu",
+     "id": "ntfmx9nxkj42r9",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.15,
@@ -654,19 +712,26 @@
      "sourceFrame": 9,
      "sourceDurationFrames": 13,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "ArmChopBreakdown"
+      "technique": "ArmChopBreakdown",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "ArmChopBreakdown"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xw8k92lr",
+     "id": "ntfmx9nxkiy2r6",
      "name": "Phase_FollowThrough",
      "type": "state",
      "time": 0.366667,
@@ -676,15 +741,18 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 58,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "FollowThrough"
+      "phase": "FollowThrough",
+      "properties": {
+       "Phase": "FollowThrough"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xw8kc2ls",
+     "id": "ntfmx9nxkj02r7",
      "name": "Branch",
      "type": "notify",
      "time": 0.366667,
@@ -694,16 +762,19 @@
      "sourceFrame": 22,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "ArmChopBreakdown",
-      "label": "Follow-through"
+      "label": "Follow-through",
+      "properties": {
+       "Label": "Follow-through"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xw8kk2lv",
+     "id": "ntfmx9nxkj62ra",
      "name": "Chop",
      "type": "notify",
      "time": 0.5,
@@ -713,15 +784,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Chop"
+      "label": "Chop",
+      "properties": {
+       "Label": "Chop"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw8kn2lw",
+     "id": "ntfmx9nxkj72rb",
      "name": "ChestDown",
      "type": "notify",
      "time": 0.666667,
@@ -731,15 +805,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Chest down"
+      "label": "Chest down",
+      "properties": {
+       "Label": "Chest down"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xw8kp2lx",
+     "id": "ntfmx9nxkj92rc",
      "name": "Outcome_Success",
      "type": "notify",
      "time": 1.233333,
@@ -749,7 +826,7 @@
      "sourceFrame": 74,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "Not in the branch",
       "entry": "Arm chop to a breakdown Left Success",
@@ -758,7 +835,18 @@
       "winnerRole": "performer",
       "next": "",
       "endsOn": "BROKEN",
-      "technique": "ArmChopBreakdown"
+      "technique": "ArmChopBreakdown",
+      "properties": {
+       "Series": "Not in the branch",
+       "Entry": "Arm chop to a breakdown Left Success",
+       "Result": "Success",
+       "Winner": "A",
+       "WinnerRole": "performer",
+       "Next": "",
+       "EndsOn": "BROKEN",
+       "Technique": "ArmChopBreakdown",
+       "NotifyName": "Outcome_Success"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -783,11 +871,19 @@
     }
    },
    "validation": {
-    "intersect": 8,
+    "intersect": 6,
     "mat": 9
    },
    "retimed": false,
-   "sourceSeconds": 1.3333
+   "sourceSeconds": 1.3333,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": true,
+    "conditions": [],
+    "checks": {},
+    "why": ""
+   }
   }
  }
 }

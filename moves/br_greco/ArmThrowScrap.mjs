@@ -8,6 +8,7 @@
 import { single, D, O } from '../../tools/dsl.mjs';
 import Base from '../throws/ArmSpin.mjs';
 import { lay, grip, mat, coverToTop, BASE_A, BASE_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const BOUNDARY = Base.setup[Base.setup.length - 1][0];                             // frame 12
 const WRIST = O('hand_r', [0, 0, 2], { name: 'Left hand on the wrist' });
@@ -42,7 +43,7 @@ const B26 = lay(b26, { fL: [36, 10, -34], fR: [32, -10, -38], hL: [22, 34, 34], 
 const B29 = lay(b29, { fL: [14, 0, -62], fR: [26, -8, -50], hL: [34, 6, 44] }, { hR: [58, -30, 9], kL: [0.3, -1, 0.1], eR: [0.2, -0.5, 0.8] });
 const B33 = lay(b33, {}, { fL: [-34, 18, 11, 0], fR: [-38, -14, 11, 0], hL: [68, 28, 9], hR: [74, -24, 9], kL: [0.9, 0.3, -0.15], kR: [0.9, -0.3, -0.3], eL: [-0.4, 1, 0.1], eR: [-0.4, -1, 0.1] });
 
-export default single({
+export default liftToes(single({
   id: 'ArmThrowScrap', name: 'Arm throw scrap', side: 'R', from: 'TIE', to: 'TOP', actor: 'A',
   branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
@@ -68,4 +69,4 @@ export default single({
     ...coverToTop(46),
   ],
   marks: [[BOUNDARY, 'Scrap', 'branch'], [16, 'Lift', 'event'], [23, 'Mat', 'event'], [26, 'Exposure', 'event'], [38, 'Control', 'event']],
-});
+}), { keep: [Base] });

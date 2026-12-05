@@ -8,6 +8,7 @@
 import { move, D, O } from '../../tools/dsl.mjs';
 import { KA, KB, PA, PB, OA, OB, BRIDGE_A, BASE_A, BASE_B } from '../../tools/poses_base.mjs';
 import { M, mix, step, KA_FL, KA_FR, PA_FL, PA_FR, LEGS } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const BAR = O('lowerarm_l', [0, -2, 3], { name: 'Left arm barring the near elbow' });
 const WRIST = O('hand_r', [0, -2, 3], { name: 'Right hand on the far wrist' });
@@ -32,8 +33,9 @@ const B0 = D(KB, { head: -24, hyaw: 14, hL: [22, 12, 31], eL: OUT_L, hR: [34, -2
 // B stacked: body of the stack by pitch (hips over the shoulders) and twist
 const stack = (base, h, pitch, twist, o) => D(KB, { base, pel: [0, 0, h], pitch, twist, spine: 4, head: 14, ...o });
 
-export default move({
+export default liftToes(move({
   id: 'DoubleButcher', name: 'Double butcher', side: 'R', from: 'BROKEN', to: 'NEARFALL', failTo: 'TOP', actor: 'A',
+  start: { B: false },   // (start, 2026-12-04) B keeps the written start: eased, the heels' 5 cm spread on frames 1-3 counts as a step on the female rig
   share: { frame: 15, mode: 'mid' },   // the shared key after the boundary (tools/dsl.mjs): the least acceleration in a search over frame, value and timing, 2026-12-01
   setup: [
     [0, KA, KB],
@@ -92,4 +94,4 @@ export default move({
     [42, OA, OB, { ease: 'inout', reseat: true }],
   ],
   marks: { success: [[18, 'Wrist across'], [27, 'Stack'], [37, 'Back']], defense: [[18, 'Wrist free'], [29, 'Base']] },
-});
+}));

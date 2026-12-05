@@ -18,6 +18,7 @@ import { move, D, O } from '../../tools/dsl.mjs';
 import { PA, PB } from '../../tools/poses_base.mjs';
 import { PT_A, PT_B } from './poses.mjs';
 import { aAt, aAtP, bAt, rel, fwd, lat, lockAt, jointOf, LH_A, LH_B, LH_FR, LH_FL, KR1L, KR2, KR3, KR4, A_DROP } from '../br_parterre/poses.mjs';
+import { between } from '../_settle.mjs';   // settle keys at the ends of clips (2026-12-04)
 
 // ---- setup: from the hold, A sits his hips under the load; B sinks and shuffles his knees back
 const A_HITCH = aAt({ pitch: 66, spine: 22, head: -14, hyaw: 6, ...lockAt(150, 0.3), fRW: LH_FR, kRW: [-0.5, 0.6, 0.6], fyRW: 120, fLW: LH_FL, kLW: [-0.5, -0.8, 0.5], fyLW: 170 }, [39, -9, 71]);
@@ -133,7 +134,10 @@ export default move({
     [45, KR3, B_ARMS],
     [50, KR2, null],
     [55, KR1L, null],
-    [62, PT_A, PT_B, { ease: 'out' }],
+    // the settle (2026-12-04, the tail only): A is 90 % of the way into PARTERRE 3 frames before the end; his feet still
+    // slid 1.5 to 3 cm per frame on the last frames
+    [59, between(KR1L, PT_A, 0.9), null, { easeA: 'out' }],
+    [62, PT_A, PT_B, { ease: 'out', easeA: 'inout' }],
   ],
   marks: {
     setup: [[10, 'Weight shift']],

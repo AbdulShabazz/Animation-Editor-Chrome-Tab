@@ -12,6 +12,7 @@ import Base from './Turk.mjs';
 import { M } from './poses.mjs';
 import { mat } from '../throws/poses.mjs';
 import { sitRollB, tailKeysBehind, tailMarksBehind } from '../cradles/_late.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [S18, A18, B18] = Base.success[0];                   // the first key of the follow-through, shared by the Fail
 const TRAP = O('lowerarm_r', [0, 2, 4], { name: 'Right hand clamps the arm at the shoulder' });
@@ -32,7 +33,7 @@ const A27 = mat({ base: [-6, 8], yaw: -120, pel: [0, 0, 74], pitch: 100, twist: 
   hL: O('pelvis', [0, 0, 16], { name: 'Left hand pushes off the hip' }), fpL: -20, fpR: -20, kL: [0, 0.6, 0.8], kR: [0, 0.2, 1] },
   { hR: [6, 6, 40], fL: [8, 40, 58, -120], fR: [-6, 30, 62, -120] });
 
-export default move({
+export default liftToes(move({
   ...Base,
   id: 'TurkLate', name: 'Turk, hooked late', failTo: 'TOP (A bottom)',
   defense: [
@@ -46,4 +47,4 @@ export default move({
     ...tailKeysBehind(T0),
   ],
   marks: { success: Base.marks.success, defense: [[18, 'Turk late'], [21, 'Arm trapped'], [23, 'Sit-through'], [25, 'Roll'], ...tailMarksBehind(T0)] },
-});
+}), { keep: [Base] });

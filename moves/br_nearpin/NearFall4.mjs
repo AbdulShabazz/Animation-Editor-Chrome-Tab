@@ -9,6 +9,7 @@ import { PA, PB, M, step, PA_FL, PA_FR, B_HEELS } from './poses.mjs';
 const HIP_PUSH = O('pelvis', [4, -12, -5], { name: 'Right hand pushing the hip' });
 const SQUEEZE = O('neck_01', [7, -9, -3], { name: 'Left arm squeezing the head' });
 const A = (o, mat = {}) => M(PA, o, { fL: PA_FL, fR: PA_FR, ...mat });
+const REST = [0.42, 0, 0.75, 0.75];                                            // from rest, arriving at speed: the motion runs on through the key
 const FL_OUT = [78, 124, 12];                                                   // A's left toe walked out toward B's head, against the roll
 
 export default single({
@@ -17,8 +18,9 @@ export default single({
   count: { criteria: [[0, 30]], down: 'auto' },    // down, measured on the export: the first frame (NEARFALL) and the settle, 15 to 30
   keys: [
     [0, PA, PB],
-    // the head drives back into the mat and the heels come in
-    [2, null, D(PB, { pel: [0, 0, 18], twist: 192, spine: -10, head: -12, hyaw: -8, hR: HIP_PUSH, hL: [42, -48, 18], fL: [-39, -21, 19] }), { ease: 'out' }],
+    // the head drives back into the mat and the heels come in; the hands are on their way (2026-12-04: the near hand reaches
+    // the hip on frame 4, not 2, and the far hand comes down in two even parts)
+    [2, null, D(PB, { pel: [0, 0, 18], twist: 192, spine: -10, head: -12, hyaw: -8, hR: [47, 40, 28], hL: [47, -45, 20], fL: [-39, -21, 19] }), { ease: REST }],
     [2, A({ pel: [1, 0, 31], pitch: 78, head: -25 }), null],
     [4, null, D(PB, { pel: [0, 0, 22], twist: 194, spine: -14, head: -18, hyaw: -12, hR: HIP_PUSH, hL: [34, -52, 9], eL: [-0.2, -1, 0.2], fL: B_HEELS.fL, fR: [-40, 22, 19] })],
     // the bridge over the far shoulder; A goes up with it and walks the left toe out against the roll

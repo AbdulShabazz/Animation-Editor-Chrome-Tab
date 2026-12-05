@@ -236,7 +236,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvg8j16h",
+     "id": "ntfmx9aacue1s4",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -246,15 +246,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvg8o16k",
+     "id": "ntfmx9aacul1s7",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -264,19 +267,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "HighSingle"
+      "technique": "HighSingle",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HighSingle"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvg8q16l",
+     "id": "ntfmx9aacun1s8",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -286,19 +296,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "HighSingle"
+      "technique": "HighSingle",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HighSingle"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvg8k16i",
+     "id": "ntfmx9aacug1s5",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -308,15 +325,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 54,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvg8m16j",
+     "id": "ntfmx9aacuj1s6",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -326,16 +346,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "HighSingle",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvg8r16m",
+     "id": "ntfmx9aacup1s9",
      "name": "Sprawl",
      "type": "notify",
      "time": 0.5,
@@ -345,15 +368,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sprawl"
+      "label": "Sprawl",
+      "properties": {
+       "Label": "Sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvg8u16n",
+     "id": "ntfmx9aacus1sa",
      "name": "HeadDown",
      "type": "notify",
      "time": 0.666667,
@@ -363,15 +389,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Head down"
+      "label": "Head down",
+      "properties": {
+       "Label": "Head down"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvg8w16o",
+     "id": "ntfmx9aacuu1sb",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.2,
@@ -381,7 +410,7 @@
      "sourceFrame": 72,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "High Single Series",
       "entry": "High Single Right Fail",
@@ -390,7 +419,18 @@
       "winnerRole": "opponent",
       "next": "Neutral",
       "endsOn": "NEUTRAL",
-      "technique": "HighSingle"
+      "technique": "HighSingle",
+      "properties": {
+       "Series": "High Single Series",
+       "Entry": "High Single Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Neutral",
+       "EndsOn": "NEUTRAL",
+       "Technique": "HighSingle",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -415,10 +455,24 @@
     }
    },
    "validation": {
-    "mat": 4
+    "mat": 2
    },
    "retimed": false,
-   "sourceSeconds": 1.3
+   "sourceSeconds": 1.3,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noCutBack",
+     "noBackTrip"
+    ],
+    "checks": {
+     "noCutBack": true,
+     "noBackTrip": true
+    },
+    "why": "ends in a hold on the legs: not in Greco-Roman; no single-leg cut back (NCAA App. A 42); no outside back trip to the buttocks side (NCAA 5.6.11)"
+   }
   },
   "Male": {
    "files": {
@@ -571,7 +625,7 @@
    ],
    "notifies": [
     {
-     "id": "ntfmx7xvmgx1am",
+     "id": "ntfmx9aajm41q6",
      "name": "Phase_Setup",
      "type": "state",
      "time": 0,
@@ -581,15 +635,18 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Setup"
+      "phase": "Setup",
+      "properties": {
+       "Phase": "Setup"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvmh21ap",
+     "id": "ntfmx9aajma1q9",
      "name": "BranchWindow_A",
      "type": "state",
      "time": 0,
@@ -599,19 +656,26 @@
      "sourceFrame": 0,
      "sourceDurationFrames": 24,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "A",
       "role": "performer",
       "closes": "Branch",
-      "technique": "HighSingle"
+      "technique": "HighSingle",
+      "properties": {
+       "Wrestler": "A",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HighSingle"
+      }
      },
      "char": "A",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvmh41aq",
+     "id": "ntfmx9aajmc1qa",
      "name": "BranchWindow_B",
      "type": "state",
      "time": 0.166667,
@@ -621,19 +685,26 @@
      "sourceFrame": 10,
      "sourceDurationFrames": 14,
      "track": "Windows",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Window.BP_ANS_Window_C",
      "payload": {
       "window": "branch",
       "wrestler": "B",
       "role": "opponent",
       "closes": "Branch",
-      "technique": "HighSingle"
+      "technique": "HighSingle",
+      "properties": {
+       "Wrestler": "B",
+       "Kind": "branch",
+       "Closes": "Branch",
+       "Next": "",
+       "Technique": "HighSingle"
+      }
      },
      "char": "B",
      "color": "#e06c9f"
     },
     {
-     "id": "ntfmx7xvmgz1an",
+     "id": "ntfmx9aajm61q7",
      "name": "Phase_Defense",
      "type": "state",
      "time": 0.4,
@@ -643,15 +714,18 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 54,
      "track": "Phases",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_ANS_Phase.BP_ANS_Phase_C",
      "payload": {
-      "phase": "Defense"
+      "phase": "Defense",
+      "properties": {
+       "Phase": "Defense"
+      }
      },
      "char": null,
      "color": "#5fb878"
     },
     {
-     "id": "ntfmx7xvmh01ao",
+     "id": "ntfmx9aajm81q8",
      "name": "Branch",
      "type": "notify",
      "time": 0.4,
@@ -661,16 +735,19 @@
      "sourceFrame": 24,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
       "technique": "HighSingle",
-      "label": "Defense"
+      "label": "Defense",
+      "properties": {
+       "Label": "Defense"
+      }
      },
      "char": null,
      "color": "#f59e0b"
     },
     {
-     "id": "ntfmx7xvmh51ar",
+     "id": "ntfmx9aajmd1qb",
      "name": "Sprawl",
      "type": "notify",
      "time": 0.5,
@@ -680,15 +757,18 @@
      "sourceFrame": 30,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Sprawl"
+      "label": "Sprawl",
+      "properties": {
+       "Label": "Sprawl"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvmh71as",
+     "id": "ntfmx9aajmf1qc",
      "name": "HeadDown",
      "type": "notify",
      "time": 0.666667,
@@ -698,15 +778,18 @@
      "sourceFrame": 40,
      "sourceDurationFrames": 0,
      "track": "Events",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Event.BP_AN_Event_C",
      "payload": {
-      "label": "Head down"
+      "label": "Head down",
+      "properties": {
+       "Label": "Head down"
+      }
      },
      "char": null,
      "color": "#4db6e6"
     },
     {
-     "id": "ntfmx7xvmh91at",
+     "id": "ntfmx9aajmh1qd",
      "name": "Outcome_Fail",
      "type": "notify",
      "time": 1.2,
@@ -716,7 +799,7 @@
      "sourceFrame": 72,
      "sourceDurationFrames": 0,
      "track": "Flow",
-     "class": "",
+     "class": "/Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C",
      "payload": {
       "series": "High Single Series",
       "entry": "High Single Right Fail",
@@ -725,7 +808,18 @@
       "winnerRole": "opponent",
       "next": "Neutral",
       "endsOn": "NEUTRAL",
-      "technique": "HighSingle"
+      "technique": "HighSingle",
+      "properties": {
+       "Series": "High Single Series",
+       "Entry": "High Single Right Fail",
+       "Result": "Fail",
+       "Winner": "B",
+       "WinnerRole": "opponent",
+       "Next": "Neutral",
+       "EndsOn": "NEUTRAL",
+       "Technique": "HighSingle",
+       "NotifyName": "Outcome_Fail"
+      }
      },
      "char": null,
      "color": "#f59e0b"
@@ -753,7 +847,21 @@
     "mat": 3
    },
    "retimed": false,
-   "sourceSeconds": 1.3
+   "sourceSeconds": 1.3,
+   "legal": {
+    "folk": true,
+    "free": true,
+    "greco": false,
+    "conditions": [
+     "noCutBack",
+     "noBackTrip"
+    ],
+    "checks": {
+     "noCutBack": true,
+     "noBackTrip": true
+    },
+    "why": "ends in a hold on the legs: not in Greco-Roman; no single-leg cut back (NCAA App. A 42); no outside back trip to the buttocks side (NCAA 5.6.11)"
+   }
   }
  }
 }

@@ -8,6 +8,7 @@
 import { single, D, O } from '../../tools/dsl.mjs';
 import Base from '../throws/HipToss.mjs';
 import { lay, grip, mat, coverToTop, OB, BREAK_A } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const BOUNDARY = Base.setup[Base.setup.length - 1][0];                             // frame 14
 const WRIST = O('hand_r', [0, 0, 2], { name: 'Left hand pins the right arm across the chest' });
@@ -46,7 +47,7 @@ const B33 = lay({ ...b33, fpL: -80, fpR: -80 }, {}, { fL: [-56, 18, 12, 0], fR: 
 const A37 = lay(a37, {}, { fL: OA_FL, kL: [0.9, 0.2, -0.4], fR: OA_FR, kR: [0.9, -0.2, -0.2] });
 const B37 = lay(b37, {}, { fL: [-56, 18, 12, 0], fR: [-54, -12, 12, 0], hL: [72, 30, 9], hR: [78, -24, 9], kL: [0, 1, -0.3], kR: [0, -1, -0.3], eL: [-0.4, 1, 0.1], eR: [-0.4, -1, 0.1] });
 
-export default single({
+export default liftToes(single({
   id: 'HipTossScrap', name: 'Hip toss scrap', side: 'R', from: 'TIE', to: 'TOP', actor: 'A',
   branchOf: Base,   // shares the frames up to the boundary with the move's Success and Fail (tools/dsl.mjs, 2026-12-01)
   keys: [
@@ -72,4 +73,4 @@ export default single({
     ...coverToTop(52),
   ],
   marks: [[BOUNDARY, 'Scrap', 'branch'], [18, 'Lift', 'event'], [26, 'Mat', 'event'], [42, 'Control', 'event']],
-});
+}), { keep: [Base] });

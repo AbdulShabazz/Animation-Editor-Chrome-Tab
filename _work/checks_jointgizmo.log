@@ -20,12 +20,12 @@ PASS B right shoulder: the hand_r orbits the upperarm_r: it is the start positio
 PASS B right shoulder: the bone lengths stay exact and the hand_r is on its target  28.5 / 28.5, 26 / 26
 PASS B right shoulder: one undo step "Joint"  {"index":1,"length":2,"reason":"joint","label":"Joint"}
 # rotate the hip in IK
-PASS A right hip: a real drag of a ring turns the whole limb (kind orbit; target and swivel written)   kind orbit, turn 48.17°, writes foot_r.pos, foot_r.swivel, foot_r.yaw
+PASS A right hip: a real drag of a ring turns the whole limb (kind orbit; target and swivel written)   kind orbit, turn 48.17°, writes foot_r.pos, foot_r.swivel, foot_r.yaw, fk.foot_r.rot
 PASS A right hip: the foot_r orbits the thigh_r: it is the start position turned about the joint (within 0.05 cm), the calf_r too, the thigh_r does not move  foot_r 0 cm, calf_r 0 cm, moved 52.16 cm
 PASS A right hip: the bone lengths stay exact and the foot_r is on its target  43 / 43, 42.03 / 42.03
 PASS A right hip: one undo step "Joint"  {"index":1,"length":2,"reason":"joint","label":"Joint"}
-PASS A right hip: the foot target, the knee swivel and the foot yaw are written (the foot turns with the leg)  foot_r.pos, foot_r.swivel, foot_r.yaw
-PASS B left hip: a real drag of a ring turns the whole limb (kind orbit; target and swivel written)   kind orbit, turn 48.21°, writes foot_l.pos, foot_l.swivel, foot_l.yaw
+PASS A right hip: the foot target, the knee swivel, the foot yaw and the FK rotation of the foot are written (the foot turns with the leg about all three axes)  foot_r.pos, foot_r.swivel, foot_r.yaw, fk.foot_r.rot
+PASS B left hip: a real drag of a ring turns the whole limb (kind orbit; target and swivel written)   kind orbit, turn 48.21°, writes foot_l.pos, foot_l.swivel, foot_l.yaw, fk.foot_l.rot
 PASS B left hip: the foot_l orbits the thigh_l: it is the start position turned about the joint (within 0.05 cm), the calf_l too, the thigh_l does not move  foot_l 0 cm, calf_l 0 cm, moved 56.58 cm
 PASS B left hip: the bone lengths stay exact and the foot_l is on its target  43 / 43, 42.03 / 42.03
 PASS B left hip: one undo step "Joint"  {"index":1,"length":2,"reason":"joint","label":"Joint"}
@@ -33,7 +33,7 @@ PASS B left hip: one undo step "Joint"  {"index":1,"length":2,"reason":"joint","
 PASS A right elbow: a ring drag bends the joint: the hand_r turns about the lowerarm_r, which stays (as do the upperarm_r and the upper bone)  turn 40.23°, hand_r off by 0 cm, lowerarm_r moved 0 cm, hand_r moved 0 cm
 PASS B right knee: a ring drag bends the joint: the foot_r turns about the calf_r, which stays (as do the thigh_r and the upper bone)  turn 39.5°, foot_r off by 0 cm, calf_r moved 0 cm, foot_r moved 28.4 cm
 # move the elbow with a pinned hand
-PASS the rule says: the elbow swivels about the shoulder–wrist line, only the swivel is written  {"kind":"swivel","writes":["hand_l.swivel"],"note":"Left Hand is held by “Left hand pin”: the left elbow swivels about the shoulder–wrist line","refused":null}
+PASS the rule says: the elbow swivels about the shoulder–wrist line, only the swivel is written  {"kind":"swivel","writes":["hand_l.swivel"],"note":"Left Hand is held by “Left hand pin”: the left elbow swivels about the shoulder–wrist line","refused":null,"optional":[],"brief":"Left Hand is held by “Left hand pin”: the left elbow swivels about the shoulder–wrist line"}
 PASS a real drag of an arrow moves the elbow (more than 1 cm); the pinned hand stays within 0.5 cm; only hand_l.swivel changed  elbow moved 4.57 cm, hand 0 cm
 PASS the shoulder stays and the lengths are exact
 PASS a turn of the elbow while the hand is held is refused with a message; nothing changes and no undo step is added  Left Hand is held by “Left hand pin” on this frame, so the left elbow cannot bend without letting go. Rotate the shoulder instead (it swivels the left elbow) or release the contact. | Left Hand is held by “Left hand pin” on this frame, so the left elbow cannot bend without letting go. Rotate the shoulder instead (it swivels the left elbow) or release the contact.
@@ -86,14 +86,61 @@ PASS W on the Chest still shows the rotate gizmo (the Chest cannot move), as bef
 PASS upperarm_r: one drag is one undo step; undo restores the project and the pose exactly, redo the result
 PASS calf_l: one drag is one undo step; undo restores the project and the pose exactly, redo the result
 PASS spine_02: one drag is one undo step; undo restores the project and the pose exactly, redo the result
+PASS thigh_r: one drag is one undo step; undo restores the project and the pose exactly, redo the result
+PASS foot_l: one drag is one undo step; undo restores the project and the pose exactly, redo the result
 # stock controls as before
 PASS Left Hand: a real drag of the Y arrow moves the hand target up by the drag (hand_l.pos keyed, only Y changed), one step "Value"  [0,6.03,0] [0,6.03,0] value hand_l.pos
 PASS Pelvis: a drag of the Z arrow moves pelvis.pos along that axis by the move of the pelvis, as before  [0,0,7.85] [0,0,7.85]
 PASS Head: a ring drag keys head.rot as before (the editor's own drag, no FK channel)  [[0,[-0.44,0,0]]]
-PASS Right Foot (IK): a ring drag keys the foot yaw and roll as before  foot_r.roll, foot_r.yaw, hand_l.pos, head.rot, pelvis.pos
+PASS Right Foot (IK): a ring drag keys the foot yaw and the heel lift as before; what they cannot hold of the turn is in fk.foot_r.rot, and no other FK channel is written  fk.foot_r.rot, foot_r.roll, foot_r.yaw, hand_l.pos, head.rot, pelvis.pos; the foot bone is off the drag by 0.0000°
 PASS Root with both modes on: arrows on every axis and the ring about Y only  {"combined":true,"x":false,"y":true,"z":false}
 # Auto Key rules
 PASS Auto Key off and a channel of the drag animated without a key on the frame: the drag is refused with a message and nothing changes  Elbow Swivel is animated but has no key on this frame. Turn on Auto Key or key the control (K) first.
 PASS Auto Key off and no keys: the rest value of fk.spine_01.rot changes (no key)  {"keys":null,"base":[10.000000000000004,0,0]}
+# rotate the foot about its three axes
+PASS A left foot, X ring: a real drag turns the foot bone by the turn the pointer asks for (within 0.01°), about the axis of that ring; kind "foot", one undo step "Joint"  turn 36.05°, off by 0.0000°, writes foot_l.yaw, foot_l.roll
+PASS A left foot, Y ring: a real drag turns the foot bone by the turn the pointer asks for (within 0.01°), about the axis of that ring; kind "foot", one undo step "Joint"  turn 37.44°, off by 0.0000°, writes foot_l.yaw, foot_l.roll
+PASS A left foot, Z ring: a real drag turns the foot bone by the turn the pointer asks for (within 0.01°), about the axis of that ring; kind "foot", one undo step "Joint"  turn 36.3°, off by 0.0000°, writes foot_l.yaw, foot_l.roll, fk.foot_l.rot
+PASS B right foot, X ring: a real drag turns the foot bone by the turn the pointer asks for (within 0.01°), about the axis of that ring; kind "foot", one undo step "Joint"  turn 36.55°, off by 0.0000°, writes foot_r.yaw, foot_r.roll
+PASS B right foot, Y ring: a real drag turns the foot bone by the turn the pointer asks for (within 0.01°), about the axis of that ring; kind "foot", one undo step "Joint"  turn 38.3°, off by 0.0000°, writes foot_r.yaw, foot_r.roll, fk.foot_r.rot
+PASS B right foot, Z ring: a real drag turns the foot bone by the turn the pointer asks for (within 0.01°), about the axis of that ring; kind "foot", one undo step "Joint"  turn 36.98°, off by 0.0000°, writes foot_r.yaw, foot_r.roll, fk.foot_r.rot
+PASS a turn of a flat foot about the vertical is the Foot Yaw alone (10° to 35°): the heel lift keeps its value, no FK channel is written and the ankle stays  yaw 35, heel lift 0, off by 0.0000°, channels foot_l.roll, foot_l.yaw
+PASS a pitch is the Heel Lift (0° to 20°), which turns about the ball: the ball of the foot stays (within 0.01 cm) and the ankle rises; the yaw keeps its value, no FK channel  heel lift 20, ball moved 0 cm, ankle up 4.4 cm, off by 0.0000°
+PASS a roll about the length of the foot, the third axis, is fk.foot_l.rot alone (a turn of 20°): yaw and heel lift keep their values; the foot turns about the ankle, which stays, and carries the toes  fk.foot_l.rot [0,0,20] (20°), ankle moved 0 cm, toes off 0 cm, off by 0.0000°
+PASS the inspector follows: FOOT shows Foot Yaw 35° and Heel Lift 20°, FK BONES shows foot_l with the rotation the drag wrote, and JOINT says what Rotate writes  yaw 35°, heel lift 20°, FK BONES foot_l [0,0,20], sections FOOT / FK BONES / JOINT
+PASS another bone can be chosen in FK BONES while the Foot stays selected; selecting the Foot again shows its bone again  spine_02 then foot_l
+PASS a pitch beyond the range of the heel lift (toes up by 50°): the heel lift stops at its limit of -30° and fk.foot_l.rot holds the other 20°; the foot bone turns by the 50° asked  heel lift -30, fk.foot_l.rot [-20,0,0] (20°), off by 0.0000°
+PASS with IK ↔ FK of the leg at 50 % a turn of the foot is still the rule "foot", and the foot bone turns by the turn asked (within 0.01°)  off by 0.0000°, writes foot_l.yaw, foot_l.roll, fk.foot_l.rot
+PASS api.joints.rule: a Foot in IK rotates by the rule "foot" (foot_l.yaw, foot_l.roll, fk.foot_l.rot; the first two optional) and moves as before (stock)  {"kind":"foot","writes":["foot_l.yaw","foot_l.roll","fk.foot_l.rot"],"note":"turns the foot about all three axes: the turn about the vertical is the Foot Yaw, the pitch the Heel Lift (about the ball), the rest the FK rotation of foot_l","refused":null,"optional":["foot_l.yaw","foot_l.roll"],"brief":"three axes: yaw, heel lift and FK rotation"}
+# the hip and the knee carry the foot
+PASS A right hip, a real ring drag: the foot is carried by the shin (it keeps its rotation to the shin within 0.02°) and turns by the drag with the whole leg (within 0.02°); the ankle and the toes are their start places turned about the hip (within 0.05 cm)  turn 48.17°, foot to shin 0.0000°, foot off the drag 0.0000°, ankle 0 cm, toes 0 cm
+PASS A right hip: the yaw takes the part of the turn about the vertical and fk.foot_r.rot the pitch and the roll (foot_r.pos, foot_r.swivel, foot_r.yaw, fk.foot_r.rot written)  foot_r.pos, foot_r.swivel, foot_r.yaw, fk.foot_r.rot; yaw -25.16 (twist about the vertical -11.16°), fk [46.78,2.48,4.2]
+PASS a hip turn about the vertical is held by the foot yaw alone (10° to 40°): no FK channel is written, and the foot keeps its rotation to the shin (within 0.02°)  foot_l.pos, foot_l.swivel, foot_l.yaw; foot to shin 0.0000°
+PASS a hip turn of 40° about the side axis (the leg lifted forward): the foot pitches with the shin (within 0.02°), the ankle is on its place (within 0.05 cm); the yaw keeps its value and fk.foot_r.rot holds the 40°  foot to shin 0.0000°, ankle 0 cm, yaw -14, fk [-38.79,-1.57,10.4] (40°)
+PASS B left knee, a real ring drag (a bend): the foot is carried by the shin (it keeps its rotation to the shin within 0.02°); the ankle is its start place turned about the knee (within 0.05 cm) and the knee stays; fk.foot_l.rot is written  turn 46.83°, foot to shin 0.0000°, ankle 0 cm, writes foot_l.pos, foot_l.swivel, foot_l.yaw, fk.foot_l.rot
+PASS a knee bend of 60° about its hinge: the shin and the foot turn by the bend (each within 0.02°), so the foot keeps its rotation to the shin; the ankle and the toes are their start places turned about the knee (within 0.05 cm)  foot to shin 0.0000°, shin off the bend 0.0000°, ankle 0 cm, toes 0 cm
+PASS with IK ↔ FK of the leg at 50 % the shin follows a hip turn only in part (it is off the drag by more than 1°), and the foot still keeps its rotation to the shin (within 0.02°)  foot to shin 0.0000°, shin off the drag 15.35°
+PASS the knee moved with the arrows (the leg turns about the hip): the foot is carried by the shin as well (within 0.02°)  foot to shin 0.0000°, writes foot_l.pos, foot_l.swivel, foot_l.yaw, fk.foot_l.rot
+# a pinned foot
+PASS the rule of a pinned foot: the pin keeps its place and its yaw, so a rotation writes fk.foot_l.rot alone (not the yaw, not the heel lift)  {"kind":"foot","writes":["fk.foot_l.rot"],"note":"Left Foot is held by “Left foot pin”, which keeps its place and its yaw: the foot turns about the ankle by the FK rotation of foot_l (the Heel Lift of the inspector still raises the heel about the ball)","refused":null,"optional":[],"brief":"held by “Left foot pin”: turns about the ankle (FK rotation)"}
+PASS pinned foot, X ring: a real drag turns the foot bone by the drag (within 0.01°) about the ankle, which stays on its pin (within 0.01 cm); only fk.foot_l.rot is written  turn 36.05°, off by 0.0000°, ankle moved 0 cm, channels fk.foot_l.rot
+PASS pinned foot, Y ring: a real drag turns the foot bone by the drag (within 0.01°) about the ankle, which stays on its pin (within 0.01 cm); only fk.foot_l.rot is written  turn 35.93°, off by 0.0000°, ankle moved 0 cm, channels fk.foot_l.rot
+PASS pinned foot, Z ring: a real drag turns the foot bone by the drag (within 0.01°) about the ankle, which stays on its pin (within 0.01 cm); only fk.foot_l.rot is written  turn 36.59°, off by 0.0000°, ankle moved 0 cm, channels fk.foot_l.rot
+PASS after the end of the pin the foot is free again: the rule writes yaw, heel lift and fk.foot_l.rot  ["foot_l.yaw","foot_l.roll","fk.foot_l.rot"]
+PASS a ring drag of the hip while the foot is pinned only swivels the knee (kind twist, foot_l.swivel alone), as before: the foot stays on its pin (ankle within 0.5 cm) and does not turn (within 0.05°)  kind twist, writes foot_l.swivel, ankle 0 cm, foot turned 0.0000°, knee moved 12.07 cm
+PASS a turn of the knee while the foot is pinned is refused with a message, as before; nothing changes and no undo step is added  Left Foot is held by “Left foot pin” on this frame, so the left knee cannot bend without letting go. Rotate the hip instead (it swivels the left knee) or release the contact. | Left Foot is held by “Left foot pin” on this frame, so the left knee cannot bend without letting go. Rotate the hip instead (it swivels the left knee) or release the contact.
+# Auto Key rules of the foot
+PASS Auto Key on: a turn of the foot keys foot_l.yaw, foot_l.roll and fk.foot_l.rot on the frame (12); the rest values stay  {"yaw":{"keys":[[12,25.69846831090649]],"base":10},"roll":{"keys":[[12,1.2401391620541062]],"base":0},"fk":{"keys":[[12,[-3.241552441885888e-14,2.9025070194670375e-14,25.787526229182564]]]}}
+PASS Auto Key off and no keys: the rest values of foot_l.yaw, foot_l.roll and fk.foot_l.rot change (no keys)  {"yaw":{"keys":null,"base":25.69846831090649},"roll":{"keys":null,"base":1.2401391620541062},"fk":{"keys":null,"base":[-3.241552441885888e-14,2.9025070194670375e-14,25.787526229182564]}}
+PASS Auto Key off and fk.foot_l.rot animated without a key on the frame: a turn of the foot is refused with a message that names the channel; nothing changes  FK foot_l is animated but has no key on this frame. Turn on Auto Key or key the control (K) first.
+PASS the hip in the same state is not refused: the leg turns (target, swivel, yaw) and fk.foot_l.rot is left as it is  foot_l.pos, foot_l.swivel, foot_l.yaw 
+PASS Auto Key off and foot_r.yaw animated without a key on the frame: the drag is not refused; the yaw is left as it is and fk.foot_r.rot (its rest value) takes the turn, so the foot bone still turns by the drag (within 0.01°)  writes foot_r.roll, fk.foot_r.rot, fk.foot_r.rot {"keys":null,"base":[0.7027280365051286,19.546473877822525,-4.078050881257227]}, off by 0.0000°
+# K and the foot
+PASS K with a Foot selected whose FK rotation holds no data keys the control as before (target, yaw, heel lift, knee swivel) and no FK channel, in one step "Key"  {"index":1,"length":2,"reason":"key","label":"Key"} foot_r.pos, foot_r.roll, foot_r.swivel, foot_r.yaw
+PASS K with a Foot selected whose FK rotation holds data keys the control and fk.foot_l.rot (the value of the frame), in one step "Key"  {"index":2,"length":3,"reason":"key","label":"Key"} fk.foot_l.rot, foot_l.pos, foot_l.roll, foot_l.swivel, foot_l.yaw
+PASS K with the Knee of that leg selected keys the Foot control and fk.foot_l.rot as well (a turn of the knee writes it), in one step "Key"  {"index":3,"length":4,"reason":"key","label":"Key"} fk.foot_l.rot, foot_l.pos, foot_l.roll, foot_l.swivel, foot_l.yaw
+# a clip without foot FK data
+PASS the preset has no FK data; after gizmo turns of three feet and a hip, which write fk.foot_<s>.rot and change the export, the same project loaded again exports the same FBX text as before and shows the same pose on frames 0, 37, 120 and 239, bit for bit  93fc54a0 (1844936 characters) / with the turns 3b5512f8 / again 93fc54a0; A foot_r: foot, A foot_l: foot, B foot_l: foot, B thigh_r: twist
+PASS fk.foot_<s>.rot at [0, 0, 0] (a rest value, or keys) changes nothing: the pose on those frames is the same bit for bit
 PASS no errors in the console
 all checks passed

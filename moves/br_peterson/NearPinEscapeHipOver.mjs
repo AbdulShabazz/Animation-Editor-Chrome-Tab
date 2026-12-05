@@ -11,6 +11,7 @@
 import { move } from '../../tools/dsl.mjs';
 import Base, { A_TOP, B_UP } from './EscapeHipOver.mjs';
 import { W, O, onAt, joints, TOP_A, TOP_B, state } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const [OA, OB] = state('TOP');
 const A_WAIST = O('spine_01', [8, -13, -9], { name: 'Right arm around the waist' }), A_ELBOW = O('upperarm_l', [4, 2, -13], { name: 'Left hand on the elbow' });
@@ -36,7 +37,7 @@ const B_TURNED = W(B_PLANT, { at: [14, -10, 45], yaw: 14, pitch: 88, spine: 2, h
 const A_COVER = W(TOP_A, { at: [-3, 19, 50], yaw: -8, pitch: 54, head: -30, hR: A_WAIST, whL: [62, 24, 46], legR: [[-8, 8, 8], [-42, 20, 11]] });
 const B_SQUARE = W(B_TURNED, { at: [21, -2, 45], yaw: 4, pitch: 86, spine: 0, head: -28, whL: [82, 22, 8], whR: [84, -20, 8], wfyL: 12, wfyR: -12, legL: [[21, 17, 7], [-15, 15, 11]], legR: [[21, -19, 7], [-15, -17, 11]] });
 
-export default move({
+export default liftToes(move({
   id: 'NearPinEscapeHipOver', name: 'Near-pin escape from the hip over hold', side: 'R', from: 'HIPOVER_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
   setup: Base.setup,
   success: [
@@ -55,4 +56,4 @@ export default move({
   ],
   defense: Base.success,
   marks: { setup: Base.marks.setup, success: [[23, 'Slip'], [29, 'Turn in'], [37, 'Control']], defense: Base.marks.success },
-});
+}), { keep: [Base] });

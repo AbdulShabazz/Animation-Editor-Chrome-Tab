@@ -8,6 +8,7 @@ import { single, D } from '../../tools/dsl.mjs';
 import { LACE_A, LACE_B } from '../parterre/poses.mjs';
 import AnkleLace from '../parterre/AnkleLace.mjs';
 import { TE_A, TE_B } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 // the lace turn of AnkleLace (setup and follow-through), stretched from 41 to 54 frames
 const at = { 0: 0, 5: 6, 12: 16, 16: 22, 17: 23, 21: 29, 22: 30, 27: 37, 28: 38, 33: 45, 41: 54 };
@@ -23,7 +24,7 @@ const b68 = D(LACE_B, { base: [50, -3], pel: [0, 0, 20], pitch: 84, twist: 72, s
 // he pushes up off the right hand
 const b75 = D(TE_B, { pel: [0, 0, 20], pitch: 22, roll: 22, spine: 30, head: -4, hyaw: 30, hL: [30, 6, 26] });
 
-export default single({
+export default liftToes(single({
   id: 'TechFallLace', name: 'Tech fall from the leg lace', from: 'LACE', to: 'TECH_END_LACE',
   keys: [
     ...turn,
@@ -35,4 +36,4 @@ export default single({
     [82, TE_A, TE_B],
   ],
   marks: [[16, 'Turn', 'event'], [30, 'Exposure', 'event'], [56, 'Whistle', 'event'], [59, 'Break', 'event']],
-});
+}), { keep: [AnkleLace] });

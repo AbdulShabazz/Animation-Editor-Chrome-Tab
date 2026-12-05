@@ -9,6 +9,7 @@
 // two-key settles; A's second buck and B's extra keys in the Fail).
 import { move, D, O } from '../../tools/dsl.mjs';
 import { NF_A, NF_B, DOWN_A, RIDE_B, M, step, LEGS, legsMirror, ride, KNEES, B_FL0, B_FR0, B_FL1, B_FR1, B_FL2, B_FR2, NECK, HIP, WAIST, NEAR_ARM } from './poses.mjs';
+import { liftToes } from '../_toes.mjs';   // toes-down feet off the mat (L10, 2026-12-04)
 
 const POST = O('thigh_l', [0, 10, -4], { name: 'Right hand posted on the hip' });
 const HOOK = O('upperarm_l', [-4, 4, 6], { name: 'Left arm hooking the far arm' }), E_HOOK = [-0.4, -0.2, 1];   // elbow high, clear of A's face
@@ -32,7 +33,7 @@ const A_POST = M(NF_A, { base: [0, 6], yaw: 185, pel: [0, 0, 18], pitch: 86, twi
   kL: [-0.2, -0.7, 0.7], kR: [-0.2, 0.2, 1] }, { fL: A_FL, fR: A_FR });
 const B_OFF = M(NF_B, { base: [-36, -66], pel: [0, 0, 31], pitch: 77, head: -22 }, OFF);
 
-export default move({
+export default liftToes(move({
   id: 'TurnOut', name: 'Turn out', side: 'R', from: 'NEARFALL (A bottom)', to: 'TOP (A bottom)', failTo: 'NEARFALL (A bottom)', actor: 'A',
   // A is the wrestler on the back. Success: criteria until A turns past 45 degrees over the far shoulder; Fail: the
   // shoulders are pulled back, inside the criteria to the end
@@ -94,4 +95,4 @@ export default move({
     [70, NF_A, NF_B, { ease: 'out' }],
   ],
   marks: { setup: [[7, 'Grip', 'event']], success: [[28, 'Break'], [39, 'Mat'], [55, 'Base']], defense: [[23, 'Follow'], [28, 'Hook'], [43, 'Exposure']] },
-});
+}));
