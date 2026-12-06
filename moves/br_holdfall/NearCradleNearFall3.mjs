@@ -1,6 +1,6 @@
 // Near Cradle Near Fall 3 Points (no side): the second rung of the near-cradle ladder, 1.0 s from CRADLE_PIN back to it. B
-// frames the right forearm across A's neck, turns in and shrimps the hips away from A; A follows the hips on planted feet
-// and hooks the knee deeper. The last 0.5 s B settles flat on both shoulders.
+// frames on A's head and shoulder, turns in, bridges into the frame, short ('Bridge', 2026-12-05), and shrimps the hips away
+// from A as the arch comes down; A rides the bridge, follows the hips on planted feet and hooks the knee deeper. The last 0.5 s B settles flat on both shoulders.
 // Windows and count states: frames of this file (30 per second; tools/BRANCH_AUTHORING.md); the keys are in _cradle.mjs.
 // Calmed 2026-12-03 (A's left toe walked in and back and B's breathing key are taken out; see thin() in poses.mjs).
 import { single } from '../../tools/dsl.mjs';
@@ -19,5 +19,6 @@ export default single({
   id: 'NearCradleNearFall3', name: 'Near Cradle Near Fall 3 Points', from: 'CRADLE_PIN', to: 'CRADLE_PIN',
   window: { A: [0, 15], B: [0, 15] },
   count: { criteria: [[0, 30]], down: 'auto' },
+  calm: { keep: r.keep },   // the beats of the bridge and the shrimp (see _cradle.mjs)
   keys, marks,
 });

@@ -2307,7 +2307,7 @@ the section after it).
 | `Branch/<Series>/<Move>/` | One entry of the tree. Names follow the PNG; `/` becomes `-` and the apostrophe is dropped. Series that the PNG nests (the four Fireman's series, the four Head Chancery series) are folders inside their series, and outcomes that the PNG nests under a move are folders inside that move. |
 | `…/<Move>/Male/`, `…/Female/` | `<clip>_A.fbx` (the wrestler who performs the technique), `<clip>_B.fbx` (the opponent), `<clip>.notifies.json` (the notifies sidecar) and `<clip>.motion.json` (the editable project). |
 | `…/<Move>/sheet.png`, `entry.json` | Eight frames of the male clip, and the record of the entry: source file, side, start and end position, timing, notifies, validation counts per sex. |
-| `Branch/Match Flow/` | The clips around the wrestling: Warmup, the walk to the starting line (the Top / Down starts with the 1 s set and the whistle), Neutral, Out of Bounds, Clock Expires, Stalemate, the two looping ties (Tie Loop Top-Down, Tie Loop Neutral), Pinfall, Tech Fall, and the result. |
+| `Branch/Match Flow/` | The clips around the wrestling: Warmup, the walk to the starting line (the Top / Down starts with the 1 s set and the whistle), Neutral, Out of Bounds, Clock Expires, Stalemate, the two looping ties (Tie Loop Top-Down, Tie Loop Neutral), Pinfall, Tech Fall, and the result. In the game (2026-12-05) the match intro plays Warmup (or its mirror image) for both wrestlers, then To_The_Starting_Line (`T_StartNeutral`) from its first frame, which is the Warmup's last (STAND_OUT); the whistle of the first period falls at its end, where the stance loop blends in. The clips are used as exported. |
 | `Branch/Not in the branch/` | Clips of the set that the PNG does not name: whole techniques, and the other side of a sided technique that the PNG lists without a side. |
 | `Branch/Mirror images/` | The mirror image of every technique that has no side. |
 | `Branch/Game originals/` | The clips that were in the game (`Techniques`, `Position idles`, `Locomotion`), imported from the Unreal export and baked at 60 fps; `original 30 fps/` in each sex folder holds the files as Unreal exported them. The nine locomotion clips have one wrestler. `Position idles/<POS> (mirror image)/` holds the mirror image of each of the eight idles (`S_<POS>_Mirror_A.fbx`, `_B.fbx`, `.motion.json`, `.notifies.json`), on which the Left and mirror-image clips start and end; they are made from the idles with the editor's whole-clip mirror (`node tools/branch.mjs mirror-idles`) and have no Unreal original. |
@@ -2559,16 +2559,43 @@ Near-Pin (the ladder continues); a response by the bottom wrestler inside a rung
 | Entry | Clip | Seconds | `BranchWindow_A`, `_B` | `NearFall_Criteria` | `Shoulders_Down` | Next | Events |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Near Fall 2 Points | `T_NearFall2` | 2.50 | 0 to 2.00 s | 0 to 2.50 s | the first frame; 2.00 s (male 1.98 s) to the end | Near Fall 3 Points | Turn, Bridge, Elbows, Buck, Settle |
-| Near Fall 3 Points | `T_NearFall3` | 1.00 | 0 to 0.50 s | 0 to 1.00 s | the first frame; 0.50 s (male 0.48 s) to the end | Near Fall 4 Points | Frame, Shrimp, Regrip, Settle |
+| Near Fall 3 Points | `T_NearFall3` | 1.00 | 0 to 0.50 s | 0 to 1.00 s | the first frame; 0.50 s to the end | Near Fall 4 Points | Frame, Bridge, Shrimp, Regrip, Settle |
 | Near Fall 4 Points | `T_NearFall4` | 1.00 | 0 to 0.50 s | 0 to 1.00 s | the first frame; 0.50 s (male 0.48 s) to the end | F (Pinfall) | Heels, Bridge, Flattened, Settle |
 
 Criteria held without a break: 2.5 s after the first rung (2 points under NCAA), 3.5 s after the second (3), 4.5 s after
 the third (4). The second and third rungs are 1 s long on purpose: each adds one second. In the first rung B turns in,
 walks the heels in and bridges, posts on the elbows, bucks and turns in once more while A sinks the hips, rides the
-bridge on the toes, walks both toes wide and re-grips the head; in the second B frames on the neck and the hip and
-shrimps away while A follows the hips and re-grips the near thigh; in the third, tiring, B bridges over the far shoulder
+bridge on the toes, walks both toes wide and re-grips the head; in the second B frames on the neck and the hip, bridges
+into the frame, short, and shrimps away as the arch comes down while A rides it, follows the hips and re-grips the near
+thigh (the bridge since 2026-12-05, see below); in the third, tiring, B bridges over the far shoulder
 to roll away while A walks the left toe out and squeezes the head. Each rung is one clip, so `Outcome_Done` carries
 `winner: none`; `next` names the following rung.
+
+**The `Bridge` event of every rung (2026-12-05).** Mr Shabazz: "in the near pin series, insert an Anim Notify or verify
+one exists at the moment the bottom player bridges -- the first player input after this moment advances the series to one
+favorable for that player", and, for the rungs that had no bridge: "Give them a short bridge, so that the bottom wrestler
+can escape or the top wrestler can continue with, once the position is established." Every rung of every ladder (nine
+holds, Near Fall 2, 3 and 4 Points, both sides) and the Far Arm Bar Hop Over now shows the bottom wrestler bridge once and
+carries one event `Bridge` (track `Events`, class `BP_AN_Event`, `Label` "Bridge") inside its response windows.
+- The moment: the first 60 fps frame on which his pelvis is within 1 cm of the top of the arch. The mark sits on that
+  frame or at most 3 frames after it, on both rigs (an arch key arrives a few frames before its frame, so some marks sit
+  a frame or two before their key: Arm Bar, Double Arm Bar and Spladle Near Fall 2 on spec frame 15, the cradles' Near
+  Fall 2 on 8, Peterson Near Fall 2 on 32, Tilt Near Fall 2 on 43, Double Arm Bar Near Fall 4 on 5, Far Cradle Near Fall
+  4 on 4).
+- New short bridges (up and down in 0.2 to 0.4 s, the top of the arch 0.20 to 0.27 s into the clip, the windows close at
+  0.5 s): Near Fall 3, Arm Bar and Double Arm Bar Near Fall 3 (heels in, a bridge into A, then the shrimp as the arch
+  comes down), Near and Far Cradle Near Fall 3 (a bridge into the frame on the free foot, then the shrimp), Peterson Near
+  Fall 3 (a bridge off the free foot with the kick and the turn away), Hip Over Near Fall 3 (a bridge on the elbows and
+  the heels in place of the sit-up) and 4 (a bridge over the far shoulder as the roll away), Tilt Near Fall 3 and 4 (an
+  arch on the head off A's thighs; in 4 the free foot stays on the mat), Spladle Near Fall 3 (a bridge off the heel of the
+  kicked leg) and the hop over (a bridge over the free shoulder before A hops). The hips rise 11 to 14 cm where B lies
+  flat (NEARFALL, the arm bars, Peterson, Hip Over, the hop over), 10 cm in the cradles, 6 to 8 cm in the tilt and the
+  spladle, where they are 32 cm up in the hold already; that is what the bridges of the same holds' other rungs do.
+- Arch keys that the thinning had dropped are kept (`calm.keep`): Tilt Near Fall 2 (male only: the male clip had no
+  bridge), Peterson Near Fall 2 and Near / Far Cradle Near Fall 4.
+- Lengths, windows, first and last frames (the seams) and the count rules are unchanged; `Shoulders_Down` does not
+  cover an arch and `NearFall_Criteria` runs through it. The falls keep their `Bridge` marks as they were.
+
 
 Count states of the other Near-Pin clips. `Shoulders_Down` marks every frame on which the bottom wrestler's shoulders are
 flat, measured on the exported clip of each sex (`down: 'auto'`); male first, female in parentheses where it differs:
@@ -2643,7 +2670,10 @@ holds and their ladders".
 `… 3 Points`, `… 4 Points` (1.0 s each) and `… Fall` in Near-Pin, on the hold `SPLADLE`, entered from Spladle Success
 of the Left / Right Legs In Series; its escapes are the Spladle Series. See "The spladle and its ladder".
 
-**Clips that lead into a ladder.** Every clip whose `next` is Near-Pin or a hold's `Near Fall 2 Points` and that has
+**Clips that lead into a ladder.** (2026-12-05: a clip is a lead-in also when it has no `next` of its own and does not
+start in a hold, and another entry of the same clip of its spec leads into a ladder (its other side, its mirror image, its
+"Not in the branch" copy) or it ends on a hold with a ladder; 28 such clips carried `scored: true`, unlike their
+originals.) Every clip whose `next` is Near-Pin or a hold's `Near Fall 2 Points` and that has
 no count of its own (the turns and throws into NEARFALL, the cradle and tilt turns, Peterson, Hip Over and Standing
 Peterson Success, the escapes back into a hold) gets measured count states on export: `Shoulders_Down` and
 `NearFall_Criteria` as the clip shows them, with `bottom` from its end position. Their `NearFall_Criteria` carry

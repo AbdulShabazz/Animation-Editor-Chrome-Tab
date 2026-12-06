@@ -318,6 +318,12 @@ async function exportAll() {
     jobs.push({ en, r });
   }
   console.log(`${jobs.length} entries to export for ${sexList.join(' and ')}; ${skipped.length} have no clip source yet`);
+  // Lead-ins (2026-12-05). A clip leads into a near-fall ladder when its entry's next says so. The other side of such a
+  // clip, its mirror image and its "Not in the branch" copy are entries without a next of their own, and a clip that the
+  // tree does not send to Near-Pin can still end on a hold with a ladder: they are lead-ins all the same (their criteria
+  // carried scored: true, unlike their own originals). leadKeys: spec and tag of every entry whose next leads into a ladder.
+  const leadKeys = new Set();
+  for (const en of allEntries(specs)) { if (!LADDER_NEXT(en.next)) continue; const r = resolve(en, specs); if (r) leadKeys.add(`${en.spec}|${r.tag}`); }
   const results = new Map(), failed = [], t0 = Date.now(), verify = [], every = +(opt.verify || 0);
   let counter = 0;
   const s = await Session.start();
@@ -351,7 +357,10 @@ async function exportAll() {
               if (HOLD_POS.test(r.from || '')) return /\(A (bottom|held|under)/i.test(r.from) ? 'A' : 'B';
               return null;
             };
-            const at60 = f => Math.round(f * FPS / 30), bot = exposed(), cnt = countOf(r.spec, r.tag) || (LADDER_NEXT(en.next)
+            // a lead-in: the entry's next leads into a ladder, or (for a clip that does not start in a hold) another entry of
+            // the same clip of the spec does, or the clip ends on a hold with a ladder (leadKeys above)
+            const leadIn = LADDER_NEXT(en.next) || (!HOLD_POS.test(r.from || '') && (leadKeys.has(`${en.spec}|${r.tag}`) || HOLD_POS.test(r.endsOn || '')));
+            const at60 = f => Math.round(f * FPS / 30), bot = exposed(), cnt = countOf(r.spec, r.tag) || (leadIn
               ? { bottom: /\(A (bottom|held|under)/i.test(r.endsOn || '') ? 'A' : 'B', down: 'auto', criteria: 'auto', scored: false }
               : bot ? { bottom: bot, down: 'auto', criteria: 'auto' } : null);
             const arg = { clip: r.clip, fps: FPS, minSeconds: MIN_SECONDS, phase, technique: r.spec.id, mirrored: r.mirrored, result: res,

@@ -11,14 +11,18 @@ import { thin, D } from './poses.mjs';
 const s = SIDES.near, F0 = { [s.free]: s.pin[1][s.free] };
 const r = rung4('near');
 // 2026-12-04, the first frames: B's first key (the heel and the turn away) comes on frame 3, not 2, the hand a little less
-// far, and A's first key starts from rest; B's key 6, which CALM dropped, is left out so that the kept keys do not change.
+// far, and A's first key starts from rest.
+// 2026-12-05: B's key 6, the arch, is back and kept from the thinning (calm.keep): CALM had dropped it and the key was then
+// left out here, so the hips stopped at the heel drive (4 cm) while the mark 'Bridge' stayed on frame 6. The free foot stays
+// planted on it (no half step in).
 const REST = [0.42, 0, 0.75, 0.75];
-const thinned = thin(r.keys, { A: { drop: [18] }, B: { drop: [6, 21], set: { 2: F0 } } }), k2 = thinned.find(k => k[0] === 2);
+const thinned = thin(r.keys, { A: { drop: [18] }, B: { drop: [21], set: { 2: F0, 6: F0 } } }), k2 = thinned.find(k => k[0] === 2);
 const keys = thinned.flatMap(k => (k[0] === 2 ? [] : k[0] === 3 ? [[3, k[1], null, { ...k[3], ease: REST }], [3, null, D(k2[2], { hL: [41, -45, 10.5] }), k2[3]]] : [k])), marks = r.marks;
 
 export default single({
   id: 'NearCradleNearFall4', name: 'Near Cradle Near Fall 4 Points', from: 'CRADLE_PIN', to: 'CRADLE_PIN',
   window: { A: [0, 15], B: [0, 15] },
   count: { criteria: [[0, 30]], down: 'auto' },
+  calm: { keep: [3, 6] },   // the heel drive and the arch ('Bridge')
   keys, marks,
 });

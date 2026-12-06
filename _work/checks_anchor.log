@@ -45,8 +45,8 @@ PASS the pose is unchanged, turned about the pelvis
 # released pins and the frames that the drag moved
 PASS during a released drag on a keyed frame the label says from which frame the pins take the new place  Wrestler A  +120, −30 cm  ·  2 pins released: they snap here on release, from frame 60
 PASS the release splits each pin at the playhead: the earlier part is the contact itself (id, settings, start, blend-in, old place) and ends on the frame before  Left foot pin 0–59, Left foot pin 60–240, Right foot pin 0–59, Right foot pin 60–240
-PASS the later part is a new contact right after it in the list: a new id, the same settings, the new place from the playhead to the old end, the old blend-out  pinmx9twac6l: frames 60–240, blend in 20, blend out 6, [141,8,-78]
-PASS the result of the drag lists the parts of each pin and the frames that the drag moved  [{"id":"pinmx9twa3wi","start":0,"end":59,"place":"old"},{"id":"pinmx9twac6l","start":60,"end":240,"place":"new"}]
+PASS the later part is a new contact right after it in the list: a new id, the same settings, the new place from the playhead to the old end, the old blend-out  pinmxb4x2vgl: frames 60–240, blend in 20, blend out 6, [141,8,-78]
+PASS the result of the drag lists the parts of each pin and the frames that the drag moved  [{"id":"pinmxb4x2mpi","start":0,"end":59,"place":"old"},{"id":"pinmxb4x2vgl","start":60,"end":240,"place":"new"}]
 PASS the message on release says what was done  Wrestler A: 2 contact pins re-pinned from frame 60 (Left foot pin 60–240, Right foot pin 60–240). The old places hold up to frame 40.
 PASS on the frames on which the wrestler did not move (0 to 40) the pinned feet keep their old place within 0.01 cm  largest difference 0.00000 cm
 PASS from the playhead on (60 to 240) they are at the new place within 0.01 cm  largest difference 0.00000 cm
@@ -122,7 +122,7 @@ PASS a drag on the empty viewport still orbits the camera
 PASS with the anchor: the first move is held (the pins are unchanged), the second releases the pins and re-pins them turned at the new place  The pinned limbs of Wrestler A are out of reach (they hold the body back by 73.1 cm)
 PASS the third move, on frame 40, splits each pin at the playhead: the project has two more contacts and a second root.pos key  Left foot pin 0–39, Left foot pin 40–240, Right foot pin 0–39, Right foot pin 40–240
 PASS the saved project (api.project(), the project file, the autosave text) is identical to the one of the same motion made without the anchor
-PASS every file of the export bundle is identical: FBX (with the MotionEditor-Project block), GLB, metadata, contacts.csv, notifies sidecar, project file, baked JSON, scripts  12 files, 2948529 characters compared
+PASS every file of the export bundle is identical: FBX (with the MotionEditor-Project block), GLB, metadata, contacts.csv, notifies sidecar, project file, baked JSON, scripts  12 files, 2948530 characters compared
 PASS the bundle ZIP holds exactly the files of the bundle, and the same in both cases (apart from the time stamps)  12 entries, 5745698 bytes
 PASS api.exportClip gives the same files (FBX, GLB, notifies sidecar), metadata and project in both cases  A.fbx, A.glb.b64, B.fbx, B.glb.b64, Mat_test.notifies.json
 PASS no exported file, no ZIP entry and no project text contains the word "anchor" (no bone, node, field or key of that name)

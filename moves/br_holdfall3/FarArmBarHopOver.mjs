@@ -13,8 +13,12 @@
 // that turns up.
 //
 // The beats: as A comes off the knees onto the toes, B turns to his free side to take the weight off the trapped arm
-// ('Turn'): the right shoulder comes up and the knees fall to that side with the hips, the feet where they are. A's right
-// hand leaves the crotch for B's far hip. A drives the hips up and hops ('Hop', 0.43 s): the chest stays on B's chest as
+// ('Turn'), walks the heels in and bridges over the free shoulder, short ('Bridge', 0.27 s; Mr Shabazz, 2026-12-05: "Give
+// them a short bridge, so that the bottom wrestler can escape or the top wrestler can continue with, once the position is
+// established"): the hips are 11 cm up on frame 8 and down again by frame 12, before the windows close on 'Hop'. As the arch
+// comes down the right shoulder stays up and the knees fall to that side with the hips, the feet back where they were. A
+// rides the bridge on the toes; his right hand leaves the crotch for B's far hip. A drives the hips up and hops ('Hop',
+// 0.43 s): the chest stays on B's chest as
 // the pivot and the hands post on B (the left on B's right shoulder, the right on the far hip) while the legs, knees out
 // and down, straddle B's fallen knees and swing over to the near side; there A comes down on the toes ('Land', 1.10 s), the
 // right hand goes from B's far shoulder under the head and the left from B's hip into the crotch, and he sinks onto the
@@ -28,6 +32,7 @@
 // Its near-fall criteria are not scored (scored: false): the points start with the first rung, as after the turns.
 import { single, D, O, mirror } from '../../tools/dsl.mjs';
 import { ARMBAR_FAR, ARMBAR_NEAR, X, plant } from '../br_esc_armbar/poses.mjs';
+import { B_HEELS } from '../br_nearpin/poses.mjs';
 
 const [ABF_A, ABF_B] = ARMBAR_FAR;
 const AE = mirror(ARMBAR_NEAR[0]), BE = mirror(ARMBAR_NEAR[1]);      // the end: the near arm bar from B's left side
@@ -54,7 +59,7 @@ const AIR = { fpL: -40, fpR: -40 };                // feet in the air: toes poin
 
 // ---------------------------------------------------------------- A
 // off the knees onto the toes, the hips up; the right hand leaves the crotch for B's far hip
-const A1 = X(A0, { at: [35, 62, 40], pitch: 76, spine: 8, head: -26, hR: FAR_HIP });
+const A1 = X(A0, { at: [34, 62, 44], pitch: 73, spine: 8, head: -27, hR: FAR_HIP });      // (2026-12-05: 4 cm higher, riding B's bridge)
 // the take-off: the hips drive up and in toward B
 const A2 = X(A0, { at: [34, 62, 48], yaw: -80, pitch: 92, spine: 4, head: -32, hR: FAR_HIP });
 // the toes leave the mat
@@ -85,6 +90,9 @@ const A9 = D(AE, { hL: CROTCH_RUN, hR: NECK_RUN });
 // turned to the free side, the right shoulder (the barred side) up, the head turned away from A; the knees fall to that
 // side with the hips (the feet stay where they are), so A's legs pass over them
 const KNEES_OVER = { kL: [-0.2, -1, 0.6], kR: [-0.2, -0.8, 0.8] };
+// the heels walked in under the knees, the turn begun; then the short bridge over the free (left) shoulder, on the heels and the head
+const B0h = bOf(ABF_B, { pel: [0, 0, 18], twist: 187, spine: -8, head: -6, hyaw: -6, ...B_HEELS });
+const B0b = bOf(ABF_B, { pel: [0, 0, 27], pitch: 87, twist: 194, spine: -18, head: -22, hyaw: -12, ...B_HEELS });
 const B1 = bOf(ABF_B, { ...KNEES_OVER, twist: 194, spine: -4, head: 2, hyaw: -10 });
 const B2 = bOf(ABF_B, { ...KNEES_OVER, twist: 196, spine: -4, head: 0, hyaw: -12, hL: [54, -40, 28] });
 // as A lands the knees come back up, B still turned away
@@ -96,11 +104,13 @@ export default single({
   id: 'FarArmBarHopOver', name: 'Far Arm Bar Hop Over', side: 'R', from: 'ARMBAR_FAR', to: 'ARMBAR_NEAR (mirror image)',
   window: { A: [0, 13], B: [0, 13] },
   count: { criteria: [[0, 62]], down: 'auto', scored: false },
-  calm: { keep: [4, 7, 13, 15, 19, 24, 29, 31, 33, 37, 41, 44, 47, 50, 52] },
+  calm: { keep: [4, 7, 8, 12, 13, 15, 19, 24, 29, 31, 33, 37, 41, 44, 47, 50, 52] },
   keys: [
     [0, ABF_A, ABF_B],
-    [4, null, B1, { ease: 'out' }],
+    [4, null, B0h, { ease: 'out' }],
     [7, A1, null, { ease: 'inout' }],
+    [8, null, B0b, { ease: 'out' }],
+    [12, null, B1, { ease: 'in' }],
     [13, A2, null, { ease: 'in' }],
     [15, A2b, null],
     [19, A3, null],
@@ -116,5 +126,5 @@ export default single({
     [52, null, BE, { ease: 'out' }],
     [62, AE, BE, { ease: 'inout', reseat: true }],
   ],
-  marks: [[4, 'Turn', 'event'], [13, 'Hop', 'event'], [33, 'Land', 'event'], [47, 'Flattened', 'event'], [52, 'Settle', 'event']],
+  marks: [[4, 'Turn', 'event'], [8, 'Bridge', 'event'], [13, 'Hop', 'event'], [33, 'Land', 'event'], [47, 'Flattened', 'event'], [52, 'Settle', 'event']],
 });

@@ -65,7 +65,10 @@ const A11 = W(A1, { at: [-79, 0, 33], pitch: 245, twist: -14, spine: 8, head: 16
 export default move({
   id: 'EscapeSpladle', name: 'Escape spladle', side: 'R', from: 'SPLADLE (A held)', to: 'TOP (A bottom)', failTo: 'SPLADLE (A held)', actor: 'A',
   // A is the held wrestler on his back (the spladle's ladder): criteria and shoulders down measured on the export
-  count: { bottom: 'A', down: 'auto', criteria: 'auto' },
+  // Count (2026-12-05): the Fail's criteria are written, not measured. The measure left a gap on 60 fps frames 44 to 51 (44 to 48
+  // female): A is on his upper back all the while (the chest 47 to 53 degrees from the ceiling under the lifted hips, the
+  // shoulder joints 20 to 26.3 cm up, the higher one 0.3 to 1.1 cm over the measure's 25.2 cm; 24.7 against 23.8 female).
+  count: { bottom: 'A', down: 'auto', criteria: 'auto', F: { criteria: [[0, 62]] } },
   setup: [
     [0, HA, HB],
     // the hands post by the head and A turns onto the right shoulder: a shoulder is off the mat at once (on frame 4 with

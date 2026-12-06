@@ -109,26 +109,35 @@ export function rung2(side) {
       [69, A.set, null],
       [75, ...s.pin, { ease: 'out' }],
     ],
-    marks: [[4, 'Turn', 'event'], [11, 'Bridge', 'event'], [23, 'Kick', 'event'], [30, 'Elbow', 'event'], [43, 'Buck', 'event'], [60, 'Settle', 'event']],
+    // 'Bridge' (2026-12-05: the mark is on the first 60 fps frame on which the hips are within 1 cm of the top of the arch; it was on the arch key, frame 11)
+    marks: [[4, 'Turn', 'event'], [8, 'Bridge', 'event'], [23, 'Kick', 'event'], [30, 'Elbow', 'event'], [43, 'Buck', 'event'], [60, 'Settle', 'event']],
   };
 }
 
 // ---------------------------------------------------------------- Near Fall 3 Points: pin to pin, 1.0 s
+// B frames on A's head and shoulder, bridges into the frame (short: up by frame 6, down by 10; Mr Shabazz, 2026-12-05,
+// "Give them a short bridge, so that the bottom wrestler can escape or the top wrestler can continue with, once the
+// position is established") and shrimps the hips away as the arch comes down; A rides it, follows the hips and re-grips.
 export function rung3(side) {
-  const s = SIDES[side], g = grips(s), k = s.toA;
+  const s = SIDES[side], g = grips(s), k = s.toA, near = side === 'near';
   const FL_IN = [CA_FL[0] - 8, CA_FL[1] - 10, 12];                           // A's left toe walks after the hips
   // the hips shrimp away from A: toward -l in B's body frame (B is on his back, A on his right side)
   const B = {
     frame: bAt(s, { pel: [0, 0, 28], pitch: 124, twist: 162, spine: 60, head: 24, hyaw: 12, hR: g.PUSH2, hL: g.HEAD, eL: null }),
-    shrimp: bAt(s, { pel: [0, -8, 28], pitch: 124, twist: 160, spine: 60, head: 22, hyaw: 14, hR: g.PUSH2, hL: g.HEAD, eL: null }, null, add(s.pin[1][s.free], [4, 0, 0])),
-    out: bAt(s, { pel: [0, -12, 26], pitch: 126, twist: 162, spine: 58, head: 24, hyaw: 10, hR: g.PUSH2, hL: [44, -40, 16], eL: null }),
+    // the short bridge into the frame: up on the free foot and the upper back, the hips off the mat (as `bridge` of rung 2)
+    bridge: bAt(s, { pel: [0, -3, 34], pitch: 124, twist: 161, spine: 52, head: 19, hyaw: 12, hR: g.PUSH2, hL: g.HEAD, eL: null }, null, add(s.pin[1][s.free], [5, -2 * k, 0])),
+    // the shrimp: as the arch comes down the free foot pushes and the hips slide away from A
+    out: bAt(s, { pel: [0, -12, 26], pitch: 126, twist: 162, spine: 58, head: 24, hyaw: 10, hR: g.PUSH2, hL: [44, -40, 16], eL: null }, null, add(s.pin[1][s.free], [4, 0, 0])),
     back: bAt(s, { pel: [0, -6, 26], pitch: 126, twist: 164, spine: 56, head: 26, hR: g.SHOULDER }),
     settle: bAt(s, { pel: [0, -2, 24], pitch: 132, twist: 177, spine: 55, head: 27, hL: [49, -37, 13], hR: g.SHOULDER }),
     breath: bAt(s, { pel: [0, 0, 23.5], pitch: 132, twist: 179, spine: 57, head: 29, hL: [51, -36, 14], hR: g.SHOULDER }),
   };
   const A = {
     meet: aAt(s, { pel: [0, 0, 41], pitch: 71, head: -24, hL: g.SQUEEZE }),
-    follow: aAt(s, { pel: [0, 0, 40.5], pitch: 72, head: -20, hyaw: -12, hL: g.SQUEEZE, hR: g.KNEE_DEEP }, { fL: step(CA_FL, FL_IN, 7) }),
+    // A rides the bridge, then follows the hips. The near cradle rides lower: with the hooked knee on B's far side, A's right
+    // elbow swung 29 cm in one 60 fps frame from the higher ride (12 cm from this one; the far cradle 12 cm from the higher)
+    ride: aAt(s, near ? { pel: [0, 0, 42], pitch: 70, head: -22, hyaw: -12, hL: g.SQUEEZE, hR: g.KNEE_DEEP }
+      : { pel: [0, 0, 44], pitch: 65, head: -22, hyaw: -10, hL: g.SQUEEZE, hR: g.KNEE_DEEP }, { fL: step(CA_FL, FL_IN, 7) }),
     heavy: aAt(s, { pel: [0, 0, 39.5], pitch: 74, head: -22, hL: g.DRIVE, hR: g.KNEE_DEEP }, { fL: FL_IN }),
     back: aAt(s, { pel: [0, 0, 38], pitch: 76, head: -28, hL: g.DRIVE, hR: g.KNEE_DEEP }, { fL: step(FL_IN, CA_FL, 6) }),
     set: aAt(s, { pel: [0, 0, 38], pitch: 76, spine: 25, head: -33, hL: g.SET, hR: g.KNEE_SET }),
@@ -137,9 +146,9 @@ export function rung3(side) {
     keys: [
       [0, ...s.pin],
       [3, A.meet, B.frame, { ease: 'out' }],
-      [6, null, B.shrimp],
-      [7, A.follow, null],
-      [10, null, B.out],
+      [6, null, B.bridge, { ease: 'out' }],
+      [7, A.ride, null],
+      [10, null, B.out, { ease: 'in' }],
       [11, A.heavy, null],
       [14, null, B.back],
       [15, null, B.settle],
@@ -148,7 +157,8 @@ export function rung3(side) {
       [24, A.set, null],
       [30, ...s.pin, { ease: 'out' }],
     ],
-    marks: [[3, 'Frame', 'event'], [6, 'Shrimp', 'event'], [11, 'Regrip', 'event'], [15, 'Settle', 'event']],
+    marks: [[3, 'Frame', 'event'], [6, 'Bridge', 'event'], [10, 'Shrimp', 'event'], [11, 'Regrip', 'event'], [15, 'Settle', 'event']],
+    keep: [3, 6, 7, 10],   // the beats of the bridge and the shrimp (B 3, 6, 10; A rides the bridge on 7)
   };
 }
 

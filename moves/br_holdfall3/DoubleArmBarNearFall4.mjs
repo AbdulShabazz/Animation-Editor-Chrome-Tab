@@ -6,7 +6,9 @@
 import { single } from '../../tools/dsl.mjs';
 import { rung4 } from './_armbar.mjs';
 
-const { keys, marks, keep } = rung4('double');
+// 'Bridge' on frame 5, not 7: without a free hand B's first key is a frame earlier than in the near arm bar, and the hips are
+// within 1 cm of the top of the arch 4 frames (60 fps) before the arch key (2026-12-05: the mark is on the first frame on which they are)
+const r = rung4('double'), { keys, keep } = r, marks = r.marks.map(m => (m[1] === 'Bridge' ? [5, m[1], m[2]] : m));
 
 export default single({
   id: 'DoubleArmBarNearFall4', name: 'Double Arm Bar Near Fall 4 Points', side: 'R', from: 'ARMBAR_DOUBLE', to: 'ARMBAR_DOUBLE',

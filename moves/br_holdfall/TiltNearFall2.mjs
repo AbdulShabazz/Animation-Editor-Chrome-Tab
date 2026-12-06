@@ -20,6 +20,7 @@ export default single({
   id: 'TiltNearFall2', name: 'Tilt Near Fall 2 Points', side: 'R', from: 'TILT_HOLD', to: 'TILT_PIN',
   window: { A: [0, 60], B: [0, 60] },
   count: { criteria: [[0, 75]], down: 'auto' },
+  calm: { keep: [45] },   // the arch ('Bridge'): the thinning dropped it on the male rig only, so the male clip had no bridge (2026-12-05)
   keys: [
     [0, TE_A, TE_B],
     // the free hand drives A's face away, the back arches against the lap; A turns the head from it and squeezes
@@ -53,5 +54,6 @@ export default single({
     [69, aT(TP_A, { pitch: 30.5, hL: WRIST_SET, hR: THIGH_SET }, POST), null],
     [75, TP_A, TP_B, { ease: 'out' }],
   ],
-  marks: [[4, 'Face', 'event'], [15, 'Kick', 'event'], [27, 'Post', 'event'], [45, 'Bridge', 'event'], [60, 'Settle', 'event']],
+  // 'Bridge' (2026-12-05: the mark is on the first 60 fps frame on which the hips are within 1 cm of the top of the arch; it was on the arch key, frame 45)
+  marks: [[4, 'Face', 'event'], [15, 'Kick', 'event'], [27, 'Post', 'event'], [43, 'Bridge', 'event'], [60, 'Settle', 'event']],
 });

@@ -1,7 +1,7 @@
 // Arm Bar Near Fall 3 Points (right): the second rung of the arm bar's near-fall ladder, 1.0 s from ARMBAR_NEAR back to it.
-// It adds one second of criteria. B frames the free hand on A's hip and shrimps the hips away from him to make room under
-// the back for the trapped arm; A follows the hips, hooks the near thigh deeper and drives the chest across, and the hips
-// come back under him. The last 0.5 s ('Settle') B lies flat on both shoulders with the arm still behind him.
+// It adds one second of criteria. B frames the free hand on A's hip, walks the heels in and bridges into A, short ('Bridge',
+// 2026-12-05), and shrimps the hips away from him as the arch comes down, to make room under the back for the trapped arm; A
+// rides the bridge, follows the hips, hooks the near thigh deeper and drives the chest across, and the hips come back under him. The last 0.5 s ('Settle') B lies flat on both shoulders with the arm still behind him.
 // Lengths, windows, count and settle as moves/br_holdfall2/PetersonNearFall3.mjs; the keys are in _armbar.mjs.
 import { single } from '../../tools/dsl.mjs';
 import { rung3 } from './_armbar.mjs';

@@ -13,7 +13,10 @@
 // One effort of B per rung (none is a feint or a second try; each is ridden out and he is flat again for the settle):
 //   rung 2  he turns in toward A and walks the heels in, bridges into him to take the weight off the trapped arm, and turns
 //           in on the near shoulder, driving it up into A's chest; A rides the bridge and drives him back down
-//   rung 3  he shrimps the hips away from A to make room under the back; A follows the hips and hooks the thigh deeper
+//   rung 3  he walks the heels in and bridges into A, short, and shrimps the hips away as the arch comes down, to make room
+//           under the back; A rides the bridge, follows the hips and hooks the thigh deeper (the bridge: Mr Shabazz,
+//           2026-12-05, "Give them a short bridge, so that the bottom wrestler can escape or the top wrestler can continue
+//           with, once the position is established")
 //   rung 4  tiring, he bridges over the barred shoulder, away from A, to roll toward the trapped arm; A walks the left toe out
 //           against the roll and squeezes the head
 //   fall    a last bridge, which collapses under A's chest; the count; A lets go and kneels up, B rolls the arm (arms) out
@@ -66,12 +69,13 @@ export function rung2(k) {
       [66, PA, null, { ease: 'inout' }],
       [75, ...HOLDS[k].hold, { ease: 'inout' }],
     ],
-    marks: [[3, 'Turn', 'event'], [18, 'Bridge', 'event'], [33, 'Turn in', 'event'], [43, 'Flattened', 'event'], [60, 'Settle', 'event']],
+    // 'Bridge' (2026-12-05: the mark is on the first 60 fps frame on which the hips are within 1 cm of the top of the arch; it was on the arch key, frame 18)
+    marks: [[3, 'Turn', 'event'], [15, 'Bridge', 'event'], [33, 'Turn in', 'event'], [43, 'Flattened', 'event'], [60, 'Settle', 'event']],
     keep: [3, 10, 18, 22, 27, 33, 38, 44, 53],
   };
 }
 
-/** Rung 3 (1.0 s): the shrimp away from A; A follows the hips and hooks the thigh deeper. */
+/** Rung 3 (1.0 s): a short bridge into A and the shrimp away from him; A rides it, follows the hips and hooks the thigh deeper. */
 export function rung3(k) {
   const fr = v => freeHand(k, v);
   const THIGH_DEEP = O('thigh_r', [-9, -12, 8], { name: 'Right hand deep on the near thigh' });
@@ -79,24 +83,29 @@ export function rung3(k) {
   return {
     keys: [
       [0, ...HOLDS[k].hold],
-      // B frames on A's hip and turns in, then the near foot pushes and the hips slide away from A
+      // B frames on A's hip and turns in
       [2, null, bOf(k, { pel: [0, -3, 18], twist: 168, spine: -4, head: -2, ...fr(HIP_FRAME) }), { ease: 'out' }],
       [3, A({ pel: [2, 0, 31], pitch: 78, head: -22 }), null],
-      [5, null, bOf(k, { pel: [0, -10, 21], twist: 161, roll: -4, spine: -8, head: -8, ...fr(HIP_FRAME), fL: [-40, -27, 19], fR: [-40, 22, 14] })],
-      [6, A({ pel: [4, -3, 30], pitch: 76, head: -22, hyaw: -6 }, { fR: step(PA_FR, FR_OUT, 6) }), null, { ease: 'out' }],
-      [8, null, bOf(k, { pel: [0, -13, 20], twist: 156, roll: -6, spine: -8, head: -12, hyaw: 8, ...fr(HIP_FRAME), fL: [-42, -30, 14], fR: [-38, 22, 14] })],
-      // A follows the hips, hooks deep on the thigh and drives the chest across: the hips come back under him
-      [9, A({ pel: [7, -4, 28], pitch: 74, head: -24, hyaw: -8, hR: THIGH_DEEP }, { fR: FR_OUT }), null],
-      [11, null, bOf(k, { pel: [0, -10, 17], twist: 168, roll: -2, spine: -4, head: -4, hyaw: 4, ...fr(HIP_FRAME), fL: [-42, -29, 14], fR: [-40, 22, 14] })],
-      [13, A({ pel: [8, -3, 26], pitch: 74, head: -27, hR: THIGH_DEEP }, { fR: FR_OUT }), null],
+      // the heels walk in together under the knees and the hips start up
+      [5, null, bOf(k, { pel: [0, -4, 19], twist: 165, spine: -9, head: -9, ...fr(HIP_FRAME), ...B_HEELS })],
+      // the bridge into A, on the heels and the head, short: A goes up with it on the toes
+      [7, A({ pel: [-2, 0, 34], pitch: 72, head: -28 }), null, { ease: 'out' }],
+      [8, null, bOf(k, { pel: [0, -5, 28], pitch: 87, twist: 160, spine: -20, head: -26, hyaw: 4, ...fr(HIP_FRAME), ...B_HEELS }, [-3, 0]), { ease: 'out' }],
+      // the shrimp: as the arch comes down the near foot pushes and the hips slide away from A, who follows them
+      [10, A({ pel: [4, -3, 31], pitch: 75, head: -24, hyaw: -6 }, { fR: step(PA_FR, FR_OUT, 6) }), null],
+      [11, null, bOf(k, { pel: [0, -12, 19], twist: 158, roll: -5, spine: -8, head: -10, hyaw: 8, ...fr(HIP_FRAME), fL: [-42, -30, 14], fR: [-38, 22, 14] }), { ease: 'in' }],
+      // A hooks deep on the thigh and drives the chest across: the hips come back under him
+      [12, A({ pel: [7, -4, 28], pitch: 74, head: -25, hyaw: -8, hR: THIGH_DEEP }, { fR: FR_OUT }), null],
+      [13, null, bOf(k, { pel: [0, -10, 17], twist: 168, roll: -2, spine: -4, head: -4, hyaw: 4, ...fr(HIP_FRAME), fL: [-42, -29, 14], fR: [-40, 22, 14] })],
+      [14, A({ pel: [8, -3, 26], pitch: 74, head: -27, hR: THIGH_DEEP }, { fR: FR_OUT }), null],
       // the settle: shoulders flat, the hips pulled back under A
       [15, null, bOf(k, { pel: [0, -6, 15], twist: 178, spine: -2, head: 4, ...fr([42, 34, 16]), fL: [-43, -26, 14], fR: [-42, 22, 14] }), { ease: 'in' }],
       [18, A({ pel: [5, -1, 27], pitch: 76, head: -27, hR: THIGH_DEEP }, { fR: step(FR_OUT, PA_FR, 5) }), null],
       [24, A({ pel: [2, 0, 29], pitch: 78, spine: 11, head: -27, hR: O('thigh_r', [-12, -10, 7]) }), null],
       [30, ...HOLDS[k].hold, { ease: 'out' }],
     ],
-    marks: [[2, 'Frame', 'event'], [5, 'Shrimp', 'event'], [9, 'Regrip', 'event'], [15, 'Settle', 'event']],
-    keep: [2, 5, 8, 11],
+    marks: [[2, 'Frame', 'event'], [8, 'Bridge', 'event'], [11, 'Shrimp', 'event'], [12, 'Regrip', 'event'], [15, 'Settle', 'event']],
+    keep: [2, 5, 7, 8, 11, 13],
   };
 }
 

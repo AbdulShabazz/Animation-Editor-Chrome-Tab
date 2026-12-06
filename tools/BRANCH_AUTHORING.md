@@ -112,6 +112,11 @@ The export adds two notify states, `BranchWindow_A` and `BranchWindow_B`: the fr
 wrestler can still decide the branch. Both close on the boundary. By default A's opens on frame 0 and B's at 40 % of the
 setup. A spec can set its own with `window: { A: [from, to], B: [from, to] }` (frames of the spec); `to` is the boundary.
 
+**A rung carries one `Bridge` event** (2026-12-05): the bottom wrestler bridges once in every rung, inside the windows,
+and the mark `[frame, 'Bridge', 'event']` sits on the first 60 fps frame on which his pelvis is within 1 cm of the top of
+the arch, or at most 3 frames after it, on both rigs. Keep the arch key from the thinning (`calm: { keep: [...] }`). The
+game opens the race for the next series on this event.
+
 A `single` that continues into another clip (the rungs of the near-fall ladder in `moves/br_nearpin/`) has no boundary;
 its `window` alone gives both states. Each closes on its `to` frame (the payload names the mark on that frame in
 `closes`, and `next` the clip that follows when nobody responds). A `single` without `window` has no windows.

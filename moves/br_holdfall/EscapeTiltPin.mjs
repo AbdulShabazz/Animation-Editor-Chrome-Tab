@@ -38,5 +38,7 @@ export default liftToes(move({
   // falling back onto the shoulders)
   defense: [...Base.defense.slice(0, -3), [60, between(Base.defense[Base.defense.length - 3][1], A0, 0.5), null],
     [62, null, between(Base.defense[Base.defense.length - 2][2], B0, 0.75)], [LAST[0], A0, B0, LAST[3]]],
-  count: { bottom: 'A', down: 'auto', S: { criteria: [[0, 3.5], [8.5, 15.5]] }, F: { criteria: [[0, 3.5], [8.5, 15.5], [27.5, 43], [59, 68]] } },
+  // (2026-12-05: the Fail's third span ends on 45, not 43, and the last begins on 55, not 59: A's back is at 45 degrees or less
+  // to the mat on those frames as on the others. The gaps that remain are his turns up past 45 degrees.)
+  count: { bottom: 'A', down: 'auto', S: { criteria: [[0, 3.5], [8.5, 15.5]] }, F: { criteria: [[0, 3.5], [8.5, 15.5], [27.5, 45], [55, 68]] } },
 }), { keep: [Base, { setup: SETUP }] });

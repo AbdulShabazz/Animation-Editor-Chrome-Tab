@@ -12,8 +12,10 @@
 // One effort of B per rung (none is a feint or a second try; each is ridden out and he is flat again for the settle):
 //   rung 2  he curls up toward the held leg and drives it straight to tear the knee out of A's arms, bridging on the
 //           shoulders; A rides it, pulls the knee back toward the shoulder and sinks the hips in
-//   rung 3  he turns toward the laced leg and kicks it straight to free it; A's left leg goes with it and re-tightens the
-//           lace, pulling it back
+//   rung 3  he turns toward the laced leg and kicks it straight to free it, and bridges off its heel, short; A's left leg
+//           goes with it, he rides the bridge and re-tightens the lace, pulling it back (the bridge: Mr Shabazz, 2026-12-05,
+//           "Give them a short bridge, so that the bottom wrestler can escape or the top wrestler can continue with, once
+//           the position is established")
 //   rung 4  tiring, he reaches up and pulls at A's right wrist under the thigh and bridges once more; A squeezes the knee
 //           to the shoulder and the arch gives out
 //   fall    a last bridge into the turn, which collapses under A's weight; the count; A lets go of the leg, unlaces and
@@ -70,12 +72,13 @@ export function rung2() {
       [66, A({ spine: 23 }), null, { ease: 'inout' }],
       [75, ...SPLADLE_HOLD, { ease: 'inout', reseat: true }],
     ],
-    marks: [[3, 'Turn', 'event'], [10, 'Kick', 'event'], [18, 'Bridge', 'event'], [27, 'Regrip', 'event'], [60, 'Settle', 'event']],
+    // 'Bridge' (2026-12-05: the mark is on the first 60 fps frame on which the hips are within 1 cm of the top of the arch; it was on the arch key, frame 18)
+    marks: [[3, 'Turn', 'event'], [10, 'Kick', 'event'], [15, 'Bridge', 'event'], [27, 'Regrip', 'event'], [60, 'Settle', 'event']],
     keep: [3, 10, 18, 29, 38, 52, 60],
   };
 }
 
-/** Rung 3 (1.0 s): the kick of the laced leg; A's left leg goes with it and pulls it back in. */
+/** Rung 3 (1.0 s): the kick of the laced leg and a short bridge off it; A's left leg goes with it and pulls it back in. */
 export function rung3() {
   return {
     keys: [
@@ -83,8 +86,10 @@ export function rung3() {
       // B turns toward the laced leg (the left shoulder comes up) and kicks it straight
       [3, null, B({ twist: -16, head: 10, hyaw: -8, legR: R_KICK, fpR: 10 }), { ease: 'out' }],
       [4, A({ at: [115, -21, 24], spine: 21, head: -12, legL: AL_KICK }), null, { ease: 'out' }],
-      [7, null, B({ twist: -18, head: 8, hyaw: -10, legR: R_KICK, fpR: 10 })],
-      // A re-tightens the lace: the heel pulls the leg back in and the hips sink
+      // the bridge on the shoulders off the heel of the kicked leg, still turned, the right hand pushing off the mat; A rides it
+      [7, null, B({ at: [80, 0, 38], pitch: 244, twist: -14, spine: -6, head: 30, hyaw: -8, legR: R_KICK, fpR: 10, whR: HR_POST }), { ease: 'out' }],
+      [8, A({ at: [117, -20, 26], spine: 20, head: -10, legL: AL_KICK }), null],
+      // A re-tightens the lace: the heel pulls the leg back in and the hips sink; the arch comes down
       [10, A({ at: [114, -20, 24], spine: 24, head: -15, legL: AL_HOLD }), null, { ease: 'in' }],
       [11, null, B({ twist: -14, head: 10, hyaw: -6, legR: R_HOLD }), { ease: 'in' }],
       // the settle: flat on both shoulders, then both hold
@@ -92,8 +97,8 @@ export function rung3() {
       [21, A({ spine: 23, head: -14 }), null, { ease: 'inout' }],
       [30, ...SPLADLE_HOLD, { ease: 'out', reseat: true }],
     ],
-    marks: [[3, 'Turn', 'event'], [4, 'Kick', 'event'], [10, 'Regrip', 'event'], [15, 'Settle', 'event']],
-    keep: [3, 7, 11, 15],
+    marks: [[3, 'Turn', 'event'], [4, 'Kick', 'event'], [7, 'Bridge', 'event'], [10, 'Regrip', 'event'], [15, 'Settle', 'event']],
+    keep: [3, 7, 8, 11, 15],
   };
 }
 

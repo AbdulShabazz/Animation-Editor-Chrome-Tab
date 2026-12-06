@@ -43,7 +43,11 @@ const B_AROUND = W(B_SWING, { at: [7, -25, 49], yaw: 158, pitch: 64, spine: 20, 
 export default liftToes(move({
   id: 'EscapeHipOverScrap', name: 'Scramble out of the hip over hold', side: 'R', from: 'HIPOVER_HOLD (A held)', to: 'TOP', failTo: 'TOP (A bottom)', actor: 'A',
   // A is the held wrestler: the near-fall criteria and the flat shoulders are measured on the export (2026-12-01)
-  count: { bottom: 'A', down: 'auto', criteria: 'auto' },
+  // Count (2026-12-05): the criteria are written (as moves/br_peterson/EscapeHipOver.mjs), not measured. The measure left a gap
+  // at the top of A's bridge (60 fps frames 23 to 28 male, 17 to 33 female): his back is flat to the mat there (the chest 10 to
+  // 15 degrees from the ceiling) and the lower shoulder joint 25.0 to 25.4 cm up, a hair over the measure's 25.2 cm (23.8 female).
+  // He is on his back in a bridge until the turn: frame 49 in the Success clip, 44 in the Fail clip.
+  count: { bottom: 'A', down: 'auto', S: { criteria: [[0, 24.5]] }, F: { criteria: [[0, 22]] } },
   setup: Base.setup,
   success: [
     [23, null, B_DIVE, { easeB: 'out' }],

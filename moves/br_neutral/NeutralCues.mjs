@@ -42,7 +42,11 @@ const change = (id, name, from, to, a, b) => cue(id, name, [[0, from, NB], [5, h
   states: [[0, 2, stanceTags(a)[0], {}, 'A'], [2, 10, 'Cue.Motion.Switch', {}, 'A'], [10, 12, stanceTags(b)[0], {}, 'A'], [0, 12, 'Cue.Level.Upright', {}, 'A']] });
 
 // ---------------------------------------------------------------- hands, on the left-lead stance (the game layers them from spine_01)
-const GUARD_HIGH = D(NA, { hL: [44, 13, 124], hR: [44, -13, 124] }), GUARD_LOW = D(NA, { hL: [40, 15, 84], hR: [40, -15, 84] });
+// (2026-12-05, playthrough review "tie-up pose with both elbows high": the hands were 4 cm behind and 8 cm above the head bone,
+// 17 cm from the shoulder, with no elbow direction; the default one (tools/dsl.mjs arms) put both elbows 27.5 cm over the
+// shoulders, above the head (female 25.8), so two wrestlers standing still in range looked tied up. The hands now guard in front
+// of the face and the elbows are held down in front of the chest.)
+const GUARD_HIGH = D(NA, { hL: [58, 12, 120], hR: [58, -12, 120], eL: [0.2, 0.6, -1], eR: [0.2, -0.6, -1] }), GUARD_LOW = D(NA, { hL: [40, 15, 84], hR: [40, -15, 84] });
 // (2026-12-04: the hand is back on 13 and the clip ends still; it came back on the last frame, 2.2 cm per frame on the
 // frames before)
 // (start, 2026-12-04: `via`, a place of the hand on frame 3. The straight way to the high reach takes the hand, 25 cm in

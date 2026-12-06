@@ -33,6 +33,10 @@ const B31 = D(CRADLE_HOLD_B, { base: [18, -2], yaw: 8, pel: [0, 0, 26], pitch: 1
 
 export default liftToes(move({
   id: 'StandingCradle', name: 'Standing cradle', side: 'R', from: 'TIE', to: 'CRADLE', failTo: 'TIE', actor: 'A',
+  // Count (2026-12-05): the criteria are written, not measured. B's back is flat to the mat (the chest 18 male, 22 female degrees from the
+  // ceiling) with the lower shoulder joint 24.4 cm up on both rigs from frame 70 (60 fps) to the end; the measure scales its
+  // heights with the rig (25.2 cm male, 23.8 cm female), so the female clip had no criteria.
+  count: { S: { criteria: [[35, 45]], down: 'auto' } },
   setup: tieStart([
     // frame 0 is the tie itself; the grips that are given up first only fade faster
     [0, TIE_A, TIE_B],

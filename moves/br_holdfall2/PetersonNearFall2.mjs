@@ -24,6 +24,7 @@ export default single({
   id: 'PetersonNearFall2', name: 'Peterson Near Fall 2 Points', side: 'R', from: 'PETERSON_HOLD (as the Peterson roll ends)', to: 'PETERSON_HOLD',
   window: { A: [0, 60], B: [0, 60] },
   count: { criteria: [[0, 75]], down: 'auto' },
+  calm: { keep: [34] },   // the arch ('Bridge'): the thinning had dropped it and the hips peaked 8 frames (60 fps) after the mark (2026-12-05)
   keys: [
     [0, PE_A, PE_B],
     // the wrist: B rips the trapped arm down and back off A's waist, turning in; A's hand is dragged with it
@@ -60,5 +61,6 @@ export default single({
     [69, W(PH_A, { pitch: -61, head: -21, hR: O('hand_r', [0.1, 0, 3.1]), hL: O('thigh_l', [-5, 10, 20.4]) }), null],
     [75, PH_A, PH_B, { ease: 'out' }],
   ],
-  marks: [[2, 'Wrist', 'event'], [9, 'Regrip', 'event'], [18, 'Elbow', 'event'], [34, 'Bridge', 'event'], [38, 'Kick', 'event'], [47, 'Buck', 'event'], [60, 'Settle', 'event']],
+  // 'Bridge' (2026-12-05: the mark is on the first 60 fps frame on which the hips are within 1 cm of the top of the arch; it was on the arch key, frame 34)
+  marks: [[2, 'Wrist', 'event'], [9, 'Regrip', 'event'], [18, 'Elbow', 'event'], [32, 'Bridge', 'event'], [38, 'Kick', 'event'], [47, 'Buck', 'event'], [60, 'Settle', 'event']],
 });

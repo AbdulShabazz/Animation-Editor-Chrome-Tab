@@ -40,6 +40,10 @@ const A26 = mat({ base: [-6, 8], yaw: -120, pel: [0, 0, 74], pitch: 100, twist: 
 export default liftToes(move({
   ...Base,
   id: 'FarsideCradleLate', name: 'Far-side cradle, locked late', failTo: 'TOP (A bottom)',
+  // Count (2026-12-05): the criteria are written, not measured. B's back is flat to the mat (the chest 18 male, 22 female degrees from the
+  // ceiling) with the lower shoulder joint 24.4 cm up on both rigs from frame 73 (60 fps) to the end; the measure scales its
+  // heights with the rig (25.2 cm male, 23.8 cm female), so the female clip had no criteria.
+  count: { S: { criteria: [[36.5, 45]], down: 'auto', scored: false } },   // a lead-in: the points start with the first rung
   defense: [
     [S16, A16, B16, Base.success[0][3]],
     [19, null, B19, { easeB: 'out' }],
