@@ -7,7 +7,7 @@ Each sex folder holds `<clip>_A.fbx` (the wrestler who performs the technique), 
 Status: **existing** = the clip was in the set and was re-exported; **new** = written for the branch; **MISSING** = no clip yet.
 "Ends on" is the position of the last frame. It is bold where it differs from the position that the parenthesis of the PNG asks for.
 
-Entries: 847 (341 of the PNG, 506 further clips of the set). Existing: 342. New: 505. Missing: 0. Exported: 847. End position differs from the PNG: 44. Winner not on top: 0.
+Entries: 857 (341 of the PNG, 516 further clips of the set). Existing: 352. New: 505. Missing: 0. Exported: 857. End position differs from the PNG: 44. Winner not on top: 0.
 "Winner" is who wins the hold: A performs the named technique, so Success is A and Fail is B. Where Fail and Success of a move lead to the same place, the winner must end on top; **not on top** marks the clips that break this.
 
 
@@ -19,12 +19,17 @@ Leads to: Single Leg Series, Double Leg Series, Elbow Tie Series, Inside Tie Ser
 
 | Entry | Next | Clip | Status | Seconds | Ends on | Winner |
 | --- | --- | --- | --- | --- | --- | --- |
-| Warmup | To_The_Starting_Line | `T_Warmup` | new | 6.00 | STAND_OUT |  |
+| Warmup | To_The_Starting_Line | `T_Warmup` | new | 7.07 | STAND_OUT |  |
 | To_The_Starting_Line (whistle) | Neutral | `T_StartNeutral` | existing | 4.00 |  |  |
 | To_The_Starting_Line (Top / Down) (whistle) | Top / Down | `T_StartTopDown_BBottom_TopFromLeftSet` | existing | 6.33 | TOP |  |
 | ↳ A bottom, top from the left *(not in the PNG)* | Top / Down | `T_StartTopDown_ABottom_TopFromLeftSet` | existing | 6.33 | TOP (A bottom) |  |
 | ↳ A bottom, top from the right *(not in the PNG)* | Top / Down | `T_StartTopDown_ABottom_TopFromRightSet` | existing | 6.33 | TOP_RIGHT_SIDE (A bottom) |  |
 | ↳ B bottom, top from the right *(not in the PNG)* | Top / Down | `T_StartTopDown_BBottom_TopFromRightSet` | existing | 6.33 | TOP_RIGHT_SIDE |  |
+| To_The_Starting_Line (Par Terre) (whistle) *(not in the PNG)* | Par Terre Series | `T_StartParTerre_BBottom_TopFromLeft` | existing | 7.80 | PARTERRE |  |
+| ↳ A bottom, top from the left *(not in the PNG)* | Par Terre Series | `T_StartParTerre_ABottom_TopFromLeft` | existing | 7.80 | PARTERRE (A bottom) |  |
+| ↳ A bottom, top from the right *(not in the PNG)* | Par Terre Series | `T_StartParTerre_ABottom_TopFromRight` | existing | 7.80 | PARTERRE (A bottom) (mirror image) |  |
+| ↳ B bottom, top from the right *(not in the PNG)* | Par Terre Series | `T_StartParTerre_BBottom_TopFromRight` | existing | 7.80 | PARTERRE (mirror image) |  |
+| Par Terre rest (from the referee's position) *(not in the PNG)* | Par Terre Series | `T_CoverHipsRest` | existing | 1.20 | PARTERRE |  |
 | Neutral (idle movement) |  | `N_StanceLeftLeadUpright` | new | 1.00 | NEUTRAL |  |
 | Idle / Closing | Neutral | `T_IdleClosing` | new | 2.60 | NEUTRAL |  |
 | Out of Bounds | To_The_Starting_Line | `T_OutOfBounds` | new | 2.93 | STAND_OUT |  |
@@ -1113,7 +1118,7 @@ Leads to: Front Headlock Series, Head Chancery Series.
 | ↳ Stalemate loop, top / down: hold, shift, hand fight, reset (mirror image) *(not in the PNG)* |  | `T_StalemateLoopTopDown_Mirror` | new | 2.50 | TOP | A |
 | ↳ Stalemate on the mat (mirror image) *(not in the PNG)* |  | `T_StalemateMat_Mirror` | new | 2.93 | STAND_OUT |  |
 | ↳ To the starting line, match done: handshake (mirror image) *(not in the PNG)* |  | `T_ToTheStartingLineDone_Mirror` | new | 2.93 | CENTER |  |
-| ↳ Warm-up on the two ends of the line (mirror image) *(not in the PNG)* |  | `T_Warmup_Mirror` | new | 6.00 | STAND_OUT |  |
+| ↳ Warm-up on the two ends of the line (mirror image) *(not in the PNG)* |  | `T_Warmup_Mirror` | new | 7.07 | STAND_OUT |  |
 | ↳ Winner: A has lost (mirror image) *(not in the PNG)* |  | `T_WinnerFail_Mirror` | new (the game had L_Dejected) | 3.00 | upright, turned away |  |
 | ↳ Winner: A has won (mirror image) *(not in the PNG)* |  | `T_WinnerSuccess_Mirror` | new (the game had L_Celebrate) | 3.00 | upright, turned away |  |
 | ↳ Winner: A has won the tournament (mirror image) *(not in the PNG)* |  | `T_WinnerTournamentSuccess_Mirror` | new | 3.00 | A on the knees with the fists raised, B offering the hand |  |
@@ -1163,6 +1168,7 @@ Leads to: Front Headlock Series, Head Chancery Series.
 | ↳ Blast double (mirror image) Success *(not in the PNG)* |  | `T_BlastDouble_Mirror_S` | existing | 1.30 | NEARFALL | A |
 | ↳ Blast double (mirror image) Fail *(not in the PNG)* |  | `T_BlastDouble_Mirror_F` | existing | 1.13 | FRONTHEAD (A bottom) | B |
 | ↳ Covering the hips in the par terre down position (mirror image) *(not in the PNG)* |  | `T_CoverHipsParTerre_Mirror` | existing | 1.00 | PARTERRE |  |
+| ↳ The rest in par terre: the top wrestler covers the hips (mirror image) *(not in the PNG)* |  | `T_CoverHipsRest_Mirror` | existing | 1.20 | PARTERRE |  |
 | ↳ Standing takedown criteria to the gut hold (mirror image) *(not in the PNG)* |  | `T_ToGutHold_Mirror` | existing | 1.00 | GUT |  |
 | ↳ Standing takedown criteria to the leg lace hold (mirror image) *(not in the PNG)* |  | `T_ToLegLace_Mirror` | existing | 1.00 | LACE |  |
 | ↳ Double arm bar (mirror image) Success *(not in the PNG)* |  | `T_DoubleArmBar_Mirror_S` | existing | 1.80 | ARMBAR_DOUBLE | A |
@@ -1170,6 +1176,10 @@ Leads to: Front Headlock Series, Head Chancery Series.
 | ↳ Double arm bar, turned late (mirror image) Success *(not in the PNG)* |  | `T_DoubleArmBarLate_Mirror_S` | existing | 1.80 | ARMBAR_DOUBLE | A |
 | ↳ Double arm bar, turned late (mirror image) Fail *(not in the PNG)* |  | `T_DoubleArmBarLate_Mirror_F` | existing | 2.57 | NEUTRAL | B |
 | ↳ Neutral starting position (mirror image) *(not in the PNG)* |  | `T_StartNeutral_Mirror` | existing | 4.00 |  |  |
+| ↳ Par terre start: A bottom, B top from the left, set and whistle (mirror image) *(not in the PNG)* |  | `T_StartParTerre_ABottom_TopFromLeft_Mirror` | existing | 7.80 | PARTERRE (A bottom) |  |
+| ↳ Par terre start: A bottom, B top from the right, set and whistle (mirror image) *(not in the PNG)* |  | `T_StartParTerre_ABottom_TopFromRight_Mirror` | existing | 7.80 | PARTERRE (A bottom) (mirror image) |  |
+| ↳ Par terre start: B bottom, A top from the left, set and whistle (mirror image) *(not in the PNG)* |  | `T_StartParTerre_BBottom_TopFromLeft_Mirror` | existing | 7.80 | PARTERRE |  |
+| ↳ Par terre start: B bottom, A top from the right, set and whistle (mirror image) *(not in the PNG)* |  | `T_StartParTerre_BBottom_TopFromRight_Mirror` | existing | 7.80 | PARTERRE (mirror image) |  |
 | ↳ Top / down start: A bottom, B top from the left (mirror image) *(not in the PNG)* |  | `T_StartTopDown_ABottom_TopFromLeft_Mirror` | existing | 5.33 |  |  |
 | ↳ Top / down start: A bottom, B top from the left, set and whistle (mirror image) *(not in the PNG)* |  | `T_StartTopDown_ABottom_TopFromLeftSet_Mirror` | existing | 6.33 | TOP (A bottom) |  |
 | ↳ Top / down start: A bottom, B top from the right (mirror image) *(not in the PNG)* |  | `T_StartTopDown_ABottom_TopFromRight_Mirror` | existing | 5.33 |  |  |

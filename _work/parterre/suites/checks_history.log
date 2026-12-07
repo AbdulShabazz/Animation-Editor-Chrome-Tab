@@ -1,0 +1,89 @@
+PASS the history extension started  1.1 markers, mirror, clone, shared clipboard, automation API: ok; 1.2 foundation: ok; 1.2 clip list: ok; anchor: ok; 1.2 chain: ok; 1.2 foot lock: ok; 1.2 tracks: ok; 1.2 mat check and Push apart: ok; 1.2 windows: ok; 1.2 script: ok; joints: ok; 1.2 drop: ok; 1.2 history: ok; drivers: ok; 1.2 notifies: ok; 1.2 FBX round trip: ok; 1.2 timing: ok
+PASS IndexedDB works on a page opened from the file system  file: storage indexeddb, database "motion-editor.history", stores history + autosave, gzip true
+PASS automation API: history, undo, redo, autosaves, restoreAutosave  window.__editor.api and EXT12.checkpoint / EXT12.history
+PASS a new session has one step and the default settings  steps 1, cap 200, snapshots every 2 min, keep 30
+PASS load character  SK_Male.fbx scale 0.9910
+PASS api.setProject starts a new history (as in 1.1)  steps 1, reason "set"
+PASS every step has its reason, a time and a running number  set,fk,tracks,notifies,drivers
+PASS steps are described in words  Wrestler A: Left Arm IK / FK · Wrestler B: FK spine_02 on 2 frames | tracks 0 → 2 | notifies 0 → 1 | driver groups 0 → 1
+PASS undo removes drivers, notifies, tracks and FK channels in turn  4 undo steps exact: true,true,true,true; a fifth returns false
+PASS redo restores them exactly  4 redo steps exact: true,true,true,true; tracks override,additive, notify "Foot plant", driver script kept
+PASS api.historyGoto jumps to any step  true,true,true,true,false,false
+PASS Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z step through the history  position 4 → 3 → 2 → 3 → 4 → 3 → 4
+PASS the shortcuts leave text fields alone  Ctrl+Z in an input: history unchanged true, default kept true; H does not open the panel
+PASS undo cancels a draft  drafts 1 → 0
+PASS a cancelled draft is not written later and the redo steps stay  redo available true; redo cancels a draft too: true
+PASS undo at the oldest step gives up a draft  {"moved":true,"live":0,"index":0}
+PASS a selected contact that undo removes is deselected  selContact null, contact-select events 1, EXT12 "project-replaced" restore
+PASS a selected contact that still exists stays selected  pin_test
+PASS the buttons are disabled at the ends of the history  oldest off/on, middle on/on, newest on/off
+PASS the buttons name the step and work  "Undo: Fk (Ctrl+Z)", "Redo: Tracks (Ctrl+Y)", status bar "History 9/9"
+PASS the number of undo steps is a setting (12)  after 20 edits: 12 steps; the oldest reachable value is 108
+PASS lowering the setting keeps the current step  steps 10, position 3, value 113
+PASS more than the 200 steps of 1.1 are possible  260 allowed: 240 steps after 240 edits
+PASS the setting is clamped to 10 .. 1000 and lowering it trims the oldest steps  5 → 10 (history trimmed to 10 steps, current value 429 kept), 99999 → 1000, "x" → 200
+PASS a memory budget limits the text held by the history, with one message  budget of 6.5 steps: 6 steps kept, current value 503, 1 message
+PASS New is one undo step  “T_KneeTap_R_S” → “Untitled” (step 4 of 4, reason "new"); undo restores the timeline exactly: true
+PASS the New dialog no longer claims the timeline is lost  Start a new project? The current timeline is replaced. Undo (Ctrl+Z) brings it back, and a recovery snapshot of it is kept under History, Recover.
+PASS Open is one undo step  opened “T_ArmDrag_R_S” as step 4 (it replaces the redo step "new"); undo restores the timeline exactly: true
+PASS a file that is no project leaves the timeline and the history alone  error: Could not open the file: not a Motion Editor project file
+PASS the H key opens the History panel  inside the window: true
+PASS the panel lists the steps, newest first, with reason and time  redo:Value | cur:Value | past:Markers | past:Value | past:Project replaced; step 4 of 5 · keeps 200
+PASS the panel says what each step changed  Value  Wrestler A: Elbow Swivel | Value  Wrestler A: Elbow Swivel | Markers  markers 3 → 4 | Value  Wrestler A: Right Hand Target at frame 12 | Project replaced  “T_KneeTap_R_S”
+PASS a click on a step returns to it  position 2, rows redo,redo,redo,cur,past; click on the newest step: value 42
+PASS Esc closes the panel; the Saved indicator and the status bar button toggle it  Esc true, Saved indicator opens true, status bar closes true
+PASS with a draft, the first Esc cancels the draft and the second closes the panel  drafts:panel open 1:true → 0:true → 0:false
+PASS the history is stored in IndexedDB as one full step and differences  6 steps: 20161 characters stored (first step 19814, differences 40, 57, 247, 2, 1) instead of 120049
+PASS after a reload the active track of a wrestler is active again  trkmxcpgs4tc -> trkmxcpgs4tc
+PASS after a reload the steps, their reasons, times and the position are back  6 steps, position 4, reasons set,value,markers,tracks,value,value
+PASS the restored steps hold the same project texts  6 of 6 identical
+PASS Ctrl+Z and Ctrl+Y work on the restored history  tracks after undo 0, after redo 1; redo steps 51, 52
+PASS unload keeps the last edit (per-tab copy and the seed in localStorage)  value after the reload 77, seed 77
+PASS the history of an edit made right before the reload is kept too  7 steps, the last one "value"; undo gives 52
+PASS a history write lost while the page unloads is taken from the sessionStorage journal  9 steps, position 8 (before the reload 9, 8), value 78; journal removed once IndexedDB caught up: true
+PASS a large timeline: the journal holds the history of an edit made right before the reload  2.2 MB per step; journal 256 characters; values 8,1,99 at step 3 (before the reload 8,1,99 at step 3)
+PASS without the journal and the last database write, the autosave head places the reloaded state  values 99,1,99 at step 3 (before 99,1,99 at step 3), reasons set,value,value, journal 0; the discarded redo steps 2 and 3 did not come back
+PASS an edit right after a restore: the journal names the steps of the record it was restored from  journal 319 characters; values 99,1,99,77 at step 4
+PASS "Clone to new tab" opens a tab with its own id and a history of its own  original fwmnwb, clone tst8ye (copied from fwmnwb); clone starts with 1 step on “T_KneeTap_R_S copy”
+PASS the original keeps its history when both tabs edit and it is reloaded  5 steps (13.8,61,62,63,65) at step 5, the same as before the reload; no step of the clone
+PASS the clone keeps its new id and its own history after a reload  tab tst8ye: 3 steps (63,99,98)
+PASS after a crash (no pagehide) the tab keeps its id and history  tab tst8ye, 3 steps, restored true
+PASS a duplicated tab takes a new id and leaves the history of the original alone  duplicate lq80ly on “T_KneeTap_R_S”, 1 step
+PASS the autosave is written at once when the page is hidden or left  before 98; after visibilitychange 81; after pagehide 82
+PASS a reload without edits does not overwrite the seed of the other tabs  seed “Tab Two”, this tab “T_KneeTap_R_S”
+PASS the first edit after the reload writes the seed again  seed value 83
+PASS a tab closed right after an edit still seeds new tabs  the edit was still pending when the tab closed: true; a new tab starts on “Closed in a hurry”
+PASS a full storage is reported once and the autosave goes to IndexedDB  one message for two saves; localStorage still holds “Closed in a hurry”, IndexedDB holds “Storage full B”; indicator "Saved"
+PASS a new tab starts from the autosave in IndexedDB  new tab: “Storage full B”; Restored the autosave of “Storage full B” from the browser database (the browser storage was full when it was saved).
+PASS with room again the seed returns to localStorage and the stand-in is removed  seed “Storage free again”, IndexedDB record removed true
+PASS a refused per-tab copy is restored from IndexedDB after a reload  sessionStorage emptied true; after the reload “Only in the database” (the seed held “Seed of tab two”); stand-in removed true
+PASS restoring that copy is no edit: the seed of the other tab stays  seed after the reload “Seed of tab two”
+PASS EXT12.checkpoint stores a snapshot of the timeline  “T_KneeTap_R_S”, 19812 characters stored in 3766 bytes (gzip)
+PASS a state that is stored already is not stored twice  null
+PASS Quick Load, mirror, Insert and a deleted track keep the state before them  5 snapshots; each holds the timeline before the operation: true,true,true,true
+PASS the timer stores a snapshot when the interval has passed and the timeline changed  after 1 min null, after 3 min "Timed snapshot", unchanged null
+PASS New and Open keep the timeline they replace  "Before New" exact true; "Before Open" exact true
+PASS a snapshot is restored as one undo step  “T_KneeTap_R_S” restored, reason "recover"; undo returns to the timeline before: true
+PASS a snapshot that no longer exists is refused with a message  this snapshot no longer exists
+PASS a snapshot can be downloaded as a project file  T_KneeTap_R_S_take_snapshot_20261206-222353.motion.json
+PASS only the newest snapshots of a tab are kept (setting: 3)  9 → 3: Kept 2,Kept 1,Kept 0
+PASS automatic snapshots can be switched off; "Snapshot now" still works  checkpoint null, timer null, manual string
+PASS settings and snapshots are shared by all tabs  tab two: interval 5 min, sees 3 snapshots of tab one
+PASS the Recover list shows time, clip name and size with Restore and Download  3 cards; "22:23:55Kept 1this tab“T_KneeTap_R_S” · 19 KB · 48 frames at 30 fps · 0 s agoRestoreDownload"
+PASS Restore, Download, Delete and Snapshot now work from the list  info: Restored the snapshot of “T_KneeTap_R_S” from 22:23:55. Undo (Ctrl+Z) returns to the timeline you had.
+PASS the Settings tab edits steps, interval, count and the switch  Undo steps,Automatic snapshots,Snapshot every,Snapshots kept; browser database “motion-editor.history” | … | fwmnwb
+PASS the Bake & Export tab has a RECOVERY section that opens the Recover list  RECOVERYRecover…History…3 snapshots of this tab, 0 of other tabs. Newest: 22:23:56, “T_KneeTap_R_S” (Manual snapshot).
+PASS snapshots are still there after a reload  3 snapshots
+PASS merge, overlay bake, range delete and cut, and a deleted driver group store the state before them  merge: “Before a merge”; bake: “Before an overlay bake”; delete: “Before a range was cut or deleted”; cut: “Before a range was cut or deleted”; group: “Before a driver group was deleted”
+PASS deleting the newest snapshot lets the same state be stored again  same state before the delete: null; after it: string; the button says “info: Recovery snapshot stored.”
+PASS New stores "Before New" after the newest snapshot was deleted, as its dialog says  “Before New”, exact true
+PASS with automatic snapshots off the New dialog promises no snapshot  Start a new project? The current timeline is replaced. Undo (Ctrl+Z) brings it back. Automatic recovery snapshots are switched off (History, Settings), so no snapshot of it is kept.
+PASS a snapshot deleted by another tab no longer blocks this tab  snap:fwmnwb:mxcphr90:9 deleted in the other tab; new snapshot snap:fwmnwb:mxcphrq6:a
+PASS the panel fits the window at 1280, 1440 and 1680 px and the top bar keeps its width  panel inside the window, the current step in view, Export FBX not cut off
+PASS a character import is an undo step; FK keys of both wrestlers undo and redo on SK_Female  fk.spine_01.rot on A and B; pose of wrestler B after undo and redo differs by 0.000 cm
+PASS undo and redo switch between SK_Male and SK_Female  SK_Male.fbx,SK_Male.fbx ↔ SK_Female.fbx,SK_Female.fbx
+PASS the bake is stale after undo, a jump in the history and a restored snapshot  bake true; undo false, jump false, restore false
+PASS without IndexedDB the editor says so once and works in memory  1 message: "The browser database (IndexedDB) is not available here. The undo histo…"; undo, redo, snapshot and restore work; panel: "memory only / Click a step to return to …"
+PASS no unexpected errors without IndexedDB
+PASS no unexpected errors on the console
+all checks passed

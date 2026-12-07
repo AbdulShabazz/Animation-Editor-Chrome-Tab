@@ -60,6 +60,20 @@ export const TREE = [
         e('A bottom, top from the right', TD, 'StartTopDown_ABottom_TopFromRightSet', C, '', { extra: true }),
         e('B bottom, top from the right', TD, 'StartTopDown_BBottom_TopFromRightSet', C, '', { extra: true }),
       ] }),
+      // The ordered par terre start of freestyle and Greco-Roman (UWW Article 44; Mr Shabazz, 2026-12-06: "no proper Par
+      // Terre position start"; not in the PNG): from the line the bottom wrestler lies on the stomach at the centre, the
+      // top wrestler kneels at his side with both hands on the back, the set, the whistle, then the top wrestler covers
+      // the hips. Ends on PARTERRE (S_PARTERRE); the starts from the right end on its mirror image (S_PARTERRE_Mirror).
+      // The game plays the tail of the B-bottom starts after a Greco-Roman passivity (src_branch.py BrStart, src_rules.py).
+      e('To_The_Starting_Line (Par Terre) (whistle)', 'Par Terre Series', 'StartParTerre_BBottom_TopFromLeft', C, '', { extra: true, children: [
+        e('A bottom, top from the left', 'Par Terre Series', 'StartParTerre_ABottom_TopFromLeft', C, '', { extra: true }),
+        e('A bottom, top from the right', 'Par Terre Series', 'StartParTerre_ABottom_TopFromRight', C, '', { extra: true }),
+        e('B bottom, top from the right', 'Par Terre Series', 'StartParTerre_BBottom_TopFromRight', C, '', { extra: true }),
+      ] }),
+      // The rest in par terre of freestyle and Greco-Roman (2026-12-06; not in the PNG): from the referee's position into the PARTERRE
+      // loop, the top wrestler covering the hips; the game plays it when a UWW match comes to rest on TOP (moves/parterre/CoverHipsRest.mjs;
+      // a flow clip, lib_meta.FLOW_SLOTS)
+      e('Par Terre rest (from the referee\'s position)', 'Par Terre Series', 'CoverHipsRest', C, '', { extra: true }),
       // the neutral loop is the left-lead stance cue since 2026-12-03 (TODO.md 2.6; NeutralIdleMovement is outside the branch)
       e('Neutral (idle movement)', '', 'StanceLeftLeadUpright', C),
       e('Idle / Closing', NEU, 'IdleClosing', C),

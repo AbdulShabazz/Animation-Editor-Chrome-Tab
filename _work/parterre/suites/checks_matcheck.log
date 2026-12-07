@@ -1,0 +1,25 @@
+PASS a clip with knees and an elbow under the mat: the ranges of type "mat" name them  B knee_l 33-34 10.6 cm; B knee_l 37-44 15.6 cm; B knee_r 30-30 9 cm; B knee_r 39-44 8.5 cm; B elbow_l 33-34 6.9 cm
+PASS their frames and depths are those of the joint height and the body radius (probe)  5 ranges, tolerance 1.5 cm x rig scale
+PASS motion_metadata.json lists them under validation  10 entries of type mat
+PASS the solved pose of a reported frame carries the mat problem  right foot 6.6 cm below the mat; left knee 15.6 cm below the mat; left foot 6.6 cm below the mat; right knee 7.4 cm below the mat; right foot 6.6 cm below the mat
+PASS the viewport marks it on the mat (ring, disc and line)  15 mat marks on frame 39
+PASS the visible errors of wrestler B and the status bar name it  5 problems on this frame: Wrestler A, right foot 6.6 cm below the mat
+PASS a frame without such a pose has no mat mark  frame 0: 0 marks
+PASS a clip without parts below the mat reports none  {}
+PASS standing: every part is above the mat and the feet touch it (heel and ball, within 0.5 cm)  A foot_l -0.13, A foot_r -0.13, B foot_l -0.13, B foot_r -0.13
+PASS the report says that it found no mat problems  No unreachable targets, joint-limit, intersection or mat problems in the baked range
+PASS Push apart on "calf r passes into the opponent's calf l": the range is no longer reported  41-47: overlap 10.7 -> 3.53 cm (threshold 6.54), moved B's calf_l with foot_l.pos
+PASS one additive track of the wrestler that moves, named for the limb and the frames  Push apart: left shin 41–47
+PASS keys only on frames of the range, weight 0 outside the range and its ease, 100 % on the range  keys 41,43,47, ease 38..50
+PASS one undo step "push-apart"  1 -> 2 steps, reason push-apart
+PASS undo and redo are exact
+PASS Lift on "left knee below the mat" raises the knee and clears the range  37-44: knee -10.2 -> 5.5 cm, depth 15.62 -> 0.58 cm on the range, -0.07 on frame 39; foot_l.swivel
+PASS the track: additive, "Lift: left knee 37–44", one undo step, undo and redo exact  Lift: left knee 37–44
+PASS api.pushApart with an unknown range index answers with an error  There is no range 1000 in the validation report (15 ranges).
+PASS every intersection range has a Push apart button, every mat range a Lift button, other ranges none  5 Push apart, 10 Lift, 1 without
+PASS a click on Push apart adds the track, bakes again and the range leaves the report  info: Baked 49 frames in 17 ms · no problems found | warn: Baked 49 frames in 22 ms · 16 problems found | info: “Push apart: left shin 41–47” added to Wrestler B: an additive track on the left foot target, 3 keys, overla
+PASS a click on Lift adds the second track and the knee range leaves the report  Wrestler B · frames 37–42left knee 15.6 cm below the mat: B: Push apart: left shin 41–47; B: Lift: left knee 37–42
+PASS two undo steps remove both tracks
+PASS the viewport shows the shin overlap before and not after  before: calf r passes 10.7 cm into the opponent's calf l; after: none
+PASS after Lift the knee has no mat mark on its frames  Lift: left knee 37–42; 1 intersections on the frame
+all checks passed

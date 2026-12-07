@@ -37,7 +37,7 @@ PASS spine twist: rotator drives spine_01..03  fk.spine_01.rot,fk.spine_02.rot,f
 PASS spine twist: falloff 20 / 30 / 50 %  8.00, 12.00, 20.00
 PASS spine twist: the chest turns the full angle against the pelvis (follow off)  39.73° for 40°
 PASS the example uses the localStorage lines verbatim
-PASS preset script runs (written here, so trusted)  Ran on 241 frames in 0.8 ms.
+PASS preset script runs (written here, so trusted)  Ran on 241 frames in 0.4 ms.
 PASS the value is cached in localStorage  {"currentRot":"-5.836120316863625"}
 PASS the script drives the head (lagged)  10.48, 57.37, 23.34
 PASS console capture with frames  f0 frame 0 head yaw 0.0 | f30 frame 30 head yaw 19.4
@@ -48,11 +48,11 @@ PASS a failing group contributes nothing; the other groups run  head [5,10,0]
 PASS $bone.world is a point of the previous solve  number 3
 PASS one message per error (no repeat on the next pass)  2 then 2
 PASS a runaway loop is stopped by the time budget  TimeBudgetError: the script used more than 200 ms for one pass over the frames
-PASS the editor stays responsive and other groups run  810 ms for both runaway groups
+PASS the editor stays responsive and other groups run  809 ms for both runaway groups
 PASS a script written here runs
 PASS a script that came with an opened project does not run  Not run: this script came with the project, a clip or another tab. Read it, then tick “Trust scripts in this project”.
 PASS the user is told once  warn: The script of driver group “Imported” is not run until you trust it: Drivers tab (9), “Trust scripts in this project”.
-PASS "Trust scripts in this project" runs it  Ran on 241 frames in 0.4 ms.
+PASS "Trust scripts in this project" runs it  Ran on 241 frames in 0.2 ms.
 PASS trust is not stored in the project
 PASS Duplicate of an untrusted group: both stay untrusted (and after undo)  {"count":2,"after":["untrusted","untrusted"],"head":-0.6833224826388888,"box":false,"undone":["untrusted"],"headUndone":-0.6833224826388888,"viaApi":"untrusted"}
 PASS a script given to api.drivers.addGroup is not trusted by it  untrusted
@@ -61,8 +61,8 @@ PASS its syntax error is located without running it (line 3)  SyntaxError: the s
 PASS a trusted text that escapes the wrapper is a syntax error and runs nothing  SyntaxError: the script closes more blocks or brackets than it opens @3
 PASS Ctrl+S on an edit of an untrusted script keeps the text and does not trust it  untrusted; warn: The script of driver group “Imported” is not run until you trust it: Drivers tab (9), “Trust scripts in this project”. | warn: The text is kept. It is an edit of a script that is not trusted, so it runs only after “Trust scripts in this project”.
 PASS after a reload the script is not run until trusted  Not run: this script came with the project, a clip or another tab. Read it, then tick “Trust scripts in this project”.
-PASS the cache survives the reload  -5.836120316863625 / -5.836120316863625 drvmxb4ux251c motion-editor.project.v1,motion-editor.driver.drvmxb4ux251c.currentRot,motion-editor.rigscales.v1,motion-editor.drivers.ui.v1,motion-editor.ui.v1
-PASS api.trustScripts(true) runs it  Ran on 241 frames in 0.5 ms.; head 57.37
+PASS the cache survives the reload  -5.836120316863625 / -5.836120316863625 drvmxcnid981c motion-editor.driver.drvmxcnid981c.currentRot,motion-editor.project.v1,motion-editor.rigscales.v1,motion-editor.drivers.ui.v1,motion-editor.ui.v1
+PASS api.trustScripts(true) runs it  Ran on 241 frames in 0.9 ms.; head 57.37
 PASS a script trusted in this tab still runs after a reload of the tab  Ran on 241 frames in 0.2 ms (result kept: nothing it reads has changed).
 PASS ticking "Trust scripts in this project" also trusts the earlier texts in the undo history  ok: Ran on 241 frames in 0.2 ms.
 PASS an unrelated edit and an undo give the same motion and leave the stored keys alone  yaw 5.00 / 5.00 / 5.00; stored 1 / 1
@@ -79,7 +79,7 @@ PASS an export without an untrusted script names it and warns  ["From file"] | w
 PASS api.sheet hides the primitives (same PNG as with the layer out of the scene)  48946 bytes; layer drawn in 0 of 1 renders
 PASS without the wrapper the same sheet shows them (the check above can fail)
 PASS Insert: every primitive of both groups is drawn (the copies keep their primitive ids)  2 groups, 2 primitives, 2 drawn
-PASS Insert: a drag previews and keys the dragged group only  drafts drvmxb4v9mv1t|prmmxb4v9mv1u; keys 60:20 10 / none
+PASS Insert: a drag previews and keys the dragged group only  drafts drvmxcnipka1t|prmmxcnipka1u; keys 60:20 10 / none
 PASS Insert: frames before the insert point keep the motion of the timeline (tracks and driver groups)  worst 8.881784197001252e-16
 PASS Insert: the inserted group acts on the inserted frames only, the timeline group not on them  [[30,511]] / [[0,29],[512,null]]
 PASS Insert: inside the inserted frames the clip group drives and the timeline layers do not act  head mid 7.00 20.00 0.00, after 15.00 30.00 0.00; torso composite 7.82 base 7.82

@@ -1,0 +1,143 @@
+PASS setup: the clip list holds presets, a saved clip, two imported FBX entries, two folder files and a still clip  Arm Drag (preset), Sprawl (preset), Recovery (preset), Saved one (saved), T_Pair (imported), T_Pair (imported), Probe (folder), Broken (folder), Hold (imported)
+PASS collapsed, the drawer is a handle bar across the viewport column, directly above the timeline  {"top":634,"bottom":664,"left":272,"right":1280}
+PASS the viewport gives up the height of the handle; the timeline and its controls are not covered  viewport bottom 634, drawer top 634
+PASS the handle reads "Chain" with the number of cards (0)  Chain0Drag animations here, or Ctrl+click them in the clip listSeam hintsPlay
+PASS a click on the handle opens the drawer at its default height (150 px); the viewport shrinks by as much  {"open":true,"height":150,"openHeight":150}
+PASS a second click collapses it
+PASS dragging the handle up 200 px opens the drawer at 30 + 200 px  {"open":true,"height":230,"openHeight":230}
+PASS the height is remembered in localStorage (motion-editor.chain.drawer.v1)  {"height":230}
+PASS dragged far up it stops at its maximum (the viewport keeps 160 px)  458 of 618
+PASS dragging it down sets a smaller height  {"open":true,"height":338,"openHeight":338}
+PASS dragging it down to the timeline collapses it and keeps the open height  {"open":false,"height":30,"openHeight":338}
+PASS a click opens it again at that height
+PASS a double-click on the handle collapses it
+PASS a double-click on the collapsed handle leaves it collapsed, without opening in between  opened 0 times
+PASS a project without cards has no field "chain"
+PASS an entry dropped on the collapsed handle opens the drawer and becomes card 1  [{"card":1,"name":"Sprawl","items":["Sprawl"],"wrestlers":["A","B"],"duration":2.8,"missing":false}]
+PASS the card is in the project: project.chain holds the card and, under a hash of its data, its clip  [{"name":"Sprawl","kind":"preset","clip":"9d79c6f9a47005a3"}]
+PASS adding it is one undo step, named "Chain: add card"  5 of 6: Chain: add card
+PASS Ctrl+click on an entry appends a card
+PASS while an entry is dragged a ghost follows the pointer and the drop position is marked  {"ghost":true,"before":true}
+PASS an entry dropped on the left half of card 1 goes before it  Recovery,Sprawl,Arm Drag
+PASS each card shows its number, name, length and a × button  1 Recovery 3.2 s, 2 Sprawl 2.8 s, 3 Arm Drag 4.0 s
+PASS the rows of the clip list show the numbers of their cards  {"Arm Drag#0":"3","Sprawl#1":"2","Recovery#2":"1","Saved one#3":"","T_Pair#4":"","T_Pair#5":"","Probe#6":"","Broken#7":"","Hold#8":""}
+PASS dragging and Ctrl+click leave the selected row of the list alone
+PASS a card dragged onto the right half of the last card moves to the end  Sprawl,Arm Drag,Recovery
+PASS a card dragged onto the left half of card 2 goes before it  Sprawl,Recovery,Arm Drag
+PASS one entry can give several cards  1·4
+PASS every distinct clip is stored once: four cards, three clips, cards 1 and 4 refer to one clip  project.chain 33849 characters: Sprawl 12910, Recovery 10491, Arm Drag 10123
+PASS Esc during a drag cancels it: no card is added, no undo step is made and the row is not selected
+PASS × on a card removes only that card; the clip list keeps the entry
+PASS the clip of the removed card stays for the other card that plays it: the project is what it was before that card
+PASS Clear removes every card and leaves the clip list
+PASS without cards the project has no field "chain" again: it is the project from before the first card
+PASS each of the eight changes (cards added by a drop and by Ctrl+click, moved, removed with ×, Clear) is one undo step with its name  Chain: add card, Chain: add card, Chain: add card, Chain: move card, Chain: move card, Chain: add card, Chain: remove card, Chain: clear
+PASS the History list says what each step changed  chain cards 0 → 1 | chain cards 1 → 2 | chain cards 2 → 3 | 3 chain cards | 2 chain cards | chain cards 3 → 4 | chain cards 4 → 3 | chain cards 3 → 0
+PASS the changes are stored by the autosave and the persistent history of the editor, and by nothing else  idb.put:history, session:motion-editor.project.v1, local:motion-editor.project.v1, session:motion-editor.history.head.v1
+PASS Ctrl+Z takes back one change at a time, exactly: Clear, ×, the cards added and moved, down to the project without cards
+PASS the drawer and the rows of the clip list follow the undo (after two steps: four cards, the entry of two cards marked 1·4)  1 Sprawl,2 Recovery,3 Arm Drag,4 Sprawl 1·4
+PASS Ctrl+Y brings each change back, exactly
+PASS a click on a step of the History list returns to the cards of that step  11Chain: add card  chain cards 3 → 422:26:24
+PASS api.exportClip of the project without cards is what it was before the cards (FBX, GLB, metadata, project)  5725678 characters
+PASS Ctrl+click opens a collapsed drawer
+PASS the FBX entries of A and B of one clip next to each other form one card, marked A + B  Arm Drag , T_Pair A + B, Probe , Broken , Sprawl 
+PASS a folder file shows its type until it has been read (the seam hints read it in the background; the unreadable one keeps its type)  2.8 s, JSON
+PASS Play starts the preview of the cards one after another  1 Arm Drag
+PASS the folder files are read from disk; the file that cannot be read is skipped with a message  Broken
+PASS each card plays at its own frame rate and length  [[1,60,241,4],[2,60,193,3.2],[3,60,169,2.8],[5,60,169,2.8]]
+PASS the pair plays both wrestlers from their own files
+PASS Space pauses the preview
+PASS a seek shows the card and frame asked for  1:100,2:50,3:30,5:120
+PASS time maps onto the cards: 8.2 s is frame 60 of card 3  3:60
+PASS playing on, card 1 ends and card 2 (the pair) follows  2 T_Pair (A + B) 4.6084
+PASS the viewport names the card that plays (number and name)  2 / 5 T_Pair (A + B)
+PASS the card that plays is highlighted in the drawer, and its rows in the clip list  T_Pair,T_Pair
+PASS the cards after a cut are marked (the seam into card 5 comes from card 3, card 4 was skipped)  - cut cut - cut
+PASS the card that could not be read is marked
+PASS at the end of the last card the preview holds its last frame  5:168 atEnd true
+PASS then it ends by itself and the timeline shows again  {"reason":"end","steps":4,"loops":0,"skipped":["Broken"]}
+PASS the Loop button switches loop on
+PASS with loop the first card follows the last one  1:30 loops 1
+PASS Esc stops the preview
+PASS while it plays the button reads Stop, and pressing it stops  Stop
+PASS the previews wrote nothing: no autosave, no history, no snapshot
+PASS afterwards the tab is exactly as before: project (with its cards), frame, selection, active tab, undo history, autosave, clip library
+PASS the undo history has no step of its own
+PASS on every probed frame the preview shows what Quick Load of the entry shows in the timeline  0.000 cm, 0.000 cm, 0.000 cm, 0.000 cm
+PASS the probed frames differ from card to card (the check can fail)
+PASS Seam hints are on by default; every seam between neighbouring cards is measured without a preview  1>2:0 cm 0°, 2>3:0.56 cm 1.17°, 3>4:94.75 cm 61.8°, 4>5:1.53 cm 5.2°
+PASS a clean seam (a still clip followed by itself) shows nothing between the cards
+PASS every cut has an amber badge with its largest gap  2:0.6 cm, 3:95 cm, 4:1.5 cm
+PASS a click on a badge opens the hint panel of that seam  Seam 3 → 4 cut · largest gap 95 cm ×
+PASS the panel names the largest differences per wrestler and body part, with their direction  Root Travel: card 4 starts 77 cm further left than card 3 ends, turned 42° to the right. | Pelvis: card 4 starts 79 cm further left than card 3 ends, rotated 42°. | Right foot: card 4 starts 91 cm further left than card 3 ends.
+PASS and makes one suggestion: a transition clip, for this large gap  Suggestion: Needs a transition clip between card 3 and card 4: Wrestler A starts 79 cm away from where it ends.
+PASS the panel says the same as api.chain.seams()
+PASS a second click on the badge closes the panel
+PASS a small gap suggests keying the end of the earlier card, or changing the start of the later one  Suggestion: Small gap: key the last frames of card 4 (“Sprawl”) to the first pose of card 5 (“Recovery”), mostly Wrestler B's left fingers and Wrestler B's right fingers; or change the start of card 5 instead.
+PASS Esc closes the panel
+PASS a click elsewhere closes it
+PASS Show in viewport opens the seam view: the preview, paused on the last frame of card 3  3:240
+PASS the viewport shows an outline of the first pose of card 4 and a line from every joint that does not meet  {"visible":true,"from":3,"to":4,"cm":94.75,"seamView":true,"segments":42,"joints":46,"gaps":26,"maxGap":94.75}
+PASS the bar in the viewport names the seam  Seam view: card 3 → card 4, cut 95 cm. The outline is the first pose of card 4; lines run from each joint to its place in it.
+PASS a frame earlier the outline still shows (the last 0.4 s before a cut)
+PASS it is hidden in the middle of a card, after the seam and before a clean seam
+PASS in time: 0.3 s before the cut the outline shows, 0.6 s before it does not
+PASS Esc closes the seam view, and the outline leaves the scene
+PASS the Seam hints switch turns them off: no badges, stored in localStorage
+PASS with the hints off a preview shows no outline before a cut
+PASS switched on again, the badges come back
+PASS the hints stored nothing but their switch  local:motion-editor.chain.hints.v1, local:motion-editor.chain.hints.v1
+PASS and changed nothing: project, frame, selection, tab, undo history, autosave, clip library
+PASS the cards are as they were
+PASS the measured gaps agree with Quick Load of the two cards: every body part (size and height), the pelvis and the largest gap  largest error 0.012 cm
+PASS cards of a saved clip, the FBX pair, a folder file and a preset  Saved one,T_Pair (A + B),Probe,Recovery
+PASS × on the entries removes them from the clip list (the preset is hidden)  Arm Drag (preset), Sprawl (preset), Broken (folder), Hold (imported)
+PASS their cards stay in the drawer
+PASS and they still play: every card, the folder file read through the handle the card keeps  Saved one,T_Pair (A + B),Probe,Recovery
+PASS the folder card shows the same pose as before its entry was removed  0.000 cm
+PASS a right-click on a card opens its menu: Play from here, Return to Quick Load, Remove from chain  Play from here,Return to Quick Load,Remove from chain
+PASS Esc closes the menu
+PASS a click elsewhere closes it
+PASS Return to Quick Load puts the folder card back into the clip list as an imported entry and selects it  Arm Drag (preset), Sprawl (preset), Recovery (preset), Broken (folder), Hold (imported), Probe (imported)
+PASS the card stays in the drawer and now belongs to that entry
+PASS the card holds the data of that entry from now on, in place of the folder file: one undo step, "Chain: return to Quick Load"  imported, Chain: return to Quick Load
+PASS api.undo() makes it the card of the folder file again (the entry stays in the list), api.redo() the card of the entry  folder then imported
+PASS it is stored with the imported entries (kept after a reload), as clip data, not as a file handle  Hold, Probe
+PASS it Quick Loads without the folder (the folder was deleted) and shows what the folder card showed  0.000 cm
+PASS a card of a removed saved clip comes back as an imported entry  Arm Drag (preset), Sprawl (preset), Recovery (preset), Broken (folder), Hold (imported), Probe (imported), Saved one (imported)
+PASS a card whose entry is still in the list adds no duplicate: the entry is selected and the message says so  “Sprawl” is in the clip list already; selected it.
+PASS Return to Quick Load of the folder card again adds nothing either
+PASS Remove from chain removes the card and leaves the entry
+PASS removing a card with the menu is one undo step, "Chain: remove card": api.undo() brings the card back, api.redo() removes it again  Saved one,T_Pair (A + B),Probe,Recovery,Sprawl
+PASS Return to Quick Load of a pair card brings back both entries (A and B) as imported entries
+PASS Quick Load of the two returned entries shows what the pair card showed  0.000 cm
+PASS a card of a folder file stores what identifies the file (the folder, the file name, the wrestler) and no clip data  [{"name":"Probe2","kind":"folder","file":"Probe2.motion.json","folder":"chainlib"},{"name":"T_Pair_A","kind":"folder","file":"T_Pair_A.fbx","folder":"chainlib","wrestler":"A"}] Saved one,T_Pair (A + B),Probe,Recovery,Probe2,T_Pair_A (A only)
+PASS after a reload the drawer starts collapsed, with the cards of the project (the autosave of the tab)  Saved one,T_Pair (A + B),Probe,Recovery,Probe2,T_Pair_A (A only)
+PASS the undo history is restored with the cards: Ctrl+Z after the reload takes the last card back, Ctrl+Y brings it back  Chain: add card: Saved one,T_Pair (A + B),Probe,Recovery,Probe2
+PASS the entries returned to Quick Load are still in the clip list after the reload  Arm Drag (preset), Sprawl (preset), Recovery (preset), Hold (imported), Probe (imported), Saved one (imported), T_Pair (imported), T_Pair (imported)
+PASS the rows of the clip list show the numbers of their cards again: a card finds its entry by its data  {"Arm Drag#0":"","Sprawl#1":"","Recovery#2":"4","Hold#3":"","Probe#4":"3","Saved one#5":"1","T_Pair#6":"2","T_Pair#7":"2"}
+PASS and opens at the remembered height  210
+PASS the cards of the folder files are missing while their folder is not connected: greyed, with a tooltip that names the file and the folder to connect  Missing: “Probe2.motion.json” of the folder “chainlib” is not connected. Connect the folder “chainlib” again (the folder button of the Animations panel, or Reconnect there) and this card plays again. Card 5: Probe2 (folder: Probe2.motion.json) Drag to move it; double-click to play from here; right-click for more.
+PASS the preview skips the missing cards with its message and plays the others  Chain preview: “Probe2” could not be loaded and is skipped (its file “Probe2.motion.json” is in the folder “chainlib”, which is not connected). | Chain preview: “T_Pair_A” could not be loaded and is skipped (its file “T_Pair_A.fbx” is in the folder “chainlib”, which is not connected). | Chain preview: 4 cards, 12.00 s. 3 cuts: card 1 to 2 (1.5 cm), card 2 to 3 (8.0 cm), card 3 to 4 (1.5 cm).
+PASS a card with clip data of its own plays after the reload what it played before  0.000 cm
+PASS the Animations panel offers Reconnect for the folder of the cards
+PASS after Reconnect the cards of its files are no longer missing and belong to the files of the folder again  {"Arm Drag#0":"","Sprawl#1":"","Recovery#2":"4","Hold#3":"","Probe#4":"3","Saved one#5":"1","T_Pair#6":"2","T_Pair#7":"2","T_Pair_A#8":"6","Probe2#9":"5"}
+PASS and they play again what they played before the reload  0.000 cm, 0.000 cm
+PASS Save (the button of the top bar) writes the cards into the project file  T_Pair_Take_01.motion.json
+PASS Open (the button of the top bar) of the saved file brings its cards back, as the undo step of the Open  Saved one,T_Pair (A + B),Probe,Recovery,Probe2,T_Pair_A (A only) (Open file)
+PASS and they play: the cards with clip data from the file, the cards of folder files from the connected folder
+PASS Quick Load of an entry (the play button of its row) replaces the timeline and leaves the cards  Arm Drag: Saved one,T_Pair (A + B),Probe,Recovery,Probe2,T_Pair_A (A only)
+PASS New starts a project without cards; Ctrl+Z brings the project before and its cards back  New project
+PASS a dropped project file without cards replaces the timeline and keeps the cards of the drawer  Saved one,T_Pair (A + B),Probe,Recovery,Probe2,T_Pair_A (A only)
+PASS a dropped project file with cards of its own brings them, with a message; undo of that Open brings back the project before, with its cards  Recovery
+PASS api.setProject shows exactly the cards of the project it is given (none, then six), and api.project() returns them
+PASS a project that is set loses cards that cannot be read, clips without a card, and a chain without cards  Recovery; clips 1
+PASS a recovery snapshot holds the cards: restoring it brings them back  snap:rs9w45:mxcploim:2
+PASS Clone to new tab hands the project to the new tab with its cards
+PASS Clone (the timeline saved as a clip and continued under a new name) keeps the cards; the saved clips hold none  Chain clone: false,false
+PASS mirror and a timing change (60 to 30 fps) change the timeline and leave the cards as they are  Bare (mirrored), 30 fps
+PASS exports do not carry the cards: FBX (with its editor data), GLB and metadata are the same with and without them; only the project of api.exportClip() has the field  A.fbx,A.glb.b64,B.fbx,B.glb.b64
+PASS at the end the tab holds its six cards
+
+screenshots: D:\crc_wav\NCWChampionships\Animations\_work\parterre\suites\checks_chain\chain\chain_collapsed.png, D:\crc_wav\NCWChampionships\Animations\_work\parterre\suites\checks_chain\chain\chain_drawer_open.png, D:\crc_wav\NCWChampionships\Animations\_work\parterre\suites\checks_chain\chain\chain_pair_folder.png, D:\crc_wav\NCWChampionships\Animations\_work\parterre\suites\checks_chain\chain\chain_preview.png, D:\crc_wav\NCWChampionships\Animations\_work\parterre\suites\checks_chain\chain\chain_returned.png, D:\crc_wav\NCWChampionships\Animations\_work\parterre\suites\checks_chain\chain\chain_menu.png, D:\crc_wav\NCWChampionships\Animations\_work\parterre\suites\checks_chain\chain\chain_missing.png
+all checks passed

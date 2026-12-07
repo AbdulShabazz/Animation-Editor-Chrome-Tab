@@ -1,0 +1,85 @@
+PASS api.footLock is installed  DEFAULTS,PREFIX,apply,check,clear,detect,isFootLock,pins,proposals,remove,settings,stale
+PASS default settings  {"feet":true,"knees":false,"hands":false,"who":"both","height":3,"speed":25,"hold":0.1,"maxSlide":10,"blend":0.05}
+PASS FOOT LOCK section in the Contacts tab, between SOLVE PRIORITY and GRIPS AND MAT PINS  ADD | SOLVE PRIORITY | FOOT LOCK | GRIPS AND MAT PINS
+PASS the test clip: the left foot of A slides before foot lock  {"ball_l":3.35,"foot_l":3.35}
+PASS detection result at 60 fps  hold 6, blend 3, 8 ms
+PASS the drifting foot: one range over the planted frames  A:foot_l:0-66, A:foot_l:86-120
+PASS the slide is measured  3.35 cm, 0.71 cm
+PASS the step is not a planted range  0-66, 86-120
+PASS the second plant after the step  A:foot_l:86-120
+PASS the standing foot: the whole clip, no slide  A:foot_r:0-120 0
+PASS wrestler B: both feet
+PASS proposals are checked when they slide less than the maximum
+PASS flat on the mat: the anchor of a foot is the ankle at its rest height  {"pos":[22.858,8,-47.071],"orient":true,"yaw":10}
+PASS blends outside the range, clipped to the clip
+PASS the list shows every range with its frames and slide  ["A · Left foot 0–66 3.4 cm","A · Right foot 0–120 0.0 cm","A · Left foot 86–120 0.7 cm","B · Left foot 0–120 0.0 cm","B · Right foot 0–120 0.0 cm"]
+PASS the section counts them and offers Apply  5 found, Apply 5
+PASS the rule is stated  At 60 fps: planted means within 3.0 cm of the mat and slower than 25 cm/s for at least 6 frames. Pins are placed flat on the mat at the average position, with blends of 3 frames.
+PASS timeline: one row per wrestler and limb  Lock: L foot 2, Lock: R foot 1, Lock: L foot 1, Lock: R foot 1
+PASS timeline: the range is drawn as a bar, the step is not  183,125,27 / 21,25,30
+PASS screenshots of the panel and the timeline  D:\crc_wav\NCWChampionships\Animations\_work\parterre\suites\checks_footlock\footlock
+PASS Apply (click) is one undo step "foot lock"  0/1 → 1/2 foot lock
+PASS one mat pin per checked range  Foot lock: Left foot A 0-66, Foot lock: Right foot A 0-120, Foot lock: Left foot A 86-120, Foot lock: Left foot B 0-120, Foot lock: Right foot B 0-120
+PASS the pin covers the range with short blends, flat on the mat  {"id":"pinmxcpltio8","type":"pin","name":"Foot lock: Left foot","char":"A","eff":"foot_l","start":0,"end":66,"blendIn":0,"blendOut":3,"enabled":true,"orient":true,"pos":[22.858,8,-47.071],"footLock":true,"yaw":10}
+PASS the foot holds still over the range (within 0.5 cm)  {"ball_l":0,"foot_l":0}
+PASS the second plant holds still as well  {"ball_l":0}
+PASS after Apply the list shows the ranges held by the new pins  ["Held by “Foot lock: Left foot” (frames 0–66).","Held by “Foot lock: Right foot” (frames 0–120).","Held by “Foot lock: Left foot” (frames 86–120).","Held by “Foot lock: Left foot” (frames 0–120).","Held by “Foot lock: Right foot” (frames 0–120)."]
+PASS timeline: held ranges are grey  65,72,83
+PASS Apply with nothing checked adds nothing and no step
+PASS a range over a foot-lock pin is skipped and names it  overlaps “Foot lock: Left foot” (frames 0–66) / overlaps “Foot lock: Left foot” (frames 0–66)
+PASS detecting again proposes nothing over the pins
+PASS apply checks its ranges: overlaps within one call, unknown wrestler, limb and frames  no such wrestler / the limb must be one of foot_l, foot_r, knee_l, knee_r, hand_l, hand_r / the frames must be whole numbers with 0 ≤ start ≤ end ≤ 120 / overlaps another range of this call
+PASS a hand pin from apply(ranges) holds the orientation
+PASS back at the state after Apply  1/3
+PASS undo restores the project exactly
+PASS after undo the proposals are marked out of date and Apply waits for a detection
+PASS redo restores the pins exactly
+PASS a planted range is cut around a pin of the same limb  A:foot_r:0-22 trimmed Planted on frames 0–120; “Right foot pin” (frames 30–60) already holds the rest. / A:foot_r:70-120 trimmed Planted on frames 0–120; “Right foot pin” (frames 30–60) already holds the rest.
+PASS the pieces leave room for both blends  0-22 (0/3), 70-120 (3/0)
+PASS the list says which pin holds the rest
+PASS a range with no piece long enough is listed as held and cannot be checked  A:foot_r:0-120 held
+PASS check() refuses a held range
+PASS Apply keeps the pin and adds pins that never act on the same frame  0-25, 67-120
+PASS the result lists what was added
+PASS the button counts the foot-lock pins  Remove foot-lock pins (6)
+PASS Remove foot-lock pins (click) takes them out in one step and keeps the other pin  6 → Right foot pin, foot lock removed
+PASS the list is detected again: the ranges can be applied again
+PASS undo brings the pins back exactly
+PASS api remove()
+PASS foot-lock pins are known by their flag or their name
+PASS mirror keeps the foot-lock pins, with the side words swapped
+PASS Remove takes out the mirrored pins
+PASS without proposals: no list, no rows, Apply and Clear are off
+PASS Detect (click) lists the ranges  A:foot_l:0-66,A:foot_r:0-120,A:foot_l:86-120,B:foot_l:0-120,B:foot_r:0-120
+PASS the Knees and Hands boxes (click) switch the limbs and detect again
+PASS Min hold (typed) changes the limit and the list follows  1.5: 0–120, 0–120, 0–120
+PASS Tab commits a field and the next one keeps the focus
+PASS the second field takes its value too  {"feet":true,"knees":false,"hands":false,"who":"both","height":2.5,"speed":30,"hold":0.1,"maxSlide":10,"blend":0.05}
+PASS Max slide (typed): a range that slides more is listed unchecked with the reason  Slides more than 2.0 cm, probably a step: left unchecked.
+PASS the wrestler choice limits the list  A · Left foot, A · Right foot, A · Left foot
+PASS a box of the list (click) unchecks its range
+PASS timeline: an unchecked range is drawn as an outline  44,51,61
+PASS a click on its timeline bar checks it again  182,124,27
+PASS the arrow of a row goes to its first frame
+PASS an edit marks the list out of date: Apply waits for Detect
+PASS Detect again brings Apply back
+PASS Clear (click) removes the list and the timeline rows
+PASS the section stays closed when the panel is rebuilt
+PASS at 30 fps the limits in frames follow the rate  hold 3, blend 2
+PASS the same ranges in time  0-33 3.35, 43-60 0.71
+PASS the rule names the frames at 30 fps  At 30 fps: planted means within 3.0 cm of the mat and slower than 25 cm/s for at least 3 frames. Pins are placed flat on the mat at the average position, with blends of 2 frames.
+PASS the foot holds still at 30 fps  {"ball_l":0,"foot_l":0}
+PASS a knee on the mat is found  A:knee_l:0-60 slide 0.39 height 0.94
+PASS a hand on the mat is found  A:hand_l:0-60 slide 2.5 (before: {"calf_l":0.5,"hand_l":2.5})
+PASS the knee pin: one shin radius above the mat, no orientation  {"pos":[14.899,5.5,-61.732],"orient":false}
+PASS the hand pin: its average height (not below one hand radius) and orientation  {"pos":[22.6,5,-13.85],"orient":true,"rot":[0.097117,-0.464,-0.594307,0.649671]}
+PASS knee and hand hold still after Apply  before {"calf_l":0.5,"hand_l":2.5}, after {"calf_l":0,"hand_l":0}
+PASS timeline rows for knees and hands  Lock: L foot, Lock: R foot, Lock: L knee, Lock: L hand
+PASS the settings are stored
+PASS and come back after a reload
+PASS values outside the limits are clamped or ignored  {"feet":true,"knees":false,"hands":false,"who":"both","height":0,"speed":30,"hold":5,"maxSlide":10,"blend":0.05}
+PASS load SK_Male
+PASS Knee Tap (SK_Male): the standing feet are found on both wrestlers  9 ranges in 10 ms: A:foot_l:0-3, A:foot_r:0-4, A:foot_l:11-18, A:foot_r:41-48, A:foot_l:42-48, B:foot_l:0-20, B:foot_r:0-10, B:foot_l:42-48, B:foot_r:42-48
+PASS the planted feet of the clip slide little
+PASS no errors of foot lock in the console
+all checks passed

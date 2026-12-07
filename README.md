@@ -2420,6 +2420,34 @@ This was checked on the FBX curves: root translation 0 throughout, pelvis X and 
 `L_Idle`. `manifest.json` marks them `solo: true`. The import script brings each one in as a single sequence named
 like the clip. B stands still on his mark in the editor projects and is not exported.
 
+**The high reach, its way back (2026-12-06).** Mr Shabazz reported "hand anomalies"; in the game the elbow of
+`N_HandsReachHighL/R` jumped 55 cm in one frame. The editor's arm takes the elbow's direction from a reference fixed to the
+chest (`tools/dsl.mjs`, arms). On the line through the shoulder along that reference (forward, up and in) the arm has no
+elbow direction, and the high reach lies 18 cm from that line. The hand's way up was taken 12 cm round the line on
+2026-12-04 (`via`, frame 3). Its way back was still the straight one and passed 1.5 cm from the line on frame 10: the
+reference turned 123 degrees between two 60-fps frames and the elbow went over the top, from 20 cm above the shoulder to
+23 cm below it in one frame.
+
+The elbow's direction on the keys cannot cure that. Keys sit on the 30-fps frames and the export samples the frames
+between them: with the hand's path kept and a direction written on every frame of the way back, 24 cm remained on one
+frame. So the hand now comes back through the place it went up through (`via` again, on frame 10, with the elbow out and
+half down: `[0, ±1, -0.5]`), and the last segment arrives with `out`.
+
+| Largest step in one 60-fps frame, male (female) | before | after |
+|---|---|---|
+| Elbow, library FBX | 44.7 cm (39.0) | 12.5 cm (11.6) |
+| Elbow, MetaHuman solve (`Tools/branch_solve.py`) | 46.8 cm (42.1) | 12.7 cm (11.7) |
+| Any joint of the MetaHuman | 57.5 cm (52.0) | 14.8 cm (14.1) |
+| Hand, library FBX | 10.0 cm (9.3) | 9.7 cm (8.9) |
+| In the game after the whistle: the player's elbow against his shoulder | 46.6 cm (41.9) | 12.7 cm (13.0) |
+
+What stayed: frames 0 to 14 at 60 fps (the way up and the reach) are the same in every joint; the reach target, the
+frames of the keys 7 and 13 (the hand is back on 13 and still to 15), the 0.5 s, the notify state
+`Cue.Hands.ReachHigh.*` and `Outcome_Done`; the low reaches (not exported again). What changed: the hand and the elbow of
+the reaching arm on frames 15 to 25, the hand by 14.1 cm at most (female 13.1, on frame 20). The way up moves the elbow
+11.1 cm in a frame, so the clip's largest step is now its own speed. A smaller detour is worse: 9 cm from the old path
+leaves 15 cm elbow steps, 6.5 cm leaves 22.
+
 ### Position idles of the library (2026-12-04)
 
 Mr Shabazz: "These require idles (1s-1.5s)". Two positions that clips end on had no idle of their own, unlike the
@@ -3288,6 +3316,147 @@ Left:
   estimate (Arm Spin, Hip Toss, Head and Arm, Fireman's Carry, Knee Snatch, Double Underhook, Body Lock Inside Trip, Snatch
   Single, Hip Lock); elbow flips at grip releases after the first beat (Near Fall 3 at frame 20, Tilt Near Fall 3 at 21,
   the cradle rungs at 12 to 17) and a knee in Build to Base Far Cradle at frame 16, as before.
+
+### The warm-up and the walk to the line (2026-12-06)
+
+Mr Shabazz, 2026-12-06: "There are visual artifacts and hand anomalies in the MetaHuman warmup animations." The warm-up
+(`Match Flow/Warmup`, `moves/br_flow/Warmup.mjs`) and the walk that follows it in the game (`Match Flow/To_The_Starting_Line
+(whistle)`, `moves/starts/StartNeutral.mjs`) were captured frame by frame in the game and measured in the library
+(`D:\crc_wav\NCWChampionships\IMPLEMENTATION_NOTES.md`, "Warm-up artifacts"). What was wrong in the library, and what the
+clips are now (the same drills in the same order; the warm-up 7.07 s since the separate turns, the walk 4.00 s as before;
+both sexes and both mirror images exported):
+
+- **The quarter turns snapped.** A turned in 2 frames at 30 fps (frames 78 to 80: his drills had been moved 8 frames
+  early, onto the last head-roll key) and B turned back in 4 (174 to 178). At 60 fps the hips turned up to 40.9 degrees
+  in one frame and the hands moved 16.5 cm. Both feet turned about their ankles, so the balls of the feet swept 17 cm over
+  the mat and the feet ended one behind the other on a line. A first repair made the turn part of the step into the
+  stance and of the recovery (6.00 s; hips 3.3 degrees per frame, hands 5.9 cm). Mr Shabazz, the same day: "I'd rather
+  the player make a turn before the fake-shot, recover, then face the other player. Do not combine, to create unnatural
+  sports movements." So each turn is a movement of its own now. The order: weight shifts, head rolls, the quarter turn
+  (24 frames at 30 fps, a key every 3), the step into the stance (14), the level change, the fake shot, the hold, the
+  recovery (18), the turn back (24). The turn is a pivot, not a step: the foot on the side he turns to turns on its heel
+  (`onHeel`, the toes just off the mat), the other on its ball (`onBall`, the heel just off the mat), both stay on the
+  mat, and he ends at a right angle to the opponent with the feet one ahead of the other and 9 cm apart sideways, where
+  the stance wants them. The turn starts and stops over 3 frames (`share`) and runs evenly between: the hips turn 2.32
+  degrees per 60-fps frame at most, the hands move 4.6 cm (female 4.1) and the trail ankle 0.9 cm, under the 1 cm at
+  which `tools/steps.mjs` takes a foot as moved. The step into the stance begins after the turn has ended, and the turn
+  back after the recovery has ended. `tools/steps.mjs` counts three distinct steps per wrestler, with no overlaps (into
+  the stance, the fake, the recovery). No drill was made faster: the clip is 32 frames (1.07 s) longer, 7.07 s, and the
+  game reads the length from the asset, so the walk and the whistle come 1.07 s later.
+- **The hands stood in the shoulders at the low point of the level change.** The hands kept their height (90) while the
+  pelvis went from 74 to 58, so the elbows folded 179 degrees with the hands 8 cm from the shoulder joints. The hands now
+  go down with the shoulders (`hL: [42, 16, 67]`): at most 132 degrees in the whole clip, which is the arm of the stance
+  itself.
+- **The fake shot.** The lead foot slid 26 cm over the mat (no key between the stance and the fake) and the level was 50,
+  at which the MetaHuman (legs 18 cm longer) lies the trail shin on the mat. It has a middle key with the foot off the
+  mat, the level is 57, the trail foot is on its ball (`heelUp(…, 30)`) and the hands reach to the legs
+  (`[58, 16, 58]`, `[58, -13, 58]`).
+- **The set of the walk, A.** `NEUTRAL_START` (`moves/starts/poses.mjs`) lowered A's pelvis 5 cm and kept NA's hands, which
+  put them 12 cm from the shoulder joints (elbows 159 degrees). The hands are 8 cm lower and 2 forward now
+  (`[44, ±16, 84]`): 139 degrees, as B's. Nothing else of the walk changed; its notifies are where they were.
+- The event notifies of the warm-up (30 fps frames): Weight shifts 4, Head rolls 40, Quarter turn 78 (new), Stance 102,
+  Level change 116, Fake shot 142, Recover 166, Turn back 184 (new); `Outcome_Done` on the last frame. A's drills: the
+  turn 76 to 100, the stance 114, down 128, up 141, the fake 157, held to 164, recovered 182, facing again 206; B's follow
+  by 3 to 4 frames.
+
+On the MetaHumans the standing arms were bent 82 degrees with the hands at the hips although the library's hang 48: that
+came from the game's solve, not from these clips, and is fixed there (`Tools/branch_solve.py`, the hanging-arm rule). Left as
+it is: the hands of the stance itself (in front of the chest, the fingers toward each other), which is the pose of every
+neutral clip of the library and of the game's stance loop.
+
+### The par terre start (2026-12-06)
+
+Mr Shabazz, 2026-12-06: "The game's Freesstyle and Greco wrestling styles has no proper Par Terre position start or idle
+animations. Locate the authored ones in the Animations/ folder, import them into the game and properly integrate them into the
+Freestyle and Greco animation branches and or chains." and "Correct and or I agree, to all. Author the missing animation in
+MotionEditor.html." The library had the par terre idle (`S_PARTERRE`, `Position idles/PARTERRE`, and its mirror image) and the
+Par Terre Series, but no start. The start is new, written in the spec language like the Top / Down starts and exported by
+`node tools/branch.mjs export` (the editor's own engine and FBX export):
+
+| Entry (`Match Flow/To_The_Starting_Line (Par Terre) (whistle)/`) | Clip | Ends on |
+| --- | --- | --- |
+| the entry itself: B bottom, A top from the left | `T_StartParTerre_BBottom_TopFromLeft` | `PARTERRE` (`S_PARTERRE`) |
+| `A bottom, top from the left` | `T_StartParTerre_ABottom_TopFromLeft` | `PARTERRE (A bottom)` |
+| `A bottom, top from the right` | `T_StartParTerre_ABottom_TopFromRight` | `PARTERRE (A bottom) (mirror image)` |
+| `B bottom, top from the right` | `T_StartParTerre_BBottom_TopFromRight` | `PARTERRE (mirror image)` (`S_PARTERRE_Mirror`) |
+
+Each is 469 frames at 60 fps (7.80 s), male and female, `_A.fbx`, `_B.fbx`, `.notifies.json` and a `.motion.json` that opens in
+MotionEditor.html. Their mirror images are under `Mirror images/Par terre start ... (mirror image)/` (`..._Mirror`), as for every
+clip without a side. Specs: `moves/starts/_parterre.mjs` (the keys and the poses), `StartParTerre_BBottom_TopFromLeft.mjs`,
+`StartParTerre_ABottom_TopFromLeft.mjs` (the roles exchanged: `swapRoles`), `StartParTerre_BBottom_TopFromRight.mjs`,
+`StartParTerre_ABottom_TopFromRight.mjs` (the mirror images of both wrestlers' keys). Legal in freestyle and Greco-Roman, not in
+folkstyle (par terre); next: the Par Terre Series.
+
+What it shows, by the UWW rules (January 2026, Article 44, "Ordering of parterre position", printed page 31): "The bottom wrestler
+must lie on his stomach in the center of the mat. Arms shall be stretched out to the front and legs shall be stretched out to the
+back. ... Hands and feet of the bottom wrestler must touch the mat. The top wrestler is placed sideways to the opponent, with both
+knees on the mat, placing both hands on the back the opponent without any hesitation after the parterre position is ordered."
+Then the whistle, after which the bottom wrestler may defend. In order (60 fps frames; the event notifies carry these names):
+
+- From the line (as the Top / Down starts: A at -70, B at +70), the top wrestler turns on the spot toward the bottom wrestler's
+  left side (`TopStepsAside` 4), walks there in two strides and turns to face the place where he will lie; the bottom wrestler
+  (`BottomWalksIn` 12) walks past the centre in two strides, turns about on the spot, and puts the left foot back into his
+  stance. He squats, kneels by rolling over the toes, puts the hands down and lowers himself onto the stomach, arms stretched
+  out to the front, legs to the back (`BottomDown` 282, `BottomSet` 288).
+- The top wrestler kneels on both knees at his side (`TopKneels` 308) and places both hands on his back (`HandsOnTheBack` 326:
+  the right hand on the lower back, the left between the shoulder blades).
+- Both are still (`Set` 332): one shallow breath each, a few frames apart, as in the Top / Down set (the farthest any joint moves
+  from the set frame: 0.62 cm male, 0.52 female). The whistle (`Whistle` 400, 1.13 s later).
+- The top wrestler covers the hips (`Cover` 408): chest onto the lower back, arms round the hips, both knees swing behind
+  together, the right leg high over the bottom wrestler's legs and down beside his right foot (0.23 s for that last move);
+  the bottom wrestler takes the defensive posture (elbows in, head up). `Outcome_Done` 462; the last frame is the
+  position itself.
+
+The motion rules, checked on the exported clips:
+- **Steps** (`tools/steps.mjs`, both sexes): 3 per wrestler. Bottom: two strides, the step back into the stance. Top: two
+  strides, the cover (both knees together; on the female rig the kneel and the cover count as that one step).
+- **Turns are movements of their own** (his words today, about the warm-up: "Do not combine, to create unnatural sports
+  movements"): every turn is a pivot with keys of its own between steps, never inside one. As in the warm-up, a foot turns on
+  its heel or on its ball, not about its ankle: the top wrestler's first turn (50 degrees, frames 4 to 34) on the left heel and
+  the right ball, his quarter turn to face (96 to 144) on the right heel and the left ball, the bottom wrestler's about-turn
+  (92 to 176) on the right heel and the left ball; the balls stay within 0.14 cm and the heel feet's ankles within 0.7 cm of
+  their places, the moving ankle under 1 cm per 30-fps frame (no step for the counter). A first draft turned both feet about
+  their ankles (the balls swept the mat), the about-turn in 18 frames; it takes 42 now, and the clip grew from 6.80 to 7.60 s.
+  The game's first test (hold h1) then found the bottom wrestler's foot 1.7 cm off the loop when the player was on the bottom:
+  the asset solve lets a foot near the opponent go with the opponent's part, and the top wrestler's right shin, swept low across
+  the bottom wrestler's right ankle (6.8 cm off it), dragged that foot 17 cm sideways and back in the last 0.4 s, which the source
+  does not have. The right leg now crosses high, 19 cm or more from the ankle, and comes down beside the foot over 7 frames (30 fps);
+  the clip grew to 7.80 s. Solved, the bottom wrestler's feet now move at most 0.89 cm per 60-fps frame in the cover (2.17
+  before), and three frames before the end the bottom wrestler is 0.26 cm (female 0.21) and the top wrestler 0.67 cm (0.70)
+  from the loop (1.57 and 0.77 before).
+- **No bounce or snap:** the largest distance any joint moves from one 60-fps frame to the next is 6.48 cm (male; 6.14 female),
+  the top wrestler's right knee as it comes over in the cover.
+- **Hands:** no wrist inside a body in any frame (capsules round the bones of both wrestlers, `_work/parterre/handcheck.mjs`). The
+  squat's hands were moved off the thighs (the palm 2.9 cm in them before). A point 7 cm past the wrist along the forearm reaches
+  up to 2.6 cm into the bottom wrestler's trunk while the hands rest on his back: that point assumes a straight wrist, and the
+  accepted Top / Down start reads the same way (4.4 cm with the hand on the elbow).
+- **The end** is the par terre idle exactly: 0.000 cm on all 46 joints against frame 0 of `S_PARTERRE` (from the right:
+  `S_PARTERRE_Mirror`; the A-bottom starts with the characters exchanged), both sexes, with `reseat` on the last key.
+- The mat check reports the bottom wrestler's knees 2.3 to 2.9 cm and feet 4.4 cm below the mat once he lies down, and the top
+  wrestler's feet 6.1 cm at the end: these are the `S_PARTERRE` pose's own figures, unchanged, which the game's solve seats.
+
+Opened in MotionEditor.html headlessly (`_work/parterre/openplay.mjs`): each project loads with its two wrestlers, 60 fps, 456
+frames and its 10 notifies, plays (120 frames in 2 s of wall time) and shows "No problems on this frame"; picture
+`D:\crc_wav\NCWChampionships\Saved\AgentLogs\parterre\anim\play_T_StartParTerre_BBottom_TopFromLeft.png`. Measurements:
+`Saved\AgentLogs\parterre\anim\` (`measure.txt`, `steps.txt`, `handcheck.txt`). The game plays the last 1.40 s before the
+whistle and the cover after it, after a Greco-Roman passivity (`D:\crc_wav\NCWChampionships\IMPLEMENTATION_NOTES.md`, "Par terre
+in freestyle and Greco-Roman").
+
+**The rest in par terre** (`Match Flow/Par Terre rest (from the referees position)/`, `T_CoverHipsRest`, and its mirror image
+under `Mirror images/The rest in par terre the top wrestler covers the hips/`; spec `moves/parterre/CoverHipsRest.mjs`; new,
+2026-12-06). Under the UWW rules a pair that comes to rest on the mat with a wrestler on top rests in par terre, not in the
+referee's position: the game plays this clip from `TOP` into the `PARTERRE` loop. The bottom wrestler lowers himself flat on the
+stomach, the hands sliding forward and the knees back; the top wrestler brings the chest onto the hips, the arms round them, and
+both knees come round behind. Nothing else: 36 frames at 30 fps (1.20 s, exported at 60 fps), both sexes, a `.motion.json`. The
+cover technique of the same position, `CoverHipsParTerre` (one second; the bottom wrestler posts a foot and the top wrestler knocks
+it back), stays a technique; as the game's rest it showed a 12.9 cm jump of a foot in one 60-fps frame. Checked: steps A 2, B 1
+(both sexes); at most 5.81 cm (male) and 5.85 cm (female) per joint per 60-fps frame; the first frame 0.316 cm from `S_TOP`
+(the head), the last 0.000 cm from `S_PARTERRE` (the mirror image the same against `S_TOP_Mirror` and `S_PARTERRE_Mirror`); a
+wrist reads inside a body only in `S_TOP`'s own hand-on-the-elbow frames at the start (0 to 7; `S_TOP` itself reads so in all its
+frames). The point 7 cm past the wrist (a straight wrist) reads up to 3.2 cm into the bottom wrestler's thigh while the hands
+hold the hips and his legs slide back (60-fps frames 32 to 62), and clear in `S_PARTERRE` (1.8 cm): an approximation of a hand
+that wraps the hip, as for the start (2.6 cm) and the accepted Top / Down start (4.4 cm). A flow clip (`lib_meta.FLOW_SLOTS` slot 26):
+no technique, never picked, never flagged by the rotation; legal in freestyle and Greco-Roman, not in folkstyle.
 
 ### How the entries of the PNG were taken
 

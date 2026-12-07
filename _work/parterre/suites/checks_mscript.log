@@ -1,0 +1,50 @@
+PASS S opens the Script panel; it shows the clip decompiled  269 lines; first block lines 6-19
+PASS the viewport gives the panel its width  viewport right 680, panel left 680, panel 600 px
+PASS the block at the playhead is highlighted  frame 10: lines 31-41
+PASS a click on a line number moves the playhead to that line's time  line 58 -> frame 20 (want 20)
+PASS typing applies after a pause as one undo step "Script"  history 0 -> 1 (Script); pelvis key forward 30 on frame 8; the text kept as typed
+PASS undo restores the clip and the panel shows it again  history at 0
+PASS an error is marked on its line and the project is left as it is  line 25: A has no part pelvisx. Did you mean pelvis?
+PASS hovering the marked name shows the error  error: A has no part pelvisx. Did you mean pelvis?
+PASS the corrected script equals the clip: nothing is applied
+PASS completion lists the moves of A.hand_r filtered as typed; Tab accepts  list after "sn": snapTo; inserted "A.hand_r.snapTo("
+PASS after the parenthesis the grip targets are offered and the hint names the target  37 targets; hint {"name":"snapTo","active":0}
+PASS Esc closes the completion list
+PASS parameter hints follow the parameter index  to( -> 0, "42, " -> 1, "-16, " -> 2, "96, { " -> 3 with options ease, leave, ms, raw
+PASS the hint shows the current parameter in bold with its unit and description   to( forward cm , left cm , up cm , { ease, leave, ms, raw } ) up (cm): Up. Key the effector's position (cm, the wrestler's own frame). Without values: hold (ke
+PASS hovering a move shows its description and an example  snapTo(target, { ms, name, offset, ref, at, blend, … })Grip a joint of the opponent, or pin the limb to the mat. Blends in from the cursor o
+PASS the typed lines are applied: a grip on B's right elbow blending in over 200 ms, its offset captured  start 108, blendIn 12, wOff [0, 3, 2], bone-space offset captured [-0.919, 3.026, 1.733]
+PASS the text is completed with what the editor solved (the offset of the new grip, in extras): it compiles to the project exactly  no difference
+PASS Relative shows push() and rotBy(); it compiles to the same clip  84 push, 74 rotBy
+PASS the panel follows edits made elsewhere, undo, timing and Quick Load  marker true, undo true, timing true, undo true, Quick Load true
+PASS comments, an empty line and two statements that change places are typed: nothing is applied, the history stays  3 lines more; B.hand_l.release() now above A.hand_r.release(); 3 versions of the text of this state
+PASS a key moved elsewhere: one line of the script changes and it has the new values; comments, empty line and order stay  frame 28: 1 line new (+ A.hand_r.to(107.938, -13.593, 114.643, { ease: 'out' }) +  ...), merge level statement
+PASS the merged text compiles to the project exactly
+PASS undo and redo made elsewhere show the text each state had, to the character  undo true, redo true
+PASS a marker added elsewhere: one mark() line is new, the rest of the statements and the comments stay  frame 36: +2 -1 lines (extras included)
+PASS a timing change elsewhere: the script follows, the comments stay  merge level statement, 40 lines new
+PASS undo of the timing change gives the text before; a change of data the statements do not show leaves every line above extras() alone  undo true; lines above extras() equal true
+PASS a move with a duration is typed and applied (one step "Script")  the key it made is on frame 23
+PASS the key it made is changed elsewhere: its time blocks are written anew, the rest of the text and its comments stay, the result is exact  merge level block; 2 lines new, 1 gone; status "1 kinematic · 19 validation · blocks rewritten · 3 steps"
+PASS a change that cannot be merged (Quick Load of another clip): the whole script is written anew and is exact  169 lines, none of the old text
+PASS back on the step before the Quick Load the text with its comments is shown again
+PASS Ctrl+Z in the panel takes back the applied edit: the editor steps back and the text is as before, the caret where the typing began  history 1 -> 0; selection 2252-2258 (the number, 2252-2258)
+PASS Ctrl+Y brings the edit back: the same text, the caret after the typed text  history 1; caret 2254 (want 2254)
+PASS Ctrl+Shift+Z is redo as well
+PASS comments only: no history step; Ctrl+Z takes back the second note, the first note, then the applied edit  versions 3; history 1, 1, 1, 0; the caret returns to the line of the note (4313)
+PASS Ctrl+Y three times: the edit, the first note, the second note, each text to the character  true, true, true
+PASS undo and redo made elsewhere keep the notes: the state shows its newest text again
+PASS a script with an error: Ctrl+Z first takes back the typing that is not applied; the history stays  errors 1 -> 0; history 1; caret 2248 (want 2248)
+PASS Ctrl+Y brings the unapplied typing back (with its error)
+PASS a change made elsewhere while the script has an error: it is merged into the text and the typing stays as it is  history 1 -> 2; the error is still marked: true
+PASS the error corrected: the text says the project, nothing is applied
+PASS Ctrl+Z within the 300 ms before the compile: the typing is gone and was never applied
+PASS the Relative view keeps the comments; Ctrl+Z gives the Absolute text back  84 push; view after Ctrl+Z: absolute
+PASS an unreachable push: the validation marks it on its line  line 4: A reach: right hand target is 52.9 cm out of reach (frames 3-12)
+PASS a push too fast for a human: a kinematic warning on its line  line 4: A.hand_r moves at 11.8 m/s around frame 8, above the hand speed limit of 10.0 m/s (general limits).
+PASS stepTo shifts the weight over the stance foot first; { shift: false } does not  pelvis keys 4 (left 0 -> 0 -> -10.2 -> 0.5 cm, roll 0/0/-3/0) vs 1; pins foot_r, foot_l
+PASS a step that lifts the only support is marked on its line  line 5: A.foot_r lifts while it is the only support (no other foot, knee or hand on the mat, and no contact holds A).
+PASS an impulse is clamped at the joint limit, with a warning on its line  line 4: Clamped to the joint limit of hand_r.shrug: 63.435 -> 45 (-30 to 45).; shrug keys 0, 0, 45, -22.202, 7.771, 0
+PASS S closes the panel and the viewport takes its width back  viewport right ""
+PASS no errors in the console
+all passed

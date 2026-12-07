@@ -53,8 +53,16 @@ const GUARD_HIGH = D(NA, { hL: [58, 12, 120], hR: [58, -12, 120], eL: [0.2, 0.6,
 // front of the shoulder, through the line on which the arm has no elbow direction (the line of the elbow's reference,
 // tools/dsl.mjs arms): the elbow flipped 60 cm in two frames, on frames 5 to 7 of the clip. With the key the hand passes
 // that line 12 cm on the outside and the elbow stays down and out.)
-const reach = (id, name, side, to, tag, via) => cue(id, name, [[0, NA, NB], ...(via ? [[3, D(NA, { ['h' + side]: via }), null, { ease: 'in' }]] : []),
-  [7, D(NA, { ['h' + side]: to }), null, { ease: 'out' }], [13, NA, null, { ease: 'inout' }], [15, NA, NB]], { states: whole(15, tag) });
+// (way back, 2026-12-06, "hand anomalies" in the game: the way back was still the straight one and passed 1.5 cm from that line
+// on frame 10. The elbow went over the top, 44.7 cm in one 60-fps frame (female 39.0); the game showed it as a 55 cm jump of
+// the elbow 0.35 s after the whistle. The elbow's direction alone cannot cure it: keys sit on the 30-fps frames and the
+// export samples the frames between them, where the elbow's reference turns 123 degrees (with the hand's path kept and the
+// direction written on every frame, 24 cm remained on one frame). With `via` the hand now comes back through the place it
+// went up through, on frame 10, with the elbow out and half down (`viaElbow`): 12.5 cm in a frame at most (female 11.6; the
+// way up has 11.1). The way up, the reach, the frames of the keys 7 and 13 and the low reaches are as they were.)
+const reach = (id, name, side, to, tag, via, viaElbow) => cue(id, name, [[0, NA, NB], ...(via ? [[3, D(NA, { ['h' + side]: via }), null, { ease: 'in' }]] : []),
+  [7, D(NA, { ['h' + side]: to }), null, { ease: 'out' }], ...(via ? [[10, D(NA, { ['h' + side]: via, ['e' + side]: viaElbow }), null, { ease: 'in' }]] : []),
+  [13, NA, null, { ease: via ? 'out' : 'inout' }], [15, NA, NB]], { states: whole(15, tag) });
 
 // ---------------------------------------------------------------- steps in place (L_StepF/B/L/R, 25 spec frames = 50 at 60 fps)
 // The first foot (the lead foot; the left in the square stance) lifts 4.4 cm and travels d, is planted and slides back;
@@ -92,8 +100,8 @@ export default [
   loop('HandsGuardLow', 'Neutral cue: hands guarding low, at the chest (loop, layered from the spine)', GUARD_LOW, 'CUE_HANDS_GUARD_LOW', ['Cue.Hands.GuardLow']),
   reach('HandsReachLowL', 'Neutral cue: the left hand reaches low, at chest height, and comes back', 'L', [74, 8, 104], 'Cue.Hands.ReachLow.Left'),
   reach('HandsReachLowR', 'Neutral cue: the right hand reaches low, at chest height, and comes back', 'R', [74, -8, 104], 'Cue.Hands.ReachLow.Right'),
-  reach('HandsReachHighL', 'Neutral cue: the left hand reaches high, toward the head, and comes back', 'L', [68, 6, 132], 'Cue.Hands.ReachHigh.Left', [54, 25, 111]),
-  reach('HandsReachHighR', 'Neutral cue: the right hand reaches high, toward the head, and comes back', 'R', [68, -6, 132], 'Cue.Hands.ReachHigh.Right', [54, -25, 111]),
+  reach('HandsReachHighL', 'Neutral cue: the left hand reaches high, toward the head, and comes back', 'L', [68, 6, 132], 'Cue.Hands.ReachHigh.Left', [54, 25, 111], [0, 1, -0.5]),
+  reach('HandsReachHighR', 'Neutral cue: the right hand reaches high, toward the head, and comes back', 'R', [68, -6, 132], 'Cue.Hands.ReachHigh.Right', [54, -25, 111], [0, -1, -0.5]),
   ...['F', 'B', 'L', 'R'].map(d => cue(`StepRightLead${d}`, `Neutral cue: a step ${DIRNAME[d]} in the right-lead stance (in place, like L_Step${d})`, steps(RIGHT_UP, 'R', d), { from: posOf('RightLeadUpright'), to: posOf('RightLeadUpright'), states: whole(25, ...stanceTags('RightLeadUpright'), MOTION_TAG[d]) })),
   // the steps in the low stances (2026-12-04): the same cycle from the low stance loops, so a low step blends from and into them
   ...[['LeftLeadLow', LEFT_LOW, 'L', 'the left-lead low'], ['RightLeadLow', RIGHT_LOW, 'R', 'the right-lead low'], ['SquareLow', SQ_LOW, 'L', 'the square low']].flatMap(([k, p, first, words]) =>

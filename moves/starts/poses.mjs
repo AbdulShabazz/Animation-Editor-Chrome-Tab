@@ -5,8 +5,10 @@ import { P, D, rot180, mirror } from '../../tools/dsl.mjs';
 import { NA, NB, OA, OB } from '../../tools/poses_base.mjs';
 
 // ---------------------------------------------------------------- end positions of this family
-/** Neutral start: A is the offensive wrestler and keeps the head and shoulders slightly lower than B's. */
-export const NEUTRAL_START = [D(NA, { pel: [0, 0, 67], pitch: 34 }), NB];
+/** Neutral start: A is the offensive wrestler and keeps the head and shoulders slightly lower than B's.
+ *  The hands come down with the shoulders (8 cm lower and 2 forward of NA's): at NA's own height they stood in A's
+ *  shoulders, elbows folded 159 degrees (170 on the MetaHuman, the fists at the collarbones; 2026-12-06). */
+export const NEUTRAL_START = [D(NA, { pel: [0, 0, 67], pitch: 34, hL: [44, 16, 84], hR: [44, -16, 84] }), NB];
 /** Referee's position with the top wrestler on the bottom wrestler's RIGHT side: left arm around the waist
  *  (palm on the navel), right hand on the right elbow. */
 export const TOP_RIGHT_SIDE = [mirror(OA), OB];

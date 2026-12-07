@@ -1,0 +1,146 @@
+PASS extensions "1.2 notifies" and "1.2 FBX round trip" started  1.1 markers, mirror, clone, shared clipboard, automation API: ok; 1.2 foundation: ok; 1.2 clip list: ok; anchor: ok; 1.2 chain: ok; 1.2 foot lock: ok; 1.2 tracks: ok; 1.2 mat check and Push apart: ok; 1.2 windows: ok; 1.2 script: ok; joints: ok; 1.2 drop: ok; 1.2 history: ok; drivers: ok; 1.2 notifies: ok; 1.2 FBX round trip: ok; 1.2 timing: ok
+PASS tab 7 "Markers & Notifies", NOTIFIES lane registered, API complete  tab "Markers & Notifies"; lanes notifies,windows,fk,footlock,tracks; missing API none
+PASS load character SK_Male  SK_Male.fbx, 23 bones
+PASS N adds an instant notify at the playhead (one undo step)  Notify@12+0, history +1, track Notifies
+PASS Shift+N adds a notify state of 10 frames (one undo step)  Notify@12+0,NotifyState@20+10
+PASS N and Shift+N do not depend on the letter case  Notify@12+0,NotifyState@20+10,Notify 2@26+0,NotifyState 2@28+10
+PASS no notify while typing in a field or with Ctrl / Alt  0 notifies added by typing
+PASS a held N or Shift+N adds no notify on auto-repeat  0 notifies added by auto-repeat
+PASS N on a button of the script window (data-own-keys) adds no notify  0 added; script window button found true
+PASS undo and redo of added notifies  undo Notify@12+0,NotifyState@20+10,Notify 2@26+0 | Notify@12+0,NotifyState@20+10; redo Notify@12+0,NotifyState@20+10,Notify 2@26+0
+PASS the name of an instant notify ends before the next notify of its row  “A_very_long_…” ends at 598.4 (next notify at 609.1); the second ends at 694.8 (state at 699.3)
+PASS one notify row per track at the top of the timeline  rows Notifies, Feet
+PASS drag moves an instant notify (one undo step)  Hit@18+0,Window@24+8,Step@40+0; history +1
+PASS drag of the end of a state changes its duration (one undo step)  Hit@18+0,Window@24+13,Step@40+0
+PASS undo of the two drags  Hit@18+0,Window@24+8,Step@40+0 | Hit@10+0,Window@24+8,Step@40+0 | Hit@18+0,Window@24+13,Step@40+0
+PASS click selects a notify, shows its card and moves the playhead  frame 18, selected i1
+PASS double-click renames a notify and adds one on an empty spot  Hit_Renamed@18+0,Window@24+13,Step@40+0,Notify@44+0
+PASS Ctrl+C / Ctrl+V on the notify rows copy the selected notify and paste it at the playhead  Hit_Renamed@18+0,Window@24+13,Step@40+0,Notify@44+0,Step@46+0 / 1 / Feet / A
+PASS Delete removes the selected notify (undo restores it); Escape clears the selection  Hit_Renamed@18+0,Window@24+13,Step@40+0,Notify@44+0 | Hit_Renamed@18+0,Window@24+13,Step@40+0,Notify@44+0,Step@46+0
+PASS the NOTIFIES rows are painted  pixel of the diamond rgb(33,186,90)
+PASS panel edits name, frame, duration, track, wrestler, class path and payload (one undo step each)  {"id":"s1","f":30,"dur":6,"name":"GripWindow","track":"Hands","class":"/Game/Notifies/BP_ANS_Window.BP_ANS_Window_C","payload":{"properties":{"grip":"left"},"note":"ü"},"color":"#38bdf8","char":"B"}; 7 undo steps
+PASS invalid payload JSON: error toast, field marked, data and history unchanged  {"payload":"{\"properties\":{\"grip\":\"left\"},\"note\":\"ü\"}","steps":0,"toasts":2,"marked":true}
+PASS class path of the wrong form: warning toast, text kept, undoable  {"cls":"BP_Thing","warn":true}
+PASS Notify / Notify state buttons and the delete button of a card  Hit_Renamed@18+0,GripWindow@30+6,Notify 2@36+0,NotifyState@36+10,Step@40+0,Notify@44+0,Step@46+0 -> Hit_Renamed@18+0,GripWindow@30+6,NotifyState@36+10,Step@40+0,Notify@44+0,Step@46+0; panel title "Markers & Notifies"
+PASS Ctrl+V after a scrub on an empty part of the notify row pastes the copied keys  keys at 30: [28,-33.648,44.485] / [54,-6,0] (copied [28,-33.648,44.485] / [54,-6,0]); notifies Hit@5+0; warnings none
+PASS Ctrl+V after a press on the label of the notify row pastes the copied keys  keys at 20: [28,-33.648,44.485] / [54,-6,0]; notifies Hit@5+0
+PASS Ctrl+C / Ctrl+V after a click on a notify copy and paste the notify (real input)  notifies Hit@5+0,Hit@30+0; keys at 30:  / 
+PASS Ctrl+V on the notify rows pastes keys when they were copied after the notifies  selected k1; keys at 5: [28,-33.648,44.485] / [54,-6,0]; notifies Hit@5+0
+PASS Shift+N on the last frame adds no state (warning, no undo step); near the end the state ends on the last frame  last frame: "", warning true; NotifyState@45+3 "info: Notify state added at frame 45 (3 frames, up to the last frame)"; NotifyState@45+3,Notify@48+0
+PASS API: a state is shortened to the clip, refused on the last frame; a new start or duration keeps it inside  {"add":"46+2","none":null,"u1":"30+18","u2":"43+5"}
+PASS export: a state that starts at the end is an instant notify; one that ends after it is limited to the last frame  step 1: state >0 f38+4 src+4; state >0 f47+1 clamped src+6; notify 0 f48+0 clamped src+6 | step 2: state >0 f19+2 src+4; state >0 f24+0 clamped src+6; notify 0 f24+0 clamped src+6
+PASS tools/notifies_decode.py accepts both sidecars and refuses durationFrames after the last frame  3 notifies, 0 errors, 0 warnings | 3 notifies, 0 errors, 0 warnings | edited: exit 1
+PASS the panel and Bake & Export name the notifies that end after the clip  2 card notes; "2 notifies end after the last frame and are limited to the clip in the export (see the Markers & Notifies tab)."
+PASS Unreal notify block: a state with no time left in the sequence is added as an instant notify (warning)  [["state",1,0.3,"AnimNotify_PlayMontageNotifyWindow"],["notify",1.6,0,"AnimNotify_PlayMontageNotify"]]
+PASS carry: library clip and Quick Load keep every field; ids renewed; nothing stale  library entries [["FootPlant_L",0],["GripWindow",1],["Impact",null],["Recover",null]]; Quick Load and Open Copy restore 4 notifies with every field
+PASS carry: Insert shifts later notifies and adds the clip's notifies with all fields  GripWindow@8+61,FootPlant_L@15+4,GripWindow@28+12,FootPlant_L@35+4,Impact@51+0,Recover@66+6,Impact@80+0,Recover@95+6
+PASS carry: retimed from 30 to 60 fps  GripWindow@16+24,FootPlant_L@30+8,Impact@62+0,Recover@92+12
+PASS carry: mirror swaps left/right in notify names and tracks  GripWindow/Hands/B/BP_ANS_Window_C,FootPlant_R/Right foot/A/,Impact/Notifies/-/BP_AN_Impact_C,Recover/Notifies/-/NoSuchNotify; editor mirror: 1 undo step, twice restores the notifies
+PASS carry: 60 -> 24 fps keeps 1-frame notify states (Clip timing, Keep duration)  HitWindow@8+1,Long@16+4,Ping@20+0,Over@36+8,EndWindow@37+1 (length 38)
+PASS carry: Quick Load of a 60 fps clip into a 24 fps timeline keeps 1-frame notify states  HitWindow@8+1,Long@16+4,Ping@20+0,Over@36+8,EndWindow@37+1
+PASS carry: Insert of a 60 fps clip into a 24 fps timeline keeps 1-frame notify states inside the inserted frames  HitWindow@8+1,HitWindow@18+1,Long@26+4,Ping@30+0,Over@46+8,EndWindow@47+1,Long@55+4,Ping@59+0,Over@75+8,EndWindow@76+1 (length 77)
+PASS carry: 24 -> 60 fps keeps a state that ends on the last frame inside the clip  EndWindow@92+3 (length 95)
+PASS carry: cloneToTab hands the notifies to the new tab  4 notifies in "NTF clone"
+PASS shared clipboard: Copy notifies in one tab, Paste in a 60 fps tab doubles frames and durations  4 copied; GripWindow@16+24,FootPlant_L@30+8,Impact@62+0,Recover@92+12
+PASS shared clipboard: Paste at playhead puts the first copied notify on the playhead  GripWindow@16+24,FootPlant_L@30+8,Impact@62+0,Recover@92+12,GripWindow@100+24,FootPlant_L@114+8,Impact@146+0,Recover@176+12
+PASS times in seconds do not depend on the frame rate of the timeline  30 fps: GripWindow:0.266667,FootPlant_L:0.5,Impact:1.033333; 60 fps: GripWindow:0.266667,FootPlant_L:0.5,Impact:1.033333
+PASS motion_metadata.json: notifies with times in seconds from source frames and frames at the export step  GripWindow 0.266667s f4 (src 8); FootPlant_L 0.5s f8 (src 15); Impact 1.033333s f16 (src 31); Recover 1.533333s f23 (src 46)
+PASS a notify that ends after the clip is clamped to it and marked  Recover 1.533333 s + 0.066667 s (source frames 46 + 6), clip 1.600000 s
+PASS sidecar <clip>.notifies.json: schema of design 6  15 fps, 25 frames, 1.6 s, skeleton SK_Male.fbx, tracks Hands/Left foot/Notifies
+PASS sidecar in api.exportClip().files, in the bundle after contacts.csv and in the FBX ZIP  bundle: T_KneeTap_R_S_Wrestler_A.fbx, T_KneeTap_R_S_Wrestler_A.glb, T_KneeTap_R_S_Wrestler_B.fbx, T_KneeTap_R_S_Wrestler_B.glb, motion_metadata.json, contacts.csv, T_KneeTap_R_S.notifies.json, T_KneeTap_R_S.motion.json, T_KneeTap_R_S_baked.json, unreal_import_animations.py, unreal_export_for_editor.py, blender_glb_to_fbx.py
+PASS single-file button "Notifies JSON" downloads the sidecar  T_KneeTap_R_S.notifies.json; sections BAKE, VALIDATION REPORT, EXPORT FOR UNREAL, FBX ROUND TRIP, ANIM NOTIFIES, STARTING OFFSETS, PERFORMANCE, RECOVERY
+PASS a clip without notifies writes no sidecar (exportClip, bundle, FBX ZIP, button), as tools/me.mjs  files A.fbx,B.fbx; notifiesFile null; bundle false; zip false; downloads 0; toast "warn: The clip has no notifies, so there is no sidecar to write"
+PASS api.notifiesDoc matches the sidecar of the bake  4 notifies
+PASS GLB: animations[0].extras holds the notifies of that wrestler  A: FootPlant_L,Impact,Recover; B: GripWindow,Impact,Recover
+PASS GLB: translation channels for the bones with fk.<bone>.pos  A: root,pelvis,head; B: root,pelvis,hand_l
+PASS tools/notifies_decode.py: sidecar, metadata and FBX block are valid (exit 0)  4 notifies, 0 errors, 0 warnings; --char B: GripWindow,Impact,Recover; FBX block: 3 notifies, hash true
+PASS tools/notifies_decode.py: a broken sidecar fails (exit 1); edited FBX curves are reported  broken: exit 1, 3 errors; edited FBX: warning: the curves of the FBX were changed after the export; the block may no longer desc
+PASS Unreal scripts: notify calls, class loading, ME_ tracks; unreal.AnimNotify is never passed  embedded 16 / tools 18 try blocks
+PASS py_compile of both Unreal scripts  ok; ok
+PASS embedded unreal_import_animations.py: notifies and states with class, times, durations and properties per wrestler  A: 3 events on ME_Left foot/ME_Notifies, 18 contact notifies; B: 3 events on ME_Hands/ME_Notifies, 8 contact notifies; abstract/refused 0
+PASS embedded unreal_import_animations.py: a custom class gets notify_name when it has the property; a class without it is warned once per run  BP_AN_Impact_C named by notify_name (in the expected properties); BP_ANS_Window_C warned 2x in 2 runs
+PASS embedded unreal_import_animations.py: re-import removes its own ME_ tracks first (idempotent), call order valid  second run cleared 4 ME_ tracks; order problems none; unknown class path warned 4x (each sequence, each run), the default class used
+PASS tools/unreal_import_wrestling.py: both clips imported in both runs  WIMPORT DONE 4 sequences from 2 clips; 0 failed; 0 skipped (existing); lists clips,gameOriginals,solo; saved | WIMPORT DONE 4 sequences from 2 clips; 0 failed; 0 skipped (existing); lists clips,gameOriginals,solo; saved
+PASS tools/unreal_import_wrestling.py (sidecar): notifies and states with class, times, durations and properties per wrestler  A: 3 events on ME_Left foot/ME_Notifies, 0 contact notifies; B: 3 events on ME_Hands/ME_Notifies, 0 contact notifies; abstract/refused 0
+PASS tools/unreal_import_wrestling.py (sidecar): a custom class gets notify_name when it has the property; a class without it is warned once per run  BP_AN_Impact_C named by notify_name (in the expected properties); BP_ANS_Window_C warned 2x in 2 runs
+PASS tools/unreal_import_wrestling.py (sidecar): re-import removes its own ME_ tracks first (idempotent), call order valid  second run cleared 8 ME_ tracks; order problems none; unknown class path warned 8x (each sequence, each run), the default class used
+PASS tools/unreal_import_wrestling.py: without a sidecar the manifest list is used
+PASS tools/unreal_import_wrestling.py: run under another module name it imports nothing and defines its functions (the __main__ guard); WRESTLING_RUN=1 runs it there, WRESTLING_RUN=0 never  0 calls; 25 functions; WRESTLING_RUN=1 under another name: 1 import; WRESTLING_RUN=0 as a script: 0 calls
+PASS tools/unreal_import_wrestling.py: the text above the last "try: main()" block loads the same functions (Tools/50_branch_assets.py); only the entry block follows it  "\ntry:\n    main() if run_as_script() else None\nexcept Excepti"
+PASS tools/unreal_import_wrestling.py: clips, gameOriginals and solo are imported by default; a record without a B file is one sequence named like the clip  WIMPORT DONE 5 sequences from 3 clips; 0 failed; 0 skipped (existing); lists clips,gameOriginals,solo; saved; L_Solo T_Game_A T_Game_B T_Lib_A T_Lib_B
+PASS tools/unreal_import_wrestling.py: WRESTLING_SKIP_EXISTING leaves the sequences that exist untouched  WIMPORT DONE 0 sequences from 3 clips; 0 failed; 5 skipped (existing); lists clips,gameOriginals,solo; saved; calls console log_warning
+PASS tools/unreal_import_wrestling.py: a second import is idempotent: sync markers, Phase_ and Contact_ curve keys and ME_ tracks are not doubled  15 sync markers and 180 curve keys on 5 sequences, the same after the second import (5 Markers tracks cleared, 20 curves replaced)
+PASS tools/unreal_import_wrestling.py: a dry run over saved sequences deletes nothing  WIMPORT DONE 5 sequences from 3 clips; 0 failed; 0 skipped (existing); lists clips,gameOriginals,solo; dry run, nothing saved; deleted: nothing
+PASS tools/unreal_import_wrestling.py: WRESTLING_LISTS picks the lists (a name that is no clip list is reported); a dry run into a new folder discards that folder only  WIMPORT DONE 1 sequences from 1 clips; 0 failed; 0 skipped (existing); lists solo,entries; dry run, nothing saved; delete_directory /Game/Fresh/Male; left: L_Solo T_Game_A T_Game_B T_Lib_A T_Lib_B
+PASS tools/unreal_import_wrestling.py: WRESTLING_SKELETON ({sex}) and WRESTLING_SKELETON_MALE set the skeleton; a Skeletal Mesh gives its skeleton; a missing one fails the clip before any import  /Game/Rigs/Male/SK_Male_Skeleton | /Game/MH/SKM_Male_Body_Skeleton | WIMPORT FAILED L_Solo Male the skeleton /Game/Missing/Nothing was not found
+PASS notify classes: seven kinds, each /Game/Anim/Notifies/<Asset>.<Asset>_C; --outcome-class replaces the Outcome class, --notify-classes none switches the classes off, a path of another form is refused  /Game/Anim/Notifies/BP_AN_Outcome.BP_AN_Outcome_C; refused: notify class of "outcome": BP_AN_Outcome is not of the form 
+PASS notify classes: stampNotify gives each notify the class of its kind and its payload as properties; other fields and the payload stay  BP_AN_Outcome_C BP_AN_TurnPair_C BP_AN_Event_C BP_AN_Event_C BP_ANS_Window_C BP_ANS_Count_C BP_ANS_Count_C BP_ANS_Cue_C BP_ANS_Phase_C  BP_AN_Impact_C
+PASS notify classes: a second stamp changes nothing; a stale class of the table is replaced
+PASS notify classes: the importer creates each library notify with its Blueprint class and sets payload.properties on it (the sidecar passes tools/notifies_decode.py)  12 notifies of T_KneeTap_L_S: BP_ANS_Cue_C BP_ANS_Phase_C BP_ANS_Window_C BP_AN_Event_C BP_AN_Outcome_C
+PASS notify classes: without the classes in the project the import still completes: default classes, the notify name kept, a warning for each class path  7 notifies on ME_Phases ME_Windows ME_Flow ME_Events; WIMPORT DONE 2 sequences from 1 clips; 0 failed; 0 skipped (existing); lists clips,gameOriginals,solo; saved
+PASS clip data: legal is { folk, free, greco } with conditions, checks and the reason; par terre is off in folkstyle, leg attacks and holds on the legs in Greco-Roman, a new spec is legal everywhere  HipToss 111, Backstep 011, Backstep 011, LowSingle 110, GutWrench 011, LegLace 010, CollarTieUp 111, TiltNearFall3 110, SomethingNew 111
+PASS clip data: a throw is judged on its Success clip: a hand that holds across the keys is control at the landing; a hold that ends before the landing takes the technique, Success and Fail, out of folkstyle  holds: hand_l 0.68-1.13 | hand_r 0.32-0.73, hand_l 0.18-0.60, hand_l 1.08-1.27; landing 0.87
+PASS clip data: response gives the class, posture, supports, free limbs, side, hold and end of an escape in the names of the game; Success clears the hold, Fail does not  escape Base Out; supports HandL HandR KneeL FootL FootR; free ArmL ArmR LegL LegR
+PASS clip data: a mirror image exchanges left and right; the grips at the end are those of the position the clip ends on; a response spec without data is reported  mirror image: supports HandL HandR KneeR FootL FootR, opponent on R; missing: NewEscape
+PASS clip data: a second merge changes nothing; in manifest.json every clip has legal (the same for the Success and the Fail of a technique) and every response uses the names of the game  1632 clips, 376 with response; without legal 0, response names not understood 0
+PASS tools/me.mjs parses (manifest writes notifies and files.notifies)  node --check ok
+PASS FBX A: strict ASCII FBX validator  152 objects, 23 models, 78 curves of 49 keys, 183 comment lines
+PASS FBX A: translation curves for every bone whose translation varies  translated: root, pelvis, head
+PASS FBX A: MotionEditor-Project block after the header, comment lines only, toggled per export  SK_Male.fbx: 178 base64 lines; curves identical with and without the block: true
+PASS FBX A: three.js FBXLoader parses the file  26 tracks, 1.600 s, positions head,pelvis,root
+PASS FBX A: the exported FBX reproduces the timeline (every bone, every frame)  0.001 cm (hand_l@48), 0.001° (upperarm_l@48) over 49 frames x 23 bones
+PASS FBX A: re-import with the block restores channels, tracks, notifies, drivers and contacts exactly  restored without a fit: 25 channels, 2 tracks, 3 notifies, 1 driver groups, 9 contacts
+PASS FBX A: restored clip solves to the timeline's pose  0.000 cm (), 0.000° (pelvis@1)
+PASS FBX A: re-import without the block: stock fit + FK residual < 0.5 cm / 0.5° at every frame  vs file 0.002 cm (head@44), 0.005° (upperarm_l@44); vs timeline 0.002 cm (head@44), 0.005° (upperarm_l@44); 20 residual channels, 890 keys, 5 passes, thinned true; 44 ms
+PASS FBX A: edited curves (hash mismatch): warning, fitted to the edited file  vs edited file 0.002 cm (head@44), 0.005° (upperarm_l@44); the edit moved the pose by 4.00°
+PASS FBX A: residual fit off: only the stock fit (larger error, as before 1.2)  stock fit alone 73.957 cm (hand_l@15), 143.677° (upperarm_l@15)
+PASS FBX B: strict ASCII FBX validator  152 objects, 23 models, 78 curves of 49 keys, 172 comment lines
+PASS FBX B: translation curves for every bone whose translation varies  translated: root, pelvis, hand_l
+PASS FBX B: MotionEditor-Project block after the header, comment lines only, toggled per export  SK_Male.fbx: 167 base64 lines; curves identical with and without the block: true
+PASS FBX B: three.js FBXLoader parses the file  26 tracks, 1.600 s, positions hand_l,pelvis,root
+PASS FBX B: the exported FBX reproduces the timeline (every bone, every frame)  0.004 cm (lowerarm_r@48), 0.010° (hand_r@48) over 49 frames x 23 bones
+PASS FBX B: re-import with the block restores channels, tracks, notifies, drivers and contacts exactly  restored without a fit: 22 channels, 1 tracks, 3 notifies, 0 driver groups, 4 contacts
+PASS FBX B: restored clip solves to the timeline's pose  0.000 cm (), 0.000° (pelvis@7)
+PASS FBX B: re-import without the block: stock fit + FK residual < 0.5 cm / 0.5° at every frame  vs file 0.005 cm (head@44), 0.012° (hand_l@2); vs timeline 0.005 cm (head@44), 0.012° (lowerarm_l@2); 21 residual channels, 849 keys, 5 passes, thinned true; 47 ms
+PASS FBX B: edited curves (hash mismatch): warning, fitted to the edited file  vs edited file 0.005 cm (head@44), 0.012° (hand_l@2); the edit moved the pose by 4.00°
+PASS FBX B: residual fit off: only the stock fit (larger error, as before 1.2)  stock fit alone 49.947 cm (calf_l@33), 147.619° (upperarm_l@5)
+PASS FBX of one wrestler restored into its project leaves the whole project unchanged (notifies and contacts of the other wrestler stay)  13 contacts (AAAAAAAAABBBB), 4 notifies; solve: A 0.0000 cm / 0.0000°, B 0.0000 cm / 0.0000°
+PASS A.fbx then B.fbx (and B then A) restore the whole project and the solved poses of both wrestlers  A then B: A 0.0000 cm / 0.0000°, B 0.0000 cm / 0.0000°; B then A: A 0.0000 cm / 0.0000°, B 0.0000 cm / 0.0000°
+PASS fitted A.fbx (no block) keeps the contacts and notifies of wrestler B, so B keeps its motion  contacts after: BBBB; notifies GripWindow@8+12,Impact@31+0,Recover@46+6; A 0.0037 cm / 0.0112°, B 0.0003 cm / 0.0013°
+PASS fitted A.fbx (no block) keeps the markers and the notifies shared by both wrestlers  notifies GripWindow@8+12,Impact@31+0,Recover@46+6; markers kept true
+PASS FBX restore keeps the name of the exported clip and the order of the driver groups  T_KneeTap_R_S / T_KneeTap_R_S; Left arm rig,A one,B one,A two / Left arm rig,A one,B one,A two
+PASS FBX with edited curves: the fitted clip keeps the notifies and markers of its block  FootPlant_L@15+4,Impact@31+0,Recover@46+6; markers 3/3
+PASS FBX in own space without the block: the fitted wrestler keeps its place in the project  0.004 cm (lowerarm_r@44), 0.011° (lowerarm_r@44); toast 1
+PASS the residual fit leaves the compiled project of the timeline alone
+PASS the toggles of the FBX ROUND TRIP section and Root motion switch both ways with a boolean  false,true,false | boolean:false,boolean:true
+PASS the translation flags of the view follow a change of trust  0,1
+PASS FBX of a project without fk.<bone>.pos: curves identical to the stock writer  translated pelvis, root
+PASS FBX Definitions counts (stock writer patched: total = sum of the types)  148 objects
+PASS baked JSON carries the translation of bones with fk.<bone>.pos  head moves 3.00, spine_01 0.000000 (skeleton units)
+PASS viewport translates a bone while it has fk.<bone>.pos data and resets it afterwards  1,0,true,1
+PASS load character SK_Female  SK_Female.fbx; wrestlers SK_Female.fbx,SK_Female.fbx
+PASS SK_Female: sidecar names the skeleton of each wrestler  SK_Female.fbx; 4 notifies
+PASS FBX SK_Female A: strict ASCII FBX validator  152 objects, 23 models, 78 curves of 49 keys, 219 comment lines
+PASS FBX SK_Female A: translation curves for every bone whose translation varies  translated: root, pelvis, head
+PASS FBX SK_Female A: MotionEditor-Project block after the header, comment lines only, toggled per export  SK_Female.fbx: 214 base64 lines; curves identical with and without the block: true
+PASS FBX SK_Female A: three.js FBXLoader parses the file  26 tracks, 1.600 s, positions head,pelvis,root
+PASS FBX SK_Female A: the exported FBX reproduces the timeline (every bone, every frame)  0.001 cm (hand_l@48), 0.001° (upperarm_l@48) over 49 frames x 23 bones
+PASS FBX SK_Female A: re-import with the block restores channels, tracks, notifies, drivers and contacts exactly  restored without a fit: 25 channels, 2 tracks, 3 notifies, 1 driver groups, 9 contacts
+PASS FBX SK_Female A: restored clip solves to the timeline's pose  0.000 cm (), 0.000° (pelvis@1)
+PASS FBX SK_Female A: re-import without the block: stock fit + FK residual < 0.5 cm / 0.5° at every frame  vs file 0.002 cm (head@44), 0.005° (upperarm_l@44); vs timeline 0.002 cm (head@44), 0.005° (upperarm_l@44); 20 residual channels, 888 keys, 5 passes, thinned true; 39 ms
+PASS FBX SK_Female A: edited curves (hash mismatch): warning, fitted to the edited file  vs edited file 0.002 cm (head@44), 0.005° (upperarm_l@44); the edit moved the pose by 4.00°
+PASS FBX SK_Female A: residual fit off: only the stock fit (larger error, as before 1.2)  stock fit alone 27.808 cm (hand_l@10), 138.471° (lowerarm_r@27)
+PASS FBX SK_Female B: strict ASCII FBX validator  152 objects, 23 models, 78 curves of 49 keys, 210 comment lines
+PASS FBX SK_Female B: translation curves for every bone whose translation varies  translated: root, pelvis, hand_l
+PASS FBX SK_Female B: MotionEditor-Project block after the header, comment lines only, toggled per export  SK_Female.fbx: 205 base64 lines; curves identical with and without the block: true
+PASS FBX SK_Female B: three.js FBXLoader parses the file  26 tracks, 1.600 s, positions hand_l,pelvis,root
+PASS FBX SK_Female B: the exported FBX reproduces the timeline (every bone, every frame)  0.004 cm (lowerarm_r@48), 0.011° (hand_r@48) over 49 frames x 23 bones
+PASS FBX SK_Female B: re-import with the block restores channels, tracks, notifies, drivers and contacts exactly  restored without a fit: 22 channels, 1 tracks, 3 notifies, 0 driver groups, 4 contacts
+PASS FBX SK_Female B: restored clip solves to the timeline's pose  0.000 cm (), 0.000° (pelvis@7)
+PASS FBX SK_Female B: re-import without the block: stock fit + FK residual < 0.5 cm / 0.5° at every frame  vs file 0.005 cm (lowerarm_r@2), 0.015° (hand_r@2); vs timeline 0.005 cm (lowerarm_r@48), 0.015° (hand_r@2); 21 residual channels, 846 keys, 5 passes, thinned true; 29 ms
+PASS FBX SK_Female B: edited curves (hash mismatch): warning, fitted to the edited file  vs edited file 0.005 cm (lowerarm_r@2), 0.014° (hand_r@2); the edit moved the pose by 4.00°
+PASS FBX SK_Female B: residual fit off: only the stock fit (larger error, as before 1.2)  stock fit alone 36.522 cm (calf_r@30), 151.029° (upperarm_l@5)
+PASS layout at 1680 px: Markers & Notifies and Bake & Export sections fit the panel  1680x1000; 3 notify rows; controls outside the panel: 0 / 0; screenshots in D:\crc_wav\NCWChampionships\Animations\_work\parterre\suites\checks_notifies\notifies\shots
+PASS layout at 1440 px: Markers & Notifies and Bake & Export sections fit the panel  1440x900; 3 notify rows; controls outside the panel: 0 / 0; screenshots in D:\crc_wav\NCWChampionships\Animations\_work\parterre\suites\checks_notifies\notifies\shots
+PASS no unexpected errors on the console
+all checks passed

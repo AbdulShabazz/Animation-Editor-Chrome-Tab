@@ -1,0 +1,231 @@
+{
+  "generator": "Motion Editor",
+  "clip": "T_Warmup_Mirror",
+  "take": "Take 01",
+  "fps": 60,
+  "frameCount": 181,
+  "duration": 3,
+  "units": "centimetres",
+  "rootSpace": "each clip starts at its own actor origin; place the actors with startOffset",
+  "rootMotion": true,
+  "characters": [
+    {
+      "id": "A",
+      "name": "Wrestler A",
+      "skeletonSource": "builtin",
+      "boneCount": 53,
+      "files": {
+        "fbx": "T_Warmup_Mirror_Take_01_Wrestler_A.fbx",
+        "glb": "T_Warmup_Mirror_Take_01_Wrestler_A.glb"
+      },
+      "startOffset": {
+        "description": "Placement of this wrestler at frame 0 relative to the shared interaction origin",
+        "editor": {
+          "position_cm": [
+            0,
+            0,
+            -70.639
+          ],
+          "yaw_deg": 0
+        },
+        "unreal": {
+          "location": [
+            -70.639,
+            0,
+            0
+          ],
+          "yaw": 0
+        }
+      }
+    },
+    {
+      "id": "B",
+      "name": "Wrestler B",
+      "skeletonSource": "builtin",
+      "boneCount": 53,
+      "files": {
+        "fbx": "T_Warmup_Mirror_Take_01_Wrestler_B.fbx",
+        "glb": "T_Warmup_Mirror_Take_01_Wrestler_B.glb"
+      },
+      "startOffset": {
+        "description": "Placement of this wrestler at frame 0 relative to the shared interaction origin",
+        "editor": {
+          "position_cm": [
+            0,
+            0,
+            80
+          ],
+          "yaw_deg": 180
+        },
+        "unreal": {
+          "location": [
+            80,
+            0,
+            0
+          ],
+          "yaw": -180
+        }
+      }
+    }
+  ],
+  "relativeStart": {
+    "description": "Wrestler B relative to Wrestler A at frame 0",
+    "editor": {
+      "position_cm": [
+        0,
+        0,
+        150.639
+      ],
+      "yaw_deg": 180
+    },
+    "unreal": {
+      "location": [
+        150.639,
+        0,
+        0
+      ],
+      "yaw": -180
+    }
+  },
+  "contacts": [],
+  "validation": [],
+  "markers": [
+    {
+      "name": "Level change",
+      "kind": "event",
+      "frame": 52,
+      "sourceFrame": 52,
+      "time": 0.8667
+    },
+    {
+      "name": "Stance",
+      "kind": "event",
+      "frame": 100,
+      "sourceFrame": 100,
+      "time": 1.6667
+    },
+    {
+      "name": "Level change",
+      "kind": "event",
+      "frame": 132,
+      "sourceFrame": 132,
+      "time": 2.2
+    },
+    {
+      "name": "Shake out",
+      "kind": "event",
+      "frame": 162,
+      "sourceFrame": 162,
+      "time": 2.7
+    }
+  ],
+  "phases": [
+    {
+      "name": "Setup",
+      "startFrame": 0,
+      "endFrame": 180,
+      "startTime": 0,
+      "endTime": 3
+    }
+  ],
+  "notifies": [
+    {
+      "id": "ntfmx3dphuqe",
+      "name": "LevelChange",
+      "type": "notify",
+      "time": 0.866667,
+      "duration": 0,
+      "frame": 52,
+      "durationFrames": 0,
+      "sourceFrame": 52,
+      "sourceDurationFrames": 0,
+      "track": "Events",
+      "class": "",
+      "payload": {
+        "label": "Level change"
+      },
+      "char": null,
+      "color": "#4db6e6"
+    },
+    {
+      "id": "ntfmx3dphuqf",
+      "name": "Stance",
+      "type": "notify",
+      "time": 1.666667,
+      "duration": 0,
+      "frame": 100,
+      "durationFrames": 0,
+      "sourceFrame": 100,
+      "sourceDurationFrames": 0,
+      "track": "Events",
+      "class": "",
+      "payload": {
+        "label": "Stance"
+      },
+      "char": null,
+      "color": "#4db6e6"
+    },
+    {
+      "id": "ntfmx3dphuqg",
+      "name": "LevelChange2",
+      "type": "notify",
+      "time": 2.2,
+      "duration": 0,
+      "frame": 132,
+      "durationFrames": 0,
+      "sourceFrame": 132,
+      "sourceDurationFrames": 0,
+      "track": "Events",
+      "class": "",
+      "payload": {
+        "label": "Level change"
+      },
+      "char": null,
+      "color": "#4db6e6"
+    },
+    {
+      "id": "ntfmx3dphuqh",
+      "name": "ShakeOut",
+      "type": "notify",
+      "time": 2.7,
+      "duration": 0,
+      "frame": 162,
+      "durationFrames": 0,
+      "sourceFrame": 162,
+      "sourceDurationFrames": 0,
+      "track": "Events",
+      "class": "",
+      "payload": {
+        "label": "Shake out"
+      },
+      "char": null,
+      "color": "#4db6e6"
+    },
+    {
+      "id": "ntfmx3dphuqi",
+      "name": "Outcome_Done",
+      "type": "notify",
+      "time": 2.9,
+      "duration": 0,
+      "frame": 174,
+      "durationFrames": 0,
+      "sourceFrame": 174,
+      "sourceDurationFrames": 0,
+      "track": "Flow",
+      "class": "",
+      "payload": {
+        "series": "Mirror images",
+        "entry": "Warm-up on the two ends of the line (mirror image)",
+        "result": "Done",
+        "winner": "none",
+        "winnerRole": "none",
+        "next": "",
+        "endsOn": "STAND_OUT",
+        "technique": "Warmup"
+      },
+      "char": null,
+      "color": "#f59e0b"
+    }
+  ],
+  "notifiesFile": "T_Warmup_Mirror_Take_01.notifies.json"
+}

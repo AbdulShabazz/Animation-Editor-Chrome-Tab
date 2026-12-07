@@ -1,0 +1,90 @@
+PASS extension "1.2 timing" started; every extension ok; api.timing, api.setTiming, api.setFps  1.2 timing: ok
+PASS the timeline bar has the Timing control and no frame-rate select or Length field  "60 fps · 241 frames · 4.000 s▼"; fps select false; Length false
+PASS default: Arm Drag at 60 fps, 241 frames (0–240), 4 s; built-in clips at 60 fps  Arm Drag {"fps":60,"frames":241,"lastFrame":240,"duration":4}; Arm Drag:60:240,Sprawl:60:168,Recovery:60:192
+PASS a new project starts at 60 fps with 241 frames (0–240), 4 s, also after a timing change  Untitled: {"fps":60,"frames":241,"lastFrame":240,"duration":4}; "60 fps · 241 frames · 4.000 s▼"
+PASS 60 -> 30 fps keep duration: 121 frames (0–120), 4 s; one undo step "timing"  {"fps":30,"frames":121,"duration":4,"merged":5}; step timing
+PASS every key of base, FK, IK/FK, track (weight curve included) and driver channels is on round(f x 0.5); first and last keys kept  70 channels, 5 merged
+PASS collision rule: one key per frame; the first/last key, then a branch boundary key, then the nearest key wins  merged 5; spine_02 0,21,120, upperarm_r 0,22,120, pelvis 1,50, neck 0,3,4,120, weight 5,21,100
+PASS contacts (start, end, blend in, blend out), markers and branch boundaries follow; the phases keep their names  contacts 0-50/0/3 0-69/0/3 0-120/0/3 0-48/0/3 24-100/4/4 62-120/1/3 66-120/1/3 86-120/1/3; phases Setup:0-22,Follow-through:22-75,Turn:75-120
+PASS notifies: frames and durations x0.5, states stay states and inside the clip  Window@10+4,Impact@16+0,EndWindow@115+5
+PASS driver groups: prim.* keys follow, the frame ranges still meet ([0,59] and [60,120])  [[[0,59]],[[60,120]]]; prim.p1 5,15,120
+PASS the playhead keeps its time (101 -> 51); the toast names the change  frame 51; warn: Timing: 30 fps · 121 frames · 4.000 s. 60 → 30 fps: key times ×0.5, the motion keeps its duration. 5 keys merged: rounding put them on the frame of anothe
+PASS undo restores the project bit for bit, redo repeats it exactly  undo true, redo true
+PASS a recovery snapshot "Before a timing change" holds the project before the change (60 fps, last frame 240)  {"count":1,"reason":"Before a timing change","fps":60,"length":240}
+PASS 60 -> 30 fps keep frame numbers: keys, contacts, markers, notifies and ranges stay; 241 frames, 8 s; one undo step  {"ok":true,"fps":30,"frames":241,"lastFrame":240,"duration":8,"merged":0,"scale":1,"snapped":false,"changed":true,"outsi; keys same true; others same true
+PASS the toast says the motion plays 2× slower  info: Timing: 30 fps · 241 frames · 8.000 s. 60 → 30 fps: keys stay on their frames, the motion plays 2× slower.
+PASS api.setFps(fps) is unchanged: the rate changes, nothing moves, undo reason "settings"  {"ret":24,"fps":24,"length":240,"keys":true,"reason":"settings"}
+PASS api.setFps(fps, { rescale: true }) rescales as Keep duration; an invalid rate throws RangeError and changes nothing  {"ret":30,"same":true,"reason":"timing"}; RangeError: The frame rate must be a whole number from 1 to 240 fps.
+PASS Frames 301 (Extend): the timeline ends on frame 300; keys and contacts stay  301 frames, 5 s; info: Timing: 60 fps · 301 frames · 5.000 s. Extended to frame 300; keys stay in place.
+PASS Frames 101 (Cut): what lies after frame 100 is kept, counted and named in the toast; the playhead moves onto the clip  {"keys":116,"contacts":6,"notifies":1,"markers":1,"total":124}; warn: Timing: 60 fps · 101 frames · 1.667 s. Cut after frame 100; keys stay in place. After frame 100, kept but not played: 116 keys, 6 contacts, 1 notify and 1 marker. Lengthen the clip to bring them
+PASS the export of the cut clip is valid: 101 frames, 1.6667 s; markers, phases, contacts and notifies within frame 100  101 frames, 1.6667 s; markers Follow-through@43,Grip@60; phases Setup:0-43,Follow-through:43-100*; 5 contacts (4 limited); notifies Window@20+8,Impact@31+0,EndWindow@100+0*
+PASS the sidecar of the cut clip: frames 101, length = (frames - 1) / fps; tools/notifies_decode.py accepts it  101 frames, 1.666667 s; decode exit 0 3 notifies, 0 errors, 0 warnings
+PASS Frames 241 again: the project equals the one before the cut
+PASS Retime 241 -> 361 frames: x1.5, every key at round(f x 1.5), keys on frame 240 end on frame 360, nothing merged  361 frames 6 s; info: Timing: 60 fps · 361 frames · 6.000 s. Retimed ×1.5: the motion ends on frame 360.
+PASS Retime 241 -> 97 frames: x0.4, keys within half a frame of f x 0.4, last keys on frame 96, first and last kept  97 frames, 1.6 s, merged 2
+PASS Retime shorter, collisions: the nearest key wins (5 over 6), on a tie the later key (53 over 52); the count is reported  neck 0,2,3,96, spine_03 0,21,96; merged 2
+PASS Retime shorter: contacts, markers, notifies and driver ranges follow ([0,47] and [48,96]); the states stay inside  [[[0,47]],[[48,96]]]; Window@8+3,Impact@12+0,EndWindow@92+4
+PASS Retime is deterministic, undo restores bit for bit; duration 1.6 s gives the same result as 97 frames
+PASS duration 2.03 s at 30 fps snaps to the nearest frame: 62 frames, 2.033 s (toast)  62 frames, 2.033333333333333; warn: Timing: 30 fps · 62 frames · 2.033 s. Cut after frame 61; keys stay in place. The duration 2.03 s snaps to the nearest frame: 2.033 s. After frame 61, kep
+PASS fps 24 and duration 2.5 s in one call: 61 frames, not snapped
+PASS fps 30 and frames 61 with Retime: one map x0.25, the last keys on frame 60  scale 0.25
+PASS a request without a change commits nothing
+PASS invalid requests return { ok: false, error } and change nothing  The frame rate must be a whole number from 1 to 240 fps. | The frame rate must be a whole number from 1 to 240 fps. | The frame rate must be a whole number from 1 to 240 fps. | The frame rate must be a whole number from 1 to 240 fps.
+PASS a project at 29.97 fps: frames change without an error, the panel accepts the rate, 30 fps rescales  {"ok":true,"fps":29.97,"frames":101,"lastFrame":100,"duration":3.336670003336670; panel "No change: 29.97 fps, 101 frames (0–100), 3.337 s."; then 30 fps, 101 frames
+PASS the error texts name the limits  Frames must be a whole number from 2 to 100001. | Frames must be a whole number from 2 to 100001. | The duration is shorter than one frame at 60 fps (0.017 s); a clip has at least 2 frames. | The duration must be a positive number of seconds. | frames (61) and duration (3 s = 181 frames at 60 fps) disagree; give one of them.
+PASS export 25 fps, step 1: TimeMode 14, CustomFrameRate 25, 101 key times per curve, monotonic and exact  165+165 curves; mode 14; stop 184744632000
+PASS export 25 fps, step 1: motion_metadata.json fps 25, frameCount 101, duration (frameCount - 1) / fps; sidecar length (frames - 1) / fps  meta 25 fps 101 frames 4 s; sidecar 25 fps 101 frames 4 s
+PASS export 25 fps, step 2: TimeMode 14, CustomFrameRate 12.5, 51 key times per curve, monotonic and exact  165+165 curves; mode 14; stop 184744632000
+PASS export 25 fps, step 2: motion_metadata.json fps 12.5, frameCount 51, duration (frameCount - 1) / fps; sidecar length (frames - 1) / fps  meta 12.5 fps 51 frames 4 s; sidecar 12.5 fps 51 frames 4 s
+PASS export 25 fps: tools/notifies_decode.py accepts both sidecars  3 notifies, 0 errors, 0 warnings | 3 notifies, 0 errors, 0 warnings
+PASS export 30 fps, step 1: TimeMode 6, CustomFrameRate 30, 121 key times per curve, monotonic and exact  165+165 curves; mode 6; stop 184744632000
+PASS export 30 fps, step 1: motion_metadata.json fps 30, frameCount 121, duration (frameCount - 1) / fps; sidecar length (frames - 1) / fps  meta 30 fps 121 frames 4 s; sidecar 30 fps 121 frames 4 s
+PASS export 30 fps, step 2: TimeMode 14, CustomFrameRate 15, 61 key times per curve, monotonic and exact  165+165 curves; mode 14; stop 184744632000
+PASS export 30 fps, step 2: motion_metadata.json fps 15, frameCount 61, duration (frameCount - 1) / fps; sidecar length (frames - 1) / fps  meta 15 fps 61 frames 4 s; sidecar 15 fps 61 frames 4 s
+PASS export 30 fps: tools/notifies_decode.py accepts both sidecars  3 notifies, 0 errors, 0 warnings | 3 notifies, 0 errors, 0 warnings
+PASS export 7 fps, step 1: TimeMode 14, CustomFrameRate 7, 29 key times per curve, monotonic and exact  165+165 curves; mode 14; stop 184744632000
+PASS export 7 fps, step 1: motion_metadata.json fps 7, frameCount 29, duration (frameCount - 1) / fps; sidecar length (frames - 1) / fps  meta 7 fps 29 frames 4 s; sidecar 7 fps 29 frames 4 s
+PASS export 7 fps, step 2: TimeMode 14, CustomFrameRate 3.5, 15 key times per curve, monotonic and exact  165+165 curves; mode 14; stop 184744632000
+PASS export 7 fps, step 2: motion_metadata.json fps 3.5, frameCount 15, duration (frameCount - 1) / fps; sidecar length (frames - 1) / fps  meta 3.5 fps 15 frames 4 s; sidecar 3.5 fps 15 frames 4 s
+PASS export 7 fps: tools/notifies_decode.py accepts both sidecars  3 notifies, 0 errors, 0 warnings | 3 notifies, 0 errors, 0 warnings
+PASS Sampling labels carry the export rate: "Every frame (25 fps)", "Every 2nd frame (12.5 fps)"  Every frame (25 fps) / Every 2nd frame (12.5 fps) | Every frame (30 fps) / Every 2nd frame (15 fps)
+PASS the export line under Sampling: frames, duration and rate of the export  Export: 101 frames · 4.000 s at 25 fps. | Export: 51 frames · 4.000 s at 12.5 fps. 12.5 fps is not a whole number; the Unreal import scripts set the sample rate only for whole numbers and otherwise let Unreal choose it. | Export: 50 frames · 3.920 s at 12.5 fps. Frame 99 is not exported: every 2nd frame ends on frame 98. An even last frame keeps it. 12.5 fps is not a whole number; the Unreal import scripts set the sample rate only for whole numbers and otherwise let Unreal choose it. | Export: 121 frames · 4.000 s at 30 fps. | Export: 61 frames · 4.000 s at 15 fps.
+PASS the export line warns: a rate that is not a whole number, a last frame that every 2nd frame does not reach  Export: 51 frames · 4.000 s at 12.5 fps. 12.5 fps is not a whole number; the Unreal import scripts set the sample rate only for whole numbers and otherwise let Unreal choose it. | Export: 50 frames · 3.920 s at 12.5 fps. Frame 99 is not exported: every 2nd frame ends on frame 98. An even last frame keeps it. 12.5 fps is not a whole number; the Unreal import scripts set the sample rate only for whole numbers and otherwise let Unreal choose it.
+PASS the bundled script carries the sample-rate block of tools/unreal_import_wrestling.py and passes meta["fps"]  997 characters
+PASS embedded unreal_import_animations.py: both FBX imported with custom_sample_rate 25; sequences of 4 s at 25 fps  Arm_Drag_Take_01_Wrestler_A.fbx:{"use_default_sample_rate":false,"custom_sample_rate":25} Arm_Drag_Take_01_Wrestler_B.fbx:{"use_default_sample_rate":false,"custom_sample_rate":25}; 25 fps 4 s, 25 fps 4 s
+PASS tools/unreal_import_wrestling.py: custom_sample_rate 25 from the manifest; the matching clip and the one-wrestler clip of the list "solo" import  WIMPORT DONE 3 sequences from 3 clips; 2 failed; 0 skipped (existing); lists clips,gameOriginals,solo; dry run, nothing saved; T_Timing_A.fbx:{"use_default_sample_rate":false,"custom_sample_rate":25} T_Timing_B.fbx:{"use_default_sample_rate":false
+PASS tools/unreal_import_wrestling.py: a play length that differs from (frames - 1) / fps fails the clip  WIMPORT FAILED T_Timing_Long_A Male play length 4.0000 s, expected 4.0400 s | WIMPORT FAILED T_Timing_Long_B Male play length 4.0000 s, expected 4.0400 s
+PASS me_sample_rate: whole rates set custom_sample_rate; 12.5 fps is left to Unreal with a warning  [25,30,60,null,null,null]
+PASS py_compile of both Unreal scripts  ok; ok
+PASS 1680x1000: the closed control (169.7 px) is not wider than the select, label and field it replaces (181.7 px); the bar is narrower than before  old 76.0 + 39.7 + 66.0; bar wider than the window by 245 px (base build: 271 px); "60 fps · 241 frames · 4.000 s▼"
+PASS 1680x1000: each choice of the panel is one line inside its box  Keep duration (rescale key times): 16.9 px; Keep frame numbers (motion plays faster or slower): 16.9 px; Extend or cut the timeline: 16.9 px; Retime motion to fit: 16.9 px
+PASS 1680x1000: a click opens the panel; the frame-rate field has the focus with its text selected  {"open":true,"fps":"60","frames":"241","duration":"4.000","range":"frames 0–240","snap":"","result":"No change: 60 fps, 241 frames (0–240), 4.000 s.","resultLines":["No change: 60 fps, 241 frames (0–240), 4.000 s."],"kee
+PASS 1680x1000: typing 30: Frames 121, Duration 4.000, "frames 0–120"; the result before Apply names the rescale and the merged keys  Result: 30 fps · 121 frames · 4.000 s. / 60 → 30 fps: key times ×0.5, the motion keeps its duration. / 5 keys merged: rounding put them on the frame of another key of the channel.
+PASS 1680x1000: "Keep frame numbers" gives 241 frames, 8.000 s, "plays 2× slower"; "Keep duration" gives 121 frames again  241/8.000; 60 → 30 fps: keys stay on their frames, the motion plays 2× slower.; then 121
+PASS 1680x1000: K, M, N, Space, 1, 2 and Ctrl+Z typed into Frames do not reach the editor (no key, marker, notify, playback, tab change or undo)  frames field "121kmn 1"; tab animate; playing false
+PASS 1680x1000: an invalid entry marks the field and disables Apply  .tm-frames; Frames must be a whole number from 2 to 100001.
+PASS 1680x1000: Esc closes the panel without applying  open false; changed false
+PASS 1680x1000: Cancel and a click outside close without applying; the frame rate stays 60
+PASS 1680x1000: Up and Down step the frame rate (61, 59); the preset 25 sets it (101 frames)  61, 59, 25/101
+PASS 1680x1000: Apply (mouse): 30 fps, 121 frames, one undo step "timing"; the control reads "30 fps · 121 frames · 4.000 s"  30 fps, 120; "30 fps · 121 frames · 4.000 s▼"
+PASS 1680x1000: Duration 2.03 s: "nearest: 2.033 s", Frames 62, "frames 0–61"; Retime is offered and chosen  Result: 30 fps · 62 frames · 2.033 s. / Retimed ×0.5083: the motion ends on frame 61. / The duration 2.03 s snaps to the nearest frame: 2.033 s. / 1 key merged: rounding put it on the frame of another key of the channel.
+PASS 1680x1000: Enter applies: 62 frames at 30 fps, 2.033 s; the motion ends on frame 61  61; last key 61
+PASS 1680x1000: Ctrl+Z twice restores the project bit for bit; Ctrl+Y twice repeats both changes  undo true/true; redo true
+PASS 1680x1000: the panel lies inside the window  {"left":389,"top":278,"right":793,"bottom":666.5625,"W":1680,"H":1000}
+PASS 1440x900: the closed control (169.7 px) is not wider than the select, label and field it replaces (181.7 px); the bar is narrower than before  old 76.0 + 39.7 + 66.0; bar wider than the window by 485 px (base build: 511 px); "60 fps · 241 frames · 4.000 s▼"
+PASS 1440x900: each choice of the panel is one line inside its box  Keep duration (rescale key times): 16.9 px; Keep frame numbers (motion plays faster or slower): 16.9 px; Extend or cut the timeline: 16.9 px; Retime motion to fit: 16.9 px
+PASS 1440x900: a click opens the panel; the frame-rate field has the focus with its text selected  {"open":true,"fps":"60","frames":"241","duration":"4.000","range":"frames 0–240","snap":"","result":"No change: 60 fps, 241 frames (0–240), 4.000 s.","resultLines":["No change: 60 fps, 241 frames (0–240), 4.000 s."],"kee
+PASS 1440x900: typing 30: Frames 121, Duration 4.000, "frames 0–120"; the result before Apply names the rescale and the merged keys  Result: 30 fps · 121 frames · 4.000 s. / 60 → 30 fps: key times ×0.5, the motion keeps its duration. / 5 keys merged: rounding put them on the frame of another key of the channel.
+PASS 1440x900: "Keep frame numbers" gives 241 frames, 8.000 s, "plays 2× slower"; "Keep duration" gives 121 frames again  241/8.000; 60 → 30 fps: keys stay on their frames, the motion plays 2× slower.; then 121
+PASS 1440x900: K, M, N, Space, 1, 2 and Ctrl+Z typed into Frames do not reach the editor (no key, marker, notify, playback, tab change or undo)  frames field "121kmn 1"; tab animate; playing false
+PASS 1440x900: an invalid entry marks the field and disables Apply  .tm-frames; Frames must be a whole number from 2 to 100001.
+PASS 1440x900: Esc closes the panel without applying  open false; changed false
+PASS 1440x900: Cancel and a click outside close without applying; the frame rate stays 60
+PASS 1440x900: Up and Down step the frame rate (61, 59); the preset 25 sets it (101 frames)  61, 59, 25/101
+PASS 1440x900: Apply (mouse): 30 fps, 121 frames, one undo step "timing"; the control reads "30 fps · 121 frames · 4.000 s"  30 fps, 120; "30 fps · 121 frames · 4.000 s▼"
+PASS 1440x900: Duration 2.03 s: "nearest: 2.033 s", Frames 62, "frames 0–61"; Retime is offered and chosen  Result: 30 fps · 62 frames · 2.033 s. / Retimed ×0.5083: the motion ends on frame 61. / The duration 2.03 s snaps to the nearest frame: 2.033 s. / 1 key merged: rounding put it on the frame of another key of the channel.
+PASS 1440x900: Enter applies: 62 frames at 30 fps, 2.033 s; the motion ends on frame 61  61; last key 61
+PASS 1440x900: Ctrl+Z twice restores the project bit for bit; Ctrl+Y twice repeats both changes  undo true/true; redo true
+PASS 1440x900: the panel lies inside the window  {"left":389,"top":189,"right":793,"bottom":566.5625,"W":1440,"H":900}
+PASS no errors in the console
+all checks passed
